@@ -26,10 +26,14 @@
       "architecture": "lfm3_vl",
       "candidate_role": "typed_decision",
       "licence_tag": "other",
-      "revision": null,
+      "revision": "8d1a2371d74692795ed438fef5c425f2978c80f0",
       "model_qualified": false,
       "device_runtime_qualification": [],
-      "licence_review_completed": false
+      "licence_review_completed": false,
+      "licence_expression": "LicenseRef-LFM-Open-1.0",
+      "licence_sources": [
+        "https://huggingface.co/LiquidAI/d1-2B/blob/8d1a2371d74692795ed438fef5c425f2978c80f0/LICENSE"
+      ]
     },
     {
       "hf_model_id": "LiquidAI/d1-Omni-2B",
@@ -144,6 +148,21 @@
       "licence_sources": [
         "https://huggingface.co/baselabs/bison-1/blob/bf8350b2c59eb6c36e95d02a2af870aec18724a7/LICENSE",
         "https://huggingface.co/baselabs/bison-1/blob/bf8350b2c59eb6c36e95d02a2af870aec18724a7/NOTICE"
+      ]
+    },
+    {
+      "hf_model_id": "baselabs/joey-1",
+      "architecture": "qwen3_5",
+      "candidate_role": "typed_decision",
+      "licence_tag": "other",
+      "revision": "87eb48acc94c1ed7ebc7bff6c66ca326ce578bf9",
+      "model_qualified": false,
+      "device_runtime_qualification": [],
+      "licence_review_completed": false,
+      "licence_expression": "MIT AND Apache-2.0",
+      "licence_sources": [
+        "https://huggingface.co/baselabs/joey-1/blob/87eb48acc94c1ed7ebc7bff6c66ca326ce578bf9/LICENSE",
+        "https://huggingface.co/baselabs/joey-1/blob/87eb48acc94c1ed7ebc7bff6c66ca326ce578bf9/NOTICE"
       ]
     }
   ]
