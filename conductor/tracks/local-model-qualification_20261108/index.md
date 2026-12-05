@@ -129,3 +129,59 @@ LFM Open License v1.0, a custom conditional licence. Record
 licence_tag other. This is licence identification, not review or admission:
 commercial/research eligibility, entity threshold, all terms and custom-code
 execution risks still require an explicit use-specific disposition.
+
+### Native decision runtime fit-gap — 5 December 2026
+
+C1/C4: prefer the publisher's text-only [d1-2B-GGUF revision](https://huggingface.co/LiquidAI/d1-2B-GGUF/tree/4a181094d1b6addfaa3a0956f78e7ab2aa406a0c)
+and llama.cpp b11960 over loading the separate custom-code Transformers
+checkpoint. Its card explicitly supports CPU/GPU and native
+`/v1/systemone` choice, noul and score (not extraction, estimates or
+multiple-selection). Do not substitute ordinary chat completions or
+assume all GGUF builds preserve decision readouts/calibration.
+
+The existing [StandardFlow qualification record](https://github.com/edithatogo/standards_check/blob/main/conductor/tracks/01-canonical-standard-pack/semantic-reconciliation-qualification.md)
+binds the same Q4_0 checkpoint and Linux x64 runtime; observed [native run
+45754736904](https://github.com/edithatogo/standards_check/actions/runs/45754736904),
+artifact 15087556116. Historical development 36 cases: direct 15 correct,
+19 abstained; directional 11 correct, 25 abstained; both zero false
+equivalences. These are task- and threshold-specific, not a maintenance
+qualification. Retain the observed result and existing exact hashes:
+Q4_0 weight 1,049,617,728 bytes (publisher metadata), existing
+StandardFlow SHA-256 `ba3f4f437746636dfd51e3b68d5a7858b56de44b54299a189f91c246db0a08ea`;
+llama-b11960-bin-ubuntu-x64.tar.gz prior SHA-256
+`31cc3a6bc638ac6c48dc4b1b74888f1eaadf3d14227c1e5f67daf9a49541d97a`.
+Reuse exact pin and qualified existing harness design rather than another
+download/runtime service. Verify complete asset bytes and release manifest,
+rights for this workload, runtime isolation and hardware before execution.
+Q8_0 (1,846,240,576 bytes) is a distinct quantisation-fidelity candidate;
+its SHA-256 is not established here. No images or projection weights needed
+for the text-only comparison if the native route proves this at load.
+
+Joey 1's pinned [setup](https://huggingface.co/baselabs/joey-1/blob/87eb48acc94c1ed7ebc7bff6c66ca326ce578bf9/setup.sh)
+and [readout](https://huggingface.co/baselabs/joey-1/blob/87eb48acc94c1ed7ebc7bff6c66ca326ce578bf9/readout.json)
+require the documented CUDA image, OneJev revision
+`81ce62f1597c91e46767d4d02d6ac2e18534fe94`, publisher serve.patch,
+constraints and slot_lm readout (256 head dimension and slots).
+Weights 5,443,677,680 bytes; the publisher-supported runtime is GPU
+rather than CPU. Do not run its installer, patch or unreviewed upstream code
+on a runner; any alternative CPU port needs full independent runtime,
+readout, calibration and resource parity evidence. The BF16 Liquid
+Transformers model is 3,836,417,920 bytes of weights and the pinned
+config uses custom AutoModel/AutoConfig; the documented CPU float32 route
+implies roughly double stored weight memory before overhead. No remote
+code execution by default. Prefer the official GGUF route first.
+
+The [maintenance comparison](https://github.com/edithatogo/repository-standards/pull/303)
+adds a pure native binary choice request/answer diagnostic, not an inference
+client. Keep the existing #260 containment and independent rights/runtime,
+cost/egress and admission holds. Exact model identifiers and source metadata
+are not verified local asset receipts. No new acquisition, inference,
+hardware benchmark, licence clearance or production authority in this
+increment.
+
+Review reconciliation: the Q4_0 SHA-256 above has exactly 64 lowercase
+hex characters and matches the current StandardFlow `scripts/lfm_development.py`
+pin verbatim; this checks recorded identity, not downloaded bytes here.
+The catalogue architecture tags deliberately reflect publisher representation
+metadata (lfm3 for GGUF versus lfm3_vl for Transformers); both share d1-2B
+lineage but need separate runtime/readout and modality qualification.
