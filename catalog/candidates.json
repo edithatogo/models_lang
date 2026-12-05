@@ -1,12 +1,13 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-08",
+  "as_of": "2026-12-05",
   "source": "Hugging Face model repository metadata, verified during repository planning",
   "qualification_state": "discovery_only",
   "notes": [
     "Model presence does not establish support on CUDA, MLX, OpenVINO, GGUF or a given OS.",
     "Commercial/legal licences and gated access require individual review.",
-    "All models start unqualified for clinical or medicolegal decision-making."
+    "All models start unqualified for clinical or medicolegal decision-making.",
+    "Bison 31B added 2026-12-05 from https://huggingface.co/baselabs/bison-1; MIT modifications and Apache-2.0 base conditions require both licence texts to be reviewed. Other entries retain historical discovery evidence, not a full recertification."
   ],
   "models": [
     {
@@ -123,6 +124,16 @@
       "hf_model_id": "google/medgemma-27b-text-it",
       "architecture": "gemma3_text",
       "candidate_role": "gated_medical",
+      "licence_tag": "other",
+      "revision": null,
+      "model_qualified": false,
+      "device_runtime_qualification": [],
+      "licence_review_completed": false
+    },
+    {
+      "hf_model_id": "baselabs/bison-1",
+      "architecture": "gemma4",
+      "candidate_role": "typed_decision",
       "licence_tag": "other",
       "revision": null,
       "model_qualified": false,
