@@ -164,6 +164,20 @@
         "https://huggingface.co/baselabs/joey-1/blob/87eb48acc94c1ed7ebc7bff6c66ca326ce578bf9/LICENSE",
         "https://huggingface.co/baselabs/joey-1/blob/87eb48acc94c1ed7ebc7bff6c66ca326ce578bf9/NOTICE"
       ]
+    },
+    {
+      "hf_model_id": "LiquidAI/d1-2B-GGUF",
+      "architecture": "lfm3",
+      "candidate_role": "typed_decision",
+      "licence_tag": "other",
+      "revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+      "model_qualified": false,
+      "device_runtime_qualification": [],
+      "licence_review_completed": false,
+      "licence_expression": "LicenseRef-LFM-Open-1.0",
+      "licence_sources": [
+        "https://huggingface.co/LiquidAI/d1-2B-GGUF/blob/4a181094d1b6addfaa3a0956f78e7ab2aa406a0c/LICENSE"
+      ]
     }
   ]
 }
