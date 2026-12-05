@@ -1,12 +1,14 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-08",
+  "as_of": "2026-12-05",
   "source": "Hugging Face model repository metadata, verified during repository planning",
   "qualification_state": "discovery_only",
   "notes": [
     "Model presence does not establish support on CUDA, MLX, OpenVINO, GGUF or a given OS.",
     "Commercial/legal licences and gated access require individual review.",
-    "All models start unqualified for clinical or medicolegal decision-making."
+    "All models start unqualified for clinical or medicolegal decision-making.",
+    "Bison 31B added 2026-12-05 from https://huggingface.co/baselabs/bison-1; MIT modifications and Apache-2.0 base conditions require both licence texts to be reviewed. Other entries retain historical discovery evidence, not a full recertification.",
+    "Bison: licence_tag preserves the publisher's other tag; licence_expression explicitly requires both licences. The observed commit is pinned for discovery only; licence_review_completed and model_qualified remain false. Never interpret null historical revisions as an executable floating ref."
   ],
   "models": [
     {
@@ -128,6 +130,21 @@
       "model_qualified": false,
       "device_runtime_qualification": [],
       "licence_review_completed": false
+    },
+    {
+      "hf_model_id": "baselabs/bison-1",
+      "architecture": "gemma4",
+      "candidate_role": "typed_decision",
+      "licence_tag": "other",
+      "revision": "bf8350b2c59eb6c36e95d02a2af870aec18724a7",
+      "model_qualified": false,
+      "device_runtime_qualification": [],
+      "licence_review_completed": false,
+      "licence_expression": "MIT AND Apache-2.0",
+      "licence_sources": [
+        "https://huggingface.co/baselabs/bison-1/blob/bf8350b2c59eb6c36e95d02a2af870aec18724a7/LICENSE",
+        "https://huggingface.co/baselabs/bison-1/blob/bf8350b2c59eb6c36e95d02a2af870aec18724a7/NOTICE"
+      ]
     }
   ]
 }
