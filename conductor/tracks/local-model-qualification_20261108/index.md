@@ -98,3 +98,27 @@ runner or provider-specific consumer abstraction until fit-gap review.
   not an ordinary CI route. Preserve clinical/privacy/security gates.
   Publish sanitized pinned qualification receipts; domain owners admit
   independently and maintain disabled/rollback state.
+
+### Compact local decision challengers — 5 December 2026
+
+C1 discovery update: observed exact public Hub revisions for Liquid d1-2B
+(`8d1a2371d74692795ed438fef5c425f2978c80f0`, upstream licence other,
+custom_code tag) and Base Labs Joey 1
+(`87eb48acc94c1ed7ebc7bff6c66ca326ce578bf9`, 2,721,801,024 BF16
+parameters, Qwen3.5-2B base). Joey publisher licence/notice bind MIT
+modifications and Apache-2.0 base. Neither model is qualified. Liquid's
+actual licence terms and code execution boundary remain to be reviewed;
+do not infer permissive rights from public availability.
+
+C3/C4: compare compact candidates on the same pinned assets and frozen
+task inputs; qualify source and tokenizer/readout parity, no remote code
+by default, CPU resource ceilings, memory, latency, complete candidate
+distributions, and fail-closed output validation. BF16 weights alone
+imply about 5.44 GB for Joey; actual memory and runtime fit are unmeasured.
+Do not infer native runner capability or quantized decision-head support.
+Reuse repository-standards [#299](https://github.com/edithatogo/repository-standards/pull/299)
+for central discovery and [#300](https://github.com/edithatogo/repository-standards/pull/300)
+for the initial synthetic decision cohort and paired calibration evaluator;
+neither is an independent qualification result. Preserve local/offline
+controls, zero spend default, independent labels and model admission gates.
+No download, inference, operational activation or clinical decision claim.
