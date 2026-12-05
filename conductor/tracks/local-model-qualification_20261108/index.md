@@ -47,3 +47,45 @@ A reproducible *task × model × exact revision × quantisation × runtime × OS
 ## Delivery estimates (agent engineering only)
 
 C1–C2 first reviewable PR 1–2 agent-days; C3–C4 first bounded benchmark in 3–5 agent-days once hardware exists; initial C5 2–4 agent-days plus substantial model download/inference; C6–C7 as justified. Specialist annotations, institutional approvals, prospective validation and journal publication are separate human/calendar gates.
+
+## 5 December 2026 — hosted and open specialist decision models
+
+C1/C3–C7: compare Liquid d1.3-ultra, Bison 31B, d1.2-ultra, local d1-2B,
+and conventional deterministic/encoder baselines on identical allowed inputs.
+See [repository-standards #297](https://github.com/edithatogo/repository-standards/pull/297)
+for maintenance task ownership and [standards_check #205](https://github.com/edithatogo/standards_check/pull/205)
+for the first bounded hosted development consumer. No duplicate benchmark
+runner or provider-specific consumer abstraction until fit-gap review.
+
+- Liquid d1.3-ultra: hosted discovery, OpenRouter ID
+  `liquid/d1.3-ultra`; Bison: `baseten/bison-1`; both use
+  `https://openrouter.ai/api/alpha/decisions` with distinct identities.
+  Sources: https://openrouter.ai/liquid/d1.3-ultra and
+  https://openrouter.ai/baseten/bison-1. Advertised prices USD 0.042
+  and 0.10 per million input tokens. Unknown price/retention/identity
+  or lack of explicit spend/data approval holds execution.
+- Bison open weights: https://huggingface.co/baselabs/bison-1,
+  31B Gemma 4 derivative, MIT modifications and Apache-2.0 base.
+  Discovery entry only; pin exact weights/config/tokenizer/code/revision and
+  review both licence terms. BF16 weights alone ~62 GB; neither a model card
+  nor third-party quantized artifacts establish usable runtime parity or
+  free-runner fit. Compare compact candidate (e.g. Joey) after exact source
+  and resource qualification. Do not conflate direct Baseten latest alias,
+  router identity and local checkpoint. No exact d1.3-ultra weights verified.
+- Preserve local qualification result v1 and its immutable checkpoint
+  and hardware requirements. Design a backwards-compatible or separately
+  versioned hosted evidence variant only if needed; never fabricate hosted
+  hardware or a weight SHA. Distinguish requested version, actual provider,
+  returned model identity, date, capability/contract version, terms,
+  verified usage/cost, error/abstention, task/fixture and evidence digests.
+- Freeze family-disjoint independent reference, question/option permutations,
+  grouped uncertainty, latency distribution, calibration/Brier, selective
+  accuracy and coverage, critical errors and review workload. Retain
+  missing/malformed/incomplete calls and negative evidence. Compare native
+  decisions, generative baselines and bounded cascades at matched evidence
+  and cost. No leaderboard-only qualification.
+- Favour existing offline/local adapters and compact qualified models for
+  free CPU runners. Hosted paid comparisons are explicit opt-in research only,
+  not an ordinary CI route. Preserve clinical/privacy/security gates.
+  Publish sanitized pinned qualification receipts; domain owners admit
+  independently and maintain disabled/rollback state.
