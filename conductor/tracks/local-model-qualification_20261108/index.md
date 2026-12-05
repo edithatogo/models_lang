@@ -60,14 +60,23 @@ runner or provider-specific consumer abstraction until fit-gap review.
 - Liquid d1.3-ultra: hosted discovery, OpenRouter ID
   `liquid/d1.3-ultra`; Bison: `baseten/bison-1`; both use
   `https://openrouter.ai/api/alpha/decisions` with distinct identities.
+  This alpha endpoint is discovery only, without a stability guarantee.
+  A version-locked or provider-confirmed stable wire contract is the default
+  execution prerequisite; otherwise hold until explicitly accepted alpha risk,
+  an archived schema hash and bounded compatibility canary. Schema drift,
+  unverified provider/model identity or changed terms invalidates receipts.
   Sources: https://openrouter.ai/liquid/d1.3-ultra and
   https://openrouter.ai/baseten/bison-1. Advertised prices USD 0.042
   and 0.10 per million input tokens. Unknown price/retention/identity
   or lack of explicit spend/data approval holds execution.
 - Bison open weights: https://huggingface.co/baselabs/bison-1,
   31B Gemma 4 derivative, MIT modifications and Apache-2.0 base.
-  Discovery entry only; pin exact weights/config/tokenizer/code/revision and
-  review both licence terms. BF16 weights alone ~62 GB; neither a model card
+  Discovery-only revision `bf8350b2c59eb6c36e95d02a2af870aec18724a7`
+  observed in Hub metadata; pinned LICENSE and NOTICE explicitly require
+  MIT AND Apache-2.0. Preserve upstream licence_tag other separately from
+  the compound licence expression. Pin complete weights/config/tokenizer/code
+  manifest and review both licence terms before use. A catalogue SHA is not
+  a qualified runtime; null revisions are never execution candidates. BF16 safetensors files total ~65.36 GB; neither a model card
   nor third-party quantized artifacts establish usable runtime parity or
   free-runner fit. Compare compact candidate (e.g. Joey) after exact source
   and resource qualification. Do not conflate direct Baseten latest alias,
