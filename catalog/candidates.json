@@ -8,7 +8,8 @@
     "Commercial/legal licences and gated access require individual review.",
     "All models start unqualified for clinical or medicolegal decision-making.",
     "Bison 31B added 2026-12-05 from https://huggingface.co/baselabs/bison-1; MIT modifications and Apache-2.0 base conditions require both licence texts to be reviewed. Other entries retain historical discovery evidence, not a full recertification.",
-    "Bison: licence_tag preserves the publisher's other tag; licence_expression explicitly requires both licences. The observed commit is pinned for discovery only; licence_review_completed and model_qualified remain false. Never interpret null historical revisions as an executable floating ref."
+    "Bison: licence_tag preserves the publisher's other tag; licence_expression explicitly requires both licences. The observed commit is pinned for discovery only; licence_review_completed and model_qualified remain false. Never interpret null historical revisions as an executable floating ref.",
+    "Liquid d1-2B architecture tags are representation-specific: lfm3_vl for the Transformers checkpoint and lfm3 for the publisher GGUF text backbone. Group both under the same d1-2B lineage for comparisons; do not infer multimodal parity from the text-only GGUF. Separate projection assets and native readout qualification apply."
   ],
   "models": [
     {
