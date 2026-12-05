@@ -178,3 +178,10 @@ cost/egress and admission holds. Exact model identifiers and source metadata
 are not verified local asset receipts. No new acquisition, inference,
 hardware benchmark, licence clearance or production authority in this
 increment.
+
+Review reconciliation: the Q4_0 SHA-256 above has exactly 64 lowercase
+hex characters and matches the current StandardFlow `scripts/lfm_development.py`
+pin verbatim; this checks recorded identity, not downloaded bytes here.
+The catalogue architecture tags deliberately reflect publisher representation
+metadata (lfm3 for GGUF versus lfm3_vl for Transformers); both share d1-2B
+lineage but need separate runtime/readout and modality qualification.
