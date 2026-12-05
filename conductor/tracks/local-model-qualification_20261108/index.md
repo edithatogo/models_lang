@@ -122,3 +122,10 @@ for the initial synthetic decision cohort and paired calibration evaluator;
 neither is an independent qualification result. Preserve local/offline
 controls, zero spend default, independent labels and model admission gates.
 No download, inference, operational activation or clinical decision claim.
+
+Review correction: the pinned Liquid publisher LICENSE and README identify
+LFM Open License v1.0, a custom conditional licence. Record
+`LicenseRef-LFM-Open-1.0` and the exact LICENSE link, retaining upstream
+licence_tag other. This is licence identification, not review or admission:
+commercial/research eligibility, entity threshold, all terms and custom-code
+execution risks still require an explicit use-specific disposition.
