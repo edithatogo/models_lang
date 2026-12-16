@@ -9,6 +9,8 @@ on:
       - 'pyproject.toml'
       - 'training/decision_models/**'
       - 'training/tests/test_decision_trial_plan.py'
+      - 'training/tests/test_decision_runner_policy.py'
+      - 'conductor/tracks/local-model-qualification_20261108/evidence/pinned-native-canaries-20261216/jobs/cost-control.json'
       - '.github/workflows/decision-trials.yml'
   push:
     branches: [main]
@@ -19,6 +21,8 @@ on:
       - 'pyproject.toml'
       - 'training/decision_models/**'
       - 'training/tests/test_decision_trial_plan.py'
+      - 'training/tests/test_decision_runner_policy.py'
+      - 'conductor/tracks/local-model-qualification_20261108/evidence/pinned-native-canaries-20261216/jobs/cost-control.json'
       - '.github/workflows/decision-trials.yml'
   workflow_dispatch:
 
@@ -27,16 +31,20 @@ permissions:
 
 jobs:
   offline-plan:
+    if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
+    env:
+      DECISION_RUNNER_LABEL: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Validate the native decision trial queue
         run: |
-          python3 -m unittest training.tests.test_decision_trial_plan -v
-          python3 training/decision_models/plan_trials.py > "$RUNNER_TEMP/decision-trial-plan.json"
+          python3 training/decision_models/plan_trials.py --require-free-public-ci > "$RUNNER_TEMP/decision-trial-plan.json"
+          python3 -m unittest training.tests.test_decision_trial_plan training.tests.test_decision_runner_policy -v
+          python3 -c 'import json, os; from pathlib import Path; print(json.loads((Path(os.environ["RUNNER_TEMP"]) / "decision-trial-plan.json").read_text())["execution_environment"])'
       - name: Validate native contracts and recorder offline
         env:
           PYTHONPATH: src

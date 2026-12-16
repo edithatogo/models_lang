@@ -1,5 +1,7 @@
 # Native decision trial execution
 
+For the three candidates requested on 16 December 2026, the current [free public runner policy](free-public-decision-runners.md) governs execution. The paid proposal is cancelled. Generic transport capabilities below do not authorize private/self-hosted or paid execution for this trial.
+
 ## Fit-gap and ownership
 
 The enrolled queue resolves candidates; it did not provide a portable typed
@@ -99,7 +101,7 @@ pipeline/readout, reviewed custom code, compatible CUDA hardware and BF16
 capacity. Do not load these checkpoints through ordinary generation. The pinned
 publisher sources and revisions are in catalog/candidates.json and the trial
 plan. Consumer-specific comparisons, baselines and promotion remain with their
-existing owners. Paid jobs require a recorded budget authorization.
+existing owners. These requested trials permit only free public runners; paid jobs are excluded.
 
 CI executes contract, transport-boundary and ledger tests with mocks, plus an
 offline freeze/preflight and an installed-package/type check. CI does not load a

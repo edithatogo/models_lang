@@ -1,42 +1,28 @@
 {
   "schema_version": 1,
   "experiment_id": "pinned-native-a100-comparison-20261216-v1",
-  "authorization_status": "not_approved",
+  "authorization_status": "cancelled_free_public_only",
+  "user_instruction": "Use only free public runners.",
+  "effective_date": "2026-12-16",
   "jobs_launched": 0,
-  "maximum_jobs": 3,
-  "maximum_native_calls_per_job": 4,
-  "maximum_total_native_calls": 12,
-  "maximum_job_runtime_seconds": 1800,
-  "bootstrap_deadline_seconds": 1680,
-  "scheduling_timeout_seconds": 300,
-  "compute_budget_cap_usd": 5,
-  "observed_flavor": {
-    "id": "a100-large",
-    "prettyName": "Nvidia A100 - large",
-    "cpu": "12 vCPU",
-    "ram": "142 GB",
-    "ephemeralStorage": "1000 GB",
-    "accelerator": {
-      "type": "gpu",
-      "model": "A100",
-      "manufacturer": "Nvidia",
-      "quantity": "1",
-      "vram": "80 GB"
-    },
-    "unitCostUsd": 0.041667,
-    "unitLabel": "minute",
-    "availability": "available"
-  },
-  "estimated_compute_at_maximum_duration_usd": 3.75003,
+  "maximum_jobs": 0,
+  "maximum_total_native_calls": 0,
+  "compute_budget_cap_usd": 0,
   "paid_volume_count": 0,
   "persistent_service_count": 0,
   "credential_forwarding": false,
+  "superseded_proposal": {
+    "commit": "a32ea500e09d9f0b5a5b8235c91f85d5ecd61e20",
+    "path": "conductor/tracks/local-model-qualification_20261108/evidence/pinned-native-canaries-20261216/jobs/cost-control.json",
+    "maximum_jobs": 3,
+    "compute_budget_cap_usd": 5,
+    "authorization_status": "never_approved"
+  },
   "operator_controls": [
-    "Obtain explicit approval for this new 12-request experiment and a total US$5 compute cap before any submission.",
-    "Re-read current a100-large price and retain the quote; do not submit if the three timeout maxima plus any applicable starting charges exceed the approved cap.",
-    "Dispatch each candidate payload at most once and record its returned job ID before submitting the next. Reconcile a transport error through job listings; never retry an uncertain submission.",
-    "Stop or cancel at the approved aggregate cap; no hardware substitution, persistent volumes, extra runs or timeout extension.",
-    "Retrieve each completed job's logs once, decode with integrity checking, and preserve failure and missing-call counts. No qualification or admission claim."
+    "Do not submit the archived paid A100 payloads. There is no pending spending request.",
+    "Use the active free-public-only policy in catalog/decision-trials.json.",
+    "Defer when public free quota, capacity or zero-cost evidence is unavailable. No paid fallback, credit consumption or identity rotation."
   ],
-  "billing_caveat": "Provider bills Starting and Running. 30-minute job timeout is the external run bound; monitor actual lifecycle charges and retain US$1.25 headroom against the US$5 cap. Submission is manual and requires approval; this file cannot enforce account-wide spending."
+  "current_policy": "https://github.com/edithatogo/models_lang/blob/main/docs/free-public-decision-runners.md",
+  "archived_payloads_are_executable_authority": false
 }

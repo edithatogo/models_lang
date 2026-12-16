@@ -45,9 +45,11 @@ The original temporary workspace reset after execution. Source files and complet
 
 ## Free-route and follow-up boundaries
 
+**Current policy, 16 December 2026:** the user requires free public runners only. The paid A100 follow-up below is superseded and cancelled; no spending request remains and no paid job was launched. See [current policy](../../../../../docs/free-public-decision-runners.md). Historical execution, protocol, payload and response bytes remain preserved.
+
 Anonymous MCP calls sent no Authorization or Cookie header. The fourth response said: `You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens`. The operator did not switch identity or use authenticated quota. Account or organization entitlements can affect paid overage, so an environment flag alone was not treated as proof of zero cost.
 
-The separate prospective A100 experiment under `jobs/` is preparation only. It will contain four new frozen requests for each model, including Elephant, and will not turn this interrupted ZeroGPU run into a four-of-four result. Launch requires explicit approval for three jobs of at most 30 minutes each and a total compute cap of US$5. No job payload is authorized merely by being committed.
+The separate A100 experiment under `jobs/` is superseded preparation. It contained four new frozen requests per model and never completed this interrupted ZeroGPU run. Its proposed US$5 budget was never approved; the current maximum spend and maximum jobs are both zero. No archived payload may be submitted under the free-public-only policy.
 
 ## Primary sources
 

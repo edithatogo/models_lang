@@ -1,4 +1,5 @@
-# Prospective A100 native canary — explicit budget approval required
+# Superseded A100 preparation — cancelled, no paid execution
+**Current status, 16 December 2026:** the user instructed "Use only free public runners." This paid proposal is cancelled, not awaiting approval. Maximum paid jobs and spend are zero in [cost-control.json](cost-control.json). Do not submit any archived payload. The descriptions below preserve the historical preparation and review; they are not current execution instructions. See the [active free public runner policy](../../../../../../docs/free-public-decision-runners.md).
 
 No paid job has been submitted. These files prepare a new experiment, `pinned-native-a100-comparison-20261216-v1`, with four new requests for each of Elephant, Nemotron and Mammoth. The earlier ZeroGPU experiment remains halted at three Elephant native responses and one quota-rejected dispatch. Its fourth repeat is not being completed on another GPU.
 
@@ -30,7 +31,7 @@ Every external job has `timeout=1800` seconds and `schedulingTimeoutSeconds=300`
 
 There are no exposed ports, web servers, volumes, private inputs, secret arguments, or forwarded Hugging Face tokens. Public model downloads explicitly use `token=False`; implicit token lookup is disabled. Each model receives exactly the four scheduled new call IDs if all steps succeed. The first setup or native error stops the job, and there is no inference retry. Planned call IDs remain in the result even when later calls are missing. `inference_attempted`, native-method entry count, successful `inference_executed` and completed response count are separate fields.
 
-After approval, the operator should submit at most these three payloads, once each, recording returned job IDs before proceeding. An uncertain submission must be reconciled using job status/listing rather than retried. No hardware substitution, additional experiment, timeout extension, or extra job is covered by this preparation. Starting and running charges count toward the aggregate cap; cancellation remains available to the operator. The approval status recorded in the preparation files does not itself grant spending permission.
+The historical proposal would have required an explicit approval before any submission. It has now been cancelled; the operator must submit zero paid jobs. An uncertain submission must be reconciled using job status/listing rather than retried. No hardware substitution, additional experiment, timeout extension, or extra job is covered by this preparation. Starting and running charges count toward the aggregate cap; cancellation remains available to the operator. The approval status recorded in the preparation files does not itself grant spending permission.
 
 ## Retrieval and interpretation
 
@@ -48,6 +49,6 @@ The saved native answer and usage fields remain unchanged. Empty provider model 
 
 ## Verification already performed
 
-Nine offline standard-library tests passed for complete evidence round-trip, artifact bounds, missing/duplicate/corrupt chunk rejection, fresh four-call schedules, concrete payload resource/token bounds, preserved deployed source/protocol hashes and the unchanged halted ZeroGPU ledger. Tests imported no ML runtime and performed no network or inference. GPU execution, image startup and hash-locked installation for these prospective jobs remain untested until approved execution.
+Nine offline standard-library tests passed for complete evidence round-trip, artifact bounds, missing/duplicate/corrupt chunk rejection, fresh four-call schedules, concrete payload resource/token bounds, preserved deployed source/protocol hashes and the unchanged halted ZeroGPU ledger. Tests imported no ML runtime and performed no network or inference. GPU execution, image startup and hash-locked installation for these prospective jobs remain untested. Paid execution is cancelled under the current policy.
 
 Primary documentation: [Hugging Face Jobs](https://huggingface.co/docs/hub/jobs), [Jobs pricing and hardware](https://huggingface.co/docs/hub/jobs-overview), and the pinned publisher model/source links in the parent report.
