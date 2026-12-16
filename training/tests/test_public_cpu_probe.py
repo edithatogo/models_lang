@@ -9,6 +9,19 @@ from training.decision_models import probe_public_cpu as probe
 
 
 class PublicCPUProbeTests(unittest.TestCase):
+    @staticmethod
+    def mountinfo(mount, root="/", filesystem="cgroup2"):
+        point = str(mount).replace("\\", "\\134").replace(" ", "\\040")
+        return f"29 23 0:26 {root} {point} rw - {filesystem} cgroup rw\n"
+
+    def hierarchy(self, mount):
+        (mount / "cgroup.controllers").write_text("cpu io memory\n")
+        return {
+            "mountinfo_text": self.mountinfo(mount),
+            # Reserved initial identifier, not merely equality with PID 1:
+            # https://github.com/torvalds/linux/blob/v6.8/include/linux/proc_ns.h
+            "cgroup_namespace": "cgroup:[4026531835]",
+        }
     def test_frozen_published_inventory(self):
         result = probe.inventory((probe.ROOT / probe.CANDIDATE_PATH).read_bytes())
         self.assertEqual(result["selected_asset_count"], 17)
@@ -29,22 +42,137 @@ class PublicCPUProbeTests(unittest.TestCase):
     def test_cgroup_ancestor_limit(self):
         with TemporaryDirectory() as directory:
             mount = Path(directory)
-            child = mount / "child"
-            child.mkdir()
-            for node, limit, current in [(mount, "400", "100"), (child, "max", "40")]:
+            evidence = self.hierarchy(mount)
+            parent = mount / "parent"
+            child = parent / "child"
+            child.mkdir(parents=True)
+            for node, limit, current in [(parent, "400", "100"), (child, "max", "40")]:
                 (node / "memory.max").write_text(limit)
                 (node / "memory.current").write_text(current)
-            result = probe.cgroup_memory("0::/child\n", mount)
-            self.assertEqual(len(result["observations"]), 2)
+            result = probe.cgroup_memory("0::/parent/child\n", mount, **evidence)
+            self.assertEqual(len(result["observations"]), 3)
             self.assertEqual(probe.effective_available({"MemAvailable": 500}, result), 300)
-            (mount / "memory.max").write_text("max")
-            result = probe.cgroup_memory("0::/child", mount)
+            self.assertFalse((mount / "memory.max").exists())
+            self.assertFalse((mount / "memory.current").exists())
+            (parent / "memory.max").write_text("max")
+            result = probe.cgroup_memory("0::/parent/child", mount, **evidence)
             self.assertEqual(probe.effective_available({"MemAvailable": 500}, result), 500)
+            (parent / "memory.max").write_text("50")
+            self.assertEqual(probe.effective_available(
+                {"MemAvailable": 500},
+                probe.cgroup_memory("0::/parent/child", mount, **evidence)), 0)
+
+    def test_true_root_without_memory_interfaces_uses_host_available(self):
+        with TemporaryDirectory() as directory:
+            mount = Path(directory)
+            result = probe.cgroup_memory("0::/\n", mount, **self.hierarchy(mount))
+            self.assertTrue(result["hierarchy_root"]["verified"])
+            self.assertTrue(result["accounting_complete"])
+            self.assertEqual(probe.effective_available({"MemAvailable": 500}, result), 500)
+            root = result["observations"][0]
+            self.assertTrue(root["hierarchy_root"])
+            self.assertTrue(root["unbounded"])
+            self.assertEqual(root["limit_status"], "absent")
+            self.assertEqual(root["current_status"], "absent")
+            self.assertIsNone(root["limit_bytes"])
+            self.assertIsNone(root["current_bytes"])
+            self.assertIsNone(probe.effective_available({"MemAvailable": None}, result))
+
+    def test_missing_nonroot_memory_interfaces_stays_unknown(self):
+        with TemporaryDirectory() as directory:
+            mount = Path(directory)
+            evidence = self.hierarchy(mount)
+            (mount / "child").mkdir()
+            result = probe.cgroup_memory("0::/child", mount, **evidence)
+            self.assertTrue(result["hierarchy_root"]["verified"])
+            self.assertFalse(result["observations"][0]["known"])
+            self.assertFalse(result["accounting_complete"])
+            self.assertIsNone(probe.effective_available({"MemAvailable": 500}, result))
+
+    def test_namespace_local_root_cannot_establish_full_accounting(self):
+        with TemporaryDirectory() as directory:
+            mount = Path(directory)
+            evidence = self.hierarchy(mount)
+            # A container can expose "/" and readable caps while hiding a
+            # tighter ancestor. Neither numeric files nor their absence prove
+            # that its namespace-local root is the actual hierarchy root.
+            for files_present in (False, True):
+                if files_present:
+                    (mount / "memory.max").write_text("1000")
+                    (mount / "memory.current").write_text("0")
+                for namespace in (None, "cgroup:[4026532183]", "invalid"):
+                    with self.subTest(files_present=files_present, namespace=namespace):
+                        evidence["cgroup_namespace"] = namespace
+                        result = probe.cgroup_memory("0::/", mount, **evidence)
+                        self.assertFalse(result["hierarchy_root"]["verified"])
+                        self.assertFalse(result["accounting_complete"])
+                        self.assertIsNone(probe.effective_available(
+                            {"MemAvailable": 500}, result))
+
+    def test_delegated_missing_or_shadowed_mount_is_unknown(self):
+        with TemporaryDirectory() as directory:
+            mount = Path(directory)
+            evidence = self.hierarchy(mount)
+            valid = self.mountinfo(mount)
+            cases = (
+                None, "", "malformed",
+                self.mountinfo(mount, root="/delegated"),
+                self.mountinfo(mount, filesystem="tmpfs"),
+                valid + valid,
+                valid + self.mountinfo(mount / "child", root="/hidden"),
+            )
+            for mountinfo in cases:
+                with self.subTest(mountinfo=mountinfo):
+                    evidence["mountinfo_text"] = mountinfo
+                    result = probe.cgroup_memory("0::/", mount, **evidence)
+                    self.assertFalse(result["accounting_complete"])
+                    self.assertIsNone(probe.effective_available({"MemAvailable": 500}, result))
+
+    def test_mountinfo_path_escapes_are_decoded(self):
+        with TemporaryDirectory(prefix="cpu probe ") as directory:
+            mount = Path(directory)
+            result = probe.cgroup_memory("0::/", mount, **self.hierarchy(mount))
+            self.assertTrue(result["accounting_complete"])
+
+    def test_inaccessible_root_is_not_treated_as_expected_absence(self):
+        with TemporaryDirectory() as directory:
+            mount = Path(directory)
+            evidence = self.hierarchy(mount)
+            original_read = Path.read_text
+            for denied in ("memory.max", "memory.current", "cgroup.controllers"):
+                def read(path, *args, **kwargs):
+                    if path == mount / denied:
+                        raise PermissionError("denied")
+                    return original_read(path, *args, **kwargs)
+                with self.subTest(denied=denied), patch.object(
+                    Path, "read_text", autospec=True, side_effect=read
+                ):
+                    result = probe.cgroup_memory("0::/", mount, **evidence)
+                self.assertFalse(result["accounting_complete"])
+                self.assertIsNone(probe.effective_available({"MemAvailable": 500}, result))
+
+    def test_unexpected_root_memory_files_remain_unknown(self):
+        with TemporaryDirectory() as directory:
+            mount = Path(directory)
+            evidence = self.hierarchy(mount)
+            for filename, value in (("memory.max", "max"), ("memory.current", "0")):
+                (mount / filename).write_text(value)
+            result = probe.cgroup_memory("0::/", mount, **evidence)
+            self.assertTrue(result["hierarchy_root"]["verified"])
+            self.assertFalse(result["accounting_complete"])
+            self.assertIsNone(probe.effective_available({"MemAvailable": 500}, result))
+
+    def test_namespace_read_failure_is_unknown(self):
+        with patch.object(probe.os, "readlink", side_effect=PermissionError("denied")):
+            self.assertIsNone(probe.read_namespace(Path("/proc/self/ns/cgroup")))
 
     def test_missing_or_unsafe_cgroup_is_unknown(self):
         with TemporaryDirectory() as directory:
-            for value in (None, "1:memory:/", "0::/missing", "0::/../outside"):
-                result = probe.cgroup_memory(value, Path(directory))
+            mount = Path(directory)
+            evidence = self.hierarchy(mount)
+            for value in (None, "1:memory:/", "0::/missing", "0::/../outside",
+                          "0::/\n0::/duplicate"):
+                result = probe.cgroup_memory(value, mount, **evidence)
                 self.assertFalse(result["accounting_complete"])
                 self.assertIsNone(probe.effective_available({"MemAvailable": 500}, result))
 

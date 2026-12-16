@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import platform
+import re
 import shutil
 import sys
 from datetime import datetime, timezone
@@ -23,6 +24,12 @@ CANDIDATE_PATH = (
 CANDIDATE_SHA256 = "c2cf1f40ce460c639d096e7ae47a443380287004ef91249b95dd9d05c47109fa"
 MODEL_ID = "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
 REVISION = "23d5cfcfa6df559b92b1d4be81c7d980055f829e"
+
+# Linux reserves PROC_CGROUP_INIT_INO for the initial cgroup namespace.
+# https://github.com/torvalds/linux/blob/v6.8/include/linux/proc_ns.h
+# An unrecognized identifier remains unknown; comparing only with PID 1 could
+# mistake a container's shared namespace for the host's initial namespace.
+INITIAL_CGROUP_NAMESPACE = "cgroup:[4026531835]"
 
 
 def inventory(raw: bytes) -> dict:
@@ -63,9 +70,79 @@ def memory_info(text: str) -> dict:
     )}
 
 
-def cgroup_memory(proc_text: str | None, mount: Path) -> dict:
-    """Read v2 process and ancestor caps; unsupported or unreadable means unknown."""
-    result = {"version": None, "observations": [], "accounting_complete": False}
+def read_namespace(path: Path) -> str | None:
+    try:
+        return os.readlink(path)
+    except OSError:
+        return None
+
+
+def read_memory_file(path: Path) -> tuple[str | None, str]:
+    """Keep expected absence distinct from permission, decoding and I/O errors."""
+    try:
+        return path.read_text(encoding="utf-8"), "present"
+    except FileNotFoundError:
+        return None, "absent"
+    except (OSError, UnicodeError):
+        return None, "unreadable"
+
+
+def hierarchy_root_evidence(
+    mount: Path, mountinfo_text: str | None, cgroup_namespace: str | None
+) -> dict:
+    """Prove the visible mount reaches the initial, unvirtualized v2 root.
+
+    A namespace can report both its membership and mount root as "/":
+    https://docs.kernel.org/admin-guide/cgroup-v2.html#namespace
+    """
+    def unescape(value: str) -> str:
+        return re.sub(r"\\(040|011|012|134)",
+                      lambda match: chr(int(match.group(1), 8)), value)
+
+    matches, nested_mounts = [], []
+    for line in (mountinfo_text or "").splitlines():
+        left, separator, right = line.partition(" - ")
+        fields, filesystem = left.split(), right.split()
+        if not separator or len(fields) < 6 or len(filesystem) < 3:
+            continue
+        mountpoint = unescape(fields[4])
+        if mountpoint == str(mount):
+            matches.append({"root": unescape(fields[3]), "filesystem": filesystem[0]})
+        elif mountpoint.startswith(str(mount) + "/"):
+            nested_mounts.append(mountpoint)
+    entry = matches[0] if len(matches) == 1 else {}
+    controllers = read_text(mount / "cgroup.controllers")
+    verified = (
+        mount.is_absolute()
+        and cgroup_namespace == INITIAL_CGROUP_NAMESPACE
+        and len(matches) == 1
+        and entry.get("filesystem") == "cgroup2"
+        and entry.get("root") == "/"
+        and not nested_mounts
+        and controllers is not None
+    )
+    return {
+        "verified": verified,
+        "namespace": cgroup_namespace,
+        "initial_namespace_verified": cgroup_namespace == INITIAL_CGROUP_NAMESPACE,
+        "mountinfo_readable": mountinfo_text is not None,
+        "matching_mount_count": len(matches),
+        "mount_root": entry.get("root"),
+        "filesystem": entry.get("filesystem"),
+        "nested_mounts": nested_mounts,
+        "controllers_raw": controllers,
+        "controllers_readable": controllers is not None,
+    }
+
+
+def cgroup_memory(
+    proc_text: str | None, mount: Path, *,
+    mountinfo_text: str | None = None, cgroup_namespace: str | None = None
+) -> dict:
+    """Read every visible cap only after establishing the true hierarchy root."""
+    evidence = hierarchy_root_evidence(mount, mountinfo_text, cgroup_namespace)
+    result = {"version": None, "observations": [], "accounting_complete": False,
+              "hierarchy_root": evidence}
     paths = [line[3:] for line in (proc_text or "").splitlines()
              if line.startswith("0::")]
     if len(paths) != 1:
@@ -74,21 +151,31 @@ def cgroup_memory(proc_text: str | None, mount: Path) -> dict:
     if not relative.is_absolute() or ".." in relative.parts or len(relative.parts) > 33:
         return result
     result["version"] = 2
+    if not evidence["verified"]:
+        return result
     node = mount.joinpath(*relative.parts[1:])
     complete = True
     while True:
-        limit_text = read_text(node / "memory.max")
-        current_text = read_text(node / "memory.current")
+        limit_text, limit_status = read_memory_file(node / "memory.max")
+        current_text, current_status = read_memory_file(node / "memory.current")
         limit, current = (limit_text or "").strip(), (current_text or "").strip()
-        known = (limit == "max" or limit.isdigit()) and current.isdigit()
+        is_root = node == mount
+        if is_root:
+            # The true root has no memory.max or memory.current, by design:
+            # https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-interface-files
+            known = limit_status == current_status == "absent"
+        else:
+            known = (limit == "max" or limit.isdigit()) and current.isdigit()
         result["observations"].append({
             "path": str(node), "limit_raw": limit_text, "current_raw": current_text,
+            "limit_status": limit_status, "current_status": current_status,
             "limit_bytes": int(limit) if limit.isdigit() else None,
             "current_bytes": int(current) if current.isdigit() else None,
-            "unbounded": limit == "max", "known": known,
+            "hierarchy_root": is_root,
+            "unbounded": (is_root and known) or limit == "max", "known": known,
         })
         complete = complete and known
-        if node == mount:
+        if is_root:
             break
         node = node.parent
     result["accounting_complete"] = complete
@@ -133,7 +220,11 @@ def build_report(event: object, environment: dict[str, str], candidate: bytes) -
     if not temp or not Path(temp).is_absolute():
         raise ValueError("absolute RUNNER_TEMP is required")
     memory = memory_info(read_text(Path("/proc/meminfo")) or "")
-    cgroup = cgroup_memory(read_text(Path("/proc/self/cgroup")), Path("/sys/fs/cgroup"))
+    cgroup = cgroup_memory(
+        read_text(Path("/proc/self/cgroup")), Path("/sys/fs/cgroup"),
+        mountinfo_text=read_text(Path("/proc/self/mountinfo")),
+        cgroup_namespace=read_namespace(Path("/proc/self/ns/cgroup")),
+    )
     available = effective_available(memory, cgroup)
     disk = disk_info(Path(temp))
     fields = {}
