@@ -10,10 +10,7 @@ continues to apply.
 ## Current gate
 
 `training/decision_models/nemotron_cpu_canary.json` has
-`full_checkpoint_execution_enabled: false`. The successful public tiny-model
-receipt, corrected resource receipt and complete runtime wheel lock have not
-yet been frozen into this condition. The draft does not claim those tests
-passed, that the full model fits, or that trained weights have been downloaded.
+`full_checkpoint_execution_enabled: false`. The corrected public resource receipt is frozen from [run 49922492259](https://github.com/edithatogo/models_lang/actions/runs/49922492259), after 17 probe tests passed. It records 15,838,965,760 effective available memory bytes and 91,099,389,952 free disk bytes, with complete cgroup accounting. The successful public tiny-model receipt and complete runtime wheel lock remain pending. Resource headroom alone does not establish that the full model fits, and no trained-weight download is claimed.
 
 The ordinary public workflow runs stdlib guards and prints an offline plan.
 The native job is excluded from opened, synchronize, reopened and push events.

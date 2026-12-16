@@ -83,6 +83,16 @@ class CPUSupervisorTests(unittest.TestCase):
                 canary.condition_and_proofs(require_execution=True)
         proofs.assert_not_called()
 
+    def test_frozen_resource_proof_keeps_raw_observations_and_no_inference_claim(self):
+        value, sha = canary.read_bound_proof(self.condition["required_proofs"]["resources"])
+        self.assertEqual(sha, self.condition["required_proofs"]["resources"]["sha256"])
+        self.assertNotIn("status", value)
+        self.assertNotIn("source_revision", value)
+        self.assertFalse(value["native_execution_admitted"])
+        self.assertEqual(value["native_inference_attempts"], 0)
+        self.assertEqual(value["model_weight_downloads"], 0)
+        self.assertFalse(canary.validate_capacity(value, self.condition)["cuda_available"])
+
     def test_missing_or_changed_public_proof_is_not_accepted(self):
         with self.assertRaisesRegex(ValueError, "not been frozen"):
             canary.read_bound_proof(None, self.root)

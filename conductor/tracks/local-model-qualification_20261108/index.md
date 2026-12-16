@@ -223,3 +223,8 @@ independent review are prerequisites to enabling the condition. Trained-weight
 downloads and inference remain held. A future canary does not close independent
 task comparison or consumer qualification. The [draft PR #27](https://github.com/edithatogo/models_lang/pull/27)
 is the review and hosted-test record; no local execution result is claimed.
+
+The corrected resource receipt from [public run 49922492259](https://github.com/edithatogo/models_lang/actions/runs/49922492259)
+is now frozen unchanged in this condition. Its 17 probe tests passed and cgroup
+accounting is complete. Tiny software execution and its full observed wheel
+lock remain pending; the full-checkpoint switch remains disabled.

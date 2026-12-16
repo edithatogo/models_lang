@@ -9,7 +9,10 @@
   "resource_source_head": "1ef3306e1e43454ef200a22bae14a103863c3b08",
   "required_proofs": {
     "native_tiny": null,
-    "resources": null,
+    "resources": {
+      "path": "conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/public-cpu-resource-preflight.json",
+      "sha256": "8d0a0d365b2eee4fbe8c2046f96848db606781be3252198569667eef0d386045"
+    },
     "runtime_lock": null
   },
   "trained_tensor_count": 309,
