@@ -88,6 +88,13 @@ def main():
             if code:
                 raise RuntimeError("Pinned wheel installation failed with exit " + str(code))
             process = None
+            stage = "dependency_consistency_check"
+            process = subprocess.Popen([sys.executable, "-m", "pip", "check"], cwd=root,
+                stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
+            code = process.wait(timeout=min(90, remaining()))
+            if code:
+                raise RuntimeError("Installed dependency consistency check failed with exit " + str(code))
+            process = None
             stage = "native_canary"
             process = subprocess.Popen([sys.executable, str(root / "native_job.py")], cwd=root,
                 stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)

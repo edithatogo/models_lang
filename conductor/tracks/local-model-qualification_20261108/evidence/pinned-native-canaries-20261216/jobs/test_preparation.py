@@ -93,7 +93,7 @@ class PreparationTests(unittest.TestCase):
                 self.assertFalse(payload["forwardHfToken"])
                 self.assertEqual(payload["flavor"], "a100-large")
                 self.assertFalse({"ports", "volumes", "secrets", "script", "dependencies"} & payload.keys())
-                for term in ["INTERNAL_SECONDS = 1680", "--require-hashes", "--no-deps"]:
+                for term in ["INTERNAL_SECONDS = 1680", "--require-hashes", "--no-deps", '"-m", "pip", "check"']:
                     self.assertIn(term, payload["command"][2])
 
     def test_deployed_source_locks_and_protocol_preserved(self):

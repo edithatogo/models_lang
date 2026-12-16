@@ -15,5 +15,13 @@
   "limitations": [
     "No A100 image startup, installation or GPU execution test.",
     "No paid job launched."
-  ]
+  ],
+  "final_confirmation": {
+    "command": "python3 -m unittest discover -s jobs -p 'test_preparation.py' -v",
+    "tests": 9,
+    "exit_code": 0,
+    "elapsed_seconds": 0.054,
+    "observed_tool_chunk": "cd9290",
+    "change_since_saved_output": "Added bounded pip check before model download and assertion in generated-payload test."
+  }
 }
