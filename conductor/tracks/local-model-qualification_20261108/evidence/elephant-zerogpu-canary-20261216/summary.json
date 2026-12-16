@@ -1,0 +1,318 @@
+{
+  "protocol_id": "elephant-zerogpu-functional-canary-20261216-v1",
+  "protocol_sha256": "fbec1c5a10fd7db208c40b907c31659cbdd21aa5f3a5cd52d3b1c938017577d6",
+  "calls_attempted": 4,
+  "calls_succeeded": 4,
+  "maximum_calls_reached": true,
+  "quota_or_authorization_wall": null,
+  "paid_fallback_used": false,
+  "new_spaces_created": 0,
+  "source": {
+    "space": "hf://spaces/hugging-apps/elephant-1",
+    "url": "https://huggingface.co/spaces/hugging-apps/elephant-1",
+    "observed_space_source_revision": "a3e3a05f626e3bc2652a68c338ff8e1a40e18c68",
+    "source_url": "https://huggingface.co/spaces/hugging-apps/elephant-1/blob/a3e3a05f626e3bc2652a68c338ff8e1a40e18c68/app.py",
+    "advertised_tool": "elephant_1_decide",
+    "advertised_hardware": "zero-a10g",
+    "advertised_stage": "RUNNING",
+    "model_id": "baselabs/elephant-1",
+    "model_download_revision": "unpinned main",
+    "reference_checkpoint_revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+    "executed_checkpoint_revision": null,
+    "model_revision_attested": false,
+    "qev_fork_mode_in_source": "batched",
+    "gpu_duration_seconds_in_source": 10
+  },
+  "analyzed_calls": [
+    {
+      "call_id": "call-01",
+      "case_id": "synthetic_outage",
+      "repetition": 1,
+      "started_at_utc": "2026-12-16T12:02:45.380Z",
+      "ended_at_utc": "2026-12-16T12:03:08.268Z",
+      "end_to_end_seconds": 22.888,
+      "reported_inference_ms": 1525,
+      "tool_error": false,
+      "text_truncated": false,
+      "native_response": {
+        "model": "",
+        "answers": {
+          "q1": {
+            "type": "choice",
+            "choice": "service_operations",
+            "probabilities": {
+              "billing": 0.000189,
+              "service_operations": 0.999658,
+              "other_or_insufficient_information": 0.000153
+            },
+            "confidence": 0.999487
+          },
+          "q2": {
+            "type": "noul",
+            "noul": 0.999552
+          },
+          "q3": {
+            "type": "score",
+            "score": 1.999926,
+            "legend": {
+              "0": "No service interruption",
+              "1": "Some users cannot use the service",
+              "2": "All users cannot use the service"
+            },
+            "probabilities": {
+              "0": 0.000004,
+              "1": 0.000066,
+              "2": 0.99993
+            },
+            "confidence": 0.999888
+          }
+        },
+        "usage": {
+          "input_tokens": 273,
+          "output_tokens": 3
+        }
+      },
+      "structural_checks": {
+        "question_ids": true,
+        "choice_keys": true,
+        "choice_probability_distribution": true,
+        "choice_argmax": true,
+        "native_noul": true,
+        "ordinal_levels": true,
+        "score_probability_distribution": true,
+        "score_expected_index": true
+      },
+      "all_structural_checks_pass": true,
+      "exception": null
+    },
+    {
+      "call_id": "call-02",
+      "case_id": "synthetic_invoice",
+      "repetition": 1,
+      "started_at_utc": "2026-12-16T12:05:48.181Z",
+      "ended_at_utc": "2026-12-16T12:05:54.261Z",
+      "end_to_end_seconds": 6.08,
+      "reported_inference_ms": 2699,
+      "tool_error": false,
+      "text_truncated": false,
+      "native_response": {
+        "model": "",
+        "answers": {
+          "q1": {
+            "type": "choice",
+            "choice": "billing",
+            "probabilities": {
+              "billing": 0.985339,
+              "service_operations": 0.005343,
+              "other_or_insufficient_information": 0.009317
+            },
+            "confidence": 0.978009
+          },
+          "q2": {
+            "type": "noul",
+            "noul": 0.001831
+          },
+          "q3": {
+            "type": "score",
+            "score": 0.010094,
+            "legend": {
+              "0": "No service interruption",
+              "1": "Some users cannot use the service",
+              "2": "All users cannot use the service"
+            },
+            "probabilities": {
+              "0": 0.992851,
+              "1": 0.004205,
+              "2": 0.002945
+            },
+            "confidence": 0.984859
+          }
+        },
+        "usage": {
+          "input_tokens": 281,
+          "output_tokens": 3
+        }
+      },
+      "structural_checks": {
+        "question_ids": true,
+        "choice_keys": true,
+        "choice_probability_distribution": true,
+        "choice_argmax": true,
+        "native_noul": true,
+        "ordinal_levels": true,
+        "score_probability_distribution": true,
+        "score_expected_index": true
+      },
+      "all_structural_checks_pass": true,
+      "exception": null
+    },
+    {
+      "call_id": "call-03",
+      "case_id": "synthetic_outage",
+      "repetition": 2,
+      "started_at_utc": "2026-12-16T12:06:07.827Z",
+      "ended_at_utc": "2026-12-16T12:06:14.693Z",
+      "end_to_end_seconds": 6.866,
+      "reported_inference_ms": 785,
+      "tool_error": false,
+      "text_truncated": false,
+      "native_response": {
+        "model": "",
+        "answers": {
+          "q1": {
+            "type": "choice",
+            "choice": "service_operations",
+            "probabilities": {
+              "billing": 0.000189,
+              "service_operations": 0.999658,
+              "other_or_insufficient_information": 0.000153
+            },
+            "confidence": 0.999487
+          },
+          "q2": {
+            "type": "noul",
+            "noul": 0.999552
+          },
+          "q3": {
+            "type": "score",
+            "score": 1.999926,
+            "legend": {
+              "0": "No service interruption",
+              "1": "Some users cannot use the service",
+              "2": "All users cannot use the service"
+            },
+            "probabilities": {
+              "0": 0.000004,
+              "1": 0.000066,
+              "2": 0.99993
+            },
+            "confidence": 0.999888
+          }
+        },
+        "usage": {
+          "input_tokens": 273,
+          "output_tokens": 3
+        }
+      },
+      "structural_checks": {
+        "question_ids": true,
+        "choice_keys": true,
+        "choice_probability_distribution": true,
+        "choice_argmax": true,
+        "native_noul": true,
+        "ordinal_levels": true,
+        "score_probability_distribution": true,
+        "score_expected_index": true
+      },
+      "all_structural_checks_pass": true,
+      "exception": null
+    },
+    {
+      "call_id": "call-04",
+      "case_id": "synthetic_invoice",
+      "repetition": 2,
+      "started_at_utc": "2026-12-16T12:06:25.912Z",
+      "ended_at_utc": "2026-12-16T12:06:32.689Z",
+      "end_to_end_seconds": 6.777,
+      "reported_inference_ms": 888,
+      "tool_error": false,
+      "text_truncated": false,
+      "native_response": {
+        "model": "",
+        "answers": {
+          "q1": {
+            "type": "choice",
+            "choice": "billing",
+            "probabilities": {
+              "billing": 0.985339,
+              "service_operations": 0.005343,
+              "other_or_insufficient_information": 0.009317
+            },
+            "confidence": 0.978009
+          },
+          "q2": {
+            "type": "noul",
+            "noul": 0.001831
+          },
+          "q3": {
+            "type": "score",
+            "score": 0.010094,
+            "legend": {
+              "0": "No service interruption",
+              "1": "Some users cannot use the service",
+              "2": "All users cannot use the service"
+            },
+            "probabilities": {
+              "0": 0.992851,
+              "1": 0.004205,
+              "2": 0.002945
+            },
+            "confidence": 0.984859
+          }
+        },
+        "usage": {
+          "input_tokens": 281,
+          "output_tokens": 3
+        }
+      },
+      "structural_checks": {
+        "question_ids": true,
+        "choice_keys": true,
+        "choice_probability_distribution": true,
+        "choice_argmax": true,
+        "native_noul": true,
+        "ordinal_levels": true,
+        "score_probability_distribution": true,
+        "score_expected_index": true
+      },
+      "all_structural_checks_pass": true,
+      "exception": null
+    }
+  ],
+  "repeat_checks": [
+    {
+      "case_id": "synthetic_outage",
+      "answers_identical": true,
+      "usage_identical": true
+    },
+    {
+      "case_id": "synthetic_invoice",
+      "answers_identical": true,
+      "usage_identical": true
+    }
+  ],
+  "material_observations": [
+    "Every raw response reports an empty model field; checkpoint provenance is not attested.",
+    "Every raw response reports output_tokens=3; preserve this native runtime counter without relabeling it as generated prose.",
+    "Choice confidence differs from selected-option probability.",
+    "Both repeated answer dictionaries are exactly equal at the provider's returned precision."
+  ],
+  "qualification_claim": false,
+  "storage": {
+    "requested_directory": "/tmp/decision-model-execution-a733/evidence",
+    "protocol_written_before_inference": true,
+    "call_receipts_written": false,
+    "recovery_attempt": "Failed because workspace went offline; all complete records remain in tool/session state.",
+    "problem": "/tmp reached zero free bytes after call 1; both requested-path writing and workspace rescue failed, then the executor went offline.",
+    "remote_recovery": {
+      "kind": "github_evidence_branch",
+      "repository": "edithatogo/models_lang",
+      "branch": "evidence/elephant-zerogpu-canary-20261216",
+      "source": "Complete in-session tool records, preserved without repeating inference.",
+      "recovered_protocol_sha256_verified": true,
+      "local_receipt_files_complete": false
+    }
+  },
+  "validation_context": {
+    "runtime": "functions.exec JavaScript isolate",
+    "python_or_repository_tests_run": false,
+    "reason": "Local executor offline after shared temporary volume filled.",
+    "checks": [
+      "Frozen protocol text reproduces pre-inference SHA-256.",
+      "All four recorded argument objects exactly match frozen cases and schedule.",
+      "JSON records serialize and parse.",
+      "All native probability, choice, noul and ordinal score checks passed.",
+      "Repeated answer dictionaries and usage match at returned precision."
+    ]
+  }
+}

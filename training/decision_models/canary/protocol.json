@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "protocol_id": "native-functional-canary-v1",
+  "frozen_on": "2026-12-16",
+  "data_class": "synthetic",
+  "purpose": "Native interface, complete probability and order-sensitivity diagnostics; not held-out model quality.",
+  "candidates": {
+    "baselabs/mammoth-1": "858aab610d4d124315ebf72d2f36c5e7341f758f",
+    "baselabs/elephant-1": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+    "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16": "23d5cfcfa6df559b92b1d4be81c7d980055f829e"
+  },
+  "fixture": "fixtures.json",
+  "decision_types": [
+    "choice",
+    "noul",
+    "score"
+  ],
+  "conditions": [
+    "original_order",
+    "reversed_choice_order"
+  ],
+  "expected_requests_per_candidate": 4,
+  "max_elapsed_seconds": 300,
+  "max_complete_input_tokens": 4096,
+  "attention_layout": "state_sees_own_question",
+  "scoring": "Retain every call including missing and malformed responses; report primitive validity and option-order consistency. Do not infer calibration or qualification from two synthetic cases.",
+  "promotion": "unqualified",
+  "paid_resources_authorized": false
+}

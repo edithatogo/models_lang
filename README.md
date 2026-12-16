@@ -8,6 +8,8 @@ The [Conductor qualification programme](conductor/tracks/local-model-qualificati
 
 The [decision trial queue](catalog/decision-trials.json) includes Base Labs Mammoth 27B and Elephant 9B, plus NVIDIA Nemotron 3.5 Decision 8B BF16. Run `python3 training/decision_models/plan_trials.py` to resolve the pinned models, baselines and consumer task owners without downloads or inference. See the [trial plan](conductor/tracks/local-model-qualification_20261108/decision-trials-20261216.md) for native protocols and qualification steps.
 
+The [native trial package](docs/native-decision-trials.md) supplies typed response validation, order-preserving request bundles, explicit replay and a bounded loopback recorder. Its prospective synthetic canary is separate from consumer benchmarks. Offline CI and replay do not establish model quality.
+
 ## Current Track
 
 The active work is the Intel/OpenVINO LoRA optimization pipeline under `training/fine-tuning`.

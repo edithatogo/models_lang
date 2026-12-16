@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "data_class": "synthetic",
+  "cases": [
+    {
+      "case_id": "duplicate-invoice",
+      "state": "Synthetic ticket: I received a duplicate invoice. Service is working, no service interruption or data loss. Please correct the invoice. This is not urgent.",
+      "expected": {
+        "route": "billing",
+        "urgent": false,
+        "impact": 0
+      }
+    },
+    {
+      "case_id": "service-outage",
+      "state": "Synthetic ticket: The product is completely unavailable to all users. We cannot perform any work. This is an urgent service outage, unrelated to billing.",
+      "expected": {
+        "route": "technical",
+        "urgent": true,
+        "impact": 2
+      }
+    }
+  ],
+  "questions": {
+    "route": {
+      "type": "choice",
+      "instructions": "Route this support ticket using only the supplied information.",
+      "criteria": {
+        "billing": "Invoice, payment or account charge",
+        "technical": "Service fault or product outage",
+        "abstain": "Insufficient information to choose a queue"
+      }
+    },
+    "urgent": {
+      "type": "noul",
+      "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+    },
+    "impact": {
+      "type": "score",
+      "instructions": "Rate the operational impact described by the ticket.",
+      "criteria": [
+        "No service interruption",
+        "Partial service interruption",
+        "Complete service interruption"
+      ]
+    }
+  }
+}

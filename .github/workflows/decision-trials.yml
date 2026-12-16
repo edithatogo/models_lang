@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'catalog/**'
+      - 'src/models_lang_decisions/**'
+      - 'tests/test_native_decisions.py'
+      - 'pyproject.toml'
       - 'training/decision_models/**'
       - 'training/tests/test_decision_trial_plan.py'
       - '.github/workflows/decision-trials.yml'
@@ -11,6 +14,9 @@ on:
     branches: [main]
     paths:
       - 'catalog/**'
+      - 'src/models_lang_decisions/**'
+      - 'tests/test_native_decisions.py'
+      - 'pyproject.toml'
       - 'training/decision_models/**'
       - 'training/tests/test_decision_trial_plan.py'
       - '.github/workflows/decision-trials.yml'
@@ -22,7 +28,7 @@ permissions:
 jobs:
   offline-plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,3 +37,17 @@ jobs:
         run: |
           python3 -m unittest training.tests.test_decision_trial_plan -v
           python3 training/decision_models/plan_trials.py > "$RUNNER_TEMP/decision-trial-plan.json"
+      - name: Validate native contracts and recorder offline
+        env:
+          PYTHONPATH: src
+        run: |
+          python3 -m unittest discover -s tests -p 'test_native_decisions.py' -v
+          python3 training/decision_models/freeze_canary.py --model baselabs/elephant-1 --output "$RUNNER_TEMP/elephant-bundle.json"
+          python3 -m models_lang_decisions.runner --bundle "$RUNNER_TEMP/elephant-bundle.json" --output "$RUNNER_TEMP/elephant-preflight.json"
+      - name: Verify installable typed package
+        run: |
+          python3 -m venv "$RUNNER_TEMP/native-contract-venv"
+          "$RUNNER_TEMP/native-contract-venv/bin/python" -m pip install . mypy==1.19.1
+          "$RUNNER_TEMP/native-contract-venv/bin/python" -m mypy --strict src/models_lang_decisions
+          "$RUNNER_TEMP/native-contract-venv/bin/native-decision-trial" --help
+          "$RUNNER_TEMP/native-contract-venv/bin/python" -c 'from importlib.resources import files; assert files("models_lang_decisions").joinpath("py.typed").is_file()'

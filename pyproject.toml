@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "models-lang-decisions"
+version = "0.1.0"
+description = "Typed native decision trial contracts and bounded recording"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+native-decision-trial = "models_lang_decisions.runner:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+models_lang_decisions = ["py.typed"]
