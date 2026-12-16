@@ -45,7 +45,9 @@ class CPUAdmissionTests(unittest.TestCase):
             "memory_budget": {"resident_limit_bytes": 6 * GIB,
                               "runtime_reserve_bytes": 2 * GIB,
                               "static_cpu_tensor_bytes": 2_147_491_840,
-                              "largest_disk_block_bytes": 436_224_000},
+                              "largest_disk_block_bytes": 436_224_000,
+                              "largest_shard_bytes": 4_999_819_336,
+                              "loader_resident_limit_bytes": 9_294_794_824},
             "runtime_ready": False,
         }
 
@@ -92,6 +94,7 @@ class CPUAdmissionTests(unittest.TestCase):
             {"effective_available_memory_bytes": None},
             {"effective_available_memory_bytes": True},
             {"effective_available_memory_bytes": 8 * GIB - 1},
+            {"effective_available_memory_bytes": 9 * GIB},
             {"disk_free_bytes": 49_999_999_999}, {"architecture": "aarch64"},
         ]:
             value = self.ready()
@@ -128,7 +131,7 @@ class CPUAdmissionTests(unittest.TestCase):
     def test_resident_plan_leaves_explicit_runtime_reserve(self):
         value = self.ready()
         value["memory_budget"]["static_cpu_tensor_bytes"] = 6 * GIB
-        with self.assertRaisesRegex(ContractError, "cpu_tensor_budget"):
+        with self.assertRaisesRegex(ContractError, "cpu_all_blocks_disk_map"):
             validate_cpu_ready(self.bundle, value)
 
     def test_loaded_identity_cannot_be_echo_or_partial_tensor_proof(self):

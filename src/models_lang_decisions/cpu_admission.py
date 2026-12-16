@@ -73,7 +73,12 @@ def validate_cpu_preparation(
     resident = _integer(budget.get("static_cpu_tensor_bytes"), "cpu_static_tensor_bytes")
     active = _integer(budget.get("largest_disk_block_bytes"), "cpu_active_block_bytes")
     require(limit == 6 * GIB and reserve == 2 * GIB, "cpu_reviewed_memory_budget")
-    require(resident > 0 and active > 0 and resident + active + reserve <= limit, "cpu_tensor_budget")
+    require(resident == 2_147_491_840 and active == 436_224_000, "cpu_all_blocks_disk_map")
+    require(resident + active + reserve <= limit, "cpu_tensor_budget")
+    shard = _integer(budget.get("largest_shard_bytes"), "cpu_largest_shard")
+    loader = _integer(budget.get("loader_resident_limit_bytes"), "cpu_loader_limit")
+    require(shard == 4_999_819_336 and loader == shard + resident + reserve, "cpu_loader_budget")
+    require(_integer(hardware.get("effective_available_memory_bytes"), "cpu_memory_unknown") >= loader + 2 * GIB, "cpu_loader_headroom")
     return result
 
 

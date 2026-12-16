@@ -30,7 +30,7 @@
   },
   "cpu_resident_limit_bytes": 6442450944,
   "runtime_reserve_bytes": 2147483648,
-  "minimum_effective_available_memory_bytes": 8589934592,
+  "minimum_effective_available_memory_bytes": 11442278472,
   "minimum_disk_free_bytes": 50000000000,
   "maximum_native_requests": 4,
   "maximum_native_forward_attempts": 12,
@@ -45,5 +45,8 @@
   "maximum_spend_usd": 0,
   "paid_fallback": false,
   "qualification_status": "unqualified",
-  "publisher_response_preservation": "unchanged nested publisher_response, serving identity derived only from verified loaded assets"
+  "publisher_response_preservation": "unchanged nested publisher_response, serving identity derived only from verified loaded assets",
+  "largest_shard_bytes": 4999819336,
+  "loader_resident_limit_bytes": 9294794824,
+  "memory_semantics": "6GiB steady inference RSS bound; separate derived largest-shard+CPU-weights+2GiB loader bound; require another2GiB fresh available-memory margin."
 }
