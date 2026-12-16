@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "source_commit": "3587b7969a42d24897cfe7ed3c4f0dfda0fdcef4",
+  "experiment_id": "pinned-native-a100-comparison-20261216-v1",
+  "authorization_status": "not_approved",
+  "jobs_launched": 0,
+  "payloads": [
+    {
+      "path": "jobs/elephant/hf-job-payload.json",
+      "sha256": "51a959bfc29fa8a70e258c4c3a56684ff49023172ad9438fba126752326fa926",
+      "bytes": 12568
+    },
+    {
+      "path": "jobs/mammoth/hf-job-payload.json",
+      "sha256": "cb1b6216c35533c5991acb81b3e38b7e49cf5809518589b68729183cb7148256",
+      "bytes": 12564
+    },
+    {
+      "path": "jobs/nemotron/hf-job-payload.json",
+      "sha256": "8a3b13c5d5e92135d05a05f81b86b92b0ec6f9e867f365229ebf9f011a77c998",
+      "bytes": 10445
+    }
+  ],
+  "external_timeout_seconds_per_job": 1800,
+  "internal_bootstrap_seconds": 1680,
+  "pip_install_timeout_seconds": 600,
+  "pip_check_timeout_seconds": 90,
+  "new_native_requests_per_model": 4,
+  "models": 3,
+  "proposed_total_compute_cap_usd": 5,
+  "credentials_forwarded": false,
+  "inference_retry": false,
+  "supersedes_source_commit": "bc70293f1cfbd37760afc1f6dafdf517a438f8cc",
+  "superseded_payloads_not_for_execution": true
+}
