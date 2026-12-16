@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-16",
   "source": "Hugging Face model repository metadata, verified during repository planning",
   "qualification_state": "discovery_only",
   "notes": [
@@ -9,7 +9,8 @@
     "All models start unqualified for clinical or medicolegal decision-making.",
     "Bison 31B added 2026-12-05 from https://huggingface.co/baselabs/bison-1; MIT modifications and Apache-2.0 base conditions require both licence texts to be reviewed. Other entries retain historical discovery evidence, not a full recertification.",
     "Bison: licence_tag preserves the publisher's other tag; licence_expression explicitly requires both licences. The observed commit is pinned for discovery only; licence_review_completed and model_qualified remain false. Never interpret null historical revisions as an executable floating ref.",
-    "Liquid d1-2B architecture tags are representation-specific: lfm3_vl for the Transformers checkpoint and lfm3 for the publisher GGUF text backbone. Group both under the same d1-2B lineage for comparisons; do not infer multimodal parity from the text-only GGUF. Separate projection assets and native readout qualification apply."
+    "Liquid d1-2B architecture tags are representation-specific: lfm3_vl for the Transformers checkpoint and lfm3 for the publisher GGUF text backbone. Group both under the same d1-2B lineage for comparisons; do not infer multimodal parity from the text-only GGUF. Separate projection assets and native readout qualification apply.",
+    "Mammoth 27B, Elephant 9B and Nemotron 3.5 Decision 8B BF16 enrolled on 2026-12-16 with publisher revision pins and native decision contracts. Enrollment queues evaluation; it does not qualify the runtime or model. Existing historical candidates were not reverified."
   ],
   "models": [
     {
@@ -179,6 +180,155 @@
       "licence_sources": [
         "https://huggingface.co/LiquidAI/d1-2B-GGUF/blob/4a181094d1b6addfaa3a0956f78e7ab2aa406a0c/LICENSE"
       ]
+    },
+    {
+      "hf_model_id": "baselabs/mammoth-1",
+      "architecture": "qwen3_5",
+      "candidate_role": "typed_decision",
+      "licence_tag": "other",
+      "revision": "858aab610d4d124315ebf72d2f36c5e7341f758f",
+      "model_qualified": false,
+      "device_runtime_qualification": [],
+      "licence_review_completed": false,
+      "licence_expression": "MIT AND Apache-2.0",
+      "licence_sources": [
+        "https://huggingface.co/baselabs/mammoth-1/blob/858aab610d4d124315ebf72d2f36c5e7341f758f/LICENSE",
+        "https://huggingface.co/baselabs/mammoth-1/blob/858aab610d4d124315ebf72d2f36c5e7341f758f/NOTICE"
+      ],
+      "source_verified_on": "2026-12-16",
+      "model_card": "https://huggingface.co/baselabs/mammoth-1/blob/858aab610d4d124315ebf72d2f36c5e7341f758f/README.md",
+      "parameter_count": 27356728560,
+      "precision": "bf16",
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "decision_types": [
+        "choice",
+        "noul",
+        "score"
+      ],
+      "max_input_tokens": 16384,
+      "output_contract": "systemone-decisions",
+      "runtime_requirements": {
+        "name": "OneJev qev with checkpoint-specific serve.patch",
+        "onejev_revision": "81ce62f1597c91e46767d4d02d6ac2e18534fe94",
+        "image": "pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel",
+        "transformers_version": "5.19.0",
+        "accelerator": "CUDA",
+        "stored_weight_bytes": 54713608144,
+        "weight_memory_excludes_runtime_overhead": true,
+        "readout": "slot_lm",
+        "attention_layout": "block_bidirectional",
+        "endpoint_path": "/v1/systemone",
+        "hosted_endpoint": "https://inference.baseten.co/v1/systemone",
+        "hosted_model": "decision-models/baseten-mammoth-27b-latest",
+        "hosted_auth_scheme": "Api-Key",
+        "hosted_alias_is_mutable": true,
+        "hosted_alias_does_not_prove_local_revision": true
+      },
+      "trial_queue": "catalog/decision-trials.json",
+      "trial_status": "queued_for_qualification",
+      "correctness_calibration": "unmeasured_on_consumer_tasks"
+    },
+    {
+      "hf_model_id": "baselabs/elephant-1",
+      "architecture": "qwen3_5",
+      "candidate_role": "typed_decision",
+      "licence_tag": "other",
+      "revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+      "model_qualified": false,
+      "device_runtime_qualification": [],
+      "licence_review_completed": false,
+      "licence_expression": "MIT AND Apache-2.0",
+      "licence_sources": [
+        "https://huggingface.co/baselabs/elephant-1/blob/2e80345f1e41b2c1eaff8ae2538c0ac657210c44/LICENSE",
+        "https://huggingface.co/baselabs/elephant-1/blob/2e80345f1e41b2c1eaff8ae2538c0ac657210c44/NOTICE"
+      ],
+      "source_verified_on": "2026-12-16",
+      "model_card": "https://huggingface.co/baselabs/elephant-1/blob/2e80345f1e41b2c1eaff8ae2538c0ac657210c44/README.md",
+      "parameter_count": 9409813744,
+      "precision": "bf16",
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "decision_types": [
+        "choice",
+        "noul",
+        "score"
+      ],
+      "max_input_tokens": 16384,
+      "output_contract": "systemone-decisions",
+      "runtime_requirements": {
+        "name": "OneJev qev with checkpoint-specific serve.patch",
+        "onejev_revision": "81ce62f1597c91e46767d4d02d6ac2e18534fe94",
+        "image": "pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel",
+        "transformers_version": "5.19.0",
+        "accelerator": "CUDA",
+        "stored_weight_bytes": 18819722392,
+        "weight_memory_excludes_runtime_overhead": true,
+        "readout": "slot_lm",
+        "attention_layout": "block_bidirectional",
+        "endpoint_path": "/v1/systemone",
+        "hosted_endpoint": "https://inference.baseten.co/v1/systemone",
+        "hosted_model": "decision-models/baseten-elephant-9b-latest",
+        "hosted_auth_scheme": "Api-Key",
+        "hosted_alias_is_mutable": true,
+        "hosted_alias_does_not_prove_local_revision": true
+      },
+      "trial_queue": "catalog/decision-trials.json",
+      "trial_status": "queued_for_qualification",
+      "correctness_calibration": "unmeasured_on_consumer_tasks"
+    },
+    {
+      "hf_model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "architecture": "ministral3",
+      "candidate_role": "typed_decision",
+      "licence_tag": "openmdw-1.1",
+      "revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+      "model_qualified": false,
+      "device_runtime_qualification": [],
+      "licence_review_completed": false,
+      "licence_expression": "OpenMDW-1.1",
+      "licence_sources": [
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/23d5cfcfa6df559b92b1d4be81c7d980055f829e/LICENSE",
+        "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/23d5cfcfa6df559b92b1d4be81c7d980055f829e/NOTICE"
+      ],
+      "source_verified_on": "2026-12-16",
+      "model_card": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+      "parameter_count": 8489553920,
+      "precision": "bf16",
+      "input_modalities": [
+        "text"
+      ],
+      "decision_types": [
+        "choice",
+        "noul",
+        "score"
+      ],
+      "max_input_tokens": 131072,
+      "output_contract": "systemone-decisions",
+      "runtime_requirements": {
+        "name": "Native decision pipeline (Transformers, vLLM or SGLang)",
+        "transformers_http_version": ">=5.23.0,<5.25.0",
+        "custom_code_requires_review": true,
+        "vllm_image": "vllm/vllm-openai:nemotron-3.5-decision-8b",
+        "sglang_image": "lmsysorg/sglang:nightly-dev-cu13-20261215-2e64d25d",
+        "accelerator": "NVIDIA Ampere or newer, compute capability 8.0+",
+        "approximate_weight_bytes": 17000000000,
+        "weight_memory_excludes_runtime_overhead": true,
+        "attention_layout": "state_sees_own_question",
+        "alternative_attention_layout": "state_sees_no_questions",
+        "alternative_layout_requires_separate_condition": true,
+        "endpoint_path": "/v1/systemone",
+        "alternate_protocol_note": "SGLang /v1/decisions has a different input/question schema and cannot reuse a System One body.",
+        "model_input_limit_scope": "Per model read, including state, questions, options and template tokens; server limits can be lower.",
+        "correctness_calibration": "Unmeasured; confidence is not calibrated probability of correctness."
+      },
+      "trial_queue": "catalog/decision-trials.json",
+      "trial_status": "queued_for_qualification",
+      "correctness_calibration": "unmeasured_on_consumer_tasks"
     }
   ]
 }

@@ -185,3 +185,7 @@ pin verbatim; this checks recorded identity, not downloaded bytes here.
 The catalogue architecture tags deliberately reflect publisher representation
 metadata (lfm3 for GGUF versus lfm3_vl for Transformers); both share d1-2B
 lineage but need separate runtime/readout and modality qualification.
+
+## 16 December 2026 — requested decision trial candidates
+
+[Trial enrollment and native invocation plan](decision-trials-20261216.md) adds pinned Mammoth 27B, Elephant 9B and Nemotron 3.5 Decision 8B to the reusable queue. Source verification and enrollment are implemented; inference, held-out comparison and consumer admission remain independent gates.
