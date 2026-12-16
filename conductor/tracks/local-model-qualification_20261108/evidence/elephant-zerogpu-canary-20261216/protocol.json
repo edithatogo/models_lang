@@ -1,0 +1,158 @@
+{
+  "protocol_id": "elephant-zerogpu-functional-canary-20261216-v1",
+  "frozen_at_utc": "2026-12-16T12:02:21.689Z",
+  "report_date": "2026-12-16",
+  "experiment_class": "hosted_native_functional_canary_unqualified",
+  "purpose": "Observe native choice, noul and score behavior through an existing free ZeroGPU Space using only synthetic support tickets.",
+  "source": {
+    "space": "hf://spaces/hugging-apps/elephant-1",
+    "url": "https://huggingface.co/spaces/hugging-apps/elephant-1",
+    "observed_space_source_revision": "a3e3a05f626e3bc2652a68c338ff8e1a40e18c68",
+    "source_url": "https://huggingface.co/spaces/hugging-apps/elephant-1/blob/a3e3a05f626e3bc2652a68c338ff8e1a40e18c68/app.py",
+    "advertised_tool": "elephant_1_decide",
+    "advertised_hardware": "zero-a10g",
+    "advertised_stage": "RUNNING",
+    "model_id": "baselabs/elephant-1",
+    "model_download_revision": "unpinned main",
+    "reference_checkpoint_revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+    "executed_checkpoint_revision": null,
+    "model_revision_attested": false,
+    "qev_fork_mode_in_source": "batched",
+    "gpu_duration_seconds_in_source": 10
+  },
+  "limits": {
+    "maximum_inference_calls": 4,
+    "planned_calls": 4,
+    "states": 2,
+    "repetitions_per_state": 2,
+    "questions_per_call": 3,
+    "private_data_allowed": false,
+    "paid_fallback_allowed": false,
+    "automatic_retries_allowed": false,
+    "stop_on": [
+      "quota wall",
+      "authorization wall"
+    ],
+    "new_space_creation_allowed": false
+  },
+  "callable_arguments_schema": {
+    "state": "string containing synthetic text or JSON",
+    "kind1": "Choice",
+    "question1": "string",
+    "options1": "newline-delimited labels",
+    "kind2": "Yes / No",
+    "question2": "string",
+    "options2": "empty string",
+    "kind3": "Score",
+    "question3": "string",
+    "options3": "three newline-delimited ordinal levels"
+  },
+  "cases": [
+    {
+      "case_id": "synthetic_outage",
+      "arguments": {
+        "state": "{\"ticket\":\"The service is unavailable to every user. No one can sign in. All work is blocked. Please restore access now.\"}",
+        "kind1": "Choice",
+        "question1": "Which team should handle this ticket?",
+        "options1": "Billing\nService operations\nOther or insufficient information",
+        "kind2": "Yes / No",
+        "question2": "Does the ticket report an active service interruption requiring immediate attention?",
+        "options2": "",
+        "kind3": "Score",
+        "question3": "What is the current service impact?",
+        "options3": "No service interruption\nSome users cannot use the service\nAll users cannot use the service"
+      },
+      "reference_not_sent": {
+        "choice": "service_operations",
+        "noul": true,
+        "score_level": 2
+      }
+    },
+    {
+      "case_id": "synthetic_invoice",
+      "arguments": {
+        "state": "{\"ticket\":\"The service is operating normally. I received two invoices for the same monthly subscription. There is no service interruption, and the invoice query can be reviewed next week.\"}",
+        "kind1": "Choice",
+        "question1": "Which team should handle this ticket?",
+        "options1": "Billing\nService operations\nOther or insufficient information",
+        "kind2": "Yes / No",
+        "question2": "Does the ticket report an active service interruption requiring immediate attention?",
+        "options2": "",
+        "kind3": "Score",
+        "question3": "What is the current service impact?",
+        "options3": "No service interruption\nSome users cannot use the service\nAll users cannot use the service"
+      },
+      "reference_not_sent": {
+        "choice": "billing",
+        "noul": false,
+        "score_level": 0
+      }
+    }
+  ],
+  "call_schedule": [
+    {
+      "call_id": "call-01",
+      "case_id": "synthetic_outage",
+      "repetition": 1
+    },
+    {
+      "call_id": "call-02",
+      "case_id": "synthetic_invoice",
+      "repetition": 1
+    },
+    {
+      "call_id": "call-03",
+      "case_id": "synthetic_outage",
+      "repetition": 2
+    },
+    {
+      "call_id": "call-04",
+      "case_id": "synthetic_invoice",
+      "repetition": 2
+    }
+  ],
+  "validation": {
+    "required_question_ids": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "choice_keys": [
+      "billing",
+      "service_operations",
+      "other_or_insufficient_information"
+    ],
+    "checks": [
+      "choice probability values finite, bounded and sum to one",
+      "selected choice is an option-probability argmax",
+      "noul is a finite scalar between zero and one",
+      "score probabilities cover three ordinal levels and sum to one",
+      "score equals expected zero-based ordinal index within rounding tolerance",
+      "capture usage when supplied; do not infer generated output"
+    ],
+    "probability_sum_tolerance": 0.0001,
+    "score_expectation_tolerance": 0.0001,
+    "semantic_reference_use": "Descriptive check only; two constructed cases are not an accuracy or calibration benchmark."
+  },
+  "measurements": [
+    "UTC call start/end",
+    "end-to-end MCP latency",
+    "all exact callable arguments",
+    "complete returned tool result and provider errors",
+    "provider-reported inference time when present",
+    "repeat differences"
+  ],
+  "interpretation": {
+    "pinned_checkpoint_execution_proven": false,
+    "task_qualification": false,
+    "clinical_or_legal_qualification": false,
+    "performance_claim": false,
+    "confidence_is_correctness_probability": false,
+    "notes": [
+      "Space source downloads the model without a revision pin; preserve unpinned provenance even if returned answers are plausible.",
+      "Space supports up to three questions, so these calls do not reproduce the separate four-question standards_check fixture.",
+      "No private data, model downloads, runtime installation or paid compute provisioning are authorized by this protocol."
+    ]
+  }
+}
+
