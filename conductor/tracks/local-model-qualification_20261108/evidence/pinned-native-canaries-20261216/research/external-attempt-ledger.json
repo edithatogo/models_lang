@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "experiment_id": "pinned-native-support-canary-20261216-v1",
+  "maximum_attempts_per_model": 4,
+  "attempts": [
+    {
+      "model_id": "baselabs/elephant-1",
+      "checkpoint_revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+      "call_id": "call-01",
+      "boot_id": "745c3e5b-c072-4910-b750-b99a9ec3a0b6",
+      "dispatched_at_utc": "2026-12-16T12:44:10.031+00:00",
+      "operator_sha256": "46cfa5181da748ae93666669b2c1897ce2f6bdc23a3c6d2a96216ffa9d940eb1",
+      "transport": "anonymous_public_mcp",
+      "credentials_sent": false,
+      "outcome": "response",
+      "ended_at_utc": "2026-12-16T12:44:18.648+00:00"
+    },
+    {
+      "model_id": "baselabs/elephant-1",
+      "checkpoint_revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+      "call_id": "call-02",
+      "boot_id": "745c3e5b-c072-4910-b750-b99a9ec3a0b6",
+      "dispatched_at_utc": "2026-12-16T12:44:46.662+00:00",
+      "operator_sha256": "46cfa5181da748ae93666669b2c1897ce2f6bdc23a3c6d2a96216ffa9d940eb1",
+      "transport": "anonymous_public_mcp",
+      "credentials_sent": false,
+      "outcome": "response",
+      "ended_at_utc": "2026-12-16T12:44:55.059+00:00"
+    },
+    {
+      "model_id": "baselabs/elephant-1",
+      "checkpoint_revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+      "call_id": "call-03",
+      "boot_id": "745c3e5b-c072-4910-b750-b99a9ec3a0b6",
+      "dispatched_at_utc": "2026-12-16T12:45:30.355+00:00",
+      "operator_sha256": "46cfa5181da748ae93666669b2c1897ce2f6bdc23a3c6d2a96216ffa9d940eb1",
+      "transport": "anonymous_public_mcp",
+      "credentials_sent": false,
+      "outcome": "response",
+      "ended_at_utc": "2026-12-16T12:45:38.003+00:00"
+    },
+    {
+      "model_id": "baselabs/elephant-1",
+      "checkpoint_revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+      "call_id": "call-04",
+      "boot_id": "745c3e5b-c072-4910-b750-b99a9ec3a0b6",
+      "dispatched_at_utc": "2026-12-16T12:46:16.254+00:00",
+      "operator_sha256": "46cfa5181da748ae93666669b2c1897ce2f6bdc23a3c6d2a96216ffa9d940eb1",
+      "transport": "anonymous_public_mcp",
+      "credentials_sent": false,
+      "outcome": "error_or_uncertain",
+      "ended_at_utc": "2026-12-16T12:46:22.073+00:00",
+      "error": "ValueError: MCP tool error: [{\"type\": \"text\", \"text\": \"You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens\"}]"
+    }
+  ],
+  "policy": "Record each dispatch before invoking the GPU endpoint. Use get_evidence for status and receipts. Stop and reconcile any unknown result or changed boot_id. No paid fallback.",
+  "halted": true
+}

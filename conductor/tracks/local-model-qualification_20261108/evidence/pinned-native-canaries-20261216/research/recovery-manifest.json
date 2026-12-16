@@ -1,0 +1,239 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7749,
+      "sha256": "d44bd6213ebf6be3ceb20f3f17142d3407d1a798d0a36b1742cba3f911078d40"
+    },
+    {
+      "path": "anonymous_mcp_canary.py",
+      "bytes": 7637,
+      "sha256": "46cfa5181da748ae93666669b2c1897ce2f6bdc23a3c6d2a96216ffa9d940eb1"
+    },
+    {
+      "path": "app.py",
+      "bytes": 11106,
+      "sha256": "0da8abff173d0c16e9609db9bba8a44d5f6954a979adda39ae3c686f08608a19"
+    },
+    {
+      "path": "canary_core.py",
+      "bytes": 4944,
+      "sha256": "c5a1ed6fd289da851f093f0f135807653943b1bb086d949150e584ad6fbce1a7"
+    },
+    {
+      "path": "elephant/README.md",
+      "bytes": 2585,
+      "sha256": "8418760c31ff0091ea20da40df632f34e388da2ccc56139b5b0f25e058fb4015"
+    },
+    {
+      "path": "elephant/app.py",
+      "bytes": 11106,
+      "sha256": "0da8abff173d0c16e9609db9bba8a44d5f6954a979adda39ae3c686f08608a19"
+    },
+    {
+      "path": "elephant/canary_core.py",
+      "bytes": 4944,
+      "sha256": "c5a1ed6fd289da851f093f0f135807653943b1bb086d949150e584ad6fbce1a7"
+    },
+    {
+      "path": "elephant/candidate.json",
+      "bytes": 5902,
+      "sha256": "a689bff13d3daaf37524f682a065c8015c9a3254c98cf1a79a46863f70f3c7f7"
+    },
+    {
+      "path": "elephant/protocol.json",
+      "bytes": 4290,
+      "sha256": "296e9a1231b82ec3d910f36efced34b6cd6e1d2197436fcf86e41494973324ca"
+    },
+    {
+      "path": "elephant/qev/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "elephant/qev/__init__.py",
+      "bytes": 92,
+      "sha256": "0b3fe9ec58d6bf0bb6444de37473d841c38d0b3c05397f312a21b7510bd1165f"
+    },
+    {
+      "path": "elephant/qev/answers.py",
+      "bytes": 2542,
+      "sha256": "09b06dba258c80a6a9afdaa5aacfd0f7523f9d2a087a7b6402ca03553ea6fba6"
+    },
+    {
+      "path": "elephant/qev/calibrate.py",
+      "bytes": 4245,
+      "sha256": "3fa6013a81c7e79a702afcdcc0ebd089bee7047590c18cc44708850f5aeda1ee"
+    },
+    {
+      "path": "elephant/qev/engine.py",
+      "bytes": 26385,
+      "sha256": "6af1abc672de61655a0d9e7d790a2542b77f3d240a84bbb24af2b864c4cc1cfc"
+    },
+    {
+      "path": "elephant/qev/prompt.py",
+      "bytes": 6869,
+      "sha256": "f0763b5f747039c2919bc2a6d51e4ed88308fe3497e53498e6f298286b6169b2"
+    },
+    {
+      "path": "elephant/qev/readout.py",
+      "bytes": 12041,
+      "sha256": "e084edead750ddeb39384b9f659182df52720d96294d9a95c9259a8001e3c20d"
+    },
+    {
+      "path": "elephant/qev/schema.py",
+      "bytes": 3050,
+      "sha256": "bce4b7d353ac115a9e50aef284975ddeed9a3bb452e3fd928a556668705bc2f3"
+    },
+    {
+      "path": "elephant/requirements.txt",
+      "bytes": 174,
+      "sha256": "7f5e12a2fa4d2031db6c336bb90cf17b0286b075c5e5a93ad3345bd67bca28d3"
+    },
+    {
+      "path": "elephant/sources.lock.json",
+      "bytes": 1668,
+      "sha256": "6cd5734b0502dfd9501a061ba3e5b9db7c3a68978015e4643fc82ce4305e69c8"
+    },
+    {
+      "path": "evidence/elephant/call-01-raw.json",
+      "bytes": 7905,
+      "sha256": "5ef28d018a9cd5ea48e5df444bdcec0b34d22ac676ce04a47642528f401c347e"
+    },
+    {
+      "path": "evidence/elephant/call-01-receipt.json",
+      "bytes": 3569,
+      "sha256": "c6330215a4915fda8c7110d3e22b7e0ef7b5d7a586de687d814601b3f54fd705"
+    },
+    {
+      "path": "evidence/elephant/call-02-raw.json",
+      "bytes": 8027,
+      "sha256": "440c82ac1b625b9046ced011a5502bee68459eb508709118b7242a43b1e47550"
+    },
+    {
+      "path": "evidence/elephant/call-02-receipt.json",
+      "bytes": 3630,
+      "sha256": "a406d1155847e2d85db97fc0c42f74c44d1cb453c3dda6ee5a7acaefa0b5ada1"
+    },
+    {
+      "path": "evidence/elephant/call-03-raw.json",
+      "bytes": 7903,
+      "sha256": "288628cd433cd863ff7f4757615a589a7688c40a9cfe4daa79e55212d4f8c087"
+    },
+    {
+      "path": "evidence/elephant/call-03-receipt.json",
+      "bytes": 3568,
+      "sha256": "766bcada91bd5b96a42361d1597d0a750dbacc0df5961152f065bd64305a2a32"
+    },
+    {
+      "path": "evidence/elephant/call-04-raw.json",
+      "bytes": 1333,
+      "sha256": "1a6d662f7258b4450ceddfe45094a81dbb7dcdd64a610930af69a074cbdbc08a"
+    },
+    {
+      "path": "evidence/elephant/preflight-assets.json",
+      "bytes": 3272,
+      "sha256": "ec44fc6d394c186f9735a767fad33fbe1c4a2ad5491c0c0ca5913d4bb71e2cb3"
+    },
+    {
+      "path": "evidence/elephant/preflight-environment.json",
+      "bytes": 3434,
+      "sha256": "8ec1d70b02e3f43c418f3003553df674dc2b47eeff0db2f51e7cbea7c09181d7"
+    },
+    {
+      "path": "evidence/elephant/preflight-receipts.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "evidence/elephant/preflight-status.json",
+      "bytes": 6747,
+      "sha256": "2f0c35a97d6ff9e701ab02644479d77a468f1924df60385f7fe279cd6a765543"
+    },
+    {
+      "path": "evidence/elephant/server-receipts-after-quota-tool-result.json",
+      "bytes": 19728,
+      "sha256": "0b57d998b69d3aca252398064ebc7228fa06adb233b324b54acc3381ef013fa6"
+    },
+    {
+      "path": "evidence/nemotron/preflight-assets.json",
+      "bytes": 5718,
+      "sha256": "9c14a545305e7456e092f521df0f399d288940813f3d496334aa3f11b6260a23"
+    },
+    {
+      "path": "evidence/nemotron/preflight-environment.json",
+      "bytes": 3434,
+      "sha256": "3f4f7c5c6f396c1fe987d7062309dd5a1b3b915f6e746f41c6084d202d4ed230"
+    },
+    {
+      "path": "evidence/nemotron/preflight-receipts.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "evidence/nemotron/preflight-status.json",
+      "bytes": 5571,
+      "sha256": "8cf50187e1b990608b5eca5aef5ab88746aac426e3fd65287c3a37dd9eece96c"
+    },
+    {
+      "path": "nemotron/README.md",
+      "bytes": 2590,
+      "sha256": "5fcf4fe5915deabf70193df12a5c79347a2edc3166edf2a77f3613a9191d62fa"
+    },
+    {
+      "path": "nemotron/app.py",
+      "bytes": 11106,
+      "sha256": "0da8abff173d0c16e9609db9bba8a44d5f6954a979adda39ae3c686f08608a19"
+    },
+    {
+      "path": "nemotron/canary_core.py",
+      "bytes": 4944,
+      "sha256": "c5a1ed6fd289da851f093f0f135807653943b1bb086d949150e584ad6fbce1a7"
+    },
+    {
+      "path": "nemotron/candidate.json",
+      "bytes": 6968,
+      "sha256": "c2cf1f40ce460c639d096e7ae47a443380287004ef91249b95dd9d05c47109fa"
+    },
+    {
+      "path": "nemotron/protocol.json",
+      "bytes": 4290,
+      "sha256": "296e9a1231b82ec3d910f36efced34b6cd6e1d2197436fcf86e41494973324ca"
+    },
+    {
+      "path": "nemotron/requirements.txt",
+      "bytes": 174,
+      "sha256": "de0b2c824e8a416aa28be67e44c723f9b2cc18e3b3fa00a486f2993c25c8c665"
+    },
+    {
+      "path": "nemotron/sources.lock.json",
+      "bytes": 711,
+      "sha256": "0d72ec0725028678a0e66e218f1073e9be2719b26533d680dbda7443c00cd923"
+    },
+    {
+      "path": "research/external-attempt-ledger.json",
+      "bytes": 2678,
+      "sha256": "40030c14a220b28f09edb54607cda735ac7a7225f603238793c31bdd3df3fbcf"
+    },
+    {
+      "path": "research/frozen-platform-environments.json",
+      "bytes": 7397,
+      "sha256": "f87d898619b73f3da3789e0c18301beb801d7194af55cad5de915e6d296d1df5"
+    },
+    {
+      "path": "research/independent-consistency-review.json",
+      "bytes": 1671,
+      "sha256": "6169ac7ca62d5d80c72f7652d61ce3b48cfa2685468a229443cde2327d538982"
+    },
+    {
+      "path": "research/mammoth-assets.json",
+      "bytes": 1692,
+      "sha256": "ac954bdd99201796ecc47898c92f5643f6dc3794d1f1f25db1bdea8e7cdb0869"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1342,
+      "sha256": "31c01dcd03f14f8db614512c28de0ea5f053c9714a1566e75b98d0e67151050b"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "path": "README.md",
+    "sha256": "8418760c31ff0091ea20da40df632f34e388da2ccc56139b5b0f25e058fb4015"
+  },
+  {
+    "path": "app.py",
+    "sha256": "0da8abff173d0c16e9609db9bba8a44d5f6954a979adda39ae3c686f08608a19"
+  },
+  {
+    "path": "canary_core.py",
+    "sha256": "c5a1ed6fd289da851f093f0f135807653943b1bb086d949150e584ad6fbce1a7"
+  },
+  {
+    "path": "candidate.json",
+    "sha256": "a689bff13d3daaf37524f682a065c8015c9a3254c98cf1a79a46863f70f3c7f7"
+  },
+  {
+    "path": "protocol.json",
+    "sha256": "296e9a1231b82ec3d910f36efced34b6cd6e1d2197436fcf86e41494973324ca"
+  },
+  {
+    "path": "qev/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "path": "qev/__init__.py",
+    "sha256": "0b3fe9ec58d6bf0bb6444de37473d841c38d0b3c05397f312a21b7510bd1165f"
+  },
+  {
+    "path": "qev/answers.py",
+    "sha256": "09b06dba258c80a6a9afdaa5aacfd0f7523f9d2a087a7b6402ca03553ea6fba6"
+  },
+  {
+    "path": "qev/calibrate.py",
+    "sha256": "3fa6013a81c7e79a702afcdcc0ebd089bee7047590c18cc44708850f5aeda1ee"
+  },
+  {
+    "path": "qev/engine.py",
+    "sha256": "6af1abc672de61655a0d9e7d790a2542b77f3d240a84bbb24af2b864c4cc1cfc"
+  },
+  {
+    "path": "qev/prompt.py",
+    "sha256": "f0763b5f747039c2919bc2a6d51e4ed88308fe3497e53498e6f298286b6169b2"
+  },
+  {
+    "path": "qev/readout.py",
+    "sha256": "e084edead750ddeb39384b9f659182df52720d96294d9a95c9259a8001e3c20d"
+  },
+  {
+    "path": "qev/schema.py",
+    "sha256": "bce4b7d353ac115a9e50aef284975ddeed9a3bb452e3fd928a556668705bc2f3"
+  },
+  {
+    "path": "requirements.txt",
+    "sha256": "7f5e12a2fa4d2031db6c336bb90cf17b0286b075c5e5a93ad3345bd67bca28d3"
+  }
+]

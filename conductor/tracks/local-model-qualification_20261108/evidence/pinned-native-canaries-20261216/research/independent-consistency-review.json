@@ -1,0 +1,60 @@
+{
+  "scope": "independent_offline_receipt_consistency_review",
+  "new_inference_requests": 0,
+  "models": {
+    "elephant": {
+      "checks": {
+        "source_files": true,
+        "protocol_hash": true,
+        "sources_lock_hash": true,
+        "assets_hash": true,
+        "environment_hash": true,
+        "checkpoint_identity": true,
+        "asset_inventory": true,
+        "asset_metadata": true,
+        "versions": true
+      },
+      "response_receipts": [
+        {
+          "call_id": "call-01",
+          "native_semantics_valid": true,
+          "provenance_binding_valid": true,
+          "provider_model_echo": "",
+          "native_latency_ms": 956.4092690125108,
+          "peak_allocated_bytes": 20294070272
+        },
+        {
+          "call_id": "call-02",
+          "native_semantics_valid": true,
+          "provenance_binding_valid": true,
+          "provider_model_echo": "",
+          "native_latency_ms": 755.1899719983339,
+          "peak_allocated_bytes": 20294564864
+        },
+        {
+          "call_id": "call-03",
+          "native_semantics_valid": true,
+          "provenance_binding_valid": true,
+          "provider_model_echo": "",
+          "native_latency_ms": 787.627743993653,
+          "peak_allocated_bytes": 20294070272
+        }
+      ]
+    },
+    "nemotron": {
+      "checks": {
+        "source_files": true,
+        "protocol_hash": true,
+        "sources_lock_hash": true,
+        "assets_hash": true,
+        "environment_hash": true,
+        "checkpoint_identity": true,
+        "asset_inventory": true,
+        "asset_metadata": true,
+        "versions": true
+      },
+      "response_receipts": []
+    }
+  }
+}
+

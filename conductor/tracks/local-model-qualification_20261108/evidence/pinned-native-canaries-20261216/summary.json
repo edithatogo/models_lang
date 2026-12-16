@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-12-16",
+  "experiment_id": "pinned-native-support-canary-20261216-v1",
+  "qualification_status": "unqualified",
+  "paid_jobs_launched": 0,
+  "models": [
+    {
+      "model_id": "baselabs/elephant-1",
+      "checkpoint_revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+      "transport_dispatches": 4,
+      "native_responses": 3,
+      "stopped_on_quota": true,
+      "runtime_source_commit": "46b971742f4c622f361b5f0cdedffbecc0b885eb",
+      "raw_model_echo": ""
+    },
+    {
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "checkpoint_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+      "transport_dispatches": 0,
+      "native_responses": 0,
+      "checkpoint_loaded": true,
+      "runtime_source_commit": "4fccbec6cfa6eb96fee86f075b4e96c7a08a3504"
+    },
+    {
+      "model_id": "baselabs/mammoth-1",
+      "checkpoint_revision": "858aab610d4d124315ebf72d2f36c5e7341f758f",
+      "transport_dispatches": 0,
+      "native_responses": 0,
+      "checkpoint_loaded": false
+    }
+  ],
+  "limit": "Two synthetic cases; not qualification or a shared-runner response ledger.",
+  "recovery": "Temporary filesystem reset; complete tool-state records recovered without inference.",
+  "cleanup_status": "Pending durable publication; no Space pause tool exposed."
+}
