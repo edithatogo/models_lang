@@ -197,3 +197,13 @@ Fit-gap review identifies a shared response/recording contract as missing while 
 ### 16 December 2026 — free public execution only
 
 The user limited the three requested candidate trials to free public runners. The [current policy](../../../docs/free-public-decision-runners.md) sets maximum spend to US$0, retains standard public GitHub offline validation, and permits a public anonymous ZeroGPU canary only with established free quota and capacity. The paid A100 proposal is cancelled, with zero jobs launched. Preserve the original three-response Elephant ledger and all frozen consumer inputs; unavailable resources defer new inference.
+
+### 17 December 2026 — offline readiness and separate attempt ledger
+
+C4 preparation now exports all three frozen canaries and all 12 prospective
+requests into a new never-dispatched ledger. The offline readiness report checks
+source/input bindings and distinguishes historical results, unknown current
+resources and absent admission. It cannot authorize execution, reuse historical
+responses as new results, infer a quota reset from time, or modify the halted
+experiment. See the [preparation command](../../../docs/free-public-decision-runners.md#prepare-a-separate-experiment-offline).
+C4 live inference, independent comparisons and consumer promotion remain open.
