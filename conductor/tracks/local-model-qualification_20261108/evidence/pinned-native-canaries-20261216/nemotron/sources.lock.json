@@ -1,0 +1,26 @@
+[
+  {
+    "path": "README.md",
+    "sha256": "5fcf4fe5915deabf70193df12a5c79347a2edc3166edf2a77f3613a9191d62fa"
+  },
+  {
+    "path": "app.py",
+    "sha256": "0da8abff173d0c16e9609db9bba8a44d5f6954a979adda39ae3c686f08608a19"
+  },
+  {
+    "path": "canary_core.py",
+    "sha256": "c5a1ed6fd289da851f093f0f135807653943b1bb086d949150e584ad6fbce1a7"
+  },
+  {
+    "path": "candidate.json",
+    "sha256": "c2cf1f40ce460c639d096e7ae47a443380287004ef91249b95dd9d05c47109fa"
+  },
+  {
+    "path": "protocol.json",
+    "sha256": "296e9a1231b82ec3d910f36efced34b6cd6e1d2197436fcf86e41494973324ca"
+  },
+  {
+    "path": "requirements.txt",
+    "sha256": "de0b2c824e8a416aa28be67e44c723f9b2cc18e3b3fa00a486f2993c25c8c665"
+  }
+]

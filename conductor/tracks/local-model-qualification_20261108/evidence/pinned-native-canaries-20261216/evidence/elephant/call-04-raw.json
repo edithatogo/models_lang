@@ -1,0 +1,36 @@
+{
+  "transport": "anonymous_public_mcp",
+  "credentials_sent": false,
+  "url": "https://edithatogo-pinned-native-elephant-canary-20261216.hf.space/gradio_api/mcp/",
+  "headers": {
+    "Content-Type": "application/json",
+    "Accept": "application/json, text/event-stream",
+    "MCP-Protocol-Version": "2025-03-26"
+  },
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "pinned_native_elephant_canary_20261216_run_canary",
+      "arguments": {
+        "call_id": "call-04"
+      }
+    }
+  },
+  "started_at_utc": "2026-12-16T12:46:16.254+00:00",
+  "http_status": 200,
+  "response_content_type": "text/event-stream",
+  "response_body_text": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens\"}],\"isError\":true}}\r\n\r\n",
+  "parsed_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens"
+      }
+    ],
+    "isError": true
+  },
+  "ended_at_utc": "2026-12-16T12:46:22.072+00:00",
+  "round_trip_ms": 5817.343984999752
+}

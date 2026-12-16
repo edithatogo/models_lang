@@ -1,0 +1,112 @@
+{
+  "call_id": "call-03",
+  "case_id": "synthetic_outage",
+  "repetition": 2,
+  "protocol_sha256": "296e9a1231b82ec3d910f36efced34b6cd6e1d2197436fcf86e41494973324ca",
+  "status": "response",
+  "reserved_at_utc": "2026-12-16T12:45:36.903+00:00",
+  "request": {
+    "state": {
+      "ticket": "The service is unavailable to every user. No one can sign in. All work is blocked. Please restore access now."
+    },
+    "questions": {
+      "q1": {
+        "type": "choice",
+        "instructions": "Which team should handle this ticket?",
+        "criteria": {
+          "billing": "Billing",
+          "service_operations": "Service operations",
+          "other_or_insufficient_information": "Other or insufficient information"
+        }
+      },
+      "q2": {
+        "type": "noul",
+        "instructions": "Does the ticket report an active service interruption requiring immediate attention?"
+      },
+      "q3": {
+        "type": "score",
+        "instructions": "What is the current service impact?",
+        "criteria": [
+          "No service interruption",
+          "Some users cannot use the service",
+          "All users cannot use the service"
+        ]
+      }
+    }
+  },
+  "request_sha256": "1ff519f9de9dbaa62fb7ad4da13ac4cee1876b87d957d370e7a99c31e88a13ea",
+  "boot_id": "745c3e5b-c072-4910-b750-b99a9ec3a0b6",
+  "checkpoint_revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+  "model_id": "baselabs/elephant-1",
+  "observed_space_source_revision": "46b971742f4c622f361b5f0cdedffbecc0b885eb",
+  "sources_lock_sha256": "6cd5734b0502dfd9501a061ba3e5b9db7c3a68978015e4643fc82ce4305e69c8",
+  "assets_sha256": "e36f93a697e4059ec27076f453ec5f6165a750dff1cde5da080208f8d636210f",
+  "environment_sha256": "11683a0db6e66cda7e5a2733ac5e4178cc58a9a3348659cec7e2cf3a62b1a9f9",
+  "started_at_utc": "2026-12-16T12:45:36.908+00:00",
+  "hardware": {
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+    "total_vram_bytes": 50868518912,
+    "compute_capability": [
+      12,
+      0
+    ],
+    "torch_cuda": "12.8"
+  },
+  "response": {
+    "model": "",
+    "answers": {
+      "q1": {
+        "type": "choice",
+        "choice": "service_operations",
+        "probabilities": {
+          "billing": 0.000212,
+          "service_operations": 0.999612,
+          "other_or_insufficient_information": 0.000175
+        },
+        "confidence": 0.999418
+      },
+      "q2": {
+        "type": "noul",
+        "noul": 0.999535
+      },
+      "q3": {
+        "type": "score",
+        "score": 1.999919,
+        "legend": {
+          "0": "No service interruption",
+          "1": "Some users cannot use the service",
+          "2": "All users cannot use the service"
+        },
+        "probabilities": {
+          "0": 5e-06,
+          "1": 7.1e-05,
+          "2": 0.999924
+        },
+        "confidence": 0.999879
+      }
+    },
+    "usage": {
+      "input_tokens": 273,
+      "output_tokens": 3
+    }
+  },
+  "error": null,
+  "runtime_meta": {
+    "prompt_version": "qev-labels-v2",
+    "prompt_sha256": "2287337a1db2ce7e7f798fb465f987e9726f567ccfdb970d1495bdb619dd509a",
+    "fork_mode": "batched",
+    "prefix_tokens": 78,
+    "branches": 3,
+    "timing": {
+      "render_s": 0.03565229300875217,
+      "forward_s": 0.7503403139999136,
+      "total_s": 0.7871676209906582
+    }
+  },
+  "native_latency_ms": 787.627743993653,
+  "peak_cuda_allocated_bytes": 20294070272,
+  "peak_cuda_reserved_bytes": 20321402880,
+  "ended_at_utc": "2026-12-16T12:45:37.696+00:00",
+  "handler_elapsed_ms": 788.0484430061188,
+  "qualification_status": "unqualified"
+}

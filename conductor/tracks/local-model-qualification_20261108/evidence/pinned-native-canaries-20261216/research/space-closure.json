@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "platform_pause_available": false,
+  "cleanup_method": "source_update_to_sealed_app",
+  "native_inference_enabled": false,
+  "archive_evidence_commit": "8b962ab09a16c9396d0d6596f1a6e9cfca42eb8c",
+  "spaces": [
+    {
+      "model": "elephant",
+      "id": "edithatogo/pinned-native-elephant-canary-20261216",
+      "executed_or_loaded_source": "46b971742f4c622f361b5f0cdedffbecc0b885eb",
+      "sealed_source": "af8eb40ad106c51f018f3e1d2829e5a4d917f07d",
+      "observed_stage": "RUNTIME_ERROR",
+      "error_message": "No @spaces.GPU function detected during startup",
+      "advertised_tools": [],
+      "platform_paused": false,
+      "archive_serving": false
+    },
+    {
+      "model": "nemotron",
+      "id": "edithatogo/pinned-native-nemotron-canary-20261216",
+      "executed_or_loaded_source": "4fccbec6cfa6eb96fee86f075b4e96c7a08a3504",
+      "sealed_source": "0d1817ff4ae4538b8233863768324dd5857c0344",
+      "observed_stage": "RUNTIME_ERROR",
+      "error_message": "No @spaces.GPU function detected during startup",
+      "advertised_tools": [],
+      "platform_paused": false,
+      "archive_serving": false
+    }
+  ],
+  "limitation": "ZeroGPU requires a GPU-decorated function at startup; the sealed app intentionally has none. Both current endpoints are stopped with a platform runtime error. Original evidence remains available in Git. No fake GPU endpoint or new hardware allocation was added."
+}

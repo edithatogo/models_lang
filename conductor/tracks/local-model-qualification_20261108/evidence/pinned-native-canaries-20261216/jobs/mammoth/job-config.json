@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "experiment_id": "pinned-native-a100-comparison-20261216-v1",
+  "model_id": "baselabs/mammoth-1",
+  "revision": "858aab610d4d124315ebf72d2f36c5e7341f758f",
+  "family": "base_qev",
+  "runtime_image": "pytorch/pytorch@sha256:a7103283ea7113e10ae5d014bd2342acebda0bc53164b2f7b1dd6eb7a766bdb6",
+  "protocol_sha256": "f8a3c7cfc117fb751753eee92acb5c9adc9c050ad53d039554c8f1adc3d0fbe6",
+  "call_ids": [
+    "a100-call-01",
+    "a100-call-02",
+    "a100-call-03",
+    "a100-call-04"
+  ],
+  "maximum_inference_requests": 4,
+  "cross_runtime_limitation": "Four new A100 requests. ZeroGPU observations remain a separate interrupted experiment; no cross-hardware repeat-completion claim.",
+  "minimum_ram_available_bytes": 80000000000,
+  "minimum_disk_free_bytes": 80000000000,
+  "assets": [
+    {
+      "path": "LICENSE",
+      "bytes": 1424,
+      "git_blob": "ba07238059173521d8e01ba89ebfbc8a4da65b90",
+      "lfs": false
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 564,
+      "git_blob": "c1ae30d9bb8b598cbb762e84720ffb666e823294",
+      "lfs": false
+    },
+    {
+      "path": "chat_template.jinja",
+      "bytes": 7756,
+      "git_blob": "a585dec894e63da457d9440ec6aa7caa16d20860",
+      "lfs": false
+    },
+    {
+      "path": "config.json",
+      "bytes": 3962,
+      "git_blob": "7c80d74dfe54ed2de25007a979c06743dbc29518",
+      "lfs": false
+    },
+    {
+      "path": "generation_config.json",
+      "bytes": 214,
+      "git_blob": "b99cc6c550320106fc735149f52ddeb77136f8e5",
+      "lfs": false
+    },
+    {
+      "path": "model-00001-of-00002.safetensors",
+      "bytes": 49825162976,
+      "git_blob": "80245fc346cc00c818105d742f79ef4ee9bbd464",
+      "lfs": true
+    },
+    {
+      "path": "model-00002-of-00002.safetensors",
+      "bytes": 4888445168,
+      "git_blob": "6268f6a4e5efb01781a0abc5e8f3eb96c3ea0722",
+      "lfs": true
+    },
+    {
+      "path": "model.safetensors.index.json",
+      "bytes": 111110,
+      "git_blob": "036712991055e3d504c95f9e41fe3002e5bdf5db",
+      "lfs": false
+    },
+    {
+      "path": "processor_config.json",
+      "bytes": 1220,
+      "git_blob": "43c4343ec493f200e452f87a7c6649ecdfcce1ac",
+      "lfs": false
+    },
+    {
+      "path": "readout.json",
+      "bytes": 63,
+      "git_blob": "444b7bf8313d43415e97988a79740a93154fdd3b",
+      "lfs": false
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 19989339,
+      "git_blob": "a200a8dd650a52c17957673398767ac34b96dbeb",
+      "lfs": true
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 1505,
+      "git_blob": "a60ae1a905ad7a2edaa995dbb0fc81a1c4fc42ee",
+      "lfs": false
+    }
+  ],
+  "package_pins": {
+    "accelerate": "1.15.0",
+    "annotated-doc": "0.0.4",
+    "annotated-types": "0.8.0",
+    "anyio": "4.13.0",
+    "click": "8.5.1",
+    "einops": "0.8.2",
+    "filelock": "3.29.4",
+    "fsspec": "2026.4.0",
+    "h11": "0.16.0",
+    "hf-xet": "1.8.2",
+    "httpcore2": "2.18.1",
+    "httpx2": "2.18.1",
+    "huggingface-hub": "2.7.0",
+    "idna": "3.18",
+    "jinja2": "3.1.6",
+    "markdown-it-py": "4.2.0",
+    "markupsafe": "3.0.3",
+    "mdurl": "0.1.2",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "numpy": "2.4.6",
+    "packaging": "26.2",
+    "pillow": "12.3.0",
+    "psutil": "7.2.2",
+    "pydantic": "2.12.5",
+    "pydantic-core": "2.41.5",
+    "pygments": "2.20.0",
+    "pyyaml": "6.0.3",
+    "regex": "2026.12.10",
+    "rich": "15.0.0",
+    "safetensors": "0.8.0",
+    "setuptools": "82.0.1",
+    "shellingham": "1.5.4",
+    "sympy": "1.14.0",
+    "tokenizers": "0.23.3",
+    "torchaudio": "2.8.0",
+    "torchvision": "0.23.0",
+    "tqdm": "4.68.2",
+    "transformers": "5.19.0",
+    "truststore": "0.10.5",
+    "typer": "0.26.7",
+    "typing-extensions": "4.15.0",
+    "typing-inspection": "0.4.5"
+  },
+  "source_files": [
+    {
+      "path": "canary_core.py",
+      "sha256": "c5a1ed6fd289da851f093f0f135807653943b1bb086d949150e584ad6fbce1a7"
+    },
+    {
+      "path": "native_job.py",
+      "sha256": "68877eeb68bc2cfac477101b79addd8ed397bb0eae8a3324471491d6ac141a6a"
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "f8a3c7cfc117fb751753eee92acb5c9adc9c050ad53d039554c8f1adc3d0fbe6"
+    },
+    {
+      "path": "qev/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "qev/__init__.py",
+      "sha256": "0b3fe9ec58d6bf0bb6444de37473d841c38d0b3c05397f312a21b7510bd1165f"
+    },
+    {
+      "path": "qev/answers.py",
+      "sha256": "09b06dba258c80a6a9afdaa5aacfd0f7523f9d2a087a7b6402ca03553ea6fba6"
+    },
+    {
+      "path": "qev/calibrate.py",
+      "sha256": "3fa6013a81c7e79a702afcdcc0ebd089bee7047590c18cc44708850f5aeda1ee"
+    },
+    {
+      "path": "qev/engine.py",
+      "sha256": "6af1abc672de61655a0d9e7d790a2542b77f3d240a84bbb24af2b864c4cc1cfc"
+    },
+    {
+      "path": "qev/prompt.py",
+      "sha256": "f0763b5f747039c2919bc2a6d51e4ed88308fe3497e53498e6f298286b6169b2"
+    },
+    {
+      "path": "qev/readout.py",
+      "sha256": "e084edead750ddeb39384b9f659182df52720d96294d9a95c9259a8001e3c20d"
+    },
+    {
+      "path": "qev/schema.py",
+      "sha256": "bce4b7d353ac115a9e50aef284975ddeed9a3bb452e3fd928a556668705bc2f3"
+    },
+    {
+      "path": "requirements.lock",
+      "sha256": "3331433646a1f52fcdc58715d47b24d9f21d9d0a1831a67a88f6c291f7d0c26e"
+    }
+  ],
+  "qualification_status": "unqualified",
+  "runtime_source": {
+    "repository": "OmniJev/OneJev",
+    "revision": "81ce62f1597c91e46767d4d02d6ac2e18534fe94",
+    "patch_model_revision": "858aab610d4d124315ebf72d2f36c5e7341f758f",
+    "patch_git_blob": "7a432e8d254a9838b04ca3a155547ec3b3c70e78",
+    "vendored_from_space": "hugging-apps/elephant-1",
+    "vendored_space_revision": "a3e3a05f626e3bc2652a68c338ff8e1a40e18c68",
+    "reviewed_delta": "engine.py line 99: replace device_map with module-scope .to(\"cuda\") for ZeroGPU.",
+    "patch_sha256": "f234c125f1d38d82104b9e1f24e75bde51e4401928acfba2fbf5c59ef2fb46b8",
+    "patch_bytes": 41045,
+    "patch_byte_identical_across_base_models": true
+  },
+  "requires_external_budget_approval": true
+}
