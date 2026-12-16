@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-16",
+  "status": "queued_for_qualification",
+  "protocol": "systemone-decisions",
+  "execution_enabled": false,
+  "candidate_ids": [
+    "baselabs/mammoth-1",
+    "baselabs/elephant-1",
+    "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
+  ],
+  "baseline_candidate_ids": [
+    "LiquidAI/d1-2B-GGUF",
+    "baselabs/joey-1",
+    "baselabs/bison-1"
+  ],
+  "comparison_conditions": {
+    "input_modality": "text",
+    "decision_types": [
+      "choice",
+      "noul",
+      "score"
+    ],
+    "primitive_selection": "Retain each consumer task's frozen native primitive and compare the same primitive across models.",
+    "common_input_limit_tokens": 4096,
+    "include_explicit_abstain_option": true,
+    "option_order_permutations": true,
+    "source_disjoint_holdout": true,
+    "same_state_questions_and_options": true,
+    "nemotron_attention_layout": "state_sees_own_question",
+    "alternative_attention_layout_requires_separate_condition": true,
+    "allowed_data_classes": [
+      "synthetic",
+      "public_rights_cleared"
+    ],
+    "metrics": [
+      "accuracy",
+      "macro_f1",
+      "brier",
+      "log_loss",
+      "risk_coverage",
+      "critical_errors",
+      "latency_p50_ms",
+      "latency_p95_ms",
+      "peak_memory_bytes"
+    ]
+  },
+  "task_owners": [
+    {
+      "repository": "edithatogo/repository-standards",
+      "task": "maintenance_issue_triage",
+      "entrypoint": "scripts/systemone_issue_benchmark.py"
+    },
+    {
+      "repository": "edithatogo/standards_check",
+      "task": "standard_semantic_reconciliation",
+      "entrypoint": "scripts/hosted_specialist_development.py"
+    },
+    {
+      "repository": "edithatogo/rcagent",
+      "task": "incident_evidence_decisions",
+      "entrypoint": "conductor/tracks/decision-models_20261116/index.md"
+    },
+    {
+      "repository": "edithatogo/Iatonoesis",
+      "task": "decision_model_framing_comparison",
+      "entrypoint": "conductor/tracks/04-decision-models/plan.md"
+    },
+    {
+      "repository": "edithatogo/hermes-training",
+      "task": "bounded_tool_selection_and_escalation",
+      "entrypoint": "scripts/build_runtime_proof_action_queue.py"
+    }
+  ],
+  "required_before_inference": [
+    "verified_local_asset_manifest",
+    "runtime_and_readout_review",
+    "task_specific_licence_review",
+    "hardware_capacity_and_isolation",
+    "frozen_fixture_and_baseline",
+    "consumer_admission"
+  ],
+  "hosted_policy": "Provider identity, retained-data terms and cost authorization must be recorded separately. A floating hosted alias never establishes the pinned local checkpoint.",
+  "promotion_policy": "Evaluate each consumer task independently; preserve deterministic baselines, abstention and human review. No automatic production promotion.",
+  "result_contract": "contracts/qualification-result.schema.json"
+}

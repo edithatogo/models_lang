@@ -1,0 +1,33 @@
+name: Decision trial plan
+
+on:
+  pull_request:
+    paths:
+      - 'catalog/**'
+      - 'training/decision_models/**'
+      - 'training/tests/test_decision_trial_plan.py'
+      - '.github/workflows/decision-trials.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'catalog/**'
+      - 'training/decision_models/**'
+      - 'training/tests/test_decision_trial_plan.py'
+      - '.github/workflows/decision-trials.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate the native decision trial queue
+        run: |
+          python3 -m unittest training.tests.test_decision_trial_plan -v
+          python3 training/decision_models/plan_trials.py > "$RUNNER_TEMP/decision-trial-plan.json"

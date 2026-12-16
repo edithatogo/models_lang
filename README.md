@@ -6,6 +6,8 @@ Local model fine-tuning and optimization experiments.
 
 The [Conductor qualification programme](conductor/tracks/local-model-qualification_20261108/index.md) adds a discovery-only [model candidate catalogue](catalog/candidates.json) and a [versioned result schema](contracts/qualification-result.schema.json). These are planning/contract artefacts; no candidate is certified or benchmarked merely by appearing in the catalogue. Existing training and retrieval experiments remain unchanged.
 
+The [decision trial queue](catalog/decision-trials.json) includes Base Labs Mammoth 27B and Elephant 9B, plus NVIDIA Nemotron 3.5 Decision 8B BF16. Run `python3 training/decision_models/plan_trials.py` to resolve the pinned models, baselines and consumer task owners without downloads or inference. See the [trial plan](conductor/tracks/local-model-qualification_20261108/decision-trials-20261216.md) for native protocols and qualification steps.
+
 ## Current Track
 
 The active work is the Intel/OpenVINO LoRA optimization pipeline under `training/fine-tuning`.
