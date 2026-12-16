@@ -157,8 +157,8 @@ class CPUSupervisorTests(unittest.TestCase):
         self.assertEqual(self.reason({"native_started_monotonic": float("nan")}),
                          "native_clock_observation_invalid")
 
-    def interrupted_report(self):
-        report = self.reserve()
+    def interrupted_report(self, name="trial"):
+        report = self.reserve(name)
         report.update(admission=self.admission, native_request_attempts=2,
                       native_forward_attempts=4, native_forward_successes=3,
                       actual_native_inference_observed=True)
@@ -386,6 +386,82 @@ class CPUSupervisorTests(unittest.TestCase):
             rotary.buffers["inv_freq"].dtype = "bf16"
             with self.assertRaisesRegex(ValueError, "FP32 rotary buffer"):
                 canary.verify_rotary_buffers(model)
+
+
+    def test_interrupted_native_ledger_publication_preserves_staging_and_recovers_without_calls(self):
+        for point in ("during_write", "before_link"):
+            with self.subTest(point=point):
+                report = self.interrupted_report(point)
+                work = self.root / point
+                receipt = work / "execution-receipt.json"
+                with receipt.open("w", encoding="utf-8") as handle:
+                    tiny.write_receipt(handle, report)
+                before = receipt.read_bytes()
+                value = canary.derive_interrupted_run(report, hashlib.sha256(before).hexdigest())
+                destination = work / "native-run.json"
+
+                def partial_write(handle, result):
+                    handle.write('{"schema_version":1,')
+                    handle.flush()
+                    canary.os.fsync(handle.fileno())
+                    raise InterruptedError("synthetic publication stop")
+
+                interruption = (patch.object(tiny, "write_receipt", side_effect=partial_write)
+                                if point == "during_write" else
+                                patch.object(canary.os, "link", side_effect=InterruptedError("synthetic before-link stop")))
+                with interruption, self.assertRaises(InterruptedError):
+                    canary.publish_native_run(destination, value)
+                self.assertFalse(destination.exists())
+                stages = list(work.glob("native-run.json.staging-*"))
+                self.assertEqual(len(stages), 1)
+                interrupted_bytes = stages[0].read_bytes()
+                self.assertTrue(interrupted_bytes)
+
+                with patch.object(canary, "run_bundle", wraps=canary.run_bundle) as recorder, \
+                        redirect_stdout(io.StringIO()):
+                    self.assertEqual(canary.finish_experiment(work, {"status": "failed"}), 1)
+                recorder.assert_called_once()
+                self.assertEqual(recorder.call_args.kwargs["execution_mode"], "preflight")
+                self.assertEqual(len(recorder.call_args.args), 1)  # No invoke callback.
+                self.assertEqual(stages[0].read_bytes(), interrupted_bytes)
+                self.assertEqual(receipt.read_bytes(), before)
+                run = canary.read_json(destination)
+                self.assertEqual(run["valid_responses"], 1)
+                self.assertEqual(len(run["records"]), 4)
+                self.assertEqual(run["records"][0]["publisher_response"], report["records"][0]["publisher_response"])
+                self.assertEqual(run["records"][1]["error"], "supervisor_interrupted_outcome_unknown")
+                self.assertEqual(run["provenance"]["cpu_execution_receipt_sha256"], hashlib.sha256(before).hexdigest())
+                complete = destination.read_bytes()
+                with self.assertRaises(FileExistsError):
+                    canary.publish_native_run(destination, {"replacement": True})
+                self.assertEqual(destination.read_bytes(), complete)
+
+    def test_post_publication_interruption_keeps_the_referenced_cpu_receipt_immutable(self):
+        report = self.interrupted_report("published")
+        work = self.root / "published"
+        receipt = work / "execution-receipt.json"
+        with receipt.open("w", encoding="utf-8") as handle:
+            tiny.write_receipt(handle, report)
+        before = receipt.read_bytes()
+        sha = hashlib.sha256(before).hexdigest()
+
+        def publish_then_interrupt(current, directory, *args):
+            canary.publish_native_run(directory / "native-run.json",
+                                      canary.derive_interrupted_run(current, sha))
+            raise InterruptedError("synthetic interruption after atomic link")
+
+        with patch.object(canary.os, "setsid"), patch.object(canary.signal, "signal"), \
+                patch.object(canary, "execute_worker", side_effect=publish_then_interrupt):
+            with self.assertRaises(SystemExit) as stopped:
+                canary.worker_entry(str(work), {}, {}, {}, {}, Mock())
+        self.assertEqual(stopped.exception.code, 1)
+        self.assertEqual(receipt.read_bytes(), before)
+        run = canary.read_json(work / "native-run.json")
+        self.assertEqual(run["provenance"]["cpu_execution_receipt_sha256"], sha)
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(canary.finish_experiment(work, {"status": "failed"}), 1)
+        self.assertEqual(receipt.read_bytes(), before)
+        self.assertEqual(len(canary.read_json(work / "native-run.json")["records"]), 4)
 
 
 if __name__ == "__main__":

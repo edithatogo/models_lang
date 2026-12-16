@@ -143,6 +143,8 @@ outputs and interruptions. No successful response is created by replaying a
 callback after a stop. Earlier valid responses, raw publisher outputs and all
 later errors remain linked to the frozen denominator.
 
+The final native ledger is written to a unique staging file, flushed and fsynced, then published atomically with an exclusive hard link. Interrupted staging bytes remain intact; recovery uses a new staging file and never replaces an existing complete ledger. Once the complete ledger is published, the child also leaves its referenced CPU receipt unchanged after a later signal or error; supervision records the terminal failure separately.
+
 The final manifest binds raw hashes for the bundle, CPU execution receipt,
 software-loader proof, supervision receipt and native run. These are printed
 to public logs without an artifact upload. Even a complete passing canary is

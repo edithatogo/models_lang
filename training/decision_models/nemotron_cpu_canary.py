@@ -16,6 +16,7 @@ import platform
 import re
 import signal
 import sys
+import tempfile
 import time
 from urllib.parse import urlparse
 from urllib.request import Request, build_opener
@@ -823,9 +824,26 @@ def execute_worker(report: dict, work: Path, condition: dict, proofs: dict,
     result["provenance"]["cpu_execution_receipt_sha256"] = hashlib.sha256(
         (work / "execution-receipt.json").read_bytes()).hexdigest()
     validate_run(bundle, result)
-    with (work / "native-run.json").open("x", encoding="utf-8") as handle:
-        tiny.write_receipt(handle, result)
+    publish_native_run(work / "native-run.json", result)
     print(json.dumps(result, ensure_ascii=False, allow_nan=False), flush=True)
+
+
+def publish_native_run(path: Path, value: dict) -> None:
+    """Publish complete fsynced JSON without replacing an existing final ledger.
+
+    Unique staging files remain after success or interruption. A failed write
+    never creates the final name, so recovery can use a new staging file.
+    """
+    descriptor, filename = tempfile.mkstemp(prefix=path.name + ".staging-", dir=path.parent)
+    staging = Path(filename)
+    with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+        tiny.write_receipt(handle, value)
+    os.link(staging, path, follow_symlinks=False)
+    directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
 
 
 def worker_entry(work: str, condition: dict, proofs: dict, lock: dict, event: dict, connection) -> None:
@@ -847,11 +865,14 @@ def worker_entry(work: str, condition: dict, proofs: dict, lock: dict, event: di
     try:
         execute_worker(report, directory, condition, proofs, lock, event, save)
     except BaseException as error:
-        report["status"] = "failed"
-        report["error_type"] = type(error).__name__
-        report["error"] = str(error)[:2000]
-        # Active native rows remain unknown, including cancellation during a kernel.
-        save()
+        # Atomic publication makes an existing final ledger complete. Its CPU
+        # receipt hash must survive an error or signal after publication too.
+        if not (directory / "native-run.json").exists():
+            report["status"] = "failed"
+            report["error_type"] = type(error).__name__
+            report["error"] = str(error)[:2000]
+            # Active rows remain unknown, including cancellation during a kernel.
+            save()
         raise SystemExit(1) from None
     raise SystemExit(0 if report["status"] == "passed" else 1)
 
@@ -1111,8 +1132,7 @@ def finish_experiment(work: Path, supervisor: dict) -> int:
             raise ValueError("completed native ledger receipt binding differs")
     else:
         run = derive_interrupted_run(report, receipt_sha)
-        with run_path.open("x", encoding="utf-8") as handle:
-            tiny.write_receipt(handle, run)
+        publish_native_run(run_path, run)
     passed = (supervisor["status"] == "passed" and report["status"] == "passed"
               and run["valid_responses"] == 4)
     files = {}
