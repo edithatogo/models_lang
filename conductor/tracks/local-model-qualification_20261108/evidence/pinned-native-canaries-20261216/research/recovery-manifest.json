@@ -179,13 +179,13 @@
     },
     {
       "path": "jobs/README.md",
-      "bytes": 7700,
-      "sha256": "ab789bc9effd10589f19ca455693d41e3cf896b0fa3558a4b76f03fb062bfd68"
+      "bytes": 8105,
+      "sha256": "85f6752d477d71825a964a3c4b7b7b679a62e5e770071634ea6befe5c746dffd"
     },
     {
       "path": "jobs/bootstrap.py",
-      "bytes": 5680,
-      "sha256": "9cc633847a5683b1a9a507e9a43cd78144fdb2ad18fd72ec3dac19700cf9a323"
+      "bytes": 7810,
+      "sha256": "2691d11b87bbbf0a8419003c9fe713da208da6274267bf79b57908d68a0c8d6a"
     },
     {
       "path": "jobs/build_payloads.py",
@@ -204,8 +204,8 @@
     },
     {
       "path": "jobs/elephant/job-config.json",
-      "bytes": 5075,
-      "sha256": "113747f8b6de851b14ef8fe57af3eaf6872b76cb01346b487e5e5201be519812"
+      "bytes": 5749,
+      "sha256": "5a544439f428ab2eec4913ffba55fff8b0792dffbd306b3d72ececfc39848daa"
     },
     {
       "path": "jobs/elephant/requirements.lock",
@@ -219,8 +219,8 @@
     },
     {
       "path": "jobs/mammoth/job-config.json",
-      "bytes": 5422,
-      "sha256": "56ca5db2493e88189df0a477a8898f2ac40cb5e6f820610965d74e9e28bb361d"
+      "bytes": 6096,
+      "sha256": "2edb17f53abd7a62ba4c4772f55b6a2c7b9b85cb6f2c9c9ca69bc30cbc091ca8"
     },
     {
       "path": "jobs/mammoth/requirements.lock",
@@ -229,8 +229,8 @@
     },
     {
       "path": "jobs/native_job.py",
-      "bytes": 11213,
-      "sha256": "1db82df9a3437adaeca645c3c18406cb12d5fc6b1d96b49efe36c36615f545c7"
+      "bytes": 12761,
+      "sha256": "68877eeb68bc2cfac477101b79addd8ed397bb0eae8a3324471491d6ac141a6a"
     },
     {
       "path": "jobs/nemotron/dependency-metadata.json",
@@ -239,8 +239,8 @@
     },
     {
       "path": "jobs/nemotron/job-config.json",
-      "bytes": 5240,
-      "sha256": "4c5dac70ae9873c2a71780c1b82346f594d229d65d79063edca116ab93d58a93"
+      "bytes": 5627,
+      "sha256": "361a4b6c20e733664f86c9232df7818b1e9b5ee36956a47591edc112ad6c7892"
     },
     {
       "path": "jobs/nemotron/requirements.lock",
@@ -259,8 +259,8 @@
     },
     {
       "path": "jobs/test_preparation.py",
-      "bytes": 4306,
-      "sha256": "dc7aa2c6ca34dfa05dbdddbbdaff922ded79a2777ba21ba9c4ef94dab45b47d5"
+      "bytes": 6268,
+      "sha256": "e2480dae2f68b36a6917a257f4afe19fdeaf99e285fcc2c8ff23494b2b1023da"
     },
     {
       "path": "nemotron/README.md",
@@ -298,6 +298,11 @@
       "sha256": "0d72ec0725028678a0e66e218f1073e9be2719b26533d680dbda7443c00cd923"
     },
     {
+      "path": "research/base-runtime-reconciliation.json",
+      "bytes": 891,
+      "sha256": "706e36030ec09452a646fabf70378ecc1dd8443e878ad4380ea29dbc0259c4d7"
+    },
+    {
       "path": "research/external-attempt-ledger.json",
       "bytes": 2678,
       "sha256": "40030c14a220b28f09edb54607cda735ac7a7225f603238793c31bdd3df3fbcf"
@@ -314,8 +319,8 @@
     },
     {
       "path": "research/job-preparation-validation.json",
-      "bytes": 1415,
-      "sha256": "fc1208fd5863a76e1484f570cdd41742c400e4c786d15cd817390dc8cfe7d499"
+      "bytes": 2000,
+      "sha256": "623b203268ad1c980164338ddd69749fcfc78a7577e79e5c8f972d6a4e37af56"
     },
     {
       "path": "research/mammoth-assets.json",
@@ -341,6 +346,11 @@
       "path": "research/space-closure.json",
       "bytes": 1441,
       "sha256": "414a6ab11ec71be0252b7afdea7df64fd94055f0e0c0f5887644a9eccf97a840"
+    },
+    {
+      "path": "research/verified-base-serve.patch",
+      "bytes": 41045,
+      "sha256": "f234c125f1d38d82104b9e1f24e75bde51e4401928acfba2fbf5c59ef2fb46b8"
     },
     {
       "path": "summary.json",

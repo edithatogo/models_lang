@@ -3,16 +3,46 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "jobs")]
-from native_job import artifact_lines
+from native_job import artifact_lines, planned_records, write_checkpoint
+from canary_core import json_bytes
+from bootstrap import checkpoint_artifact
 from recover_job_artifact import recover
 from build_payloads import build
 
 
 class PreparationTests(unittest.TestCase):
+    def test_decoded_artifact_limit_matches_producer_and_decoder(self):
+        size = 1000000 - len(json_bytes({"diagnostic": ""}))
+        value = {"diagnostic": "x" * size}
+        self.assertEqual(len(recover(artifact_lines(value))), 1000000)
+        with self.assertRaisesRegex(ValueError, "decoded byte limit"):
+            artifact_lines({"diagnostic": "x" * (size + 1)})
+
+    def test_checkpoint_retains_success_unknown_and_unattempted_rows(self):
+        spec = json.loads((ROOT / "jobs/elephant/job-config.json").read_text())
+        protocol = json.loads((ROOT / "jobs/protocol.json").read_text())
+        record = {"records": planned_records(spec, protocol), "status": "running"}
+        response = json.loads((ROOT / "evidence/elephant/call-01-receipt.json").read_text())["response"]
+        record["records"][0].update(status="response", native_method_entered=True, response=response)
+        record["records"][1].update(status="in_progress", native_method_entered=True)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "native-canary-checkpoint.json"
+            write_checkpoint(record, path)
+            self.assertFalse(path.with_suffix(".pending").exists())
+            recovered = json.loads(recover(checkpoint_artifact(Path(directory), "native_canary", {"type": "Timeout"})))
+        self.assertEqual([row["status"] for row in recovered["records"]],
+                         ["response", "unknown_after_interruption", "unattempted", "unattempted"])
+        self.assertEqual(recovered["records"][0]["response"], response)
+        self.assertTrue(recovered["inference_attempted"])
+        self.assertTrue(recovered["inference_executed"])
+        self.assertEqual(recovered["native_method_calls"], 2)
+        self.assertEqual(recovered["completed_native_responses"], 1)
+
     def evidence(self):
         return {"records": [json.loads((ROOT / "evidence/elephant" / f"call-0{i}-receipt.json").read_text()) for i in range(1, 4)],
                 "environment": json.loads((ROOT / "evidence/nemotron/preflight-environment.json").read_text())}

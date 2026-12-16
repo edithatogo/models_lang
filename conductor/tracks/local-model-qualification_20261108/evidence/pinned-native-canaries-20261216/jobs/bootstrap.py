@@ -5,6 +5,7 @@ No network call occurs on import. Every execution requires an external approval.
 """
 
 import hashlib
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -23,6 +24,26 @@ INTERNAL_SECONDS = 1680
 
 def _deadline(_signal, _frame):
     raise TimeoutError("Bootstrap-wide 28-minute deadline reached")
+
+
+def checkpoint_artifact(root, stage, error):
+    """Recover completed responses after forced termination without another call."""
+    checkpoint = root / "native-canary-checkpoint.json"
+    if not checkpoint.exists():
+        return []
+    if checkpoint.stat().st_size > 1000000:
+        raise ValueError("Checkpoint exceeds the decoded byte limit")
+    record = json.loads(checkpoint.read_bytes())
+    record["status"] = "interrupted"
+    record["checkpoint_recovered_at_utc"] = datetime.now(timezone.utc).isoformat()
+    record["interruption"] = {"stage": stage, "error": error, "checkpoint_recovered": True}
+    for row in record["records"]:
+        if row["status"] == "in_progress":
+            row["status"] = "unknown_after_interruption"
+            row["error"] = {"type": "Interrupted", "message": "Native outcome not observed; no retry."}
+    sys.path.insert(0, str(root))
+    from native_job import artifact_lines
+    return artifact_lines(record)
 
 
 def main():
@@ -95,10 +116,30 @@ def main():
                         artifact.append(line.rstrip("\n"))
                         if sum(len(row.encode()) + 1 for row in artifact) > 60000:
                             raise ValueError("Artifact exceeds retrieval bound")
+        if artifact:
+            try:
+                chunks = [json.loads(line) for line in artifact]
+                complete = (len(chunks) == chunks[0]["total"] and
+                    sorted(row["index"] for row in chunks) == list(range(len(chunks))) and
+                    all(row["total"] == len(chunks) and row["sha256"] == chunks[0]["sha256"] for row in chunks))
+            except (ValueError, KeyError, TypeError):
+                complete = False
+            if not complete:
+                artifact = []
+                error = error or {"type": "IncompleteArtifact", "message": "Recovering the last atomic checkpoint."}
+        checkpoint_recovered = False
+        if not artifact:
+            error = error or {"type": "MissingArtifact", "message": "No complete native log artifact was retained."}
+            try:
+                artifact = checkpoint_artifact(root, stage, error)
+                checkpoint_recovered = bool(artifact)
+            except Exception as exc:
+                error = {"type": type(exc).__name__, "message": str(exc)[:1200]}
         receipt = {"kind": "native_canary_bootstrap", "candidate": CANDIDATE,
             "source_commit": SOURCE_COMMIT, "stage": stage, "error": error,
             "elapsed_seconds": round(time.monotonic() - started, 3),
             "native_artifact_present": bool(artifact),
+            "checkpoint_recovered": checkpoint_recovered,
             "inference_status": "read_native_artifact" if artifact else "unknown_if_native_stage_entered",
             "diagnostic_tail": tail if error else None, "paid_authorization": "external_operator_required"}
         line = json.dumps(receipt, separators=(",", ":"))

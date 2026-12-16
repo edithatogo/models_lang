@@ -3,11 +3,15 @@
   "mode": "offline_stdlib_only",
   "model_inference_requests": 0,
   "packages_installed": 0,
-  "tests": 7,
+  "tests": 9,
   "exit_code": 0,
-  "output": "test_complete_observed_evidence_round_trip_and_log_bounds (test_preparation.PreparationTests.test_complete_observed_evidence_round_trip_and_log_bounds) ... ok\ntest_deployed_source_locks_and_protocol_preserved (test_preparation.PreparationTests.test_deployed_source_locks_and_protocol_preserved) ... ok\ntest_digest_tampering_rejected (test_preparation.PreparationTests.test_digest_tampering_rejected) ... ok\ntest_duplicate_chunk_rejected (test_preparation.PreparationTests.test_duplicate_chunk_rejected) ... ok\ntest_fresh_requests_and_bounded_unprivileged_payloads (test_preparation.PreparationTests.test_fresh_requests_and_bounded_unprivileged_payloads) ... ok\ntest_missing_chunk_rejected (test_preparation.PreparationTests.test_missing_chunk_rejected) ... ok\ntest_original_quota_ledger_remains_halted (test_preparation.PreparationTests.test_original_quota_ledger_remains_halted) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.017s\n\nOK\n",
+  "output": "test_checkpoint_retains_success_unknown_and_unattempted_rows (test_preparation.PreparationTests.test_checkpoint_retains_success_unknown_and_unattempted_rows) ... ok\ntest_complete_observed_evidence_round_trip_and_log_bounds (test_preparation.PreparationTests.test_complete_observed_evidence_round_trip_and_log_bounds) ... ok\ntest_decoded_artifact_limit_matches_producer_and_decoder (test_preparation.PreparationTests.test_decoded_artifact_limit_matches_producer_and_decoder) ... ok\ntest_deployed_source_locks_and_protocol_preserved (test_preparation.PreparationTests.test_deployed_source_locks_and_protocol_preserved) ... ok\ntest_digest_tampering_rejected (test_preparation.PreparationTests.test_digest_tampering_rejected) ... ok\ntest_duplicate_chunk_rejected (test_preparation.PreparationTests.test_duplicate_chunk_rejected) ... ok\ntest_fresh_requests_and_bounded_unprivileged_payloads (test_preparation.PreparationTests.test_fresh_requests_and_bounded_unprivileged_payloads) ... ok\ntest_missing_chunk_rejected (test_preparation.PreparationTests.test_missing_chunk_rejected) ... ok\ntest_original_quota_ledger_remains_halted (test_preparation.PreparationTests.test_original_quota_ledger_remains_halted) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.049s\n\nOK\n",
   "published_initial_evidence_files_checked": 48,
   "published_initial_evidence_commit": "8b962ab09a16c9396d0d6596f1a6e9cfca42eb8c",
+  "resolved_review_findings": [
+    "Producer and decoder now share 1 MB decoded bound, with exact-boundary test.",
+    "Atomic four-row checkpoints preserve completed outcomes after forced termination; in-progress and unattempted states remain explicit."
+  ],
   "limitations": [
     "No A100 image startup, installation or GPU execution test.",
     "No paid job launched."

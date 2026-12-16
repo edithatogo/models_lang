@@ -26,7 +26,7 @@ Checkpoint download is restricted to the pinned revision and selected inventory.
 
 ## Execution and cost bounds
 
-Every external job has `timeout=1800` seconds and `schedulingTimeoutSeconds=300`. A shorter 1680-second bootstrap-wide alarm starts before source downloads and installation. Wheel installation is separately limited to at most 600 seconds; the native subprocess only receives the remaining internal budget. On timeout, the bootstrap kills the process group and retains a bounded failure receipt. The platform timeout remains the final limit if a process or CUDA operation does not respond.
+Every external job has `timeout=1800` seconds and `schedulingTimeoutSeconds=300`. A shorter 1680-second bootstrap-wide alarm starts before source downloads and installation. Wheel installation is separately limited to at most 600 seconds; the native subprocess only receives the remaining internal budget. On timeout, the bootstrap kills the process group and retains a bounded failure receipt. The native runner atomically checkpoints all four planned rows before native entry and after every call. If termination interrupts a later call or final log emission, the bootstrap recovers the last checkpoint: completed responses remain intact, an in-progress outcome is marked unknown, and later rows remain unattempted. No call is repeated. The platform timeout remains the final limit if a process or CUDA operation does not respond.
 
 There are no exposed ports, web servers, volumes, private inputs, secret arguments, or forwarded Hugging Face tokens. Public model downloads explicitly use `token=False`; implicit token lookup is disabled. Each model receives exactly the four scheduled new call IDs if all steps succeed. The first setup or native error stops the job, and there is no inference retry. Planned call IDs remain in the result even when later calls are missing. `inference_attempted`, native-method entry count, successful `inference_executed` and completed response count are separate fields.
 
@@ -34,7 +34,7 @@ After approval, the operator should submit at most these three payloads, once ea
 
 ## Retrieval and interpretation
 
-Pip, downloads and model progress are captured in an ephemeral log file. Only a bounded diagnostic tail is emitted on error. The complete native result is compressed and split into checksum-bound JSON log chunks, totaling at most 60KB and fewer than 3900 characters per line, below the connector's 80KB/4000-character limits. No persistent output upload or token is required.
+Pip, downloads and model progress are captured in an ephemeral log file. Only a bounded diagnostic tail is emitted on error. The complete native result is compressed and split into checksum-bound JSON log chunks, totaling at most 60KB and fewer than 3900 characters per line, below the connector's 80KB/4000-character limits. Both producer and decoder enforce the same 1MB decoded bound. No persistent output upload or token is required.
 
 After a job finishes, retrieve its logs with `hf_job_logs`, save the returned JSON, and run:
 
@@ -48,6 +48,6 @@ The saved native answer and usage fields remain unchanged. Empty provider model 
 
 ## Verification already performed
 
-Seven offline standard-library tests passed for complete evidence round-trip, artifact bounds, missing/duplicate/corrupt chunk rejection, fresh four-call schedules, concrete payload resource/token bounds, preserved deployed source/protocol hashes and the unchanged halted ZeroGPU ledger. Tests imported no ML runtime and performed no network or inference. GPU execution, image startup and hash-locked installation for these prospective jobs remain untested until approved execution.
+Nine offline standard-library tests passed for complete evidence round-trip, artifact bounds, missing/duplicate/corrupt chunk rejection, fresh four-call schedules, concrete payload resource/token bounds, preserved deployed source/protocol hashes and the unchanged halted ZeroGPU ledger. Tests imported no ML runtime and performed no network or inference. GPU execution, image startup and hash-locked installation for these prospective jobs remain untested until approved execution.
 
 Primary documentation: [Hugging Face Jobs](https://huggingface.co/docs/hub/jobs), [Jobs pricing and hardware](https://huggingface.co/docs/hub/jobs-overview), and the pinned publisher model/source links in the parent report.

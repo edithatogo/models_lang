@@ -172,7 +172,7 @@
     },
     {
       "path": "native_job.py",
-      "sha256": "1db82df9a3437adaeca645c3c18406cb12d5fc6b1d96b49efe36c36615f545c7"
+      "sha256": "68877eeb68bc2cfac477101b79addd8ed397bb0eae8a3324471491d6ac141a6a"
     },
     {
       "path": "protocol.json",
@@ -184,5 +184,16 @@
     }
   ],
   "qualification_status": "unqualified",
-  "paid_launch_authorized": false
+  "runtime_source": {
+    "repository": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+    "revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+    "custom_code_reviewed": [
+      "modeling_nemotron_decision.py",
+      "decision_attention.py",
+      "decision_utils.py"
+    ],
+    "decision_attention_layout": "state_sees_own_question",
+    "attention_backend": "sdpa"
+  },
+  "requires_external_budget_approval": true
 }

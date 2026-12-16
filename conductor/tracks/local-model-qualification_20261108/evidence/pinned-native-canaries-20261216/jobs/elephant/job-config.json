@@ -130,7 +130,7 @@
     },
     {
       "path": "native_job.py",
-      "sha256": "1db82df9a3437adaeca645c3c18406cb12d5fc6b1d96b49efe36c36615f545c7"
+      "sha256": "68877eeb68bc2cfac477101b79addd8ed397bb0eae8a3324471491d6ac141a6a"
     },
     {
       "path": "protocol.json",
@@ -174,5 +174,17 @@
     }
   ],
   "qualification_status": "unqualified",
-  "paid_launch_authorized": false
+  "runtime_source": {
+    "repository": "OmniJev/OneJev",
+    "revision": "81ce62f1597c91e46767d4d02d6ac2e18534fe94",
+    "patch_model_revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+    "patch_git_blob": "7a432e8d254a9838b04ca3a155547ec3b3c70e78",
+    "vendored_from_space": "hugging-apps/elephant-1",
+    "vendored_space_revision": "a3e3a05f626e3bc2652a68c338ff8e1a40e18c68",
+    "reviewed_delta": "engine.py line 99: replace device_map with module-scope .to(\"cuda\") for ZeroGPU.",
+    "patch_sha256": "f234c125f1d38d82104b9e1f24e75bde51e4401928acfba2fbf5c59ef2fb46b8",
+    "patch_bytes": 41045,
+    "patch_byte_identical_across_base_models": true
+  },
+  "requires_external_budget_approval": true
 }

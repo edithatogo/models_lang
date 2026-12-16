@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "patch_bytes_identical": true,
+  "compared_complete_publisher_files": true,
+  "patch_bytes": 41045,
+  "patch_git_blob": "7a432e8d254a9838b04ca3a155547ec3b3c70e78",
+  "patch_sha256": "f234c125f1d38d82104b9e1f24e75bde51e4401928acfba2fbf5c59ef2fb46b8",
+  "models": [
+    {
+      "model_id": "baselabs/elephant-1",
+      "revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+      "path": "serve.patch"
+    },
+    {
+      "model_id": "baselabs/mammoth-1",
+      "revision": "858aab610d4d124315ebf72d2f36c5e7341f758f",
+      "path": "serve.patch"
+    }
+  ],
+  "onejev_revision": "81ce62f1597c91e46767d4d02d6ac2e18534fe94",
+  "reviewed_runtime_adaptation": "engine.py line 99 replaces device_map with module-scope .to(\"cuda\"); frozen qev source files are identical for both Base Labs jobs.",
+  "weights_downloaded_for_comparison": false,
+  "inference_requests": 0
+}

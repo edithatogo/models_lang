@@ -20,11 +20,14 @@ import zlib
 from canary_core import digest_file, json_bytes, memory_observation, utc_now, verify_asset
 
 ROOT = Path(__file__).resolve().parent
+MAX_ARTIFACT_BYTES = 1000000
 
 
 def artifact_lines(value):
     """Bound complete output for HF Jobs' 80KB log and 4KB line limits."""
     raw = json_bytes(value)
+    if len(raw) > MAX_ARTIFACT_BYTES:
+        raise ValueError("Complete artifact exceeds decoded byte limit")
     encoded = base64.b64encode(zlib.compress(raw, 9)).decode("ascii")
     chunks = [encoded[index:index + 2500] for index in range(0, len(encoded), 2500)]
     rows = [{"kind": "native_canary_artifact", "encoding": "zlib+base64",
@@ -34,6 +37,35 @@ def artifact_lines(value):
     if sum(len(line.encode()) + 1 for line in lines) > 60000 or any(len(line) > 3900 for line in lines):
         raise ValueError("Complete artifact exceeds bounded Jobs log envelope")
     return lines
+
+
+def planned_records(spec, protocol):
+    schedule = {row["call_id"]: row for row in protocol["call_schedule"]}
+    cases = {case["case_id"]: case for case in protocol["cases"]}
+    rows = []
+    for call_id in spec["call_ids"]:
+        scheduled = schedule[call_id]
+        request = cases[scheduled["case_id"]]["request"]
+        rows.append({**scheduled, "request": request,
+            "request_sha256": hashlib.sha256(json_bytes(request)).hexdigest(),
+            "status": "unattempted", "native_method_entered": False,
+            "started_at_utc": None, "ended_at_utc": None, "response": None, "error": None})
+    return rows
+
+
+def write_checkpoint(record, path=None):
+    """Atomically retain the complete denominator before/after native calls."""
+    record["native_method_calls"] = sum(row["native_method_entered"] for row in record["records"])
+    record["completed_native_responses"] = sum(row["status"] == "response" for row in record["records"])
+    record["inference_attempted"] = record["native_method_calls"] > 0
+    record["inference_executed"] = record["completed_native_responses"] > 0
+    raw = json_bytes(record)
+    if len(raw) > MAX_ARTIFACT_BYTES:
+        raise ValueError("Checkpoint exceeds decoded artifact byte limit")
+    target = Path(path) if path is not None else ROOT / "native-canary-checkpoint.json"
+    temporary = target.with_suffix(".pending")
+    temporary.write_bytes(raw)
+    temporary.replace(target)
 
 
 def _timeout(_signum, _frame):
@@ -54,7 +86,10 @@ def run():
               "qualification_status": "unqualified", "data_class": "synthetic",
               "started_at_utc": utc_now(), "records": [], "assets": [],
               "runtime_image": spec["runtime_image"], "runtime_source_commit": os.environ["CANARY_SOURCE_REVISION"],
+              "runtime_source": spec["runtime_source"],
               "cross_runtime_limitation": spec["cross_runtime_limitation"]}
+    record["records"] = planned_records(spec, protocol)
+    write_checkpoint(record)
     signal.signal(signal.SIGALRM, _timeout)
     remaining = int(float(os.environ["CANARY_DEADLINE_EPOCH"]) - time.time())
     if remaining <= 0:
@@ -135,14 +170,12 @@ def run():
         else:
             raise ValueError("Unknown frozen model family")
         record["loaded_at_utc"] = utc_now()
-        for call_id in spec["call_ids"]:
-            scheduled = schedule[call_id]
-            case = next(case for case in protocol["cases"] if case["case_id"] == scheduled["case_id"])
-            request = case["request"]
-            row = {**scheduled, "request": request, "request_sha256": hashlib.sha256(json_bytes(request)).hexdigest(),
-                   "status": "attempted", "native_method_entered": False,
-                   "started_at_utc": utc_now(), "response": None, "error": None}
-            record["records"].append(row)
+        record["status"] = "running"
+        write_checkpoint(record)
+        for row in record["records"]:
+            request = row["request"]
+            row.update(status="in_progress", started_at_utc=utc_now())
+            write_checkpoint(record)
             started = time.perf_counter()
             try:
                 torch.cuda.synchronize()
@@ -152,18 +185,23 @@ def run():
                         native_request = SystemOneRequest.model_validate(request)
                         row["native_method_entered"] = True
                         record["inference_attempted"] = True
+                        write_checkpoint(record)
+                        started = time.perf_counter()
                         response, runtime_meta = model.decide(native_request)
                         response = response.model_dump()
                     else:
                         row["native_method_entered"] = True
                         record["inference_attempted"] = True
+                        write_checkpoint(record)
+                        started = time.perf_counter()
                         response = model.system_one(state=request["state"], questions=request["questions"],
                             tokenizer=tokenizer, decision_attention_layout="state_sees_own_question")
                         runtime_meta = {"decision_attention_layout": "state_sees_own_question"}
                 torch.cuda.synchronize()
+                elapsed_ms = (time.perf_counter() - started) * 1000
                 json_bytes(response)  # Reject non-finite or non-JSON values without changing the answer.
                 row.update(status="response", response=response, runtime_meta=runtime_meta,
-                           native_latency_ms=(time.perf_counter() - started) * 1000,
+                           native_latency_ms=elapsed_ms,
                            peak_cuda_allocated_bytes=torch.cuda.max_memory_allocated(),
                            peak_cuda_reserved_bytes=torch.cuda.max_memory_reserved())
                 record["inference_executed"] = True
@@ -172,14 +210,14 @@ def run():
                 raise
             finally:
                 row["ended_at_utc"] = utc_now()
+                write_checkpoint(record)
         record["status"] = "complete"
     except Exception as exc:
         record.update(status="error", error={"type": type(exc).__name__, "message": str(exc)})
     finally:
         signal.alarm(0)
         record["ended_at_utc"] = utc_now()
-        record["native_method_calls"] = sum(row["native_method_entered"] for row in record["records"])
-        record["completed_native_responses"] = sum(row["status"] == "response" for row in record["records"])
+        write_checkpoint(record)
         output = ROOT / "native-canary-result.json"
         output.write_bytes(json_bytes(record))
         for line in artifact_lines(record):
