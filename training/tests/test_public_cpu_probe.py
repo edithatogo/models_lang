@@ -128,6 +128,21 @@ class PublicCPUProbeTests(unittest.TestCase):
                     self.assertFalse(result["accounting_complete"])
                     self.assertIsNone(probe.effective_available({"MemAvailable": 500}, result))
 
+    def test_unavailable_v2_memory_controller_keeps_budget_unknown(self):
+        with TemporaryDirectory() as directory:
+            mount = Path(directory)
+            evidence = self.hierarchy(mount)
+            (mount / "cgroup.controllers").write_text("cpu io\n")
+            # A hybrid hierarchy may account memory through v1, which this
+            # v2-only probe has not measured. Missing v2 files are not a budget.
+            for membership in ("0::/", "7:memory:/limited\n0::/"):
+                with self.subTest(membership=membership):
+                    result = probe.cgroup_memory(membership, mount, **evidence)
+                    self.assertTrue(result["hierarchy_root"]["controllers_readable"])
+                    self.assertFalse(result["hierarchy_root"]["memory_controller_available"])
+                    self.assertFalse(result["accounting_complete"])
+                    self.assertIsNone(probe.effective_available({"MemAvailable": 500}, result))
+
     def test_mountinfo_path_escapes_are_decoded(self):
         with TemporaryDirectory(prefix="cpu probe ") as directory:
             mount = Path(directory)

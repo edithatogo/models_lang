@@ -112,6 +112,7 @@ def hierarchy_root_evidence(
             nested_mounts.append(mountpoint)
     entry = matches[0] if len(matches) == 1 else {}
     controllers = read_text(mount / "cgroup.controllers")
+    memory_controller_available = controllers is not None and "memory" in controllers.split()
     verified = (
         mount.is_absolute()
         and cgroup_namespace == INITIAL_CGROUP_NAMESPACE
@@ -119,7 +120,7 @@ def hierarchy_root_evidence(
         and entry.get("filesystem") == "cgroup2"
         and entry.get("root") == "/"
         and not nested_mounts
-        and controllers is not None
+        and memory_controller_available
     )
     return {
         "verified": verified,
@@ -132,6 +133,7 @@ def hierarchy_root_evidence(
         "nested_mounts": nested_mounts,
         "controllers_raw": controllers,
         "controllers_readable": controllers is not None,
+        "memory_controller_available": memory_controller_available,
     }
 
 
