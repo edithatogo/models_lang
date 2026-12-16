@@ -8,6 +8,7 @@ import hashlib
 import importlib
 import importlib.metadata
 import json
+import math
 import multiprocessing
 import os
 from pathlib import Path
@@ -248,6 +249,7 @@ def verify_installed_runtime(lock: dict) -> dict:
         raise ValueError("local-only no-token loading flags are required")
     torch.set_num_threads(2)
     torch.set_num_interop_threads(1)
+    torch.use_deterministic_algorithms(True)
     return {"versions": versions, "python": platform.python_version(),
             "torch_cuda_build": None, "cuda_available": False}
 
@@ -292,3 +294,241 @@ def tensor_map_budget(model, device_map: dict, largest_shard: int) -> dict:
             "static_cpu_tensor_bytes": resident, "largest_disk_block_bytes": active,
             "largest_shard_bytes": largest_shard,
             "loader_resident_limit_bytes": largest_shard + resident + 2 * GIB}
+
+
+
+def verify_rotary_buffers(model) -> dict:
+    """Compare both nonpersistent FP32 buffers with the pinned native initializer."""
+    import torch
+    rotary = model.model.rotary_emb
+    reference = type(rotary)(model.model.config, device=torch.device("cpu"))
+    expected_names = {"inv_freq", "original_inv_freq"}
+    actual = dict(rotary.named_buffers())
+    expected = dict(reference.named_buffers())
+    if set(actual) != expected_names or set(expected) != expected_names:
+        raise ValueError("unexpected native rotary buffer inventory")
+    if not expected_names <= rotary._non_persistent_buffers_set:
+        raise ValueError("native rotary buffers must remain nonpersistent")
+    result = {}
+    width = model.config.head_dim // 2
+    for name in sorted(expected_names):
+        value, original = actual[name], expected[name]
+        if (value.device.type != "cpu" or value.dtype != torch.float32
+                or list(value.shape) != [width]
+                or original.dtype != torch.float32 or not torch.equal(value, original)):
+            raise ValueError("native YaRN FP32 rotary buffer identity changed")
+        result[name] = {"device": "cpu", "dtype": "torch.float32", "shape": [width],
+                        "sha256": tiny.tensor_digest(value, torch)}
+    scaling = float(rotary.attention_scaling)
+    if not math.isfinite(scaling) or scaling <= 0 or scaling != float(reference.attention_scaling):
+        raise ValueError("native attention scaling changed")
+    result["attention_scaling"] = scaling
+    return result
+
+def new_meta_model(native, configuration: dict):
+    from accelerate import init_empty_weights
+    from transformers import Ministral3Config
+
+    config = Ministral3Config.from_dict(copy.deepcopy(configuration))
+    config._attn_implementation = "sdpa"
+    # BF16 parameter placeholders; native YaRN explicitly constructs FP32 buffers.
+    import torch
+    previous = torch.get_default_dtype()
+    try:
+        torch.set_default_dtype(torch.bfloat16)
+        with init_empty_weights(include_buffers=False):
+            model = native.NemotronForDecision(config).eval()
+    finally:
+        torch.set_default_dtype(previous)
+    verify_rotary_buffers(model)
+    return model
+
+
+def payload_digest(path: Path, offset: int, length: int) -> str:
+    result = hashlib.sha256()
+    with path.open("rb", buffering=0) as handle:
+        handle.seek(offset)
+        remaining = length
+        while remaining:
+            raw = handle.read(min(1024 * 1024, remaining))
+            if not raw:
+                raise ValueError("truncated tensor payload")
+            result.update(raw)
+            remaining -= len(raw)
+    return result.hexdigest()
+
+
+def bounded_cpu_tensor_digest(value, torch) -> str:
+    result = hashlib.sha256()
+    flat = value.detach().reshape(-1)
+    for start in range(0, flat.numel(), 512 * 1024):
+        result.update(flat[start:start + 512 * 1024].contiguous().view(torch.uint8).numpy().tobytes())
+    return result.hexdigest()
+
+
+def load_and_verify(native, configuration: dict, checkpoint: Path, source: Path,
+                    offload: Path, allowed_shards: list[str] | None, *, full: bool) -> tuple:
+    import torch
+    from accelerate import load_checkpoint_and_dispatch
+    from transformers import AutoTokenizer
+    from training.decision_models.native_tensor_inventory import inspect_sharded_inventory
+
+    model = new_meta_model(native, configuration)
+    expected = expected_tensors(model)
+    inventory = inspect_sharded_inventory(checkpoint, expected, allowed_shards=allowed_shards)
+    if full and (inventory["tensor_count"] != 309
+                 or inventory["total_tensor_bytes"] != 16_979_107_840):
+        raise ValueError("trained tensor inventory does not match the frozen checkpoint")
+    initial_rotary = verify_rotary_buffers(model)
+    device_map = explicit_device_map(model)
+    largest_shard = max(value["file_bytes"] for value in inventory["shards"].values())
+    budget = tensor_map_budget(model, device_map, largest_shard)
+    model = load_checkpoint_and_dispatch(
+        model, str(checkpoint), device_map=device_map, dtype=torch.bfloat16,
+        offload_folder=str(offload), offload_state_dict=True, strict=True,
+        force_hooks=True, preload_module_classes=SOURCE_CLASSES,
+    )
+    model.eval()
+    if verify_rotary_buffers(model) != initial_rotary:
+        raise ValueError("native rotary buffers changed during checkpoint dispatch")
+    model.decision_config = type(model.decision_config).from_pretrained(
+        source, local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(
+        source, local_files_only=True, trust_remote_code=False)
+    if (model.decision_config.decision_attention_layout != "state_sees_own_question"
+            or model.model.config._attn_implementation != "sdpa"):
+        raise ValueError("loaded native attention condition changed")
+    index = read_json(offload / "index.json")
+    checked = []
+    for name, parameter in model.named_parameters():
+        item = inventory["tensors"][name]
+        shard = inventory["shards"][item["shard"]]
+        original = payload_digest(
+            checkpoint / item["shard"], 8 + shard["header_bytes"] + item["data_offsets"][0],
+            item["bytes"])
+        prefix = max((p for p in device_map if name == p or name.startswith(p + ".")), key=len)
+        target = device_map[prefix]
+        if parameter.dtype != torch.bfloat16 or list(parameter.shape) != item["shape"]:
+            raise ValueError("loaded tensor shape or BF16 dtype changed")
+        if target == "cpu":
+            if parameter.device.type != "cpu" or bounded_cpu_tensor_digest(parameter, torch) != original:
+                raise ValueError("materialized CPU tensor differs from the verified checkpoint")
+        else:
+            if parameter.device.type != "meta" or index.get(name, {}).get("dtype") != "bfloat16":
+                raise ValueError("only planned BF16 disk tensors may remain meta")
+            path = offload / (name + ".dat")
+            if path.stat().st_size != item["bytes"] or payload_digest(path, 0, item["bytes"]) != original:
+                raise ValueError("offloaded tensor bytes differ from the verified checkpoint")
+        checked.append({"name": name, "sha256": original, "device": target})
+    if set(index) != {row["name"] for row in checked if row["device"] == "disk"}:
+        raise ValueError("unexpected disk offload tensor inventory")
+    for block in model.model.layers:
+        hook = getattr(block, "_hf_hook", None)
+        if (type(block).__name__ != "Ministral3DecoderLayer"
+                or not getattr(hook, "offload", False)
+                or not getattr(hook, "place_submodules", False)):
+            raise ValueError("whole-block disk hooks must actually be installed")
+    loaded = {
+        "tensor_count": inventory["tensor_count"], "tensor_bytes": inventory["total_tensor_bytes"],
+        "tensor_inventory_sha256": inventory["inventory_sha256"],
+        "device_map": device_map, "device_map_sha256": digest(device_map),
+        "verified_tensor_payloads_sha256": digest(checked),
+        "complete_key_shape_dtype_validation": True, "all_trained_tensors_bf16": True,
+        "cpu_parameters_materialized": True, "only_planned_disk_parameters_meta": True,
+        "embedding_device": str(model.get_input_embeddings().weight.device),
+        "head_device": str(model.lm_head.weight.device),
+        "native_rotary_buffers": initial_rotary,
+        "memory_budget": budget,
+    }
+    return model, tokenizer, loaded
+
+
+def sharded_loader_proof(source: Path, native, work: Path, progress) -> dict:
+    """Generate tiny random shards locally, then exercise the exact trained loader path."""
+    import gc
+    import torch
+    from transformers import AutoTokenizer, Ministral3Config
+
+    configuration = read_json(source / "config.json")
+    configuration.update(tiny.TINY_OVERRIDES)
+    configuration["_attn_implementation"] = "sdpa"
+    torch.manual_seed(20261217)
+    config = Ministral3Config.from_dict(configuration)
+    config._attn_implementation = "sdpa"
+    previous = torch.get_default_dtype()
+    try:
+        torch.set_default_dtype(torch.bfloat16)
+        model = native.NemotronForDecision(config).eval()
+    finally:
+        torch.set_default_dtype(previous)
+    initial_rotary = verify_rotary_buffers(model)
+    model.decision_config = type(model.decision_config).from_pretrained(source, local_files_only=True)
+    tokenizer = AutoTokenizer.from_pretrained(source, local_files_only=True, trust_remote_code=False)
+    frozen, requests = tiny.build_toy_requests()
+    report = {
+        "schema_version": 1, "evidence_kind": "software_cpu_sharded_loader_smoke",
+        "status": "incomplete", "source_revision": REVISION,
+        "model_id": tiny.TOY_ID, "identity_kind": "synthetic_seeded_random_weights",
+        "trained_checkpoint_weights_loaded": False, "full_checkpoint_inference_attempts": 0,
+        "software_request_attempts": 0, "software_forward_attempts": 0,
+        "software_forward_successes": 0, "inference_executed": False,
+        "weights_sha256": tiny.random_weights_digest(model, torch),
+        "fixture_sha256": frozen["fixture_sha256"], "protocol_sha256": frozen["protocol_sha256"],
+        "records": [{"phase": phase, **row, "status": "not_attempted", "raw_response": None}
+                    for phase in ("resident", "meta_sharded_disk_load") for row in requests],
+    }
+    baseline = {}
+
+    def before_forward(module, inputs):
+        if report["software_forward_attempts"] >= 24:
+            raise ValueError("software loader forward budget exceeded")
+        report["software_forward_attempts"] += 1
+        progress(report)
+
+    def after_forward(module, inputs, output):
+        report["software_forward_successes"] += 1
+        report["inference_executed"] = True
+        progress(report)
+
+    for phase in ("resident", "meta_sharded_disk_load"):
+        if phase == "meta_sharded_disk_load":
+            saved = work / "tiny-sharded-checkpoint"
+            model.save_pretrained(saved, max_shard_size="12MB", safe_serialization=True)
+            model = None
+            gc.collect()
+            model, tokenizer, loaded = load_and_verify(
+                native, configuration, saved, source, work / "tiny-reload-offload", None, full=False)
+            report["verified_reload"] = loaded
+        model.register_forward_pre_hook(before_forward)
+        model.register_forward_hook(after_forward)
+        for row in [r for r in report["records"] if r["phase"] == phase]:
+            row["status"] = "in_progress_unknown_if_interrupted"
+            report["software_request_attempts"] += 1
+            report["inference_executed"] = None if not report["software_forward_successes"] else True
+            progress(report)
+            request = row["request"]
+            batches = model.prepare_decisions(
+                {"state": request["state"], "questions": request["questions"]},
+                tokenizer=tokenizer, decision_attention_layout="state_sees_own_question")
+            if len(batches) != 3 or any(b.model_inputs["input_ids"].numel() > 512 for b in batches):
+                raise ValueError("tiny sharded-loader request budget changed")
+            with torch.inference_mode():
+                raw = model.system_one(
+                    state=request["state"], questions=request["questions"], tokenizer=tokenizer,
+                    decision_attention_layout="state_sees_own_question")
+            row["raw_response"] = raw
+            normalized = tiny.normalize_toy_response(request, raw)
+            if phase == "resident":
+                baseline[row["case_id"]] = normalized
+            else:
+                row["parity_max_absolute_error"] = tiny.parity(
+                    baseline[row["case_id"]], normalized, absolute=1e-5, relative=1e-5)
+            if verify_rotary_buffers(model) != initial_rotary:
+                raise ValueError("native rotary buffers changed during software forward")
+            row["status"] = "response"
+            progress(report)
+    if report["software_forward_attempts"] != 24 or report["software_forward_successes"] != 24:
+        raise ValueError("incomplete software loader proof")
+    report["status"] = "passed"
+    progress(report)
+    return report
