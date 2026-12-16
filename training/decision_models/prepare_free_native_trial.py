@@ -42,6 +42,11 @@ def sha256(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+def ordered_bytes(value: object) -> bytes:
+    """Match the historical runtime's compact, order-preserving JSON digest."""
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
+
+
 def safe_path(value: str) -> bool:
     path = PurePosixPath(value)
     return bool(path.parts) and not path.is_absolute() and ".." not in path.parts and "\\" not in value
@@ -142,20 +147,41 @@ def build_preparation(experiment_id: str, *, created_at: str | None = None) -> d
             historical_protocol_sha = inputs[(source_dir / "protocol.json").as_posix()]
             if historical_protocol_sha != status["protocol_sha256"]:
                 raise ValueError("historical_protocol_mismatch")
+            old_protocol = read(source_dir / "protocol.json")
+            schedule = old_protocol["call_schedule"]
+            if [row["call_id"] for row in attempts] != [row["call_id"] for row in schedule[:len(attempts)]]:
+                raise ValueError("historical_attempt_schedule_mismatch")
+            cases = {row["case_id"]: row["request"] for row in old_protocol["cases"]}
+            if len(cases) != len(old_protocol["cases"]):
+                raise ValueError("duplicate_historical_case")
             assets = read(ARCHIVE / "evidence" / alias / "preflight-assets.json")
             # The runtime hashed compact, ordered JSON; its exported receipt
             # is pretty-printed. Bind both representations explicitly.
-            asset_bytes = json.dumps(assets, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
-            if sha256(asset_bytes) != status["assets_sha256"]:
+            if sha256(ordered_bytes(assets)) != status["assets_sha256"]:
                 raise ValueError("historical_asset_digest_mismatch")
+            environment = read(ARCHIVE / "evidence" / alias / "preflight-environment.json")
+            if sha256(ordered_bytes(environment)) != status["environment_sha256"]:
+                raise ValueError("historical_environment_digest_mismatch")
             asset_status = "verified_in_historical_container_only"
+            if any(attempt["boot_id"] != status["boot_id"] for attempt in attempts):
+                raise ValueError("historical_attempt_boot_mismatch")
             for attempt in responses:
                 receipt = read(ARCHIVE / "evidence" / alias / (attempt["call_id"] + "-receipt.json"))
+                slot = next(row for row in schedule if row["call_id"] == attempt["call_id"])
                 expected = {"call_id": attempt["call_id"], "model_id": identity,
                             "checkpoint_revision": revision, "protocol_sha256": historical_protocol_sha,
-                            "status": "response"}
+                            "case_id": slot["case_id"], "repetition": slot["repetition"], "status": "response"}
                 if any(receipt.get(key) != value for key, value in expected.items()):
                     raise ValueError("historical_response_identity_mismatch")
+                bindings = ("assets_sha256", "sources_lock_sha256", "environment_sha256",
+                            "boot_id", "observed_space_source_revision")
+                if any(receipt.get(key) != status[key] for key in bindings):
+                    raise ValueError("historical_response_execution_mismatch")
+                request_raw = ordered_bytes(receipt["request"])
+                if sha256(request_raw) != receipt["request_sha256"]:
+                    raise ValueError("historical_request_digest_mismatch")
+                if request_raw != ordered_bytes(cases[slot["case_id"]]):
+                    raise ValueError("historical_scheduled_request_mismatch")
                 raw_model_echoes.append(receipt["response"].get("model"))
         else:
             assets = read(ARCHIVE / "research/mammoth-assets.json")
@@ -180,8 +206,8 @@ def build_preparation(experiment_id: str, *, created_at: str | None = None) -> d
                    "current_local_assets_unverified", "new_runtime_source_not_admitted",
                    "new_workload_licence_disposition_missing", "consumer_admission_missing",
                    "native_responses_missing", "comparison_cohort_incomplete"]
-        reasons.append("public_native_runtime_not_deployed" if alias == "mammoth"
-                       else "public_native_runtime_sealed")
+        reasons.append("last_recorded_public_runtime_not_deployed" if alias == "mammoth"
+                       else "last_recorded_public_runtime_sealed")
         incompatibilities = []
         if historical_protocol_sha is not None and historical_protocol_sha != bundle["protocol_sha256"]:
             incompatibilities.append("different_historical_and_prospective_protocols")
@@ -201,7 +227,7 @@ def build_preparation(experiment_id: str, *, created_at: str | None = None) -> d
             "native_execution_readiness": "deferred", "execution_enabled": False,
             "dispatch_authorized": False, "inference_executed": False,
             "qualification_status": "unqualified", "maximum_spend_usd": 0,
-            "report_validation": "frozen_bundle_and_repository_evidence_validated_offline",
+            "report_validation": "frozen_bundle_and_evidence_bindings_validated_offline",
             "bundle_file": bundle_name, "bundle_sha256": sha256(files[bundle_name]),
             "protocol_sha256": bundle["protocol_sha256"], "fixture_sha256": bundle["fixture_sha256"],
             "planned_requests": inventory, "prospective_responses": 0,
@@ -235,7 +261,7 @@ def build_preparation(experiment_id: str, *, created_at: str | None = None) -> d
     report = {"schema_version": 1, "evidence_kind": "free_native_readiness_preflight", "report_mode": "offline",
               "experiment_id": experiment_id, "created_at": timestamp, "status": "deferred",
               "report_validation": "passed", "execution_enabled": False, "dispatch_authorized": False,
-              "inference_executed": False, "qualification_status": "unqualified",
+              "inference_executed": False, "qualification_status": "unqualified", "maximum_spend_usd": 0,
               "runner_policy": plan["runner_policy"], "rows": rows,
               "planned_request_count": len(planned), "prospective_response_count": 0,
               "paired_comparison_ready": False, "ledger_sha256": sha256(files["attempt-ledger.json"]),

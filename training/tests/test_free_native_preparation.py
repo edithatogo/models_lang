@@ -167,6 +167,43 @@ class FreeNativePreparationTests(unittest.TestCase):
                 with self.subTest(value=changed[:1]), self.assertRaises(ValueError):
                     self.build()
 
+    def test_historical_execution_bindings_cannot_be_changed(self):
+        with self.inputs() as root:
+            path = root / preparation.ARCHIVE / "evidence/elephant/call-01-receipt.json"
+            original = json.loads(path.read_text())
+            for field in ["assets_sha256", "sources_lock_sha256", "environment_sha256", "boot_id", "observed_space_source_revision"]:
+                changed = copy.deepcopy(original)
+                changed[field] = "0" * 64
+                path.write_text(json.dumps(changed))
+                with self.subTest(field=field), self.assertRaisesRegex(ValueError, "execution_mismatch"):
+                    self.build()
+
+    def test_historical_request_digest_and_frozen_schedule_are_required(self):
+        with self.inputs() as root:
+            path = root / preparation.ARCHIVE / "evidence/elephant/call-01-receipt.json"
+            original = json.loads(path.read_text())
+            changed = copy.deepcopy(original)
+            changed["request"]["state"] = {"ticket": "A different request"}
+            path.write_text(json.dumps(changed))
+            with self.assertRaisesRegex(ValueError, "request_digest_mismatch"):
+                self.build()
+            changed["request_sha256"] = preparation.sha256(preparation.ordered_bytes(changed["request"]))
+            path.write_text(json.dumps(changed))
+            with self.assertRaisesRegex(ValueError, "scheduled_request_mismatch"):
+                self.build()
+            changed = copy.deepcopy(original)
+            changed["case_id"] = "synthetic_invoice"
+            path.write_text(json.dumps(changed))
+            with self.assertRaisesRegex(ValueError, "identity_mismatch"):
+                self.build()
+            path.write_text(json.dumps(original))
+            ledger_path = root / preparation.ARCHIVE / "research/external-attempt-ledger.json"
+            ledger = json.loads(ledger_path.read_text())
+            ledger["attempts"][0]["boot_id"] = "different-boot"
+            ledger_path.write_text(json.dumps(ledger))
+            with self.assertRaisesRegex(ValueError, "attempt_boot_mismatch"):
+                self.build()
+
     def test_paid_policy_or_historical_count_change_fails_before_output(self):
         with self.inputs() as root:
             queue_path = root / "catalog/decision-trials.json"
