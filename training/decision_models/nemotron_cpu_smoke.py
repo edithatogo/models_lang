@@ -195,8 +195,8 @@ def cpu_bf16_parameters(module, torch) -> None:
 def installation_provenance(condition: dict) -> list[dict]:
     """Keep observed wheel identities separate from predeclared direct pins."""
     result = []
-    for variable in ("CPU_TORCH_INSTALL_REPORT", "CPU_NATIVE_INSTALL_REPORT"):
-        path = Path(os.environ[variable])
+    for filename in ("cpu-torch-install.json", "cpu-native-install.json"):
+        path = Path(os.environ["RUNNER_TEMP"]) / filename
         if not path.is_absolute():
             raise ValueError("absolute installation report path is required")
         value = json.loads(path.read_bytes())
@@ -217,10 +217,10 @@ def installation_provenance(condition: dict) -> list[dict]:
             raise ValueError("installation report direct version mismatch")
         if name == "torch":
             parsed = urlparse(selected["url"])
-            if (parsed.scheme != "https" or parsed.hostname != "download.pytorch.org"
+            if (parsed.scheme != "https" or parsed.hostname not in ("download.pytorch.org", "download-r2.pytorch.org")
                     or unquote(parsed.path).rsplit("/", 1)[-1] != source["wheel_filename"]):
                 raise ValueError("expected the explicit official CPU Torch wheel")
-        elif (selected["url"] != source["wheel_url"]
+        elif (selected["url"].split("#", 1)[0] != source["wheel_url"]
               or selected["sha256"] != source["wheel_sha256"]):
             raise ValueError("direct runtime wheel identity mismatch")
     return result

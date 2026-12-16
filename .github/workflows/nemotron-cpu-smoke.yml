@@ -47,8 +47,6 @@ jobs:
       OMP_NUM_THREADS: '2'
       MKL_NUM_THREADS: '2'
       PIP_NO_INPUT: '1'
-      CPU_TORCH_INSTALL_REPORT: ${{ runner.temp }}/cpu-torch-install.json
-      CPU_NATIVE_INSTALL_REPORT: ${{ runner.temp }}/cpu-native-install.json
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -57,8 +55,8 @@ jobs:
         run: |
           python3 -c 'import sys; assert sys.version_info[:2] == (3, 12)'
           python3 -m venv "$RUNNER_TEMP/nemotron-smoke-venv"
-          "$RUNNER_TEMP/nemotron-smoke-venv/bin/python" -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --retries 0 --timeout 30 --report "$CPU_TORCH_INSTALL_REPORT" --index-url https://download.pytorch.org/whl/cpu torch==2.13.0+cpu
-          "$RUNNER_TEMP/nemotron-smoke-venv/bin/python" -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --retries 0 --timeout 30 --report "$CPU_NATIVE_INSTALL_REPORT" 'transformers @ https://files.pythonhosted.org/packages/dd/e3/4dcdf5799f37a81fc147cf12ff520321132abb4aa7b682d75151fcbe6e47/transformers-5.25.0-py3-none-any.whl#sha256=8ca7a96cc329e5a053c9e770711e73d7bd9d77240ff62049fca6d253965cda52' 'accelerate @ https://files.pythonhosted.org/packages/8a/4c/34f0450479d01195027260da68d8a3880683f1640c3ca5adf64acb3185f1/accelerate-1.15.0-py3-none-any.whl#sha256=97eacca0b73e45cb867dbf8c5d5d4dc32219544300e0c8992c7334dc2ef33cec'
+          "$RUNNER_TEMP/nemotron-smoke-venv/bin/python" -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --retries 0 --timeout 30 --report "$RUNNER_TEMP/cpu-torch-install.json" --index-url https://download.pytorch.org/whl/cpu torch==2.13.0+cpu
+          "$RUNNER_TEMP/nemotron-smoke-venv/bin/python" -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --retries 0 --timeout 30 --report "$RUNNER_TEMP/cpu-native-install.json" 'transformers @ https://files.pythonhosted.org/packages/dd/e3/4dcdf5799f37a81fc147cf12ff520321132abb4aa7b682d75151fcbe6e47/transformers-5.25.0-py3-none-any.whl#sha256=8ca7a96cc329e5a053c9e770711e73d7bd9d77240ff62049fca6d253965cda52' 'accelerate @ https://files.pythonhosted.org/packages/8a/4c/34f0450479d01195027260da68d8a3880683f1640c3ca5adf64acb3185f1/accelerate-1.15.0-py3-none-any.whl#sha256=97eacca0b73e45cb867dbf8c5d5d4dc32219544300e0c8992c7334dc2ef33cec'
           "$RUNNER_TEMP/nemotron-smoke-venv/bin/python" -m pip check
       - name: Compare resident and forced-offload tiny random weights
         run: |

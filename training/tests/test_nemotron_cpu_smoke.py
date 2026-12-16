@@ -124,6 +124,53 @@ class NemotronCPUSmokeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 smoke.parity(left, right, absolute=1e-5, relative=1e-5)
 
+    def installation_reports(self, directory):
+        condition = smoke.load_condition()
+        rows = []
+        for name, source in condition["runtime_package_provenance"].items():
+            url = source.get("wheel_url")
+            digest = source.get("wheel_sha256")
+            if name == "torch":
+                url = "https://download-r2.pytorch.org/whl/cpu/" + source["wheel_filename"]
+                digest = "a" * 64  # Synthetic pip-report fixture, never actual-wheel evidence.
+            rows.append({
+                "metadata": {"name": name, "version": source["version"]},
+                "download_info": {"url": url, "archive_info": {"hashes": {"sha256": digest}}},
+            })
+        (directory / "cpu-torch-install.json").write_text(json.dumps({"install": rows[:1]}))
+        (directory / "cpu-native-install.json").write_text(json.dumps({"install": rows[1:]}))
+        return condition
+
+    def test_installation_provenance_records_official_cpu_wheel(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            condition = self.installation_reports(root)
+            with patch.dict(os.environ, {"RUNNER_TEMP": str(root)}):
+                result = smoke.installation_provenance(condition)
+            self.assertEqual(len(result), 3)
+            self.assertEqual(result[0]["version"], "2.13.0+cpu")
+            self.assertEqual(result[0]["sha256"], "a" * 64)
+
+    def test_installation_provenance_rejects_other_wheel_or_hash(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            condition = self.installation_reports(root)
+            cpu_path = root / "cpu-torch-install.json"
+            value = json.loads(cpu_path.read_bytes())
+            value["install"][0]["download_info"]["url"] = "https://example.org/torch.whl"
+            cpu_path.write_text(json.dumps(value))
+            with patch.dict(os.environ, {"RUNNER_TEMP": str(root)}):
+                with self.assertRaisesRegex(ValueError, "official CPU Torch"):
+                    smoke.installation_provenance(condition)
+            self.installation_reports(root)
+            native_path = root / "cpu-native-install.json"
+            value = json.loads(native_path.read_bytes())
+            value["install"][0]["download_info"]["archive_info"]["hashes"]["sha256"] = "0" * 64
+            native_path.write_text(json.dumps(value))
+            with patch.dict(os.environ, {"RUNNER_TEMP": str(root)}):
+                with self.assertRaisesRegex(ValueError, "wheel identity"):
+                    smoke.installation_provenance(condition)
+
     def environment(self, directory):
         path = directory / "event.json"
         path.write_text(json.dumps({"repository": {
