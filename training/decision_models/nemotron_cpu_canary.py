@@ -13,6 +13,7 @@ import multiprocessing
 import os
 from pathlib import Path
 import platform
+import re
 import signal
 import sys
 import time
@@ -80,7 +81,10 @@ def read_bound_proof(reference: dict, root: Path = ROOT) -> tuple[dict, str]:
     relative = Path(reference["path"])
     if relative.is_absolute() or ".." in relative.parts:
         raise ValueError("proof must be a repository-relative public receipt")
-    raw = (root / relative).read_bytes()
+    path = root / relative
+    if not path.resolve().is_relative_to(root.resolve()) or path.stat().st_size > 16 * 1024 ** 2:
+        raise ValueError("proof must be a bounded repository-relative public receipt")
+    raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != reference["sha256"]:
         raise ValueError("public proof bytes changed")
     value = json.loads(raw)
@@ -91,13 +95,7 @@ def read_bound_proof(reference: dict, root: Path = ROOT) -> tuple[dict, str]:
 
 def condition_and_proofs(*, require_execution: bool, root: Path = ROOT) -> tuple[dict, dict, dict]:
     condition = read_json(root / "training/decision_models/nemotron_cpu_canary.json")
-    if (condition["condition_id"] != CONDITION or condition["source_model_id"] != MODEL
-            or condition["source_revision"] != REVISION
-            or condition["maximum_spend_usd"] != 0 or condition["paid_fallback"] is not False
-            or condition["maximum_native_requests"] != 4
-            or condition["maximum_native_forward_attempts"] != 12
-            or condition["maximum_run_attempt"] != 1):
-        raise ValueError("unsupported CPU canary condition")
+    validate_condition(condition)
     if require_execution and condition["full_checkpoint_execution_enabled"] is not True:
         raise ValueError("trained checkpoint execution is deferred")
     proofs = condition["required_proofs"]
@@ -121,10 +119,12 @@ def condition_and_proofs(*, require_execution: bool, root: Path = ROOT) -> tuple
                 (root / "training/decision_models/probe_public_cpu.py").read_bytes()).hexdigest()):
         raise ValueError("exact public resource inventory proof is required")
     validate_capacity(resources, condition)
+    validate_tiny_proof(software, root)
     runtime, runtime_sha = read_bound_proof(proofs["runtime_lock"], root)
     validate_runtime_lock(runtime)
     if runtime.get("tiny_receipt_sha256") != software_sha:
         raise ValueError("runtime lock must derive from the successful tiny receipt")
+    verify_lock_observations(runtime, software)
     # Derived gate summaries bind the unchanged source receipts.
     summaries = {
         "native_tiny": {"evidence_kind": "software_cpu_offload_smoke", "status": "passed",
@@ -144,7 +144,14 @@ def validate_runtime_lock(value: dict) -> list[dict]:
         raise ValueError("CPU wheel inventory is missing")
     names = set()
     for row in wheels:
-        name = row["name"].lower().replace("_", "-")
+        if (not isinstance(row, dict) or not isinstance(row.get("name"), str)
+                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", row["name"])
+                or not isinstance(row.get("version"), str)
+                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+_-]*", row["version"])
+                or not isinstance(row.get("url"), str)
+                or any(c.isspace() for c in row["url"])):
+            raise ValueError("runtime wheel identity is malformed")
+        name = re.sub(r"[-_.]+", "-", row["name"].lower())
         parsed = urlparse(row["url"])
         sha = row["sha256"]
         if (name in names or name.startswith("nvidia-") or name == "triton"
@@ -157,7 +164,7 @@ def validate_runtime_lock(value: dict) -> list[dict]:
                 or any(c not in "0123456789abcdef" for c in sha)):
             raise ValueError("runtime lock must contain unique exact public CPU wheels")
         names.add(name)
-    selected = {row["name"].lower().replace("_", "-"): row["version"] for row in wheels}
+    selected = {re.sub(r"[-_.]+", "-", row["name"].lower()): row["version"] for row in wheels}
     if any(selected.get(name) != version for name, version in {
             "torch": "2.13.0+cpu", "transformers": "5.25.0", "accelerate": "1.15.0"}.items()):
         raise ValueError("CPU direct runtime versions changed")
@@ -210,6 +217,8 @@ def stream_assets(assets: list[dict], directory: Path, progress) -> list[dict]:
         name = asset["path"]
         if Path(name).name != name or name in (".", ".."):
             raise ValueError("flat frozen asset filename required")
+        if asset["verified_as"] not in ("git_blob_sha1", "lfs_sha256"):
+            raise ValueError("unsupported publisher content digest")
         url = "https://huggingface.co/" + MODEL + "/resolve/" + REVISION + "/" + name
         sha = hashlib.sha256()
         git = hashlib.sha1(b"blob " + str(asset["bytes"]).encode() + b"\0")
@@ -241,6 +250,11 @@ def verify_installed_runtime(lock: dict) -> dict:
         if observed != row["version"]:
             raise ValueError("installed runtime differs from frozen CPU wheel lock")
         versions[row["name"]] = observed
+    actual = {re.sub(r"[-_.]+", "-", item.metadata["Name"].lower()): item.version
+              for item in importlib.metadata.distributions()}
+    expected = {re.sub(r"[-_.]+", "-", row["name"].lower()): row["version"] for row in wheels}
+    if {name: version for name, version in actual.items() if name != "pip"} != expected:
+        raise ValueError("installed runtime contains an unpinned or missing package")
     import torch
     if (torch.version.cuda is not None or torch.cuda.is_available()
             or sys.version_info[:2] != (3, 12) or platform.machine() != "x86_64"):
@@ -469,6 +483,8 @@ def sharded_loader_proof(source: Path, native, work: Path, progress) -> dict:
     report = {
         "schema_version": 1, "evidence_kind": "software_cpu_sharded_loader_smoke",
         "status": "incomplete", "source_revision": REVISION,
+        "condition_id": "nemotron-tiny-sharded-native-fp32-rope-v1",
+        "qualification_status": "unqualified", "accuracy_evaluated": False,
         "model_id": tiny.TOY_ID, "identity_kind": "synthetic_seeded_random_weights",
         "trained_checkpoint_weights_loaded": False, "full_checkpoint_inference_attempts": 0,
         "software_request_attempts": 0, "software_forward_attempts": 0,
@@ -517,7 +533,11 @@ def sharded_loader_proof(source: Path, native, work: Path, progress) -> dict:
                 raw = model.system_one(
                     state=request["state"], questions=request["questions"], tokenizer=tokenizer,
                     decision_attention_layout="state_sees_own_question")
+            row["raw_response_repr"] = repr(raw)
+            progress(report)
+            json.dumps(raw, allow_nan=False)
             row["raw_response"] = raw
+            progress(report)
             normalized = tiny.normalize_toy_response(request, raw)
             if phase == "resident":
                 baseline[row["case_id"]] = normalized
@@ -761,6 +781,7 @@ def execute_worker(report: dict, work: Path, condition: dict, proofs: dict,
                 decision_attention_layout="state_sees_own_question")
         row["latency_ms"] = (time.monotonic() - started) * 1000
         row["publisher_response_repr"] = repr(raw)
+        save()
         json.dumps(raw, allow_nan=False)
         row["publisher_response"] = raw
         save()
@@ -851,8 +872,9 @@ def process_tree_rss(pid: int) -> int:
         if len(rss) != 1 or len(rss[0]) != 3 or rss[0][2] != "kB":
             raise ValueError("process RSS observation is unavailable")
         total += int(rss[0][1]) * 1024
-        children = Path("/proc") / str(current) / "task" / str(current) / "children"
-        pending.extend(int(child) for child in children.read_text().split())
+        tasks = Path("/proc") / str(current) / "task"
+        for task in tasks.iterdir():
+            pending.extend(int(child) for child in (task / "children").read_text().split())
     return total
 
 
@@ -860,3 +882,408 @@ def phase_limit(condition: dict, report: dict) -> int:
     if report.get("phase") == "trained_load":
         return condition["loader_resident_limit_bytes"]
     return condition["cpu_resident_limit_bytes"]
+
+
+def observed_available_memory() -> int | None:
+    memory = capacity.memory_info(capacity.read_text(Path("/proc/meminfo")) or "")
+    cgroup = capacity.cgroup_memory(
+        capacity.read_text(Path("/proc/self/cgroup")), Path("/sys/fs/cgroup"),
+        mountinfo_text=capacity.read_text(Path("/proc/self/mountinfo")),
+        cgroup_namespace=capacity.read_namespace(Path("/proc/self/ns/cgroup")))
+    return capacity.effective_available(memory, cgroup)
+
+
+def watchdog_reason(condition: dict, report: dict, *, elapsed: float,
+                    now: float, rss: int, available: int | None) -> str | None:
+    if not math.isfinite(elapsed) or not math.isfinite(now) or elapsed < 0:
+        return "clock_observation_invalid"
+    if elapsed >= condition["maximum_worker_elapsed_seconds"]:
+        return "worker_deadline_exhausted"
+    if type(rss) is not int or rss <= 0:
+        return "rss_observation_unavailable"
+    if rss > phase_limit(condition, report):
+        return "phase_rss_budget_exhausted"
+    if type(available) is not int:
+        return "cgroup_memory_observation_unavailable"
+    if available < 512 * 1024 ** 2:
+        return "remaining_effective_memory_exhausted"
+    started = report.get("native_started_monotonic")
+    if started is not None:
+        if type(started) not in (int, float) or not math.isfinite(started) or started > now:
+            return "native_clock_observation_invalid"
+        if now - started >= condition["native_elapsed_seconds"]:
+            return "native_deadline_exhausted"
+    return None
+
+
+def context_snapshot(context: dict) -> dict:
+    result = copy.deepcopy(context)
+    result["inference_executed_at_context_validation"] = result.pop("inference_executed", False)
+    return result
+
+
+def reserve_experiment(work: Path, context: dict, condition: dict) -> dict:
+    bundle = build_bundle(MODEL)
+    work.mkdir(parents=False, exist_ok=False)
+    bundle_path = work / "bundle.json"
+    with bundle_path.open("x", encoding="utf-8") as handle:
+        tiny.write_receipt(handle, bundle)
+    report = {
+        "schema_version": 1, "evidence_kind": "native_cpu_execution_receipt",
+        "status": "incomplete", "phase": "reserved",
+        "experiment_id": context["experiment_id"], "runner_context": context_snapshot(context),
+        "condition_id": CONDITION, "condition_sha256": digest(condition),
+        "source_revision": REVISION, "source_model_id": MODEL,
+        "qualification_status": "unqualified", "accuracy_evaluated": False,
+        "maximum_spend_usd": 0, "trained_checkpoint_weights_loaded": False,
+        "trained_asset_download_started": False, "weight_loading_started": False,
+        "native_request_attempts": 0, "native_forward_attempts": 0,
+        "native_forward_successes": 0, "actual_native_inference_observed": False,
+        "interruption_semantics": "Active outcomes remain unknown; checkpoint counters are lower bounds until completion.",
+        "bundle": bundle, "bundle_sha256": hashlib.sha256(bundle_path.read_bytes()).hexdigest(),
+        "records": [{"case_id": row["case_id"], "request_sha256": row["request_sha256"],
+                     "status": "not_attempted", "publisher_response": None,
+                     "serving_response": None, "normalized": None, "latency_ms": None}
+                    for row in bundle["requests"]],
+    }
+    with (work / "execution-receipt.json").open("x", encoding="utf-8") as handle:
+        tiny.write_receipt(handle, report)
+    checkpoint(work / "execution-receipt.json", report, set())
+    return report
+
+
+def derive_interrupted_run(report: dict, receipt_sha: str) -> dict:
+    """Retain the complete frozen denominator without replaying a single callback."""
+    bundle = report["bundle"]
+    admission = report.get("admission", {})
+    ready = admission.get("runtime_ready") is True
+    if ready:
+        validate_cpu_ready(bundle, admission)
+    mode = "live" if ready and report["native_request_attempts"] > 0 else "preflight"
+    result = run_bundle(
+        bundle, execution_mode="preflight", runtime=report.get("runtime", {}),
+        provenance={"bundle_sha256": report["bundle_sha256"],
+                    "cpu_execution_receipt_sha256": receipt_sha,
+                    "experiment_id": report["experiment_id"],
+                    "reconstructed_after_interruption": True})
+    result.update(execution_mode=mode, admission=admission, attempted_requests=report["native_request_attempts"])
+    valid = 0
+    for source, observed, record in zip(bundle["requests"], report["records"], result["records"], strict=True):
+        if (observed["case_id"] != source["case_id"]
+                or observed["request_sha256"] != source["request_sha256"]):
+            raise ValueError("durable interrupted rows differ from the frozen bundle")
+        record["latency_ms"] = observed.get("latency_ms")
+        record["publisher_response"] = observed.get("publisher_response")
+        record["raw_response"] = observed.get("serving_response")
+        if mode == "live" and observed["status"] == "response":
+            raw = observed["serving_response"]
+            normalized = normalize_response(source["request"], raw)
+            expected = serving_envelope(
+                source["request"], observed["publisher_response"], admission["verified_loaded_identity"])
+            if raw != expected:
+                raise ValueError("interrupted publisher response or loaded identity binding changed")
+            record.update(status="response", response=raw, normalized=normalized, error=None)
+            valid += 1
+        else:
+            error = "not_attempted_after_supervisor_stop"
+            if observed["status"] == "in_progress_unknown_if_interrupted":
+                error = "supervisor_interrupted_outcome_unknown"
+            elif observed["status"] == "error":
+                error = observed.get("error") or "native_attempt_failed"
+            record.update(status="error", response=None, normalized=None, error=error)
+    result.update(valid_responses=valid, inference_executed=mode == "live" and valid > 0)
+    return validate_run(bundle, result)
+
+
+def supervise(work: Path, condition: dict, proofs: dict, lock: dict, event: dict, context: dict) -> int:
+    report = reserve_experiment(work, context, condition)
+    supervisor = {
+        "schema_version": 1, "evidence_kind": "native_cpu_supervision",
+        "status": "incomplete", "experiment_id": context["experiment_id"],
+        "bundle_sha256": report["bundle_sha256"], "runner_context": context_snapshot(context),
+        "qualification_status": "unqualified", "maximum_spend_usd": 0,
+        "sampling_interval_seconds": 0.25, "memory_sampling_interval_seconds": 1,
+        "peak_rss_semantics": "Observed process-tree RSS samples; shared pages can be counted twice, between-sample peaks can be missed.",
+        "observed_peak_rss_by_phase": {}, "minimum_observed_effective_available_bytes": None,
+        "worker_deadline_seconds": condition["maximum_worker_elapsed_seconds"],
+        "native_deadline_seconds": condition["native_elapsed_seconds"],
+        "stop_reason": None, "child_exit_code": None,
+    }
+    path = work / "supervision.json"
+    with path.open("x", encoding="utf-8") as handle:
+        tiny.write_receipt(handle, supervisor)
+    ctx = multiprocessing.get_context("spawn")
+    receive, send = ctx.Pipe(duplex=False)
+    child = ctx.Process(target=worker_entry, args=(str(work), condition, proofs, lock, event, send))
+    started = time.monotonic()
+    try:
+        child.start()
+    except (OSError, RuntimeError) as error:
+        receive.close()
+        send.close()
+        supervisor.update(status="failed", stop_reason="worker_spawn_failed:" + type(error).__name__,
+                          elapsed_seconds=time.monotonic() - started, phase="complete")
+        checkpoint(path, supervisor, set())
+        return finish_experiment(work, supervisor)
+    send.close()
+    group = None
+    available = None
+    next_memory_read = 0.0
+    next_checkpoint = 0.0
+    stop = None
+    try:
+        if not receive.poll(30):
+            stop = "worker_start_handshake_timeout"
+        else:
+            group = receive.recv()
+            if type(group) is not int or group != child.pid:
+                group = None
+                stop = "worker_process_group_mismatch"
+        while stop is None and child.is_alive():
+            now = time.monotonic()
+            report = read_json(work / "execution-receipt.json")
+            try:
+                rss = process_tree_rss(child.pid)
+            except (OSError, ValueError):
+                if not child.is_alive():
+                    break
+                stop = "rss_observation_unavailable"
+                break
+            if now >= next_memory_read:
+                available = observed_available_memory()
+                next_memory_read = now + 1
+                if type(available) is int:
+                    old = supervisor["minimum_observed_effective_available_bytes"]
+                    supervisor["minimum_observed_effective_available_bytes"] = (
+                        available if old is None else min(old, available))
+            phase = report.get("phase", "unknown")
+            peaks = supervisor["observed_peak_rss_by_phase"]
+            peaks[phase] = max(peaks.get(phase, 0), rss)
+            stop = watchdog_reason(
+                condition, report, elapsed=now - started, now=now, rss=rss, available=available)
+            if now >= next_checkpoint:
+                supervisor["elapsed_seconds"] = now - started
+                supervisor["phase"] = phase
+                checkpoint(path, supervisor, set())
+                next_checkpoint = now + 30
+            if stop is None:
+                child.join(0.25)
+    except (OSError, ValueError, EOFError, KeyboardInterrupt) as error:
+        stop = "supervision_observation_failed:" + type(error).__name__
+    finally:
+        receive.close()
+        if stop is not None and child.is_alive():
+            # Only the owned child's confirmed process group is signalled.
+            try:
+                if group is not None:
+                    os.killpg(group, signal.SIGTERM)
+                else:
+                    child.terminate()
+            except ProcessLookupError:
+                pass
+            child.join(5)
+            if child.is_alive():
+                try:
+                    if group is not None:
+                        os.killpg(group, signal.SIGKILL)
+                    else:
+                        child.kill()
+                except ProcessLookupError:
+                    pass
+        child.join(5)
+    supervisor.update(
+        status="passed" if stop is None and child.exitcode == 0 else "failed",
+        stop_reason=stop, child_exit_code=child.exitcode,
+        elapsed_seconds=time.monotonic() - started, phase="complete")
+    checkpoint(path, supervisor, set())
+    return finish_experiment(work, supervisor)
+
+
+def finish_experiment(work: Path, supervisor: dict) -> int:
+    report_path = work / "execution-receipt.json"
+    report = read_json(report_path)
+    receipt_sha = hashlib.sha256(report_path.read_bytes()).hexdigest()
+    run_path = work / "native-run.json"
+    if run_path.exists():
+        run = validate_run(report["bundle"], read_json(run_path))
+        if (run["provenance"].get("cpu_execution_receipt_sha256") != receipt_sha
+                or run["provenance"].get("bundle_sha256") != report["bundle_sha256"]):
+            raise ValueError("completed native ledger receipt binding differs")
+    else:
+        run = derive_interrupted_run(report, receipt_sha)
+        with run_path.open("x", encoding="utf-8") as handle:
+            tiny.write_receipt(handle, run)
+    passed = (supervisor["status"] == "passed" and report["status"] == "passed"
+              and run["valid_responses"] == 4)
+    files = {}
+    for name in ("bundle.json", "execution-receipt.json", "supervision.json",
+                 "sharded-loader-proof.json", "native-run.json"):
+        source = work / name
+        if source.is_file():
+            files[name] = {"bytes": source.stat().st_size,
+                           "sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
+    final = {
+        "schema_version": 1, "evidence_kind": "native_cpu_experiment_manifest",
+        "status": "passed" if passed else "failed", "experiment_id": report["experiment_id"],
+        "qualification_status": "unqualified", "maximum_spend_usd": 0,
+        "files": files, "valid_native_responses": run["valid_responses"],
+        "native_request_attempts": report["native_request_attempts"],
+        "native_forward_attempts": report["native_forward_attempts"],
+        "native_forward_successes": report["native_forward_successes"],
+        "counter_semantics": "Durable lower bounds on interruption; full CPU receipt retains unknown active outcomes.",
+        "accuracy_evaluated": False,
+    }
+    with (work / "experiment-manifest.json").open("x", encoding="utf-8") as handle:
+        tiny.write_receipt(handle, final)
+    # Free public logs retain the linked receipts; there is no artifact upload.
+    software_path = work / "sharded-loader-proof.json"
+    if software_path.is_file():
+        print(json.dumps(read_json(software_path), ensure_ascii=False, allow_nan=False), flush=True)
+    for value in (report, run, supervisor, final):
+        print(json.dumps(value, ensure_ascii=False, allow_nan=False), flush=True)
+    return 0 if passed else 1
+
+
+def validate_condition(condition: dict) -> None:
+    values = {
+        "schema_version": 1, "condition_id": CONDITION, "source_model_id": MODEL,
+        "source_revision": REVISION, "maximum_spend_usd": 0,
+        "maximum_native_requests": 4, "maximum_native_forward_attempts": 12,
+        "maximum_run_attempt": 1, "maximum_complete_input_tokens": 512,
+        "native_elapsed_seconds": 300, "maximum_worker_elapsed_seconds": 2400,
+        "trained_tensor_count": 309, "trained_tensor_bytes": 16_979_107_840,
+        "selected_asset_bytes": 16_996_500_214, "cpu_resident_limit_bytes": 6 * GIB,
+        "runtime_reserve_bytes": 2 * GIB, "largest_shard_bytes": 4_999_819_336,
+        "loader_resident_limit_bytes": 9_294_794_824,
+        "minimum_effective_available_memory_bytes": 11_442_278_472,
+        "minimum_disk_free_bytes": 50_000_000_000,
+        "qualification_status": "unqualified", "paid_fallback": False,
+    }
+    if any(type(condition.get(key)) is not type(value) or condition[key] != value
+           for key, value in values.items()):
+        raise ValueError("unsupported CPU canary condition")
+    if type(condition.get("full_checkpoint_execution_enabled")) is not bool:
+        raise ValueError("explicit CPU checkpoint execution switch required")
+    if condition.get("device_condition") != {
+        "embedding": "cpu", "head": "cpu", "norm": "cpu", "decoder_blocks": "disk",
+        "decoder_block_count": 34, "preload_module_classes": SOURCE_CLASSES,
+        "precision": "bfloat16", "attention_backend": "sdpa",
+        "attention_layout": "state_sees_own_question",
+    }:
+        raise ValueError("reviewed CPU device/layout condition changed")
+    if condition.get("trigger_policy") != ["same_repo_ready_for_review", "workflow_dispatch"]:
+        raise ValueError("reviewed CPU trigger policy changed")
+
+
+def validate_tiny_proof(software: dict, root: Path = ROOT) -> None:
+    manifest_raw = (root / "training/decision_models/nemotron_cpu_smoke.json").read_bytes()
+    manifest = json.loads(manifest_raw)
+    context = software.get("runner_context", {})
+    for key, value in {
+        "route": "github_standard_public", "runner_label": "ubuntu-24.04",
+        "repository": "edithatogo/models_lang", "repository_visibility": "public",
+        "runner_environment": "github-hosted", "maximum_spend_usd": 0,
+    }.items():
+        if context.get(key) != value:
+            raise ValueError("tiny proof must use the reviewed free public route")
+    if (software.get("condition_sha256") != hashlib.sha256(manifest_raw).hexdigest()
+            or software.get("condition_id") != manifest["condition_id"]
+            or software.get("qualification_status") != "unqualified"
+            or software.get("accuracy_evaluated") is not False
+            or software.get("inference_executed") is not True):
+        raise ValueError("tiny condition identity or execution semantics changed")
+    expected_assets = [{key: row[key] for key in ("path", "bytes", "sha256")}
+                       for row in manifest["metadata_assets"]]
+    if software.get("metadata_assets") != expected_assets:
+        raise ValueError("tiny proof does not bind every exact source/tokenizer asset")
+    frozen, requests = tiny.build_toy_requests()
+    provenance = software.get("input_provenance", {})
+    if (provenance.get("protocol_sha256") != frozen["protocol_sha256"]
+            or provenance.get("fixture_sha256") != frozen["fixture_sha256"]
+            or provenance.get("expected_answers_used") is not False):
+        raise ValueError("tiny inputs differ from the frozen four-request experiment")
+    expected_rows = [(phase, row) for phase in ("resident_cpu", "disk_offload_cpu") for row in requests]
+    rows = software.get("records", [])
+    if len(rows) != 8:
+        raise ValueError("tiny proof must contain every planned row")
+    baselines = {}
+    for observed, (phase, planned) in zip(rows, expected_rows, strict=True):
+        if (observed.get("phase") != phase or observed.get("status") != "response"
+                or any(observed.get(key) != planned[key] for key in
+                       ("case_id", "source_request_sha256", "request_sha256", "request"))
+                or hashlib.sha256(request_bytes(observed["request"])).hexdigest() != planned["request_sha256"]):
+            raise ValueError("tiny proof request bytes/order or outcome changed")
+        normalized = tiny.normalize_toy_response(planned["request"], observed["raw_response"])
+        if observed.get("normalized_toy_response") != normalized:
+            raise ValueError("tiny proof normalized results changed")
+        if phase == "resident_cpu":
+            baselines[planned["case_id"]] = normalized
+        else:
+            tiny.parity(baselines[planned["case_id"]], normalized, absolute=1e-5, relative=1e-5)
+
+
+def verify_lock_observations(lock: dict, software: dict) -> None:
+    def canonical(row):
+        name = re.sub(r"[-_.]+", "-", row["name"].lower())
+        return {"name": name, "version": row["version"], "url": row["url"].split("#", 1)[0],
+                "sha256": row["sha256"]}
+
+    observed = {}
+    for row in software["runtime"]["observed_installation_archives"]:
+        item = canonical(row)
+        observed[item["name"]] = item
+    installed = {re.sub(r"[-_.]+", "-", row["name"].lower()): row["version"]
+                 for row in software["runtime"]["installed_packages"]}
+    selected = {name: row for name, row in observed.items()
+                if installed.get(name) == row["version"] and name != "pip"}
+    if set(selected) != set(installed) - {"pip"}:
+        raise ValueError("successful tiny runtime lacks complete installed-wheel provenance")
+    locked = {row["name"]: row for row in map(canonical, validate_runtime_lock(lock))}
+    if locked != selected:
+        raise ValueError("runtime lock differs from the actual successful tiny installation")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=("plan", "requirements", "run"), default="plan")
+    parser.add_argument("--work", type=Path)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args(argv)
+    condition = read_json(CONDITION_PATH)
+    validate_condition(condition)
+    if args.mode == "plan":
+        print(json.dumps({
+            "evidence_kind": "native_cpu_canary_plan", "condition_id": CONDITION,
+            "full_checkpoint_execution_enabled": condition["full_checkpoint_execution_enabled"],
+            "execution_admitted": False,
+            "proof_references_present": {name: isinstance(value, dict)
+                             for name, value in condition["required_proofs"].items()},
+            "planned_requests": 4, "maximum_native_forward_attempts": 12,
+            "inference_executed": False, "qualification_status": "unqualified",
+            "maximum_spend_usd": 0, "model_weight_downloads": 0,
+        }, allow_nan=False))
+        return 0
+    event = read_json(Path(os.environ["GITHUB_EVENT_PATH"]))
+    context = execution_context(event, dict(os.environ))
+    condition, proofs, lock = condition_and_proofs(require_execution=True)
+    fresh_capacity(event, condition, dict(os.environ))
+    if args.mode == "requirements":
+        if args.output is None:
+            parser.error("--output is required for the explicit CPU wheel requirements")
+        wheels = validate_runtime_lock(lock["value"])
+        with args.output.open("x", encoding="utf-8") as handle:
+            for row in wheels:
+                handle.write(row["name"] + " @ " + row["url"]
+                             + " --hash=sha256:" + row["sha256"] + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        return 0
+    if args.work is None or not args.work.is_absolute():
+        parser.error("--work must be a fresh absolute directory")
+    if args.work.parent.resolve() != Path(os.environ["RUNNER_TEMP"]).resolve():
+        parser.error("--work must be directly inside the public runner temporary directory")
+    return supervise(args.work, condition, proofs, lock, event, context)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
