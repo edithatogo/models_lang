@@ -35,4 +35,10 @@ NVFP4 is a separate optional future condition requiring compatible hardware and 
 
 ## Acceptance status
 
-Source verification and queue enrollment are implemented. The dedicated CI job validates offline planning. Local execution was interrupted by workspace disconnection; inspect the PR's actual CI result before treating validation as passed. Model execution, hardware qualification, held-out performance and consumer promotion remain unmeasured. The qualification track remains open.
+Source verification, queue enrollment and the shared native contract are implemented and received. [Free-public policy PR #21](https://github.com/edithatogo/models_lang/pull/21) merged at `564cf1a2cdca6b088361303ac1c873d61fe68dbd`; its [receiving decision workflow](https://github.com/edithatogo/models_lang/actions/runs/49812979237) passed, including 14 planner/policy tests, 24 native-contract tests and strict package typing. This supersedes the earlier interrupted local-validation status.
+
+The separate [pinned historical experiment](evidence/pinned-native-canaries-20261216/summary.json) records three Elephant native responses from four dispatches, then a quota halt. Nemotron preparation produced zero native responses; Mammoth's inventory does not establish downloading or loading. These observations are not consumer qualification or a matched comparison cohort. Hardware qualification for a new run, held-out performance and consumer promotion remain open.
+
+### 17 December 2026 — complete prospective preparation
+
+The [free-native preparation command](../../../docs/free-public-decision-runners.md#prepare-a-separate-experiment-offline) exports all three existing frozen canaries and a separate 12-request ledger with zero dispatches. Its readiness report binds the inputs, reports current quota and capacity as unknown, and separates historical evidence from future requests. A valid report remains `deferred`, `unqualified` and non-authorizing. The free-public US$0 policy is unchanged. This implements C4 preparation only; live execution and C5–C7 qualification remain open.

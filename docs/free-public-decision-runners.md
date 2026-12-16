@@ -79,6 +79,52 @@ review are retained without authorizing submission.
 
 ## Verification
 
+### Prepare a separate experiment offline
+
+The preparation command exports the existing frozen synthetic canary for all
+three exact checkpoints, a new never-dispatched attempt ledger, and a readiness
+report. Run it from the repository root, choosing a new identifier and output
+directory under an existing parent:
+
+```bash
+PYTHONPATH=src python3 training/decision_models/prepare_free_native_trial.py \
+  --experiment-id free-native-preparation-20261217-v1 \
+  --output /tmp/free-native-preparation-20261217-v1
+```
+
+The five files are three `*-bundle.json` files, `attempt-ledger.json`, and
+`readiness.json`. All **12 planned requests** appear in their original order,
+with exact request and bundle hashes, zero attempts and no responses. The
+ledger uses a separate experiment ID and does not alter the original halted
+experiment. An existing output directory is rejected. All inputs are checked
+before writing; `readiness.json` is written last. A directory missing that file
+is incomplete and must not be treated as a completed preparation.
+
+The report separates valid offline preparation, historical observations,
+unknown current resources and absent execution admission. It checks the frozen
+protocol/fixture bytes, candidate revisions, BF16 precision, Nemotron attention
+layout, archived runtime source locks and historical asset-receipt bindings.
+Declared asset sizes are not measured peak memory or current local assets.
+Its source hashes describe repository inputs; they do not attest provider
+quota, current hardware or billing. Elapsed time never establishes quota.
+
+Historical responses are deliberately excluded from the new response count.
+The earlier Space protocol repeats two cases; this frozen canary uses original
+and reversed choice order. The earlier qev responses also preserve an empty
+model echo, which does not satisfy the shared recorder's model-echo contract.
+The three observed Elephant responses remain intact and separately identified.
+
+This command cannot dispatch, load models, contact a provider, consume quota or
+grant admission. The report and ledger remain non-authorizing even when their
+offline validation passes. Live work still needs a separately reviewed source,
+current free quota/capacity, workload rights and consumer admission. Dependency
+updates for a future runtime belong to a new source manifest; rewriting old
+experiment requirements breaks their existing source-lock checks.
+
+The existing public CPU workflow runs this preparation and its focused tests.
+Generated files remain in runner temporary storage; no artifact upload, cache,
+GPU call or automatic retry is introduced.
+
 Offline policy tests exercise paid/private/self-hosted context rejection,
 quota-fallback rejection, zero-spend propagation to all three candidates, a
 valid public CPU context, cancellation of the paid proposal and preservation
