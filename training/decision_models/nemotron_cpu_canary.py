@@ -301,7 +301,8 @@ def verify_rotary_buffers(model) -> dict:
     """Compare both nonpersistent FP32 buffers with the pinned native initializer."""
     import torch
     rotary = model.model.rotary_emb
-    reference = type(rotary)(model.model.config, device=torch.device("cpu"))
+    with torch.device("cpu"):
+        reference = type(rotary)(model.model.config)
     expected_names = {"inv_freq", "original_inv_freq"}
     actual = dict(rotary.named_buffers())
     expected = dict(reference.named_buffers())
@@ -532,3 +533,330 @@ def sharded_loader_proof(source: Path, native, work: Path, progress) -> dict:
     report["status"] = "passed"
     progress(report)
     return report
+
+
+def checkpoint(path: Path, value: dict, emitted: set) -> None:
+    temporary = path.with_name(path.name + ".checkpoint")
+    with temporary.open("x", encoding="utf-8") as handle:
+        tiny.write_receipt(handle, value)
+    os.replace(temporary, path)
+    directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+    print(json.dumps({
+        "evidence_kind": value["evidence_kind"] + "_checkpoint",
+        "experiment_id": value.get("experiment_id"), "status": value.get("status"),
+        "phase": value.get("phase"), "receipt_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "trained_checkpoint_weights_loaded": value.get("trained_checkpoint_weights_loaded", False),
+        "native_request_attempts": value.get("native_request_attempts", 0),
+        "native_forward_attempts": value.get("native_forward_attempts", 0),
+        "native_forward_successes": value.get("native_forward_successes", 0),
+        "software_forward_attempts": value.get("software_forward_attempts", 0),
+        "software_forward_successes": value.get("software_forward_successes", 0),
+        "counts_are_checkpoint_lower_bounds": value.get("status") != "passed",
+        "rows": [{"case_id": row["case_id"], "phase": row.get("phase"), "status": row["status"]}
+                 for row in value.get("records", [])],
+    }, allow_nan=False), flush=True)
+    for row in value.get("records", []):
+        raw = row.get("publisher_response", row.get("raw_response"))
+        key = (row.get("phase"), row["case_id"])
+        if raw is not None and key not in emitted:
+            print(json.dumps({
+                "evidence_kind": "cpu_publisher_response_checkpoint",
+                "experiment_id": value.get("experiment_id"), "case_id": row["case_id"],
+                "phase": row.get("phase"), "request_sha256": row["request_sha256"],
+                "status": row["status"], "publisher_response": raw,
+            }, ensure_ascii=False, allow_nan=False), flush=True)
+            emitted.add(key)
+
+
+def prepare_admission(bundle: dict, context: dict, condition: dict, proofs: dict,
+                      hardware: dict, budget: dict, assets_sha: str, runtime_sha: str) -> dict:
+    return {
+        "schema_version": 2, "execution_condition": CONDITION,
+        "purpose": "synthetic_native_canary",
+        **{key: bundle[key] for key in IDENTITY_FIELDS},
+        "asset_manifest_sha256": assets_sha, "runtime_review_sha256": digest({
+            "source_revision": REVISION, "runtime_lock_sha256": runtime_sha,
+            "reviewed_source_sha": context["reviewed_source_sha"]}),
+        "cpu_condition_sha256": hashlib.sha256(CONDITION_PATH.read_bytes()).hexdigest(),
+        "runtime_lock_sha256": runtime_sha,
+        "licence_disposition": "synthetic_research_permitted",
+        "qualification_status": "unqualified", "paid_fallback": False,
+        "runner_context": context, "run_attempt": 1, "trigger": context["trigger"],
+        "proofs": proofs, "hardware": hardware, "memory_budget": budget, "runtime_ready": False,
+    }
+
+
+def serving_envelope(request: dict, raw: dict, identity: dict) -> dict:
+    if (request["model"] != identity["model_id"]
+            or identity["checkpoint_revision"] != REVISION
+            or identity["identity_kind"] != "verified_loaded_assets"
+            or set(raw) != {"answers", "usage"}):
+        raise ValueError("verified loaded identity/native publisher envelope mismatch")
+    return {
+        "model": identity["model_id"], "answers": raw["answers"], "usage": raw["usage"],
+        "identity_kind": "verified_loaded_assets_adapter",
+        "publisher_model_echo_verified": False,
+        "verified_loaded_identity": identity,
+        "publisher_response": raw,
+        "publisher_response_sha256": hashlib.sha256(request_bytes(raw)).hexdigest(),
+    }
+
+
+def execute_worker(report: dict, work: Path, condition: dict, proofs: dict,
+                   runtime_lock: dict, event: dict, save) -> None:
+    import gc
+    import torch
+    from accelerate.hooks import ModelHook, add_hook_to_module
+
+    report["phase"] = "verified_runtime"
+    report["runtime"] = verify_installed_runtime(runtime_lock["value"])
+    assets, assets_sha = frozen_assets()
+    source = work / "nemotron_full_source"
+
+    def record_assets(key, rows):
+        report[key] = copy.deepcopy(rows)
+        save()
+
+    report["phase"] = "metadata_only"
+    metadata = [a for a in assets if not a["path"].endswith(".safetensors")]
+    stream_assets(metadata, source, lambda rows: record_assets("metadata_assets", rows))
+    native = import_native(source)
+    report["phase"] = "tiny_sharded_loader_proof"
+    save()
+    proof_path = work / "sharded-loader-proof.json"
+    with proof_path.open("x", encoding="utf-8") as handle:
+        tiny.write_receipt(handle, {"evidence_kind": "software_cpu_sharded_loader_smoke",
+                                   "status": "incomplete", "trained_checkpoint_weights_loaded": False})
+    proof_emitted = set()
+    proof = sharded_loader_proof(
+        source, native, work,
+        lambda current: checkpoint(proof_path, current, proof_emitted))
+    proof_sha = hashlib.sha256(proof_path.read_bytes()).hexdigest()
+    report["software_loader_proof_sha256"] = proof_sha
+    proofs = copy.deepcopy(proofs)
+    proofs["sharded_loader"] = {
+        "evidence_kind": proof["evidence_kind"], "status": "passed",
+        "receipt_sha256": proof_sha, "source_revision": REVISION}
+    gc.collect()
+    report["phase"] = "fresh_cpu_preparation"
+    resources, hardware = fresh_capacity(event, condition, dict(os.environ))
+    report["fresh_resources_before_weights"] = resources
+    configuration = read_json(source / "config.json")
+    meta = new_meta_model(native, configuration)
+    budget = tensor_map_budget(meta, explicit_device_map(meta), condition["largest_shard_bytes"])
+    if (budget["loader_resident_limit_bytes"] != condition["loader_resident_limit_bytes"]
+            or budget["resident_limit_bytes"] != condition["cpu_resident_limit_bytes"]):
+        raise ValueError("derived meta-model budget differs from the reviewed condition")
+    bundle = report["bundle"]
+    admission = prepare_admission(
+        bundle, report["runner_context"], condition, proofs, hardware, budget,
+        assets_sha, runtime_lock["sha256"])
+    validate_cpu_preparation(bundle, admission)
+    report["preparation_admission"] = admission
+    save()
+    meta = None
+    gc.collect()
+
+    report["phase"] = "trained_assets"
+    report["trained_asset_download_started"] = True
+    save()
+    shards = [a for a in assets if a["path"].endswith(".safetensors")]
+    shard_directory = work / "verified_trained_shards"
+    stream_assets(shards, shard_directory, lambda rows: record_assets("trained_assets", rows))
+    for asset in shards:
+        os.rename(shard_directory / asset["path"], source / asset["path"])
+    report["phase"] = "fresh_loader_capacity"
+    resources, hardware = fresh_capacity(event, condition, dict(os.environ))
+    report["fresh_resources_before_load"] = resources
+    admission["hardware"] = hardware
+    validate_cpu_preparation(bundle, admission)
+    report["phase"] = "trained_load"
+    report["trained_checkpoint_weights_loaded"] = None
+    report["weight_loading_started"] = True
+    save()
+    model, tokenizer, loaded = load_and_verify(
+        native, configuration, source, source, work / "trained-disk-offload",
+        [a["path"] for a in shards], full=True)
+    if loaded["memory_budget"] != budget:
+        raise ValueError("verified shard/model memory budget changed during loading")
+    identity = {
+        "model_id": MODEL, "checkpoint_revision": REVISION,
+        "identity_kind": "verified_loaded_assets", "publisher_model_echo_verified": False,
+        "asset_manifest_sha256": assets_sha, "runtime_lock_sha256": runtime_lock["sha256"],
+        **loaded,
+    }
+    admission.update(runtime_ready=True, verified_loaded_identity=identity)
+    validate_cpu_ready(bundle, admission)
+    report["admission"] = admission
+    report["verified_loaded_identity"] = identity
+    report["trained_checkpoint_weights_loaded"] = True
+    report["phase"] = "native_ready"
+    save()
+
+
+    def before_forward(module, inputs):
+        if report["native_forward_attempts"] >= condition["maximum_native_forward_attempts"]:
+            raise ValueError("native forward budget exceeded")
+        report["native_forward_attempts"] += 1
+        save()
+
+    def after_forward(module, inputs, output):
+        report["native_forward_successes"] += 1
+        report["actual_native_inference_observed"] = True
+        save()
+
+    model.register_forward_pre_hook(before_forward)
+    model.register_forward_hook(after_forward)
+    report["offload_block_entries"] = {str(i): 0 for i in range(34)}
+    report["offload_block_exits"] = {str(i): 0 for i in range(34)}
+
+    class AuditBlock(ModelHook):
+        def __init__(self, index):
+            self.index = str(index)
+
+        def pre_forward(self, module, *args, **kwargs):
+            tiny.cpu_bf16_parameters(module, torch)
+            report["offload_block_entries"][self.index] += 1
+            return args, kwargs
+
+        def post_forward(self, module, output):
+            if any(p.device.type != "meta" for p in module.parameters()):
+                raise ValueError("native disk block did not return to meta")
+            report["offload_block_exits"][self.index] += 1
+            return output
+
+    for index, block in enumerate(model.model.layers):
+        add_hook_to_module(block, AuditBlock(index), append=True)
+    report["phase"] = "native_calls"
+    report["native_started_monotonic"] = time.monotonic()
+    save()
+
+    def invoke(request):
+        index = report["native_request_attempts"]
+        if index >= 4:
+            raise ValueError("four-request native limit reached")
+        row = report["records"][index]
+        if hashlib.sha256(request_bytes(request)).hexdigest() != row["request_sha256"]:
+            raise ValueError("native request order or bytes changed")
+        batches = model.prepare_decisions(
+            {"state": request["state"], "questions": request["questions"]},
+            tokenizer=tokenizer, decision_attention_layout="state_sees_own_question")
+        if (len(batches) != 3 or any(
+                b.model_inputs["input_ids"].numel() > condition["maximum_complete_input_tokens"]
+                or "decision_layout" in b.model_inputs for b in batches)):
+            raise ValueError("frozen native own-question input budget changed")
+        row["status"] = "in_progress_unknown_if_interrupted"
+        report["native_request_attempts"] += 1
+        report["actual_native_inference_observed"] = (
+            True if report["native_forward_successes"] else None)
+        save()
+        started = time.monotonic()
+        with torch.inference_mode():
+            raw = model.system_one(
+                state=request["state"], questions=request["questions"], tokenizer=tokenizer,
+                decision_attention_layout="state_sees_own_question")
+        row["latency_ms"] = (time.monotonic() - started) * 1000
+        row["publisher_response_repr"] = repr(raw)
+        json.dumps(raw, allow_nan=False)
+        row["publisher_response"] = raw
+        save()
+        envelope = serving_envelope(request, raw, identity)
+        row["normalized"] = normalize_response(request, envelope)
+        row["serving_response"] = envelope
+        if verify_rotary_buffers(model) != loaded["native_rotary_buffers"]:
+            raise ValueError("native rotary buffers changed during trained forward")
+        row["status"] = "response"
+        save()
+        return envelope
+
+
+    result = run_bundle(
+        bundle, invoke, execution_mode="live", admission=admission,
+        runtime=report["runtime"],
+        provenance={"bundle_sha256": report["bundle_sha256"],
+                    "experiment_id": report["experiment_id"],
+                    "verified_loaded_identity_sha256": digest(identity)},
+        max_elapsed_seconds=condition["native_elapsed_seconds"])
+    for observed, recorded in zip(report["records"], result["records"]):
+        if recorded["status"] == "error":
+            observed["status"] = "error"
+            observed["error"] = recorded["error"]
+    complete = result["valid_responses"] == 4
+    if complete and (report["native_forward_attempts"] != 12
+                     or report["native_forward_successes"] != 12
+                     or any(v != 12 for v in report["offload_block_entries"].values())
+                     or any(v != 12 for v in report["offload_block_exits"].values())):
+        raise ValueError("incomplete native/offload forward denominator")
+    report["shared_recorder_outcome"] = {
+        "attempted_requests": result["attempted_requests"],
+        "valid_responses": result["valid_responses"],
+        "inference_executed_semantics": "legacy flag means at least one structurally valid response",
+    }
+    report["status"] = "passed" if complete else "failed"
+    report["phase"] = "complete"
+    save()
+    result["provenance"]["cpu_execution_receipt_sha256"] = hashlib.sha256(
+        (work / "execution-receipt.json").read_bytes()).hexdigest()
+    validate_run(bundle, result)
+    with (work / "native-run.json").open("x", encoding="utf-8") as handle:
+        tiny.write_receipt(handle, result)
+    print(json.dumps(result, ensure_ascii=False, allow_nan=False), flush=True)
+
+
+def worker_entry(work: str, condition: dict, proofs: dict, lock: dict, event: dict, connection) -> None:
+    os.setsid()
+    connection.send(os.getpid())
+    connection.close()
+    directory = Path(work)
+    path = directory / "execution-receipt.json"
+    report = read_json(path)
+    emitted = set()
+
+    def save():
+        checkpoint(path, report, emitted)
+
+    def stop_requested(signum, frame):
+        raise InterruptedError("supervisor requested a bounded stop")
+
+    signal.signal(signal.SIGTERM, stop_requested)
+    try:
+        execute_worker(report, directory, condition, proofs, lock, event, save)
+    except BaseException as error:
+        report["status"] = "failed"
+        report["error_type"] = type(error).__name__
+        report["error"] = str(error)[:2000]
+        # Active native rows remain unknown, including cancellation during a kernel.
+        save()
+        raise SystemExit(1) from None
+    raise SystemExit(0 if report["status"] == "passed" else 1)
+
+
+def process_tree_rss(pid: int) -> int:
+    """Conservatively sum child RSS; shared pages may be counted more than once."""
+    seen = set()
+    pending = [pid]
+    total = 0
+    while pending:
+        current = pending.pop()
+        if current in seen:
+            continue
+        seen.add(current)
+        status = Path("/proc") / str(current) / "status"
+        lines = status.read_text().splitlines()
+        rss = [line.split() for line in lines if line.startswith("VmRSS:")]
+        if len(rss) != 1 or len(rss[0]) != 3 or rss[0][2] != "kB":
+            raise ValueError("process RSS observation is unavailable")
+        total += int(rss[0][1]) * 1024
+        children = Path("/proc") / str(current) / "task" / str(current) / "children"
+        pending.extend(int(child) for child in children.read_text().split())
+    return total
+
+
+def phase_limit(condition: dict, report: dict) -> int:
+    if report.get("phase") == "trained_load":
+        return condition["loader_resident_limit_bytes"]
+    return condition["cpu_resident_limit_bytes"]
