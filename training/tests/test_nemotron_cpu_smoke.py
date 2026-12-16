@@ -1,5 +1,6 @@
 """Offline guards: no Torch import, remote metadata or native execution."""
 import copy
+import io
 import json
 import os
 from pathlib import Path
@@ -211,6 +212,91 @@ class NemotronCPUSmokeTests(unittest.TestCase):
             self.assertFalse(report["full_checkpoint_weights_loaded"])
             self.assertEqual(report["full_checkpoint_inference_attempts"], 0)
             self.assertEqual(report["software_forward_attempts"], 0)
+            self.assertEqual(len(report["records"]), 8)
+
+    def test_interrupted_call_retains_unknown_outcome_and_attempt_counts(self):
+        def interrupted(report, condition, work, checkpoint):
+            report["software_request_attempts"] = 1
+            report["software_forward_attempts"] = 1
+            report["inference_executed"] = None
+            report["runner_context"]["inference_executed"] = None
+            report["software_call_state"] = "in_progress_unknown_if_interrupted"
+            report["records"][0]["status"] = "in_progress_unknown_if_interrupted"
+            checkpoint(report)
+            raise KeyboardInterrupt
+
+        with TemporaryDirectory() as directory:
+            path = Path(directory)
+            output = path / "receipt.json"
+            log = io.StringIO()
+            with patch.dict(os.environ, self.environment(path), clear=True), patch.object(
+                smoke.sys, "argv", ["smoke", "--output", str(output),
+                                   "--work", str(path / "work")]
+            ), patch.object(smoke, "run_smoke", side_effect=interrupted), patch(
+                "sys.stdout", log
+            ):
+                with self.assertRaises(KeyboardInterrupt):
+                    smoke.main()
+            report = json.loads(output.read_bytes())
+            self.assertEqual(report["software_request_attempts"], 1)
+            self.assertEqual(report["software_forward_attempts"], 1)
+            self.assertEqual(report["software_forward_successes"], 0)
+            self.assertIsNone(report["inference_executed"])
+            self.assertEqual(len(report["records"]), 8)
+            self.assertEqual(report["records"][0]["status"], "in_progress_unknown_if_interrupted")
+            self.assertTrue(all(r["status"] == "not_attempted" for r in report["records"][1:]))
+            self.assertTrue(json.loads(log.getvalue().splitlines()[0])[
+                "counts_are_checkpoint_lower_bounds"])
+
+    def test_completed_raw_response_survives_later_interruption_and_is_logged_once(self):
+        raw = self.raw_response()
+
+        def interrupted(report, condition, work, checkpoint):
+            report["software_request_attempts"] = 1
+            report["software_forward_attempts"] = 3
+            report["software_forward_successes"] = 3
+            report["inference_executed"] = True
+            report["runner_context"]["inference_executed"] = True
+            report["records"][0].update(status="response", raw_response=raw)
+            checkpoint(report)
+            report["software_request_attempts"] = 2
+            report["software_call_state"] = "in_progress_unknown_if_interrupted"
+            report["records"][1]["status"] = "in_progress_unknown_if_interrupted"
+            checkpoint(report)
+            raise KeyboardInterrupt
+
+        with TemporaryDirectory() as directory:
+            path = Path(directory)
+            output = path / "receipt.json"
+            log = io.StringIO()
+            with patch.dict(os.environ, self.environment(path), clear=True), patch.object(
+                smoke.sys, "argv", ["smoke", "--output", str(output),
+                                   "--work", str(path / "work")]
+            ), patch.object(smoke, "run_smoke", side_effect=interrupted), patch(
+                "sys.stdout", log
+            ):
+                with self.assertRaises(KeyboardInterrupt):
+                    smoke.main()
+            report = json.loads(output.read_bytes())
+            self.assertEqual(report["records"][0]["raw_response"], raw)
+            self.assertTrue(report["inference_executed"])
+            self.assertEqual(report["software_forward_successes"], 3)
+            self.assertEqual(report["records"][1]["status"], "in_progress_unknown_if_interrupted")
+            logged = [json.loads(line) for line in log.getvalue().splitlines()]
+            response_rows = [r for r in logged if r["evidence_kind"] ==
+                             "software_cpu_offload_raw_response_checkpoint"]
+            self.assertEqual(len(response_rows), 1)
+            self.assertEqual(response_rows[0]["raw_response"], raw)
+
+    def test_interrupted_atomic_replacement_keeps_previous_complete_receipt(self):
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "receipt.json"
+            original = b'{"status":"previous_complete_snapshot"}\n'
+            output.write_bytes(original)
+            with patch.object(smoke.os, "replace", side_effect=OSError("interrupted")):
+                with self.assertRaises(OSError):
+                    smoke.checkpoint_receipt(output, {"status": "new_snapshot"}, set())
+            self.assertEqual(output.read_bytes(), original)
 
     def test_self_hosted_context_rejects_before_runtime(self):
         with TemporaryDirectory() as directory:

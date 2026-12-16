@@ -226,7 +226,7 @@ def installation_provenance(condition: dict) -> list[dict]:
     return result
 
 
-def run_smoke(report: dict, condition: dict, work: Path) -> None:
+def run_smoke(report: dict, condition: dict, work: Path, checkpoint) -> None:
     """Only the guarded public workflow calls this runtime-loading function."""
     import torch
     import accelerate
@@ -295,31 +295,30 @@ def run_smoke(report: dict, condition: dict, work: Path) -> None:
     if report["tiny_model"]["parameter_count"] > 20_000_000:
         raise ValueError("tiny parameter budget exceeded")
 
-    frozen, requests = build_toy_requests()
-    report["input_provenance"] = {
-        "protocol_sha256": frozen["protocol_sha256"],
-        "fixture_sha256": frozen["fixture_sha256"],
-        "source_checkpoint_used_only_for_source_and_inputs": SOURCE_REVISION,
-        "expected_answers_used": False,
-    }
-    records = [{"phase": phase, **row, "status": "not_attempted", "raw_response": None}
-               for phase in ("resident_cpu", "disk_offload_cpu") for row in requests]
-    report["records"] = records
+    records = report["records"]
+    checkpoint(report)
     baseline = {}
 
     def before_forward(module, inputs):
         report["software_forward_attempts"] += 1
-        report["inference_executed"] = True
-        report["runner_context"]["inference_executed"] = True
+        if not report["software_forward_successes"]:
+            report["inference_executed"] = None
+            report["runner_context"]["inference_executed"] = None
+        checkpoint(report)
         if report["software_forward_attempts"] > condition["maximum_software_forward_attempts"]:
             raise ValueError("tiny forward budget exceeded")
 
     def after_forward(module, inputs, output):
         report["software_forward_successes"] += 1
+        report["inference_executed"] = True
+        report["runner_context"]["inference_executed"] = True
+        checkpoint(report)
 
     model.register_forward_pre_hook(before_forward)
     model.register_forward_hook(after_forward)
     block = model.model.layers[1]
+    if type(block).__name__ != "Ministral3DecoderLayer":
+        raise ValueError("unexpected native decoder block class")
     original_block = {name: tensor_digest(p, torch) for name, p in block.named_parameters()}
 
     class OffloadAudit(ModelHook):
@@ -328,12 +327,14 @@ def run_smoke(report: dict, condition: dict, work: Path) -> None:
             if {name: tensor_digest(p, torch) for name, p in module.named_parameters()} != original_block:
                 raise ValueError("disk block changed the tiny baseline weights")
             report["offload"]["cpu_bf16_block_entries"] += 1
+            checkpoint(report)
             return args, kwargs
 
         def post_forward(self, module, output):
             if any(p.device.type != "meta" for p in module.parameters()):
                 raise ValueError("forced disk block did not return to meta storage")
             report["offload"]["meta_block_exits"] += 1
+            checkpoint(report)
             return output
 
     for row in records:
@@ -346,10 +347,12 @@ def run_smoke(report: dict, condition: dict, work: Path) -> None:
                 "model.rotary_emb": "cpu", "lm_head": "cpu",
             }
             model = accelerate.dispatch_model(
-                model, device_map=device_map, offload_dir=str(offload), force_hooks=True)
+                model, device_map=device_map, offload_dir=str(offload), force_hooks=True,
+                preload_module_classes=["Ministral3DecoderLayer"])
             hook = getattr(block, "_hf_hook", None)
-            if not getattr(hook, "offload", False) or any(
-                    p.device.type != "meta" for p in block.parameters()):
+            if (not getattr(hook, "offload", False)
+                    or not getattr(hook, "place_submodules", False)
+                    or any(p.device.type != "meta" for p in block.parameters())):
                 raise ValueError("requested disk offload was not actually installed")
             index = json.loads((offload / "index.json").read_bytes())
             expected_names = {"model.layers.1." + name for name in original_block}
@@ -364,12 +367,15 @@ def run_smoke(report: dict, condition: dict, work: Path) -> None:
                 artifacts.append({"name": key, "sha256": sha256(raw), "bytes": len(raw)})
             report["offload"] = {
                 "device_map": device_map, "idle_block_device": "meta",
+                "preload_module_classes": ["Ministral3DecoderLayer"],
+                "whole_block_offload_hook": True,
                 "embedding_device": str(model.get_input_embeddings().weight.device),
                 "embedding_dtype": str(model.get_input_embeddings().weight.dtype),
                 "weight_files": artifacts, "cpu_bf16_block_entries": 0, "meta_block_exits": 0,
             }
             cpu_bf16_parameters(model.get_input_embeddings(), torch)
             add_hook_to_module(block, OffloadAudit(), append=True)
+            checkpoint(report)
 
         request = row["request"]
         # Verify native preparation before forwarding; no truncation or alternate layout.
@@ -383,7 +389,12 @@ def run_smoke(report: dict, condition: dict, work: Path) -> None:
             raise ValueError("unexpected own-question native preparation")
         row["prepared_token_counts"] = [b.model_inputs["input_ids"].numel() for b in batches]
         report["software_request_attempts"] += 1
-        row["status"] = "error"
+        row["status"] = "in_progress_unknown_if_interrupted"
+        report["software_call_state"] = "in_progress_unknown_if_interrupted"
+        if not report["software_forward_successes"]:
+            report["inference_executed"] = None
+            report["runner_context"]["inference_executed"] = None
+        checkpoint(report)
         started = time.monotonic()
         with torch.inference_mode():
             raw = model.system_one(
@@ -391,8 +402,10 @@ def run_smoke(report: dict, condition: dict, work: Path) -> None:
                 decision_attention_layout="state_sees_own_question")
         row["elapsed_ms"] = (time.monotonic() - started) * 1000
         row["raw_response_repr"] = repr(raw)
+        checkpoint(report)
         json.dumps(raw, allow_nan=False)  # Non-JSON values fail, rather than being rewritten.
         row["raw_response"] = raw
+        checkpoint(report)
         normalized = normalize_toy_response(request, raw)
         row["normalized_toy_response"] = normalized
         if row["phase"] == "resident_cpu":
@@ -403,6 +416,8 @@ def run_smoke(report: dict, condition: dict, work: Path) -> None:
                 absolute=condition["parity"]["absolute_tolerance"],
                 relative=condition["parity"]["relative_tolerance"])
         row["status"] = "response"
+        report["software_call_state"] = "between_calls"
+        checkpoint(report)
 
     if (report["software_forward_attempts"] != 24
             or report["software_forward_successes"] != 24
@@ -410,7 +425,9 @@ def run_smoke(report: dict, condition: dict, work: Path) -> None:
             or report["offload"]["meta_block_exits"] != 12):
         raise ValueError("incomplete measured forward/offload denominator")
     report["stage"] = "complete"
+    report["software_call_state"] = "complete"
     report["status"] = "passed"
+    checkpoint(report)
 
 
 def write_receipt(handle, report: dict) -> None:
@@ -422,6 +439,51 @@ def write_receipt(handle, report: dict) -> None:
     os.fsync(handle.fileno())
 
 
+def checkpoint_receipt(path: Path, report: dict, emitted_raw: set) -> None:
+    """Keep an atomic local snapshot and bounded, flushed CI-log observations."""
+    temporary = path.with_name(path.name + ".checkpoint")
+    with temporary.open("x", encoding="utf-8") as handle:
+        write_receipt(handle, report)
+    os.replace(temporary, path)
+    descriptor = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+    identity = {
+        "evidence_kind": "software_cpu_offload_smoke_checkpoint",
+        "condition_sha256": report["condition_sha256"],
+        "checkout_sha": report["checkout_sha"],
+        "run_url": report["runner_context"]["run_url"],
+        "tiny_model_id": TOY_ID,
+        "tiny_weights_sha256": report.get("tiny_model", {}).get("weights_sha256"),
+        "trained_checkpoint_weights_loaded": False,
+        "full_checkpoint_inference_attempts": 0,
+    }
+    print(json.dumps({
+        **identity, "status": report["status"], "stage": report.get("stage"),
+        "software_call_state": report["software_call_state"],
+        "inference_executed": report["inference_executed"],
+        "software_request_attempts": report["software_request_attempts"],
+        "software_forward_attempts": report["software_forward_attempts"],
+        "software_forward_successes": report["software_forward_successes"],
+        "counts_are_checkpoint_lower_bounds": report["status"] != "passed",
+        "rows": [{"phase": row["phase"], "case_id": row["case_id"], "status": row["status"]}
+                 for row in report["records"]],
+    }, allow_nan=False), flush=True)
+    for row in report["records"]:
+        key = (row["phase"], row["case_id"])
+        if row.get("raw_response") is not None and key not in emitted_raw:
+            print(json.dumps({
+                **identity, "evidence_kind": "software_cpu_offload_raw_response_checkpoint",
+                "phase": row["phase"], "case_id": row["case_id"],
+                "request_sha256": row["request_sha256"],
+                "normalization_pending": row["status"] != "response",
+                "raw_response": row["raw_response"],
+            }, ensure_ascii=False, allow_nan=False), flush=True)
+            emitted_raw.add(key)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
@@ -431,6 +493,7 @@ def main() -> int:
     context = verify_github_context(event, os.environ)
     context["scope"] = "tiny_random_weights_cpu_software_smoke"
     condition = load_condition()
+    frozen, requests = build_toy_requests()
     report = {
         "schema_version": 1, "evidence_kind": "software_cpu_offload_smoke",
         "condition_id": condition["condition_id"], "status": "incomplete",
@@ -444,19 +507,36 @@ def main() -> int:
         "software_request_attempts": 0, "software_forward_attempts": 0,
         "software_forward_successes": 0, "inference_executed": False,
         "qualification_status": "unqualified", "maximum_spend_usd": 0,
-        "accuracy_evaluated": False, "records": [],
+        "accuracy_evaluated": False, "software_call_state": "not_started",
+        "interruption_semantics": "In-progress rows have unknown terminal outcome; counters are durable lower bounds until complete.",
+        "input_provenance": {
+            "protocol_sha256": frozen["protocol_sha256"],
+            "fixture_sha256": frozen["fixture_sha256"],
+            "source_checkpoint_used_only_for_source_and_inputs": SOURCE_REVISION,
+            "expected_answers_used": False,
+        },
+        "records": [
+            {"phase": phase, **row, "status": "not_attempted", "raw_response": None}
+            for phase in ("resident_cpu", "disk_offload_cpu") for row in requests
+        ],
     }
     # Reserve before metadata access or software callbacks; interruption leaves a marker.
     with args.output.open("x", encoding="utf-8") as handle:
         write_receipt(handle, report)
-        try:
-            args.work.mkdir(parents=False, exist_ok=False)
-            run_smoke(report, condition, args.work)
-        except Exception as error:
-            report["status"] = "failed"
-            report["error_type"] = type(error).__name__
-            report["error"] = str(error)[:2000]
-        write_receipt(handle, report)
+    emitted_raw = set()
+    checkpoint = lambda value: checkpoint_receipt(args.output, value, emitted_raw)
+    try:
+        args.work.mkdir(parents=False, exist_ok=False)
+        run_smoke(report, condition, args.work, checkpoint)
+    except Exception as error:
+        report["status"] = "failed"
+        report["error_type"] = type(error).__name__
+        report["error"] = str(error)[:2000]
+        for row in report["records"]:
+            if row["status"] == "in_progress_unknown_if_interrupted":
+                row["status"] = "error"
+                row["error_type"] = type(error).__name__
+    checkpoint(report)
     print(json.dumps(report, ensure_ascii=False, allow_nan=False))
     return 0 if report["status"] == "passed" else 1
 

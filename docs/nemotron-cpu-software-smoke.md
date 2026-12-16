@@ -50,7 +50,8 @@ unchanged. Failures do not trigger retries or a paid fallback.
 
 The two existing synthetic cases, each in original and reversed choice order,
 are evaluated once with resident tiny weights and once after forcing decoder
-block 1 to disk. This makes eight software requests and 24 native forward
+block 1 to disk with explicit `Ministral3DecoderLayer` whole-block preloading.
+This makes eight software requests and 24 native forward
 attempts, with no trained-checkpoint inference calls. Expected fixture answers
 are not used for scoring; random weights have no accuracy claim.
 
@@ -72,7 +73,13 @@ software requests; remaining planned rows retain `not_attempted`.
 
 The output path is reserved exclusively and flushed before metadata downloads
 or software callbacks. An existing receipt prevents execution; interruption
-leaves an incomplete marker. A completed JSON receipt is emitted to the CI log
+leaves an incomplete marker. The complete eight-row plan exists before execution.
+Atomic, fsynced snapshots surround software calls and forward/offload observations;
+concise flushed CI-log checkpoints retain counts and each raw response once.
+An interrupted call stays `in_progress_unknown_if_interrupted`; counters are
+checkpoint lower bounds and inference is unknown until a completed forward is
+observed. Earlier successful observations remain explicit after interruption.
+A completed JSON receipt is emitted to the CI log
 with source hashes, synthetic weight digest, runtime versions, raw responses,
 actual attempted/successful software forward counts and observed offload
 transitions. It always records `trained_checkpoint_weights_loaded: false`,
