@@ -1,0 +1,104 @@
+# Native decision trial execution
+
+## Fit-gap and ownership
+
+The enrolled queue resolves candidates; it did not provide a portable typed
+response contract or a saved-response format. Consumer harnesses already own
+their datasets, labels, task scoring and admission. The models-lang-decisions
+package fills the shared transport/recording gap without replacing those
+benchmarks. The existing qualification-result schema v1 and historical results
+remain unchanged. This separately versioned run ledger is always unqualified.
+
+Install from the exact reviewed Git commit, using Python 3.11 or newer:
+
+    pip install "models-lang-decisions @ git+https://github.com/edithatogo/models_lang.git@<reviewed-40-character-commit>"
+
+Import models_lang_decisions.contract for validation. The package has no runtime
+dependencies and includes py.typed. Consumer lockfiles pin a commit, not a branch.
+
+## Native semantics
+
+Requests contain model, state and questions, with choice, noul and score
+primitives. They are not chat requests. Every declared question must return.
+Choice requires a complete probability distribution and an argmax-consistent
+selection. Nouls are scalar probabilities of true; their complementary binary
+distribution is derived without inventing provider confidence. Score is an
+expected ordinal level index, checked against its complete level distribution.
+A supplied legend must match the ordered rubric.
+
+Provider confidence is retained independently of the selected probability; it is
+not established probability of correctness. Absent usage counters stay absent.
+Reported generated-output token counters must be zero. The model echo only
+checks the wire identity; it does not authenticate the loaded checkpoint.
+
+request_bytes() is compact UTF-8 JSON with insertion order preserved. Its SHA256
+binds the native option and question order. Never recursively sort a bundle's
+keys: doing so changes an order-sensitive request. canonical_bytes() is for
+metadata only. Bundle-file SHA256 covers the actual saved file bytes and is
+recorded at run.provenance.bundle_sha256. Consumers verify that file hash before
+scoring. Protocol and fixture fields bind their raw file bytes.
+
+## Offline recording and replay
+
+    PYTHONPATH=src python training/decision_models/freeze_canary.py --model baselabs/elephant-1 --output /tmp/elephant-bundle.json
+    PYTHONPATH=src python -m models_lang_decisions.runner --bundle /tmp/elephant-bundle.json --output /tmp/elephant-preflight.json
+
+Repeat freezing separately for the other enrolled model IDs. The prospective
+canary uses two synthetic support tickets, all three decision primitives and two
+choice orders (four requests per candidate). Its oracle labels diagnose basic
+behavior; they are not independent held-out evaluation or calibration evidence.
+
+For saved outputs, provide a JSON object mapping each case_id to its raw native
+response envelope:
+
+    native-decision-trial --bundle bundle.json --mode replay --responses responses.json --output replay.json
+
+Preflight never invokes a callback. Replay validates software and saved outputs,
+sets inference_executed to false, and does not invent inference latency.
+Every request remains in its original position, including missing, invalid and
+failed responses. Invalid but serializable raw objects may be retained in
+raw_response; error records have response:null and normalized:null. Fixed error
+codes avoid embedding private exception messages. Receipts are created
+exclusively: an existing file is not overwritten.
+
+## Explicit local native execution
+
+The live CLI accepts only an explicit HTTP literal-loopback endpoint on an
+unprivileged port with path /v1/systemone. It disables proxies, credentials,
+redirects and retries. No hosted API or model downloader is included.
+
+    native-decision-trial --bundle bundle.json --mode live --endpoint http://127.0.0.1:8080/v1/systemone --admission reviewed-admission.json --output native-run.json
+
+The admission object requires schema_version:1, purpose:synthetic_native_canary,
+the bundle's six identity fields, asset_manifest_sha256, runtime_review_sha256,
+licence_disposition:synthetic_research_permitted, hardware.cuda_available:true,
+a positive hardware.gpu_memory_bytes, and runtime_ready:true. Runtime details
+can be recorded under runtime. These are bindings to reviewed evidence, not a
+substitute for checking assets, licences or hardware. Do not fabricate them.
+
+The request count is capped at 1,000, each request at 64 KiB and each response at
+1 MiB. Socket timeout defaults to 60 seconds (maximum 120). An elapsed budget
+defaults to 300 seconds (maximum 3,600), checked between calls; remaining records
+become elapsed_budget_exhausted. A socket timeout is not an absolute wall-clock
+deadline. Use an external job deadline for a hard compute/cost bound.
+
+A successful live record means a native response was observed through the
+caller-selected runtime. It does not attest the checkpoint, demonstrate task
+quality or authorize deployment. The run remains unqualified. The caller must
+retain asset/runtime evidence, actual hardware and complete token-count checks.
+Public or clinical data need a separate workload admission; this initial live
+recorder admits synthetic canaries only.
+
+## Runtime preparation still required
+
+Base Labs candidates require their pinned OneJev/qev runtime and
+checkpoint-specific serving patch. Nemotron requires its native decision
+pipeline/readout, reviewed custom code, compatible CUDA hardware and BF16
+capacity. Do not load these checkpoints through ordinary generation. The pinned
+publisher sources and revisions are in catalog/candidates.json and the trial
+plan. Consumer-specific comparisons, baselines and promotion remain with their
+existing owners. Paid jobs require a recorded budget authorization.
+
+CI executes contract, transport-boundary and ledger tests with mocks, plus an
+offline freeze/preflight and an installed-package/type check. CI does not load a
+decision model or establish inference performance.

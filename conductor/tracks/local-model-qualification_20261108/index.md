@@ -189,3 +189,7 @@ lineage but need separate runtime/readout and modality qualification.
 ## 16 December 2026 — requested decision trial candidates
 
 [Trial enrollment and native invocation plan](decision-trials-20261216.md) adds pinned Mammoth 27B, Elephant 9B and Nemotron 3.5 Decision 8B to the reusable queue. Source verification and enrollment are implemented; inference, held-out comparison and consumer admission remain independent gates.
+
+### 16 December 2026 — portable native execution boundary
+
+Fit-gap review identifies a shared response/recording contract as missing while task fixtures and scoring already belong to consumers. The [native trial package](../../../docs/native-decision-trials.md) adds typed normalization, an ordered digest-bound bundle, explicit replay, and a bounded local native recorder. The prospective synthetic canary is frozen in training/decision_models/canary before any pinned checkpoint run. This is a separate unqualified run ledger, not a replacement benchmark or qualification-result v1. Implementation and hosted CI evidence belong to the follow-up PR; actual pinned inference and held-out acceptance remain open.
