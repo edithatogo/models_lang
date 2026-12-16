@@ -42,3 +42,13 @@ The separate [pinned historical experiment](evidence/pinned-native-canaries-2026
 ### 17 December 2026 — complete prospective preparation
 
 The [free-native preparation command](../../../docs/free-public-decision-runners.md#prepare-a-separate-experiment-offline) exports all three existing frozen canaries and a separate 12-request ledger with zero dispatches. Its readiness report binds the inputs, reports current quota and capacity as unknown, and separates historical evidence from future requests. A valid report remains `deferred`, `unqualified` and non-authorizing. The free-public US$0 policy is unchanged. This implements C4 preparation only; live execution and C5–C7 qualification remain open.
+
+### 17 December 2026 — prevent duplicate and post-error live dispatch
+
+Recorder 0.1.1 reserves an exclusive output file before any callback and keeps
+an incomplete marker after interruption. A failed or invalid live call halts
+later dispatch while retaining every planned row; replay remains exhaustive.
+These corrections address two independently reproduced issues that could waste
+a free allocation. Existing frozen inputs, archived evidence and consumer
+qualification gates are unchanged. Future live execution must use the reviewed
+recorder revision and still satisfy the free-public admission requirements.

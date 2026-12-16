@@ -137,3 +137,18 @@ the response semantics. No new inference is required by these checks.
 - [Standard GitHub-hosted runner specifications](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
 - [Hugging Face ZeroGPU, quota and GPU-size selection](https://huggingface.co/docs/hub/spaces-zerogpu)
 - [Pinned checkpoint asset inventories and original preparation](../conductor/tracks/local-model-qualification_20261108/evidence/pinned-native-canaries-20261216/jobs/README.md)
+
+## Recorder safeguards for the next live trial
+
+Recorder 0.1.1 reserves its output before any live call and halts after the first
+failed or invalid live response. This prevents an existing or unavailable output
+path from consuming free quota before the write failure is noticed, and prevents
+later planned requests from running after an uncertain result. Interrupted CLI
+runs retain an incomplete reservation for reconciliation. All planned rows remain
+in completed ledgers, including rows never dispatched after the halt.
+
+Use the reviewed 0.1.1 source for a future live recorder. Existing consumer
+offline contracts and historical receipts retain their original pins. These
+software safeguards do not establish current quota, hardware, model identity or
+permission to reactivate the sealed Spaces. The separate experiment and
+free-public admission requirements above continue to apply.

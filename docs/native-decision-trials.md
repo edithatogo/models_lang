@@ -63,7 +63,15 @@ Every request remains in its original position, including missing, invalid and
 failed responses. Invalid but serializable raw objects may be retained in
 raw_response; error records have response:null and normalized:null. Fixed error
 codes avoid embedding private exception messages. Receipts are created
-exclusively: an existing file is not overwritten.
+exclusively: an existing file is not overwritten. Starting with recorder 0.1.1,
+the CLI reserves the destination before invoking any callback. An existing path
+or an output directory that cannot be written prevents all dispatch. The
+reservation is flushed to disk with `status:incomplete` and a distinct evidence
+kind; it is not a valid run receipt. An interruption retains that marker, so
+reusing the same path cannot silently repeat an uncertain call. A completed run
+replaces the reservation through the already-open handle. Retain an incomplete
+or unreadable file for reconciliation; a different filename is not permission
+to repeat an uncertain experiment.
 
 ## Explicit local native execution
 
@@ -85,6 +93,16 @@ The request count is capped at 1,000, each request at 64 KiB and each response a
 defaults to 300 seconds (maximum 3,600), checked between calls; remaining records
 become elapsed_budget_exhausted. A socket timeout is not an absolute wall-clock
 deadline. Use an external job deadline for a hard compute/cost bound.
+
+Recorder 0.1.1 halts further live dispatch after the first failed or invalid
+response, including timeouts, transport failures and explicit quota errors.
+Earlier responses and the failed call remain recorded; every later planned row
+is retained as `not_attempted_after_live_error`, with no response or latency.
+Replay remains exhaustive so independent saved responses can still be checked.
+The direct Python callback API returns its ledger in memory; callers using it
+must persist their own reservation before invocation. The CLI provides that
+file reservation. Neither interface establishes current free capacity or
+authorizes an execution route.
 
 A successful live record means a native response was observed through the
 caller-selected runtime. It does not attest the checkpoint, demonstrate task

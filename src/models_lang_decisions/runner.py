@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import ipaddress
 import json
+import os
 import re
 import time
 import urllib.request
@@ -66,6 +67,7 @@ def run_bundle(
     records: list[object] = []
     attempted = 0
     valid = 0
+    live_halted = False
     started = time.monotonic()
     for row in cast(list[object], frozen["requests"]):
         entry = as_object(row)
@@ -76,6 +78,10 @@ def run_bundle(
             "error": "preflight_only", "latency_ms": None, "normalized": None,
         }
         if execution_mode == "preflight":
+            records.append(record)
+            continue
+        if live_halted:
+            record["error"] = "not_attempted_after_live_error"
             records.append(record)
             continue
         if time.monotonic() - started >= max_elapsed_seconds:
@@ -100,6 +106,9 @@ def run_bundle(
             record["error"] = "response_invalid"
         if execution_mode == "live":
             record["latency_ms"] = (time.monotonic() - call_started) * 1000
+            # A failed call may have executed remotely or exhausted free quota.
+            # Preserve later planned rows without dispatching more work.
+            live_halted = record["status"] != "response"
         records.append(record)
     source = dict(provenance or {})
     source.update(
@@ -189,16 +198,37 @@ def main(argv: list[str] | None = None) -> int:
         elif args.mode == "live":
             require(args.endpoint is not None and args.admission is not None, "live_configuration_required")
             admission = decode_object(args.admission.read_bytes())
+            validate_admission(bundle, admission)
             invoke = local_transport(args.endpoint, args.timeout_seconds)
-        run = run_bundle(
-            bundle, invoke, execution_mode=args.mode, admission=admission,
-            runtime=as_object(admission.get("runtime", {})),
-            provenance={"bundle_sha256": hashlib.sha256(raw_bundle).hexdigest()},
-            max_elapsed_seconds=args.max_elapsed_seconds,
-        )
+        runtime = as_object(admission.get("runtime", {}))
+        require(0 < args.max_elapsed_seconds <= 3600, "elapsed_budget")
+        bundle_digest = hashlib.sha256(raw_bundle).hexdigest()
+        # Retain an incomplete marker after an interruption. Reusing its path
+        # must not repeat a call whose remote outcome is unknown.
         with args.output.open("x", encoding="utf-8") as handle:
-            json.dump(run, handle, ensure_ascii=False, indent=2, allow_nan=False)
+            reservation = {
+                "schema_version": 1,
+                "evidence_kind": "native_decision_run_reservation",
+                "status": "incomplete", "qualification_status": "unqualified",
+                "execution_mode": args.mode, "bundle_sha256": bundle_digest,
+                **{key: bundle[key] for key in IDENTITY_FIELDS},
+                "reserved_at": datetime.now(timezone.utc).isoformat(),
+            }
+            json.dump(reservation, handle, ensure_ascii=False, indent=2, allow_nan=False)
             handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+            run = run_bundle(
+                bundle, invoke, execution_mode=args.mode, admission=admission,
+                runtime=runtime, provenance={"bundle_sha256": bundle_digest},
+                max_elapsed_seconds=args.max_elapsed_seconds,
+            )
+            completed = json.dumps(run, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+            handle.seek(0)
+            handle.write(completed)
+            handle.truncate()
+            handle.flush()
+            os.fsync(handle.fileno())
         return 0 if args.mode == "preflight" or run["valid_responses"] == len(cast(list[object], bundle["requests"])) else 1
     except (ContractError, OSError) as error:
         reason = str(error) if isinstance(error, ContractError) else "file_io_error"

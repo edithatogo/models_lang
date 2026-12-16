@@ -312,5 +312,102 @@ class NativeRunnerTests(unittest.TestCase):
             self.assertFalse(saved["inference_executed"])
 
 
+class LiveReservationTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.frozen = self.root / "bundle.json"
+        self.allowed = self.root / "admission.json"
+        self.output = self.root / "run.json"
+        self.frozen.write_text(json.dumps(bundle()), encoding="utf-8")
+        self.allowed.write_text(json.dumps(admission()), encoding="utf-8")
+        self.args = ["--bundle", str(self.frozen), "--output", str(self.output), "--mode", "live",
+                     "--endpoint", "http://127.0.0.1:8080/v1/systemone", "--admission", str(self.allowed)]
+
+    def test_existing_or_unavailable_output_prevents_live_dispatch(self):
+        self.output.write_bytes(b"preserved prior receipt\n")
+        for path in (self.output, self.root / "missing-parent" / "run.json"):
+            with self.subTest(path=path):
+                args = self.args.copy()
+                args[3] = str(path)
+                invoke = Mock(return_value=response())
+                with patch("models_lang_decisions.runner.local_transport", return_value=invoke):
+                    with self.assertRaises(SystemExit):
+                        main(args)
+                invoke.assert_not_called()
+        self.assertEqual(self.output.read_bytes(), b"preserved prior receipt\n")
+
+    def test_interruption_preserves_reservation_and_prevents_redispatch(self):
+        def interrupt(_):
+            self.assertEqual(decode_object(self.output.read_bytes())["status"], "incomplete")
+            raise KeyboardInterrupt()
+        invoke = Mock(side_effect=interrupt)
+        with patch("models_lang_decisions.runner.local_transport", return_value=invoke):
+            with self.assertRaises(KeyboardInterrupt):
+                main(self.args)
+        invoke.assert_called_once()
+        reserved = self.output.read_bytes()
+        marker = decode_object(reserved)
+        self.assertEqual(marker["evidence_kind"], "native_decision_run_reservation")
+        self.assertEqual(marker["bundle_sha256"], hashlib.sha256(self.frozen.read_bytes()).hexdigest())
+        with self.assertRaises(ContractError):
+            validate_run(bundle(), marker)
+        next_invoke = Mock(return_value=response())
+        with patch("models_lang_decisions.runner.local_transport", return_value=next_invoke):
+            with self.assertRaises(SystemExit):
+                main(self.args)
+        next_invoke.assert_not_called()
+        self.assertEqual(self.output.read_bytes(), reserved)
+
+    def test_invalid_admission_creates_no_reservation(self):
+        wrong = admission()
+        wrong["checkpoint_revision"] = "0" * 40
+        self.allowed.write_text(json.dumps(wrong), encoding="utf-8")
+        invoke = Mock(return_value=response())
+        with patch("models_lang_decisions.runner.local_transport", return_value=invoke):
+            with self.assertRaises(SystemExit):
+                main(self.args)
+        self.assertFalse(self.output.exists())
+        invoke.assert_not_called()
+
+    def test_reservation_sync_failure_prevents_live_dispatch(self):
+        invoke = Mock(return_value=response())
+        with patch("models_lang_decisions.runner.local_transport", return_value=invoke):
+            with patch("models_lang_decisions.runner.os.fsync", side_effect=OSError("disk unavailable")):
+                with self.assertRaises(SystemExit):
+                    main(self.args)
+        invoke.assert_not_called()
+        self.assertEqual(decode_object(self.output.read_bytes())["status"], "incomplete")
+
+    def test_live_halts_after_failed_or_invalid_call_and_keeps_all_rows(self):
+        invalid = response()
+        invalid["model"] = "unexpected-model"
+        failures = (
+            (TimeoutError("unknown server outcome"), "transport_unavailable"),
+            (OSError("connection lost"), "transport_unavailable"),
+            (ContractError("quota_exhausted"), "quota_exhausted"),
+            (RuntimeError("provider failed"), "response_invalid"),
+            (invalid, "model_mismatch"),
+        )
+        for failure, reason in failures:
+            with self.subTest(reason=reason, failure=type(failure).__name__):
+                invoke = Mock(side_effect=[response(), failure, AssertionError("must halt")])
+                result = run_bundle(bundle(4), invoke, execution_mode="live", admission=admission())
+                self.assertEqual(invoke.call_count, 2)
+                self.assertEqual(result["attempted_requests"], 2)
+                self.assertEqual(result["valid_responses"], 1)
+                self.assertEqual(len(result["records"]), 4)
+                self.assertEqual(result["records"][1]["error"], reason)
+                for record in result["records"][2:]:
+                    self.assertEqual(record["error"], "not_attempted_after_live_error")
+                    self.assertIsNone(record["latency_ms"])
+                    self.assertIsNone(record["response"])
+                    self.assertIsNone(record["raw_response"])
+                if isinstance(failure, dict):
+                    self.assertEqual(result["records"][1]["raw_response"], failure)
+                validate_run(bundle(4), result)
+
+
 if __name__ == "__main__":
     unittest.main()
