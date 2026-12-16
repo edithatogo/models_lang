@@ -41,7 +41,7 @@ def validate_admission(
     hardware = as_object(result.get("hardware"), "hardware_required")
     require(hardware.get("cuda_available") is True, "cuda_unavailable")
     memory = hardware.get("gpu_memory_bytes")
-    require(type(memory) is int and cast(int, memory) > 0, "gpu_memory_required")
+    require(type(memory) is int and memory > 0, "gpu_memory_required")
     require(result.get("runtime_ready") is True, "runtime_not_ready")
     return result
 
