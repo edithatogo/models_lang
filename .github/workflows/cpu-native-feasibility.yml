@@ -1,0 +1,33 @@
+name: Public CPU native feasibility
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '.github/workflows/cpu-native-feasibility.yml'
+      - 'training/decision_models/probe_public_cpu.py'
+      - 'training/tests/test_public_cpu_probe.py'
+
+permissions:
+  contents: read
+
+jobs:
+  resource-probe:
+    if: >-
+      github.event.repository.visibility == 'public' &&
+      (github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      DECISION_RUNNER_LABEL: ubuntu-24.04
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out reviewed source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check measurement and unknown-capacity behavior
+        run: python3 -B -m unittest training.tests.test_public_cpu_probe -v
+      - name: Report CPU resources without downloads or inference
+        run: python3 -B training/decision_models/probe_public_cpu.py
