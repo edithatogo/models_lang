@@ -32,15 +32,17 @@ self-hosted hardware.
 
 | Route | Permitted work | Current limit |
 | --- | --- | --- |
-| Standard GitHub-hosted CPU runner in a public repository | Contract tests, frozen bundle export, preflight, saved-response evaluation and software verification | No qualified native CUDA execution for these BF16 models |
+| Standard GitHub-hosted CPU runner in a public repository | Contract tests, frozen bundle export, preflight, saved-response evaluation and software verification | CPU loading/offloading has not been qualified for these frozen BF16 conditions |
 | Public Hugging Face ZeroGPU Space, anonymous caller | Bounded native synthetic canary after source, asset, capacity and free-quota checks | Defer when quota or capacity is unavailable or zero cost is unverified |
 
 GitHub lists standard public runners as free. GPU and other larger runners are
 billed even for public repositories. Standard Ubuntu runners have 16GB RAM,
 14GB advertised SSD and no CUDA GPU. The pinned selected checkpoint assets are
 18,839,727,524 bytes for Elephant, 16,996,500,214 for Nemotron and 54,733,725,301
-for Mammoth, before runtime overhead. Their supported native runtimes require
-CUDA; this implementation does not claim a free GitHub CPU inference path.
+for Mammoth, before runtime overhead. The currently reviewed and admitted native execution route uses
+CUDA. CPU loading or disk offloading has not been qualified for these frozen
+BF16 conditions; this is an execution-readiness limit, not a claim that all
+upstream model implementations categorically require CUDA.
 
 Hugging Face currently documents ZeroGPU `large` at 48GB VRAM and `xlarge` at
 96GB with twice the quota cost. A 96GB allocation is a potential Mammoth route,
@@ -137,3 +139,18 @@ the response semantics. No new inference is required by these checks.
 - [Standard GitHub-hosted runner specifications](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
 - [Hugging Face ZeroGPU, quota and GPU-size selection](https://huggingface.co/docs/hub/spaces-zerogpu)
 - [Pinned checkpoint asset inventories and original preparation](../conductor/tracks/local-model-qualification_20261108/evidence/pinned-native-canaries-20261216/jobs/README.md)
+
+## Recorder safeguards for the next live trial
+
+Recorder 0.1.1 reserves its output before any live call and halts after the first
+failed or invalid live response. This prevents an existing or unavailable output
+path from consuming free quota before the write failure is noticed, and prevents
+later planned requests from running after an uncertain result. Interrupted CLI
+runs retain an incomplete reservation for reconciliation. All planned rows remain
+in completed ledgers, including rows never dispatched after the halt.
+
+Use the reviewed 0.1.1 source for a future live recorder. Existing consumer
+offline contracts and historical receipts retain their original pins. These
+software safeguards do not establish current quota, hardware, model identity or
+permission to reactivate the sealed Spaces. The separate experiment and
+free-public admission requirements above continue to apply.
