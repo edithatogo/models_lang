@@ -10,6 +10,8 @@ The [decision trial queue](catalog/decision-trials.json) includes Base Labs Mamm
 
 The [native trial package](docs/native-decision-trials.md) supplies typed response validation, order-preserving request bundles, explicit replay and a bounded loopback recorder. Its prospective synthetic canary is separate from consumer benchmarks. Offline CI and replay do not establish model quality.
 
+The three requested decision trials now use the [free public runner policy](docs/free-public-decision-runners.md): US$0 maximum spend, standard public GitHub CPU validation and only verified anonymous free ZeroGPU inference. The earlier paid A100 proposal is cancelled; unavailable free quota or capacity defers execution.
+
 ## Current Track
 
 The active work is the Intel/OpenVINO LoRA optimization pipeline under `training/fine-tuning`.

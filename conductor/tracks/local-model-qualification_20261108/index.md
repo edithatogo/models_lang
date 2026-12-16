@@ -193,3 +193,7 @@ lineage but need separate runtime/readout and modality qualification.
 ### 16 December 2026 — portable native execution boundary
 
 Fit-gap review identifies a shared response/recording contract as missing while task fixtures and scoring already belong to consumers. The [native trial package](../../../docs/native-decision-trials.md) adds typed normalization, an ordered digest-bound bundle, explicit replay, and a bounded local native recorder. The prospective synthetic canary is frozen in training/decision_models/canary before any pinned checkpoint run. This is a separate unqualified run ledger, not a replacement benchmark or qualification-result v1. Implementation and hosted CI evidence belong to the follow-up PR; actual pinned inference and held-out acceptance remain open.
+
+### 16 December 2026 — free public execution only
+
+The user limited the three requested candidate trials to free public runners. The [current policy](../../../docs/free-public-decision-runners.md) sets maximum spend to US$0, retains standard public GitHub offline validation, and permits a public anonymous ZeroGPU canary only with established free quota and capacity. The paid A100 proposal is cancelled, with zero jobs launched. Preserve the original three-response Elephant ledger and all frozen consumer inputs; unavailable resources defer new inference.

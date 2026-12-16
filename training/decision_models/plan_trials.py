@@ -5,8 +5,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
+
+try:
+    from .runner_policy import validate_policy, verify_github_context
+except ImportError:  # Direct documented script invocation.
+    from runner_policy import validate_policy, verify_github_context
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -17,6 +23,7 @@ def build_plan(catalog: dict, queue: dict, model_id: str | None = None) -> dict:
         raise ValueError("unsupported trial queue")
     if queue.get("execution_enabled") is not False:
         raise ValueError("this planner cannot authorize execution")
+    runner_policy = validate_policy(queue.get("runner_policy"))
     models = catalog.get("models", [])
     by_id = {model["hf_model_id"]: model for model in models}
     if len(models) != len(by_id):
@@ -59,6 +66,7 @@ def build_plan(catalog: dict, queue: dict, model_id: str | None = None) -> dict:
         "evidence_kind": "trial_plan_only",
         "protocol": "systemone-decisions",
         "execution_enabled": False,
+        "runner_policy": runner_policy,
         "comparison_conditions": conditions,
         "baselines": [{"candidate_id": identity, "checkpoint_revision": by_id[identity]["revision"]}
                       for identity in queue["baseline_candidate_ids"]],
@@ -72,9 +80,17 @@ def main() -> None:
     parser.add_argument("--catalog", type=Path, default=ROOT / "catalog/candidates.json")
     parser.add_argument("--queue", type=Path, default=ROOT / "catalog/decision-trials.json")
     parser.add_argument("--model", help="Exact enrolled Hugging Face model ID")
+    parser.add_argument("--require-free-public-ci", action="store_true",
+                        help="Verify the fixed standard public GitHub runner context; no inference")
     args = parser.parse_args()
     catalog_bytes, queue_bytes = args.catalog.read_bytes(), args.queue.read_bytes()
     result = build_plan(json.loads(catalog_bytes), json.loads(queue_bytes), args.model)
+    if args.require_free_public_ci:
+        event_path = os.environ.get("GITHUB_EVENT_PATH")
+        if not event_path:
+            raise ValueError("GitHub event path is missing")
+        result["execution_environment"] = verify_github_context(
+            json.loads(Path(event_path).read_text()), os.environ)
     result["inputs"] = {
         "catalog_sha256": hashlib.sha256(catalog_bytes).hexdigest(),
         "queue_sha256": hashlib.sha256(queue_bytes).hexdigest(),

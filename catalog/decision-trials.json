@@ -80,7 +80,24 @@
     "frozen_fixture_and_baseline",
     "consumer_admission"
   ],
-  "hosted_policy": "Provider identity, retained-data terms and cost authorization must be recorded separately. A floating hosted alias never establishes the pinned local checkpoint.",
+  "hosted_policy": "Only verified free public runners are permitted. Paid jobs, larger GitHub runners, prepaid-credit use, private-runner minutes and paid fallback are excluded. Defer on missing free quota, capacity or cost evidence. Retain provider identity and data terms separately; a floating hosted alias never establishes the pinned checkpoint.",
   "promotion_policy": "Evaluate each consumer task independently; preserve deterministic baselines, abstention and human review. No automatic production promotion.",
-  "result_contract": "contracts/qualification-result.schema.json"
+  "result_contract": "contracts/qualification-result.schema.json",
+  "runner_policy": {
+    "mode": "free_public_only",
+    "maximum_spend_usd": 0,
+    "public_runners_only": true,
+    "allowed_routes": [
+      "github_standard_public",
+      "huggingface_zerogpu_public_anonymous"
+    ],
+    "paid_fallback": false,
+    "prepaid_credits": false,
+    "private_repository_minutes": false,
+    "self_hosted_runners": false,
+    "quota_identity_rotation": false,
+    "quota_or_capacity_exhaustion": "defer",
+    "unknown_cost_or_quota": "defer",
+    "new_paid_storage": false
+  }
 }
