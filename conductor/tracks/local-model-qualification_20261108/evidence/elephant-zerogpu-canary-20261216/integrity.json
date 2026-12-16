@@ -1,0 +1,36 @@
+{
+  "schema": "hosted-native-canary-evidence-integrity-v1",
+  "protocol_id": "elephant-zerogpu-functional-canary-20261216-v1",
+  "report_date": "2026-12-16",
+  "frozen_at_utc": "2026-12-16T12:02:21.689Z",
+  "pre_inference_protocol_sha256": "fbec1c5a10fd7db208c40b907c31659cbdd21aa5f3a5cd52d3b1c938017577d6",
+  "recovered_protocol_sha256": "fbec1c5a10fd7db208c40b907c31659cbdd21aa5f3a5cd52d3b1c938017577d6",
+  "protocol_utf8_bytes": 5937,
+  "observed_parent_commit": "04163426f60bf1843b3e16374708b9532e171ed1",
+  "recovery_reason": "/tmp reached zero free bytes after call 1; both requested-path writing and workspace rescue failed, then the executor went offline.",
+  "raw_evidence_preservation": "Complete original tool results and invocation arguments recovered from in-session records; no inference was repeated.",
+  "local_receipt_files_complete": false,
+  "qualification_result": false,
+  "file_digests": [
+    {
+      "path": "README.md",
+      "sha256": "75f5fc966f1cc35c878de77ee0ed2be4a9a729f6d7502c917e0ebef572ff5b88",
+      "utf8_bytes": 4751
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "fbec1c5a10fd7db208c40b907c31659cbdd21aa5f3a5cd52d3b1c938017577d6",
+      "utf8_bytes": 5937
+    },
+    {
+      "path": "raw-calls.json",
+      "sha256": "c2415a7703a0d6ddca33ef21d68c7cf73cbfdfb60c5d655ea6b8d9aabbf36f23",
+      "utf8_bytes": 29228
+    },
+    {
+      "path": "summary.json",
+      "sha256": "6d9ed920ee6df1b39c4890f482b96ba46c013423d9c66a9ccda2c6aaa849cee0",
+      "utf8_bytes": 10295
+    }
+  ]
+}

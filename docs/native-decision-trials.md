@@ -28,8 +28,10 @@ A supplied legend must match the ordered rubric.
 
 Provider confidence is retained independently of the selected probability; it is
 not established probability of correctness. Absent usage counters stay absent.
-Reported generated-output token counters must be zero. The model echo only
-checks the wire identity; it does not authenticate the loaded checkpoint.
+Reported usage counters are preserved as nonnegative integers. Native qev can
+report one output token per decision; that counter does not establish prose
+generation and must not be rewritten to zero. The model echo only checks the
+wire identity; it does not authenticate the loaded checkpoint.
 
 request_bytes() is compact UTF-8 JSON with insertion order preserved. Its SHA256
 binds the native option and question order. Never recursively sort a bundle's
@@ -102,3 +104,7 @@ existing owners. Paid jobs require a recorded budget authorization.
 CI executes contract, transport-boundary and ledger tests with mocks, plus an
 offline freeze/preflight and an installed-package/type check. CI does not load a
 decision model or establish inference performance.
+
+## Hosted Elephant observation
+
+The [four-call hosted canary](../conductor/tracks/local-model-qualification_20261108/evidence/elephant-zerogpu-canary-20261216/README.md) returned choice, noul and score successfully, with identical repeats at returned precision. Its model field is empty and its Space downloads an unpinned checkpoint, so it cannot satisfy the pinned run contract. The original evidence is retained separately. The actual output_tokens counter is three, which is preserved in the new native contract rather than confused with generated prose.

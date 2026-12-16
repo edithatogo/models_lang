@@ -1,0 +1,222 @@
+{
+  "protocol_id": "elephant-zerogpu-functional-canary-20261216-v1",
+  "protocol_sha256": "fbec1c5a10fd7db208c40b907c31659cbdd21aa5f3a5cd52d3b1c938017577d6",
+  "calls": [
+    {
+      "call_id": "call-01",
+      "case_id": "synthetic_outage",
+      "repetition": 1,
+      "started_at_utc": "2026-12-16T12:02:45.380Z",
+      "ended_at_utc": "2026-12-16T12:03:08.268Z",
+      "end_to_end_seconds": 22.888,
+      "protocol_id": "elephant-zerogpu-functional-canary-20261216-v1",
+      "protocol_sha256": "fbec1c5a10fd7db208c40b907c31659cbdd21aa5f3a5cd52d3b1c938017577d6",
+      "invocation": {
+        "space": "hf://spaces/hugging-apps/elephant-1",
+        "tool": "elephant_1_decide",
+        "arguments": {
+          "state": "{\"ticket\":\"The service is unavailable to every user. No one can sign in. All work is blocked. Please restore access now.\"}",
+          "kind1": "Choice",
+          "question1": "Which team should handle this ticket?",
+          "options1": "Billing\nService operations\nOther or insufficient information",
+          "kind2": "Yes / No",
+          "question2": "Does the ticket report an active service interruption requiring immediate attention?",
+          "options2": "",
+          "kind3": "Score",
+          "question3": "What is the current service impact?",
+          "options3": "No service interruption\nSome users cannot use the service\nAll users cannot use the service"
+        }
+      },
+      "raw_tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "<div class=\"el-out\"><div class=\"el-card\"><div class=\"el-kind\">Choice</div><div class=\"el-q\">Which team should handle this ticket?</div><div class=\"el-row el-best\"><span class=\"el-label\">Service operations</span><span class=\"el-bar\"><i style=\"width:100.0%\"></i></span><span class=\"el-p\">100.0%</span></div><div class=\"el-row \"><span class=\"el-label\">Billing</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div><div class=\"el-row \"><span class=\"el-label\">Other or insufficient information</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Yes / No</div><div class=\"el-q\">Does the ticket report an active service interruption requiring immediate attention?</div><div class=\"el-row el-best\"><span class=\"el-label\">Yes</span><span class=\"el-bar\"><i style=\"width:100.0%\"></i></span><span class=\"el-p\">100.0%</span></div><div class=\"el-row \"><span class=\"el-label\">No</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Score</div><div class=\"el-q\">What is the current service impact?</div><div class=\"el-row \"><span class=\"el-label\">No service interruption</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div><div class=\"el-row \"><span class=\"el-label\">Some users cannot use the service</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div><div class=\"el-row el-best\"><span class=\"el-label\">All users cannot use the service</span><span class=\"el-bar\"><i style=\"width:100.0%\"></i></span><span class=\"el-p\">100.0%</span></div><div class=\"el-note\">Expected level: 2.00 (0 = No service interruption, 2 = All users cannot use the service)</div></div><div class=\"el-foot\">3 question(s) answered in one shared-prefix pass · 1525 ms</div></div>"
+          },
+          {
+            "type": "text",
+            "text": "{'model': '', 'answers': {'q1': {'type': 'choice', 'choice': 'service_operations', 'probabilities': {'billing': 0.000189, 'service_operations': 0.999658, 'other_or_insufficient_information': 0.000153}, 'confidence': 0.999487}, 'q2': {'type': 'noul', 'noul': 0.999552}, 'q3': {'type': 'score', 'score': 1.999926, 'legend': {'0': 'No service interruption', '1': 'Some users cannot use the service', '2': 'All users cannot use the service'}, 'probabilities': {'0': 4e-06, '1': 6.6e-05, '2': 0.99993}, 'confidence': 0.999888}}, 'usage': {'input_tokens': 273, 'output_tokens': 3}}"
+          }
+        ],
+        "structuredContent": {
+          "space": {
+            "kind": "space",
+            "id": "hugging-apps/elephant-1",
+            "uri": "hf://spaces/hugging-apps/elephant-1",
+            "url": "https://huggingface.co/spaces/hugging-apps/elephant-1"
+          },
+          "tool": "elephant_1_decide",
+          "isError": false,
+          "text": "<div class=\"el-out\"><div class=\"el-card\"><div class=\"el-kind\">Choice</div><div class=\"el-q\">Which team should handle this ticket?</div><div class=\"el-row el-best\"><span class=\"el-label\">Service operations</span><span class=\"el-bar\"><i style=\"width:100.0%\"></i></span><span class=\"el-p\">100.0%</span></div><div class=\"el-row \"><span class=\"el-label\">Billing</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div><div class=\"el-row \"><span class=\"el-label\">Other or insufficient information</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Yes / No</div><div class=\"el-q\">Does the ticket report an active service interruption requiring immediate attention?</div><div class=\"el-row el-best\"><span class=\"el-label\">Yes</span><span class=\"el-bar\"><i style=\"width:100.0%\"></i></span><span class=\"el-p\">100.0%</span></div><div class=\"el-row \"><span class=\"el-label\">No</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Score</div><div class=\"el-q\">What is the current service impact?</div><div class=\"el-row \"><span class=\"el-label\">No service interruption</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div><div class=\"el-row \"><span class=\"el-label\">Some users cannot use the service</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div><div class=\"el-row el-best\"><span class=\"el-label\">All users cannot use the service</span><span class=\"el-bar\"><i style=\"width:100.0%\"></i></span><span class=\"el-p\">100.0%</span></div><div class=\"el-note\">Expected level: 2.00 (0 = No service interruption, 2 = All users cannot use the service)</div></div><div class=\"el-foot\">3 question(s) answered in one shared-prefix pass · 1525 ms</div></div>\n{'model': '', 'answers': {'q1': {'type': 'choice', 'choice': 'service_operations', 'probabilities': {'billing': 0.000189, 'service_operations': 0.999658, 'other_or_insufficient_information': 0.000153}, 'confidence': 0.999487}, 'q2': {'type': 'noul', 'noul': 0.999552}, 'q3': {'type': 'score', 'score': 1.999926, 'legend': {'0': 'No service interruption', '1': 'Some users cannot use the service', '2': 'All users cannot use the service'}, 'probabilities': {'0': 4e-06, '1': 6.6e-05, '2': 0.99993}, 'confidence': 0.999888}}, 'usage': {'input_tokens': 273, 'output_tokens': 3}}",
+          "textTruncated": false,
+          "media": [],
+          "warnings": []
+        },
+        "isError": false
+      },
+      "exception": null
+    },
+    {
+      "call_id": "call-02",
+      "case_id": "synthetic_invoice",
+      "repetition": 1,
+      "started_at_utc": "2026-12-16T12:05:48.181Z",
+      "ended_at_utc": "2026-12-16T12:05:54.261Z",
+      "end_to_end_seconds": 6.08,
+      "protocol_id": "elephant-zerogpu-functional-canary-20261216-v1",
+      "protocol_sha256": "fbec1c5a10fd7db208c40b907c31659cbdd21aa5f3a5cd52d3b1c938017577d6",
+      "invocation": {
+        "space": "hf://spaces/hugging-apps/elephant-1",
+        "tool": "elephant_1_decide",
+        "arguments": {
+          "state": "{\"ticket\":\"The service is operating normally. I received two invoices for the same monthly subscription. There is no service interruption, and the invoice query can be reviewed next week.\"}",
+          "kind1": "Choice",
+          "question1": "Which team should handle this ticket?",
+          "options1": "Billing\nService operations\nOther or insufficient information",
+          "kind2": "Yes / No",
+          "question2": "Does the ticket report an active service interruption requiring immediate attention?",
+          "options2": "",
+          "kind3": "Score",
+          "question3": "What is the current service impact?",
+          "options3": "No service interruption\nSome users cannot use the service\nAll users cannot use the service"
+        }
+      },
+      "raw_tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "<div class=\"el-out\"><div class=\"el-card\"><div class=\"el-kind\">Choice</div><div class=\"el-q\">Which team should handle this ticket?</div><div class=\"el-row el-best\"><span class=\"el-label\">Billing</span><span class=\"el-bar\"><i style=\"width:98.5%\"></i></span><span class=\"el-p\">98.5%</span></div><div class=\"el-row \"><span class=\"el-label\">Other or insufficient information</span><span class=\"el-bar\"><i style=\"width:0.9%\"></i></span><span class=\"el-p\">0.9%</span></div><div class=\"el-row \"><span class=\"el-label\">Service operations</span><span class=\"el-bar\"><i style=\"width:0.5%\"></i></span><span class=\"el-p\">0.5%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Yes / No</div><div class=\"el-q\">Does the ticket report an active service interruption requiring immediate attention?</div><div class=\"el-row \"><span class=\"el-label\">Yes</span><span class=\"el-bar\"><i style=\"width:0.2%\"></i></span><span class=\"el-p\">0.2%</span></div><div class=\"el-row el-best\"><span class=\"el-label\">No</span><span class=\"el-bar\"><i style=\"width:99.8%\"></i></span><span class=\"el-p\">99.8%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Score</div><div class=\"el-q\">What is the current service impact?</div><div class=\"el-row el-best\"><span class=\"el-label\">No service interruption</span><span class=\"el-bar\"><i style=\"width:99.3%\"></i></span><span class=\"el-p\">99.3%</span></div><div class=\"el-row \"><span class=\"el-label\">Some users cannot use the service</span><span class=\"el-bar\"><i style=\"width:0.4%\"></i></span><span class=\"el-p\">0.4%</span></div><div class=\"el-row \"><span class=\"el-label\">All users cannot use the service</span><span class=\"el-bar\"><i style=\"width:0.3%\"></i></span><span class=\"el-p\">0.3%</span></div><div class=\"el-note\">Expected level: 0.01 (0 = No service interruption, 2 = All users cannot use the service)</div></div><div class=\"el-foot\">3 question(s) answered in one shared-prefix pass · 2699 ms</div></div>"
+          },
+          {
+            "type": "text",
+            "text": "{'model': '', 'answers': {'q1': {'type': 'choice', 'choice': 'billing', 'probabilities': {'billing': 0.985339, 'service_operations': 0.005343, 'other_or_insufficient_information': 0.009317}, 'confidence': 0.978009}, 'q2': {'type': 'noul', 'noul': 0.001831}, 'q3': {'type': 'score', 'score': 0.010094, 'legend': {'0': 'No service interruption', '1': 'Some users cannot use the service', '2': 'All users cannot use the service'}, 'probabilities': {'0': 0.992851, '1': 0.004205, '2': 0.002945}, 'confidence': 0.984859}}, 'usage': {'input_tokens': 281, 'output_tokens': 3}}"
+          }
+        ],
+        "structuredContent": {
+          "space": {
+            "kind": "space",
+            "id": "hugging-apps/elephant-1",
+            "uri": "hf://spaces/hugging-apps/elephant-1",
+            "url": "https://huggingface.co/spaces/hugging-apps/elephant-1"
+          },
+          "tool": "elephant_1_decide",
+          "isError": false,
+          "text": "<div class=\"el-out\"><div class=\"el-card\"><div class=\"el-kind\">Choice</div><div class=\"el-q\">Which team should handle this ticket?</div><div class=\"el-row el-best\"><span class=\"el-label\">Billing</span><span class=\"el-bar\"><i style=\"width:98.5%\"></i></span><span class=\"el-p\">98.5%</span></div><div class=\"el-row \"><span class=\"el-label\">Other or insufficient information</span><span class=\"el-bar\"><i style=\"width:0.9%\"></i></span><span class=\"el-p\">0.9%</span></div><div class=\"el-row \"><span class=\"el-label\">Service operations</span><span class=\"el-bar\"><i style=\"width:0.5%\"></i></span><span class=\"el-p\">0.5%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Yes / No</div><div class=\"el-q\">Does the ticket report an active service interruption requiring immediate attention?</div><div class=\"el-row \"><span class=\"el-label\">Yes</span><span class=\"el-bar\"><i style=\"width:0.2%\"></i></span><span class=\"el-p\">0.2%</span></div><div class=\"el-row el-best\"><span class=\"el-label\">No</span><span class=\"el-bar\"><i style=\"width:99.8%\"></i></span><span class=\"el-p\">99.8%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Score</div><div class=\"el-q\">What is the current service impact?</div><div class=\"el-row el-best\"><span class=\"el-label\">No service interruption</span><span class=\"el-bar\"><i style=\"width:99.3%\"></i></span><span class=\"el-p\">99.3%</span></div><div class=\"el-row \"><span class=\"el-label\">Some users cannot use the service</span><span class=\"el-bar\"><i style=\"width:0.4%\"></i></span><span class=\"el-p\">0.4%</span></div><div class=\"el-row \"><span class=\"el-label\">All users cannot use the service</span><span class=\"el-bar\"><i style=\"width:0.3%\"></i></span><span class=\"el-p\">0.3%</span></div><div class=\"el-note\">Expected level: 0.01 (0 = No service interruption, 2 = All users cannot use the service)</div></div><div class=\"el-foot\">3 question(s) answered in one shared-prefix pass · 2699 ms</div></div>\n{'model': '', 'answers': {'q1': {'type': 'choice', 'choice': 'billing', 'probabilities': {'billing': 0.985339, 'service_operations': 0.005343, 'other_or_insufficient_information': 0.009317}, 'confidence': 0.978009}, 'q2': {'type': 'noul', 'noul': 0.001831}, 'q3': {'type': 'score', 'score': 0.010094, 'legend': {'0': 'No service interruption', '1': 'Some users cannot use the service', '2': 'All users cannot use the service'}, 'probabilities': {'0': 0.992851, '1': 0.004205, '2': 0.002945}, 'confidence': 0.984859}}, 'usage': {'input_tokens': 281, 'output_tokens': 3}}",
+          "textTruncated": false,
+          "media": [],
+          "warnings": []
+        },
+        "isError": false
+      },
+      "exception": null
+    },
+    {
+      "call_id": "call-03",
+      "case_id": "synthetic_outage",
+      "repetition": 2,
+      "started_at_utc": "2026-12-16T12:06:07.827Z",
+      "ended_at_utc": "2026-12-16T12:06:14.693Z",
+      "end_to_end_seconds": 6.866,
+      "protocol_id": "elephant-zerogpu-functional-canary-20261216-v1",
+      "protocol_sha256": "fbec1c5a10fd7db208c40b907c31659cbdd21aa5f3a5cd52d3b1c938017577d6",
+      "invocation": {
+        "space": "hf://spaces/hugging-apps/elephant-1",
+        "tool": "elephant_1_decide",
+        "arguments": {
+          "state": "{\"ticket\":\"The service is unavailable to every user. No one can sign in. All work is blocked. Please restore access now.\"}",
+          "kind1": "Choice",
+          "question1": "Which team should handle this ticket?",
+          "options1": "Billing\nService operations\nOther or insufficient information",
+          "kind2": "Yes / No",
+          "question2": "Does the ticket report an active service interruption requiring immediate attention?",
+          "options2": "",
+          "kind3": "Score",
+          "question3": "What is the current service impact?",
+          "options3": "No service interruption\nSome users cannot use the service\nAll users cannot use the service"
+        }
+      },
+      "raw_tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "<div class=\"el-out\"><div class=\"el-card\"><div class=\"el-kind\">Choice</div><div class=\"el-q\">Which team should handle this ticket?</div><div class=\"el-row el-best\"><span class=\"el-label\">Service operations</span><span class=\"el-bar\"><i style=\"width:100.0%\"></i></span><span class=\"el-p\">100.0%</span></div><div class=\"el-row \"><span class=\"el-label\">Billing</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div><div class=\"el-row \"><span class=\"el-label\">Other or insufficient information</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Yes / No</div><div class=\"el-q\">Does the ticket report an active service interruption requiring immediate attention?</div><div class=\"el-row el-best\"><span class=\"el-label\">Yes</span><span class=\"el-bar\"><i style=\"width:100.0%\"></i></span><span class=\"el-p\">100.0%</span></div><div class=\"el-row \"><span class=\"el-label\">No</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Score</div><div class=\"el-q\">What is the current service impact?</div><div class=\"el-row \"><span class=\"el-label\">No service interruption</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div><div class=\"el-row \"><span class=\"el-label\">Some users cannot use the service</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div><div class=\"el-row el-best\"><span class=\"el-label\">All users cannot use the service</span><span class=\"el-bar\"><i style=\"width:100.0%\"></i></span><span class=\"el-p\">100.0%</span></div><div class=\"el-note\">Expected level: 2.00 (0 = No service interruption, 2 = All users cannot use the service)</div></div><div class=\"el-foot\">3 question(s) answered in one shared-prefix pass · 785 ms</div></div>"
+          },
+          {
+            "type": "text",
+            "text": "{'model': '', 'answers': {'q1': {'type': 'choice', 'choice': 'service_operations', 'probabilities': {'billing': 0.000189, 'service_operations': 0.999658, 'other_or_insufficient_information': 0.000153}, 'confidence': 0.999487}, 'q2': {'type': 'noul', 'noul': 0.999552}, 'q3': {'type': 'score', 'score': 1.999926, 'legend': {'0': 'No service interruption', '1': 'Some users cannot use the service', '2': 'All users cannot use the service'}, 'probabilities': {'0': 4e-06, '1': 6.6e-05, '2': 0.99993}, 'confidence': 0.999888}}, 'usage': {'input_tokens': 273, 'output_tokens': 3}}"
+          }
+        ],
+        "structuredContent": {
+          "space": {
+            "kind": "space",
+            "id": "hugging-apps/elephant-1",
+            "uri": "hf://spaces/hugging-apps/elephant-1",
+            "url": "https://huggingface.co/spaces/hugging-apps/elephant-1"
+          },
+          "tool": "elephant_1_decide",
+          "isError": false,
+          "text": "<div class=\"el-out\"><div class=\"el-card\"><div class=\"el-kind\">Choice</div><div class=\"el-q\">Which team should handle this ticket?</div><div class=\"el-row el-best\"><span class=\"el-label\">Service operations</span><span class=\"el-bar\"><i style=\"width:100.0%\"></i></span><span class=\"el-p\">100.0%</span></div><div class=\"el-row \"><span class=\"el-label\">Billing</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div><div class=\"el-row \"><span class=\"el-label\">Other or insufficient information</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Yes / No</div><div class=\"el-q\">Does the ticket report an active service interruption requiring immediate attention?</div><div class=\"el-row el-best\"><span class=\"el-label\">Yes</span><span class=\"el-bar\"><i style=\"width:100.0%\"></i></span><span class=\"el-p\">100.0%</span></div><div class=\"el-row \"><span class=\"el-label\">No</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Score</div><div class=\"el-q\">What is the current service impact?</div><div class=\"el-row \"><span class=\"el-label\">No service interruption</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div><div class=\"el-row \"><span class=\"el-label\">Some users cannot use the service</span><span class=\"el-bar\"><i style=\"width:0.0%\"></i></span><span class=\"el-p\">0.0%</span></div><div class=\"el-row el-best\"><span class=\"el-label\">All users cannot use the service</span><span class=\"el-bar\"><i style=\"width:100.0%\"></i></span><span class=\"el-p\">100.0%</span></div><div class=\"el-note\">Expected level: 2.00 (0 = No service interruption, 2 = All users cannot use the service)</div></div><div class=\"el-foot\">3 question(s) answered in one shared-prefix pass · 785 ms</div></div>\n{'model': '', 'answers': {'q1': {'type': 'choice', 'choice': 'service_operations', 'probabilities': {'billing': 0.000189, 'service_operations': 0.999658, 'other_or_insufficient_information': 0.000153}, 'confidence': 0.999487}, 'q2': {'type': 'noul', 'noul': 0.999552}, 'q3': {'type': 'score', 'score': 1.999926, 'legend': {'0': 'No service interruption', '1': 'Some users cannot use the service', '2': 'All users cannot use the service'}, 'probabilities': {'0': 4e-06, '1': 6.6e-05, '2': 0.99993}, 'confidence': 0.999888}}, 'usage': {'input_tokens': 273, 'output_tokens': 3}}",
+          "textTruncated": false,
+          "media": [],
+          "warnings": []
+        },
+        "isError": false
+      },
+      "exception": null
+    },
+    {
+      "call_id": "call-04",
+      "case_id": "synthetic_invoice",
+      "repetition": 2,
+      "started_at_utc": "2026-12-16T12:06:25.912Z",
+      "ended_at_utc": "2026-12-16T12:06:32.689Z",
+      "end_to_end_seconds": 6.777,
+      "protocol_id": "elephant-zerogpu-functional-canary-20261216-v1",
+      "protocol_sha256": "fbec1c5a10fd7db208c40b907c31659cbdd21aa5f3a5cd52d3b1c938017577d6",
+      "invocation": {
+        "space": "hf://spaces/hugging-apps/elephant-1",
+        "tool": "elephant_1_decide",
+        "arguments": {
+          "state": "{\"ticket\":\"The service is operating normally. I received two invoices for the same monthly subscription. There is no service interruption, and the invoice query can be reviewed next week.\"}",
+          "kind1": "Choice",
+          "question1": "Which team should handle this ticket?",
+          "options1": "Billing\nService operations\nOther or insufficient information",
+          "kind2": "Yes / No",
+          "question2": "Does the ticket report an active service interruption requiring immediate attention?",
+          "options2": "",
+          "kind3": "Score",
+          "question3": "What is the current service impact?",
+          "options3": "No service interruption\nSome users cannot use the service\nAll users cannot use the service"
+        }
+      },
+      "raw_tool_result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "<div class=\"el-out\"><div class=\"el-card\"><div class=\"el-kind\">Choice</div><div class=\"el-q\">Which team should handle this ticket?</div><div class=\"el-row el-best\"><span class=\"el-label\">Billing</span><span class=\"el-bar\"><i style=\"width:98.5%\"></i></span><span class=\"el-p\">98.5%</span></div><div class=\"el-row \"><span class=\"el-label\">Other or insufficient information</span><span class=\"el-bar\"><i style=\"width:0.9%\"></i></span><span class=\"el-p\">0.9%</span></div><div class=\"el-row \"><span class=\"el-label\">Service operations</span><span class=\"el-bar\"><i style=\"width:0.5%\"></i></span><span class=\"el-p\">0.5%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Yes / No</div><div class=\"el-q\">Does the ticket report an active service interruption requiring immediate attention?</div><div class=\"el-row \"><span class=\"el-label\">Yes</span><span class=\"el-bar\"><i style=\"width:0.2%\"></i></span><span class=\"el-p\">0.2%</span></div><div class=\"el-row el-best\"><span class=\"el-label\">No</span><span class=\"el-bar\"><i style=\"width:99.8%\"></i></span><span class=\"el-p\">99.8%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Score</div><div class=\"el-q\">What is the current service impact?</div><div class=\"el-row el-best\"><span class=\"el-label\">No service interruption</span><span class=\"el-bar\"><i style=\"width:99.3%\"></i></span><span class=\"el-p\">99.3%</span></div><div class=\"el-row \"><span class=\"el-label\">Some users cannot use the service</span><span class=\"el-bar\"><i style=\"width:0.4%\"></i></span><span class=\"el-p\">0.4%</span></div><div class=\"el-row \"><span class=\"el-label\">All users cannot use the service</span><span class=\"el-bar\"><i style=\"width:0.3%\"></i></span><span class=\"el-p\">0.3%</span></div><div class=\"el-note\">Expected level: 0.01 (0 = No service interruption, 2 = All users cannot use the service)</div></div><div class=\"el-foot\">3 question(s) answered in one shared-prefix pass · 888 ms</div></div>"
+          },
+          {
+            "type": "text",
+            "text": "{'model': '', 'answers': {'q1': {'type': 'choice', 'choice': 'billing', 'probabilities': {'billing': 0.985339, 'service_operations': 0.005343, 'other_or_insufficient_information': 0.009317}, 'confidence': 0.978009}, 'q2': {'type': 'noul', 'noul': 0.001831}, 'q3': {'type': 'score', 'score': 0.010094, 'legend': {'0': 'No service interruption', '1': 'Some users cannot use the service', '2': 'All users cannot use the service'}, 'probabilities': {'0': 0.992851, '1': 0.004205, '2': 0.002945}, 'confidence': 0.984859}}, 'usage': {'input_tokens': 281, 'output_tokens': 3}}"
+          }
+        ],
+        "structuredContent": {
+          "space": {
+            "kind": "space",
+            "id": "hugging-apps/elephant-1",
+            "uri": "hf://spaces/hugging-apps/elephant-1",
+            "url": "https://huggingface.co/spaces/hugging-apps/elephant-1"
+          },
+          "tool": "elephant_1_decide",
+          "isError": false,
+          "text": "<div class=\"el-out\"><div class=\"el-card\"><div class=\"el-kind\">Choice</div><div class=\"el-q\">Which team should handle this ticket?</div><div class=\"el-row el-best\"><span class=\"el-label\">Billing</span><span class=\"el-bar\"><i style=\"width:98.5%\"></i></span><span class=\"el-p\">98.5%</span></div><div class=\"el-row \"><span class=\"el-label\">Other or insufficient information</span><span class=\"el-bar\"><i style=\"width:0.9%\"></i></span><span class=\"el-p\">0.9%</span></div><div class=\"el-row \"><span class=\"el-label\">Service operations</span><span class=\"el-bar\"><i style=\"width:0.5%\"></i></span><span class=\"el-p\">0.5%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Yes / No</div><div class=\"el-q\">Does the ticket report an active service interruption requiring immediate attention?</div><div class=\"el-row \"><span class=\"el-label\">Yes</span><span class=\"el-bar\"><i style=\"width:0.2%\"></i></span><span class=\"el-p\">0.2%</span></div><div class=\"el-row el-best\"><span class=\"el-label\">No</span><span class=\"el-bar\"><i style=\"width:99.8%\"></i></span><span class=\"el-p\">99.8%</span></div></div><div class=\"el-card\"><div class=\"el-kind\">Score</div><div class=\"el-q\">What is the current service impact?</div><div class=\"el-row el-best\"><span class=\"el-label\">No service interruption</span><span class=\"el-bar\"><i style=\"width:99.3%\"></i></span><span class=\"el-p\">99.3%</span></div><div class=\"el-row \"><span class=\"el-label\">Some users cannot use the service</span><span class=\"el-bar\"><i style=\"width:0.4%\"></i></span><span class=\"el-p\">0.4%</span></div><div class=\"el-row \"><span class=\"el-label\">All users cannot use the service</span><span class=\"el-bar\"><i style=\"width:0.3%\"></i></span><span class=\"el-p\">0.3%</span></div><div class=\"el-note\">Expected level: 0.01 (0 = No service interruption, 2 = All users cannot use the service)</div></div><div class=\"el-foot\">3 question(s) answered in one shared-prefix pass · 888 ms</div></div>\n{'model': '', 'answers': {'q1': {'type': 'choice', 'choice': 'billing', 'probabilities': {'billing': 0.985339, 'service_operations': 0.005343, 'other_or_insufficient_information': 0.009317}, 'confidence': 0.978009}, 'q2': {'type': 'noul', 'noul': 0.001831}, 'q3': {'type': 'score', 'score': 0.010094, 'legend': {'0': 'No service interruption', '1': 'Some users cannot use the service', '2': 'All users cannot use the service'}, 'probabilities': {'0': 0.992851, '1': 0.004205, '2': 0.002945}, 'confidence': 0.984859}}, 'usage': {'input_tokens': 281, 'output_tokens': 3}}",
+          "textTruncated": false,
+          "media": [],
+          "warnings": []
+        },
+        "isError": false
+      },
+      "exception": null
+    }
+  ]
+}

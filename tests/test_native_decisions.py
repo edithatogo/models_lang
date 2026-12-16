@@ -135,10 +135,30 @@ class NativeContractTests(unittest.TestCase):
         raw = response()
         del raw["usage"]
         self.assertEqual(normalize_response(request(), raw)["usage"], {})
-        for value in (True, -1, 2.5, 1):
+        for value in (True, -1, 2.5):
             raw["usage"] = {"output_tokens": value}
             with self.subTest(value=value), self.assertRaises(ContractError):
                 normalize_response(request(), raw)
+
+    def test_native_output_counter_is_preserved_without_generation_claim(self):
+        raw = response()
+        raw["usage"] = {"input_tokens": 273, "output_tokens": 3}
+        self.assertEqual(normalize_response(request(), raw)["usage"], raw["usage"])
+
+    def test_hosted_canary_evidence_integrity_and_unknown_identity(self):
+        root = Path(__file__).resolve().parents[1] / "conductor/tracks/local-model-qualification_20261108/evidence/elephant-zerogpu-canary-20261216"
+        integrity = json.loads((root / "integrity.json").read_text())
+        for item in integrity["file_digests"]:
+            raw = (root / item["path"]).read_bytes()
+            self.assertEqual(len(raw), item["utf8_bytes"])
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), item["sha256"])
+        summary = json.loads((root / "summary.json").read_text())
+        self.assertEqual(summary["calls_succeeded"], 4)
+        self.assertFalse(summary["source"]["model_revision_attested"])
+        for call in summary["analyzed_calls"]:
+            self.assertEqual(call["native_response"]["usage"]["output_tokens"], 3)
+            with self.assertRaisesRegex(ContractError, "model_mismatch"):
+                normalize_response(request(), call["native_response"])
 
     def test_confidence_is_bounded_but_not_selected_probability(self):
         for value in (True, -0.1, 1.1, float("nan")):

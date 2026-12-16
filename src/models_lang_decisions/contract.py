@@ -207,9 +207,6 @@ def normalize_response(
     for key in ("input_tokens", "prompt_tokens", "output_tokens", "completion_tokens", "total_tokens"):
         if key in usage:
             require(type(usage[key]) is int and cast(int, usage[key]) >= 0, "usage_counter")
-    for key in ("output_tokens", "completion_tokens"):
-        if key in usage:
-            require(usage[key] == 0, "generative_output_tokens")
     return {"model": raw["model"], "answers": normalized, "usage": usage}
 
 
