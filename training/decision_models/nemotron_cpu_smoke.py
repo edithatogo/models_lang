@@ -14,7 +14,7 @@ from pathlib import Path
 import platform
 import sys
 import time
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 try:
@@ -192,6 +192,40 @@ def cpu_bf16_parameters(module, torch) -> None:
         raise ValueError("tiny parameters must be actual CPU BF16 tensors")
 
 
+def installation_provenance(condition: dict) -> list[dict]:
+    """Keep observed wheel identities separate from predeclared direct pins."""
+    result = []
+    for variable in ("CPU_TORCH_INSTALL_REPORT", "CPU_NATIVE_INSTALL_REPORT"):
+        path = Path(os.environ[variable])
+        if not path.is_absolute():
+            raise ValueError("absolute installation report path is required")
+        value = json.loads(path.read_bytes())
+        for entry in value["install"]:
+            download = entry["download_info"]
+            digest = download["archive_info"]["hashes"]["sha256"]
+            if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+                raise ValueError("installation report lacks an exact wheel SHA256")
+            result.append({
+                "name": entry["metadata"]["name"],
+                "version": entry["metadata"]["version"],
+                "url": download["url"], "sha256": digest,
+            })
+    by_name = {entry["name"].lower(): entry for entry in result}
+    for name, source in condition["runtime_package_provenance"].items():
+        selected = by_name[name]
+        if selected["version"] != source["version"]:
+            raise ValueError("installation report direct version mismatch")
+        if name == "torch":
+            parsed = urlparse(selected["url"])
+            if (parsed.scheme != "https" or parsed.hostname != "download.pytorch.org"
+                    or unquote(parsed.path).rsplit("/", 1)[-1] != source["wheel_filename"]):
+                raise ValueError("expected the explicit official CPU Torch wheel")
+        elif (selected["url"] != source["wheel_url"]
+              or selected["sha256"] != source["wheel_sha256"]):
+            raise ValueError("direct runtime wheel identity mismatch")
+    return result
+
+
 def run_smoke(report: dict, condition: dict, work: Path) -> None:
     """Only the guarded public workflow calls this runtime-loading function."""
     import torch
@@ -211,6 +245,7 @@ def run_smoke(report: dict, condition: dict, work: Path) -> None:
         "versions": versions, "python": platform.python_version(),
         "architecture": platform.machine(), "torch_cuda_build": torch.version.cuda,
         "cuda_available": torch.cuda.is_available(),
+        "observed_installation_archives": installation_provenance(condition),
         "installed_packages": sorted(
             [{"name": d.metadata["Name"], "version": d.version}
              for d in importlib.metadata.distributions()], key=lambda d: d["name"].lower()),
