@@ -1,0 +1,615 @@
+{
+  "repository": "pytorch/pytorch",
+  "tag_observed": "2.8.0-cuda12.8-cudnn9-devel",
+  "immutable_image": "pytorch/pytorch@sha256:a7103283ea7113e10ae5d014bd2342acebda0bc53164b2f7b1dd6eb7a766bdb6",
+  "manifest": {
+    "schemaVersion": 2,
+    "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+    "config": {
+      "mediaType": "application/vnd.docker.container.image.v1+json",
+      "size": 22698,
+      "digest": "sha256:6b99022ca960b0bd57f96f2283f2e8584101b2c72f2723bab6af64d6478e04df"
+    },
+    "layers": [
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 30440118,
+        "digest": "sha256:8f84a9f2102e97a4a6bf673b150fc9894df5acc9618ad3484c6c36f768c1caa0"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 4636499,
+        "digest": "sha256:b95112eaf2836b9c7193858419f6d17933a873c4a2c9227dc497f5e090ea9c87"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 64297624,
+        "digest": "sha256:030ef82509363afebdc78482e6f8c07f2bc8b65a45caf082c2a9a621c7deae63"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 186,
+        "digest": "sha256:72ac9ccfda38d144ef8e3aadbd5851e7fa9aacd261f8e15d7365db0f816d3433"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 6885,
+        "digest": "sha256:73389fbd088f5ed5d9fd258baced59de092978b4f483920ea6d074522a105119"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 2057992898,
+        "digest": "sha256:0264850675f7464ed6385d030d281ffb0f2037323c73511a5372948c1c69d92c"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 64086,
+        "digest": "sha256:de1d03310308c2871217cf179589d5e7fcd8eee31d8f331b61041347f50404a0"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 1683,
+        "digest": "sha256:c1d2af7fad0f1c6cdaf09c568c086019e834bc6523c30aa9b2b0b24c4b782086"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 1522,
+        "digest": "sha256:5601308b3ac642f7df8b1dc62b9582abdd34857eec6190bcb50162abc5719226"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 2989040412,
+        "digest": "sha256:6b2035e8b73ed2b018995a7b2c8d607d5527daf948d41964f02cc3ce7ed0699a"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 88853,
+        "digest": "sha256:ed71f8f81b33b96e7112757f6828a6dcb0861026aa63c5edc672d13e11045f6d"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 915960,
+        "digest": "sha256:7e25dfc5c550884d58c92ff6986031c28799ca39c86399027a24b8f2bd6be0e1"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 4250599838,
+        "digest": "sha256:8e7374fdf2ff319bdba1bf4d796a5ee80af560130ce4ae4877591636fc3d0d87"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 32,
+        "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 97,
+        "digest": "sha256:254bbca5b1dae5f5980d3eb7f6ef0246aa2c9d28e5ab9424f05b5213979c8d2e"
+      }
+    ]
+  },
+  "config": {
+    "architecture": "amd64",
+    "config": {
+      "Env": [
+        "PATH=/usr/local/nvidia/bin:/usr/local/cuda/bin:/opt/conda/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "NVARCH=x86_64",
+        "NVIDIA_REQUIRE_CUDA=cuda>=12.8 brand=unknown,driver>=470,driver<471 brand=grid,driver>=470,driver<471 brand=tesla,driver>=470,driver<471 brand=nvidia,driver>=470,driver<471 brand=quadro,driver>=470,driver<471 brand=quadrortx,driver>=470,driver<471 brand=nvidiartx,driver>=470,driver<471 brand=vapps,driver>=470,driver<471 brand=vpc,driver>=470,driver<471 brand=vcs,driver>=470,driver<471 brand=vws,driver>=470,driver<471 brand=cloudgaming,driver>=470,driver<471 brand=unknown,driver>=535,driver<536 brand=grid,driver>=535,driver<536 brand=tesla,driver>=535,driver<536 brand=nvidia,driver>=535,driver<536 brand=quadro,driver>=535,driver<536 brand=quadrortx,driver>=535,driver<536 brand=nvidiartx,driver>=535,driver<536 brand=vapps,driver>=535,driver<536 brand=vpc,driver>=535,driver<536 brand=vcs,driver>=535,driver<536 brand=vws,driver>=535,driver<536 brand=cloudgaming,driver>=535,driver<536 brand=unknown,driver>=550,driver<551 brand=grid,driver>=550,driver<551 brand=tesla,driver>=550,driver<551 brand=nvidia,driver>=550,driver<551 brand=quadro,driver>=550,driver<551 brand=quadrortx,driver>=550,driver<551 brand=nvidiartx,driver>=550,driver<551 brand=vapps,driver>=550,driver<551 brand=vpc,driver>=550,driver<551 brand=vcs,driver>=550,driver<551 brand=vws,driver>=550,driver<551 brand=cloudgaming,driver>=550,driver<551 brand=unknown,driver>=560,driver<561 brand=grid,driver>=560,driver<561 brand=tesla,driver>=560,driver<561 brand=nvidia,driver>=560,driver<561 brand=quadro,driver>=560,driver<561 brand=quadrortx,driver>=560,driver<561 brand=nvidiartx,driver>=560,driver<561 brand=vapps,driver>=560,driver<561 brand=vpc,driver>=560,driver<561 brand=vcs,driver>=560,driver<561 brand=vws,driver>=560,driver<561 brand=cloudgaming,driver>=560,driver<561 brand=unknown,driver>=565,driver<566 brand=grid,driver>=565,driver<566 brand=tesla,driver>=565,driver<566 brand=nvidia,driver>=565,driver<566 brand=quadro,driver>=565,driver<566 brand=quadrortx,driver>=565,driver<566 brand=nvidiartx,driver>=565,driver<566 brand=vapps,driver>=565,driver<566 brand=vpc,driver>=565,driver<566 brand=vcs,driver>=565,driver<566 brand=vws,driver>=565,driver<566 brand=cloudgaming,driver>=565,driver<566",
+        "NV_CUDA_CUDART_VERSION=12.8.90-1",
+        "CUDA_VERSION=12.8.1",
+        "LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64",
+        "NVIDIA_VISIBLE_DEVICES=all",
+        "NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+        "NV_CUDA_LIB_VERSION=12.8.1-1",
+        "NV_NVTX_VERSION=12.8.90-1",
+        "NV_LIBNPP_VERSION=12.3.3.100-1",
+        "NV_LIBNPP_PACKAGE=libnpp-12-8=12.3.3.100-1",
+        "NV_LIBCUSPARSE_VERSION=12.5.8.93-1",
+        "NV_LIBCUBLAS_PACKAGE_NAME=libcublas-12-8",
+        "NV_LIBCUBLAS_VERSION=12.8.4.1-1",
+        "NV_LIBCUBLAS_PACKAGE=libcublas-12-8=12.8.4.1-1",
+        "NV_LIBNCCL_PACKAGE_NAME=libnccl2",
+        "NV_LIBNCCL_PACKAGE_VERSION=2.25.1-1",
+        "NCCL_VERSION=2.25.1-1",
+        "NV_LIBNCCL_PACKAGE=libnccl2=2.25.1-1+cuda12.8",
+        "NVIDIA_PRODUCT_NAME=CUDA",
+        "NV_CUDA_CUDART_DEV_VERSION=12.8.90-1",
+        "NV_NVML_DEV_VERSION=12.8.90-1",
+        "NV_LIBCUSPARSE_DEV_VERSION=12.5.8.93-1",
+        "NV_LIBNPP_DEV_VERSION=12.3.3.100-1",
+        "NV_LIBNPP_DEV_PACKAGE=libnpp-dev-12-8=12.3.3.100-1",
+        "NV_LIBCUBLAS_DEV_VERSION=12.8.4.1-1",
+        "NV_LIBCUBLAS_DEV_PACKAGE_NAME=libcublas-dev-12-8",
+        "NV_LIBCUBLAS_DEV_PACKAGE=libcublas-dev-12-8=12.8.4.1-1",
+        "NV_CUDA_NSIGHT_COMPUTE_VERSION=12.8.1-1",
+        "NV_CUDA_NSIGHT_COMPUTE_DEV_PACKAGE=cuda-nsight-compute-12-8=12.8.1-1",
+        "NV_NVPROF_VERSION=12.8.90-1",
+        "NV_NVPROF_DEV_PACKAGE=cuda-nvprof-12-8=12.8.90-1",
+        "NV_LIBNCCL_DEV_PACKAGE_NAME=libnccl-dev",
+        "NV_LIBNCCL_DEV_PACKAGE_VERSION=2.25.1-1",
+        "NV_LIBNCCL_DEV_PACKAGE=libnccl-dev=2.25.1-1+cuda12.8",
+        "LIBRARY_PATH=/usr/local/cuda/lib64/stubs",
+        "PYTORCH_VERSION=2.8.0"
+      ],
+      "Entrypoint": [
+        "/opt/nvidia/nvidia_entrypoint.sh"
+      ],
+      "WorkingDir": "/workspace",
+      "Labels": {
+        "com.nvidia.volumes.needed": "nvidia_driver",
+        "maintainer": "NVIDIA CORPORATION <cudatools@nvidia.com>",
+        "org.opencontainers.image.ref.name": "ubuntu",
+        "org.opencontainers.image.version": "22.04"
+      }
+    },
+    "created": "2025-08-06T17:22:55.49001102Z",
+    "history": [
+      {
+        "created": "2025-01-26T05:31:07.539614275Z",
+        "created_by": "/bin/sh -c #(nop)  ARG RELEASE",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-01-26T05:31:07.596069001Z",
+        "created_by": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-01-26T05:31:07.693457189Z",
+        "created_by": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.ref.name=ubuntu",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-01-26T05:31:07.741775377Z",
+        "created_by": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=22.04",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-01-26T05:31:10.757640652Z",
+        "created_by": "/bin/sh -c #(nop) ADD file:1b6c8c9518be42fa2afe5e241ca31677fce58d27cdfa88baa91a65a259be3637 in / "
+      },
+      {
+        "created": "2025-01-26T05:31:11.215737135Z",
+        "created_by": "/bin/sh -c #(nop)  CMD [\"/bin/bash\"]",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:19:05.885016069Z",
+        "created_by": "ENV NVARCH=x86_64",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:19:05.885016069Z",
+        "created_by": "ENV NVIDIA_REQUIRE_CUDA=cuda>=12.8 brand=unknown,driver>=470,driver<471 brand=grid,driver>=470,driver<471 brand=tesla,driver>=470,driver<471 brand=nvidia,driver>=470,driver<471 brand=quadro,driver>=470,driver<471 brand=quadrortx,driver>=470,driver<471 brand=nvidiartx,driver>=470,driver<471 brand=vapps,driver>=470,driver<471 brand=vpc,driver>=470,driver<471 brand=vcs,driver>=470,driver<471 brand=vws,driver>=470,driver<471 brand=cloudgaming,driver>=470,driver<471 brand=unknown,driver>=535,driver<536 brand=grid,driver>=535,driver<536 brand=tesla,driver>=535,driver<536 brand=nvidia,driver>=535,driver<536 brand=quadro,driver>=535,driver<536 brand=quadrortx,driver>=535,driver<536 brand=nvidiartx,driver>=535,driver<536 brand=vapps,driver>=535,driver<536 brand=vpc,driver>=535,driver<536 brand=vcs,driver>=535,driver<536 brand=vws,driver>=535,driver<536 brand=cloudgaming,driver>=535,driver<536 brand=unknown,driver>=550,driver<551 brand=grid,driver>=550,driver<551 brand=tesla,driver>=550,driver<551 brand=nvidia,driver>=550,driver<551 brand=quadro,driver>=550,driver<551 brand=quadrortx,driver>=550,driver<551 brand=nvidiartx,driver>=550,driver<551 brand=vapps,driver>=550,driver<551 brand=vpc,driver>=550,driver<551 brand=vcs,driver>=550,driver<551 brand=vws,driver>=550,driver<551 brand=cloudgaming,driver>=550,driver<551 brand=unknown,driver>=560,driver<561 brand=grid,driver>=560,driver<561 brand=tesla,driver>=560,driver<561 brand=nvidia,driver>=560,driver<561 brand=quadro,driver>=560,driver<561 brand=quadrortx,driver>=560,driver<561 brand=nvidiartx,driver>=560,driver<561 brand=vapps,driver>=560,driver<561 brand=vpc,driver>=560,driver<561 brand=vcs,driver>=560,driver<561 brand=vws,driver>=560,driver<561 brand=cloudgaming,driver>=560,driver<561 brand=unknown,driver>=565,driver<566 brand=grid,driver>=565,driver<566 brand=tesla,driver>=565,driver<566 brand=nvidia,driver>=565,driver<566 brand=quadro,driver>=565,driver<566 brand=quadrortx,driver>=565,driver<566 brand=nvidiartx,driver>=565,driver<566 brand=vapps,driver>=565,driver<566 brand=vpc,driver>=565,driver<566 brand=vcs,driver>=565,driver<566 brand=vws,driver>=565,driver<566 brand=cloudgaming,driver>=565,driver<566",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:19:05.885016069Z",
+        "created_by": "ENV NV_CUDA_CUDART_VERSION=12.8.90-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:19:05.885016069Z",
+        "created_by": "ARG TARGETARCH",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:19:05.885016069Z",
+        "created_by": "LABEL maintainer=NVIDIA CORPORATION <cudatools@nvidia.com>",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:19:05.885016069Z",
+        "created_by": "RUN |1 TARGETARCH=amd64 /bin/sh -c apt-get update && apt-get install -y --no-install-recommends     gnupg2 curl ca-certificates &&     curl -fsSLO https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/${NVARCH}/cuda-keyring_1.1-1_all.deb &&     dpkg -i cuda-keyring_1.1-1_all.deb &&     apt-get purge --autoremove -y curl     && rm -rf /var/lib/apt/lists/* # buildkit",
+        "comment": "buildkit.dockerfile.v0"
+      },
+      {
+        "created": "2025-03-10T22:19:05.885016069Z",
+        "created_by": "ENV CUDA_VERSION=12.8.1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:19:20.852480073Z",
+        "created_by": "RUN |1 TARGETARCH=amd64 /bin/sh -c apt-get update && apt-get install -y --no-install-recommends     cuda-cudart-12-8=${NV_CUDA_CUDART_VERSION}     cuda-compat-12-8     && rm -rf /var/lib/apt/lists/* # buildkit",
+        "comment": "buildkit.dockerfile.v0"
+      },
+      {
+        "created": "2025-03-10T22:19:20.985790493Z",
+        "created_by": "RUN |1 TARGETARCH=amd64 /bin/sh -c echo \"/usr/local/cuda/lib64\" >> /etc/ld.so.conf.d/nvidia.conf # buildkit",
+        "comment": "buildkit.dockerfile.v0"
+      },
+      {
+        "created": "2025-03-10T22:19:20.985790493Z",
+        "created_by": "ENV PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:19:20.985790493Z",
+        "created_by": "ENV LD_LIBRARY_PATH=/usr/local/cuda/lib64",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:19:20.999853945Z",
+        "created_by": "COPY NGC-DL-CONTAINER-LICENSE / # buildkit",
+        "comment": "buildkit.dockerfile.v0"
+      },
+      {
+        "created": "2025-03-10T22:19:20.999853945Z",
+        "created_by": "ENV NVIDIA_VISIBLE_DEVICES=all",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:19:20.999853945Z",
+        "created_by": "ENV NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.494445213Z",
+        "created_by": "ENV NV_CUDA_LIB_VERSION=12.8.1-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.494445213Z",
+        "created_by": "ENV NV_NVTX_VERSION=12.8.90-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.494445213Z",
+        "created_by": "ENV NV_LIBNPP_VERSION=12.3.3.100-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.494445213Z",
+        "created_by": "ENV NV_LIBNPP_PACKAGE=libnpp-12-8=12.3.3.100-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.494445213Z",
+        "created_by": "ENV NV_LIBCUSPARSE_VERSION=12.5.8.93-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.494445213Z",
+        "created_by": "ENV NV_LIBCUBLAS_PACKAGE_NAME=libcublas-12-8",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.494445213Z",
+        "created_by": "ENV NV_LIBCUBLAS_VERSION=12.8.4.1-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.494445213Z",
+        "created_by": "ENV NV_LIBCUBLAS_PACKAGE=libcublas-12-8=12.8.4.1-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.494445213Z",
+        "created_by": "ENV NV_LIBNCCL_PACKAGE_NAME=libnccl2",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.494445213Z",
+        "created_by": "ENV NV_LIBNCCL_PACKAGE_VERSION=2.25.1-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.494445213Z",
+        "created_by": "ENV NCCL_VERSION=2.25.1-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.494445213Z",
+        "created_by": "ENV NV_LIBNCCL_PACKAGE=libnccl2=2.25.1-1+cuda12.8",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.494445213Z",
+        "created_by": "ARG TARGETARCH",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.494445213Z",
+        "created_by": "LABEL maintainer=NVIDIA CORPORATION <cudatools@nvidia.com>",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.494445213Z",
+        "created_by": "RUN |1 TARGETARCH=amd64 /bin/sh -c apt-get update && apt-get install -y --no-install-recommends     cuda-libraries-12-8=${NV_CUDA_LIB_VERSION}     ${NV_LIBNPP_PACKAGE}     cuda-nvtx-12-8=${NV_NVTX_VERSION}     libcusparse-12-8=${NV_LIBCUSPARSE_VERSION}     ${NV_LIBCUBLAS_PACKAGE}     ${NV_LIBNCCL_PACKAGE}     && rm -rf /var/lib/apt/lists/* # buildkit",
+        "comment": "buildkit.dockerfile.v0"
+      },
+      {
+        "created": "2025-03-10T22:24:31.617767812Z",
+        "created_by": "RUN |1 TARGETARCH=amd64 /bin/sh -c apt-mark hold ${NV_LIBCUBLAS_PACKAGE_NAME} ${NV_LIBNCCL_PACKAGE_NAME} # buildkit",
+        "comment": "buildkit.dockerfile.v0"
+      },
+      {
+        "created": "2025-03-10T22:24:31.635491085Z",
+        "created_by": "COPY entrypoint.d/ /opt/nvidia/entrypoint.d/ # buildkit",
+        "comment": "buildkit.dockerfile.v0"
+      },
+      {
+        "created": "2025-03-10T22:24:31.650392318Z",
+        "created_by": "COPY nvidia_entrypoint.sh /opt/nvidia/ # buildkit",
+        "comment": "buildkit.dockerfile.v0"
+      },
+      {
+        "created": "2025-03-10T22:24:31.650392318Z",
+        "created_by": "ENV NVIDIA_PRODUCT_NAME=CUDA",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:24:31.650392318Z",
+        "created_by": "ENTRYPOINT [\"/opt/nvidia/nvidia_entrypoint.sh\"]",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_CUDA_LIB_VERSION=12.8.1-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_CUDA_CUDART_DEV_VERSION=12.8.90-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_NVML_DEV_VERSION=12.8.90-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_LIBCUSPARSE_DEV_VERSION=12.5.8.93-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_LIBNPP_DEV_VERSION=12.3.3.100-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_LIBNPP_DEV_PACKAGE=libnpp-dev-12-8=12.3.3.100-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_LIBCUBLAS_DEV_VERSION=12.8.4.1-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_LIBCUBLAS_DEV_PACKAGE_NAME=libcublas-dev-12-8",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_LIBCUBLAS_DEV_PACKAGE=libcublas-dev-12-8=12.8.4.1-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_CUDA_NSIGHT_COMPUTE_VERSION=12.8.1-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_CUDA_NSIGHT_COMPUTE_DEV_PACKAGE=cuda-nsight-compute-12-8=12.8.1-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_NVPROF_VERSION=12.8.90-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_NVPROF_DEV_PACKAGE=cuda-nvprof-12-8=12.8.90-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_LIBNCCL_DEV_PACKAGE_NAME=libnccl-dev",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_LIBNCCL_DEV_PACKAGE_VERSION=2.25.1-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NCCL_VERSION=2.25.1-1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ENV NV_LIBNCCL_DEV_PACKAGE=libnccl-dev=2.25.1-1+cuda12.8",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "ARG TARGETARCH",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "LABEL maintainer=NVIDIA CORPORATION <cudatools@nvidia.com>",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-03-10T22:36:52.390058244Z",
+        "created_by": "RUN |1 TARGETARCH=amd64 /bin/sh -c apt-get update && apt-get install -y --no-install-recommends     cuda-cudart-dev-12-8=${NV_CUDA_CUDART_DEV_VERSION}     cuda-command-line-tools-12-8=${NV_CUDA_LIB_VERSION}     cuda-minimal-build-12-8=${NV_CUDA_LIB_VERSION}     cuda-libraries-dev-12-8=${NV_CUDA_LIB_VERSION}     cuda-nvml-dev-12-8=${NV_NVML_DEV_VERSION}     ${NV_NVPROF_DEV_PACKAGE}     ${NV_LIBNPP_DEV_PACKAGE}     libcusparse-dev-12-8=${NV_LIBCUSPARSE_DEV_VERSION}     ${NV_LIBCUBLAS_DEV_PACKAGE}     ${NV_LIBNCCL_DEV_PACKAGE}     ${NV_CUDA_NSIGHT_COMPUTE_DEV_PACKAGE}     && rm -rf /var/lib/apt/lists/* # buildkit",
+        "comment": "buildkit.dockerfile.v0"
+      },
+      {
+        "created": "2025-03-10T22:36:52.741506081Z",
+        "created_by": "RUN |1 TARGETARCH=amd64 /bin/sh -c apt-mark hold ${NV_LIBCUBLAS_DEV_PACKAGE_NAME} ${NV_LIBNCCL_DEV_PACKAGE_NAME} # buildkit",
+        "comment": "buildkit.dockerfile.v0"
+      },
+      {
+        "created": "2025-03-10T22:36:52.741506081Z",
+        "created_by": "ENV LIBRARY_PATH=/usr/local/cuda/lib64/stubs",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-08-06T17:18:13.281435117Z",
+        "created_by": "ARG PYTORCH_VERSION=2.8.0",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-08-06T17:18:13.281435117Z",
+        "created_by": "ARG TRITON_VERSION=",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-08-06T17:18:13.281435117Z",
+        "created_by": "ARG TARGETPLATFORM=linux/amd64",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-08-06T17:18:13.281435117Z",
+        "created_by": "ARG CUDA_VERSION=12.8.1",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-08-06T17:18:13.281435117Z",
+        "created_by": "LABEL com.nvidia.volumes.needed=nvidia_driver",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-08-06T17:18:13.281435117Z",
+        "created_by": "RUN |4 PYTORCH_VERSION=2.8.0 TRITON_VERSION= TARGETPLATFORM=linux/amd64 CUDA_VERSION=12.8.1 /bin/sh -c apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         ca-certificates         libjpeg-dev         libpng-dev         && rm -rf /var/lib/apt/lists/* # buildkit",
+        "comment": "buildkit.dockerfile.v0"
+      },
+      {
+        "created": "2025-08-06T17:22:54.886566189Z",
+        "created_by": "COPY /opt/conda /opt/conda # buildkit",
+        "comment": "buildkit.dockerfile.v0"
+      },
+      {
+        "created": "2025-08-06T17:22:55.453191017Z",
+        "created_by": "RUN |4 PYTORCH_VERSION=2.8.0 TRITON_VERSION= TARGETPLATFORM=linux/amd64 CUDA_VERSION=12.8.1 /bin/sh -c if test -n \"${TRITON_VERSION}\" -a \"${TARGETPLATFORM}\" != \"linux/arm64\"; then         DEBIAN_FRONTEND=noninteractive apt install -y --no-install-recommends gcc;         rm -rf /var/lib/apt/lists/*;     fi # buildkit",
+        "comment": "buildkit.dockerfile.v0"
+      },
+      {
+        "created": "2025-08-06T17:22:55.453191017Z",
+        "created_by": "ENV PATH=/opt/conda/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-08-06T17:22:55.453191017Z",
+        "created_by": "ENV NVIDIA_VISIBLE_DEVICES=all",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-08-06T17:22:55.453191017Z",
+        "created_by": "ENV NVIDIA_DRIVER_CAPABILITIES=compute,utility",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-08-06T17:22:55.453191017Z",
+        "created_by": "ENV LD_LIBRARY_PATH=/usr/local/nvidia/lib:/usr/local/nvidia/lib64",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-08-06T17:22:55.453191017Z",
+        "created_by": "ENV PATH=/usr/local/nvidia/bin:/usr/local/cuda/bin:/opt/conda/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-08-06T17:22:55.453191017Z",
+        "created_by": "ENV PYTORCH_VERSION=2.8.0",
+        "comment": "buildkit.dockerfile.v0",
+        "empty_layer": true
+      },
+      {
+        "created": "2025-08-06T17:22:55.49001102Z",
+        "created_by": "WORKDIR /workspace",
+        "comment": "buildkit.dockerfile.v0"
+      }
+    ],
+    "os": "linux",
+    "rootfs": {
+      "type": "layers",
+      "diff_ids": [
+        "sha256:270a1170e7e398434ff1b31e17e233f7d7b71aa99a40473615860068e86720af",
+        "sha256:fb456a9e7760e7e4481d3d9eddee3ef62358753326d669c3efe6b0cc254ab9c3",
+        "sha256:981a144d9fa2efffdbdfbdcfd3881dccb4fbf07867d4fa326a386126ca11b50f",
+        "sha256:583f1d6040fc90a1380cb4d11d46b78bbbd4ad7d6274b9656ab9832ef7ba6342",
+        "sha256:6020d84069cf575521faca653d2817e2195b8233b8c4e2d7bc65f3296296c2bb",
+        "sha256:eb0143fcce68bd06a29bf314125d30f2a1f44d606fc419e7a54ab602bc26b2d0",
+        "sha256:cb395f276e984728ca05fdee4e1dc203e1310a9e943a2d16d7aa87e5b2cf754b",
+        "sha256:70a158f70e3777a129c15ffe51399bb6c226218c08ff6819948b9b1f26a46277",
+        "sha256:9bb0510c7b4b74b056648f24e0a55c26f7521a1a1b766250a0776e14ce9d93f6",
+        "sha256:7215ae9b9700d9530f70dea6f546b7ebdaac0098e4436b4c99e3e8063170c274",
+        "sha256:acbc0d2ed199232b8f482ce41318ccd603e3c9a7731d39f0b08b88b253a6ca67",
+        "sha256:905b51b045ec5b77b477be21e63f1b66f1ee5355fbe3d7d9e58d4d635581591e",
+        "sha256:93ba391133b8711dd613f093f930704f3a8aa73cd011656d3786bcf7e329283c",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "sha256:d24496e03e219eb19e2dd2d62b0f0f9fc1d607fa9051907757b35a63584d4a24"
+      ]
+    }
+  },
+  "manifest_digest_verified": true,
+  "config_digest_verified": true,
+  "image_executed": false,
+  "layers_downloaded": false
+}

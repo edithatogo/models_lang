@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "experiment_id": "pinned-native-a100-comparison-20261216-v1",
+  "model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+  "revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+  "family": "nemotron",
+  "runtime_image": "pytorch/pytorch@sha256:a7103283ea7113e10ae5d014bd2342acebda0bc53164b2f7b1dd6eb7a766bdb6",
+  "protocol_sha256": "f8a3c7cfc117fb751753eee92acb5c9adc9c050ad53d039554c8f1adc3d0fbe6",
+  "call_ids": [
+    "a100-call-01",
+    "a100-call-02",
+    "a100-call-03",
+    "a100-call-04"
+  ],
+  "maximum_inference_requests": 4,
+  "cross_runtime_limitation": "Four new A100 requests. ZeroGPU observations remain a separate interrupted experiment; no cross-hardware repeat-completion claim.",
+  "minimum_ram_available_bytes": 25000000000,
+  "minimum_disk_free_bytes": 30000000000,
+  "assets": [
+    {
+      "path": "LICENSE",
+      "bytes": 2619,
+      "git_blob": "ec297ac5456384786644013ec196da33b916be97",
+      "lfs": false
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 687,
+      "git_blob": "b60ef6c89efd5d2e0baf352853c563b5711d61cd",
+      "lfs": false
+    },
+    {
+      "path": "chat_template.jinja",
+      "bytes": 10498,
+      "git_blob": "a79f5c1cff8be56fa416c5fb55940cfcc8c5fbfe",
+      "lfs": false
+    },
+    {
+      "path": "config.json",
+      "bytes": 1210,
+      "git_blob": "03f15eb00628fcac4c9bb674bfd520aea823c628",
+      "lfs": false
+    },
+    {
+      "path": "decision.json",
+      "bytes": 6455,
+      "git_blob": "018abd7d7130c1535afb63c403b0a9ed04068a5c",
+      "lfs": false
+    },
+    {
+      "path": "decision_attention.py",
+      "bytes": 7323,
+      "git_blob": "aa9d3298187a21017aaff5dfd636a82907d18ff8",
+      "lfs": false
+    },
+    {
+      "path": "decision_template.jinja",
+      "bytes": 474,
+      "git_blob": "3d492d23a639821d11cab3ee6f1f1ccddcf53744",
+      "lfs": false
+    },
+    {
+      "path": "decision_utils.py",
+      "bytes": 19556,
+      "git_blob": "30f7c7dad3b7f3e8eb6e85c25b3da1b380b1f14c",
+      "lfs": false
+    },
+    {
+      "path": "model-00001-of-00004.safetensors",
+      "bytes": 4999723728,
+      "git_blob": "a141f5933e5e7fcc7e8555bd428b3089a28092ca",
+      "lfs": true
+    },
+    {
+      "path": "model-00002-of-00004.safetensors",
+      "bytes": 4999819336,
+      "git_blob": "9fe65a40556674fe6320615ade3706cee24f0538",
+      "lfs": true
+    },
+    {
+      "path": "model-00003-of-00004.safetensors",
+      "bytes": 4915916168,
+      "git_blob": "6da1b67d56e4fb916ce8ff312009f0671fa092b8",
+      "lfs": true
+    },
+    {
+      "path": "model-00004-of-00004.safetensors",
+      "bytes": 2063684560,
+      "git_blob": "a64a73935edfe7b84fa646e53acf26b6e747e8d6",
+      "lfs": true
+    },
+    {
+      "path": "model.safetensors.index.json",
+      "bytes": 25436,
+      "git_blob": "f1bda24a26a909fd07062cc9c697ece19b596d61",
+      "lfs": false
+    },
+    {
+      "path": "modeling_nemotron_decision.py",
+      "bytes": 26932,
+      "git_blob": "423d6a9a7a96000a1a1b9d344839063dad446104",
+      "lfs": false
+    },
+    {
+      "path": "special_tokens_map.json",
+      "bytes": 420,
+      "git_blob": "0d5c2c9dba131d5da20e58336dd09b022142ea50",
+      "lfs": false
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 17077484,
+      "git_blob": "9c63dbb971da0f926b8181e7cd83b8a67892ad9b",
+      "lfs": true
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 177328,
+      "git_blob": "74934ec0bfe54c04e708ac74ec9333828895d79e",
+      "lfs": false
+    }
+  ],
+  "package_pins": {
+    "accelerate": "1.15.0",
+    "annotated-doc": "0.0.4",
+    "annotated-types": "0.8.0",
+    "anyio": "4.13.0",
+    "click": "8.5.1",
+    "einops": "0.8.2",
+    "filelock": "3.29.4",
+    "fsspec": "2026.4.0",
+    "h11": "0.16.0",
+    "hf-xet": "1.8.2",
+    "httpcore2": "2.18.1",
+    "httpx2": "2.18.1",
+    "huggingface-hub": "2.7.0",
+    "idna": "3.18",
+    "jinja2": "3.1.6",
+    "markdown-it-py": "4.2.0",
+    "markupsafe": "3.0.3",
+    "mdurl": "0.1.2",
+    "mpmath": "1.3.0",
+    "networkx": "3.6.1",
+    "numpy": "2.4.6",
+    "packaging": "26.2",
+    "pillow": "12.3.0",
+    "psutil": "7.2.2",
+    "pydantic": "2.12.5",
+    "pydantic-core": "2.41.5",
+    "pygments": "2.20.0",
+    "pyyaml": "6.0.3",
+    "regex": "2026.12.10",
+    "rich": "15.0.0",
+    "safetensors": "0.8.0",
+    "setuptools": "82.0.1",
+    "shellingham": "1.5.4",
+    "sympy": "1.14.0",
+    "tokenizers": "0.23.3",
+    "torchaudio": "2.8.0",
+    "torchvision": "0.23.0",
+    "tqdm": "4.68.2",
+    "transformers": "5.23.0",
+    "truststore": "0.10.5",
+    "typer": "0.26.7",
+    "typing-extensions": "4.15.0",
+    "typing-inspection": "0.4.5"
+  },
+  "source_files": [
+    {
+      "path": "canary_core.py",
+      "sha256": "c5a1ed6fd289da851f093f0f135807653943b1bb086d949150e584ad6fbce1a7"
+    },
+    {
+      "path": "native_job.py",
+      "sha256": "1db82df9a3437adaeca645c3c18406cb12d5fc6b1d96b49efe36c36615f545c7"
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "f8a3c7cfc117fb751753eee92acb5c9adc9c050ad53d039554c8f1adc3d0fbe6"
+    },
+    {
+      "path": "requirements.lock",
+      "sha256": "acd75300ea8a7f487f0b68041d2c4abd96cf1a135e248cf83760d6b3fe535034"
+    }
+  ],
+  "qualification_status": "unqualified",
+  "paid_launch_authorized": false
+}

@@ -32,5 +32,5 @@
   ],
   "limit": "Two synthetic cases; not qualification or a shared-runner response ledger.",
   "recovery": "Temporary filesystem reset; complete tool-state records recovered without inference.",
-  "cleanup_status": "Pending durable publication; no Space pause tool exposed."
+  "cleanup_status": "Sealed source updates published; both ZeroGPU runtimes fail closed because no GPU-decorated function remains. No tools advertised; not platform paused; read-only archive not serving. See research/space-closure.json."
 }

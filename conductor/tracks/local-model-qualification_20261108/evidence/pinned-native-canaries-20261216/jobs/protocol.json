@@ -1,0 +1,124 @@
+{
+  "protocol_id": "pinned-native-a100-comparison-20261216-v1",
+  "frozen_at_utc": "2026-12-16T13:04:23.754046+00:00",
+  "report_date": "2026-12-16",
+  "experiment_class": "prospective_pinned_a100_functional_canary_unqualified",
+  "data_class": "synthetic",
+  "maximum_requests_per_model": 4,
+  "private_data_allowed": false,
+  "paid_compute_allowed": "Only after separate explicit operator budget approval; not granted by this file.",
+  "auto_retry_allowed": false,
+  "new_requests_after_failure_allowed": false,
+  "call_schedule": [
+    {
+      "call_id": "a100-call-01",
+      "case_id": "synthetic_outage",
+      "repetition": 1
+    },
+    {
+      "call_id": "a100-call-02",
+      "case_id": "synthetic_invoice",
+      "repetition": 1
+    },
+    {
+      "call_id": "a100-call-03",
+      "case_id": "synthetic_outage",
+      "repetition": 2
+    },
+    {
+      "call_id": "a100-call-04",
+      "case_id": "synthetic_invoice",
+      "repetition": 2
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "synthetic_outage",
+      "request": {
+        "state": {
+          "ticket": "The service is unavailable to every user. No one can sign in. All work is blocked. Please restore access now."
+        },
+        "questions": {
+          "q1": {
+            "type": "choice",
+            "instructions": "Which team should handle this ticket?",
+            "criteria": {
+              "billing": "Billing",
+              "service_operations": "Service operations",
+              "other_or_insufficient_information": "Other or insufficient information"
+            }
+          },
+          "q2": {
+            "type": "noul",
+            "instructions": "Does the ticket report an active service interruption requiring immediate attention?"
+          },
+          "q3": {
+            "type": "score",
+            "instructions": "What is the current service impact?",
+            "criteria": [
+              "No service interruption",
+              "Some users cannot use the service",
+              "All users cannot use the service"
+            ]
+          }
+        }
+      },
+      "reference_not_sent": {
+        "choice": "service_operations",
+        "noul": true,
+        "score_level": 2
+      }
+    },
+    {
+      "case_id": "synthetic_invoice",
+      "request": {
+        "state": {
+          "ticket": "The service is operating normally. I received two invoices for the same monthly subscription. There is no service interruption, and the invoice query can be reviewed next week."
+        },
+        "questions": {
+          "q1": {
+            "type": "choice",
+            "instructions": "Which team should handle this ticket?",
+            "criteria": {
+              "billing": "Billing",
+              "service_operations": "Service operations",
+              "other_or_insufficient_information": "Other or insufficient information"
+            }
+          },
+          "q2": {
+            "type": "noul",
+            "instructions": "Does the ticket report an active service interruption requiring immediate attention?"
+          },
+          "q3": {
+            "type": "score",
+            "instructions": "What is the current service impact?",
+            "criteria": [
+              "No service interruption",
+              "Some users cannot use the service",
+              "All users cannot use the service"
+            ]
+          }
+        }
+      },
+      "reference_not_sent": {
+        "choice": "billing",
+        "noul": false,
+        "score_level": 0
+      }
+    }
+  ],
+  "verification": {
+    "before_load": "Verify fixed checkpoint SHA, frozen file inventory, and every actual byte against publisher Git/LFS metadata.",
+    "before_inference": "Verify application source digests and exact runtime package pins.",
+    "after_inference": "Retain full native answers, usage, errors, timings, hardware and digest references; compare repeats descriptively."
+  },
+  "context_limit_tokens": 4096,
+  "qualification_claim": false,
+  "caveats": [
+    "These constructed cases do not estimate held-out accuracy or calibration.",
+    "Input question order and option order are fixed; native attention layouts differ by publisher.",
+    "Provider confidence is not validated probability of correctness.",
+    "A fresh four-request experiment for each model; does not complete or alter the halted ZeroGPU ledger.",
+    "A100 driver and scheduler remain provider-managed; retain actual hardware and runtime evidence."
+  ]
+}

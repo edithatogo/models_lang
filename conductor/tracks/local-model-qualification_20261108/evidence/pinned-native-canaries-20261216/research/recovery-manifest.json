@@ -1,9 +1,11 @@
 {
+  "schema_version": 1,
+  "description": "Current source/evidence byte inventory; execution inputs and raw receipts remain unchanged.",
   "files": [
     {
       "path": "README.md",
-      "bytes": 7749,
-      "sha256": "d44bd6213ebf6be3ceb20f3f17142d3407d1a798d0a36b1742cba3f911078d40"
+      "bytes": 8448,
+      "sha256": "536ebbd2a9f63b8af49c67b62061a948a5917a7943cbf80e81833d08df5f10b3"
     },
     {
       "path": "anonymous_mcp_canary.py",
@@ -176,6 +178,91 @@
       "sha256": "8cf50187e1b990608b5eca5aef5ab88746aac426e3fd65287c3a37dd9eece96c"
     },
     {
+      "path": "jobs/README.md",
+      "bytes": 7700,
+      "sha256": "ab789bc9effd10589f19ca455693d41e3cf896b0fa3558a4b76f03fb062bfd68"
+    },
+    {
+      "path": "jobs/bootstrap.py",
+      "bytes": 5680,
+      "sha256": "9cc633847a5683b1a9a507e9a43cd78144fdb2ad18fd72ec3dac19700cf9a323"
+    },
+    {
+      "path": "jobs/build_payloads.py",
+      "bytes": 3079,
+      "sha256": "cf92e10a49d1c396a4735a8536468d862ddd75515c072c3da8daed5f42671956"
+    },
+    {
+      "path": "jobs/cost-control.json",
+      "bytes": 2041,
+      "sha256": "9724f6a50654a83b26c22a248fba23b1dddf72f07188153fd8488420a3739437"
+    },
+    {
+      "path": "jobs/elephant/dependency-metadata.json",
+      "bytes": 73066,
+      "sha256": "15f0772b345aa76b04dd1a5b9da30ddde90a6e9ee7ed5fdb88f6e30030666a33"
+    },
+    {
+      "path": "jobs/elephant/job-config.json",
+      "bytes": 5075,
+      "sha256": "113747f8b6de851b14ef8fe57af3eaf6872b76cb01346b487e5e5201be519812"
+    },
+    {
+      "path": "jobs/elephant/requirements.lock",
+      "bytes": 6654,
+      "sha256": "3331433646a1f52fcdc58715d47b24d9f21d9d0a1831a67a88f6c291f7d0c26e"
+    },
+    {
+      "path": "jobs/mammoth/dependency-metadata.json",
+      "bytes": 73066,
+      "sha256": "15f0772b345aa76b04dd1a5b9da30ddde90a6e9ee7ed5fdb88f6e30030666a33"
+    },
+    {
+      "path": "jobs/mammoth/job-config.json",
+      "bytes": 5422,
+      "sha256": "56ca5db2493e88189df0a477a8898f2ac40cb5e6f820610965d74e9e28bb361d"
+    },
+    {
+      "path": "jobs/mammoth/requirements.lock",
+      "bytes": 6654,
+      "sha256": "3331433646a1f52fcdc58715d47b24d9f21d9d0a1831a67a88f6c291f7d0c26e"
+    },
+    {
+      "path": "jobs/native_job.py",
+      "bytes": 11213,
+      "sha256": "1db82df9a3437adaeca645c3c18406cb12d5fc6b1d96b49efe36c36615f545c7"
+    },
+    {
+      "path": "jobs/nemotron/dependency-metadata.json",
+      "bytes": 72484,
+      "sha256": "128ebfd5335499dd39dc19a4b47262e8d45154f8092613b2d3427e9d717dd081"
+    },
+    {
+      "path": "jobs/nemotron/job-config.json",
+      "bytes": 5240,
+      "sha256": "4c5dac70ae9873c2a71780c1b82346f594d229d65d79063edca116ab93d58a93"
+    },
+    {
+      "path": "jobs/nemotron/requirements.lock",
+      "bytes": 6654,
+      "sha256": "acd75300ea8a7f487f0b68041d2c4abd96cf1a135e248cf83760d6b3fe535034"
+    },
+    {
+      "path": "jobs/protocol.json",
+      "bytes": 4437,
+      "sha256": "f8a3c7cfc117fb751753eee92acb5c9adc9c050ad53d039554c8f1adc3d0fbe6"
+    },
+    {
+      "path": "jobs/recover_job_artifact.py",
+      "bytes": 2467,
+      "sha256": "c5b8e07b942556ca5368c9310cee8f916569594c02446cc1010634e9ccdb34cd"
+    },
+    {
+      "path": "jobs/test_preparation.py",
+      "bytes": 4306,
+      "sha256": "dc7aa2c6ca34dfa05dbdddbbdaff922ded79a2777ba21ba9c4ef94dab45b47d5"
+    },
+    {
       "path": "nemotron/README.md",
       "bytes": 2590,
       "sha256": "5fcf4fe5915deabf70193df12a5c79347a2edc3166edf2a77f3613a9191d62fa"
@@ -226,14 +313,39 @@
       "sha256": "6169ac7ca62d5d80c72f7652d61ce3b48cfa2685468a229443cde2327d538982"
     },
     {
+      "path": "research/job-preparation-validation.json",
+      "bytes": 1415,
+      "sha256": "fc1208fd5863a76e1484f570cdd41742c400e4c786d15cd817390dc8cfe7d499"
+    },
+    {
       "path": "research/mammoth-assets.json",
       "bytes": 1692,
       "sha256": "ac954bdd99201796ecc47898c92f5643f6dc3794d1f1f25db1bdea8e7cdb0869"
     },
     {
+      "path": "research/pytorch-image.json",
+      "bytes": 29697,
+      "sha256": "db80df4bb5413d1e7fb512aef27dfb965f0572af4a6d892372d5dac3277a7089"
+    },
+    {
+      "path": "research/resolve_paid_requirements.py",
+      "bytes": 5632,
+      "sha256": "38e8cb7170d190d3d859e1195e9b6d4080fab57dab8aa09f0189f38d96f4f599"
+    },
+    {
+      "path": "research/sealed_app.py",
+      "bytes": 1214,
+      "sha256": "d2cf61741237f606193bca0daf5dbab51c9a69e44731682b3e5ece180c6ef260"
+    },
+    {
+      "path": "research/space-closure.json",
+      "bytes": 1441,
+      "sha256": "414a6ab11ec71be0252b7afdea7df64fd94055f0e0c0f5887644a9eccf97a840"
+    },
+    {
       "path": "summary.json",
-      "bytes": 1342,
-      "sha256": "31c01dcd03f14f8db614512c28de0ea5f053c9714a1566e75b98d0e67151050b"
+      "bytes": 1500,
+      "sha256": "3083a3b05112969c307adb8d2098b282307e304a94ce8c72e8b940cd456577c3"
     }
   ]
 }

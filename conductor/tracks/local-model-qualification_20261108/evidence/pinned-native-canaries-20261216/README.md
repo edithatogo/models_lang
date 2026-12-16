@@ -61,3 +61,7 @@ The separate prospective A100 experiment under `jobs/` is preparation only. It w
 - [ZeroGPU quota and model-loading documentation](https://huggingface.co/docs/hub/spaces-zerogpu)
 - [Space ephemeral-storage documentation](https://huggingface.co/docs/hub/spaces-storage)
 - [Hugging Face Jobs documentation](https://huggingface.co/docs/hub/jobs)
+
+## Closure after evidence preservation
+
+Both task-owned Spaces were updated to a sealed app with no GPU decorator, model download or native execution path. The ZeroGPU platform rejects such an app with `No @spaces.GPU function detected during startup`; both now report `RUNTIME_ERROR` and advertise no tools. They are not platform-paused, and the intended read-only archive is not serving. The source updates are reversible and preserve the executed commits; complete evidence remains in Git. Exact sealed commits and the observed limitation are recorded in [research/space-closure.json](research/space-closure.json). No new GPU endpoint or paid hardware was added to work around this restriction.
