@@ -1,0 +1,63 @@
+name: Nemotron tiny CPU software smoke
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '.github/workflows/nemotron-cpu-smoke.yml'
+      - 'training/decision_models/nemotron_cpu_smoke.py'
+      - 'training/decision_models/nemotron_cpu_smoke.json'
+      - 'training/tests/test_nemotron_cpu_smoke.py'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-guards:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check metadata and receipt guards without runtime packages
+        run: python3 -B -m unittest training.tests.test_nemotron_cpu_smoke -v
+
+  tiny-cpu-smoke:
+    needs: offline-guards
+    if: >-
+      github.event.repository.visibility == 'public' &&
+      (github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DECISION_RUNNER_LABEL: ubuntu-24.04
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+      HF_HUB_OFFLINE: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PIP_NO_INPUT: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the separately pinned CPU software condition
+        run: |
+          python3 -c 'import sys; assert sys.version_info[:2] == (3, 12)'
+          python3 -m venv "$RUNNER_TEMP/nemotron-smoke-venv"
+          "$RUNNER_TEMP/nemotron-smoke-venv/bin/python" -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --retries 0 --timeout 30 --report "$RUNNER_TEMP/cpu-torch-install.json" --index-url https://download.pytorch.org/whl/cpu torch==2.13.0+cpu
+          "$RUNNER_TEMP/nemotron-smoke-venv/bin/python" -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: --retries 0 --timeout 30 --report "$RUNNER_TEMP/cpu-native-install.json" 'transformers @ https://files.pythonhosted.org/packages/dd/e3/4dcdf5799f37a81fc147cf12ff520321132abb4aa7b682d75151fcbe6e47/transformers-5.25.0-py3-none-any.whl#sha256=8ca7a96cc329e5a053c9e770711e73d7bd9d77240ff62049fca6d253965cda52' 'accelerate @ https://files.pythonhosted.org/packages/8a/4c/34f0450479d01195027260da68d8a3880683f1640c3ca5adf64acb3185f1/accelerate-1.15.0-py3-none-any.whl#sha256=97eacca0b73e45cb867dbf8c5d5d4dc32219544300e0c8992c7334dc2ef33cec'
+          "$RUNNER_TEMP/nemotron-smoke-venv/bin/python" -m pip check
+      - name: Compare resident and forced-offload tiny random weights
+        run: |
+          "$RUNNER_TEMP/nemotron-smoke-venv/bin/python" -B -m training.decision_models.nemotron_cpu_smoke --work "$RUNNER_TEMP/nemotron-tiny-smoke" --output "$RUNNER_TEMP/nemotron-tiny-smoke-receipt.json"
