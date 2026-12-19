@@ -1,0 +1,92 @@
+name: Nemotron reviewed CPU canary
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '.github/workflows/nemotron-cpu-canary.yml'
+      - 'src/models_lang_decisions/**'
+      - 'tests/test_cpu_admission.py'
+      - 'training/decision_models/nemotron_cpu_canary.*'
+      - 'training/decision_models/native_tensor_inventory.py'
+      - 'training/tests/test_native_tensor_inventory.py'
+      - 'training/tests/test_nemotron_cpu_canary.py'
+      - 'training/tests/test_nemotron_cpu_supervisor.py'
+      - 'conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/nemotron-cpu-canary.yml'
+      - 'src/models_lang_decisions/**'
+      - 'tests/test_cpu_admission.py'
+      - 'training/decision_models/nemotron_cpu_canary.*'
+      - 'training/decision_models/native_tensor_inventory.py'
+      - 'training/tests/test_native_tensor_inventory.py'
+      - 'training/tests/test_nemotron_cpu_canary.py'
+      - 'training/tests/test_nemotron_cpu_supervisor.py'
+      - 'conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/**'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-guards:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate CPU admission and bounded failure behavior without runtime packages
+        run: |
+          python3 -B -m unittest tests.test_cpu_admission training.tests.test_native_tensor_inventory training.tests.test_nemotron_cpu_canary training.tests.test_nemotron_cpu_supervisor -v
+          python3 -B -m training.decision_models.nemotron_cpu_canary --mode plan
+          python3 -B -m py_compile training/decision_models/nemotron_cpu_canary.py training/decision_models/native_tensor_inventory.py
+
+  reviewed-native-cpu-canary:
+    needs: offline-guards
+    if: >-
+      github.event.repository.visibility == 'public' &&
+      github.run_attempt == '1' &&
+      ((github.event_name == 'pull_request' &&
+        github.event.action == 'ready_for_review' &&
+        github.event.pull_request.draft == false &&
+        github.event.pull_request.head.repo.full_name == github.repository) ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      DECISION_RUNNER_LABEL: ubuntu-24.04
+      CPU_REVIEWED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+      HF_HUB_OFFLINE: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PIP_NO_INPUT: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify enabled condition and exact public prerequisite receipts
+        run: |
+          python3 -c 'import sys; assert sys.version_info[:2] == (3, 12)'
+          python3 -B -m training.decision_models.nemotron_cpu_canary --mode requirements --output "$RUNNER_TEMP/nemotron-reviewed-runtime.lock"
+      - name: Install only the successful software proof's exact CPU wheels
+        run: |
+          python3 -m venv "$RUNNER_TEMP/nemotron-canary-venv"
+          "$RUNNER_TEMP/nemotron-canary-venv/bin/python" -m pip install --disable-pip-version-check --no-cache-dir --no-index --no-deps --only-binary=:all: --require-hashes --retries 0 --timeout 30 --report "$RUNNER_TEMP/nemotron-runtime-install.json" -r "$RUNNER_TEMP/nemotron-reviewed-runtime.lock"
+          "$RUNNER_TEMP/nemotron-canary-venv/bin/python" -m pip check
+      - name: Prove sharded loading before one bounded four-request native experiment
+        run: |
+          "$RUNNER_TEMP/nemotron-canary-venv/bin/python" -B -m training.decision_models.nemotron_cpu_canary --mode run --work "$RUNNER_TEMP/nemotron-cpu-${GITHUB_RUN_ID}"

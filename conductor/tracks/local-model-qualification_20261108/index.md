@@ -207,3 +207,24 @@ resources and absent admission. It cannot authorize execution, reuse historical
 responses as new results, infer a quota reset from time, or modify the halted
 experiment. See the [preparation command](../../../docs/free-public-decision-runners.md#prepare-a-separate-experiment-offline).
 C4 live inference, independent comparisons and consumer promotion remain open.
+
+### 17 December 2026 — separate CPU/offload canary preparation
+
+C4 adds a [disabled Nemotron BF16 CPU/offload condition](../../../docs/nemotron-cpu-canary.md)
+with an explicit CPU admission schema, complete asset/tensor verification,
+same-runtime sharded tiny-loader proof, external RSS/deadline supervision and
+a complete four-request interruption ledger. The legacy CUDA gate and frozen
+historical evidence remain unchanged. Only free public standard runners are
+eligible, at US$0.
+
+This is draft software preparation. Actual successful public software and
+controller-aware resource receipts, the observed full CPU wheel lock and
+independent review are prerequisites to enabling the condition. Trained-weight
+downloads and inference remain held. A future canary does not close independent
+task comparison or consumer qualification. The [draft PR #27](https://github.com/edithatogo/models_lang/pull/27)
+is the review and hosted-test record; no local execution result is claimed.
+
+The corrected resource receipt from [public run 49922492259](https://github.com/edithatogo/models_lang/actions/runs/49922492259)
+is now frozen unchanged in this condition. Its 17 probe tests passed and cgroup
+accounting is complete. Tiny software execution and its full observed wheel
+lock remain pending; the full-checkpoint switch remains disabled.
