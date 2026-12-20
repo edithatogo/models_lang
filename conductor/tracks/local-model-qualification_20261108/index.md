@@ -228,3 +228,25 @@ The corrected resource receipt from [public run 49922492259](https://github.com/
 is now frozen unchanged in this condition. Its 17 probe tests passed and cgroup
 accounting is complete. Tiny software execution and its full observed wheel
 lock remain pending; the full-checkpoint switch remains disabled.
+
+### 20 December 2026 — actual software proof and bounded CPU execution readiness
+
+The [PR26 software run 49922400245](https://github.com/edithatogo/models_lang/actions/runs/49922400245)
+passed on 17 December: eight ordered responses, 24/24 random-weight forwards,
+twelve offload entries and exits, and zero trained-checkpoint calls. PR26
+merged on 19 December. The [frozen evidence](evidence/nemotron-cpu-preparation-20261217/README.md)
+now binds its exact CI JSON receipt, the complete observed 42-wheel CPU lock
+and the unchanged corrected resource receipt. Independent review and the
+unchanged pure validators checked all request, source, runtime and raw-byte
+bindings.
+
+The [separate CPU condition](../../../docs/nemotron-cpu-canary.md) is enabled
+for one explicit reviewed four-request experiment after fresh hosted checks.
+Ordinary CI revalidates the frozen proofs without inference; source pushes and
+merges cannot launch the trained-model job. Fresh capacity, same-runtime
+sharded tiny loading, complete trained-asset/tensor verification, resource
+supervision and the full interruption ledger remain mandatory. A completed
+tiny proof is not evidence of full-model feasibility or decision accuracy.
+C4 native outcome, independent task comparisons and consumer qualification
+remain open until their own evidence is recorded. All legacy consumer pins,
+historical results and US$0/free-public restrictions remain in place.

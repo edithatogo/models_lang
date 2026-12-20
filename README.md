@@ -10,7 +10,7 @@ The [decision trial queue](catalog/decision-trials.json) includes Base Labs Mamm
 
 The [native trial package](docs/native-decision-trials.md) supplies typed response validation, order-preserving request bundles, explicit replay and a bounded loopback recorder. Its prospective synthetic canary is separate from consumer benchmarks. Offline CI and replay do not establish model quality.
 
-The three requested decision trials now use the [free public runner policy](docs/free-public-decision-runners.md): US$0 maximum spend, standard public GitHub CPU validation and only verified anonymous free ZeroGPU inference. The earlier paid A100 proposal is cancelled; unavailable free quota or capacity defers execution.
+The three requested decision trials use the [free public runner policy](docs/free-public-decision-runners.md): US$0 maximum spend, standard public GitHub CPU validation and separately reviewed bounded inference conditions. The [Nemotron CPU/offload canary](docs/nemotron-cpu-canary.md) now binds a successful 24-forward tiny software proof, a complete observed 42-wheel CPU lock and a public resource receipt. Its four-request trained-model experiment requires an explicit reviewed trigger and fresh capacity checks. Tiny random-weight success is not trained-model quality evidence. The earlier paid A100 proposal is cancelled; unavailable free quota or capacity defers execution.
 
 ## Current Track
 

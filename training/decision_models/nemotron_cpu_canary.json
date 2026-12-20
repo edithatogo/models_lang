@@ -1,19 +1,25 @@
 {
   "schema_version": 1,
   "condition_id": "nemotron_bf16_cpu_offload_v1",
-  "preparation_status": "draft_pending_public_software_and_resource_proofs",
-  "full_checkpoint_execution_enabled": false,
+  "preparation_status": "actual_public_prerequisites_verified_awaiting_reviewed_trigger",
+  "full_checkpoint_execution_enabled": true,
   "source_model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
   "source_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
   "tiny_source_head": "9c5624ab072c7df77bd2c43f22080c42f45e2266",
   "resource_source_head": "1ef3306e1e43454ef200a22bae14a103863c3b08",
   "required_proofs": {
-    "native_tiny": null,
+    "native_tiny": {
+      "path": "conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/nemotron-tiny-cpu-receipt.json",
+      "sha256": "515deacb2a5b995e4f50773a43e69a18f0bdc9410ff107dd80effcdc1cd71984"
+    },
     "resources": {
       "path": "conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/public-cpu-resource-preflight.json",
       "sha256": "8d0a0d365b2eee4fbe8c2046f96848db606781be3252198569667eef0d386045"
     },
-    "runtime_lock": null
+    "runtime_lock": {
+      "path": "conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/nemotron-cpu-runtime-wheel-lock.json",
+      "sha256": "1af6b68c25efb3e4919a4bc73b01523ca9cd11a415045166de1780884fd3c9d2"
+    }
   },
   "trained_tensor_count": 309,
   "trained_tensor_bytes": 16979107840,

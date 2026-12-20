@@ -47,6 +47,14 @@ jobs:
           python3 -B -m unittest tests.test_cpu_admission training.tests.test_native_tensor_inventory training.tests.test_nemotron_cpu_canary training.tests.test_nemotron_cpu_supervisor -v
           python3 -B -m training.decision_models.nemotron_cpu_canary --mode plan
           python3 -B -m py_compile training/decision_models/nemotron_cpu_canary.py training/decision_models/native_tensor_inventory.py
+      - name: Revalidate frozen public prerequisites without installing or running models
+        run: |
+          python3 -B - <<'PY'
+          from training.decision_models.nemotron_cpu_canary import condition_and_proofs
+          condition, proofs, lock = condition_and_proofs(require_execution=False)
+          print({"prerequisites": "passed", "runtime_wheels": len(lock["value"]["wheels"]),
+                 "execution_admitted": False, "qualification_status": condition["qualification_status"]})
+          PY
 
   reviewed-native-cpu-canary:
     needs: offline-guards

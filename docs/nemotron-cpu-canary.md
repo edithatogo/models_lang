@@ -1,16 +1,30 @@
 # Reviewed Nemotron BF16 CPU/offload canary
 
-This is a separate, disabled experimental condition for the exact
+This is a separate, explicitly reviewed experimental condition for the exact
 `nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16` revision
 `23d5cfcfa6df559b92b1d4be81c7d980055f829e`. It prepares one bounded
 four-request run on a free public standard GitHub runner. It does not qualify
 the model or enable a consumer. The [US$0 policy](free-public-decision-runners.md)
 continues to apply.
 
-## Current gate
+## Current gate — 20 December 2026
 
 `training/decision_models/nemotron_cpu_canary.json` has
-`full_checkpoint_execution_enabled: false`. The corrected public resource receipt is frozen from [run 49922492259](https://github.com/edithatogo/models_lang/actions/runs/49922492259), after 17 probe tests passed. It records 15,838,965,760 effective available memory bytes and 91,099,389,952 free disk bytes, with complete cgroup accounting. The successful public tiny-model receipt and complete runtime wheel lock remain pending. Resource headroom alone does not establish that the full model fits, and no trained-weight download is claimed.
+`full_checkpoint_execution_enabled: true` after the actual prerequisite receipts
+were independently checked. The [frozen evidence and extraction record](../conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/README.md)
+binds the successful [tiny software run 49922400245](https://github.com/edithatogo/models_lang/actions/runs/49922400245):
+eight ordered responses, 24/24 forward passes, twelve actual offload entries
+and exits, and zero trained-checkpoint calls. All four resident/offload pairs
+have maximum absolute error 0.0. The complete runtime lock derives from its
+42 observed non-bootstrap wheels; no hash or package identity was inferred.
+
+The corrected resource receipt from [run 49922492259](https://github.com/edithatogo/models_lang/actions/runs/49922492259),
+after 17 probe tests passed, records 15,838,965,760 effective available memory
+bytes and 91,099,389,952 free disk bytes with complete cgroup accounting.
+Ordinary CI revalidates the exact bound evidence without installing runtime
+packages or admitting execution. The enabled switch still requires the
+explicit reviewed trigger below and fresh resource gates. A trained-model
+result is not claimed by these prerequisites.
 
 The ordinary public workflow runs stdlib guards and prints an offline plan.
 The native job is excluded from opened, synchronize, reopened and push events.

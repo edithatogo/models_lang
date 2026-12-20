@@ -32,17 +32,20 @@ self-hosted hardware.
 
 | Route | Permitted work | Current limit |
 | --- | --- | --- |
-| Standard GitHub-hosted CPU runner in a public repository | Contract tests, frozen bundle export, preflight, saved-response evaluation and software verification | CPU loading/offloading has not been qualified for these frozen BF16 conditions |
+| Standard GitHub-hosted CPU runner in a public repository | Contract tests, frozen bundle export, preflight, saved-response evaluation and software verification | Ordinary CI does not admit trained-model execution |
+| Separately reviewed Nemotron CPU/offload condition on public `ubuntu-24.04` | One explicitly triggered, supervised four-request experiment after all bound prerequisites and fresh capacity gates pass | Experimental and unqualified; no automatic retry or consumer promotion |
 | Public Hugging Face ZeroGPU Space, anonymous caller | Bounded native synthetic canary after source, asset, capacity and free-quota checks | Defer when quota or capacity is unavailable or zero cost is unverified |
 
 GitHub lists standard public runners as free. GPU and other larger runners are
 billed even for public repositories. Standard Ubuntu runners have 16GB RAM,
 14GB advertised SSD and no CUDA GPU. The pinned selected checkpoint assets are
 18,839,727,524 bytes for Elephant, 16,996,500,214 for Nemotron and 54,733,725,301
-for Mammoth, before runtime overhead. The currently reviewed and admitted native execution route uses
-CUDA. CPU loading or disk offloading has not been qualified for these frozen
-BF16 conditions; this is an execution-readiness limit, not a claim that all
-upstream model implementations categorically require CUDA.
+for Mammoth, before runtime overhead. The historical native admission uses
+CUDA. The separate [Nemotron CPU/offload condition](nemotron-cpu-canary.md)
+has its own explicit admission and resource limits; its successful tiny
+random-weight proof and observed CPU wheel lock do not qualify the full model.
+The legacy CUDA gate and the other two candidates' execution limits are
+unchanged.
 
 Hugging Face currently documents ZeroGPU `large` at 48GB VRAM and `xlarge` at
 96GB with twice the quota cost. A 96GB allocation is a potential Mammoth route,
@@ -51,7 +54,8 @@ compatibility and model loading must also be checked. Do not substitute a
 quantized model, attention layout, precision or floating checkpoint to claim a
 result for one of the frozen candidates.
 
-Only an established anonymous free route is currently allowed. Do not send
+Only an established free route is currently allowed; Hugging Face model
+acquisition and ZeroGPU calls remain anonymous. Do not send
 account credentials, consume prepaid credits, activate billing, launch paid
 Jobs, switch identities or rotate runner/IP resources to bypass exhausted
 quota. A quota reset must be established through the provider's normal

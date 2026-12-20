@@ -13,6 +13,21 @@ is permitted, with read-only permissions, no stored checkout credentials, no
 cache or artifact upload, a 20-minute timeout, and a maximum spend of US$0.
 The [central free-public policy](free-public-decision-runners.md) still applies.
 
+## Observed result — 20 December 2026 reconciliation
+
+The actual [public run 49922400245](https://github.com/edithatogo/models_lang/actions/runs/49922400245)
+completed successfully on 17 December. Its eight ordered software responses
+contain 24/24 forward passes, twelve CPU BF16 block entries and twelve meta
+exits. All four resident/offload pairs have maximum absolute error 0.0.
+No trained checkpoint weights were loaded and no trained-checkpoint call ran.
+[PR #26](https://github.com/edithatogo/models_lang/pull/26) merged on 19 December.
+
+The [frozen CI receipt and extraction record](../conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/README.md)
+preserves the final JSON log line and binds every observed runtime archive.
+Its 42 installed non-bootstrap distributions now supply the complete exact
+wheel lock for the separately reviewed [full CPU/offload canary](nemotron-cpu-canary.md).
+This retrospective lock does not change the original exploratory condition.
+
 ## Exact software condition
 
 The [condition manifest](../training/decision_models/nemotron_cpu_smoke.json)
