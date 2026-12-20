@@ -10,8 +10,14 @@ continues to apply.
 ## Current gate — 20 December 2026
 
 `training/decision_models/nemotron_cpu_canary.json` has
-`full_checkpoint_execution_enabled: true` after the actual prerequisite receipts
-were independently checked. The [frozen evidence and extraction record](../conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/README.md)
+`full_checkpoint_execution_enabled: false` after the reviewed experiment reached
+the declared native deadline. The complete four-request condition remains
+incomplete; further trained execution is held for a separate review. Ordinary
+CI exports the validated switch as a job output, so the disabled condition
+skips native job allocation on ready events and manual dispatches as well as
+ordinary pushes. All source/resource checks and the original limits remain.
+
+The [frozen prerequisite evidence and extraction record](../conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/README.md)
 binds the successful [tiny software run 49922400245](https://github.com/edithatogo/models_lang/actions/runs/49922400245):
 eight ordered responses, 24/24 forward passes, twelve actual offload entries
 and exits, and zero trained-checkpoint calls. All four resident/offload pairs
@@ -22,9 +28,9 @@ The corrected resource receipt from [run 49922492259](https://github.com/edithat
 after 17 probe tests passed, records 15,838,965,760 effective available memory
 bytes and 91,099,389,952 free disk bytes with complete cgroup accounting.
 Ordinary CI revalidates the exact bound evidence without installing runtime
-packages or admitting execution. The enabled switch still requires the
-explicit reviewed trigger below and fresh resource gates. A trained-model
-result is not claimed by these prerequisites.
+packages or admitting execution. Re-enablement would still require the
+explicit reviewed trigger below and fresh resource gates. These prerequisites
+remain distinct from the trained-model observations below.
 
 The first reviewed [run 50565325850](https://github.com/edithatogo/models_lang/actions/runs/50565325850)
 stopped during construction of the tiny sharded-loader receipt: the payload
@@ -36,6 +42,43 @@ is preserved separately. The correction binds the ordered payload list inside
 an explicit mapping; a new reviewed source and new experiment ID are required
 before another bounded execution. The original run is never overwritten or
 rerun.
+
+## Actual trained-model result — run 50566021716
+
+The corrected [public run](https://github.com/edithatogo/models_lang/actions/runs/50566021716)
+at source `2a888dd378d02831dd3c0be27b7a35f9ddfef245` passed its separate
+sharded tiny proof: eight ordered responses and 24/24 random-weight forwards,
+with maximum absolute difference 0.0 in every resident/reload pair. It then
+verified all seventeen trained-source assets and 309 BF16 tensors, loaded the
+checkpoint with the declared CPU/disk map, and reached native inference.
+
+| Frozen request | Actual outcome | Completed request latency |
+| --- | --- | ---: |
+| Duplicate invoice, original order | Valid native response | 84.793 seconds |
+| Duplicate invoice, reversed order | Valid native response | 92.490 seconds |
+| Service outage, original order | Valid native response | 91.490 seconds |
+| Service outage, reversed order | Interrupted; no complete publisher response | Not available |
+
+The supervisor stopped at `native_deadline_exhausted`: the unchanged
+300-second native budget was exhausted. The worker recorded four request
+attempts, eleven observed forward attempts and ten observed completions.
+Interrupted counters are durable lower bounds, and the last active primitive's
+terminal outcome is not observed. The raw `transport_unavailable` row label
+is preserved: the shared recorder catches the supervisor's `InterruptedError`
+as `OSError`. It does not establish a network failure.
+
+Observed process-tree RSS peaked at 5,763,162,112 bytes during trained loading
+and 3,150,880,768 bytes during native calls, below their respective limits.
+Total worker elapsed time was 533.149500294 seconds. This was an elapsed-time
+stop, not memory exhaustion. The [complete manifest-bound evidence](../conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-50566021716/README.md)
+preserves all raw responses, the incomplete fourth row, source identities,
+the successful software proof and the failed overall experiment status.
+
+These observations demonstrate three functional native responses under the
+tested free CPU/offload condition. They do not establish a complete canary,
+latency distribution, accuracy, calibration or consumer admission. No limit
+was increased, no response was fabricated or replayed, and no additional
+trained experiment is launched by the receiving merge.
 
 The ordinary public workflow runs stdlib guards and prints an offline plan.
 The native job is excluded from opened, synchronize, reopened and push events.

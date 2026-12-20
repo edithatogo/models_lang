@@ -268,3 +268,30 @@ A focused regression exercises the actual verified-load receipt path with
 synthetic tensor bytes and runtime stubs. Fresh source review and hosted checks
 precede any new explicitly triggered experiment; neither the failed run nor
 its incomplete software proof is promoted or overwritten.
+
+#### Trained CPU result and execution hold
+
+The corrected [run 50566021716](https://github.com/edithatogo/models_lang/actions/runs/50566021716)
+at source `2a888dd378d02831dd3c0be27b7a35f9ddfef245` passed the same-runtime
+sharded proof (24/24 random forwards), verified all seventeen source/weight
+assets and 309 BF16 tensors, and returned three complete native responses.
+Its fourth frozen request was interrupted at the unchanged 300-second native
+deadline. All four rows remain in the denominator. Eleven forward attempts
+and ten completions are durable observations, with the last active primitive's
+terminal outcome unknown. The raw `transport_unavailable` label is retained;
+the supervisor establishes `native_deadline_exhausted`, not a network fault.
+
+The [complete partial experiment](evidence/nemotron-cpu-50566021716/README.md)
+binds its five durable receipts to the original manifest. Loading peak RSS was
+5,763,162,112 bytes and native peak RSS 3,150,880,768 bytes, within the declared
+bounds. The worker took 533.149500294 seconds overall. The complete four-request
+canary failed its time bound; these three responses do not qualify the model.
+
+Implementation and evidence reconciliation are complete for this bounded
+condition. The full-checkpoint execution switch is disabled again, with an
+explicit workflow output gate so held conditions allocate no native job.
+Future execution requires a separate review; no automatic retry, changed time
+budget, paid fallback or consumer promotion is introduced. C4's complete
+three-candidate prospective comparison, independent task validation and
+consumer qualification remain open. Elephant retains its three historical
+ZeroGPU responses; Mammoth retains zero trained-model responses.

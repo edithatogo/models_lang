@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "condition_id": "nemotron_bf16_cpu_offload_v1",
-  "preparation_status": "actual_public_prerequisites_verified_awaiting_reviewed_trigger",
-  "full_checkpoint_execution_enabled": true,
+  "preparation_status": "held_after_partial_native_trial_deadline_exhausted_50566021716",
+  "full_checkpoint_execution_enabled": false,
   "source_model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
   "source_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
   "tiny_source_head": "9c5624ab072c7df77bd2c43f22080c42f45e2266",

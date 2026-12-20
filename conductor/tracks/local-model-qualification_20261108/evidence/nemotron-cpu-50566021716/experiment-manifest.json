@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "native_cpu_experiment_manifest",
+  "status": "failed",
+  "experiment_id": "nemotron-cpu-50566021716",
+  "qualification_status": "unqualified",
+  "maximum_spend_usd": 0,
+  "files": {
+    "bundle.json": {
+      "bytes": 6263,
+      "sha256": "ea054012e43f2d1de35dc62901b6db1ea8c3afb046752c288b0a378c921466f5"
+    },
+    "execution-receipt.json": {
+      "bytes": 74712,
+      "sha256": "76e53787343801c749428753c938b797dfd1d5dce418de7fd77918fbec960d19"
+    },
+    "supervision.json": {
+      "bytes": 1631,
+      "sha256": "b99d363d3d8d3eff1139d5704d41804fdd980cf31ee94b4316d965ab2f618240"
+    },
+    "sharded-loader-proof.json": {
+      "bytes": 29257,
+      "sha256": "b9de1eb989a06cc0ec6b18a6bdfa2a6770fdb851aec67c2e4e814ccb0ee00962"
+    },
+    "native-run.json": {
+      "bytes": 51015,
+      "sha256": "2ea1baba95cca86a4339f19d6f92fa595aabfdb6f007170dd7f233c7fcb7a0f3"
+    }
+  },
+  "valid_native_responses": 3,
+  "native_request_attempts": 4,
+  "native_forward_attempts": 11,
+  "native_forward_successes": 10,
+  "counter_semantics": "Durable lower bounds on interruption; full CPU receipt retains unknown active outcomes.",
+  "accuracy_evaluated": false
+}

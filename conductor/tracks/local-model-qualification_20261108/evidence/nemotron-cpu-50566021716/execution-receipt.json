@@ -1,0 +1,2144 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "native_cpu_execution_receipt",
+  "status": "failed",
+  "phase": "complete",
+  "experiment_id": "nemotron-cpu-50566021716",
+  "runner_context": {
+    "route": "github_standard_public",
+    "repository": "edithatogo/models_lang",
+    "repository_visibility": "public",
+    "runner_label": "ubuntu-24.04",
+    "runner_environment": "github-hosted",
+    "run_url": "https://github.com/edithatogo/models_lang/actions/runs/50566021716",
+    "maximum_spend_usd": 0,
+    "scope": "reviewed_synthetic_cpu_canary",
+    "trigger": "same_repo_ready_for_review",
+    "run_attempt": 1,
+    "reviewed_source_sha": "2a888dd378d02831dd3c0be27b7a35f9ddfef245",
+    "experiment_id": "nemotron-cpu-50566021716",
+    "inference_executed_at_context_validation": false
+  },
+  "condition_id": "nemotron_bf16_cpu_offload_v1",
+  "condition_sha256": "ede8959d0083f978027f465f07008e64e805ca982fc281d6ce69c3c35a409c3e",
+  "source_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+  "source_model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+  "qualification_status": "unqualified",
+  "accuracy_evaluated": false,
+  "maximum_spend_usd": 0,
+  "trained_checkpoint_weights_loaded": true,
+  "trained_asset_download_started": true,
+  "weight_loading_started": true,
+  "native_request_attempts": 4,
+  "native_forward_attempts": 11,
+  "native_forward_successes": 10,
+  "actual_native_inference_observed": true,
+  "interruption_semantics": "Active outcomes remain unknown; checkpoint counters are lower bounds until completion.",
+  "bundle": {
+    "schema_version": 1,
+    "evidence_kind": "native_decision_request_bundle",
+    "protocol_id": "native-functional-canary-v1",
+    "protocol_sha256": "a4ef922ecf9352a38ec9058294ce1f95fb6d126bc593de91d9feedcd9819c838",
+    "fixture_sha256": "a1f186f6f809356634de8317088875724cf5554941787c7be19de18ce956f9f9",
+    "candidate_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+    "checkpoint_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+    "data_class": "synthetic",
+    "requests": [
+      {
+        "case_id": "duplicate-invoice:original_order",
+        "request_sha256": "41208880d239d2f30c5ad3e05468a98f23f00544989519e22dd557ad1a23467b",
+        "request": {
+          "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+          "state": "Synthetic ticket: I received a duplicate invoice. Service is working, no service interruption or data loss. Please correct the invoice. This is not urgent.",
+          "questions": {
+            "route": {
+              "type": "choice",
+              "instructions": "Route this support ticket using only the supplied information.",
+              "criteria": {
+                "billing": "Invoice, payment or account charge",
+                "technical": "Service fault or product outage",
+                "abstain": "Insufficient information to choose a queue"
+              }
+            },
+            "urgent": {
+              "type": "noul",
+              "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+            },
+            "impact": {
+              "type": "score",
+              "instructions": "Rate the operational impact described by the ticket.",
+              "criteria": [
+                "No service interruption",
+                "Partial service interruption",
+                "Complete service interruption"
+              ]
+            }
+          },
+          "read_kwargs": {
+            "decision_attention_layout": "state_sees_own_question"
+          }
+        }
+      },
+      {
+        "case_id": "duplicate-invoice:reversed_choice_order",
+        "request_sha256": "ca5ab552bb8029934dce69edcbb5e17c457867e12d61bfc70ec06766baaa72b1",
+        "request": {
+          "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+          "state": "Synthetic ticket: I received a duplicate invoice. Service is working, no service interruption or data loss. Please correct the invoice. This is not urgent.",
+          "questions": {
+            "route": {
+              "type": "choice",
+              "instructions": "Route this support ticket using only the supplied information.",
+              "criteria": {
+                "abstain": "Insufficient information to choose a queue",
+                "technical": "Service fault or product outage",
+                "billing": "Invoice, payment or account charge"
+              }
+            },
+            "urgent": {
+              "type": "noul",
+              "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+            },
+            "impact": {
+              "type": "score",
+              "instructions": "Rate the operational impact described by the ticket.",
+              "criteria": [
+                "No service interruption",
+                "Partial service interruption",
+                "Complete service interruption"
+              ]
+            }
+          },
+          "read_kwargs": {
+            "decision_attention_layout": "state_sees_own_question"
+          }
+        }
+      },
+      {
+        "case_id": "service-outage:original_order",
+        "request_sha256": "500df653afb59cd28ab792ae0cd26457b01b582ebc470c4914e49e293e9ceb07",
+        "request": {
+          "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+          "state": "Synthetic ticket: The product is completely unavailable to all users. We cannot perform any work. This is an urgent service outage, unrelated to billing.",
+          "questions": {
+            "route": {
+              "type": "choice",
+              "instructions": "Route this support ticket using only the supplied information.",
+              "criteria": {
+                "billing": "Invoice, payment or account charge",
+                "technical": "Service fault or product outage",
+                "abstain": "Insufficient information to choose a queue"
+              }
+            },
+            "urgent": {
+              "type": "noul",
+              "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+            },
+            "impact": {
+              "type": "score",
+              "instructions": "Rate the operational impact described by the ticket.",
+              "criteria": [
+                "No service interruption",
+                "Partial service interruption",
+                "Complete service interruption"
+              ]
+            }
+          },
+          "read_kwargs": {
+            "decision_attention_layout": "state_sees_own_question"
+          }
+        }
+      },
+      {
+        "case_id": "service-outage:reversed_choice_order",
+        "request_sha256": "1a65899a3ed9badb66e2fc55a5ce11b24eddb7398f4b442c2567ad4348d93107",
+        "request": {
+          "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+          "state": "Synthetic ticket: The product is completely unavailable to all users. We cannot perform any work. This is an urgent service outage, unrelated to billing.",
+          "questions": {
+            "route": {
+              "type": "choice",
+              "instructions": "Route this support ticket using only the supplied information.",
+              "criteria": {
+                "abstain": "Insufficient information to choose a queue",
+                "technical": "Service fault or product outage",
+                "billing": "Invoice, payment or account charge"
+              }
+            },
+            "urgent": {
+              "type": "noul",
+              "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+            },
+            "impact": {
+              "type": "score",
+              "instructions": "Rate the operational impact described by the ticket.",
+              "criteria": [
+                "No service interruption",
+                "Partial service interruption",
+                "Complete service interruption"
+              ]
+            }
+          },
+          "read_kwargs": {
+            "decision_attention_layout": "state_sees_own_question"
+          }
+        }
+      }
+    ]
+  },
+  "bundle_sha256": "ea054012e43f2d1de35dc62901b6db1ea8c3afb046752c288b0a378c921466f5",
+  "records": [
+    {
+      "case_id": "duplicate-invoice:original_order",
+      "request_sha256": "41208880d239d2f30c5ad3e05468a98f23f00544989519e22dd557ad1a23467b",
+      "status": "response",
+      "publisher_response": {
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "billing",
+            "confidence": 0.9977218210697174,
+            "probabilities": {
+              "billing": 0.9984812140464783,
+              "technical": 0.0005187855567783117,
+              "abstain": 0.0009999853791669011
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "noul": 0.0015487611526623368
+          },
+          "impact": {
+            "type": "score",
+            "score": 0.0019987746491096914,
+            "legend": {
+              "0": "No service interruption",
+              "1": "Partial service interruption",
+              "2": "Complete service interruption"
+            },
+            "confidence": 0.9970018380263355,
+            "probabilities": {
+              "0": 0.9986675977706909,
+              "1": 0.0006662582163698971,
+              "2": 0.0006662582163698971
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 526,
+          "output_tokens": 0
+        }
+      },
+      "serving_response": {
+        "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "billing",
+            "confidence": 0.9977218210697174,
+            "probabilities": {
+              "billing": 0.9984812140464783,
+              "technical": 0.0005187855567783117,
+              "abstain": 0.0009999853791669011
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "noul": 0.0015487611526623368
+          },
+          "impact": {
+            "type": "score",
+            "score": 0.0019987746491096914,
+            "legend": {
+              "0": "No service interruption",
+              "1": "Partial service interruption",
+              "2": "Complete service interruption"
+            },
+            "confidence": 0.9970018380263355,
+            "probabilities": {
+              "0": 0.9986675977706909,
+              "1": 0.0006662582163698971,
+              "2": 0.0006662582163698971
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 526,
+          "output_tokens": 0
+        },
+        "identity_kind": "verified_loaded_assets_adapter",
+        "publisher_model_echo_verified": false,
+        "verified_loaded_identity": {
+          "model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+          "checkpoint_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "identity_kind": "verified_loaded_assets",
+          "publisher_model_echo_verified": false,
+          "asset_manifest_sha256": "9c14a545305e7456e092f521df0f399d288940813f3d496334aa3f11b6260a23",
+          "runtime_lock_sha256": "1af6b68c25efb3e4919a4bc73b01523ca9cd11a415045166de1780884fd3c9d2",
+          "tensor_count": 309,
+          "tensor_bytes": 16979107840,
+          "tensor_inventory_sha256": "edd954211eb4880e9d8b261fc182957909b34a47691e3a7e5fb31f22737636d3",
+          "device_map": {
+            "model.embed_tokens": "cpu",
+            "model.norm": "cpu",
+            "model.rotary_emb": "cpu",
+            "lm_head": "cpu",
+            "model.layers.0": "disk",
+            "model.layers.1": "disk",
+            "model.layers.2": "disk",
+            "model.layers.3": "disk",
+            "model.layers.4": "disk",
+            "model.layers.5": "disk",
+            "model.layers.6": "disk",
+            "model.layers.7": "disk",
+            "model.layers.8": "disk",
+            "model.layers.9": "disk",
+            "model.layers.10": "disk",
+            "model.layers.11": "disk",
+            "model.layers.12": "disk",
+            "model.layers.13": "disk",
+            "model.layers.14": "disk",
+            "model.layers.15": "disk",
+            "model.layers.16": "disk",
+            "model.layers.17": "disk",
+            "model.layers.18": "disk",
+            "model.layers.19": "disk",
+            "model.layers.20": "disk",
+            "model.layers.21": "disk",
+            "model.layers.22": "disk",
+            "model.layers.23": "disk",
+            "model.layers.24": "disk",
+            "model.layers.25": "disk",
+            "model.layers.26": "disk",
+            "model.layers.27": "disk",
+            "model.layers.28": "disk",
+            "model.layers.29": "disk",
+            "model.layers.30": "disk",
+            "model.layers.31": "disk",
+            "model.layers.32": "disk",
+            "model.layers.33": "disk"
+          },
+          "device_map_sha256": "96e3671a54a0d896d4a3642a2a496e81c6903461ab0c5f2e58f6e934b098be25",
+          "verified_tensor_payloads_sha256": "08e2d458afc2818d8d10e5684c4c3cea57bb435ee9a29fe9e28c8abf75b9d2db",
+          "complete_key_shape_dtype_validation": true,
+          "all_trained_tensors_bf16": true,
+          "cpu_parameters_materialized": true,
+          "only_planned_disk_parameters_meta": true,
+          "embedding_device": "cpu",
+          "head_device": "cpu",
+          "native_rotary_buffers": {
+            "inv_freq": {
+              "device": "cpu",
+              "dtype": "torch.float32",
+              "shape": [
+                64
+              ],
+              "sha256": "619f50d855510a212b38cc1642e7afbde37a587a3a5b0e73a13db49f34427b18"
+            },
+            "original_inv_freq": {
+              "device": "cpu",
+              "dtype": "torch.float32",
+              "shape": [
+                64
+              ],
+              "sha256": "619f50d855510a212b38cc1642e7afbde37a587a3a5b0e73a13db49f34427b18"
+            },
+            "attention_scaling": 1.0
+          },
+          "memory_budget": {
+            "resident_limit_bytes": 6442450944,
+            "runtime_reserve_bytes": 2147483648,
+            "static_cpu_tensor_bytes": 2147491840,
+            "largest_disk_block_bytes": 436224000,
+            "largest_shard_bytes": 4999819336,
+            "loader_resident_limit_bytes": 9294794824
+          }
+        },
+        "publisher_response": {
+          "answers": {
+            "route": {
+              "type": "choice",
+              "choice": "billing",
+              "confidence": 0.9977218210697174,
+              "probabilities": {
+                "billing": 0.9984812140464783,
+                "technical": 0.0005187855567783117,
+                "abstain": 0.0009999853791669011
+              }
+            },
+            "urgent": {
+              "type": "noul",
+              "noul": 0.0015487611526623368
+            },
+            "impact": {
+              "type": "score",
+              "score": 0.0019987746491096914,
+              "legend": {
+                "0": "No service interruption",
+                "1": "Partial service interruption",
+                "2": "Complete service interruption"
+              },
+              "confidence": 0.9970018380263355,
+              "probabilities": {
+                "0": 0.9986675977706909,
+                "1": 0.0006662582163698971,
+                "2": 0.0006662582163698971
+              }
+            }
+          },
+          "usage": {
+            "input_tokens": 526,
+            "output_tokens": 0
+          }
+        },
+        "publisher_response_sha256": "afef6798811ae15b6236f94876c1fe0f93ce8725eebad1328396f693726dcabe"
+      },
+      "normalized": {
+        "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "provider_confidence": 0.9977218210697174,
+            "choice": "billing",
+            "probabilities": {
+              "billing": 0.9984812140464783,
+              "technical": 0.0005187855567783117,
+              "abstain": 0.0009999853791669011
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "provider_confidence": null,
+            "noul": 0.0015487611526623368,
+            "probabilities": {
+              "true": 0.0015487611526623368,
+              "false": 0.9984512388473377
+            }
+          },
+          "impact": {
+            "type": "score",
+            "provider_confidence": 0.9970018380263355,
+            "score": 0.0019987746491096914,
+            "probabilities": {
+              "0": 0.9986675977706909,
+              "1": 0.0006662582163698971,
+              "2": 0.0006662582163698971
+            },
+            "legend": {
+              "0": "No service interruption",
+              "1": "Partial service interruption",
+              "2": "Complete service interruption"
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 526,
+          "output_tokens": 0
+        }
+      },
+      "latency_ms": 84792.90015499986,
+      "publisher_response_repr": "{'answers': {'route': {'type': 'choice', 'choice': 'billing', 'confidence': 0.9977218210697174, 'probabilities': {'billing': 0.9984812140464783, 'technical': 0.0005187855567783117, 'abstain': 0.0009999853791669011}}, 'urgent': {'type': 'noul', 'noul': 0.0015487611526623368}, 'impact': {'type': 'score', 'score': 0.0019987746491096914, 'legend': {'0': 'No service interruption', '1': 'Partial service interruption', '2': 'Complete service interruption'}, 'confidence': 0.9970018380263355, 'probabilities': {'0': 0.9986675977706909, '1': 0.0006662582163698971, '2': 0.0006662582163698971}}}, 'usage': {'input_tokens': 526, 'output_tokens': 0}}"
+    },
+    {
+      "case_id": "duplicate-invoice:reversed_choice_order",
+      "request_sha256": "ca5ab552bb8029934dce69edcbb5e17c457867e12d61bfc70ec06766baaa72b1",
+      "status": "response",
+      "publisher_response": {
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "billing",
+            "confidence": 0.997577965259552,
+            "probabilities": {
+              "abstain": 0.0009691259474493563,
+              "technical": 0.0006455770344473422,
+              "billing": 0.9983853101730347
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "noul": 0.0015487611526623368
+          },
+          "impact": {
+            "type": "score",
+            "score": 0.0019987746491096914,
+            "legend": {
+              "0": "No service interruption",
+              "1": "Partial service interruption",
+              "2": "Complete service interruption"
+            },
+            "confidence": 0.9970018380263355,
+            "probabilities": {
+              "0": 0.9986675977706909,
+              "1": 0.0006662582163698971,
+              "2": 0.0006662582163698971
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 526,
+          "output_tokens": 0
+        }
+      },
+      "serving_response": {
+        "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "billing",
+            "confidence": 0.997577965259552,
+            "probabilities": {
+              "abstain": 0.0009691259474493563,
+              "technical": 0.0006455770344473422,
+              "billing": 0.9983853101730347
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "noul": 0.0015487611526623368
+          },
+          "impact": {
+            "type": "score",
+            "score": 0.0019987746491096914,
+            "legend": {
+              "0": "No service interruption",
+              "1": "Partial service interruption",
+              "2": "Complete service interruption"
+            },
+            "confidence": 0.9970018380263355,
+            "probabilities": {
+              "0": 0.9986675977706909,
+              "1": 0.0006662582163698971,
+              "2": 0.0006662582163698971
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 526,
+          "output_tokens": 0
+        },
+        "identity_kind": "verified_loaded_assets_adapter",
+        "publisher_model_echo_verified": false,
+        "verified_loaded_identity": {
+          "model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+          "checkpoint_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "identity_kind": "verified_loaded_assets",
+          "publisher_model_echo_verified": false,
+          "asset_manifest_sha256": "9c14a545305e7456e092f521df0f399d288940813f3d496334aa3f11b6260a23",
+          "runtime_lock_sha256": "1af6b68c25efb3e4919a4bc73b01523ca9cd11a415045166de1780884fd3c9d2",
+          "tensor_count": 309,
+          "tensor_bytes": 16979107840,
+          "tensor_inventory_sha256": "edd954211eb4880e9d8b261fc182957909b34a47691e3a7e5fb31f22737636d3",
+          "device_map": {
+            "model.embed_tokens": "cpu",
+            "model.norm": "cpu",
+            "model.rotary_emb": "cpu",
+            "lm_head": "cpu",
+            "model.layers.0": "disk",
+            "model.layers.1": "disk",
+            "model.layers.2": "disk",
+            "model.layers.3": "disk",
+            "model.layers.4": "disk",
+            "model.layers.5": "disk",
+            "model.layers.6": "disk",
+            "model.layers.7": "disk",
+            "model.layers.8": "disk",
+            "model.layers.9": "disk",
+            "model.layers.10": "disk",
+            "model.layers.11": "disk",
+            "model.layers.12": "disk",
+            "model.layers.13": "disk",
+            "model.layers.14": "disk",
+            "model.layers.15": "disk",
+            "model.layers.16": "disk",
+            "model.layers.17": "disk",
+            "model.layers.18": "disk",
+            "model.layers.19": "disk",
+            "model.layers.20": "disk",
+            "model.layers.21": "disk",
+            "model.layers.22": "disk",
+            "model.layers.23": "disk",
+            "model.layers.24": "disk",
+            "model.layers.25": "disk",
+            "model.layers.26": "disk",
+            "model.layers.27": "disk",
+            "model.layers.28": "disk",
+            "model.layers.29": "disk",
+            "model.layers.30": "disk",
+            "model.layers.31": "disk",
+            "model.layers.32": "disk",
+            "model.layers.33": "disk"
+          },
+          "device_map_sha256": "96e3671a54a0d896d4a3642a2a496e81c6903461ab0c5f2e58f6e934b098be25",
+          "verified_tensor_payloads_sha256": "08e2d458afc2818d8d10e5684c4c3cea57bb435ee9a29fe9e28c8abf75b9d2db",
+          "complete_key_shape_dtype_validation": true,
+          "all_trained_tensors_bf16": true,
+          "cpu_parameters_materialized": true,
+          "only_planned_disk_parameters_meta": true,
+          "embedding_device": "cpu",
+          "head_device": "cpu",
+          "native_rotary_buffers": {
+            "inv_freq": {
+              "device": "cpu",
+              "dtype": "torch.float32",
+              "shape": [
+                64
+              ],
+              "sha256": "619f50d855510a212b38cc1642e7afbde37a587a3a5b0e73a13db49f34427b18"
+            },
+            "original_inv_freq": {
+              "device": "cpu",
+              "dtype": "torch.float32",
+              "shape": [
+                64
+              ],
+              "sha256": "619f50d855510a212b38cc1642e7afbde37a587a3a5b0e73a13db49f34427b18"
+            },
+            "attention_scaling": 1.0
+          },
+          "memory_budget": {
+            "resident_limit_bytes": 6442450944,
+            "runtime_reserve_bytes": 2147483648,
+            "static_cpu_tensor_bytes": 2147491840,
+            "largest_disk_block_bytes": 436224000,
+            "largest_shard_bytes": 4999819336,
+            "loader_resident_limit_bytes": 9294794824
+          }
+        },
+        "publisher_response": {
+          "answers": {
+            "route": {
+              "type": "choice",
+              "choice": "billing",
+              "confidence": 0.997577965259552,
+              "probabilities": {
+                "abstain": 0.0009691259474493563,
+                "technical": 0.0006455770344473422,
+                "billing": 0.9983853101730347
+              }
+            },
+            "urgent": {
+              "type": "noul",
+              "noul": 0.0015487611526623368
+            },
+            "impact": {
+              "type": "score",
+              "score": 0.0019987746491096914,
+              "legend": {
+                "0": "No service interruption",
+                "1": "Partial service interruption",
+                "2": "Complete service interruption"
+              },
+              "confidence": 0.9970018380263355,
+              "probabilities": {
+                "0": 0.9986675977706909,
+                "1": 0.0006662582163698971,
+                "2": 0.0006662582163698971
+              }
+            }
+          },
+          "usage": {
+            "input_tokens": 526,
+            "output_tokens": 0
+          }
+        },
+        "publisher_response_sha256": "eadef76ff2b8bfdc3cc71a85a8670464415cdeb7483e308a7e6d2cfb009ad979"
+      },
+      "normalized": {
+        "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "provider_confidence": 0.997577965259552,
+            "choice": "billing",
+            "probabilities": {
+              "abstain": 0.0009691259474493563,
+              "technical": 0.0006455770344473422,
+              "billing": 0.9983853101730347
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "provider_confidence": null,
+            "noul": 0.0015487611526623368,
+            "probabilities": {
+              "true": 0.0015487611526623368,
+              "false": 0.9984512388473377
+            }
+          },
+          "impact": {
+            "type": "score",
+            "provider_confidence": 0.9970018380263355,
+            "score": 0.0019987746491096914,
+            "probabilities": {
+              "0": 0.9986675977706909,
+              "1": 0.0006662582163698971,
+              "2": 0.0006662582163698971
+            },
+            "legend": {
+              "0": "No service interruption",
+              "1": "Partial service interruption",
+              "2": "Complete service interruption"
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 526,
+          "output_tokens": 0
+        }
+      },
+      "latency_ms": 92489.90809400016,
+      "publisher_response_repr": "{'answers': {'route': {'type': 'choice', 'choice': 'billing', 'confidence': 0.997577965259552, 'probabilities': {'abstain': 0.0009691259474493563, 'technical': 0.0006455770344473422, 'billing': 0.9983853101730347}}, 'urgent': {'type': 'noul', 'noul': 0.0015487611526623368}, 'impact': {'type': 'score', 'score': 0.0019987746491096914, 'legend': {'0': 'No service interruption', '1': 'Partial service interruption', '2': 'Complete service interruption'}, 'confidence': 0.9970018380263355, 'probabilities': {'0': 0.9986675977706909, '1': 0.0006662582163698971, '2': 0.0006662582163698971}}}, 'usage': {'input_tokens': 526, 'output_tokens': 0}}"
+    },
+    {
+      "case_id": "service-outage:original_order",
+      "request_sha256": "500df653afb59cd28ab792ae0cd26457b01b582ebc470c4914e49e293e9ceb07",
+      "status": "response",
+      "publisher_response": {
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "technical",
+            "confidence": 0.9974536895751953,
+            "probabilities": {
+              "billing": 0.0006660146173089743,
+              "technical": 0.9983024597167969,
+              "abstain": 0.001031543593853712
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "noul": 0.9241418242454529
+          },
+          "impact": {
+            "type": "score",
+            "score": 1.9975378568051383,
+            "legend": {
+              "0": "No service interruption",
+              "1": "Partial service interruption",
+              "2": "Complete service interruption"
+            },
+            "confidence": 0.9963069860241376,
+            "probabilities": {
+              "0": 0.0008033982012420893,
+              "1": 0.0008552129147574306,
+              "2": 0.9983413219451904
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 526,
+          "output_tokens": 0
+        }
+      },
+      "serving_response": {
+        "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "technical",
+            "confidence": 0.9974536895751953,
+            "probabilities": {
+              "billing": 0.0006660146173089743,
+              "technical": 0.9983024597167969,
+              "abstain": 0.001031543593853712
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "noul": 0.9241418242454529
+          },
+          "impact": {
+            "type": "score",
+            "score": 1.9975378568051383,
+            "legend": {
+              "0": "No service interruption",
+              "1": "Partial service interruption",
+              "2": "Complete service interruption"
+            },
+            "confidence": 0.9963069860241376,
+            "probabilities": {
+              "0": 0.0008033982012420893,
+              "1": 0.0008552129147574306,
+              "2": 0.9983413219451904
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 526,
+          "output_tokens": 0
+        },
+        "identity_kind": "verified_loaded_assets_adapter",
+        "publisher_model_echo_verified": false,
+        "verified_loaded_identity": {
+          "model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+          "checkpoint_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "identity_kind": "verified_loaded_assets",
+          "publisher_model_echo_verified": false,
+          "asset_manifest_sha256": "9c14a545305e7456e092f521df0f399d288940813f3d496334aa3f11b6260a23",
+          "runtime_lock_sha256": "1af6b68c25efb3e4919a4bc73b01523ca9cd11a415045166de1780884fd3c9d2",
+          "tensor_count": 309,
+          "tensor_bytes": 16979107840,
+          "tensor_inventory_sha256": "edd954211eb4880e9d8b261fc182957909b34a47691e3a7e5fb31f22737636d3",
+          "device_map": {
+            "model.embed_tokens": "cpu",
+            "model.norm": "cpu",
+            "model.rotary_emb": "cpu",
+            "lm_head": "cpu",
+            "model.layers.0": "disk",
+            "model.layers.1": "disk",
+            "model.layers.2": "disk",
+            "model.layers.3": "disk",
+            "model.layers.4": "disk",
+            "model.layers.5": "disk",
+            "model.layers.6": "disk",
+            "model.layers.7": "disk",
+            "model.layers.8": "disk",
+            "model.layers.9": "disk",
+            "model.layers.10": "disk",
+            "model.layers.11": "disk",
+            "model.layers.12": "disk",
+            "model.layers.13": "disk",
+            "model.layers.14": "disk",
+            "model.layers.15": "disk",
+            "model.layers.16": "disk",
+            "model.layers.17": "disk",
+            "model.layers.18": "disk",
+            "model.layers.19": "disk",
+            "model.layers.20": "disk",
+            "model.layers.21": "disk",
+            "model.layers.22": "disk",
+            "model.layers.23": "disk",
+            "model.layers.24": "disk",
+            "model.layers.25": "disk",
+            "model.layers.26": "disk",
+            "model.layers.27": "disk",
+            "model.layers.28": "disk",
+            "model.layers.29": "disk",
+            "model.layers.30": "disk",
+            "model.layers.31": "disk",
+            "model.layers.32": "disk",
+            "model.layers.33": "disk"
+          },
+          "device_map_sha256": "96e3671a54a0d896d4a3642a2a496e81c6903461ab0c5f2e58f6e934b098be25",
+          "verified_tensor_payloads_sha256": "08e2d458afc2818d8d10e5684c4c3cea57bb435ee9a29fe9e28c8abf75b9d2db",
+          "complete_key_shape_dtype_validation": true,
+          "all_trained_tensors_bf16": true,
+          "cpu_parameters_materialized": true,
+          "only_planned_disk_parameters_meta": true,
+          "embedding_device": "cpu",
+          "head_device": "cpu",
+          "native_rotary_buffers": {
+            "inv_freq": {
+              "device": "cpu",
+              "dtype": "torch.float32",
+              "shape": [
+                64
+              ],
+              "sha256": "619f50d855510a212b38cc1642e7afbde37a587a3a5b0e73a13db49f34427b18"
+            },
+            "original_inv_freq": {
+              "device": "cpu",
+              "dtype": "torch.float32",
+              "shape": [
+                64
+              ],
+              "sha256": "619f50d855510a212b38cc1642e7afbde37a587a3a5b0e73a13db49f34427b18"
+            },
+            "attention_scaling": 1.0
+          },
+          "memory_budget": {
+            "resident_limit_bytes": 6442450944,
+            "runtime_reserve_bytes": 2147483648,
+            "static_cpu_tensor_bytes": 2147491840,
+            "largest_disk_block_bytes": 436224000,
+            "largest_shard_bytes": 4999819336,
+            "loader_resident_limit_bytes": 9294794824
+          }
+        },
+        "publisher_response": {
+          "answers": {
+            "route": {
+              "type": "choice",
+              "choice": "technical",
+              "confidence": 0.9974536895751953,
+              "probabilities": {
+                "billing": 0.0006660146173089743,
+                "technical": 0.9983024597167969,
+                "abstain": 0.001031543593853712
+              }
+            },
+            "urgent": {
+              "type": "noul",
+              "noul": 0.9241418242454529
+            },
+            "impact": {
+              "type": "score",
+              "score": 1.9975378568051383,
+              "legend": {
+                "0": "No service interruption",
+                "1": "Partial service interruption",
+                "2": "Complete service interruption"
+              },
+              "confidence": 0.9963069860241376,
+              "probabilities": {
+                "0": 0.0008033982012420893,
+                "1": 0.0008552129147574306,
+                "2": 0.9983413219451904
+              }
+            }
+          },
+          "usage": {
+            "input_tokens": 526,
+            "output_tokens": 0
+          }
+        },
+        "publisher_response_sha256": "df936d44450a8d4069027043e454049d3d7cf77108ca7c41b2663545fa3f622d"
+      },
+      "normalized": {
+        "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "answers": {
+          "route": {
+            "type": "choice",
+            "provider_confidence": 0.9974536895751953,
+            "choice": "technical",
+            "probabilities": {
+              "billing": 0.0006660146173089743,
+              "technical": 0.9983024597167969,
+              "abstain": 0.001031543593853712
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "provider_confidence": null,
+            "noul": 0.9241418242454529,
+            "probabilities": {
+              "true": 0.9241418242454529,
+              "false": 0.07585817575454712
+            }
+          },
+          "impact": {
+            "type": "score",
+            "provider_confidence": 0.9963069860241376,
+            "score": 1.9975378568051383,
+            "probabilities": {
+              "0": 0.0008033982012420893,
+              "1": 0.0008552129147574306,
+              "2": 0.9983413219451904
+            },
+            "legend": {
+              "0": "No service interruption",
+              "1": "Partial service interruption",
+              "2": "Complete service interruption"
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 526,
+          "output_tokens": 0
+        }
+      },
+      "latency_ms": 91490.46648600006,
+      "publisher_response_repr": "{'answers': {'route': {'type': 'choice', 'choice': 'technical', 'confidence': 0.9974536895751953, 'probabilities': {'billing': 0.0006660146173089743, 'technical': 0.9983024597167969, 'abstain': 0.001031543593853712}}, 'urgent': {'type': 'noul', 'noul': 0.9241418242454529}, 'impact': {'type': 'score', 'score': 1.9975378568051383, 'legend': {'0': 'No service interruption', '1': 'Partial service interruption', '2': 'Complete service interruption'}, 'confidence': 0.9963069860241376, 'probabilities': {'0': 0.0008033982012420893, '1': 0.0008552129147574306, '2': 0.9983413219451904}}}, 'usage': {'input_tokens': 526, 'output_tokens': 0}}"
+    },
+    {
+      "case_id": "service-outage:reversed_choice_order",
+      "request_sha256": "1a65899a3ed9badb66e2fc55a5ce11b24eddb7398f4b442c2567ad4348d93107",
+      "status": "error",
+      "publisher_response": null,
+      "serving_response": null,
+      "normalized": null,
+      "latency_ms": null,
+      "error": "transport_unavailable"
+    }
+  ],
+  "runtime": {
+    "versions": {
+      "accelerate": "1.15.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "filelock": "4.6.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.1",
+      "httpx2": "2.18.1",
+      "huggingface-hub": "2.7.0",
+      "idna": "3.22",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.3",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "psutil": "7.2.2",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.10",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "78.1.0",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.13.0+cpu",
+      "tqdm": "4.70.2",
+      "transformers": "5.25.0",
+      "truststore": "0.10.5",
+      "typer": "0.29.4",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5"
+    },
+    "python": "3.12.3",
+    "torch_cuda_build": null,
+    "cuda_available": false
+  },
+  "metadata_assets": [
+    {
+      "path": "LICENSE",
+      "bytes": 2619,
+      "sha256": "2ab44b68365473c112f5092211a38f231cb23e50de68b75a13369adbd76a74df"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 687,
+      "sha256": "bcef15b57e78bb12d2a85e4f4d6b9db544bbf2a5355e6400ab3f93d72f9f1e2a"
+    },
+    {
+      "path": "chat_template.jinja",
+      "bytes": 10498,
+      "sha256": "24901e3846b530e3ed20436b26ea1cd7b3768ab2b2645e31c47df1413ab289dc"
+    },
+    {
+      "path": "config.json",
+      "bytes": 1210,
+      "sha256": "5a1132b6eaa1476b613a368d2a5e2f90c0026c287b5234d119434ecc36c8404c"
+    },
+    {
+      "path": "decision.json",
+      "bytes": 6455,
+      "sha256": "8d28caeb579e0f123a3ee482ed15ef0988d78de777a3c285e4cbdaf5166c7f2b"
+    },
+    {
+      "path": "decision_attention.py",
+      "bytes": 7323,
+      "sha256": "29cd9c6ea3e268e20061adb806f280feab79010e0c35d6e70d9197652cc1f9b0"
+    },
+    {
+      "path": "decision_template.jinja",
+      "bytes": 474,
+      "sha256": "46c2631b0e2ea5b3e96263222099f018c63c66c44acae75c646b3c3adc415bf8"
+    },
+    {
+      "path": "decision_utils.py",
+      "bytes": 19556,
+      "sha256": "80d4b449df758e87c5afe056c636fa9b31b4fbac153db13b9b94dd02edeb39cc"
+    },
+    {
+      "path": "model.safetensors.index.json",
+      "bytes": 25436,
+      "sha256": "e56b1de8393a8e0da1109c92730d58c25642ec54350dd1af124a8fd24e987d21"
+    },
+    {
+      "path": "modeling_nemotron_decision.py",
+      "bytes": 26932,
+      "sha256": "e6b78d37b500ee3568fb3aa10e4ff9ba8ab0f742845bc4aa6a21a26bb37da6ac"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "bytes": 420,
+      "sha256": "e3a4f63da745f02317a45e00e6476c17fc66ac41faf14bb1b0be1f3211b0ca53"
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 17077484,
+      "sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 177328,
+      "sha256": "6acf5cc3be4935b5128dea755b2770a548614cafd00e0ef6f372cf30f7fa65eb"
+    }
+  ],
+  "software_loader_proof_sha256": "b9de1eb989a06cc0ec6b18a6bdfa2a6770fdb851aec67c2e4e814ccb0ee00962",
+  "fresh_resources_before_weights": {
+    "schema_version": 1,
+    "evidence_kind": "public_cpu_resource_preflight",
+    "observed_at_utc": "2026-12-20T01:39:45.774305+00:00",
+    "checkout_sha": "ef508b390f4eb82b52803a5477d6b53014c78b15",
+    "run_attempt": "1",
+    "probe_sha256": "a1e8bfd5c82f695613ec3ad7aec7ab91b946d55ee99acb1157983d2bd790e8b0",
+    "runner_context": {
+      "route": "github_standard_public",
+      "repository": "edithatogo/models_lang",
+      "repository_visibility": "public",
+      "runner_label": "ubuntu-24.04",
+      "runner_environment": "github-hosted",
+      "run_url": "https://github.com/edithatogo/models_lang/actions/runs/50566021716",
+      "maximum_spend_usd": 0,
+      "inference_executed": false,
+      "scope": "cpu_resource_inventory_only"
+    },
+    "model_inventory": {
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+      "inventory_path": "conductor/tracks/local-model-qualification_20261108/evidence/pinned-native-canaries-20261216/nemotron/candidate.json",
+      "inventory_sha256": "c2cf1f40ce460c639d096e7ae47a443380287004ef91249b95dd9d05c47109fa",
+      "selected_asset_count": 17,
+      "selected_asset_bytes": 16996500214,
+      "weight_shard_count": 4,
+      "weight_bytes": 16979143792,
+      "checkpoint_bytes_downloaded_or_verified_by_this_probe": false
+    },
+    "cpu": {
+      "architecture": "x86_64",
+      "logical_count": 4,
+      "affinity_count": 4,
+      "first_logical_cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "first_logical_cpu_vendor": "GenuineIntel",
+      "first_logical_cpu_flags": [
+        "3dnowprefetch",
+        "abm",
+        "adx",
+        "aes",
+        "amx_bf16",
+        "amx_int8",
+        "amx_tile",
+        "aperfmperf",
+        "apic",
+        "arat",
+        "arch_capabilities",
+        "arch_perfmon",
+        "avx",
+        "avx2",
+        "avx512_bf16",
+        "avx512_bitalg",
+        "avx512_fp16",
+        "avx512_vbmi2",
+        "avx512_vnni",
+        "avx512_vpopcntdq",
+        "avx512bw",
+        "avx512cd",
+        "avx512dq",
+        "avx512f",
+        "avx512ifma",
+        "avx512vbmi",
+        "avx512vl",
+        "avx_vnni",
+        "bmi1",
+        "bmi2",
+        "bus_lock_detect",
+        "cldemote",
+        "clflush",
+        "clflushopt",
+        "clwb",
+        "cmov",
+        "constant_tsc",
+        "cpuid",
+        "cpuid_fault",
+        "cx16",
+        "cx8",
+        "de",
+        "ept",
+        "ept_ad",
+        "erms",
+        "f16c",
+        "flexpriority",
+        "flush_l1d",
+        "fma",
+        "fpu",
+        "fsgsbase",
+        "fxsr",
+        "gfni",
+        "ht",
+        "hypervisor",
+        "ibpb",
+        "ibrs",
+        "ibrs_enhanced",
+        "ida",
+        "invpcid",
+        "lahf_lm",
+        "lm",
+        "mca",
+        "mce",
+        "md_clear",
+        "mmx",
+        "monitor",
+        "movbe",
+        "movdir64b",
+        "movdiri",
+        "msr",
+        "mtrr",
+        "nonstop_tsc",
+        "nopl",
+        "nx",
+        "ospke",
+        "pae",
+        "pat",
+        "pcid",
+        "pclmulqdq",
+        "pdcm",
+        "pdpe1gb",
+        "pge",
+        "pku",
+        "pni",
+        "popcnt",
+        "pse",
+        "pse36",
+        "rdpid",
+        "rdrand",
+        "rdseed",
+        "rdtscp",
+        "rep_good",
+        "sep",
+        "serialize",
+        "sha_ni",
+        "smap",
+        "smep",
+        "ss",
+        "ssbd",
+        "sse",
+        "sse2",
+        "sse4_1",
+        "sse4_2",
+        "ssse3",
+        "stibp",
+        "syscall",
+        "tme",
+        "tpr_shadow",
+        "tsc",
+        "tsc_adjust",
+        "tsc_deadline_timer",
+        "tsc_known_freq",
+        "umip",
+        "vaes",
+        "vme",
+        "vmx",
+        "vnmi",
+        "vpclmulqdq",
+        "vpid",
+        "waitpkg",
+        "wbnoinvd",
+        "x2apic",
+        "xgetbv1",
+        "xsave",
+        "xsavec",
+        "xsaveopt",
+        "xsaves",
+        "xtopology"
+      ]
+    },
+    "memory": {
+      "host_bytes": {
+        "MemTotal": 16464269312,
+        "MemAvailable": 14842691584,
+        "SwapTotal": 3221221376,
+        "SwapFree": 3221221376
+      },
+      "cgroup": {
+        "version": 2,
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/system.slice/hosted-compute-agent.service",
+            "limit_raw": "max\n",
+            "current_raw": "2311233536\n",
+            "limit_status": "present",
+            "current_status": "present",
+            "limit_bytes": null,
+            "current_bytes": 2311233536,
+            "hierarchy_root": false,
+            "unbounded": true,
+            "known": true
+          },
+          {
+            "path": "/sys/fs/cgroup/system.slice",
+            "limit_raw": "max\n",
+            "current_raw": "2990350336\n",
+            "limit_status": "present",
+            "current_status": "present",
+            "limit_bytes": null,
+            "current_bytes": 2990350336,
+            "hierarchy_root": false,
+            "unbounded": true,
+            "known": true
+          },
+          {
+            "path": "/sys/fs/cgroup",
+            "limit_raw": null,
+            "current_raw": null,
+            "limit_status": "absent",
+            "current_status": "absent",
+            "limit_bytes": null,
+            "current_bytes": null,
+            "hierarchy_root": true,
+            "unbounded": true,
+            "known": true
+          }
+        ],
+        "accounting_complete": true,
+        "hierarchy_root": {
+          "verified": true,
+          "namespace": "cgroup:[4026531835]",
+          "initial_namespace_verified": true,
+          "mountinfo_readable": true,
+          "matching_mount_count": 1,
+          "mount_root": "/",
+          "filesystem": "cgroup2",
+          "nested_mounts": [],
+          "controllers_raw": "cpuset cpu io memory hugetlb pids rdma misc dmem\n",
+          "controllers_readable": true,
+          "memory_controller_available": true
+        }
+      },
+      "effective_available_bytes": 14842691584,
+      "swap_counted_as_available_ram": false
+    },
+    "disk": {
+      "runner_temp": {
+        "path": "/home/runner/work/_temp",
+        "known": true,
+        "total_bytes": 154894188544,
+        "used_bytes": 61611335680,
+        "free_bytes": 93266075648
+      },
+      "checkout": {
+        "path": "/home/runner/work/models_lang/models_lang",
+        "known": true,
+        "total_bytes": 154894188544,
+        "used_bytes": 61611335680,
+        "free_bytes": 93266075648
+      }
+    },
+    "capacity_comparisons": {
+      "resident_weight_bytes_only": {
+        "known_bytes": 16979143792,
+        "available_bytes": 14842691584,
+        "known_bytes_fit": false,
+        "remaining_after_known_bytes": -2136452208,
+        "complete_runtime_requirement": false
+      },
+      "original_selected_assets_once": {
+        "known_bytes": 16996500214,
+        "available_bytes": 93266075648,
+        "known_bytes_fit": true,
+        "remaining_after_known_bytes": 76269575434,
+        "complete_runtime_requirement": false
+      },
+      "selected_assets_plus_duplicate_weight_offload": {
+        "known_bytes": 33975644006,
+        "available_bytes": 93266075648,
+        "known_bytes_fit": true,
+        "remaining_after_known_bytes": 59290431642,
+        "complete_runtime_requirement": false
+      }
+    },
+    "unmeasured_requirements": [
+      "CPU kernels and custom model compatibility",
+      "runtime packages, temporary downloads and filesystem overhead",
+      "loader copies, activations, attention buffers and peak resident memory",
+      "whether a reviewed loader can use original safetensors without duplicates",
+      "native latency and semantic parity"
+    ],
+    "native_feasibility": "deferred_pending_separate_loader_and_runtime_review",
+    "native_execution_admitted": false,
+    "native_inference_attempts": 0,
+    "model_weight_downloads": 0,
+    "runtime_installs": 0,
+    "maximum_spend_usd": 0
+  },
+  "preparation_admission": {
+    "schema_version": 2,
+    "execution_condition": "nemotron_bf16_cpu_offload_v1",
+    "purpose": "synthetic_native_canary",
+    "protocol_id": "native-functional-canary-v1",
+    "protocol_sha256": "a4ef922ecf9352a38ec9058294ce1f95fb6d126bc593de91d9feedcd9819c838",
+    "fixture_sha256": "a1f186f6f809356634de8317088875724cf5554941787c7be19de18ce956f9f9",
+    "candidate_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+    "checkpoint_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+    "data_class": "synthetic",
+    "asset_manifest_sha256": "9c14a545305e7456e092f521df0f399d288940813f3d496334aa3f11b6260a23",
+    "runtime_review_sha256": "e9f114886b72e9bec4caee1399159d916e9af4840e7618dbdbccd007d25f1d5a",
+    "cpu_condition_sha256": "3ffd668761eae5ffb69ce585d83d28542b9e63e83d49ab75cd1f2af0d7092b8c",
+    "runtime_lock_sha256": "1af6b68c25efb3e4919a4bc73b01523ca9cd11a415045166de1780884fd3c9d2",
+    "licence_disposition": "synthetic_research_permitted",
+    "qualification_status": "unqualified",
+    "paid_fallback": false,
+    "runner_context": {
+      "route": "github_standard_public",
+      "repository": "edithatogo/models_lang",
+      "repository_visibility": "public",
+      "runner_label": "ubuntu-24.04",
+      "runner_environment": "github-hosted",
+      "run_url": "https://github.com/edithatogo/models_lang/actions/runs/50566021716",
+      "maximum_spend_usd": 0,
+      "scope": "reviewed_synthetic_cpu_canary",
+      "trigger": "same_repo_ready_for_review",
+      "run_attempt": 1,
+      "reviewed_source_sha": "2a888dd378d02831dd3c0be27b7a35f9ddfef245",
+      "experiment_id": "nemotron-cpu-50566021716",
+      "inference_executed_at_context_validation": false
+    },
+    "run_attempt": 1,
+    "trigger": "same_repo_ready_for_review",
+    "proofs": {
+      "native_tiny": {
+        "evidence_kind": "software_cpu_offload_smoke",
+        "status": "passed",
+        "receipt_sha256": "515deacb2a5b995e4f50773a43e69a18f0bdc9410ff107dd80effcdc1cd71984",
+        "source_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e"
+      },
+      "resources": {
+        "evidence_kind": "public_cpu_resource_preflight",
+        "status": "passed",
+        "receipt_sha256": "8d0a0d365b2eee4fbe8c2046f96848db606781be3252198569667eef0d386045",
+        "source_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+        "meaning": "derived inventory/headroom gate, not model feasibility"
+      },
+      "sharded_loader": {
+        "evidence_kind": "software_cpu_sharded_loader_smoke",
+        "status": "passed",
+        "receipt_sha256": "b9de1eb989a06cc0ec6b18a6bdfa2a6770fdb851aec67c2e4e814ccb0ee00962",
+        "source_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e"
+      }
+    },
+    "hardware": {
+      "cuda_available": false,
+      "gpu_memory_bytes": 0,
+      "architecture": "x86_64",
+      "effective_available_memory_bytes": 14929203200,
+      "disk_free_bytes": 76288901120
+    },
+    "memory_budget": {
+      "resident_limit_bytes": 6442450944,
+      "runtime_reserve_bytes": 2147483648,
+      "static_cpu_tensor_bytes": 2147491840,
+      "largest_disk_block_bytes": 436224000,
+      "largest_shard_bytes": 4999819336,
+      "loader_resident_limit_bytes": 9294794824
+    },
+    "runtime_ready": true,
+    "verified_loaded_identity": {
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "checkpoint_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+      "identity_kind": "verified_loaded_assets",
+      "publisher_model_echo_verified": false,
+      "asset_manifest_sha256": "9c14a545305e7456e092f521df0f399d288940813f3d496334aa3f11b6260a23",
+      "runtime_lock_sha256": "1af6b68c25efb3e4919a4bc73b01523ca9cd11a415045166de1780884fd3c9d2",
+      "tensor_count": 309,
+      "tensor_bytes": 16979107840,
+      "tensor_inventory_sha256": "edd954211eb4880e9d8b261fc182957909b34a47691e3a7e5fb31f22737636d3",
+      "device_map": {
+        "model.embed_tokens": "cpu",
+        "model.norm": "cpu",
+        "model.rotary_emb": "cpu",
+        "lm_head": "cpu",
+        "model.layers.0": "disk",
+        "model.layers.1": "disk",
+        "model.layers.2": "disk",
+        "model.layers.3": "disk",
+        "model.layers.4": "disk",
+        "model.layers.5": "disk",
+        "model.layers.6": "disk",
+        "model.layers.7": "disk",
+        "model.layers.8": "disk",
+        "model.layers.9": "disk",
+        "model.layers.10": "disk",
+        "model.layers.11": "disk",
+        "model.layers.12": "disk",
+        "model.layers.13": "disk",
+        "model.layers.14": "disk",
+        "model.layers.15": "disk",
+        "model.layers.16": "disk",
+        "model.layers.17": "disk",
+        "model.layers.18": "disk",
+        "model.layers.19": "disk",
+        "model.layers.20": "disk",
+        "model.layers.21": "disk",
+        "model.layers.22": "disk",
+        "model.layers.23": "disk",
+        "model.layers.24": "disk",
+        "model.layers.25": "disk",
+        "model.layers.26": "disk",
+        "model.layers.27": "disk",
+        "model.layers.28": "disk",
+        "model.layers.29": "disk",
+        "model.layers.30": "disk",
+        "model.layers.31": "disk",
+        "model.layers.32": "disk",
+        "model.layers.33": "disk"
+      },
+      "device_map_sha256": "96e3671a54a0d896d4a3642a2a496e81c6903461ab0c5f2e58f6e934b098be25",
+      "verified_tensor_payloads_sha256": "08e2d458afc2818d8d10e5684c4c3cea57bb435ee9a29fe9e28c8abf75b9d2db",
+      "complete_key_shape_dtype_validation": true,
+      "all_trained_tensors_bf16": true,
+      "cpu_parameters_materialized": true,
+      "only_planned_disk_parameters_meta": true,
+      "embedding_device": "cpu",
+      "head_device": "cpu",
+      "native_rotary_buffers": {
+        "inv_freq": {
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "shape": [
+            64
+          ],
+          "sha256": "619f50d855510a212b38cc1642e7afbde37a587a3a5b0e73a13db49f34427b18"
+        },
+        "original_inv_freq": {
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "shape": [
+            64
+          ],
+          "sha256": "619f50d855510a212b38cc1642e7afbde37a587a3a5b0e73a13db49f34427b18"
+        },
+        "attention_scaling": 1.0
+      },
+      "memory_budget": {
+        "resident_limit_bytes": 6442450944,
+        "runtime_reserve_bytes": 2147483648,
+        "static_cpu_tensor_bytes": 2147491840,
+        "largest_disk_block_bytes": 436224000,
+        "largest_shard_bytes": 4999819336,
+        "loader_resident_limit_bytes": 9294794824
+      }
+    }
+  },
+  "trained_assets": [
+    {
+      "path": "model-00001-of-00004.safetensors",
+      "bytes": 4999723728,
+      "sha256": "ac1ec6b8189f867d27614747c03dbcc537b47fe6b0c0d7377e0e37b0e96d1cb7"
+    },
+    {
+      "path": "model-00002-of-00004.safetensors",
+      "bytes": 4999819336,
+      "sha256": "165a2e1be3da6ce8e32feb0e30506bbb605f59eabb3d003e1910d5d94ac9137b"
+    },
+    {
+      "path": "model-00003-of-00004.safetensors",
+      "bytes": 4915916168,
+      "sha256": "d79962cd5fb59efe2e18ff2b024877c270950877785af9edf55463a6506b9248"
+    },
+    {
+      "path": "model-00004-of-00004.safetensors",
+      "bytes": 2063684560,
+      "sha256": "48624310c2c413eff054fda2bd1cdb0dc27ce65b820d31c1c554879332499c55"
+    }
+  ],
+  "fresh_resources_before_load": {
+    "schema_version": 1,
+    "evidence_kind": "public_cpu_resource_preflight",
+    "observed_at_utc": "2026-12-20T01:41:09.273801+00:00",
+    "checkout_sha": "ef508b390f4eb82b52803a5477d6b53014c78b15",
+    "run_attempt": "1",
+    "probe_sha256": "a1e8bfd5c82f695613ec3ad7aec7ab91b946d55ee99acb1157983d2bd790e8b0",
+    "runner_context": {
+      "route": "github_standard_public",
+      "repository": "edithatogo/models_lang",
+      "repository_visibility": "public",
+      "runner_label": "ubuntu-24.04",
+      "runner_environment": "github-hosted",
+      "run_url": "https://github.com/edithatogo/models_lang/actions/runs/50566021716",
+      "maximum_spend_usd": 0,
+      "inference_executed": false,
+      "scope": "cpu_resource_inventory_only"
+    },
+    "model_inventory": {
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+      "inventory_path": "conductor/tracks/local-model-qualification_20261108/evidence/pinned-native-canaries-20261216/nemotron/candidate.json",
+      "inventory_sha256": "c2cf1f40ce460c639d096e7ae47a443380287004ef91249b95dd9d05c47109fa",
+      "selected_asset_count": 17,
+      "selected_asset_bytes": 16996500214,
+      "weight_shard_count": 4,
+      "weight_bytes": 16979143792,
+      "checkpoint_bytes_downloaded_or_verified_by_this_probe": false
+    },
+    "cpu": {
+      "architecture": "x86_64",
+      "logical_count": 4,
+      "affinity_count": 4,
+      "first_logical_cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "first_logical_cpu_vendor": "GenuineIntel",
+      "first_logical_cpu_flags": [
+        "3dnowprefetch",
+        "abm",
+        "adx",
+        "aes",
+        "amx_bf16",
+        "amx_int8",
+        "amx_tile",
+        "aperfmperf",
+        "apic",
+        "arat",
+        "arch_capabilities",
+        "arch_perfmon",
+        "avx",
+        "avx2",
+        "avx512_bf16",
+        "avx512_bitalg",
+        "avx512_fp16",
+        "avx512_vbmi2",
+        "avx512_vnni",
+        "avx512_vpopcntdq",
+        "avx512bw",
+        "avx512cd",
+        "avx512dq",
+        "avx512f",
+        "avx512ifma",
+        "avx512vbmi",
+        "avx512vl",
+        "avx_vnni",
+        "bmi1",
+        "bmi2",
+        "bus_lock_detect",
+        "cldemote",
+        "clflush",
+        "clflushopt",
+        "clwb",
+        "cmov",
+        "constant_tsc",
+        "cpuid",
+        "cpuid_fault",
+        "cx16",
+        "cx8",
+        "de",
+        "ept",
+        "ept_ad",
+        "erms",
+        "f16c",
+        "flexpriority",
+        "flush_l1d",
+        "fma",
+        "fpu",
+        "fsgsbase",
+        "fxsr",
+        "gfni",
+        "ht",
+        "hypervisor",
+        "ibpb",
+        "ibrs",
+        "ibrs_enhanced",
+        "ida",
+        "invpcid",
+        "lahf_lm",
+        "lm",
+        "mca",
+        "mce",
+        "md_clear",
+        "mmx",
+        "monitor",
+        "movbe",
+        "movdir64b",
+        "movdiri",
+        "msr",
+        "mtrr",
+        "nonstop_tsc",
+        "nopl",
+        "nx",
+        "ospke",
+        "pae",
+        "pat",
+        "pcid",
+        "pclmulqdq",
+        "pdcm",
+        "pdpe1gb",
+        "pge",
+        "pku",
+        "pni",
+        "popcnt",
+        "pse",
+        "pse36",
+        "rdpid",
+        "rdrand",
+        "rdseed",
+        "rdtscp",
+        "rep_good",
+        "sep",
+        "serialize",
+        "sha_ni",
+        "smap",
+        "smep",
+        "ss",
+        "ssbd",
+        "sse",
+        "sse2",
+        "sse4_1",
+        "sse4_2",
+        "ssse3",
+        "stibp",
+        "syscall",
+        "tme",
+        "tpr_shadow",
+        "tsc",
+        "tsc_adjust",
+        "tsc_deadline_timer",
+        "tsc_known_freq",
+        "umip",
+        "vaes",
+        "vme",
+        "vmx",
+        "vnmi",
+        "vpclmulqdq",
+        "vpid",
+        "waitpkg",
+        "wbnoinvd",
+        "x2apic",
+        "xgetbv1",
+        "xsave",
+        "xsavec",
+        "xsaveopt",
+        "xsaves",
+        "xtopology"
+      ]
+    },
+    "memory": {
+      "host_bytes": {
+        "MemTotal": 16464269312,
+        "MemAvailable": 14929203200,
+        "SwapTotal": 3221221376,
+        "SwapFree": 3221196800
+      },
+      "cgroup": {
+        "version": 2,
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/system.slice/hosted-compute-agent.service",
+            "limit_raw": "max\n",
+            "current_raw": "14994788352\n",
+            "limit_status": "present",
+            "current_status": "present",
+            "limit_bytes": null,
+            "current_bytes": 14994788352,
+            "hierarchy_root": false,
+            "unbounded": true,
+            "known": true
+          },
+          {
+            "path": "/sys/fs/cgroup/system.slice",
+            "limit_raw": "max\n",
+            "current_raw": "15489347584\n",
+            "limit_status": "present",
+            "current_status": "present",
+            "limit_bytes": null,
+            "current_bytes": 15489347584,
+            "hierarchy_root": false,
+            "unbounded": true,
+            "known": true
+          },
+          {
+            "path": "/sys/fs/cgroup",
+            "limit_raw": null,
+            "current_raw": null,
+            "limit_status": "absent",
+            "current_status": "absent",
+            "limit_bytes": null,
+            "current_bytes": null,
+            "hierarchy_root": true,
+            "unbounded": true,
+            "known": true
+          }
+        ],
+        "accounting_complete": true,
+        "hierarchy_root": {
+          "verified": true,
+          "namespace": "cgroup:[4026531835]",
+          "initial_namespace_verified": true,
+          "mountinfo_readable": true,
+          "matching_mount_count": 1,
+          "mount_root": "/",
+          "filesystem": "cgroup2",
+          "nested_mounts": [],
+          "controllers_raw": "cpuset cpu io memory hugetlb pids rdma misc dmem\n",
+          "controllers_readable": true,
+          "memory_controller_available": true
+        }
+      },
+      "effective_available_bytes": 14929203200,
+      "swap_counted_as_available_ram": false
+    },
+    "disk": {
+      "runner_temp": {
+        "path": "/home/runner/work/_temp",
+        "known": true,
+        "total_bytes": 154894188544,
+        "used_bytes": 78588510208,
+        "free_bytes": 76288901120
+      },
+      "checkout": {
+        "path": "/home/runner/work/models_lang/models_lang",
+        "known": true,
+        "total_bytes": 154894188544,
+        "used_bytes": 78588510208,
+        "free_bytes": 76288901120
+      }
+    },
+    "capacity_comparisons": {
+      "resident_weight_bytes_only": {
+        "known_bytes": 16979143792,
+        "available_bytes": 14929203200,
+        "known_bytes_fit": false,
+        "remaining_after_known_bytes": -2049940592,
+        "complete_runtime_requirement": false
+      },
+      "original_selected_assets_once": {
+        "known_bytes": 16996500214,
+        "available_bytes": 76288901120,
+        "known_bytes_fit": true,
+        "remaining_after_known_bytes": 59292400906,
+        "complete_runtime_requirement": false
+      },
+      "selected_assets_plus_duplicate_weight_offload": {
+        "known_bytes": 33975644006,
+        "available_bytes": 76288901120,
+        "known_bytes_fit": true,
+        "remaining_after_known_bytes": 42313257114,
+        "complete_runtime_requirement": false
+      }
+    },
+    "unmeasured_requirements": [
+      "CPU kernels and custom model compatibility",
+      "runtime packages, temporary downloads and filesystem overhead",
+      "loader copies, activations, attention buffers and peak resident memory",
+      "whether a reviewed loader can use original safetensors without duplicates",
+      "native latency and semantic parity"
+    ],
+    "native_feasibility": "deferred_pending_separate_loader_and_runtime_review",
+    "native_execution_admitted": false,
+    "native_inference_attempts": 0,
+    "model_weight_downloads": 0,
+    "runtime_installs": 0,
+    "maximum_spend_usd": 0
+  },
+  "admission": {
+    "schema_version": 2,
+    "execution_condition": "nemotron_bf16_cpu_offload_v1",
+    "purpose": "synthetic_native_canary",
+    "protocol_id": "native-functional-canary-v1",
+    "protocol_sha256": "a4ef922ecf9352a38ec9058294ce1f95fb6d126bc593de91d9feedcd9819c838",
+    "fixture_sha256": "a1f186f6f809356634de8317088875724cf5554941787c7be19de18ce956f9f9",
+    "candidate_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+    "checkpoint_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+    "data_class": "synthetic",
+    "asset_manifest_sha256": "9c14a545305e7456e092f521df0f399d288940813f3d496334aa3f11b6260a23",
+    "runtime_review_sha256": "e9f114886b72e9bec4caee1399159d916e9af4840e7618dbdbccd007d25f1d5a",
+    "cpu_condition_sha256": "3ffd668761eae5ffb69ce585d83d28542b9e63e83d49ab75cd1f2af0d7092b8c",
+    "runtime_lock_sha256": "1af6b68c25efb3e4919a4bc73b01523ca9cd11a415045166de1780884fd3c9d2",
+    "licence_disposition": "synthetic_research_permitted",
+    "qualification_status": "unqualified",
+    "paid_fallback": false,
+    "runner_context": {
+      "route": "github_standard_public",
+      "repository": "edithatogo/models_lang",
+      "repository_visibility": "public",
+      "runner_label": "ubuntu-24.04",
+      "runner_environment": "github-hosted",
+      "run_url": "https://github.com/edithatogo/models_lang/actions/runs/50566021716",
+      "maximum_spend_usd": 0,
+      "scope": "reviewed_synthetic_cpu_canary",
+      "trigger": "same_repo_ready_for_review",
+      "run_attempt": 1,
+      "reviewed_source_sha": "2a888dd378d02831dd3c0be27b7a35f9ddfef245",
+      "experiment_id": "nemotron-cpu-50566021716",
+      "inference_executed_at_context_validation": false
+    },
+    "run_attempt": 1,
+    "trigger": "same_repo_ready_for_review",
+    "proofs": {
+      "native_tiny": {
+        "evidence_kind": "software_cpu_offload_smoke",
+        "status": "passed",
+        "receipt_sha256": "515deacb2a5b995e4f50773a43e69a18f0bdc9410ff107dd80effcdc1cd71984",
+        "source_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e"
+      },
+      "resources": {
+        "evidence_kind": "public_cpu_resource_preflight",
+        "status": "passed",
+        "receipt_sha256": "8d0a0d365b2eee4fbe8c2046f96848db606781be3252198569667eef0d386045",
+        "source_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+        "meaning": "derived inventory/headroom gate, not model feasibility"
+      },
+      "sharded_loader": {
+        "evidence_kind": "software_cpu_sharded_loader_smoke",
+        "status": "passed",
+        "receipt_sha256": "b9de1eb989a06cc0ec6b18a6bdfa2a6770fdb851aec67c2e4e814ccb0ee00962",
+        "source_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e"
+      }
+    },
+    "hardware": {
+      "cuda_available": false,
+      "gpu_memory_bytes": 0,
+      "architecture": "x86_64",
+      "effective_available_memory_bytes": 14929203200,
+      "disk_free_bytes": 76288901120
+    },
+    "memory_budget": {
+      "resident_limit_bytes": 6442450944,
+      "runtime_reserve_bytes": 2147483648,
+      "static_cpu_tensor_bytes": 2147491840,
+      "largest_disk_block_bytes": 436224000,
+      "largest_shard_bytes": 4999819336,
+      "loader_resident_limit_bytes": 9294794824
+    },
+    "runtime_ready": true,
+    "verified_loaded_identity": {
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "checkpoint_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+      "identity_kind": "verified_loaded_assets",
+      "publisher_model_echo_verified": false,
+      "asset_manifest_sha256": "9c14a545305e7456e092f521df0f399d288940813f3d496334aa3f11b6260a23",
+      "runtime_lock_sha256": "1af6b68c25efb3e4919a4bc73b01523ca9cd11a415045166de1780884fd3c9d2",
+      "tensor_count": 309,
+      "tensor_bytes": 16979107840,
+      "tensor_inventory_sha256": "edd954211eb4880e9d8b261fc182957909b34a47691e3a7e5fb31f22737636d3",
+      "device_map": {
+        "model.embed_tokens": "cpu",
+        "model.norm": "cpu",
+        "model.rotary_emb": "cpu",
+        "lm_head": "cpu",
+        "model.layers.0": "disk",
+        "model.layers.1": "disk",
+        "model.layers.2": "disk",
+        "model.layers.3": "disk",
+        "model.layers.4": "disk",
+        "model.layers.5": "disk",
+        "model.layers.6": "disk",
+        "model.layers.7": "disk",
+        "model.layers.8": "disk",
+        "model.layers.9": "disk",
+        "model.layers.10": "disk",
+        "model.layers.11": "disk",
+        "model.layers.12": "disk",
+        "model.layers.13": "disk",
+        "model.layers.14": "disk",
+        "model.layers.15": "disk",
+        "model.layers.16": "disk",
+        "model.layers.17": "disk",
+        "model.layers.18": "disk",
+        "model.layers.19": "disk",
+        "model.layers.20": "disk",
+        "model.layers.21": "disk",
+        "model.layers.22": "disk",
+        "model.layers.23": "disk",
+        "model.layers.24": "disk",
+        "model.layers.25": "disk",
+        "model.layers.26": "disk",
+        "model.layers.27": "disk",
+        "model.layers.28": "disk",
+        "model.layers.29": "disk",
+        "model.layers.30": "disk",
+        "model.layers.31": "disk",
+        "model.layers.32": "disk",
+        "model.layers.33": "disk"
+      },
+      "device_map_sha256": "96e3671a54a0d896d4a3642a2a496e81c6903461ab0c5f2e58f6e934b098be25",
+      "verified_tensor_payloads_sha256": "08e2d458afc2818d8d10e5684c4c3cea57bb435ee9a29fe9e28c8abf75b9d2db",
+      "complete_key_shape_dtype_validation": true,
+      "all_trained_tensors_bf16": true,
+      "cpu_parameters_materialized": true,
+      "only_planned_disk_parameters_meta": true,
+      "embedding_device": "cpu",
+      "head_device": "cpu",
+      "native_rotary_buffers": {
+        "inv_freq": {
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "shape": [
+            64
+          ],
+          "sha256": "619f50d855510a212b38cc1642e7afbde37a587a3a5b0e73a13db49f34427b18"
+        },
+        "original_inv_freq": {
+          "device": "cpu",
+          "dtype": "torch.float32",
+          "shape": [
+            64
+          ],
+          "sha256": "619f50d855510a212b38cc1642e7afbde37a587a3a5b0e73a13db49f34427b18"
+        },
+        "attention_scaling": 1.0
+      },
+      "memory_budget": {
+        "resident_limit_bytes": 6442450944,
+        "runtime_reserve_bytes": 2147483648,
+        "static_cpu_tensor_bytes": 2147491840,
+        "largest_disk_block_bytes": 436224000,
+        "largest_shard_bytes": 4999819336,
+        "loader_resident_limit_bytes": 9294794824
+      }
+    }
+  },
+  "verified_loaded_identity": {
+    "model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+    "checkpoint_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+    "identity_kind": "verified_loaded_assets",
+    "publisher_model_echo_verified": false,
+    "asset_manifest_sha256": "9c14a545305e7456e092f521df0f399d288940813f3d496334aa3f11b6260a23",
+    "runtime_lock_sha256": "1af6b68c25efb3e4919a4bc73b01523ca9cd11a415045166de1780884fd3c9d2",
+    "tensor_count": 309,
+    "tensor_bytes": 16979107840,
+    "tensor_inventory_sha256": "edd954211eb4880e9d8b261fc182957909b34a47691e3a7e5fb31f22737636d3",
+    "device_map": {
+      "model.embed_tokens": "cpu",
+      "model.norm": "cpu",
+      "model.rotary_emb": "cpu",
+      "lm_head": "cpu",
+      "model.layers.0": "disk",
+      "model.layers.1": "disk",
+      "model.layers.2": "disk",
+      "model.layers.3": "disk",
+      "model.layers.4": "disk",
+      "model.layers.5": "disk",
+      "model.layers.6": "disk",
+      "model.layers.7": "disk",
+      "model.layers.8": "disk",
+      "model.layers.9": "disk",
+      "model.layers.10": "disk",
+      "model.layers.11": "disk",
+      "model.layers.12": "disk",
+      "model.layers.13": "disk",
+      "model.layers.14": "disk",
+      "model.layers.15": "disk",
+      "model.layers.16": "disk",
+      "model.layers.17": "disk",
+      "model.layers.18": "disk",
+      "model.layers.19": "disk",
+      "model.layers.20": "disk",
+      "model.layers.21": "disk",
+      "model.layers.22": "disk",
+      "model.layers.23": "disk",
+      "model.layers.24": "disk",
+      "model.layers.25": "disk",
+      "model.layers.26": "disk",
+      "model.layers.27": "disk",
+      "model.layers.28": "disk",
+      "model.layers.29": "disk",
+      "model.layers.30": "disk",
+      "model.layers.31": "disk",
+      "model.layers.32": "disk",
+      "model.layers.33": "disk"
+    },
+    "device_map_sha256": "96e3671a54a0d896d4a3642a2a496e81c6903461ab0c5f2e58f6e934b098be25",
+    "verified_tensor_payloads_sha256": "08e2d458afc2818d8d10e5684c4c3cea57bb435ee9a29fe9e28c8abf75b9d2db",
+    "complete_key_shape_dtype_validation": true,
+    "all_trained_tensors_bf16": true,
+    "cpu_parameters_materialized": true,
+    "only_planned_disk_parameters_meta": true,
+    "embedding_device": "cpu",
+    "head_device": "cpu",
+    "native_rotary_buffers": {
+      "inv_freq": {
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "shape": [
+          64
+        ],
+        "sha256": "619f50d855510a212b38cc1642e7afbde37a587a3a5b0e73a13db49f34427b18"
+      },
+      "original_inv_freq": {
+        "device": "cpu",
+        "dtype": "torch.float32",
+        "shape": [
+          64
+        ],
+        "sha256": "619f50d855510a212b38cc1642e7afbde37a587a3a5b0e73a13db49f34427b18"
+      },
+      "attention_scaling": 1.0
+    },
+    "memory_budget": {
+      "resident_limit_bytes": 6442450944,
+      "runtime_reserve_bytes": 2147483648,
+      "static_cpu_tensor_bytes": 2147491840,
+      "largest_disk_block_bytes": 436224000,
+      "largest_shard_bytes": 4999819336,
+      "loader_resident_limit_bytes": 9294794824
+    }
+  },
+  "offload_block_entries": {
+    "0": 10,
+    "1": 10,
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10,
+    "6": 10,
+    "7": 10,
+    "8": 10,
+    "9": 10,
+    "10": 10,
+    "11": 10,
+    "12": 10,
+    "13": 10,
+    "14": 10,
+    "15": 10,
+    "16": 10,
+    "17": 10,
+    "18": 10,
+    "19": 10,
+    "20": 10,
+    "21": 10,
+    "22": 10,
+    "23": 10,
+    "24": 10,
+    "25": 10,
+    "26": 10,
+    "27": 10,
+    "28": 10,
+    "29": 10,
+    "30": 10,
+    "31": 10,
+    "32": 10,
+    "33": 10
+  },
+  "offload_block_exits": {
+    "0": 10,
+    "1": 10,
+    "2": 10,
+    "3": 10,
+    "4": 10,
+    "5": 10,
+    "6": 10,
+    "7": 10,
+    "8": 10,
+    "9": 10,
+    "10": 10,
+    "11": 10,
+    "12": 10,
+    "13": 10,
+    "14": 10,
+    "15": 10,
+    "16": 10,
+    "17": 10,
+    "18": 10,
+    "19": 10,
+    "20": 10,
+    "21": 10,
+    "22": 10,
+    "23": 10,
+    "24": 10,
+    "25": 10,
+    "26": 10,
+    "27": 10,
+    "28": 10,
+    "29": 10,
+    "30": 10,
+    "31": 10,
+    "32": 10,
+    "33": 10
+  },
+  "native_started_monotonic": 1048.418108579,
+  "shared_recorder_outcome": {
+    "attempted_requests": 4,
+    "valid_responses": 3,
+    "inference_executed_semantics": "legacy flag means at least one structurally valid response"
+  }
+}
