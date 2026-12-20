@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "software_cpu_sharded_loader_smoke",
+  "status": "incomplete",
+  "source_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+  "condition_id": "nemotron-tiny-sharded-native-fp32-rope-v1",
+  "qualification_status": "unqualified",
+  "accuracy_evaluated": false,
+  "model_id": "software-only/nemotron-tiny-random-bf16-cpu-v1",
+  "identity_kind": "synthetic_seeded_random_weights",
+  "trained_checkpoint_weights_loaded": false,
+  "full_checkpoint_inference_attempts": 0,
+  "software_request_attempts": 4,
+  "software_forward_attempts": 12,
+  "software_forward_successes": 12,
+  "inference_executed": true,
+  "weights_sha256": "67c59cd73fe3694d7648cc87b57b0ef4e2e1dc600be8282ef0a04e214c29bbe9",
+  "fixture_sha256": "a1f186f6f809356634de8317088875724cf5554941787c7be19de18ce956f9f9",
+  "protocol_sha256": "a4ef922ecf9352a38ec9058294ce1f95fb6d126bc593de91d9feedcd9819c838",
+  "records": [
+    {
+      "phase": "resident",
+      "case_id": "duplicate-invoice:original_order",
+      "source_request_sha256": "41208880d239d2f30c5ad3e05468a98f23f00544989519e22dd557ad1a23467b",
+      "request_sha256": "0b983cc5be3f0121e02eebaa76b6bacf80dbc71a734833f941b47903aa97dbea",
+      "request": {
+        "model": "software-only/nemotron-tiny-random-bf16-cpu-v1",
+        "state": "Synthetic ticket: I received a duplicate invoice. Service is working, no service interruption or data loss. Please correct the invoice. This is not urgent.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Route this support ticket using only the supplied information.",
+            "criteria": {
+              "billing": "Invoice, payment or account charge",
+              "technical": "Service fault or product outage",
+              "abstain": "Insufficient information to choose a queue"
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+          },
+          "impact": {
+            "type": "score",
+            "instructions": "Rate the operational impact described by the ticket.",
+            "criteria": [
+              "No service interruption",
+              "Partial service interruption",
+              "Complete service interruption"
+            ]
+          }
+        },
+        "read_kwargs": {
+          "decision_attention_layout": "state_sees_own_question"
+        }
+      },
+      "status": "response",
+      "raw_response": {
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "billing",
+            "confidence": 0.07884556055068971,
+            "probabilities": {
+              "billing": 0.38589704036712646,
+              "technical": 0.3369142413139343,
+              "abstain": 0.27718883752822876
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "noul": 0.47025004029273987
+          },
+          "impact": {
+            "type": "score",
+            "score": 0.902561753988266,
+            "legend": {
+              "0": "No service interruption",
+              "1": "Partial service interruption",
+              "2": "Complete service interruption"
+            },
+            "confidence": 0.0,
+            "probabilities": {
+              "0": 0.38129347562789917,
+              "1": 0.33485129475593567,
+              "2": 0.28385522961616516
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 526,
+          "output_tokens": 0
+        }
+      },
+      "raw_response_repr": "{'answers': {'route': {'type': 'choice', 'choice': 'billing', 'confidence': 0.07884556055068971, 'probabilities': {'billing': 0.38589704036712646, 'technical': 0.3369142413139343, 'abstain': 0.27718883752822876}}, 'urgent': {'type': 'noul', 'noul': 0.47025004029273987}, 'impact': {'type': 'score', 'score': 0.902561753988266, 'legend': {'0': 'No service interruption', '1': 'Partial service interruption', '2': 'Complete service interruption'}, 'confidence': 0.0, 'probabilities': {'0': 0.38129347562789917, '1': 0.33485129475593567, '2': 0.28385522961616516}}}, 'usage': {'input_tokens': 526, 'output_tokens': 0}}"
+    },
+    {
+      "phase": "resident",
+      "case_id": "duplicate-invoice:reversed_choice_order",
+      "source_request_sha256": "ca5ab552bb8029934dce69edcbb5e17c457867e12d61bfc70ec06766baaa72b1",
+      "request_sha256": "d0648abc2277874d38fc7aafe7a8326d56a71e340a3766b3dd0f809cc018fd50",
+      "request": {
+        "model": "software-only/nemotron-tiny-random-bf16-cpu-v1",
+        "state": "Synthetic ticket: I received a duplicate invoice. Service is working, no service interruption or data loss. Please correct the invoice. This is not urgent.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Route this support ticket using only the supplied information.",
+            "criteria": {
+              "abstain": "Insufficient information to choose a queue",
+              "technical": "Service fault or product outage",
+              "billing": "Invoice, payment or account charge"
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+          },
+          "impact": {
+            "type": "score",
+            "instructions": "Rate the operational impact described by the ticket.",
+            "criteria": [
+              "No service interruption",
+              "Partial service interruption",
+              "Complete service interruption"
+            ]
+          }
+        },
+        "read_kwargs": {
+          "decision_attention_layout": "state_sees_own_question"
+        }
+      },
+      "status": "response",
+      "raw_response": {
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "abstain",
+            "confidence": 0.07840044796466829,
+            "probabilities": {
+              "abstain": 0.3856002986431122,
+              "technical": 0.3369840681552887,
+              "billing": 0.27741557359695435
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "noul": 0.47025004029273987
+          },
+          "impact": {
+            "type": "score",
+            "score": 0.902561753988266,
+            "legend": {
+              "0": "No service interruption",
+              "1": "Partial service interruption",
+              "2": "Complete service interruption"
+            },
+            "confidence": 0.0,
+            "probabilities": {
+              "0": 0.38129347562789917,
+              "1": 0.33485129475593567,
+              "2": 0.28385522961616516
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 526,
+          "output_tokens": 0
+        }
+      },
+      "raw_response_repr": "{'answers': {'route': {'type': 'choice', 'choice': 'abstain', 'confidence': 0.07840044796466829, 'probabilities': {'abstain': 0.3856002986431122, 'technical': 0.3369840681552887, 'billing': 0.27741557359695435}}, 'urgent': {'type': 'noul', 'noul': 0.47025004029273987}, 'impact': {'type': 'score', 'score': 0.902561753988266, 'legend': {'0': 'No service interruption', '1': 'Partial service interruption', '2': 'Complete service interruption'}, 'confidence': 0.0, 'probabilities': {'0': 0.38129347562789917, '1': 0.33485129475593567, '2': 0.28385522961616516}}}, 'usage': {'input_tokens': 526, 'output_tokens': 0}}"
+    },
+    {
+      "phase": "resident",
+      "case_id": "service-outage:original_order",
+      "source_request_sha256": "500df653afb59cd28ab792ae0cd26457b01b582ebc470c4914e49e293e9ceb07",
+      "request_sha256": "1c3e213dba203b6813a51ff86f1c79ea33660544229fdd00c8e2f8b74fefcac6",
+      "request": {
+        "model": "software-only/nemotron-tiny-random-bf16-cpu-v1",
+        "state": "Synthetic ticket: The product is completely unavailable to all users. We cannot perform any work. This is an urgent service outage, unrelated to billing.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Route this support ticket using only the supplied information.",
+            "criteria": {
+              "billing": "Invoice, payment or account charge",
+              "technical": "Service fault or product outage",
+              "abstain": "Insufficient information to choose a queue"
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+          },
+          "impact": {
+            "type": "score",
+            "instructions": "Rate the operational impact described by the ticket.",
+            "criteria": [
+              "No service interruption",
+              "Partial service interruption",
+              "Complete service interruption"
+            ]
+          }
+        },
+        "read_kwargs": {
+          "decision_attention_layout": "state_sees_own_question"
+        }
+      },
+      "status": "response",
+      "raw_response": {
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "billing",
+            "confidence": 0.08046002686023714,
+            "probabilities": {
+              "billing": 0.3869733512401581,
+              "technical": 0.3365367650985718,
+              "abstain": 0.27648985385894775
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "noul": 0.4687906503677368
+          },
+          "impact": {
+            "type": "score",
+            "score": 0.8988305628299713,
+            "legend": {
+              "0": "No service interruption",
+              "1": "Partial service interruption",
+              "2": "Complete service interruption"
+            },
+            "confidence": 0.0,
+            "probabilities": {
+              "0": 0.3831592798233032,
+              "1": 0.33485081791877747,
+              "2": 0.2819898724555969
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 526,
+          "output_tokens": 0
+        }
+      },
+      "raw_response_repr": "{'answers': {'route': {'type': 'choice', 'choice': 'billing', 'confidence': 0.08046002686023714, 'probabilities': {'billing': 0.3869733512401581, 'technical': 0.3365367650985718, 'abstain': 0.27648985385894775}}, 'urgent': {'type': 'noul', 'noul': 0.4687906503677368}, 'impact': {'type': 'score', 'score': 0.8988305628299713, 'legend': {'0': 'No service interruption', '1': 'Partial service interruption', '2': 'Complete service interruption'}, 'confidence': 0.0, 'probabilities': {'0': 0.3831592798233032, '1': 0.33485081791877747, '2': 0.2819898724555969}}}, 'usage': {'input_tokens': 526, 'output_tokens': 0}}"
+    },
+    {
+      "phase": "resident",
+      "case_id": "service-outage:reversed_choice_order",
+      "source_request_sha256": "1a65899a3ed9badb66e2fc55a5ce11b24eddb7398f4b442c2567ad4348d93107",
+      "request_sha256": "2ffb7f5ddebb2c5ad43293860055190b6c47c8e288bffd3d4d360b6080efe53d",
+      "request": {
+        "model": "software-only/nemotron-tiny-random-bf16-cpu-v1",
+        "state": "Synthetic ticket: The product is completely unavailable to all users. We cannot perform any work. This is an urgent service outage, unrelated to billing.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Route this support ticket using only the supplied information.",
+            "criteria": {
+              "abstain": "Insufficient information to choose a queue",
+              "technical": "Service fault or product outage",
+              "billing": "Invoice, payment or account charge"
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+          },
+          "impact": {
+            "type": "score",
+            "instructions": "Rate the operational impact described by the ticket.",
+            "criteria": [
+              "No service interruption",
+              "Partial service interruption",
+              "Complete service interruption"
+            ]
+          }
+        },
+        "read_kwargs": {
+          "decision_attention_layout": "state_sees_own_question"
+        }
+      },
+      "status": "response",
+      "raw_response": {
+        "answers": {
+          "route": {
+            "type": "choice",
+            "choice": "abstain",
+            "confidence": 0.08083209395408632,
+            "probabilities": {
+              "abstain": 0.38722139596939087,
+              "technical": 0.3367525041103363,
+              "billing": 0.2760261595249176
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "noul": 0.4687906503677368
+          },
+          "impact": {
+            "type": "score",
+            "score": 0.8988305628299713,
+            "legend": {
+              "0": "No service interruption",
+              "1": "Partial service interruption",
+              "2": "Complete service interruption"
+            },
+            "confidence": 0.0,
+            "probabilities": {
+              "0": 0.3831592798233032,
+              "1": 0.33485081791877747,
+              "2": 0.2819898724555969
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 526,
+          "output_tokens": 0
+        }
+      },
+      "raw_response_repr": "{'answers': {'route': {'type': 'choice', 'choice': 'abstain', 'confidence': 0.08083209395408632, 'probabilities': {'abstain': 0.38722139596939087, 'technical': 0.3367525041103363, 'billing': 0.2760261595249176}}, 'urgent': {'type': 'noul', 'noul': 0.4687906503677368}, 'impact': {'type': 'score', 'score': 0.8988305628299713, 'legend': {'0': 'No service interruption', '1': 'Partial service interruption', '2': 'Complete service interruption'}, 'confidence': 0.0, 'probabilities': {'0': 0.3831592798233032, '1': 0.33485081791877747, '2': 0.2819898724555969}}}, 'usage': {'input_tokens': 526, 'output_tokens': 0}}"
+    },
+    {
+      "phase": "meta_sharded_disk_load",
+      "case_id": "duplicate-invoice:original_order",
+      "source_request_sha256": "41208880d239d2f30c5ad3e05468a98f23f00544989519e22dd557ad1a23467b",
+      "request_sha256": "0b983cc5be3f0121e02eebaa76b6bacf80dbc71a734833f941b47903aa97dbea",
+      "request": {
+        "model": "software-only/nemotron-tiny-random-bf16-cpu-v1",
+        "state": "Synthetic ticket: I received a duplicate invoice. Service is working, no service interruption or data loss. Please correct the invoice. This is not urgent.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Route this support ticket using only the supplied information.",
+            "criteria": {
+              "billing": "Invoice, payment or account charge",
+              "technical": "Service fault or product outage",
+              "abstain": "Insufficient information to choose a queue"
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+          },
+          "impact": {
+            "type": "score",
+            "instructions": "Rate the operational impact described by the ticket.",
+            "criteria": [
+              "No service interruption",
+              "Partial service interruption",
+              "Complete service interruption"
+            ]
+          }
+        },
+        "read_kwargs": {
+          "decision_attention_layout": "state_sees_own_question"
+        }
+      },
+      "status": "not_attempted",
+      "raw_response": null
+    },
+    {
+      "phase": "meta_sharded_disk_load",
+      "case_id": "duplicate-invoice:reversed_choice_order",
+      "source_request_sha256": "ca5ab552bb8029934dce69edcbb5e17c457867e12d61bfc70ec06766baaa72b1",
+      "request_sha256": "d0648abc2277874d38fc7aafe7a8326d56a71e340a3766b3dd0f809cc018fd50",
+      "request": {
+        "model": "software-only/nemotron-tiny-random-bf16-cpu-v1",
+        "state": "Synthetic ticket: I received a duplicate invoice. Service is working, no service interruption or data loss. Please correct the invoice. This is not urgent.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Route this support ticket using only the supplied information.",
+            "criteria": {
+              "abstain": "Insufficient information to choose a queue",
+              "technical": "Service fault or product outage",
+              "billing": "Invoice, payment or account charge"
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+          },
+          "impact": {
+            "type": "score",
+            "instructions": "Rate the operational impact described by the ticket.",
+            "criteria": [
+              "No service interruption",
+              "Partial service interruption",
+              "Complete service interruption"
+            ]
+          }
+        },
+        "read_kwargs": {
+          "decision_attention_layout": "state_sees_own_question"
+        }
+      },
+      "status": "not_attempted",
+      "raw_response": null
+    },
+    {
+      "phase": "meta_sharded_disk_load",
+      "case_id": "service-outage:original_order",
+      "source_request_sha256": "500df653afb59cd28ab792ae0cd26457b01b582ebc470c4914e49e293e9ceb07",
+      "request_sha256": "1c3e213dba203b6813a51ff86f1c79ea33660544229fdd00c8e2f8b74fefcac6",
+      "request": {
+        "model": "software-only/nemotron-tiny-random-bf16-cpu-v1",
+        "state": "Synthetic ticket: The product is completely unavailable to all users. We cannot perform any work. This is an urgent service outage, unrelated to billing.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Route this support ticket using only the supplied information.",
+            "criteria": {
+              "billing": "Invoice, payment or account charge",
+              "technical": "Service fault or product outage",
+              "abstain": "Insufficient information to choose a queue"
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+          },
+          "impact": {
+            "type": "score",
+            "instructions": "Rate the operational impact described by the ticket.",
+            "criteria": [
+              "No service interruption",
+              "Partial service interruption",
+              "Complete service interruption"
+            ]
+          }
+        },
+        "read_kwargs": {
+          "decision_attention_layout": "state_sees_own_question"
+        }
+      },
+      "status": "not_attempted",
+      "raw_response": null
+    },
+    {
+      "phase": "meta_sharded_disk_load",
+      "case_id": "service-outage:reversed_choice_order",
+      "source_request_sha256": "1a65899a3ed9badb66e2fc55a5ce11b24eddb7398f4b442c2567ad4348d93107",
+      "request_sha256": "2ffb7f5ddebb2c5ad43293860055190b6c47c8e288bffd3d4d360b6080efe53d",
+      "request": {
+        "model": "software-only/nemotron-tiny-random-bf16-cpu-v1",
+        "state": "Synthetic ticket: The product is completely unavailable to all users. We cannot perform any work. This is an urgent service outage, unrelated to billing.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Route this support ticket using only the supplied information.",
+            "criteria": {
+              "abstain": "Insufficient information to choose a queue",
+              "technical": "Service fault or product outage",
+              "billing": "Invoice, payment or account charge"
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+          },
+          "impact": {
+            "type": "score",
+            "instructions": "Rate the operational impact described by the ticket.",
+            "criteria": [
+              "No service interruption",
+              "Partial service interruption",
+              "Complete service interruption"
+            ]
+          }
+        },
+        "read_kwargs": {
+          "decision_attention_layout": "state_sees_own_question"
+        }
+      },
+      "status": "not_attempted",
+      "raw_response": null
+    }
+  ]
+}

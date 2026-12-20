@@ -250,3 +250,21 @@ tiny proof is not evidence of full-model feasibility or decision accuracy.
 C4 native outcome, independent task comparisons and consumer qualification
 remain open until their own evidence is recorded. All legacy consumer pins,
 historical results and US$0/free-public restrictions remain in place.
+
+#### First bounded CPU experiment and serialization correction
+
+[Run 50565325850](https://github.com/edithatogo/models_lang/actions/runs/50565325850)
+at source `da3d111e902042330c4a5a77a70222a52847751e` stopped in the random
+sharded-loader proof. Four resident responses and twelve software forwards
+completed, but constructing the verified tensor-payload receipt passed a list
+to a mapping-only digest function. Trained asset acquisition, loading and all
+four native requests remained unattempted. The supervisor recorded an
+application exception, with no memory or deadline stop.
+
+The [failed experiment's five durable receipts and manifest](evidence/nemotron-cpu-50565325850/README.md)
+are preserved with their original byte hashes. The repair wraps the ordered
+payload records in a mapping, retaining every tensor name, hash and device.
+A focused regression exercises the actual verified-load receipt path with
+synthetic tensor bytes and runtime stubs. Fresh source review and hosted checks
+precede any new explicitly triggered experiment; neither the failed run nor
+its incomplete software proof is promoted or overwritten.

@@ -2,8 +2,12 @@
 import copy
 import hashlib
 import io
+import json
 from pathlib import Path
+import struct
+import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
@@ -347,6 +351,131 @@ class NemotronCPUCanaryGuardTests(unittest.TestCase):
                     canary.stream_assets([self.asset(name, b"x")],
                                          self.root / str(index), Mock())
             opener.open.assert_not_called()
+
+    def test_loaded_receipt_binds_ordered_cpu_and_disk_payloads_without_mutation(self):
+        class Device(str):
+            @property
+            def type(self):
+                return str(self)
+
+        class Tensor:
+            def __init__(self, raw, device):
+                self.raw = raw
+                self.device = Device(device)
+                self.dtype = "bfloat16"
+                self.shape = (len(raw) // 2,)
+
+            def numel(self):
+                return len(self.raw) // 2
+
+            def detach(self):
+                return self
+
+            def reshape(self, _shape):
+                return self
+
+            def __getitem__(self, span):
+                return Tensor(self.raw[2 * span.start:2 * span.stop], self.device)
+
+            def contiguous(self):
+                return self
+
+            def view(self, dtype):
+                if dtype != "uint8":
+                    raise AssertionError("the payload must be inspected as bytes")
+                return SimpleNamespace(numpy=lambda: memoryview(self.raw))
+
+        disk_name = "model.layers.0.self_attn.q_proj.weight"
+        parameters = {
+            "lm_head.weight": Tensor(bytes.fromhex("a03fc03f"), "cpu"),
+            disk_name: Tensor(bytes.fromhex("00402040"), "meta"),
+            "model.embed_tokens.weight": Tensor(bytes.fromhex("003f803f"), "cpu"),
+        }
+        parameter_order = list(parameters)
+        original_payloads = {name: value.raw for name, value in parameters.items()}
+        checkpoint, offload, source = (self.root / name for name in
+                                       ("checkpoint", "offload", "source"))
+        for path in (checkpoint, offload, source):
+            path.mkdir()
+        shard_name = "model-00001-of-00001.safetensors"
+
+        def write_fixture():
+            header, payload = {}, b""
+            for name, value in parameters.items():
+                header[name] = {"dtype": "BF16", "shape": list(value.shape),
+                                "data_offsets": [len(payload), len(payload) + len(value.raw)]}
+                payload += value.raw
+            encoded = json.dumps(header).encode()
+            (checkpoint / shard_name).write_bytes(struct.pack("<Q", len(encoded)) + encoded + payload)
+            (checkpoint / "model.safetensors.index.json").write_text(json.dumps({
+                "metadata": {"total_size": len(payload)},
+                "weight_map": dict.fromkeys(parameters, shard_name)}))
+            (offload / (disk_name + ".dat")).write_bytes(parameters[disk_name].raw)
+            (offload / "index.json").write_text(json.dumps({disk_name: {"dtype": "bfloat16"}}))
+
+        decision = type("SyntheticDecisionConfig", (), {
+            "decision_attention_layout": "state_sees_own_question"})()
+        type(decision).from_pretrained = Mock(return_value=decision)
+        block = type("Ministral3DecoderLayer", (), {})()
+        block._hf_hook = SimpleNamespace(offload=True, place_submodules=True)
+        config = SimpleNamespace(num_hidden_layers=1, _attn_implementation="sdpa")
+        model = SimpleNamespace(
+            config=config, model=SimpleNamespace(config=config, layers=[block]),
+            decision_config=decision, state_dict=lambda: parameters.copy(),
+            named_parameters=lambda: ((name, parameters[name]) for name in parameter_order),
+            get_input_embeddings=lambda: SimpleNamespace(weight=parameters["model.embed_tokens.weight"]),
+            lm_head=SimpleNamespace(weight=parameters["lm_head.weight"]))
+        model.eval = Mock(return_value=model)
+        tokenizer = object()
+        dispatch = Mock(return_value=model)
+        modules = {
+            "torch": SimpleNamespace(bfloat16="bfloat16", uint8="uint8"),
+            "accelerate": SimpleNamespace(load_checkpoint_and_dispatch=dispatch),
+            "transformers": SimpleNamespace(AutoTokenizer=SimpleNamespace(
+                from_pretrained=Mock(return_value=tokenizer))),
+        }
+
+        def load_receipt():
+            before_files = {path: path.read_bytes() for path in self.root.rglob("*") if path.is_file()}
+            before_parameters = {name: value.raw for name, value in parameters.items()}
+            loaded_model, loaded_tokenizer, receipt = canary.load_and_verify(
+                object(), {}, checkpoint, source, offload, [shard_name], full=False)
+            self.assertIs(loaded_model, model)
+            self.assertIs(loaded_tokenizer, tokenizer)
+            self.assertEqual({path: path.read_bytes() for path in self.root.rglob("*")
+                              if path.is_file()}, before_files)
+            self.assertEqual({name: value.raw for name, value in parameters.items()}, before_parameters)
+            return receipt
+
+        write_fixture()
+        with patch.dict(sys.modules, modules), patch.object(
+                canary, "new_meta_model", return_value=model), patch.object(
+                canary, "verify_rotary_buffers", return_value={"synthetic": "unchanged"}):
+            first = load_receipt()
+            # Fixed vector for head(cpu), block(disk), embedding(cpu), in that order.
+            self.assertEqual(first["verified_tensor_payloads_sha256"],
+                             "0e71d63fcbad8c941fbf5b85d9f0d2d001d7690069c87c5a698221ffae915fc1")
+            self.assertEqual((first["tensor_count"], first["tensor_bytes"]), (3, 12))
+            self.assertEqual(first["device_map"]["model.layers.0"], "disk")
+            self.assertEqual((first["embedding_device"], first["head_device"]), ("cpu", "cpu"))
+            self.assertEqual(load_receipt(), first)
+            parameter_order.reverse()
+            reordered = load_receipt()
+            self.assertNotEqual(reordered["verified_tensor_payloads_sha256"],
+                                first["verified_tensor_payloads_sha256"])
+            self.assertEqual(reordered["tensor_inventory_sha256"], first["tensor_inventory_sha256"])
+            self.assertEqual(reordered["device_map_sha256"], first["device_map_sha256"])
+            parameter_order.reverse()
+            for name in ("lm_head.weight", disk_name):
+                with self.subTest(changed_payload=name):
+                    parameters[name].raw = bytes.fromhex("40406040")
+                    write_fixture()
+                    changed = load_receipt()
+                    self.assertNotEqual(changed["verified_tensor_payloads_sha256"],
+                                        first["verified_tensor_payloads_sha256"])
+                    self.assertEqual(changed["tensor_inventory_sha256"], first["tensor_inventory_sha256"])
+                    self.assertEqual(changed["device_map_sha256"], first["device_map_sha256"])
+                    parameters[name].raw = original_payloads[name]
 
     def test_serving_envelope_preserves_raw_response_and_separate_loaded_identity(self):
         request, raw, identity = self.envelope_fixture()

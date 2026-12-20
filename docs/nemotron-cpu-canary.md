@@ -26,6 +26,17 @@ packages or admitting execution. The enabled switch still requires the
 explicit reviewed trigger below and fresh resource gates. A trained-model
 result is not claimed by these prerequisites.
 
+The first reviewed [run 50565325850](https://github.com/edithatogo/models_lang/actions/runs/50565325850)
+stopped during construction of the tiny sharded-loader receipt: the payload
+list was passed to a mapping-only digest helper. All twelve resident tiny
+forwards succeeded; reload-phase calls and all four trained-model requests
+remained unattempted. No trained asset download began and no resource limit
+was reached. The [complete failed experiment](../conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-50565325850/README.md)
+is preserved separately. The correction binds the ordered payload list inside
+an explicit mapping; a new reviewed source and new experiment ID are required
+before another bounded execution. The original run is never overwritten or
+rerun.
+
 The ordinary public workflow runs stdlib guards and prints an offline plan.
 The native job is excluded from opened, synchronize, reopened and push events.
 It only permits an explicit same-repository `ready_for_review` event, or a
