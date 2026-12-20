@@ -16,6 +16,7 @@ from typing import cast
 from urllib.parse import urlsplit
 
 from . import __version__
+from .cpu_admission import validate_cpu_ready
 from .contract import (
     IDENTITY_FIELDS, MAX_RESPONSE_BYTES, ContractError, as_object,
     decode_object, normalize_response, request_bytes, require,
@@ -30,6 +31,8 @@ def validate_admission(
 ) -> dict[str, object]:
     """Bind reviewed evidence declarations; this does not verify their substance."""
     result = dict(admission)
+    if type(result.get("schema_version")) is int and result["schema_version"] == 2:
+        return validate_cpu_ready(bundle, result)
     require(type(result.get("schema_version")) is int and result["schema_version"] == 1, "admission_schema")
     require(result.get("purpose") == "synthetic_native_canary", "admission_purpose")
     require(bundle.get("data_class") == "synthetic", "synthetic_only")

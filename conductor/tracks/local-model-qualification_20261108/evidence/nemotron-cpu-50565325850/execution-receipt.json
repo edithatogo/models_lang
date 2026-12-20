@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "native_cpu_execution_receipt",
+  "status": "failed",
+  "phase": "tiny_sharded_loader_proof",
+  "experiment_id": "nemotron-cpu-50565325850",
+  "runner_context": {
+    "route": "github_standard_public",
+    "repository": "edithatogo/models_lang",
+    "repository_visibility": "public",
+    "runner_label": "ubuntu-24.04",
+    "runner_environment": "github-hosted",
+    "run_url": "https://github.com/edithatogo/models_lang/actions/runs/50565325850",
+    "maximum_spend_usd": 0,
+    "scope": "reviewed_synthetic_cpu_canary",
+    "trigger": "same_repo_ready_for_review",
+    "run_attempt": 1,
+    "reviewed_source_sha": "da3d111e902042330c4a5a77a70222a52847751e",
+    "experiment_id": "nemotron-cpu-50565325850",
+    "inference_executed_at_context_validation": false
+  },
+  "condition_id": "nemotron_bf16_cpu_offload_v1",
+  "condition_sha256": "ede8959d0083f978027f465f07008e64e805ca982fc281d6ce69c3c35a409c3e",
+  "source_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+  "source_model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+  "qualification_status": "unqualified",
+  "accuracy_evaluated": false,
+  "maximum_spend_usd": 0,
+  "trained_checkpoint_weights_loaded": false,
+  "trained_asset_download_started": false,
+  "weight_loading_started": false,
+  "native_request_attempts": 0,
+  "native_forward_attempts": 0,
+  "native_forward_successes": 0,
+  "actual_native_inference_observed": false,
+  "interruption_semantics": "Active outcomes remain unknown; checkpoint counters are lower bounds until completion.",
+  "bundle": {
+    "schema_version": 1,
+    "evidence_kind": "native_decision_request_bundle",
+    "protocol_id": "native-functional-canary-v1",
+    "protocol_sha256": "a4ef922ecf9352a38ec9058294ce1f95fb6d126bc593de91d9feedcd9819c838",
+    "fixture_sha256": "a1f186f6f809356634de8317088875724cf5554941787c7be19de18ce956f9f9",
+    "candidate_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+    "checkpoint_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+    "data_class": "synthetic",
+    "requests": [
+      {
+        "case_id": "duplicate-invoice:original_order",
+        "request_sha256": "41208880d239d2f30c5ad3e05468a98f23f00544989519e22dd557ad1a23467b",
+        "request": {
+          "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+          "state": "Synthetic ticket: I received a duplicate invoice. Service is working, no service interruption or data loss. Please correct the invoice. This is not urgent.",
+          "questions": {
+            "route": {
+              "type": "choice",
+              "instructions": "Route this support ticket using only the supplied information.",
+              "criteria": {
+                "billing": "Invoice, payment or account charge",
+                "technical": "Service fault or product outage",
+                "abstain": "Insufficient information to choose a queue"
+              }
+            },
+            "urgent": {
+              "type": "noul",
+              "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+            },
+            "impact": {
+              "type": "score",
+              "instructions": "Rate the operational impact described by the ticket.",
+              "criteria": [
+                "No service interruption",
+                "Partial service interruption",
+                "Complete service interruption"
+              ]
+            }
+          },
+          "read_kwargs": {
+            "decision_attention_layout": "state_sees_own_question"
+          }
+        }
+      },
+      {
+        "case_id": "duplicate-invoice:reversed_choice_order",
+        "request_sha256": "ca5ab552bb8029934dce69edcbb5e17c457867e12d61bfc70ec06766baaa72b1",
+        "request": {
+          "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+          "state": "Synthetic ticket: I received a duplicate invoice. Service is working, no service interruption or data loss. Please correct the invoice. This is not urgent.",
+          "questions": {
+            "route": {
+              "type": "choice",
+              "instructions": "Route this support ticket using only the supplied information.",
+              "criteria": {
+                "abstain": "Insufficient information to choose a queue",
+                "technical": "Service fault or product outage",
+                "billing": "Invoice, payment or account charge"
+              }
+            },
+            "urgent": {
+              "type": "noul",
+              "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+            },
+            "impact": {
+              "type": "score",
+              "instructions": "Rate the operational impact described by the ticket.",
+              "criteria": [
+                "No service interruption",
+                "Partial service interruption",
+                "Complete service interruption"
+              ]
+            }
+          },
+          "read_kwargs": {
+            "decision_attention_layout": "state_sees_own_question"
+          }
+        }
+      },
+      {
+        "case_id": "service-outage:original_order",
+        "request_sha256": "500df653afb59cd28ab792ae0cd26457b01b582ebc470c4914e49e293e9ceb07",
+        "request": {
+          "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+          "state": "Synthetic ticket: The product is completely unavailable to all users. We cannot perform any work. This is an urgent service outage, unrelated to billing.",
+          "questions": {
+            "route": {
+              "type": "choice",
+              "instructions": "Route this support ticket using only the supplied information.",
+              "criteria": {
+                "billing": "Invoice, payment or account charge",
+                "technical": "Service fault or product outage",
+                "abstain": "Insufficient information to choose a queue"
+              }
+            },
+            "urgent": {
+              "type": "noul",
+              "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+            },
+            "impact": {
+              "type": "score",
+              "instructions": "Rate the operational impact described by the ticket.",
+              "criteria": [
+                "No service interruption",
+                "Partial service interruption",
+                "Complete service interruption"
+              ]
+            }
+          },
+          "read_kwargs": {
+            "decision_attention_layout": "state_sees_own_question"
+          }
+        }
+      },
+      {
+        "case_id": "service-outage:reversed_choice_order",
+        "request_sha256": "1a65899a3ed9badb66e2fc55a5ce11b24eddb7398f4b442c2567ad4348d93107",
+        "request": {
+          "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+          "state": "Synthetic ticket: The product is completely unavailable to all users. We cannot perform any work. This is an urgent service outage, unrelated to billing.",
+          "questions": {
+            "route": {
+              "type": "choice",
+              "instructions": "Route this support ticket using only the supplied information.",
+              "criteria": {
+                "abstain": "Insufficient information to choose a queue",
+                "technical": "Service fault or product outage",
+                "billing": "Invoice, payment or account charge"
+              }
+            },
+            "urgent": {
+              "type": "noul",
+              "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+            },
+            "impact": {
+              "type": "score",
+              "instructions": "Rate the operational impact described by the ticket.",
+              "criteria": [
+                "No service interruption",
+                "Partial service interruption",
+                "Complete service interruption"
+              ]
+            }
+          },
+          "read_kwargs": {
+            "decision_attention_layout": "state_sees_own_question"
+          }
+        }
+      }
+    ]
+  },
+  "bundle_sha256": "ea054012e43f2d1de35dc62901b6db1ea8c3afb046752c288b0a378c921466f5",
+  "records": [
+    {
+      "case_id": "duplicate-invoice:original_order",
+      "request_sha256": "41208880d239d2f30c5ad3e05468a98f23f00544989519e22dd557ad1a23467b",
+      "status": "not_attempted",
+      "publisher_response": null,
+      "serving_response": null,
+      "normalized": null,
+      "latency_ms": null
+    },
+    {
+      "case_id": "duplicate-invoice:reversed_choice_order",
+      "request_sha256": "ca5ab552bb8029934dce69edcbb5e17c457867e12d61bfc70ec06766baaa72b1",
+      "status": "not_attempted",
+      "publisher_response": null,
+      "serving_response": null,
+      "normalized": null,
+      "latency_ms": null
+    },
+    {
+      "case_id": "service-outage:original_order",
+      "request_sha256": "500df653afb59cd28ab792ae0cd26457b01b582ebc470c4914e49e293e9ceb07",
+      "status": "not_attempted",
+      "publisher_response": null,
+      "serving_response": null,
+      "normalized": null,
+      "latency_ms": null
+    },
+    {
+      "case_id": "service-outage:reversed_choice_order",
+      "request_sha256": "1a65899a3ed9badb66e2fc55a5ce11b24eddb7398f4b442c2567ad4348d93107",
+      "status": "not_attempted",
+      "publisher_response": null,
+      "serving_response": null,
+      "normalized": null,
+      "latency_ms": null
+    }
+  ],
+  "runtime": {
+    "versions": {
+      "accelerate": "1.15.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "filelock": "4.6.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.1",
+      "httpx2": "2.18.1",
+      "huggingface-hub": "2.7.0",
+      "idna": "3.22",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.3",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "psutil": "7.2.2",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.10",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "78.1.0",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.13.0+cpu",
+      "tqdm": "4.70.2",
+      "transformers": "5.25.0",
+      "truststore": "0.10.5",
+      "typer": "0.29.4",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5"
+    },
+    "python": "3.12.3",
+    "torch_cuda_build": null,
+    "cuda_available": false
+  },
+  "metadata_assets": [
+    {
+      "path": "LICENSE",
+      "bytes": 2619,
+      "sha256": "2ab44b68365473c112f5092211a38f231cb23e50de68b75a13369adbd76a74df"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 687,
+      "sha256": "bcef15b57e78bb12d2a85e4f4d6b9db544bbf2a5355e6400ab3f93d72f9f1e2a"
+    },
+    {
+      "path": "chat_template.jinja",
+      "bytes": 10498,
+      "sha256": "24901e3846b530e3ed20436b26ea1cd7b3768ab2b2645e31c47df1413ab289dc"
+    },
+    {
+      "path": "config.json",
+      "bytes": 1210,
+      "sha256": "5a1132b6eaa1476b613a368d2a5e2f90c0026c287b5234d119434ecc36c8404c"
+    },
+    {
+      "path": "decision.json",
+      "bytes": 6455,
+      "sha256": "8d28caeb579e0f123a3ee482ed15ef0988d78de777a3c285e4cbdaf5166c7f2b"
+    },
+    {
+      "path": "decision_attention.py",
+      "bytes": 7323,
+      "sha256": "29cd9c6ea3e268e20061adb806f280feab79010e0c35d6e70d9197652cc1f9b0"
+    },
+    {
+      "path": "decision_template.jinja",
+      "bytes": 474,
+      "sha256": "46c2631b0e2ea5b3e96263222099f018c63c66c44acae75c646b3c3adc415bf8"
+    },
+    {
+      "path": "decision_utils.py",
+      "bytes": 19556,
+      "sha256": "80d4b449df758e87c5afe056c636fa9b31b4fbac153db13b9b94dd02edeb39cc"
+    },
+    {
+      "path": "model.safetensors.index.json",
+      "bytes": 25436,
+      "sha256": "e56b1de8393a8e0da1109c92730d58c25642ec54350dd1af124a8fd24e987d21"
+    },
+    {
+      "path": "modeling_nemotron_decision.py",
+      "bytes": 26932,
+      "sha256": "e6b78d37b500ee3568fb3aa10e4ff9ba8ab0f742845bc4aa6a21a26bb37da6ac"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "bytes": 420,
+      "sha256": "e3a4f63da745f02317a45e00e6476c17fc66ac41faf14bb1b0be1f3211b0ca53"
+    },
+    {
+      "path": "tokenizer.json",
+      "bytes": 17077484,
+      "sha256": "623c34567aebb18582765289fbe23d901c62704d6518d71866e0e58db892b5b7"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "bytes": 177328,
+      "sha256": "6acf5cc3be4935b5128dea755b2770a548614cafd00e0ef6f372cf30f7fa65eb"
+    }
+  ],
+  "error_type": "ValueError",
+  "error": "dictionary update sequence element #0 has length 3; 2 is required"
+}

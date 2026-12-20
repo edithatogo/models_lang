@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "native_cpu_supervision",
+  "status": "failed",
+  "experiment_id": "nemotron-cpu-50566021716",
+  "bundle_sha256": "ea054012e43f2d1de35dc62901b6db1ea8c3afb046752c288b0a378c921466f5",
+  "runner_context": {
+    "route": "github_standard_public",
+    "repository": "edithatogo/models_lang",
+    "repository_visibility": "public",
+    "runner_label": "ubuntu-24.04",
+    "runner_environment": "github-hosted",
+    "run_url": "https://github.com/edithatogo/models_lang/actions/runs/50566021716",
+    "maximum_spend_usd": 0,
+    "scope": "reviewed_synthetic_cpu_canary",
+    "trigger": "same_repo_ready_for_review",
+    "run_attempt": 1,
+    "reviewed_source_sha": "2a888dd378d02831dd3c0be27b7a35f9ddfef245",
+    "experiment_id": "nemotron-cpu-50566021716",
+    "inference_executed_at_context_validation": false
+  },
+  "qualification_status": "unqualified",
+  "maximum_spend_usd": 0,
+  "sampling_interval_seconds": 0.25,
+  "memory_sampling_interval_seconds": 1,
+  "peak_rss_semantics": "Observed process-tree RSS samples; shared pages can be counted twice, between-sample peaks can be missed.",
+  "observed_peak_rss_by_phase": {
+    "reserved": 298737664,
+    "metadata_only": 334934016,
+    "tiny_sharded_loader_proof": 1239760896,
+    "trained_assets": 656949248,
+    "trained_load": 5763162112,
+    "native_calls": 3150880768
+  },
+  "minimum_observed_effective_available_bytes": 12468404224,
+  "worker_deadline_seconds": 2400,
+  "native_deadline_seconds": 300,
+  "stop_reason": "native_deadline_exhausted",
+  "child_exit_code": 1,
+  "elapsed_seconds": 533.149500294,
+  "phase": "complete"
+}

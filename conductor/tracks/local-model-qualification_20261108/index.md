@@ -207,3 +207,91 @@ resources and absent admission. It cannot authorize execution, reuse historical
 responses as new results, infer a quota reset from time, or modify the halted
 experiment. See the [preparation command](../../../docs/free-public-decision-runners.md#prepare-a-separate-experiment-offline).
 C4 live inference, independent comparisons and consumer promotion remain open.
+
+### 17 December 2026 — separate CPU/offload canary preparation
+
+C4 adds a [disabled Nemotron BF16 CPU/offload condition](../../../docs/nemotron-cpu-canary.md)
+with an explicit CPU admission schema, complete asset/tensor verification,
+same-runtime sharded tiny-loader proof, external RSS/deadline supervision and
+a complete four-request interruption ledger. The legacy CUDA gate and frozen
+historical evidence remain unchanged. Only free public standard runners are
+eligible, at US$0.
+
+This is draft software preparation. Actual successful public software and
+controller-aware resource receipts, the observed full CPU wheel lock and
+independent review are prerequisites to enabling the condition. Trained-weight
+downloads and inference remain held. A future canary does not close independent
+task comparison or consumer qualification. The [draft PR #27](https://github.com/edithatogo/models_lang/pull/27)
+is the review and hosted-test record; no local execution result is claimed.
+
+The corrected resource receipt from [public run 49922492259](https://github.com/edithatogo/models_lang/actions/runs/49922492259)
+is now frozen unchanged in this condition. Its 17 probe tests passed and cgroup
+accounting is complete. Tiny software execution and its full observed wheel
+lock remain pending; the full-checkpoint switch remains disabled.
+
+### 20 December 2026 — actual software proof and bounded CPU execution readiness
+
+The [PR26 software run 49922400245](https://github.com/edithatogo/models_lang/actions/runs/49922400245)
+passed on 17 December: eight ordered responses, 24/24 random-weight forwards,
+twelve offload entries and exits, and zero trained-checkpoint calls. PR26
+merged on 19 December. The [frozen evidence](evidence/nemotron-cpu-preparation-20261217/README.md)
+now binds its exact CI JSON receipt, the complete observed 42-wheel CPU lock
+and the unchanged corrected resource receipt. Independent review and the
+unchanged pure validators checked all request, source, runtime and raw-byte
+bindings.
+
+The [separate CPU condition](../../../docs/nemotron-cpu-canary.md) is enabled
+for one explicit reviewed four-request experiment after fresh hosted checks.
+Ordinary CI revalidates the frozen proofs without inference; source pushes and
+merges cannot launch the trained-model job. Fresh capacity, same-runtime
+sharded tiny loading, complete trained-asset/tensor verification, resource
+supervision and the full interruption ledger remain mandatory. A completed
+tiny proof is not evidence of full-model feasibility or decision accuracy.
+C4 native outcome, independent task comparisons and consumer qualification
+remain open until their own evidence is recorded. All legacy consumer pins,
+historical results and US$0/free-public restrictions remain in place.
+
+#### First bounded CPU experiment and serialization correction
+
+[Run 50565325850](https://github.com/edithatogo/models_lang/actions/runs/50565325850)
+at source `da3d111e902042330c4a5a77a70222a52847751e` stopped in the random
+sharded-loader proof. Four resident responses and twelve software forwards
+completed, but constructing the verified tensor-payload receipt passed a list
+to a mapping-only digest function. Trained asset acquisition, loading and all
+four native requests remained unattempted. The supervisor recorded an
+application exception, with no memory or deadline stop.
+
+The [failed experiment's five durable receipts and manifest](evidence/nemotron-cpu-50565325850/README.md)
+are preserved with their original byte hashes. The repair wraps the ordered
+payload records in a mapping, retaining every tensor name, hash and device.
+A focused regression exercises the actual verified-load receipt path with
+synthetic tensor bytes and runtime stubs. Fresh source review and hosted checks
+precede any new explicitly triggered experiment; neither the failed run nor
+its incomplete software proof is promoted or overwritten.
+
+#### Trained CPU result and execution hold
+
+The corrected [run 50566021716](https://github.com/edithatogo/models_lang/actions/runs/50566021716)
+at source `2a888dd378d02831dd3c0be27b7a35f9ddfef245` passed the same-runtime
+sharded proof (24/24 random forwards), verified all seventeen source/weight
+assets and 309 BF16 tensors, and returned three complete native responses.
+Its fourth frozen request was interrupted at the unchanged 300-second native
+deadline. All four rows remain in the denominator. Eleven forward attempts
+and ten completions are durable observations, with the last active primitive's
+terminal outcome unknown. The raw `transport_unavailable` label is retained;
+the supervisor establishes `native_deadline_exhausted`, not a network fault.
+
+The [complete partial experiment](evidence/nemotron-cpu-50566021716/README.md)
+binds its five durable receipts to the original manifest. Loading peak RSS was
+5,763,162,112 bytes and native peak RSS 3,150,880,768 bytes, within the declared
+bounds. The worker took 533.149500294 seconds overall. The complete four-request
+canary failed its time bound; these three responses do not qualify the model.
+
+Implementation and evidence reconciliation are complete for this bounded
+condition. The full-checkpoint execution switch is disabled again, with an
+explicit workflow output gate so held conditions allocate no native job.
+Future execution requires a separate review; no automatic retry, changed time
+budget, paid fallback or consumer promotion is introduced. C4's complete
+three-candidate prospective comparison, independent task validation and
+consumer qualification remain open. Elephant retains its three historical
+ZeroGPU responses; Mammoth retains zero trained-model responses.

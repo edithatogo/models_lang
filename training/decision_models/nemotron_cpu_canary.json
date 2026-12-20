@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "condition_id": "nemotron_bf16_cpu_offload_v1",
+  "preparation_status": "held_after_partial_native_trial_deadline_exhausted_50566021716",
+  "full_checkpoint_execution_enabled": false,
+  "source_model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+  "source_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+  "tiny_source_head": "9c5624ab072c7df77bd2c43f22080c42f45e2266",
+  "resource_source_head": "1ef3306e1e43454ef200a22bae14a103863c3b08",
+  "required_proofs": {
+    "native_tiny": {
+      "path": "conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/nemotron-tiny-cpu-receipt.json",
+      "sha256": "515deacb2a5b995e4f50773a43e69a18f0bdc9410ff107dd80effcdc1cd71984"
+    },
+    "resources": {
+      "path": "conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/public-cpu-resource-preflight.json",
+      "sha256": "8d0a0d365b2eee4fbe8c2046f96848db606781be3252198569667eef0d386045"
+    },
+    "runtime_lock": {
+      "path": "conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/nemotron-cpu-runtime-wheel-lock.json",
+      "sha256": "1af6b68c25efb3e4919a4bc73b01523ca9cd11a415045166de1780884fd3c9d2"
+    }
+  },
+  "trained_tensor_count": 309,
+  "trained_tensor_bytes": 16979107840,
+  "selected_asset_bytes": 16996500214,
+  "device_condition": {
+    "embedding": "cpu",
+    "head": "cpu",
+    "norm": "cpu",
+    "decoder_blocks": "disk",
+    "decoder_block_count": 34,
+    "preload_module_classes": [
+      "Ministral3DecoderLayer"
+    ],
+    "precision": "bfloat16",
+    "attention_backend": "sdpa",
+    "attention_layout": "state_sees_own_question"
+  },
+  "cpu_resident_limit_bytes": 6442450944,
+  "runtime_reserve_bytes": 2147483648,
+  "minimum_effective_available_memory_bytes": 11442278472,
+  "minimum_disk_free_bytes": 50000000000,
+  "maximum_native_requests": 4,
+  "maximum_native_forward_attempts": 12,
+  "maximum_complete_input_tokens": 512,
+  "native_elapsed_seconds": 300,
+  "maximum_worker_elapsed_seconds": 2400,
+  "maximum_run_attempt": 1,
+  "trigger_policy": [
+    "same_repo_ready_for_review",
+    "workflow_dispatch"
+  ],
+  "maximum_spend_usd": 0,
+  "paid_fallback": false,
+  "qualification_status": "unqualified",
+  "publisher_response_preservation": "unchanged nested publisher_response, serving identity derived only from verified loaded assets",
+  "largest_shard_bytes": 4999819336,
+  "loader_resident_limit_bytes": 9294794824,
+  "memory_semantics": "6GiB steady inference RSS bound; separate derived largest-shard+CPU-weights+2GiB loader bound; require another2GiB fresh available-memory margin."
+}

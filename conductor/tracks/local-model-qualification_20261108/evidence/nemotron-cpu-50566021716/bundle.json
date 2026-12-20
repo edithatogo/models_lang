@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "native_decision_request_bundle",
+  "protocol_id": "native-functional-canary-v1",
+  "protocol_sha256": "a4ef922ecf9352a38ec9058294ce1f95fb6d126bc593de91d9feedcd9819c838",
+  "fixture_sha256": "a1f186f6f809356634de8317088875724cf5554941787c7be19de18ce956f9f9",
+  "candidate_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+  "checkpoint_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+  "data_class": "synthetic",
+  "requests": [
+    {
+      "case_id": "duplicate-invoice:original_order",
+      "request_sha256": "41208880d239d2f30c5ad3e05468a98f23f00544989519e22dd557ad1a23467b",
+      "request": {
+        "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "state": "Synthetic ticket: I received a duplicate invoice. Service is working, no service interruption or data loss. Please correct the invoice. This is not urgent.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Route this support ticket using only the supplied information.",
+            "criteria": {
+              "billing": "Invoice, payment or account charge",
+              "technical": "Service fault or product outage",
+              "abstain": "Insufficient information to choose a queue"
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+          },
+          "impact": {
+            "type": "score",
+            "instructions": "Rate the operational impact described by the ticket.",
+            "criteria": [
+              "No service interruption",
+              "Partial service interruption",
+              "Complete service interruption"
+            ]
+          }
+        },
+        "read_kwargs": {
+          "decision_attention_layout": "state_sees_own_question"
+        }
+      }
+    },
+    {
+      "case_id": "duplicate-invoice:reversed_choice_order",
+      "request_sha256": "ca5ab552bb8029934dce69edcbb5e17c457867e12d61bfc70ec06766baaa72b1",
+      "request": {
+        "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "state": "Synthetic ticket: I received a duplicate invoice. Service is working, no service interruption or data loss. Please correct the invoice. This is not urgent.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Route this support ticket using only the supplied information.",
+            "criteria": {
+              "abstain": "Insufficient information to choose a queue",
+              "technical": "Service fault or product outage",
+              "billing": "Invoice, payment or account charge"
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+          },
+          "impact": {
+            "type": "score",
+            "instructions": "Rate the operational impact described by the ticket.",
+            "criteria": [
+              "No service interruption",
+              "Partial service interruption",
+              "Complete service interruption"
+            ]
+          }
+        },
+        "read_kwargs": {
+          "decision_attention_layout": "state_sees_own_question"
+        }
+      }
+    },
+    {
+      "case_id": "service-outage:original_order",
+      "request_sha256": "500df653afb59cd28ab792ae0cd26457b01b582ebc470c4914e49e293e9ceb07",
+      "request": {
+        "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "state": "Synthetic ticket: The product is completely unavailable to all users. We cannot perform any work. This is an urgent service outage, unrelated to billing.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Route this support ticket using only the supplied information.",
+            "criteria": {
+              "billing": "Invoice, payment or account charge",
+              "technical": "Service fault or product outage",
+              "abstain": "Insufficient information to choose a queue"
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+          },
+          "impact": {
+            "type": "score",
+            "instructions": "Rate the operational impact described by the ticket.",
+            "criteria": [
+              "No service interruption",
+              "Partial service interruption",
+              "Complete service interruption"
+            ]
+          }
+        },
+        "read_kwargs": {
+          "decision_attention_layout": "state_sees_own_question"
+        }
+      }
+    },
+    {
+      "case_id": "service-outage:reversed_choice_order",
+      "request_sha256": "1a65899a3ed9badb66e2fc55a5ce11b24eddb7398f4b442c2567ad4348d93107",
+      "request": {
+        "model": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "state": "Synthetic ticket: The product is completely unavailable to all users. We cannot perform any work. This is an urgent service outage, unrelated to billing.",
+        "questions": {
+          "route": {
+            "type": "choice",
+            "instructions": "Route this support ticket using only the supplied information.",
+            "criteria": {
+              "abstain": "Insufficient information to choose a queue",
+              "technical": "Service fault or product outage",
+              "billing": "Invoice, payment or account charge"
+            }
+          },
+          "urgent": {
+            "type": "noul",
+            "instructions": "Does the supplied ticket explicitly describe a problem needing urgent review?"
+          },
+          "impact": {
+            "type": "score",
+            "instructions": "Rate the operational impact described by the ticket.",
+            "criteria": [
+              "No service interruption",
+              "Partial service interruption",
+              "Complete service interruption"
+            ]
+          }
+        },
+        "read_kwargs": {
+          "decision_attention_layout": "state_sees_own_question"
+        }
+      }
+    }
+  ]
+}
