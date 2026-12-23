@@ -62,6 +62,11 @@ def initialize(work: Path, inputs: dict) -> None:
     plan = _plan(inputs)
     work.mkdir(exist_ok=False)
     _put(work / "schedule.json", plan)
+    directory = os.open(work.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
 
 
 def _marker(plan: dict, index: int) -> dict:
