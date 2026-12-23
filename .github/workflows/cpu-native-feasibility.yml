@@ -82,3 +82,39 @@ jobs:
           LFM3-VL-2B-DFlash2-GGUF 029d22bdaef815fd6ec44e9a6b01521b947a1729 LFM3-VL-2B-DFlash2-Q4_0.gguf 231948064 398886c763983af2c9647a491e7729e5b3281a66
           LFM3-VL-2B-DSpark-GGUF 72de8b7c68c5d25a7e08ec09ffaf38033d5f8575 LFM3-VL-2B-DSpark-Q4_0.gguf 192662336 7a79fbb89d0cbb14f2d2d78396e96d0320b94306
           ASSETS
+
+      # One bounded evidence run after owner confirmation; not ordinary CI downloads.
+      - name: Verify three pinned text GGUF files without loading models
+        if: >-
+          github.repository == 'edithatogo/models_lang' &&
+          github.event_name == 'pull_request' &&
+          github.event.action == 'opened' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.head_ref == 'conductor/lfm3-text-asset-byte-preflight-20261224' &&
+          github.run_attempt == '1'
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          test "$(df -PB1 "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -ge 2147483648
+          tmp="$(mktemp -d "$RUNNER_TEMP/lfm3-weights.XXXXXX")"
+          trap 'rm -rf "$tmp"' EXIT
+          while read -r model rev file bytes expected; do
+            printf 'Verifying frozen asset %s/%s at %s\n' "$model" "$file" "$rev"
+            target="$tmp/$file"
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+              --connect-timeout 15 --max-time 100 --max-filesize "$bytes" \
+              "https://huggingface.co/LiquidAI/$model/resolve/$rev/$file" --output "$target"
+            actual_bytes="$(wc -c < "$target")"
+            test "$actual_bytes" -eq "$bytes"
+            printf '%s  %s\n' "$expected" "$target" | sha256sum --check --strict
+            actual="$(sha256sum "$target" | cut -d ' ' -f 1)"
+            jq -cn --arg model "LiquidAI/$model" --arg rev "$rev" --arg file "$file" \
+              --argjson bytes "$actual_bytes" --arg expected "$expected" --arg actual "$actual" \
+              '{evidence_kind:"observed_gguf_asset_bytes",model:$model,revision:$rev,path:$file,size_bytes:$bytes,publisher_sha256:$expected,observed_sha256:$actual,weight_bytes_verified:true,model_loaded:false,inference_attempts:0,admission:"none"}'
+            rm -f "$target"
+          done <<'ASSETS'
+          LFM3-1.7B-GGUF cd0c74c575b5c416f3011b5b4c298077f26ca8c2 LFM3-1.7B-QAD-Q4_0.gguf 1049615680 43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452
+          LFM3-1.7B-DFlash2-GGUF d061c25fbbc1c516a1e0ff077e0195bf860d2277 LFM3-1.7B-DFlash2-Q4_0.gguf 231948000 21f902addbb3c402f022a63fc2b06f94393eccc091de3c9da7f61451ddd63707
+          LFM3-1.7B-DSpark-GGUF b97c93b75ee67b3dc0d59aa81f30026581e99475 LFM3-1.7B-DSpark-Q4_0.gguf 192662304 808008c748bb4f50b29c455ea4320cab1de84a5bda283e0c16d3a415161a4710
+          ASSETS
+          echo 'Three text weight byte checks passed; temporary weight files deleted; no model loading or inference.'
