@@ -394,5 +394,138 @@ class PairedDecoderLedgerTests(unittest.TestCase):
             self.ledger.recover(self.work, self.inputs)
 
 
+
+class PairedDecoderProcessSupervisorTests(unittest.TestCase):
+    """Real inert Python children, fictional responses, no model or endpoint."""
+    def setUp(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from training.decision_models import paired_decoder_ledger as ledger
+        from training.decision_models import paired_decoder_supervisor as supervisor
+        self.ledger = ledger
+        self.supervisor = supervisor
+        self.inputs = read_inputs()
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.work = self.root / "ledger"
+        self.ledger.initialize(self.work, self.inputs)
+        self.children = []
+
+    def spawn(self, ready_delay=0, task_delay=0.15, exit_code=0):
+        import subprocess
+        import sys
+        program = (
+            "import pathlib,sys,time; "
+            "time.sleep(float(sys.argv[2])); "
+            "pathlib.Path(sys.argv[1]).write_text('ready'); "
+            "time.sleep(float(sys.argv[3])); sys.exit(int(sys.argv[4]))"
+        )
+        child = subprocess.Popen(
+            [sys.executable, "-I", "-c", program, str(self.root / "ready"),
+             str(ready_delay), str(task_delay), str(exit_code)],
+            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL, start_new_session=True,
+        )
+        self.children.append(child)
+        def cleanup():
+            if child.poll() is None:
+                child.kill()
+            child.wait(timeout=2)
+        self.addCleanup(cleanup)
+        return child
+
+    def record(self):
+        row = self.ledger.planned_arms(self.inputs)[0]
+        return {"pair_id": row["pair_id"], "arm": row["arm"],
+                "status": "completed", "reason": None,
+                "rendered_prompt": "inert fixture", "prompt_ids": [1, 2],
+                "raw_response": json.dumps({
+                    "content": '{"project":"Willow","due_date":"2027-02-03"}',
+                    "tokens": [10, 20], "tokens_predicted": 2,
+                    "tokens_evaluated": 2, "id_slot": 0, "stop": True,
+                    "stop_type": "eos", "stopping_word": "", "truncated": False,
+                    "timings": {"cache_n": 0, "prompt_ms": 1, "predicted_ms": 2},
+                }).encode("utf-8"), "whole_task_ms": 5.0}
+
+    def run_fixture(self, *, spawn=None, ready_seconds=1.5, task_seconds=1.5,
+                    sample=None, budget=8, read_record=None):
+        import time
+        gib = 1024 ** 3
+        return self.supervisor.supervise_fixture_arm(
+            self.work, self.inputs, 0,
+            spawn=spawn or self.spawn,
+            ready=lambda: (self.root / "ready").exists(),
+            read_record=read_record or self.record,
+            sample=sample or (lambda pid: (None if pid is None else 1024, 16 * gib)),
+            budget_end=time.monotonic() + budget,
+            limits=self.supervisor.Limits(ready_seconds, task_seconds, 1, 0.01, 0.02),
+        )
+
+    def test_real_child_completion_is_bound_to_ledger_only_after_cleanup(self):
+        result = self.run_fixture()
+        self.assertEqual(result["status"], "completed")
+        self.assertTrue(result["cleanup_confirmed"])
+        self.assertEqual(result["child_exit_code"], 0)
+        self.assertEqual(self.children[0].poll(), 0)
+        rows = self.ledger.recover(self.work, self.inputs)
+        self.assertEqual(rows[0], self.record())
+        self.assertTrue(all(row["status"] == "not_attempted" for row in rows[1:]))
+        saved = json.loads((self.root / "ledger-000.supervision.json").read_bytes())
+        self.assertEqual(saved, result)
+        self.assertEqual(saved["admission"], "none")
+
+    def test_readiness_and_task_deadlines_stop_owned_children(self):
+        # Each case has its own ledger and owned child.
+        for phase in ("ready", "task"):
+            with self.subTest(phase=phase):
+                if phase == "task":
+                    self.work = self.root / "second-ledger"
+                    self.ledger.initialize(self.work, self.inputs)
+                    (self.root / "ready").unlink(missing_ok=True)
+                result = self.run_fixture(
+                    spawn=(lambda: self.spawn(5, 0.1)) if phase == "ready"
+                          else (lambda: self.spawn(0, 5)),
+                    ready_seconds=0.15 if phase == "ready" else 1.5,
+                    task_seconds=0.15 if phase == "task" else 1.5)
+                self.assertEqual(result["status"], "timed_out")
+                self.assertEqual(result["reason"], phase + "_deadline_exhausted")
+                self.assertTrue(result["cleanup_confirmed"])
+                self.assertIsNotNone(self.children[-1].poll())
+                rows = self.ledger.recover(self.work, self.inputs)
+                self.assertEqual(rows[0]["status"], "timed_out")
+                self.assertTrue(all(row["status"] == "not_attempted" for row in rows[1:]))
+
+    def test_sampled_memory_stop_is_not_completion(self):
+        gib = 1024 ** 3
+        result = self.run_fixture(
+            spawn=lambda: self.spawn(0, 5),
+            sample=lambda pid: (None if pid is None else 9 * gib, 16 * gib))
+        self.assertEqual(result["reason"], "observed_rss_limit_exceeded")
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["observed_peak_rss_bytes"], 9 * gib)
+        self.assertTrue(result["cleanup_confirmed"])
+        self.assertEqual(self.ledger.recover(self.work, self.inputs)[0]["status"], "failed")
+
+    def test_preflight_refusal_never_starts_an_arm(self):
+        for budget, sample in ((0.01, None), (8, lambda pid: (None, None))):
+            with self.subTest(budget=budget):
+                result = self.run_fixture(budget=budget, sample=sample)
+                self.assertEqual(result["status"], "not_attempted")
+                self.assertEqual(self.children, [])
+                self.assertTrue(all(row["status"] == "not_attempted"
+                                    for row in self.ledger.recover(self.work, self.inputs)))
+
+    def test_nonzero_exit_retains_failure_and_halts_schedule(self):
+        result = self.run_fixture(spawn=lambda: self.spawn(0, 0.15, 3))
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["reason"], "worker_nonzero_exit")
+        self.assertEqual(result["child_exit_code"], 3)
+        self.assertTrue(result["cleanup_confirmed"])
+        self.assertEqual(self.ledger.recover(self.work, self.inputs)[0]["status"], "failed")
+        with self.assertRaises(ValueError):
+            self.ledger.start_arm(self.work, self.inputs, 1)
+
+
 if __name__ == "__main__":
     unittest.main()
