@@ -60,6 +60,34 @@ jobs:
           grep -F -- 'draft-dflash2' "$tmp/help.txt"
           grep -F -- 'draft-dspark' "$tmp/help.txt"
           echo 'Pinned executable version/help smoke passed; no model weights, no inference, no runtime admission.'
+          # One-off software-only loader observations, never model execution.
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && [ "$GITHUB_HEAD_REF" = "conductor/lfm3-gguf-reader-runtime-library-preflight-20261224" ] && [ "$GITHUB_RUN_ATTEMPT" = 1 ] && jq -e '.action == "opened" and .pull_request.head.repo.full_name == .repository.full_name' "$GITHUB_EVENT_PATH" >/dev/null; then
+            env -i PATH=/usr/bin:/bin HOME="$tmp" LD_LIBRARY_PATH="$bin" LD_DEBUG=libs timeout 20s "$bin/llama-server" --version > "$tmp/version.txt" 2> "$tmp/loader.txt"
+            python3 - "$bin" "$tmp/loader.txt" <<'PY'
+          import hashlib, json, re, sys
+          from pathlib import Path
+          root = Path(sys.argv[1]).resolve()
+          trace = Path(sys.argv[2]).read_text()
+          paths = sorted({Path(p.strip()).resolve() for p in re.findall(r'calling init:\s*(/[^\r\n]+)', trace)})
+          if not paths:
+              raise SystemExit("no observed loader initialization paths")
+          def row(p):
+              if not p.is_file():
+                  raise ValueError("observed library is not a regular file")
+              with p.open("rb") as stream:
+                  digest = hashlib.file_digest(stream, "sha256").hexdigest()
+              return {"path": str(p), "size_bytes": p.stat().st_size, "sha256": digest,
+                      "origin": "release" if p.is_relative_to(root) else "system"}
+          observed = [row(p) for p in paths]
+          release = [row(p) for p in sorted({p.resolve() for p in root.rglob("*.so*") if p.is_file()})]
+          print(json.dumps({"evidence_kind": "software_only_runtime_library_observation",
+                            "scope": "LD_DEBUG=libs on verified --version invocation; not model-load libraries",
+                            "observed_initializations": observed, "release_library_inventory": release,
+                            "trace_sha256": hashlib.sha256(Path(sys.argv[2]).read_bytes()).hexdigest(),
+                            "model_loaded": False, "inference_attempts": 0, "admission": "none"},
+                           sort_keys=True))
+          PY
+          fi
 
       # Public metadata only; do not resolve/download a weight file.
       - name: Bind publisher GGUF checksums to frozen catalogue identities
@@ -82,3 +110,88 @@ jobs:
           LFM3-VL-2B-DFlash2-GGUF 029d22bdaef815fd6ec44e9a6b01521b947a1729 LFM3-VL-2B-DFlash2-Q4_0.gguf 231948064 398886c763983af2c9647a491e7729e5b3281a66
           LFM3-VL-2B-DSpark-GGUF 72de8b7c68c5d25a7e08ec09ffaf38033d5f8575 LFM3-VL-2B-DSpark-Q4_0.gguf 192662336 7a79fbb89d0cbb14f2d2d78396e96d0320b94306
           ASSETS
+
+      - name: Qualify pinned read-only GGUF reader on three exact text files
+        if: github.event_name == 'pull_request' && github.event.action == 'opened' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'conductor/lfm3-gguf-reader-runtime-library-preflight-20261224' && github.run_attempt == '1'
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d "$RUNNER_TEMP/lfm3-reader.XXXXXX")"
+          trap 'rm -rf "$tmp"' EXIT
+          src="$tmp/source"
+          mkdir -p "$src/gguf-py/gguf"
+          while read -r file size blob; do
+            curl --fail --silent --show-error --proto '=https' --max-time 25 --max-filesize "$size" \
+              "https://raw.githubusercontent.com/ggml-org/llama.cpp/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/$file" \
+              --output "$src/$file"
+            test "$(wc -c < "$src/$file")" -eq "$size"
+            test "$(git hash-object "$src/$file")" = "$blob"
+          done <<'READER_SOURCE'
+          LICENSE 1078 e7dca554bcb802f98408383a864404e3aa4eacca
+          gguf-py/gguf/__init__.py 219 243defc4c1ca42d3713017d8902592f54ac849cd
+          gguf-py/gguf/constants.py 323956 e84fedfad5749a263625fa6ad87c9416a2a24371
+          gguf-py/gguf/gguf.py 478 651a81eb828248728f854c85c1a437b52892f275
+          gguf-py/gguf/gguf_reader.py 17100 e81268c12eafd1da3e99df6900d04526d928c53b
+          gguf-py/gguf/gguf_writer.py 86786 e8e28195f5af088310fdfc95ae2d4738d81875f2
+          gguf-py/gguf/lazy.py 11989 3aa10ec5e3d58a0576e6732e821bd1b2dd438e7e
+          gguf-py/gguf/metadata.py 39318 d5836cc68d7a96cd267e70800994bb3cc7bfcad0
+          gguf-py/gguf/quants.py 73179 4d0159af46d68f2f9e083156b51e4c1f9a42a1ba
+          gguf-py/gguf/tensor_mapping.py 172376 707797fec008caf92d097ebf3c5d2611bf662f2c
+          gguf-py/gguf/utility.py 13534 154351d8ed63c50f8a66cc0bb9152ec020414077
+          gguf-py/gguf/vocab.py 44624 9b8b87cf6be72c83cd945c8adf89eeeb0fd82a25
+          gguf-py/pyproject.toml 1406 3059e3716f9160dcdcf6a7232e70e5ebf54fe2cf
+          READER_SOURCE
+          echo 'Pinned reader source: 08c00f2becc85024ef5cb4d705e402bf9a65b0a0, gguf-py tree 52aa7d622f95d6779209d0ca20d766b99898e6d6; 13 exact source/license/metadata blobs checked.'
+          python3.12 -c 'import sys; assert sys.version_info[:2] == (3, 12)'
+          python3.12 -m venv "$tmp/reader-venv"
+          cat > "$tmp/reader-wheels.txt" <<'WHEELS'
+          numpy @ https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl --hash=sha256:704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507
+          pyyaml @ https://files.pythonhosted.org/packages/04/ab/fceba584a2f90d2a598200c932c94f1c2ce6f01290a0b0a4971097e46004/pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl --hash=sha256:16aa9de7f6e3f71936a4bd131b00fe968a35c5964ae7a2af6395c69686860426
+          WHEELS
+          # Reuse only the two exact wheels from the existing received CPU
+          # qualification lock, not an upstream package resolver or install.
+          env -i PATH=/usr/bin:/bin HOME="$tmp" \
+            "$tmp/reader-venv/bin/python" -m pip install --disable-pip-version-check --no-cache-dir \
+            --no-index --no-deps --only-binary=:all: --require-hashes --retries 0 --timeout 30 \
+            -r "$tmp/reader-wheels.txt"
+          "$tmp/reader-venv/bin/python" -m pip check
+          env -i PATH=/usr/bin:/bin HOME="$tmp" PYTHONPATH="$src/gguf-py:$GITHUB_WORKSPACE" PYTHONDONTWRITEBYTECODE=1 \
+            "$tmp/reader-venv/bin/python" -c 'import gguf, numpy, yaml, sys; assert numpy.__version__ == "2.5.5" and yaml.__version__ == "6.0.5"; print({"python":sys.version, "reader":gguf.__file__, "numpy":numpy.__version__, "pyyaml":yaml.__version__, "dependency_lock_blob":"0bac073f8af24d724fc3ac3418c95436bef4b859"})'
+          while read -r model rev file bytes digest; do
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+              --max-time 100 --max-filesize "$bytes" \
+              "https://huggingface.co/LiquidAI/$model/resolve/$rev/$file" --output "$tmp/$file"
+            test "$(wc -c < "$tmp/$file")" -eq "$bytes"
+            printf '%s  %s\n' "$digest" "$tmp/$file" | sha256sum --check
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+              --max-time 25 --max-filesize 10574 \
+              "https://huggingface.co/LiquidAI/$model/resolve/$rev/LICENSE" --output "$tmp/LICENSE"
+            test "$(wc -c < "$tmp/LICENSE")" -eq 10574
+            test "$(git hash-object "$tmp/LICENSE")" = 25e731c697c4fe4c52ee654cedf7106a827748d2
+            env -i PATH=/usr/bin:/bin HOME="$tmp" PYTHONPATH="$src/gguf-py:$GITHUB_WORKSPACE" PYTHONDONTWRITEBYTECODE=1 \
+              timeout 55s "$tmp/reader-venv/bin/python" - "$src" "$tmp/$file" "LiquidAI/$model" "$rev" "$digest" "$tmp/LICENSE" <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          import gguf
+          from training.decision_models.paired_decoder_llama_adapter import tokenizer_witness
+          source, asset, model, revision, digest, licence = sys.argv[1:]
+          assert Path(gguf.__file__).resolve().is_relative_to(Path(source).resolve() / "gguf-py")
+          reader = gguf.GGUFReader(asset, mode="r")
+          witness = tokenizer_witness(reader.fields)
+          architecture = reader.get_field("general.architecture")
+          print(json.dumps({"evidence_kind": "observed_read_only_gguf_metadata",
+                            "model": model, "revision": revision, "asset": Path(asset).name,
+                            "asset_sha256": digest, "asset_bytes_verified": True,
+                            "licence_sha256": hashlib.sha256(Path(licence).read_bytes()).hexdigest(),
+                            "reader_revision": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0", "reader_mode": "r",
+                            "architecture": architecture.contents() if architecture else None,
+                            "tensor_count": len(reader.tensors), "tokenizer_witness": witness,
+                            "model_loaded": False, "inference_attempts": 0, "admission": "none"},
+                           sort_keys=True))
+          PY
+            rm -f "$tmp/$file" "$tmp/LICENSE"
+          done <<'TEXT_ASSETS'
+          LFM3-1.7B-GGUF cd0c74c575b5c416f3011b5b4c298077f26ca8c2 LFM3-1.7B-QAD-Q4_0.gguf 1049615680 43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452
+          LFM3-1.7B-DFlash2-GGUF d061c25fbbc1c516a1e0ff077e0195bf860d2277 LFM3-1.7B-DFlash2-Q4_0.gguf 231948000 21f902addbb3c402f022a63fc2b06f94393eccc091de3c9da7f61451ddd63707
+          LFM3-1.7B-DSpark-GGUF b97c93b75ee67b3dc0d59aa81f30026581e99475 LFM3-1.7B-DSpark-Q4_0.gguf 192662304 808008c748bb4f50b29c455ea4320cab1de84a5bda283e0c16d3a415161a4710
+          TEXT_ASSETS
+          echo 'Read-only GGUF metadata verification finished; all temporary weight files removed, no tensor evaluation or model inference.'
