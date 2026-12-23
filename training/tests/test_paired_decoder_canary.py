@@ -237,5 +237,145 @@ class PairedDecoderNativeEvidenceTests(unittest.TestCase):
         self.assertFalse(r["token_fidelity_complete"])
 
 
+
+class PairedDecoderLedgerTests(unittest.TestCase):
+    """Fictional supervision and recovery; never start a model or a runtime."""
+    def setUp(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from training.decision_models import paired_decoder_ledger as ledger
+        self.ledger = ledger
+        self.inputs = read_inputs()
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.work = Path(temporary.name) / "ledger"
+        self.ledger.initialize(self.work, self.inputs)
+
+    def completed(self):
+        row = self.ledger.planned_arms(self.inputs)[0]
+        return {"pair_id": row["pair_id"], "arm": row["arm"],
+                "status": "completed", "reason": None,
+                "rendered_prompt": "fictional prompt", "prompt_ids": [1, 2],
+                "raw_response": json.dumps({
+                    "content": '{"project":"Willow","due_date":"2027-02-03"}',
+                    "tokens": [10, 20], "tokens_predicted": 2,
+                    "tokens_evaluated": 2, "id_slot": 0, "stop": True,
+                    "stop_type": "eos", "stopping_word": "", "truncated": False,
+                    "timings": {"cache_n": 0, "prompt_ms": 1, "predicted_ms": 2},
+                }).encode("utf-8"), "whole_task_ms": 5.0}
+
+    def headers(self):
+        from training.tests.test_paired_decoder_receipt import receipt
+        plan = build_plan(self.inputs)
+        headers = []
+        for condition in plan["conditions"]:
+            value = receipt()
+            value.pop("schedule")
+            value.pop("observations")
+            value["task_id"] = plan["protocol_id"]
+            value["target"].update(id=plan["target"]["id"],
+                                   revision=plan["target"]["revision"],
+                                   quantisation=plan["target"]["quantisation"])
+            value["accelerated"].update(decoder=condition["method"],
+                                         verifier=condition["verifier"])
+            value["accelerated"]["drafter"].update(
+                id=condition["drafter_id"], revision=condition["drafter_revision"],
+                quantisation=condition["drafter_quantisation"],
+                target_id=plan["target"]["id"], target_revision=plan["target"]["revision"])
+            for key in ("protocol_sha256", "fixture_manifest_sha256", "evidence_manifest_sha256"):
+                value["provenance"].pop(key)
+            headers.append(value)
+        return headers
+
+    def test_initialized_ledger_contains_no_observed_arms(self):
+        rows = self.ledger.recover(self.work, self.inputs)
+        self.assertEqual(len(rows), 64)
+        self.assertTrue(all(x["status"] == "not_attempted" for x in rows))
+        with self.assertRaises(FileExistsError):
+            self.ledger.initialize(self.work, self.inputs)
+
+    def test_interruption_preserves_completed_active_and_unstarted_slots(self):
+        self.ledger.start_arm(self.work, self.inputs, 0)
+        record = self.completed()
+        self.ledger.finish_arm(self.work, self.inputs, 0, record)
+        self.ledger.start_arm(self.work, self.inputs, 1)
+        rows = self.ledger.recover(self.work, self.inputs)
+        self.assertEqual(rows[0], record)
+        self.assertEqual(rows[1]["status"], "unknown")
+        self.assertTrue(all(x["status"] == "not_attempted" for x in rows[2:]))
+        self.assertIsNone(rows[1]["raw_response"])
+        with self.assertRaises(ValueError):
+            self.ledger.start_arm(self.work, self.inputs, 2)
+
+    def test_no_replay_overwrite_or_out_of_order_receipt(self):
+        with self.assertRaises(ValueError):
+            self.ledger.start_arm(self.work, self.inputs, 1)
+        with self.assertRaises(ValueError):
+            self.ledger.finish_arm(self.work, self.inputs, 0, self.completed())
+        self.ledger.start_arm(self.work, self.inputs, 0)
+        with self.assertRaises(ValueError):
+            self.ledger.start_arm(self.work, self.inputs, 0)
+        record = self.completed()
+        wrong = {**record, "pair_id": "wrong"}
+        with self.assertRaises(ValueError):
+            self.ledger.finish_arm(self.work, self.inputs, 0, wrong)
+        self.ledger.finish_arm(self.work, self.inputs, 0, record)
+        with self.assertRaises(ValueError):
+            self.ledger.finish_arm(self.work, self.inputs, 0, record)
+
+    def test_fixture_binding_preserves_existing_receipt_and_raw_byte_identity(self):
+        self.ledger.start_arm(self.work, self.inputs, 0)
+        record = self.completed()
+        self.ledger.finish_arm(self.work, self.inputs, 0, record)
+        self.ledger.start_arm(self.work, self.inputs, 1)
+        headers = self.headers()
+        before = copy.deepcopy(headers)
+        result = self.ledger.bind_fixture_receipts(self.work, self.inputs, headers)
+        self.assertEqual(headers, before)
+        self.assertEqual(len(result["receipts"]), 2)
+        self.assertEqual(result["admission"], "none")
+        from training.decision_models.paired_decoder_receipt import validate_and_summarize
+        for receipt in result["receipts"]:
+            checked = validate_and_summarize(receipt)
+            self.assertEqual(checked["scheduled_pairs"], 16)
+            self.assertEqual(receipt["evidence_kind"], "synthetic_contract_fixture")
+            self.assertEqual(receipt["provenance"]["evidence_manifest_sha256"],
+                             hashlib.sha256(canonical_input(result["evidence_manifest"])).hexdigest())
+        first = result["receipts"][0]["observations"][0]
+        self.assertEqual(first["baseline"]["status"], "completed")
+        self.assertEqual(first["accelerated"]["status"], "unknown")
+        witness = result["evidence_manifest"]["arms"][0]
+        self.assertEqual(witness["raw_response_sha256"],
+                         hashlib.sha256(record["raw_response"]).hexdigest())
+        self.assertEqual(first["baseline"]["receipt_sha256"],
+                         hashlib.sha256(canonical_input(witness)).hexdigest())
+
+    def test_fixture_binding_rejects_observed_or_unmatched_identity(self):
+        for change in ("observed", "target", "decoder", "runtime", "injected_outcomes"):
+            headers = self.headers()
+            if change == "observed":
+                headers[0]["evidence_kind"] = "observed"
+            elif change == "target":
+                headers[0]["target"]["revision"] = "f" * 40
+            elif change == "decoder":
+                headers[1]["accelerated"]["decoder"] = "dflash2"
+            elif change == "runtime":
+                headers[1]["runtime"]["build_sha256"] = "f" * 64
+            else:
+                headers[0]["observations"] = []
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.ledger.bind_fixture_receipts(self.work, self.inputs, headers)
+
+    def test_saved_response_corruption_is_not_silently_reclassified(self):
+        self.ledger.start_arm(self.work, self.inputs, 0)
+        self.ledger.finish_arm(self.work, self.inputs, 0, self.completed())
+        result = self.work / "000.result.json"
+        value = json.loads(result.read_bytes())
+        value["raw_response_base64"] = "not base64!"
+        result.write_text(json.dumps(value), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            self.ledger.recover(self.work, self.inputs)
+
+
 if __name__ == "__main__":
     unittest.main()
