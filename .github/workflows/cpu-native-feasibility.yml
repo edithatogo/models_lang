@@ -62,7 +62,7 @@ jobs:
           echo 'Pinned executable version/help smoke passed; no model weights, no inference, no runtime admission.'
           # One-off software-only loader observations, never model execution.
           if [ "$GITHUB_EVENT_NAME" = pull_request ] && [ "$GITHUB_HEAD_REF" = "conductor/lfm3-gguf-reader-runtime-library-preflight-20261224" ] && [ "$GITHUB_RUN_ATTEMPT" = 1 ] && jq -e '.action == "opened" and .pull_request.head.repo.full_name == .repository.full_name' "$GITHUB_EVENT_PATH" >/dev/null; then
-            env -i PATH=/usr/bin:/bin HOME="$tmp" LD_LIBRARY_PATH="$bin" LD_DEBUG=libs timeout 20s "$bin/llama-server" --version > "$tmp/version.txt" 2> "$tmp/loader.txt"
+            timeout 20s env -i PATH=/usr/bin:/bin HOME="$tmp" LD_LIBRARY_PATH="$bin" LD_DEBUG=libs "$bin/llama-server" --version > "$tmp/version.txt" 2> "$tmp/loader.txt"
             python3 - "$bin" "$tmp/loader.txt" <<'PY'
           import hashlib, json, re, sys
           from pathlib import Path
