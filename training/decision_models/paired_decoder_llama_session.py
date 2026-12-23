@@ -97,7 +97,6 @@ def _read_local(port: int, path: str, request: dict | None, deadline: float) -> 
         if response.status != 200:
             raise ValueError("local native HTTP response is not successful")
         raw = response.read(MAX_RAW_BYTES + 1)
-        _remaining(deadline)
         if len(raw) > MAX_RAW_BYTES:
             raise ValueError("local native response exceeds bound")
         return raw
@@ -135,6 +134,7 @@ def collect_transaction(inputs: dict, ordinal: int, metadata: dict, *,
     def read(path, request):
         raw = _read_local(port, path, request, deadline)
         retained.append({"path": path, "request": request, "response": raw})
+        _remaining(deadline)
         value = _strict_json(raw)
         if not isinstance(value, dict):
             raise ValueError("local native response must be an object")
