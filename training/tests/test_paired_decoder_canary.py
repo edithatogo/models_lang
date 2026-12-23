@@ -294,6 +294,23 @@ class PairedDecoderLedgerTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             self.ledger.initialize(self.work, self.inputs)
 
+    def test_initialization_fsyncs_parent_directory_before_acknowledgement(self):
+        import os
+        from unittest.mock import patch
+        parent = self.work.parent
+        expected = parent.stat()
+        real_fsync = os.fsync
+        synced = []
+
+        def observe(fd):
+            actual = os.fstat(fd)
+            real_fsync(fd)
+            synced.append((actual.st_dev, actual.st_ino))
+
+        with patch.object(self.ledger.os, "fsync", side_effect=observe):
+            self.ledger.initialize(parent / "fresh-ledger", self.inputs)
+        self.assertIn((expected.st_dev, expected.st_ino), synced)
+
     def test_interruption_preserves_completed_active_and_unstarted_slots(self):
         self.ledger.start_arm(self.work, self.inputs, 0)
         record = self.completed()
