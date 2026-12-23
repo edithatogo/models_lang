@@ -10,6 +10,7 @@ on:
       - 'training/decision_models/**'
       - 'training/tests/test_decision_trial_plan.py'
       - 'training/tests/test_paired_decoder_receipt.py'
+      - 'training/tests/test_paired_decoder_canary.py'
       - 'contracts/paired-decoder-qualification.schema.json'
       - 'training/tests/test_decision_runner_policy.py'
       - 'training/tests/test_free_native_preparation.py'
@@ -25,6 +26,7 @@ on:
       - 'training/decision_models/**'
       - 'training/tests/test_decision_trial_plan.py'
       - 'training/tests/test_paired_decoder_receipt.py'
+      - 'training/tests/test_paired_decoder_canary.py'
       - 'contracts/paired-decoder-qualification.schema.json'
       - 'training/tests/test_decision_runner_policy.py'
       - 'training/tests/test_free_native_preparation.py'
@@ -60,6 +62,10 @@ jobs:
           python3 -m models_lang_decisions.runner --bundle "$RUNNER_TEMP/elephant-bundle.json" --output "$RUNNER_TEMP/elephant-preflight.json"
       - name: Validate portable paired-decoder receipts offline
         run: python3 -m unittest training.tests.test_paired_decoder_receipt -v
+      - name: Freeze the paired-decoder canary offline
+        run: |
+          python3 -m unittest training.tests.test_paired_decoder_canary -v
+          python3 training/decision_models/freeze_paired_decoder_canary.py --output "$RUNNER_TEMP/paired-decoder-canary-plan.json"
       - name: Prepare all three free native trials without dispatch
         env:
           PYTHONPATH: src
