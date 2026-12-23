@@ -107,7 +107,7 @@ def build_preparation(experiment_id: str, *, created_at: str | None = None) -> d
             raise ValueError("historical_evidence_digest_mismatch: " + str(path))
         for raw, git_blob in ((historical, record["original_git_blob"]),
                               (observed, record["observed_git_blob"])):
-            header = f"blob {len(raw)}\\0".encode("ascii")
+            header = f"blob {len(raw)}\0".encode("ascii")
             if hashlib.sha1(header + raw, usedforsecurity=False).hexdigest() != git_blob:
                 raise ValueError("historical_evidence_digest_mismatch: " + str(path))
         reconciliations.append({
