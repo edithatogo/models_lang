@@ -9,6 +9,8 @@ on:
       - 'pyproject.toml'
       - 'training/decision_models/**'
       - 'training/tests/test_decision_trial_plan.py'
+      - 'training/tests/test_paired_decoder_receipt.py'
+      - 'contracts/paired-decoder-qualification.schema.json'
       - 'training/tests/test_decision_runner_policy.py'
       - 'training/tests/test_free_native_preparation.py'
       - 'conductor/tracks/local-model-qualification_20261108/evidence/pinned-native-canaries-20261216/**'
@@ -22,6 +24,8 @@ on:
       - 'pyproject.toml'
       - 'training/decision_models/**'
       - 'training/tests/test_decision_trial_plan.py'
+      - 'training/tests/test_paired_decoder_receipt.py'
+      - 'contracts/paired-decoder-qualification.schema.json'
       - 'training/tests/test_decision_runner_policy.py'
       - 'training/tests/test_free_native_preparation.py'
       - 'conductor/tracks/local-model-qualification_20261108/evidence/pinned-native-canaries-20261216/**'
@@ -54,6 +58,8 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_native_decisions.py' -v
           python3 training/decision_models/freeze_canary.py --model baselabs/elephant-1 --output "$RUNNER_TEMP/elephant-bundle.json"
           python3 -m models_lang_decisions.runner --bundle "$RUNNER_TEMP/elephant-bundle.json" --output "$RUNNER_TEMP/elephant-preflight.json"
+      - name: Validate portable paired-decoder receipts offline
+        run: python3 -m unittest training.tests.test_paired_decoder_receipt -v
       - name: Prepare all three free native trials without dispatch
         env:
           PYTHONPATH: src
