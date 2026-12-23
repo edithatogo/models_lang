@@ -116,7 +116,7 @@ def _completed(record: dict, expected: dict) -> dict:
         if record["arm"] == "baseline":
             raise ValueError("baseline must not report draft counts")
         proposed, accepted = timings.get("draft_n"), timings.get("draft_n_accepted")
-        _integer(proposed, "proposed draft tokens", minimum=1)
+        _integer(proposed, "proposed draft tokens")
         _integer(accepted, "accepted draft tokens")
         if accepted > proposed:
             raise ValueError("accepted count exceeds proposed count")
@@ -199,7 +199,12 @@ def summarize_evidence(inputs: dict, records: list[dict]) -> dict:
                 "valid_json": sum(x["valid_json"] is True for x in completed),
                 "correct": sum(x["correct"] is True for x in completed),
                 "draft_activity_observed": (
-                    sum(x["proposed_draft_tokens"] is not None for x in completed)
+                    sum(x["proposed_draft_tokens"] is not None and x["proposed_draft_tokens"] > 0
+                        for x in completed)
+                    if arm == "accelerated" else None
+                ),
+                "draft_activity_zero": (
+                    sum(x["proposed_draft_tokens"] == 0 for x in completed)
                     if arm == "accelerated" else None
                 ),
                 "draft_activity_unknown": (
