@@ -82,3 +82,40 @@ jobs:
           LFM3-VL-2B-DFlash2-GGUF 029d22bdaef815fd6ec44e9a6b01521b947a1729 LFM3-VL-2B-DFlash2-Q4_0.gguf 231948064 398886c763983af2c9647a491e7729e5b3281a66
           LFM3-VL-2B-DSpark-GGUF 72de8b7c68c5d25a7e08ec09ffaf38033d5f8575 LFM3-VL-2B-DSpark-Q4_0.gguf 192662336 7a79fbb89d0cbb14f2d2d78396e96d0320b94306
           ASSETS
+
+      # One bounded evidence run after owner confirmation; not ordinary CI downloads.
+      - name: Verify four pinned vision GGUF files without loading models
+        if: >-
+          github.repository == 'edithatogo/models_lang' &&
+          github.event_name == 'pull_request' &&
+          github.event.action == 'opened' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.head_ref == 'conductor/lfm3-vision-asset-byte-preflight-20261224' &&
+          github.run_attempt == '1'
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          test "$(df -PB1 "$RUNNER_TEMP" | awk 'NR==2 {print $4}')" -ge 2147483648
+          tmp="$(mktemp -d "$RUNNER_TEMP/lfm3-weights.XXXXXX")"
+          trap 'rm -rf "$tmp"' EXIT
+          while read -r model rev file bytes expected; do
+            printf 'Verifying frozen asset %s/%s at %s\n' "$model" "$file" "$rev"
+            target="$tmp/$file"
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+              --connect-timeout 15 --max-time 100 --max-filesize "$bytes" \
+              "https://huggingface.co/LiquidAI/$model/resolve/$rev/$file" --output "$target"
+            actual_bytes="$(wc -c < "$target")"
+            test "$actual_bytes" -eq "$bytes"
+            printf '%s  %s\n' "$expected" "$target" | sha256sum --check --strict
+            actual="$(sha256sum "$target" | cut -d ' ' -f 1)"
+            jq -cn --arg model "LiquidAI/$model" --arg rev "$rev" --arg file "$file" \
+              --argjson bytes "$actual_bytes" --arg expected "$expected" --arg actual "$actual" \
+              '{evidence_kind:"observed_gguf_asset_bytes",model:$model,revision:$rev,path:$file,size_bytes:$bytes,publisher_sha256:$expected,observed_sha256:$actual,weight_bytes_verified:true,model_loaded:false,inference_attempts:0,admission:"none"}'
+            rm -f "$target"
+          done <<'ASSETS'
+          LFM3-VL-2B-GGUF 1add221a5ea6c047fcf1eaaf2d247939d7cf8849 LFM3-VL-2B-QAD-Q4_0.gguf 1049615648 621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6
+          LFM3-VL-2B-GGUF 1add221a5ea6c047fcf1eaaf2d247939d7cf8849 mmproj-LFM3-VL-2B-F16.gguf 378996032 1d8e6e58eefc093e09d6332f081516e1ddbd5b35cfca7f35463fb270db230b1e
+          LFM3-VL-2B-DFlash2-GGUF 029d22bdaef815fd6ec44e9a6b01521b947a1729 LFM3-VL-2B-DFlash2-Q4_0.gguf 231948064 f6df837d96a28440f252450cabc8ba9555300eb86f68231c75ffeac9c596feeb
+          LFM3-VL-2B-DSpark-GGUF 72de8b7c68c5d25a7e08ec09ffaf38033d5f8575 LFM3-VL-2B-DSpark-Q4_0.gguf 192662336 191b6f39f08c90dbc8e016cbcf155c2338ba7fe6444968fb1ae7e2d024ab96fc
+          ASSETS
+          echo 'Four vision asset byte checks passed; temporary model and projector files deleted; no model loading or inference.'
