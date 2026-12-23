@@ -24,3 +24,19 @@
 - Disallow a 'supported' status until actual execution demonstrates the required modality, tool schema, context and accuracy on an accessible device. Mark absent hardware `unverified`, not `passed`.
 
 The benchmark engine should use reusable existing frameworks where fit for purpose (e.g. llama.cpp or vLLM serving, pytest for task cases, standard metrics libraries and established LM evaluation harnesses); do not write a new inference backend.
+
+## LFM3 target/drafter profile discovery — 23 December 2026
+
+All profiles remain **unverified locally; execution disabled**. The [pinned catalogue](../../../catalog/candidates.json) distinguishes four target representations from eight speculative drafters. A representation or publisher lineage is not an exact runtime admission.
+
+| Candidate runtime profile | Publisher evidence / limitation | Local qualification prerequisite |
+| --- | --- | --- |
+| GGUF target-only | Publisher target cards; exact files and projection where applicable in catalogue | Actual runtime build, platform, quantisation, context and source-verified assets |
+| DFlash2 native Metal tree | [lfm3-metal pinned README](https://github.com/Liquid4All/lfm3-metal/blob/18ba8fc8eec73050854254702af37084de235d28/README.md), Metal 4 neural accelerators, Apple GPU family 10 or newer; Mac M5/M6, iPhone A19/A20 with iOS 27+ | Exact accessible device and toolchain; engine and preparation dependency audit, no automatic downloads; separate plain/accelerated conditions |
+| DFlash2 GGUF single-path | [Pinned text drafter card](https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2-GGUF/blob/d061c25fbbc1c516a1e0ff077e0195bf860d2277/README.md) and [vision card](https://huggingface.co/LiquidAI/LFM3-VL-2B-DFlash2-GGUF/blob/029d22bdaef815fd6ec44e9a6b01521b947a1729/README.md); publisher test with llama.cpp 1.2.0, [observed test/conversion revision](https://github.com/ggml-org/llama.cpp/commit/08c00f2becc85024ef5cb4d705e402bf9a65b0a0) | Build and accelerator-specific smoke evidence; matched QAD target/quantisation, vision projector, asset checks; no native tree throughput extrapolation |
+| DSpark GGUF | [Pinned text card](https://huggingface.co/LiquidAI/LFM3-1.7B-DSpark-GGUF/blob/b97c93b75ee67b3dc0d59aa81f30026581e99475/README.md) and [vision card](https://huggingface.co/LiquidAI/LFM3-VL-2B-DSpark-GGUF/blob/72de8b7c68c5d25a7e08ec09ffaf38033d5f8575/README.md), publisher-tested llama.cpp 1.2.0; alternative for lower-compute hardware | Separate drafter and target pins, runtime-specific support, exact device test; do not infer M4 native Metal-engine support |
+| Snapdragon NPU | [Publisher reference device](https://www.liquid.ai/blog/lfm3-dflash2), Snapdragon 8 Elite Gen 5 / Galaxy S26 Ultra | Actual compatible vendor runtime and accessible device; Android/Pixel compatibility and export remain unknown |
+
+For the candidate host estate, distinguish Mac M5+ from M4/earlier; Windows CPU/CUDA and Debian NAS CPU from each other; Pixel/Android from the publisher's Snapdragon NPU. No actual host, accelerator, memory, driver, battery or throughput inventory has been collected. The native Metal reference is not a generic MLX implementation. Preserve target-only comparisons; the existing GitHub public runner policy supports bounded offline contract validation, not inference or paid fallback.
+
+The current v1 qualification-result contract already allows additive runtime/provenance fields but its OS enumeration does not represent Android/iOS. Do not label mobile runs as Linux/macOS to fit it. Review a backward-compatible, separately versioned mobile/paired-decoder receipt before admitting any such observation; do not change existing results or the current native decision contract here.

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "protocol_id": "lfm3-text-greedy-paired-canary-20261223",
+  "evidence_kind": "prospective_plan_only",
+  "data_class": "synthetic",
+  "modality": "text",
+  "execution_enabled": false,
+  "admission": "none",
+  "maximum_spend_usd": 0,
+  "target": {
+    "id": "LiquidAI/LFM3-1.7B-GGUF",
+    "revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+    "asset_path": "LFM3-1.7B-QAD-Q4_0.gguf",
+    "quantisation": "QAD-Q4_0"
+  },
+  "decoders": [
+    {
+      "method": "dflash2",
+      "verifier": "single_path",
+      "id": "LiquidAI/LFM3-1.7B-DFlash2-GGUF",
+      "revision": "d061c25fbbc1c516a1e0ff077e0195bf860d2277",
+      "asset_path": "LFM3-1.7B-DFlash2-Q4_0.gguf",
+      "quantisation": "Q4_0"
+    },
+    {
+      "method": "dspark",
+      "verifier": "single_path",
+      "id": "LiquidAI/LFM3-1.7B-DSpark-GGUF",
+      "revision": "b97c93b75ee67b3dc0d59aa81f30026581e99475",
+      "asset_path": "LFM3-1.7B-DSpark-Q4_0.gguf",
+      "quantisation": "Q4_0"
+    }
+  ],
+  "runtime_candidate": {
+    "name": "llama.cpp",
+    "publisher_reported_version": "1.2.0",
+    "reference_revision": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0",
+    "build_admitted": false,
+    "device_admitted": false
+  },
+  "mode": "greedy",
+  "context_tokens": 2048,
+  "max_output_tokens": 128,
+  "batch_size": 1,
+  "repetitions": 2,
+  "fixture_ids": [
+    "literal_fields",
+    "negation",
+    "chronology",
+    "missing_value",
+    "numeric_table",
+    "versioned_metadata",
+    "conflicting_record",
+    "bounded_classification"
+  ],
+  "order": "repeat_0_fixture_order_repeat_1_reverse_fixture_order_alternating_first_arm",
+  "input_serialization": "utf8_sorted_keys_compact_json_v1",
+  "requires_before_execution": [
+    "independent_agent_panel_review",
+    "protected_receiving",
+    "exact_device_and_runtime_build_observation",
+    "verified_target_drafter_tokenizer_template_asset_bytes_and_licences",
+    "confirmed_runtime_specific_decoder_settings_and_identical_target_configuration",
+    "approved_canonical_token_serialization_and_stopping_rules",
+    "predeclared_resource_bounds_clock_and_thermal_reset_protocol",
+    "explicit_separate_execution_authorisation"
+  ],
+  "analysis": {
+    "greedy_fidelity": "report_exact_token_digest_and_length_agreement_for_every_completed_pair; report_all_planned_outcomes; any mismatch_or_incomplete_pair_precludes_canary_fidelity_pass",
+    "task_correctness": "exact JSON keys values and scalar types versus separate reference; malformed or extra text fails; report all scheduled arm outcomes and assessed denominator",
+    "performance": "descriptive paired whole-task latency only for matched completed pairs; report full denominators and per-arm timing separately; no general speed or energy claim",
+    "sampled_distribution": "deferred; separate prospectively reviewed statistical protocol with sample size and tolerance",
+    "vision": "deferred; separately pinned visual inputs and projection assets",
+    "scope": "functional development canary, not held-out scientific qualification"
+  }
+}

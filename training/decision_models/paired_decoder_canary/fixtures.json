@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "data_class": "synthetic",
+  "modality": "text",
+  "cases": [
+    {
+      "id": "literal_fields",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Extract the requested fields exactly. Return a JSON object with keys project and due_date. Note: Project Willow; due date 2027-02-03; owner Morgan."
+          }
+        ]
+      }
+    },
+    {
+      "id": "negation",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return JSON with key approved (boolean). The note states: the application was reviewed but was not approved."
+          }
+        ]
+      }
+    },
+    {
+      "id": "chronology",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return JSON with key first_event. Entries: 2026-12-08 parcel dispatched; 2026-12-05 label printed; 2026-12-09 parcel received."
+          }
+        ]
+      }
+    },
+    {
+      "id": "missing_value",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return JSON with key temperature_c; use null when no numeric temperature is given. Record: the sensor was inspected; temperature not recorded."
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric_table",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return JSON with keys count and unit for the row Birch. Table: Alder | 12 | boxes; Birch | 7 | cartons; Cedar | 3 | crates."
+          }
+        ]
+      }
+    },
+    {
+      "id": "versioned_metadata",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return JSON with keys document and edition from this note: Document QP-17, edition 3, replaces edition 2. The file name mentions QP-16, not the document identifier."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conflicting_record",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return JSON with key status. Use the literal value conflict if two equally authoritative records disagree. Record A: gate open. Record B: gate closed. Neither supersedes the other."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bounded_classification",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return JSON with key category, selecting billing or delivery. Message: My parcel arrived yesterday but the invoice contains a duplicate charge."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -152,6 +152,43 @@ class FreeNativePreparationTests(unittest.TestCase):
                     self.build()
                 path.write_bytes(original)
 
+    def test_historical_dependency_sources_are_recovered_without_replacing_current_bytes(self):
+        report = json.loads(self.build()["readiness.json"])
+        record_path = preparation.ARCHIVE / "research/dependency-source-reconciliation-20261223.json"
+        record_raw = (preparation.ROOT / record_path).read_bytes()
+        record = json.loads(record_raw)
+        rows = report["historical_source_reconciliations"]
+        self.assertEqual({row["path"] for row in rows}, {
+            "elephant/requirements.txt", "nemotron/requirements.txt",
+        })
+        self.assertEqual(report["source_file_sha256"][record_path.as_posix()],
+                         hashlib.sha256(record_raw).hexdigest())
+        for entry in record["files"]:
+            row = next(row for row in rows if row["path"] == entry["path"])
+            actual = (preparation.ROOT / preparation.ARCHIVE / entry["path"]).read_bytes()
+            original = entry["original_text_utf8"].encode("utf-8")
+            self.assertEqual(hashlib.sha256(original).hexdigest(), entry["original_sha256"])
+            self.assertEqual(hashlib.sha256(actual).hexdigest(), entry["observed_sha256"])
+            self.assertNotEqual(actual, original)
+            self.assertEqual(row["original_sha256"], entry["original_sha256"])
+            self.assertEqual(row["observed_sha256"], entry["observed_sha256"])
+            self.assertFalse(row["current_runtime_qualified"])
+            self.assertEqual(row["original_source_commit"], record["original_source_commit"])
+            self.assertEqual(report["source_file_sha256"][
+                (preparation.ARCHIVE / entry["path"]).as_posix()], entry["observed_sha256"])
+        self.assertFalse(report["execution_enabled"])
+
+    def test_unrecognised_archive_changes_and_changed_recovery_record_still_fail(self):
+        with self.inputs() as root:
+            for relative in ("elephant/requirements.txt", "nemotron/requirements.txt",
+                             "research/dependency-source-reconciliation-20261223.json"):
+                path = root / preparation.ARCHIVE / relative
+                original = path.read_bytes()
+                path.write_bytes(original + b"\n")
+                with self.subTest(path=relative), self.assertRaisesRegex(ValueError, "digest_mismatch"):
+                    self.build()
+                path.write_bytes(original)
+
     def test_invalid_mammoth_inventory_is_rejected(self):
         with self.inputs() as root:
             path = root / preparation.ARCHIVE / "research/mammoth-assets.json"
