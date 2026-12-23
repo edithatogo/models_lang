@@ -821,5 +821,150 @@ class PairedDecoderIntegratedFixtureTests(unittest.TestCase):
             self.integration.bind_integrated_fixture_receipts(self.work, self.inputs, headers)
 
 
+
+class PairedDecoderLocalSessionTests(unittest.TestCase):
+    """Ordinary loopback transport against our own inert HTTP fixture."""
+    def setUp(self):
+        from training.decision_models import paired_decoder_llama_session as session
+        self.session = session
+        self.fixture = PairedDecoderAdapterTests()
+        self.fixture.setUp()
+        self.inputs = self.fixture.inputs
+
+    def test_prepare_launch_rechecks_local_paths_and_remains_held(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        adapter = self.fixture.adapter
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            runtime = root / "runtime"
+            assets = root / "assets"
+            home = root / "home"
+            for directory in (runtime, assets, home):
+                directory.mkdir()
+            binary = runtime / "llama-server"
+            binary.write_bytes(b"fictional executable")
+            binary.chmod(0o700)
+            expected_assets = {}
+            for key, value in adapter.ASSETS.items():
+                payload = ("fixture-" + key).encode()
+                (assets / value[2]).write_bytes(payload)
+                expected_assets[key] = (*value[:3], len(payload), hashlib.sha256(payload).hexdigest())
+            with patch.object(adapter, "ASSETS", expected_assets), patch.object(
+                    adapter, "BINARY_SHA256", hashlib.sha256(binary.read_bytes()).hexdigest()):
+                baseline = self.session.prepare_launch(self.inputs, 0, runtime, assets, home)
+                draft = self.session.prepare_launch(self.inputs, 1, runtime, assets, home)
+                self.assertFalse(baseline["execution_enabled"])
+                self.assertEqual(baseline["admission"], "none")
+                self.assertEqual(baseline["argv"][0], str(binary))
+                self.assertNotIn("--model-draft", baseline["argv"])
+                self.assertIn("--model-draft", draft["argv"])
+                self.assertEqual(draft["argv"][draft["argv"].index("--model-draft") + 1],
+                                 str(assets / expected_assets["dflash2"][2]))
+                self.assertEqual(draft["environment"]["LD_LIBRARY_PATH"], str(runtime))
+                self.assertEqual(set(draft["environment"]), {"PATH", "HOME", "LD_LIBRARY_PATH"})
+                (assets / expected_assets["dflash2"][2]).write_bytes(b"changed bytes")
+                with self.assertRaises(ValueError):
+                    self.session.prepare_launch(self.inputs, 1, runtime, assets, home)
+
+    def serve(self, tx, *, redirect=False, oversize=False):
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        import threading
+        calls = []
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+            def handle_step(self):
+                length = int(self.headers.get("Content-Length", "0"))
+                request = json.loads(self.rfile.read(length)) if length else None
+                index = len(calls)
+                calls.append((self.path, request))
+                if index >= len(tx):
+                    self.send_error(400)
+                    return
+                if redirect and index == 0:
+                    self.send_response(302)
+                    self.send_header("Location", "/unexpected")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+                raw = tx[index]["response"]
+                if oversize and index == 0:
+                    raw += b" " * (1024 * 1024 + 1)
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                try:
+                    self.wfile.write(raw)
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
+            do_GET = handle_step
+            do_POST = handle_step
+        server = HTTPServer(("127.0.0.1", 0), Handler)
+        thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01},
+                                  daemon=True)
+        thread.start()
+        def cleanup():
+            server.shutdown()
+            thread.join(timeout=2)
+            server.server_close()
+        self.addCleanup(cleanup)
+        return server.server_port, calls
+
+    def test_real_loopback_sequence_replays_exact_saved_transaction(self):
+        import time
+        tx = self.fixture.transaction(1)
+        port, calls = self.serve(tx)
+        retained = []
+        result = self.session.collect_transaction(
+            self.inputs, 1, self.fixture.metadata(), port=port,
+            deadline=time.monotonic() + 5, retained=retained)
+        self.assertEqual(calls, [(x["path"], x["request"]) for x in tx])
+        self.assertEqual(retained, tx)
+        self.assertEqual(result["record"]["raw_response"], tx[-1]["response"])
+        self.assertGreater(result["record"]["whole_task_ms"], 0)
+        self.assertEqual(result["admission"], "none")
+        self.assertFalse(result["native_qualification"])
+        self.assertEqual(result["evidence_kind"], "synthetic_contract_fixture")
+
+    def test_bad_props_or_prompt_witness_stops_before_completion(self):
+        import time
+        for reason in ("props", "prompt"):
+            with self.subTest(reason=reason):
+                tx = self.fixture.transaction(1)
+                prior = None
+                if reason == "props":
+                    props = json.loads(tx[0]["response"])
+                    props["chat_template"] = "changed"
+                    tx[0]["response"] = json.dumps(props).encode()
+                else:
+                    prior = {"rendered_prompt_sha256": "0" * 64, "prompt_ids_sha256": "1" * 64}
+                port, calls = self.serve(tx)
+                retained = []
+                with self.assertRaises(ValueError):
+                    self.session.collect_transaction(
+                        self.inputs, 1, self.fixture.metadata(), port=port,
+                        deadline=time.monotonic() + 5, retained=retained,
+                        prior_prompt=prior)
+                self.assertEqual(len(calls), 1 if reason == "props" else 3)
+                self.assertEqual(len(retained), len(calls))
+                self.assertNotIn("/completion", [path for path, _ in calls])
+
+    def test_no_redirect_oversize_or_expired_budget_dispatch(self):
+        import time
+        tx = self.fixture.transaction(0)
+        for mode in ("redirect", "oversize", "expired"):
+            with self.subTest(mode=mode):
+                port, calls = self.serve(tx, redirect=mode == "redirect", oversize=mode == "oversize")
+                with self.assertRaises((ValueError, TimeoutError)):
+                    self.session.collect_transaction(
+                        self.inputs, 0, self.fixture.metadata(), port=port,
+                        deadline=time.monotonic() + (0 if mode == "expired" else 5),
+                        retained=[])
+                self.assertEqual(len(calls), 0 if mode == "expired" else 1)
+
+
 if __name__ == "__main__":
     unittest.main()
