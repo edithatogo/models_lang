@@ -544,5 +544,156 @@ class PairedDecoderProcessSupervisorTests(unittest.TestCase):
             self.ledger.start_arm(self.work, self.inputs, 1)
 
 
+
+class PairedDecoderAdapterTests(unittest.TestCase):
+    """Exact pinned API shapes with fictional saved responses; no network or model."""
+    def setUp(self):
+        from training.decision_models import paired_decoder_llama_adapter as adapter
+        self.adapter = adapter
+        self.inputs = read_inputs()
+
+    def metadata(self, changed=False):
+        from types import SimpleNamespace
+        template = "fictional chat template"
+        fields = {
+            "tokenizer.ggml.tokens": SimpleNamespace(
+                parts=[memoryview(b"raw-key-type"), memoryview(b"changed" if changed else b"token-values")]),
+            "tokenizer.chat_template": SimpleNamespace(
+                parts=[memoryview(b"template-key-type"), memoryview(template.encode("utf-8"))],
+                contents=lambda: template),
+        }
+        return self.adapter.tokenizer_witness(fields)
+
+    def transaction(self, ordinal=0):
+        import json
+        plan = self.adapter.arm_plan(self.inputs, ordinal)
+        prompt = "fictional rendered user message"
+        tokens = [1, 2, 3]
+        settings = {k: plan["completion_settings"][k] for k in
+                    ("seed", "temperature", "dynatemp_range", "samplers", "n_probs",
+                     "mirostat", "repeat_penalty", "presence_penalty", "frequency_penalty",
+                     "dry_multiplier", "n_predict", "ignore_eos", "stop", "stream",
+                     "logit_bias", "grammar", "lora")}
+        settings["backend_sampling"] = False
+        settings["speculative.types"] = plan["decoder_mode"]
+        timings = {"cache_n": 0, "prompt_ms": 1, "predicted_ms": 2}
+        if plan["arm"] == "accelerated":
+            timings.update(draft_n=4, draft_n_accepted=2)
+        response = {
+            "content": '{"project":"Willow","due_date":"2027-02-03"}',
+            "tokens": [10, 20, 30], "tokens_predicted": 3,
+            "tokens_evaluated": 3, "id_slot": 0, "stop": True, "stop_type": "eos",
+            "stopping_word": "", "truncated": False, "timings": timings,
+            "generation_settings": settings,
+        }
+        return [
+            {"path": "/props", "request": None, "response": json.dumps({
+                "chat_template": "fictional chat template",
+                "default_generation_settings": {"n_ctx": 2048},
+            }).encode()},
+            {"path": "/apply-template", "request": plan["template_request"],
+             "response": json.dumps({"prompt": prompt}).encode()},
+            {"path": "/tokenize", "request": {"content": prompt, "add_special": True,
+                                             "parse_special": True, "with_pieces": False},
+             "response": json.dumps({"tokens": tokens}).encode()},
+            {"path": "/completion", "request": {**plan["completion_settings"], "prompt": tokens},
+             "response": json.dumps(response).encode()},
+        ]
+
+    def test_frozen_baseline_and_drafter_arguments_and_asset_identities(self):
+        arms = [self.adapter.arm_plan(self.inputs, i) for i in range(64)]
+        for arm in arms:
+            self.assertFalse(arm["execution_enabled"])
+            self.assertEqual(arm["admission"], "none")
+            self.assertEqual(arm["runtime_revision"], "08c00f2becc85024ef5cb4d705e402bf9a65b0a0")
+            self.assertIn("--offline", arm["common_args"])
+            self.assertIn("--no-warmup", arm["common_args"])
+            self.assertEqual(arm["completion_settings"]["n_predict"], 128)
+            self.assertEqual(arm["completion_settings"]["temperature"], 0)
+            self.assertNotIn("expected", arm["template_request"])
+            self.assertEqual(arm["target"]["path"], "LFM3-1.7B-QAD-Q4_0.gguf")
+            if arm["arm"] == "baseline":
+                self.assertIsNone(arm["drafter"])
+                self.assertEqual(arm["decoder_mode"], "none")
+            else:
+                self.assertEqual(arm["decoder_mode"], "draft-" + arm["method"])
+                self.assertEqual(arm["draft_args"][arm["draft_args"].index("--spec-draft-n-max") + 1],
+                                 "15" if arm["method"] == "dflash2" else "9")
+        self.assertEqual(sum(x["arm"] == "accelerated" for x in arms), 32)
+
+    def test_streamed_file_hash_witness_rejects_wrong_bytes(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "fixture"
+            path.write_bytes(b"fictional")
+            expected = hashlib.sha256(b"fictional").hexdigest()
+            row = self.adapter.verify_file(path, 9, expected)
+            self.assertEqual(row["sha256"], expected)
+            self.assertEqual(row["size_bytes"], 9)
+            with self.assertRaises(ValueError):
+                self.adapter.verify_file(path, 10, expected)
+            with self.assertRaises(ValueError):
+                self.adapter.verify_file(path, 9, "0" * 64)
+
+    def test_tokenizer_raw_metadata_witness_and_template_identity(self):
+        a, b = self.metadata(), self.metadata(True)
+        self.assertNotEqual(a["tokenizer_sha256"], b["tokenizer_sha256"])
+        self.assertEqual(a["chat_template_sha256"], b["chat_template_sha256"])
+        self.assertEqual(a["chat_template_sha256"],
+                         hashlib.sha256(b"fictional chat template").hexdigest())
+        self.assertEqual([x["key"] for x in a["fields"]],
+                         ["tokenizer.chat_template", "tokenizer.ggml.tokens"])
+        self.assertEqual(self.adapter.tokenizer_witness({}), None)
+
+    def test_saved_transaction_reuses_raw_tokens_and_binds_existing_record(self):
+        for i in (0, 1):
+            tx = self.transaction(i)
+            result = self.adapter.replay_fixture_arm(
+                self.inputs, i, self.metadata(), tx, 5.0)
+            self.assertEqual(result["admission"], "none")
+            self.assertFalse(result["native_qualification"])
+            self.assertEqual(result["record"]["raw_response"], tx[-1]["response"])
+            self.assertEqual(result["record"]["prompt_ids"], [1, 2, 3])
+            self.assertEqual(result["witness"]["steps"][-1]["response_sha256"],
+                             hashlib.sha256(tx[-1]["response"]).hexdigest())
+            self.assertEqual(result["witness"]["tokenizer_sha256"],
+                             self.metadata()["tokenizer_sha256"])
+
+    def test_replay_rejects_changed_settings_requests_template_or_tokens(self):
+        for changed in ("context", "template", "mode", "temperature", "samplers",
+                        "request", "ids", "path", "missing_settings", "extra_step"):
+            tx = self.transaction(1)
+            if changed in ("context", "template"):
+                response = json.loads(tx[0]["response"])
+                if changed == "context":
+                    response["default_generation_settings"]["n_ctx"] = 4096
+                else:
+                    response["chat_template"] = "changed"
+                tx[0]["response"] = json.dumps(response).encode()
+            elif changed in ("mode", "temperature", "samplers", "missing_settings"):
+                response = json.loads(tx[3]["response"])
+                settings = response["generation_settings"]
+                if changed == "mode":
+                    settings["speculative.types"] = "none"
+                elif changed == "temperature":
+                    settings["temperature"] = 0.7
+                elif changed == "samplers":
+                    settings["samplers"] = ["top_k", "temperature"]
+                else:
+                    settings.pop("seed")
+                tx[3]["response"] = json.dumps(response).encode()
+            elif changed == "request":
+                tx[3]["request"]["cache_prompt"] = True
+            elif changed == "ids":
+                tx[3]["request"]["prompt"] = [9]
+            elif changed == "path":
+                tx[1]["path"] = "/completion"
+            else:
+                tx.append(tx[-1])
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                self.adapter.replay_fixture_arm(self.inputs, 1, self.metadata(), tx, 5.0)
+
+
 if __name__ == "__main__":
     unittest.main()
