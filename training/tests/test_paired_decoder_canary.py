@@ -516,6 +516,23 @@ class PairedDecoderProcessSupervisorTests(unittest.TestCase):
                 self.assertTrue(all(row["status"] == "not_attempted"
                                     for row in self.ledger.recover(self.work, self.inputs)))
 
+    def test_oversized_terminal_response_cannot_publish_completion(self):
+        record = self.record()
+        raw = record["raw_response"]
+        record["raw_response"] = raw + b" " * (self.ledger.MAX_RAW_BYTES + 1 - len(raw))
+        result = self.run_fixture(read_record=lambda: record)
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(result["reason"], "terminal_fixture_evidence_invalid")
+        self.assertEqual(result["omitted_raw_response_bytes"], len(record["raw_response"]))
+        self.assertEqual(result["omitted_raw_response_sha256"],
+                         hashlib.sha256(record["raw_response"]).hexdigest())
+        rows = self.ledger.recover(self.work, self.inputs)
+        self.assertEqual(rows[0]["status"], "failed")
+        self.assertIsNone(rows[0]["raw_response"])
+        saved = json.loads((self.root / "ledger-000.supervision.json").read_bytes())
+        self.assertEqual(saved, result)
+        self.assertTrue(all(x["status"] == "not_attempted" for x in rows[1:]))
+
     def test_nonzero_exit_retains_failure_and_halts_schedule(self):
         result = self.run_fixture(spawn=lambda: self.spawn(0, 0.15, 3))
         self.assertEqual(result["status"], "failed")
