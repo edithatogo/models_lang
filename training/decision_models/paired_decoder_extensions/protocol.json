@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "protocol_id": "lfm3-sampled-and-vision-extension-20261223",
+  "evidence_kind": "prospective_plan_only",
+  "data_class": "synthetic",
+  "execution_enabled": false,
+  "admission": "none",
+  "maximum_spend_usd": 0,
+  "parent_greedy_candidate": "bf9f649ce34d74dbeec702169acefc237d4dbf3e",
+  "parent_greedy_protocol_blob": "93fb64f644aee121b11c393858c3b8ae35ca8e68",
+  "runtime_candidate": {
+    "name": "llama.cpp",
+    "reference_revision": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0",
+    "build_admitted": false,
+    "device_admitted": false
+  },
+  "context_tokens": 2048,
+  "max_output_tokens": 128,
+  "batch_size": 1,
+  "order": "alternate_fixture_direction_and_first_arm_by_repetition",
+  "sampled": {
+    "repetitions": 8,
+    "seed_namespace": 20261223,
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 50,
+      "repeat_penalty": 1
+    },
+    "scope": "descriptive_canary_not_equivalence",
+    "draft_sampling": {
+      "dflash2": "probabilistic_verifier_required_and_unverified",
+      "dspark": "exact_LFM3_head_probabilistic_verifier_support_unverified"
+    }
+  },
+  "vision": {
+    "greedy_repetitions": 2,
+    "fixture_ids": [
+      "table_a",
+      "table_b",
+      "chart_a",
+      "chart_b",
+      "spatial_a",
+      "spatial_b",
+      "header_a",
+      "header_b"
+    ],
+    "target": {
+      "id": "LiquidAI/LFM3-VL-2B-GGUF",
+      "revision": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+      "asset_path": "LFM3-VL-2B-QAD-Q4_0.gguf",
+      "quantisation": "QAD-Q4_0"
+    },
+    "projection": {
+      "asset_path": "mmproj-LFM3-VL-2B-F16.gguf",
+      "hub_oid": "cf612026e7fb7fe3e0636e654ceb02dbcab7995d",
+      "size_bytes": 378996032
+    },
+    "decoders": [
+      {
+        "method": "dflash2",
+        "verifier": "single_path",
+        "id": "LiquidAI/LFM3-VL-2B-DFlash2-GGUF",
+        "revision": "029d22bdaef815fd6ec44e9a6b01521b947a1729",
+        "asset_path": "LFM3-VL-2B-DFlash2-Q4_0.gguf",
+        "quantisation": "Q4_0"
+      },
+      {
+        "method": "dspark",
+        "verifier": "single_path",
+        "id": "LiquidAI/LFM3-VL-2B-DSpark-GGUF",
+        "revision": "72de8b7c68c5d25a7e08ec09ffaf38033d5f8575",
+        "asset_path": "LFM3-VL-2B-DSpark-Q4_0.gguf",
+        "quantisation": "Q4_0"
+      }
+    ]
+  },
+  "requires_before_execution": [
+    "all_parent_greedy_native_prerequisites",
+    "independent_review_of_extension_and_frozen_inputs",
+    "successful_protected_receiving_and_native_software_prequalification",
+    "exact_sampling_pipeline_and_probabilistic_verification_support_per_head_and_modality",
+    "byte_verified_model_projector_tokenizer_template_and_preprocessing",
+    "approved_task_scoring_token_and_stop_conventions",
+    "resource_bounds_and_zero_cost_route",
+    "separate_execution_authorisation"
+  ],
+  "analysis": {
+    "greedy_vision": "all_completed_pairs_exact_token_agreement_and_separate_image_task_correctness; each contrast_group_requires_both_answers_correct_for_grounding_evidence",
+    "sampled": "four prespecified bounded projections: completion, valid_json_success, exact_reference_success, normalized_output_length; no seedwise equality requirement; initial canary descriptive only",
+    "confirmatory": "paired mean differences in [-1,1]; familywise 95% Hoeffding simultaneous intervals for 16 endpoints across four sampled conditions; provisional practical margin +/-0.10, target halfwidth <=0.05; fixed balanced fixtures; independent seed draws, no repeated inspection; independent statistical review and fresh preregistered schedule required; no full output distribution equivalence claim",
+    "vision_scope": "single synthetic still image per request; no video, real patient data or external corpora; multimodal encoding and projector runtime verification required"
+  }
+}
