@@ -1,0 +1,652 @@
+{
+  "evidence_kind": "observed_read_only_gguf_preflight_archive",
+  "schema_version": 1,
+  "admission": "none",
+  "native_qualification": false,
+  "model_loaded": false,
+  "inference_attempts": 0,
+  "source": {
+    "pr_url": "https://github.com/edithatogo/models_lang/pull/47",
+    "receipt_url": "https://github.com/edithatogo/models_lang/pull/47#issuecomment-8013607011",
+    "candidate_sha": "211ae3e8bb1020abda22236b452ffa3cc2d23223",
+    "base_sha": "79dab9f39b391d5264f71ff1691892a334d96f92",
+    "actual_checkout_sha": "20d07272c6b0f7f3712ba35e26e4ebeaad44d63a",
+    "run_url": "https://github.com/edithatogo/models_lang/actions/runs/51467162600",
+    "job_id": 159046902104,
+    "workflow_blob": "f872b3f4c4d1eefe6a84837a66de2c3f9fd12492",
+    "run_conclusion": "success"
+  },
+  "reader": {
+    "revision": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0",
+    "source_tree": "52aa7d622f95d6779209d0ca20d766b99898e6d6",
+    "source_files": [
+      {
+        "path": "LICENSE",
+        "git_blob_sha1": "e7dca554bcb802f98408383a864404e3aa4eacca",
+        "size_bytes": 1078
+      },
+      {
+        "path": "gguf-py/gguf/__init__.py",
+        "git_blob_sha1": "243defc4c1ca42d3713017d8902592f54ac849cd",
+        "size_bytes": 219
+      },
+      {
+        "path": "gguf-py/gguf/constants.py",
+        "git_blob_sha1": "e84fedfad5749a263625fa6ad87c9416a2a24371",
+        "size_bytes": 323956
+      },
+      {
+        "path": "gguf-py/gguf/gguf.py",
+        "git_blob_sha1": "651a81eb828248728f854c85c1a437b52892f275",
+        "size_bytes": 478
+      },
+      {
+        "path": "gguf-py/gguf/gguf_reader.py",
+        "git_blob_sha1": "e81268c12eafd1da3e99df6900d04526d928c53b",
+        "size_bytes": 17100
+      },
+      {
+        "path": "gguf-py/gguf/gguf_writer.py",
+        "git_blob_sha1": "e8e28195f5af088310fdfc95ae2d4738d81875f2",
+        "size_bytes": 86786
+      },
+      {
+        "path": "gguf-py/gguf/lazy.py",
+        "git_blob_sha1": "3aa10ec5e3d58a0576e6732e821bd1b2dd438e7e",
+        "size_bytes": 11989
+      },
+      {
+        "path": "gguf-py/gguf/metadata.py",
+        "git_blob_sha1": "d5836cc68d7a96cd267e70800994bb3cc7bfcad0",
+        "size_bytes": 39318
+      },
+      {
+        "path": "gguf-py/gguf/quants.py",
+        "git_blob_sha1": "4d0159af46d68f2f9e083156b51e4c1f9a42a1ba",
+        "size_bytes": 73179
+      },
+      {
+        "path": "gguf-py/gguf/tensor_mapping.py",
+        "git_blob_sha1": "707797fec008caf92d097ebf3c5d2611bf662f2c",
+        "size_bytes": 172376
+      },
+      {
+        "path": "gguf-py/gguf/utility.py",
+        "git_blob_sha1": "154351d8ed63c50f8a66cc0bb9152ec020414077",
+        "size_bytes": 13534
+      },
+      {
+        "path": "gguf-py/gguf/vocab.py",
+        "git_blob_sha1": "9b8b87cf6be72c83cd945c8adf89eeeb0fd82a25",
+        "size_bytes": 44624
+      },
+      {
+        "path": "gguf-py/pyproject.toml",
+        "git_blob_sha1": "3059e3716f9160dcdcf6a7232e70e5ebf54fe2cf",
+        "size_bytes": 1406
+      }
+    ],
+    "python": "3.12.3",
+    "dependency_lock_blob": "0bac073f8af24d724fc3ac3418c95436bef4b859",
+    "dependency_lock_source_run": "https://github.com/edithatogo/models_lang/actions/runs/49922400245",
+    "wheels": [
+      {
+        "name": "numpy",
+        "version": "2.5.5",
+        "url": "https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507"
+      },
+      {
+        "name": "pyyaml",
+        "version": "6.0.5",
+        "url": "https://files.pythonhosted.org/packages/04/ab/fceba584a2f90d2a598200c932c94f1c2ce6f01290a0b0a4971097e46004/pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "16aa9de7f6e3f71936a4bd131b00fe968a35c5964ae7a2af6395c69686860426"
+      }
+    ],
+    "import_scope": "source-only exercised reader subset; not every optional package feature"
+  },
+  "assets": [
+    {
+      "admission": "none",
+      "architecture": "lfm3",
+      "asset": "LFM3-1.7B-QAD-Q4_0.gguf",
+      "asset_bytes_verified": true,
+      "asset_sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+      "evidence_kind": "observed_read_only_gguf_metadata",
+      "inference_attempts": 0,
+      "licence_sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "model": "LiquidAI/LFM3-1.7B-GGUF",
+      "model_loaded": false,
+      "reader_mode": "r",
+      "reader_revision": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0",
+      "revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "tensor_count": 287,
+      "tokenizer_witness": {
+        "chat_template_sha256": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "fields": [
+          {
+            "key": "tokenizer.chat_template",
+            "sha256": "004984c4bb9b9a505d293344b2dda838f9df4d18fcbe1dce463a2c2ae168fcb2",
+            "size_bytes": 12172
+          },
+          {
+            "key": "tokenizer.ggml.add_bos_token",
+            "sha256": "91e718cd6074cd2c196a3c70c3d0720bc0fb6d0ac32365e59570d7556c91a820",
+            "size_bytes": 41
+          },
+          {
+            "key": "tokenizer.ggml.add_eos_token",
+            "sha256": "d4fc1a3c92b8b9d9456069121dab73c518d58f93632d91983ad51955f185e5f3",
+            "size_bytes": 41
+          },
+          {
+            "key": "tokenizer.ggml.bos_token_id",
+            "sha256": "c05f2b4149f5a976de902960bb00cf97f91ae05590f1fd07c19df87f223f63cc",
+            "size_bytes": 43
+          },
+          {
+            "key": "tokenizer.ggml.eos_token_id",
+            "sha256": "5edfc509a1e4aa29fd44b255cec364879d9418a1f9e353b32e2fb3b0510ed0f1",
+            "size_bytes": 43
+          },
+          {
+            "key": "tokenizer.ggml.merges",
+            "sha256": "04c431ae9ffac8d53d4107562620956083486ed9e020bb935b0938ad57ab1c44",
+            "size_bytes": 5531964
+          },
+          {
+            "key": "tokenizer.ggml.model",
+            "sha256": "0f384efcbf1157be6c063ea506f81e0afa58f71c1ebde0c4f13952b45f2a37a3",
+            "size_bytes": 44
+          },
+          {
+            "key": "tokenizer.ggml.padding_token_id",
+            "sha256": "bf8859337116245455ce2db73759550321cb025e2e6fbb6b7506ab0cb65a06e9",
+            "size_bytes": 47
+          },
+          {
+            "key": "tokenizer.ggml.pre",
+            "sha256": "7805fec4adcc8a41cc9f0a6d363104dd8f8380e2d7e5c9a76e9869dd0265a18d",
+            "size_bytes": 42
+          },
+          {
+            "key": "tokenizer.ggml.token_type",
+            "sha256": "b1b86644eabeddb33636084b935c5fdc2269e99d0af334a4621eb98770837814",
+            "size_bytes": 512049
+          },
+          {
+            "key": "tokenizer.ggml.tokens",
+            "sha256": "5e35b17fb50e4359da984755c7da799735bfe16923c2dca2fec76a4a8d62db6b",
+            "size_bytes": 2171490
+          }
+        ],
+        "tokenizer_sha256": "79aca1a0f9a97fc6fdbbd92bd5d0659dd4dfe22c716f7fcec899192f3472fe1c"
+      }
+    },
+    {
+      "admission": "none",
+      "architecture": "dflash",
+      "asset": "LFM3-1.7B-DFlash2-Q4_0.gguf",
+      "asset_bytes_verified": true,
+      "asset_sha256": "21f902addbb3c402f022a63fc2b06f94393eccc091de3c9da7f61451ddd63707",
+      "evidence_kind": "observed_read_only_gguf_metadata",
+      "inference_attempts": 0,
+      "licence_sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "model": "LiquidAI/LFM3-1.7B-DFlash2-GGUF",
+      "model_loaded": false,
+      "reader_mode": "r",
+      "reader_revision": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0",
+      "revision": "d061c25fbbc1c516a1e0ff077e0195bf860d2277",
+      "tensor_count": 81,
+      "tokenizer_witness": {
+        "chat_template_sha256": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "fields": [
+          {
+            "key": "tokenizer.chat_template",
+            "sha256": "004984c4bb9b9a505d293344b2dda838f9df4d18fcbe1dce463a2c2ae168fcb2",
+            "size_bytes": 12172
+          },
+          {
+            "key": "tokenizer.ggml.add_bos_token",
+            "sha256": "91e718cd6074cd2c196a3c70c3d0720bc0fb6d0ac32365e59570d7556c91a820",
+            "size_bytes": 41
+          },
+          {
+            "key": "tokenizer.ggml.add_eos_token",
+            "sha256": "d4fc1a3c92b8b9d9456069121dab73c518d58f93632d91983ad51955f185e5f3",
+            "size_bytes": 41
+          },
+          {
+            "key": "tokenizer.ggml.bos_token_id",
+            "sha256": "c05f2b4149f5a976de902960bb00cf97f91ae05590f1fd07c19df87f223f63cc",
+            "size_bytes": 43
+          },
+          {
+            "key": "tokenizer.ggml.eos_token_id",
+            "sha256": "5edfc509a1e4aa29fd44b255cec364879d9418a1f9e353b32e2fb3b0510ed0f1",
+            "size_bytes": 43
+          },
+          {
+            "key": "tokenizer.ggml.mask_token_id",
+            "sha256": "c2c6cc01ba1c551c7316a41239076904137bab23a66e554ac308224e5406d952",
+            "size_bytes": 44
+          },
+          {
+            "key": "tokenizer.ggml.merges",
+            "sha256": "04c431ae9ffac8d53d4107562620956083486ed9e020bb935b0938ad57ab1c44",
+            "size_bytes": 5531964
+          },
+          {
+            "key": "tokenizer.ggml.model",
+            "sha256": "0f384efcbf1157be6c063ea506f81e0afa58f71c1ebde0c4f13952b45f2a37a3",
+            "size_bytes": 44
+          },
+          {
+            "key": "tokenizer.ggml.padding_token_id",
+            "sha256": "bf8859337116245455ce2db73759550321cb025e2e6fbb6b7506ab0cb65a06e9",
+            "size_bytes": 47
+          },
+          {
+            "key": "tokenizer.ggml.pre",
+            "sha256": "7805fec4adcc8a41cc9f0a6d363104dd8f8380e2d7e5c9a76e9869dd0265a18d",
+            "size_bytes": 42
+          },
+          {
+            "key": "tokenizer.ggml.token_type",
+            "sha256": "b1b86644eabeddb33636084b935c5fdc2269e99d0af334a4621eb98770837814",
+            "size_bytes": 512049
+          },
+          {
+            "key": "tokenizer.ggml.tokens",
+            "sha256": "5e35b17fb50e4359da984755c7da799735bfe16923c2dca2fec76a4a8d62db6b",
+            "size_bytes": 2171490
+          }
+        ],
+        "tokenizer_sha256": "80b29f18da7ea23d2fc550e5d73a07cdf23cc61ea632c41d8e92a5ba849448a4"
+      }
+    },
+    {
+      "admission": "none",
+      "architecture": "dflash",
+      "asset": "LFM3-1.7B-DSpark-Q4_0.gguf",
+      "asset_bytes_verified": true,
+      "asset_sha256": "808008c748bb4f50b29c455ea4320cab1de84a5bda283e0c16d3a415161a4710",
+      "evidence_kind": "observed_read_only_gguf_metadata",
+      "inference_attempts": 0,
+      "licence_sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+      "model": "LiquidAI/LFM3-1.7B-DSpark-GGUF",
+      "model_loaded": false,
+      "reader_mode": "r",
+      "reader_revision": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0",
+      "revision": "b97c93b75ee67b3dc0d59aa81f30026581e99475",
+      "tensor_count": 62,
+      "tokenizer_witness": {
+        "chat_template_sha256": "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818",
+        "fields": [
+          {
+            "key": "tokenizer.chat_template",
+            "sha256": "004984c4bb9b9a505d293344b2dda838f9df4d18fcbe1dce463a2c2ae168fcb2",
+            "size_bytes": 12172
+          },
+          {
+            "key": "tokenizer.ggml.add_bos_token",
+            "sha256": "91e718cd6074cd2c196a3c70c3d0720bc0fb6d0ac32365e59570d7556c91a820",
+            "size_bytes": 41
+          },
+          {
+            "key": "tokenizer.ggml.add_eos_token",
+            "sha256": "d4fc1a3c92b8b9d9456069121dab73c518d58f93632d91983ad51955f185e5f3",
+            "size_bytes": 41
+          },
+          {
+            "key": "tokenizer.ggml.bos_token_id",
+            "sha256": "c05f2b4149f5a976de902960bb00cf97f91ae05590f1fd07c19df87f223f63cc",
+            "size_bytes": 43
+          },
+          {
+            "key": "tokenizer.ggml.eos_token_id",
+            "sha256": "5edfc509a1e4aa29fd44b255cec364879d9418a1f9e353b32e2fb3b0510ed0f1",
+            "size_bytes": 43
+          },
+          {
+            "key": "tokenizer.ggml.mask_token_id",
+            "sha256": "c2c6cc01ba1c551c7316a41239076904137bab23a66e554ac308224e5406d952",
+            "size_bytes": 44
+          },
+          {
+            "key": "tokenizer.ggml.merges",
+            "sha256": "04c431ae9ffac8d53d4107562620956083486ed9e020bb935b0938ad57ab1c44",
+            "size_bytes": 5531964
+          },
+          {
+            "key": "tokenizer.ggml.model",
+            "sha256": "0f384efcbf1157be6c063ea506f81e0afa58f71c1ebde0c4f13952b45f2a37a3",
+            "size_bytes": 44
+          },
+          {
+            "key": "tokenizer.ggml.padding_token_id",
+            "sha256": "bf8859337116245455ce2db73759550321cb025e2e6fbb6b7506ab0cb65a06e9",
+            "size_bytes": 47
+          },
+          {
+            "key": "tokenizer.ggml.pre",
+            "sha256": "7805fec4adcc8a41cc9f0a6d363104dd8f8380e2d7e5c9a76e9869dd0265a18d",
+            "size_bytes": 42
+          },
+          {
+            "key": "tokenizer.ggml.token_type",
+            "sha256": "b1b86644eabeddb33636084b935c5fdc2269e99d0af334a4621eb98770837814",
+            "size_bytes": 512049
+          },
+          {
+            "key": "tokenizer.ggml.tokens",
+            "sha256": "5e35b17fb50e4359da984755c7da799735bfe16923c2dca2fec76a4a8d62db6b",
+            "size_bytes": 2171490
+          }
+        ],
+        "tokenizer_sha256": "80b29f18da7ea23d2fc550e5d73a07cdf23cc61ea632c41d8e92a5ba849448a4"
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "model": "LiquidAI/LFM3-1.7B-DFlash2-GGUF",
+      "shared_fields_identical": true,
+      "shared_field_count": 11,
+      "additional_fields": [
+        {
+          "key": "tokenizer.ggml.mask_token_id",
+          "sha256": "c2c6cc01ba1c551c7316a41239076904137bab23a66e554ac308224e5406d952",
+          "size_bytes": 44
+        }
+      ],
+      "template_equal": true,
+      "licence_equal": true
+    },
+    {
+      "model": "LiquidAI/LFM3-1.7B-DSpark-GGUF",
+      "shared_fields_identical": true,
+      "shared_field_count": 11,
+      "additional_fields": [
+        {
+          "key": "tokenizer.ggml.mask_token_id",
+          "sha256": "c2c6cc01ba1c551c7316a41239076904137bab23a66e554ac308224e5406d952",
+          "size_bytes": 44
+        }
+      ],
+      "template_equal": true,
+      "licence_equal": true
+    }
+  ],
+  "software_runtime_libraries": {
+    "admission": "none",
+    "evidence_kind": "software_only_runtime_library_observation",
+    "inference_attempts": 0,
+    "model_loaded": false,
+    "observed_initializations": [
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-base.so.1.2.0",
+        "sha256": "7ad748547cf47a70bc8c8a9a6a055eefe6cf0ffc7c29c20efe7df8ca72e8bdfc",
+        "size_bytes": 969088
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml.so.1.2.0",
+        "sha256": "cfe565e41d23150d9ca766e40f915d1d6e0d8c45bce154ca53a2028dd39c8583",
+        "size_bytes": 51040
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libllama-common.so.1.1.1",
+        "sha256": "9a78e6ad94e5e932aac9ce2794850e615c1fc7a4d7dd4333894862c261f06ee1",
+        "size_bytes": 7415160
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libllama-server-impl.so",
+        "sha256": "563fd28403023c4da57ec9fe77b47e4cd5c11d9a9837cc4f9d9667e6070c7422",
+        "size_bytes": 8516224
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libllama.so.1.1.1",
+        "sha256": "2991cd75be520e450424dfca15968f6702376b916799eac5b5808bd26ada417a",
+        "size_bytes": 6223760
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libmtmd.so.1.1.1",
+        "sha256": "46b73b0d12eb33fb598ebe1a3e2eb34306a844da90506a08c184cbbbdfdf58b4",
+        "size_bytes": 3629824
+      },
+      {
+        "origin": "system",
+        "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+        "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f",
+        "size_bytes": 236616
+      },
+      {
+        "origin": "system",
+        "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+        "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+        "size_bytes": 2129424
+      },
+      {
+        "origin": "system",
+        "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+        "sha256": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a",
+        "size_bytes": 5309400
+      },
+      {
+        "origin": "system",
+        "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+        "size_bytes": 183024
+      },
+      {
+        "origin": "system",
+        "path": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+        "sha256": "135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1",
+        "size_bytes": 352304
+      },
+      {
+        "origin": "system",
+        "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+        "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a",
+        "size_bytes": 952616
+      },
+      {
+        "origin": "system",
+        "path": "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+        "sha256": "a40e7b67489bbd257e432c700ff8f6a1ad796425b5eccecdc2930127fdd86624",
+        "size_bytes": 696512
+      },
+      {
+        "origin": "system",
+        "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+        "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+        "size_bytes": 2592224
+      }
+    ],
+    "release_library_inventory": [
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-base.so.1.2.0",
+        "sha256": "7ad748547cf47a70bc8c8a9a6a055eefe6cf0ffc7c29c20efe7df8ca72e8bdfc",
+        "size_bytes": 969088
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-cpu-alderlake.so",
+        "sha256": "65a12e265af4fb26954d90f0be18f2835fdd47eefc531dad3cf4d1ce2e0be712",
+        "size_bytes": 1494856
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-cpu-cannonlake.so",
+        "sha256": "4fb6c0408f80393f9158dc90f9537a2c456ecf321070a33ed2483a6423dd2ef2",
+        "size_bytes": 1661744
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-cpu-cascadelake.so",
+        "sha256": "912adec54515dfa4d6cb7a417d3fee8a0aed7542501a9580aca33c980a7ec767",
+        "size_bytes": 1681928
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-cpu-cooperlake.so",
+        "sha256": "cce8a5f4d3a911a01128a54e36d31ce2029e72fd8ed9f3b5dff677a1c5fbbadf",
+        "size_bytes": 1682000
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-cpu-haswell.so",
+        "sha256": "523fc5a38ee310b71566d8455434f68000317c85fc4846934053cb7187d8efbb",
+        "size_bytes": 1502840
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-cpu-icelake.so",
+        "sha256": "1dd34d1d7f618c33f8b2352d6ebf653d600b24ef06f95eb98329160637e7c94c",
+        "size_bytes": 1681928
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-cpu-ivybridge.so",
+        "sha256": "303c1bbbe58b1977f2e0c6c29db00048c6de086dd79218734244c6687b3379a9",
+        "size_bytes": 1438464
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-cpu-piledriver.so",
+        "sha256": "71c74c044abc48e5cdb751f613c57a17ddf491cfcfe2aad3ff8530f62b86c0f2",
+        "size_bytes": 1434368
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-cpu-sandybridge.so",
+        "sha256": "7964736636b9c6ae3c5d7b4b7be0ccf08b92e4d88a6416ad2f5c24104cccc274",
+        "size_bytes": 1411808
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-cpu-sapphirerapids.so",
+        "sha256": "999bdd0c7c51e6ed165dfeb707db8006511bc7de912be5b310493c4ece491fe1",
+        "size_bytes": 1944200
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-cpu-skylakex.so",
+        "sha256": "74bf19e9822a609626c5939cac7b68cfa6b88f6a9a3c5bfdbd54a41c470bd308",
+        "size_bytes": 1661744
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-cpu-sse42.so",
+        "sha256": "875a50fc96bdc8248b55611a55c69876358566f9c000e873789c61d4e17e87f3",
+        "size_bytes": 1019336
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-cpu-x64.so",
+        "sha256": "2294315ab7c376942382348f31143a58e866ba54218fdcadc55e5ebc35f2c991",
+        "size_bytes": 1019448
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-cpu-zen4.so",
+        "sha256": "8fab1ac94922dbb106ef6cdd00ec301e6fc63d6dd2e2eff47816e9766f3f329d",
+        "size_bytes": 1682000
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml-rpc.so",
+        "sha256": "9749d41e1e0e45a056fa8c6fff3aa03a2629fdf49c0d5ee7dd4f3abb9e1887fb",
+        "size_bytes": 345464
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libggml.so.1.2.0",
+        "sha256": "cfe565e41d23150d9ca766e40f915d1d6e0d8c45bce154ca53a2028dd39c8583",
+        "size_bytes": 51040
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libllama-batched-bench-impl.so",
+        "sha256": "04c043c558cc6dbee6e6df5f515393f159a2221e0cb9bd6ce168b54bb04af329",
+        "size_bytes": 48904
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libllama-bench-impl.so",
+        "sha256": "73fe4c939dbc6c54e633752595e12338999923315d485155e0e000bbd891c7f3",
+        "size_bytes": 491032
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libllama-cli-impl.so",
+        "sha256": "3f495bcffb87ea9fa36bcdc9952a980a42c3ebf88e6131109595a342ee955956",
+        "size_bytes": 281232
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libllama-common.so.1.1.1",
+        "sha256": "9a78e6ad94e5e932aac9ce2794850e615c1fc7a4d7dd4333894862c261f06ee1",
+        "size_bytes": 7415160
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libllama-completion-impl.so",
+        "sha256": "7a798647c754ec4b934c985ffd676a24cc2a7b5d540b52380f8e668902db4904",
+        "size_bytes": 150832
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libllama-fit-params-impl.so",
+        "sha256": "51a5332e9cd45d9e5d2e8b7138828e24be2e0f94f684d9af5445488185121da8",
+        "size_bytes": 44304
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libllama-perplexity-impl.so",
+        "sha256": "b016f4059b13e19a335663a7542553012914fd7b65bfe735384ac4037bcbc0a6",
+        "size_bytes": 171912
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libllama-quantize-impl.so",
+        "sha256": "44a7093e9782c4bd5b0571f15c9f243d5615443e6af66e375dc384788145b30a",
+        "size_bytes": 111704
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libllama-server-impl.so",
+        "sha256": "563fd28403023c4da57ec9fe77b47e4cd5c11d9a9837cc4f9d9667e6070c7422",
+        "size_bytes": 8516224
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libllama.so.1.1.1",
+        "sha256": "2991cd75be520e450424dfca15968f6702376b916799eac5b5808bd26ada417a",
+        "size_bytes": 6223760
+      },
+      {
+        "origin": "release",
+        "path": "/home/runner/work/_temp/lfm3-runtime.0Opt6P/llama-b13358/libmtmd.so.1.1.1",
+        "sha256": "46b73b0d12eb33fb598ebe1a3e2eb34306a844da90506a08c184cbbbdfdf58b4",
+        "size_bytes": 3629824
+      }
+    ],
+    "scope": "LD_DEBUG=libs on verified --version invocation; not model-load libraries",
+    "trace_sha256": "cd8cb687529ae22ff27b97d75de7da514d8bce5115450ea424b99c432bcff3ea"
+  },
+  "limitations": [
+    "No native model load, tokenizer rendering, decoder compatibility, effective model-load library mapping, device qualification or inference observed.",
+    "Both drafters contain an additional mask-token field: raw identity is observed, semantic compatibility requires native review.",
+    "The runtime-library trace records initialization during --version only. Packaged library inventory is not a list of libraries used for inference.",
+    "Observed data transcribed from exact successful job logs; local temporary files were deleted. No weight bytes or complete loader trace are retained.",
+    "Personal noncommercial synthetic research scope only; independent provenance and scientific review, protected receiving and separate native execution admission remain required."
+  ]
+}
