@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "data_class": "synthetic",
+  "scoring": "exact_json_object_keys_values_and_types",
+  "answers": [
+    {
+      "id": "literal_fields",
+      "expected": {
+        "project": "Willow",
+        "due_date": "2027-02-03"
+      }
+    },
+    {
+      "id": "negation",
+      "expected": {
+        "approved": false
+      }
+    },
+    {
+      "id": "chronology",
+      "expected": {
+        "first_event": "label printed"
+      }
+    },
+    {
+      "id": "missing_value",
+      "expected": {
+        "temperature_c": null
+      }
+    },
+    {
+      "id": "numeric_table",
+      "expected": {
+        "count": 7,
+        "unit": "cartons"
+      }
+    },
+    {
+      "id": "versioned_metadata",
+      "expected": {
+        "document": "QP-17",
+        "edition": 3
+      }
+    },
+    {
+      "id": "conflicting_record",
+      "expected": {
+        "status": "conflict"
+      }
+    },
+    {
+      "id": "bounded_classification",
+      "expected": {
+        "category": "billing"
+      }
+    }
+  ]
+}
