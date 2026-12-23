@@ -27,6 +27,9 @@ ALIASES = {
     "baselabs/elephant-1": "elephant",
     "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16": "nemotron",
 }
+SOURCE_RECOVERY = ARCHIVE / "research/dependency-source-reconciliation-20261223.json"
+SOURCE_RECOVERY_SHA256 = "5c5e50babb44c49177dc37b9c031f06c151ad195c8d5c3bea0f68bf4e6ead76a"
+RECOVERED_PATHS = {"elephant/requirements.txt", "nemotron/requirements.txt"}
 CANARY_DIGESTS = {
     "protocol.json": "a4ef922ecf9352a38ec9058294ce1f95fb6d126bc593de91d9feedcd9819c838",
     "fixtures.json": "a1f186f6f809356634de8317088875724cf5554941787c7be19de18ce956f9f9",
@@ -71,6 +74,56 @@ def build_preparation(experiment_id: str, *, created_at: str | None = None) -> d
 
     def read(path: Path, expected_digest: str | None = None):
         return json.loads(read_raw(path, expected_digest))
+
+    # Verify the exact historical bytes separately from the later maintained
+    # files. This is a fixed, source-bound evidence disposition, not a generic
+    # alternate-hash policy or permission to install the original packages.
+    recovery = read(SOURCE_RECOVERY, SOURCE_RECOVERY_SHA256)
+    if (recovery["schema_version"] != 1
+            or recovery["evidence_kind"] != "historical_source_recovery"
+            or len(recovery["files"]) != len(RECOVERED_PATHS)
+            or {row["path"] for row in recovery["files"]} != RECOVERED_PATHS):
+        raise ValueError("invalid_historical_source_recovery")
+    recovered = {row["path"]: row for row in recovery["files"]}
+    reconciliations = []
+
+    def verify_historical_source(source_dir: Path, entry: dict) -> None:
+        path = source_dir / entry["path"]
+        relative = path.relative_to(ARCHIVE).as_posix()
+        if relative not in RECOVERED_PATHS:
+            read_raw(path, entry["sha256"])
+            return
+        record = recovered[relative]
+        historical = record["original_text_utf8"].encode("utf-8")
+        if (len(historical) != record["original_bytes"]
+                or sha256(historical) != record["original_sha256"]
+                or sha256(historical) != entry["sha256"]):
+            raise ValueError("historical_evidence_digest_mismatch: " + str(path))
+        # The current archive-path bytes have their own exact recorded identity.
+        # Further maintenance drift must fail until an explicit reviewed
+        # reconciliation is received. Neither dependency file is executed here.
+        observed = read_raw(path, record["observed_sha256"])
+        if (len(observed) != record["observed_bytes"] or observed == historical):
+            raise ValueError("historical_evidence_digest_mismatch: " + str(path))
+        for raw, git_blob in ((historical, record["original_git_blob"]),
+                              (observed, record["observed_git_blob"])):
+            header = f"blob {len(raw)}\\0".encode("ascii")
+            if hashlib.sha1(header + raw, usedforsecurity=False).hexdigest() != git_blob:
+                raise ValueError("historical_evidence_digest_mismatch: " + str(path))
+        reconciliations.append({
+            "path": relative,
+            "original_source_commit": recovery["original_source_commit"],
+            "maintenance_commit": recovery["maintenance_commit"],
+            "observed_base_commit": recovery["observed_base_commit"],
+            "original_sha256": record["original_sha256"],
+            "observed_sha256": record["observed_sha256"],
+            "original_git_blob": record["original_git_blob"],
+            "observed_git_blob": record["observed_git_blob"],
+            "historical_bytes_verified_against_original_lock": True,
+            "current_path_differs_from_historical": True,
+            "current_runtime_qualified": False,
+            "recovery_record": SOURCE_RECOVERY.as_posix(),
+        })
 
     catalog = read(Path("catalog/candidates.json"))
     queue = read(Path("catalog/decision-trials.json"))
@@ -140,7 +193,7 @@ def build_preparation(experiment_id: str, *, created_at: str | None = None) -> d
             for entry in source_lock:
                 if not safe_path(entry["path"]):
                     raise ValueError("invalid_historical_source_path")
-                read_raw(source_dir / entry["path"], entry["sha256"])
+                verify_historical_source(source_dir, entry)
             spec = read(source_dir / "candidate.json")
             if spec["model_id"] != identity or spec["revision"] != revision:
                 raise ValueError("historical_spec_identity_mismatch")
@@ -247,6 +300,8 @@ def build_preparation(experiment_id: str, *, created_at: str | None = None) -> d
                                   "time_elapsed_establishes_quota": False},
             "execution_admission": "not_granted", "deferral_reasons": reasons,
         })
+    if {row["path"] for row in reconciliations} != RECOVERED_PATHS:
+        raise ValueError("missing_historical_source_reconciliation")
     timestamp = created_at or datetime.now(timezone.utc).isoformat()
     if datetime.fromisoformat(timestamp.replace("Z", "+00:00")).utcoffset() is None:
         raise ValueError("timezone_required")
@@ -265,7 +320,9 @@ def build_preparation(experiment_id: str, *, created_at: str | None = None) -> d
               "runner_policy": plan["runner_policy"], "rows": rows,
               "planned_request_count": len(planned), "prospective_response_count": 0,
               "paired_comparison_ready": False, "ledger_sha256": sha256(files["attempt-ledger.json"]),
-              "source_file_sha256": inputs, "generator_sha256": sha256(Path(__file__).read_bytes()),
+              "source_file_sha256": inputs,
+              "historical_source_reconciliations": reconciliations,
+              "generator_sha256": sha256(Path(__file__).read_bytes()),
               "limit": "Offline preparation only. No provider quota, live capacity, runtime admission or model quality is established."}
     files["readiness.json"] = encode(report)  # Completion marker, written last.
     return files
