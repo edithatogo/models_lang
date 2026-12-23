@@ -159,6 +159,35 @@ class PairedDecoderNativeEvidenceTests(unittest.TestCase):
         self.assertFalse(r["all_accelerated_completed_with_draft_activity"])
         self.assertEqual(r["arms"]["accelerated"]["draft_activity_unknown"], 1)
 
+    def test_observed_zero_draft_counts_preserve_completed_outcome(self):
+        records = self.records()
+        row = next(x for x in records if x["arm"] == "accelerated")
+        self.change_response(row, timings={"cache_n": 0, "prompt_ms": 1, "predicted_ms": 2,
+                                          "draft_n": 0, "draft_n_accepted": 0})
+        summary = self.native.summarize_evidence(self.inputs, records)
+        r = summary["conditions"][0]
+        self.assertEqual(r["complete_pairs"], 16)
+        self.assertTrue(r["token_fidelity_complete"])
+        self.assertFalse(r["all_accelerated_completed_with_draft_activity"])
+        self.assertEqual(r["arms"]["accelerated"]["correct"], 16)
+        self.assertEqual(r["arms"]["accelerated"]["draft_activity_observed"], 15)
+        self.assertEqual(r["arms"]["accelerated"]["draft_activity_zero"], 1)
+        self.assertEqual(r["arms"]["accelerated"]["draft_activity_unknown"], 0)
+        observed = next(x for x in summary["observations"]
+                        if x["pair_id"] == row["pair_id"] and x["arm"] == "accelerated")
+        self.assertEqual(observed["proposed_draft_tokens"], 0)
+        self.assertEqual(observed["accepted_draft_tokens"], 0)
+
+    def test_invalid_draft_counter_pairs_are_rejected(self):
+        for extra in ({"draft_n": 0, "draft_n_accepted": 1}, {"draft_n": 3},
+                      {"draft_n_accepted": 0}, {"draft_n": -1, "draft_n_accepted": 0}):
+            records = self.records()
+            row = next(x for x in records if x["arm"] == "accelerated")
+            self.change_response(row, timings={"cache_n": 0, "prompt_ms": 1,
+                                              "predicted_ms": 2, **extra})
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                self.native.summarize_evidence(self.inputs, records)
+
     def test_incomplete_outcome_preserves_denominator(self):
         records = self.records()
         records[0].update(status="timed_out", reason="fictional timeout",
