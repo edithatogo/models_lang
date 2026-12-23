@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import math
+import hashlib
 import os
 from pathlib import Path
 import signal
@@ -216,6 +217,11 @@ def supervise_fixture_arm(
             record = read_record()
             if record["status"] != "completed":
                 raise ValueError("expected completed fixture record")
+            raw = record["raw_response"]
+            if isinstance(raw, bytes) and len(raw) > ledger.MAX_RAW_BYTES:
+                report["omitted_raw_response_bytes"] = len(raw)
+                report["omitted_raw_response_sha256"] = hashlib.sha256(raw).hexdigest()
+                raise ValueError("saved response too large")
             recovered = ledger.recover(work, inputs)
             recovered[index] = record
             summarize_evidence(inputs, recovered)
