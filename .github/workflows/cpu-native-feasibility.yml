@@ -31,3 +31,32 @@ jobs:
         run: python3 -B -m unittest training.tests.test_public_cpu_probe -v
       - name: Report CPU resources without downloads or inference
         run: python3 -B training/decision_models/probe_public_cpu.py
+
+      # Software-only preflight; this is not model or decoder qualification.
+      - name: Verify pinned LFM3 candidate executable without models
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          tmp="$(mktemp -d "$RUNNER_TEMP/lfm3-runtime.XXXXXX")"
+          trap 'rm -rf "$tmp"' EXIT
+          archive="$tmp/llama-b13358-bin-ubuntu-x64.tar.gz"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 90 --max-filesize 24399188 \
+            'https://github.com/ggml-org/llama.cpp/releases/download/b13358/llama-b13358-bin-ubuntu-x64.tar.gz' \
+            --output "$archive"
+          test "$(wc -c < "$archive")" -eq 24399188
+          printf '%s  %s\n' 'ac97406113e0873a4d74eca2281ec3915c3055c3de03502e292db72653173821' "$archive" | sha256sum --check
+          gh attestation verify "$archive" --repo ggml-org/llama.cpp \
+            --signer-workflow ggml-org/llama.cpp/.github/workflows/release-publish.yml \
+            --source-digest 08c00f2becc85024ef5cb4d705e402bf9a65b0a0 --deny-self-hosted-runners
+          # Only the verified release reaches extraction and version/help.
+          tar --extract --gzip --file "$archive" --directory "$tmp" --no-same-owner --no-same-permissions
+          bin="$tmp/llama-b13358"
+          test -x "$bin/llama-server"
+          sha256sum "$bin/llama-server"
+          env -i PATH=/usr/bin:/bin HOME="$tmp" LD_LIBRARY_PATH="$bin" timeout 20s "$bin/llama-server" --version
+          env -i PATH=/usr/bin:/bin HOME="$tmp" LD_LIBRARY_PATH="$bin" timeout 20s "$bin/llama-server" --help > "$tmp/help.txt" 2>&1
+          grep -F -- 'draft-dflash2' "$tmp/help.txt"
+          grep -F -- 'draft-dspark' "$tmp/help.txt"
+          echo 'Pinned executable version/help smoke passed; no model weights, no inference, no runtime admission.'
