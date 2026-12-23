@@ -695,5 +695,131 @@ class PairedDecoderAdapterTests(unittest.TestCase):
                 self.adapter.replay_fixture_arm(self.inputs, 1, self.metadata(), tx, 5.0)
 
 
+
+class PairedDecoderIntegratedFixtureTests(unittest.TestCase):
+    """Run the composed held adapter/supervisor/receipt path on inert children."""
+    def setUp(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from training.decision_models import paired_decoder_ledger as ledger
+        from training.decision_models import paired_decoder_fixture_integration as integration
+        self.ledger, self.integration = ledger, integration
+        self.inputs = read_inputs()
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.work = self.root / "ledger"
+        ledger.initialize(self.work, self.inputs)
+        self.fixture = PairedDecoderAdapterTests()
+        self.fixture.setUp()
+        self.children = []
+
+    def run_arm(self, ordinal, sample=None):
+        import base64
+        import subprocess
+        import sys
+        import time
+        from training.decision_models import paired_decoder_supervisor as supervisor
+        tx = self.fixture.transaction(ordinal)
+        encoded = [{**x, "response": base64.b64encode(x["response"]).decode("ascii")}
+                   for x in tx]
+        source = self.root / f"{ordinal}.input.json"
+        target = self.root / f"{ordinal}.output.json"
+        ready = self.root / f"{ordinal}.ready"
+        source.write_bytes(canonical_input(encoded))
+        def spawn():
+            # This child only copies a fictional transcript, never opens a
+            # server or calls a model. Keep it alive long enough to sample RSS.
+            program = ("import pathlib,sys,time; "
+                       "pathlib.Path(sys.argv[1]).write_text('ready'); "
+                       "time.sleep(0.40); "
+                       "pathlib.Path(sys.argv[3]).write_bytes(pathlib.Path(sys.argv[2]).read_bytes())")
+            p = subprocess.Popen(
+                [sys.executable, "-I", "-c", program, str(ready), str(source), str(target)],
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL, start_new_session=True)
+            self.children.append(p)
+            def cleanup():
+                if p.poll() is None:
+                    p.kill()
+                p.wait(timeout=2)
+            self.addCleanup(cleanup)
+            return p
+        def read_transaction():
+            saved = json.loads(target.read_bytes())
+            return [{**x, "response": base64.b64decode(x["response"], validate=True)}
+                    for x in saved], 5.0  # explicitly fictional task duration
+        kw = {} if sample is None else {"sample": sample}
+        return self.integration.supervise_transaction_fixture(
+            self.work, self.inputs, ordinal, self.fixture.metadata(),
+            spawn=spawn, ready=ready.exists, read_transaction=read_transaction,
+            budget_end=time.monotonic() + 10,
+            limits=supervisor.Limits(2, 3, 1, 0.01, 0.05), **kw)
+
+    def test_integrated_pair_real_linux_resource_observation(self):
+        import sys
+        from pathlib import Path
+        from unittest.mock import patch
+        from training.decision_models import paired_decoder_supervisor as supervisor
+        from training.decision_models.paired_decoder_receipt import validate_and_summarize
+        # Reuse the existing measured Linux sampler, not injected memory.
+        # The existing offline step does not install the local typed package.
+        src = str(Path(__file__).resolve().parents[2] / "src")
+        with patch.object(sys, "path", [src, *sys.path]):
+            _, available = supervisor.sample_resources(None)
+            first = self.run_arm(0)
+            if first["status"] == "not_attempted":
+                self.assertEqual(first["reason"], "preflight_memory_unavailable_or_insufficient")
+                self.assertEqual(self.children, [])
+                print(json.dumps({"evidence_kind": "integrated_fixture_resource_preflight",
+                                  "available_bytes": available, "status": "deferred",
+                                  "native_qualification": False}), flush=True)
+                return
+            self.assertEqual(first["status"], "completed")
+            self.assertGreater(first["observed_peak_rss_bytes"], 0)
+            self.assertTrue(first["cleanup_confirmed"])
+            second = self.run_arm(1)
+        self.assertEqual(second["status"], "completed")
+        self.assertGreater(second["observed_peak_rss_bytes"], 0)
+        self.assertTrue(second["cleanup_confirmed"])
+        bundle = self.integration.bind_integrated_fixture_receipts(
+            self.work, self.inputs, PairedDecoderLedgerTests.headers(self))
+        self.assertEqual(bundle["admission"], "none")
+        manifest = bundle["evidence_manifest"]
+        self.assertEqual(len(manifest["integrated_fixture_evidence"]), 2)
+        self.assertEqual(len(manifest["arms"]), 64)
+        receipt = bundle["receipts"][0]
+        checked = validate_and_summarize(receipt)
+        self.assertEqual(checked["scheduled_pairs"], 16)
+        self.assertEqual(checked["complete_pairs"], 1)
+        self.assertEqual(checked["greedy_agreement"]["matching_pairs"], 1)
+        self.assertEqual(receipt["evidence_kind"], "synthetic_contract_fixture")
+        self.assertEqual(receipt["provenance"]["evidence_manifest_sha256"],
+                         hashlib.sha256(canonical_input(manifest)).hexdigest())
+        print(json.dumps({"evidence_kind": "integrated_inert_fixture_resource_observation",
+                          "planned_arms": 64, "completed_fixture_arms": 2,
+                          "observed_rss_bytes": [first["observed_peak_rss_bytes"],
+                                                 second["observed_peak_rss_bytes"]],
+                          "minimum_available_bytes": [first["minimum_observed_available_bytes"],
+                                                      second["minimum_observed_available_bytes"]],
+                          "cleanup_confirmed": True, "native_qualification": False,
+                          "evidence_manifest_sha256": receipt["provenance"]["evidence_manifest_sha256"]}),
+              flush=True)
+
+    def test_integrated_binding_requires_saved_transaction_and_cleanup(self):
+        gib = 1024 ** 3
+        result = self.run_arm(0, sample=lambda pid: (None if pid is None else 1024, 16 * gib))
+        self.assertEqual(result["status"], "completed")
+        headers = PairedDecoderLedgerTests.headers(self)
+        result = self.integration.bind_integrated_fixture_receipts(self.work, self.inputs, headers)
+        self.assertEqual(len(result["evidence_manifest"]["integrated_fixture_evidence"]), 1)
+        path = self.root / "ledger-000.transaction.json"
+        saved = json.loads(path.read_bytes())
+        saved["witness"]["prompt_ids_sha256"] = "0" * 64
+        path.write_bytes(canonical_input(saved))
+        with self.assertRaises(ValueError):
+            self.integration.bind_integrated_fixture_receipts(self.work, self.inputs, headers)
+
+
 if __name__ == "__main__":
     unittest.main()
