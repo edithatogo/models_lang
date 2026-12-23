@@ -952,6 +952,31 @@ class PairedDecoderLocalSessionTests(unittest.TestCase):
                 self.assertEqual(len(retained), len(calls))
                 self.assertNotIn("/completion", [path for path, _ in calls])
 
+    def test_received_body_is_retained_when_deadline_expires_after_read(self):
+        from unittest.mock import patch
+        import time
+        tx = self.fixture.transaction(0)
+        port, calls = self.serve(tx)
+        retained = []
+        # Actual HTTP response arrives before the test advances the clock.
+        # Force the expiration at the first post-read check deterministically.
+        real_read = self.session.http.client.HTTPResponse.read
+        clock = [time.monotonic()]
+        deadline = clock[0] + 5
+
+        def read_then_expire(response, *args, **kwargs):
+            raw = real_read(response, *args, **kwargs)
+            clock[0] = deadline + 0.01
+            return raw
+
+        with patch.object(self.session.time, "monotonic", side_effect=lambda: clock[0]), patch.object(
+                self.session.http.client.HTTPResponse, "read", read_then_expire):
+            with self.assertRaises(TimeoutError):
+                self.session.collect_transaction(self.inputs, 0, self.fixture.metadata(),
+                                                 port=port, deadline=deadline, retained=retained)
+        self.assertEqual(calls, [("/props", None)])
+        self.assertEqual(retained, tx[:1])
+
     def test_no_redirect_oversize_or_expired_budget_dispatch(self):
         import time
         tx = self.fixture.transaction(0)
