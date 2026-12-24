@@ -991,5 +991,152 @@ class PairedDecoderLocalSessionTests(unittest.TestCase):
                 self.assertEqual(len(calls), 0 if mode == "expired" else 1)
 
 
+
+class PairedDecoderLoadOnlyTests(unittest.TestCase):
+    """An owned inert server; never a native model or completion request."""
+    def setUp(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from training.decision_models import paired_decoder_load_only as load
+        self.load = load
+        self.fixture = PairedDecoderAdapterTests()
+        self.fixture.setUp()
+        self.inputs = self.fixture.inputs
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.children = []
+
+    def spawn_server(self, *, bad_template=False, start_delay=0):
+        import socket
+        import subprocess
+        import sys
+        # Reserve an ephemeral fixture port, then release it for the owned
+        # child. The controller checks the actual listening socket owner.
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        calls = self.root / "calls.jsonl"
+        program = r'''
+import json, sys, time
+from http.server import BaseHTTPRequestHandler, HTTPServer
+port, log, template, delay = sys.argv[1:]
+time.sleep(float(delay))
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+    def step(self):
+        n = int(self.headers.get("Content-Length", "0"))
+        req = json.loads(self.rfile.read(n)) if n else None
+        with open(log, "a") as f:
+            f.write(json.dumps([self.path, req]) + "\n")
+        if self.path == "/health":
+            value = {"status":"ok"}
+        elif self.path == "/props":
+            value = {"chat_template":template,"total_slots":1,
+                     "default_generation_settings":{"n_ctx":2048}}
+        elif self.path == "/apply-template":
+            value = {"prompt":req["messages"][0]["content"]}
+        elif self.path == "/tokenize":
+            value = {"tokens":[1,2,3]}
+        else:
+            self.send_error(400)
+            return
+        body=json.dumps(value).encode()
+        self.send_response(200)
+        self.send_header("Content-Length",str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+    do_GET=step
+    do_POST=step
+HTTPServer(("127.0.0.1",int(port)),Handler).serve_forever()
+'''
+        def spawn():
+            child = subprocess.Popen(
+                [sys.executable, "-I", "-c", program, str(port), str(calls),
+                 "changed" if bad_template else "fictional chat template",
+                 str(start_delay)],
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL, start_new_session=True)
+            self.children.append(child)
+            def cleanup():
+                if child.poll() is None:
+                    child.kill()
+                child.wait(timeout=2)
+            self.addCleanup(cleanup)
+            return child
+        return port, calls, spawn
+
+    def observe(self, **options):
+        import time
+        from training.decision_models.paired_decoder_supervisor import Limits
+        gib = 1024 ** 3
+        port, calls, spawn = self.spawn_server(
+            bad_template=options.pop("bad_template", False),
+            start_delay=options.pop("start_delay", 0))
+        result = self.load.observe_load_fixture(
+            self.inputs, self.fixture.metadata(), self.root / "observation",
+            spawn=spawn, port=port, budget_end=time.monotonic() + 12,
+            sample=options.pop("sample", lambda pid: (None if pid is None else 4096, 16*gib)),
+            limits=Limits(options.pop("ready_seconds", 3), 4, 1, 0.01, 0.05),
+            **options)
+        return result, calls
+
+    def test_load_conditions_are_exact_and_native_entrypoint_is_held(self):
+        ordinals = self.load.load_ordinals(self.inputs)
+        self.assertEqual(list(ordinals), ["standard", "dflash2", "dspark"])
+        for method, ordinal in ordinals.items():
+            plan = self.fixture.adapter.arm_plan(self.inputs, ordinal)
+            self.assertEqual(plan["decoder_mode"], "none" if method == "standard" else "draft-" + method)
+        with self.assertRaisesRegex(ValueError, "held"):
+            self.load.run_native_load_only(self.inputs, "standard", self.root, self.root,
+                                           self.root, self.root / "native", self.fixture.metadata(),
+                                           event={}, environment={}, budget_end=0)
+        self.assertFalse((self.root / "native").exists())
+
+    def test_owned_load_only_collects_eight_prompt_witnesses_without_completion(self):
+        report, calls = self.observe()
+        self.assertEqual(report["status"], "completed")
+        self.assertTrue(report["cleanup_confirmed"])
+        self.assertTrue(report["ready_observed"])
+        self.assertEqual(report["inference_attempts"], 0)
+        self.assertFalse(report["native_qualification"])
+        self.assertEqual(len(report["prompt_witnesses"]), 8)
+        self.assertTrue(report["mapped_libraries"])
+        self.assertGreater(report["observed_peak_rss_bytes"], 0)
+        self.assertEqual(self.children[0].poll() is not None, True)
+        paths = [json.loads(x)[0] for x in calls.read_text().splitlines()]
+        self.assertEqual(paths.count("/apply-template"), 8)
+        self.assertEqual(paths.count("/tokenize"), 8)
+        self.assertEqual(paths.count("/props"), 1)
+        self.assertNotIn("/completion", paths)
+        saved = json.loads((self.root / "observation" / "result.json").read_bytes())
+        self.assertEqual(saved, report)
+
+    def test_template_difference_stops_before_render_or_inference(self):
+        report, calls = self.observe(bad_template=True)
+        self.assertEqual(report["status"], "failed")
+        self.assertTrue(report["cleanup_confirmed"])
+        self.assertEqual(report["inference_attempts"], 0)
+        paths = [json.loads(x)[0] for x in calls.read_text().splitlines()]
+        self.assertNotIn("/apply-template", paths)
+        self.assertNotIn("/completion", paths)
+        self.assertEqual(len(report["prompt_witnesses"]), 0)
+
+    def test_deadline_and_memory_refusal_retain_actual_disposition(self):
+        report, calls = self.observe(start_delay=5, ready_seconds=0.2)
+        self.assertEqual(report["status"], "timed_out")
+        self.assertTrue(report["cleanup_confirmed"])
+        self.assertFalse(calls.exists())
+        self.assertEqual(report["inference_attempts"], 0)
+
+    def test_preflight_refusal_does_not_start_a_child(self):
+        report, calls = self.observe(sample=lambda pid: (None, None))
+        self.assertEqual(report["status"], "not_attempted")
+        self.assertEqual(self.children, [])
+        self.assertFalse(calls.exists())
+        self.assertEqual(report["inference_attempts"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
