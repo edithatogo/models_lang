@@ -27,8 +27,10 @@ ALIASES = {
     "baselabs/elephant-1": "elephant",
     "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16": "nemotron",
 }
-SOURCE_RECOVERY = ARCHIVE / "research/dependency-source-reconciliation-20261223.json"
-SOURCE_RECOVERY_SHA256 = "5c5e50babb44c49177dc37b9c031f06c151ad195c8d5c3bea0f68bf4e6ead76a"
+PREVIOUS_SOURCE_RECOVERY = ARCHIVE / "research/dependency-source-reconciliation-20261223.json"
+PREVIOUS_SOURCE_RECOVERY_SHA256 = "5c5e50babb44c49177dc37b9c031f06c151ad195c8d5c3bea0f68bf4e6ead76a"
+SOURCE_RECOVERY = ARCHIVE / "research/dependency-source-reconciliation-20261225.json"
+SOURCE_RECOVERY_SHA256 = "1a06ee12be64a5106524f6463cff7ed41938256e473ae1d139655cfa1230b529"
 RECOVERED_PATHS = {"elephant/requirements.txt", "nemotron/requirements.txt"}
 CANARY_DIGESTS = {
     "protocol.json": "a4ef922ecf9352a38ec9058294ce1f95fb6d126bc593de91d9feedcd9819c838",
@@ -78,7 +80,18 @@ def build_preparation(experiment_id: str, *, created_at: str | None = None) -> d
     # Verify the exact historical bytes separately from the later maintained
     # files. This is a fixed, source-bound evidence disposition, not a generic
     # alternate-hash policy or permission to install the original packages.
+    previous_recovery = read(PREVIOUS_SOURCE_RECOVERY, PREVIOUS_SOURCE_RECOVERY_SHA256)
     recovery = read(SOURCE_RECOVERY, SOURCE_RECOVERY_SHA256)
+    if (recovery.get("prior_recovery_record") != PREVIOUS_SOURCE_RECOVERY.as_posix()
+            or recovery.get("prior_recovery_sha256") != PREVIOUS_SOURCE_RECOVERY_SHA256
+            or recovery["original_source_commit"] != previous_recovery["original_source_commit"]):
+        raise ValueError("invalid_historical_source_recovery_chain")
+    previous_rows = {row["path"]: row for row in previous_recovery["files"]}
+    for row in recovery["files"]:
+        original_fields = ("original_text_utf8", "original_sha256", "original_bytes", "original_git_blob")
+        if row["path"] not in previous_rows or any(
+                row[field] != previous_rows[row["path"]][field] for field in original_fields):
+            raise ValueError("invalid_historical_source_recovery_chain")
     if (recovery["schema_version"] != 1
             or recovery["evidence_kind"] != "historical_source_recovery"
             or len(recovery["files"]) != len(RECOVERED_PATHS)

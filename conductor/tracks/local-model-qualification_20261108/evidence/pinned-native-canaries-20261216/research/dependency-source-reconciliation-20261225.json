@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "historical_source_recovery",
+  "original_source_commit": "a32ea500e09d9f0b5a5b8235c91f85d5ecd61e20",
+  "maintenance_commit": "78de3037c06c7f00b73909a936cf1ff2b2434551",
+  "observed_base_commit": "f03f69ab9aa0d8ac8129b48cdd097591219851b4",
+  "dependency_pr": 31,
+  "disposition": "historical_record_only_not_for_installation_or_execution; current_dependency_files_unchanged; later_drift_requires_review",
+  "files": [
+    {
+      "path": "elephant/requirements.txt",
+      "original_git_blob": "7b63a44238277876d1f630436f2d1f3dfe2a9ef4",
+      "original_sha256": "7f5e12a2fa4d2031db6c336bb90cf17b0286b075c5e5a93ad3345bd67bca28d3",
+      "original_bytes": 174,
+      "original_text_utf8": "torch==2.8.0\ntorchvision==0.23.0\ntorchaudio==2.8.0\naccelerate==1.15.0\nsafetensors==0.8.0\npydantic==2.12.5\njinja2==3.1.6\neinops==0.8.2\ntokenizers==0.23.3\ntransformers==5.19.0\n",
+      "observed_git_blob": "7844f6c064de0284438068ef2972dcc9e0b9d312",
+      "observed_sha256": "60abba49abc2419b899e41a540fd6fd73fce3e6be24e7d0584fe056a5983cbbc",
+      "observed_bytes": 175
+    },
+    {
+      "path": "nemotron/requirements.txt",
+      "original_git_blob": "6540f2dae5b0ed7a7ff18b1c1040ddb04188507e",
+      "original_sha256": "de0b2c824e8a416aa28be67e44c723f9b2cc18e3b3fa00a486f2993c25c8c665",
+      "original_bytes": 174,
+      "original_text_utf8": "torch==2.8.0\ntorchvision==0.23.0\ntorchaudio==2.8.0\naccelerate==1.15.0\nsafetensors==0.8.0\npydantic==2.12.5\njinja2==3.1.6\neinops==0.8.2\ntokenizers==0.23.3\ntransformers==5.23.0\n",
+      "observed_git_blob": "7844f6c064de0284438068ef2972dcc9e0b9d312",
+      "observed_sha256": "60abba49abc2419b899e41a540fd6fd73fce3e6be24e7d0584fe056a5983cbbc",
+      "observed_bytes": 175
+    }
+  ],
+  "prior_recovery_record": "conductor/tracks/local-model-qualification_20261108/evidence/pinned-native-canaries-20261216/research/dependency-source-reconciliation-20261223.json",
+  "prior_recovery_sha256": "5c5e50babb44c49177dc37b9c031f06c151ad195c8d5c3bea0f68bf4e6ead76a"
+}
