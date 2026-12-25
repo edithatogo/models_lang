@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "historical_source_recovery",
+  "original_source_commit": "a32ea500e09d9f0b5a5b8235c91f85d5ecd61e20",
+  "maintenance_commit": "85abd07eca4428fb80069650e3d12ec8ce23300e",
+  "observed_base_commit": "5470101f344dc29a8c8fa1419ee01871a2dd63b7",
+  "dependency_pr": 29,
+  "disposition": "historical_record_only_not_for_installation_or_execution; current_dependency_files_unchanged; later_drift_requires_review",
+  "files": [
+    {
+      "path": "elephant/requirements.txt",
+      "original_git_blob": "7b63a44238277876d1f630436f2d1f3dfe2a9ef4",
+      "original_sha256": "7f5e12a2fa4d2031db6c336bb90cf17b0286b075c5e5a93ad3345bd67bca28d3",
+      "original_bytes": 174,
+      "original_text_utf8": "torch==2.8.0\ntorchvision==0.23.0\ntorchaudio==2.8.0\naccelerate==1.15.0\nsafetensors==0.8.0\npydantic==2.12.5\njinja2==3.1.6\neinops==0.8.2\ntokenizers==0.23.3\ntransformers==5.19.0\n",
+      "observed_git_blob": "3e40cb8d2b690344f5b750acaca8ad9b6ae792e2",
+      "observed_sha256": "5977107be8c1472bfd0595b8c4cc51244dc1017c0a33ecc69ad63d6b84501973",
+      "observed_bytes": 175
+    },
+    {
+      "path": "nemotron/requirements.txt",
+      "original_git_blob": "6540f2dae5b0ed7a7ff18b1c1040ddb04188507e",
+      "original_sha256": "de0b2c824e8a416aa28be67e44c723f9b2cc18e3b3fa00a486f2993c25c8c665",
+      "original_bytes": 174,
+      "original_text_utf8": "torch==2.8.0\ntorchvision==0.23.0\ntorchaudio==2.8.0\naccelerate==1.15.0\nsafetensors==0.8.0\npydantic==2.12.5\njinja2==3.1.6\neinops==0.8.2\ntokenizers==0.23.3\ntransformers==5.23.0\n",
+      "observed_git_blob": "46ff3bc451356e2503744dc96b2c21f1b0eb4dc1",
+      "observed_sha256": "b6d87df6858e5a63edbeb937e888991d75dd0c7b0f7b24298567802fe1e03664",
+      "observed_bytes": 175
+    }
+  ]
+}

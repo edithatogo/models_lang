@@ -31,3 +31,54 @@ jobs:
         run: python3 -B -m unittest training.tests.test_public_cpu_probe -v
       - name: Report CPU resources without downloads or inference
         run: python3 -B training/decision_models/probe_public_cpu.py
+
+      # Software-only preflight; this is not model or decoder qualification.
+      - name: Verify pinned LFM3 candidate executable without models
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          tmp="$(mktemp -d "$RUNNER_TEMP/lfm3-runtime.XXXXXX")"
+          trap 'rm -rf "$tmp"' EXIT
+          archive="$tmp/llama-b13358-bin-ubuntu-x64.tar.gz"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 90 --max-filesize 24399188 \
+            'https://github.com/ggml-org/llama.cpp/releases/download/b13358/llama-b13358-bin-ubuntu-x64.tar.gz' \
+            --output "$archive"
+          test "$(wc -c < "$archive")" -eq 24399188
+          printf '%s  %s\n' 'ac97406113e0873a4d74eca2281ec3915c3055c3de03502e292db72653173821' "$archive" | sha256sum --check
+          gh attestation verify "$archive" --repo ggml-org/llama.cpp \
+            --signer-workflow ggml-org/llama.cpp/.github/workflows/release-publish.yml \
+            --source-digest 08c00f2becc85024ef5cb4d705e402bf9a65b0a0 --deny-self-hosted-runners
+          # Only the verified release reaches extraction and version/help.
+          tar --extract --gzip --file "$archive" --directory "$tmp" --no-same-owner --no-same-permissions
+          bin="$tmp/llama-b13358"
+          test -x "$bin/llama-server"
+          sha256sum "$bin/llama-server"
+          env -i PATH=/usr/bin:/bin HOME="$tmp" LD_LIBRARY_PATH="$bin" timeout 20s "$bin/llama-server" --version
+          env -i PATH=/usr/bin:/bin HOME="$tmp" LD_LIBRARY_PATH="$bin" timeout 20s "$bin/llama-server" --help > "$tmp/help.txt" 2>&1
+          grep -F -- 'draft-dflash2' "$tmp/help.txt"
+          grep -F -- 'draft-dspark' "$tmp/help.txt"
+          echo 'Pinned executable version/help smoke passed; no model weights, no inference, no runtime admission.'
+
+      # Public metadata only; do not resolve/download a weight file.
+      - name: Bind publisher GGUF checksums to frozen catalogue identities
+        run: |
+          set -euo pipefail
+          while read -r model rev file bytes blob; do
+            curl --fail --silent --show-error --proto '=https' --max-time 25 --max-filesize 262144 \
+              "https://huggingface.co/api/models/LiquidAI/$model/tree/$rev" |
+              jq -ce --arg model "LiquidAI/$model" --arg rev "$rev" --arg file "$file" --arg blob "$blob" --argjson bytes "$bytes" '
+                map(select(.type == "file" and .path == $file and .oid == $blob and .size == $bytes and .lfs.size == $bytes))
+                | if length == 1 and (.[0].lfs.oid | type == "string" and test("^[a-f0-9]{64}$"))
+                  then .[0] | {evidence_kind:"publisher_asset_metadata",model:$model,revision:$rev,path:.path,hub_oid:.oid,size_bytes:.size,publisher_sha256:.lfs.oid,weight_bytes_verified:false,admission:"none"}
+                  else error("pinned metadata mismatch or missing publisher checksum") end'
+          done <<'ASSETS'
+          LFM3-1.7B-GGUF cd0c74c575b5c416f3011b5b4c298077f26ca8c2 LFM3-1.7B-QAD-Q4_0.gguf 1049615680 394768bfbb4af027284445ec6acec1af91655bfa
+          LFM3-1.7B-DFlash2-GGUF d061c25fbbc1c516a1e0ff077e0195bf860d2277 LFM3-1.7B-DFlash2-Q4_0.gguf 231948000 fa1b93ac7e7c401aa76f896c30ba2cfe8f6e617c
+          LFM3-1.7B-DSpark-GGUF b97c93b75ee67b3dc0d59aa81f30026581e99475 LFM3-1.7B-DSpark-Q4_0.gguf 192662304 1698d91c5450ad9c2f7183e55ce3ca61bd6825d8
+          LFM3-VL-2B-GGUF 1add221a5ea6c047fcf1eaaf2d247939d7cf8849 LFM3-VL-2B-QAD-Q4_0.gguf 1049615648 8bd5b9323ae1c944af1f782e2f98dfb84835d1ae
+          LFM3-VL-2B-GGUF 1add221a5ea6c047fcf1eaaf2d247939d7cf8849 mmproj-LFM3-VL-2B-F16.gguf 378996032 cf612026e7fb7fe3e0636e654ceb02dbcab7995d
+          LFM3-VL-2B-DFlash2-GGUF 029d22bdaef815fd6ec44e9a6b01521b947a1729 LFM3-VL-2B-DFlash2-Q4_0.gguf 231948064 398886c763983af2c9647a491e7729e5b3281a66
+          LFM3-VL-2B-DSpark-GGUF 72de8b7c68c5d25a7e08ec09ffaf38033d5f8575 LFM3-VL-2B-DSpark-Q4_0.gguf 192662336 7a79fbb89d0cbb14f2d2d78396e96d0320b94306
+          ASSETS
