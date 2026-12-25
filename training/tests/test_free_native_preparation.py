@@ -154,9 +154,18 @@ class FreeNativePreparationTests(unittest.TestCase):
 
     def test_historical_dependency_sources_are_recovered_without_replacing_current_bytes(self):
         report = json.loads(self.build()["readiness.json"])
-        record_path = preparation.ARCHIVE / "research/dependency-source-reconciliation-20261223.json"
+        record_path = preparation.SOURCE_RECOVERY
         record_raw = (preparation.ROOT / record_path).read_bytes()
         record = json.loads(record_raw)
+        prior_path = preparation.PREVIOUS_SOURCE_RECOVERY
+        prior_raw = (preparation.ROOT / prior_path).read_bytes()
+        self.assertEqual(hashlib.sha256(prior_raw).hexdigest(), record["prior_recovery_sha256"])
+        self.assertEqual(report["source_file_sha256"][prior_path.as_posix()],
+                         record["prior_recovery_sha256"])
+        prior = {row["path"]: row for row in json.loads(prior_raw)["files"]}
+        for entry in record["files"]:
+            self.assertEqual(entry["original_sha256"], prior[entry["path"]]["original_sha256"])
+            self.assertEqual(entry["original_text_utf8"], prior[entry["path"]]["original_text_utf8"])
         rows = report["historical_source_reconciliations"]
         self.assertEqual({row["path"] for row in rows}, {
             "elephant/requirements.txt", "nemotron/requirements.txt",
@@ -181,7 +190,8 @@ class FreeNativePreparationTests(unittest.TestCase):
     def test_unrecognised_archive_changes_and_changed_recovery_record_still_fail(self):
         with self.inputs() as root:
             for relative in ("elephant/requirements.txt", "nemotron/requirements.txt",
-                             "research/dependency-source-reconciliation-20261223.json"):
+                             "research/dependency-source-reconciliation-20261223.json",
+                             "research/dependency-source-reconciliation-20261225.json"):
                 path = root / preparation.ARCHIVE / relative
                 original = path.read_bytes()
                 path.write_bytes(original + b"\n")

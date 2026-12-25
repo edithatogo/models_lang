@@ -105,3 +105,125 @@ protected checks and receiving-main evidence. No weight bundling, inference,
 new native run, workflow dispatch, paid fallback or deployment is authorised
 by this contract. The separately held native decision experiments and
 historical evidence remain untouched.
+
+## Additive sampled and image-text extension — 23 December 2026
+
+The existing greedy text freeze is unchanged (32 pairs, 64 planned arm
+attempts). The [extension protocol](../training/decision_models/paired_decoder_extensions/protocol.json)
+is a dependent candidate, not a change to the frozen parent experiment.
+The same v1 receipt shape is used: mode, seed, fixture/input digest, shared
+target/runtime/configuration and evidence manifests bind the additional
+condition-specific details. Verify the extension manifest, actual decoded
+image bytes and projector/processor/configuration identities separately.
+No observations or runtime approvals are created by the planner.
+
+| Development canary | Fixtures | Repetitions per fixture | Decoder comparisons | Planned pairs | Planned arm slots |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sampled text | 8 | 8 | 2 | 128 | 256 |
+| Greedy image-text | 8 | 2 | 2 | 32 | 64 |
+| Sampled image-text | 8 | 8 | 2 | 128 | 256 |
+| Extension total | | | | 288 | 576 |
+
+All conditions have batch size one, 2048 context tokens and at most 128
+output tokens. Baseline is standard decoding; accelerated arms are DFlash2
+or DSpark single-path, separately. The text target and its drafters retain
+their exact parent revisions. Image-text uses the pinned LFM3-VL-2B QAD-Q4_0
+target, matching Q4_0 vision drafters and the F16 mmproj file, not a text-only
+drafter or inferred projector. The [pinned vision drafter card](https://huggingface.co/LiquidAI/LFM3-VL-2B-DFlash2-GGUF/blob/029d22bdaef815fd6ec44e9a6b01521b947a1729/README.md)
+reports a text-only GGUF fidelity check, not demonstrated visual parity.
+The [upstream runtime documentation](https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/docs/speculative.md)
+describes DFlash2 probabilistic verification and particular DSpark support;
+it does not establish probabilistic support for the exact LFM3 DSpark head
+in every modality. Hold unsupported or unverified combinations rather than
+silently change sampler or substitute a greedy drafter.
+
+### Sampled protocol and interpretation
+
+Candidate target settings: temperature 0.7, top-p 0.95, top-k 50, repeat
+penalty 1.0. These are deliberately chosen fixed exploratory settings,
+not vendor-recommended production tuning. Before execution freeze the actual
+sampler chain, all additional defaults, RNG implementation, thinking/template
+settings, stopping and tokenizer conventions; match target settings across
+arms and verify that the accelerated path actually implements the intended
+sampling algorithm. If exact support is absent, record the condition as
+unsupported with its full planned denominator. No approximate sampler
+substitution. For each sampled condition eight repetitions per fixed fixture
+use a deterministic distinct seed per pair, shared between its two arms.
+Balance first-arm order per fixture and alternate fixture-order direction.
+Reset runtime state according to the reviewed clock/thermal/resource protocol.
+The deterministic canary seeds support reproducibility; they are not evidence
+of independent probabilistic draws sufficient for inferential qualification.
+
+The four bounded projections are completion, valid JSON success, exact
+reference success, and normalized output length (token count divided by
+128). Define valid JSON success as completed and valid strict JSON object;
+exact reference success additionally requires exactly the independent expected
+keys, values and scalar types. An incomplete arm contributes zero to these
+binary success endpoints but has no final output length; it is never relabelled
+as an observed wrong answer or successful output. Report the full status
+counts and both arm denominators. Length contrast is unavailable if any
+pair is incomplete; completed-pair descriptive timing is conditional and
+does not establish all-attempt speed or cost. Bind the per-arm scores to the
+raw receipt, plan, output bytes and independent reference; the reference
+summarizer checks provided score/denominator consistency, not their external
+authenticity. Preserve individual fixture results and contrast groups.
+Canary summaries must never state equivalence. Equal seeds do not imply
+equal token sequences; aggregate correctness alone also does not establish
+equivalent output distributions.
+
+**Confirmatory design (not scheduled).** Prespecify four conditions (sampled
+text/image-text by DFlash2/DSpark), four bounded features per condition,
+familywise alpha 0.05 and provisional absolute practical equivalence margins
+of 0.10. For each feature calculate accelerated-minus-baseline paired
+differences in [-1,1]; use an equally weighted fixed eight-fixture estimand
+and an equal number of independent fresh-seed pairs per fixture. A
+distribution-free simultaneous Hoeffding half-width is
+sqrt(2 log(2 K / alpha) / n), K=16 and n pairs per condition. At half-width
+at most 0.05 this conservative design needs 5,176 pairs per condition
+(647 per fixture), 20,704 pairs and 41,408 arm slots across the four
+conditions. This is a fixed-sample precision calculation under independence,
+not measured variance or a guarantee of power for alternatives.
+To claim bounded-feature equivalence all predeclared intervals must lie
+inside their margins, all planned observations must be accounted for, and
+the length endpoint requires complete pairs. Report deviations and missing
+evidence; failure to reject a difference is not equivalence. Separately
+report empirical output categories and per-fixture error patterns. The
+projections do not identify the full sequence distribution or establish
+equivalence outside the fixed fixture population. Obtain independent
+statistical review of margins, estimand, power, feasibility and multiplicity,
+and freeze a new independently drawn seed schedule before confirmatory
+observations; no adaptive sample extension after examining results. Given
+the large conservative requirement, a reviewed tighter design may be
+warranted before scheduling; retain the canary as exploratory. No
+confirmatory resource budget or execution has been authorized by this
+precision calculation.
+
+### Vision-language fixtures
+
+The [fixture manifest](../training/decision_models/paired_decoder_extensions/vision-fixtures.json)
+contains eight original synthetic 192 x 112 monochrome PNGs as base64; the
+[reference answers](../training/decision_models/paired_decoder_extensions/vision-references.json)
+are separate. Four two-image contrast groups cover table lookup, bar-chart
+comparison, spatial relation and document-header reading. Within each group
+the textual question is identical but the correct answer changes with the
+pixels. Image byte SHA-256 and canonical prompt/image-hash input digest are
+computed without a model; the fixture source remains versioned. Before
+native evaluation a reviewer must inspect actual images and references and
+verify the runtime input is those pixels, not captions or answer labels;
+record projector, resizing, cropping, preprocessing, image-token count,
+context truncation and decode-specific timings. Both members of a contrast
+group must be correct before claiming evidence of visual grounding for that
+group. Distinguish visual correctness from greedy token agreement; two arms
+can agree and both be wrong. All inputs are single still images; videos,
+patient records, natural-image coverage and clinical deployment are outside
+this functional canary.
+
+```sh
+python3 -m unittest training.tests.test_paired_decoder_extensions -v
+python3 training/decision_models/freeze_paired_decoder_extensions.py --output /tmp/paired-decoder-extension-plans.json
+```
+
+These commands produce prospective schedules, no model calls. All original
+rights, device/software, independent review, protected receiving, zero-cost
+and explicit native execution prerequisites apply. The extension is not
+approval to run the original or new conditions.

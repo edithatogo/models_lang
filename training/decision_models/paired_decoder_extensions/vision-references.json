@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "data_class": "synthetic",
+  "scoring": "exact_json_object_keys_values_and_types",
+  "answers": [
+    {
+      "id": "table_a",
+      "expected": {
+        "count": 7
+      }
+    },
+    {
+      "id": "table_b",
+      "expected": {
+        "count": 4
+      }
+    },
+    {
+      "id": "chart_a",
+      "expected": {
+        "label": "A"
+      }
+    },
+    {
+      "id": "chart_b",
+      "expected": {
+        "label": "C"
+      }
+    },
+    {
+      "id": "spatial_a",
+      "expected": {
+        "shape": "circle"
+      }
+    },
+    {
+      "id": "spatial_b",
+      "expected": {
+        "shape": "triangle"
+      }
+    },
+    {
+      "id": "header_a",
+      "expected": {
+        "document": "QP-17",
+        "edition": 3
+      }
+    },
+    {
+      "id": "header_b",
+      "expected": {
+        "document": "QP-42",
+        "edition": 5
+      }
+    }
+  ]
+}
