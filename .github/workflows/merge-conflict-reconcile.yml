@@ -5,7 +5,7 @@ on:
   push:
     branches: ["main"]
   workflow_run: # zizmor: ignore[dangerous-triggers] Wakeup only; no triggering-run artifacts, code or success-based authority.
-    workflows: ["Decision trial plan", "Offline AI security"]
+    workflows: ["Decision trial plan", "Privacy and secrets"]
     types: [completed]
   workflow_dispatch:
   schedule:
