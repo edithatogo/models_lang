@@ -16,6 +16,8 @@ IDENTITY_FIELDS = (
     "protocol_id", "protocol_sha256", "fixture_sha256",
     "candidate_id", "checkpoint_revision", "data_class",
 )
+OPTIONAL_IDENTITY_FIELDS = ("model_alias", "score_semantics")
+SCORE_SEMANTICS = ("expectation", "liquid_lfm3_median")
 
 
 class ContractError(ValueError):
@@ -157,7 +159,15 @@ def _distribution(value: object, keys: list[str]) -> dict[str, float]:
 
 def normalize_response(
     request: Mapping[str, object], response: Mapping[str, object],
+    *, score_semantics: str = "expectation",
 ) -> dict[str, object]:
+    """Validate the caller's explicit readout; preserve the emitted score.
+
+    Liquid LFM3 reports the first level reaching half the probability mass.
+    Its derived expectation is separate. Neither mode verifies model identity
+    or grants execution authority; provider fields cannot select the mode.
+    """
+    require(isinstance(score_semantics, str) and score_semantics in SCORE_SEMANTICS, "score_semantics")
     checked = validate_request(request)
     raw = as_object(dict(response), "response_object")
     require(len(request_bytes(raw)) <= MAX_RESPONSE_BYTES, "response_too_large")
@@ -197,7 +207,19 @@ def normalize_response(
             probabilities = _distribution(answer.get("probabilities"), keys)
             score = _number(answer.get("score"), "score_required")
             expected = math.fsum(index * probabilities[str(index)] for index in range(len(levels)))
-            require(abs(score - expected) <= TOLERANCE, "score_expectation_mismatch")
+            if score_semantics == "expectation":
+                require(abs(score - expected) <= TOLERANCE, "score_expectation_mismatch")
+            else:
+                # Match the pinned LFM3 readout's sequential float addition,
+                # numeric rubric order and inclusive 0.5 boundary.
+                mass = 0.0
+                median = 0
+                for median, key in enumerate(keys):
+                    mass += probabilities[key]
+                    if mass >= 0.5:
+                        break
+                require(score == median, "score_median_mismatch")
+                output.update(score_semantics=score_semantics, derived_expectation=expected)
             legend = dict(zip(keys, levels))
             if "legend" in answer:
                 require(answer["legend"] == legend, "score_legend_mismatch")
@@ -212,13 +234,23 @@ def normalize_response(
 
 def validate_bundle(bundle: Mapping[str, object]) -> dict[str, object]:
     result = as_object(dict(bundle))
-    require(type(result.get("schema_version")) is int and result["schema_version"] == 1, "bundle_schema")
+    version = result.get("schema_version")
+    require(type(version) is int and version in (1, 2), "bundle_schema")
+    # Older v1 readers ignore these fields. Keep extended readouts behind a
+    # version they reject, including cases where median equals expectation.
+    extended = any(key in result for key in OPTIONAL_IDENTITY_FIELDS)
+    require(extended == (version == 2), "bundle_profile_schema")
     require(result.get("evidence_kind") == "native_decision_request_bundle", "bundle_kind")
     _text(result.get("protocol_id"), "protocol_id")
     for key in ("protocol_sha256", "fixture_sha256"):
         require(re.fullmatch(r"[0-9a-f]{64}", _text(result.get(key), key)), key)
     require(re.fullmatch(r"[0-9a-f]{40}", _text(result.get("checkpoint_revision"), "checkpoint_revision")), "checkpoint_revision")
     model = _text(result.get("candidate_id"), "candidate_id")
+    if "model_alias" in result:
+        model = _text(result["model_alias"], "model_alias")
+    if "score_semantics" in result:
+        semantics = _text(result["score_semantics"], "score_semantics")
+        require(semantics in SCORE_SEMANTICS, "score_semantics")
     require(result.get("data_class") in ("synthetic", "public_rights_cleared"), "data_class")
     require(isinstance(result.get("requests"), list), "requests_required")
     requests = cast(list[object], result["requests"])
@@ -240,10 +272,12 @@ def validate_run(
 ) -> dict[str, object]:
     frozen = validate_bundle(bundle)
     result = as_object(dict(run))
-    require(type(result.get("schema_version")) is int and result["schema_version"] == 1, "run_schema")
+    require(type(result.get("schema_version")) is int and result["schema_version"] == frozen["schema_version"], "run_schema")
     require(result.get("evidence_kind") == "native_decision_run", "run_kind")
     for key in IDENTITY_FIELDS:
         require(result.get(key) == frozen[key], "run_identity_mismatch")
+    for key in OPTIONAL_IDENTITY_FIELDS:
+        require((key in result) == (key in frozen) and result.get(key) == frozen.get(key), "run_identity_mismatch")
     mode = result.get("execution_mode")
     require(mode in ("preflight", "replay", "live"), "execution_mode")
     require(type(result.get("inference_executed")) is bool, "inference_flag")
@@ -268,7 +302,10 @@ def validate_run(
         if record.get("status") == "response":
             require(mode != "preflight", "preflight_response")
             require(record.get("error") is None, "response_error")
-            normalized = normalize_response(as_object(entry["request"]), as_object(record.get("response")))
+            normalized = normalize_response(
+                as_object(entry["request"]), as_object(record.get("response")),
+                score_semantics=cast(str, frozen.get("score_semantics", "expectation")),
+            )
             if "normalized" in record:
                 require(record["normalized"] == normalized, "normalized_mismatch")
             record["normalized"] = normalized
