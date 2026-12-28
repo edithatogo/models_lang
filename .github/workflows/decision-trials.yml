@@ -9,6 +9,7 @@ on:
       - 'pyproject.toml'
       - 'training/decision_models/**'
       - 'training/tests/test_decision_trial_plan.py'
+      - 'training/tests/test_liquid_issue_canary.py'
       - 'training/tests/test_paired_decoder_receipt.py'
       - 'training/tests/test_paired_decoder_canary.py'
       - 'training/tests/test_paired_decoder_extensions.py'
@@ -26,6 +27,7 @@ on:
       - 'pyproject.toml'
       - 'training/decision_models/**'
       - 'training/tests/test_decision_trial_plan.py'
+      - 'training/tests/test_liquid_issue_canary.py'
       - 'training/tests/test_paired_decoder_receipt.py'
       - 'training/tests/test_paired_decoder_canary.py'
       - 'training/tests/test_paired_decoder_extensions.py'
@@ -62,6 +64,12 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_native_decisions.py' -v
           python3 training/decision_models/freeze_canary.py --model baselabs/elephant-1 --output "$RUNNER_TEMP/elephant-bundle.json"
           python3 -m models_lang_decisions.runner --bundle "$RUNNER_TEMP/elephant-bundle.json" --output "$RUNNER_TEMP/elephant-preflight.json"
+      - name: Validate the held Liquid issue workload offline
+        env:
+          PYTHONPATH: src
+        run: |
+          python3 -m unittest training.tests.test_liquid_issue_canary -v
+          python3 training/decision_models/liquid_issue_canary.py preflight > "$RUNNER_TEMP/liquid-issue-preflight.json"
       - name: Validate portable paired-decoder receipts offline
         run: python3 -m unittest training.tests.test_paired_decoder_receipt -v
       - name: Freeze the paired-decoder canary offline

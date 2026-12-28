@@ -51,6 +51,28 @@ def bundle(count=2):
     }
 
 
+def liquid_bundle(count=2):
+    result = bundle(count)
+    result.update(
+        schema_version=2,
+        candidate_id="LiquidAI/d1-2B-GGUF",
+        checkpoint_revision="4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+        model_alias="liquid-d1-q4-research", score_semantics="liquid_lfm3_median",
+    )
+    for entry in result["requests"]:
+        entry["request"]["model"] = result["model_alias"]
+        entry["request_sha256"] = digest_request(entry["request"])
+    return result
+
+
+def liquid_response():
+    result = response()
+    result["model"] = "liquid-d1-q4-research"
+    result["answers"]["impact"].update(score=1, confidence=0.5)
+    result["usage"] = {"input_tokens": 9000, "output_tokens": 3}
+    return result
+
+
 def admission():
     source = bundle()
     return {
@@ -191,6 +213,195 @@ class NativeContractTests(unittest.TestCase):
             validate_bundle(raw)
 
 
+class LiquidScoreContractTests(unittest.TestCase):
+    def test_default_expectation_output_shape_is_unchanged(self):
+        original = response()
+        result = normalize_response(request(), original)
+        self.assertEqual(result, {
+            "model": MODEL,
+            "answers": {
+                "route": {"type": "choice", "provider_confidence": 0.6,
+                          "choice": "billing", "probabilities": original["answers"]["route"]["probabilities"]},
+                "urgent": {"type": "noul", "provider_confidence": None,
+                           "noul": 0.2, "probabilities": {"true": 0.2, "false": 0.8}},
+                "impact": {"type": "score", "provider_confidence": None,
+                           **original["answers"]["impact"]},
+            },
+            "usage": original["usage"],
+        })
+        self.assertEqual(normalize_response(request(), original, score_semantics="expectation"), result)
+
+    def test_liquid_median_is_explicit_and_preserves_provider_observations(self):
+        body = liquid_bundle()["requests"][0]["request"]
+        raw = liquid_response()
+        before = copy.deepcopy((body, raw))
+        with self.assertRaisesRegex(ContractError, "score_expectation_mismatch"):
+            normalize_response(body, raw)
+        result = normalize_response(body, raw, score_semantics="liquid_lfm3_median")
+        self.assertEqual(result["answers"]["impact"], {
+            "type": "score", "provider_confidence": 0.5, "score": 1,
+            "probabilities": raw["answers"]["impact"]["probabilities"],
+            "legend": raw["answers"]["impact"]["legend"],
+            "score_semantics": "liquid_lfm3_median", "derived_expectation": 1.3,
+        })
+        self.assertEqual(result["answers"]["route"]["provider_confidence"], 0.6)
+        self.assertEqual(result["usage"], raw["usage"])
+        self.assertEqual((body, raw), before)
+        del raw["usage"]
+        self.assertEqual(normalize_response(body, raw, score_semantics="liquid_lfm3_median")["usage"], {})
+
+    def test_median_uses_first_half_mass_in_numeric_rubric_order(self):
+        cases = (
+            ((0.5, 0.25, 0.25), 0),
+            ((0.49999999999999994, 0.25000000000000006, 0.25), 1),
+            ((0.5000000000000001, 0.2499999999999999, 0.25), 0),
+            ((0.25, 0.25, 0.5), 1),
+        )
+        for probabilities, median in cases:
+            raw = response()
+            raw["answers"]["impact"].update(
+                score=median, probabilities={str(index): probabilities[index] for index in (2, 1, 0)},
+            )
+            with self.subTest(probabilities=probabilities):
+                result = normalize_response(request(), raw, score_semantics="liquid_lfm3_median")
+                self.assertEqual(result["answers"]["impact"]["score"], median)
+                raw["answers"]["impact"]["score"] = 1 - median
+                with self.assertRaisesRegex(ContractError, "score_median_mismatch"):
+                    normalize_response(request(), raw, score_semantics="liquid_lfm3_median")
+
+    def test_median_matches_liquid_sequential_half_mass_rounding(self):
+        body = request()
+        body["questions"]["impact"]["criteria"] = ["low", "medium", "high", "critical"]
+        raw = response()
+        # The pinned runtime's sequential additions reach 0.5 at level 2;
+        # fsum over that prefix is 0.49999999999999994 and would select 3.
+        raw["answers"]["impact"] = {
+            "score": 2, "probabilities": {"0": 0.1, "1": 0.2, "2": 0.19999999999999993, "3": 0.5},
+        }
+        result = normalize_response(body, raw, score_semantics="liquid_lfm3_median")
+        self.assertEqual(result["answers"]["impact"]["score"], 2)
+        raw["answers"]["impact"]["score"] = 3
+        with self.assertRaisesRegex(ContractError, "score_median_mismatch"):
+            normalize_response(body, raw, score_semantics="liquid_lfm3_median")
+
+    def test_median_rejects_wrong_fractional_or_nonfinite_scores(self):
+        for score in (True, -1, 0, 1.000001, 1.3, 2, 3, float("nan"), float("inf"), "1", None):
+            raw = response()
+            raw["answers"]["impact"]["score"] = score
+            with self.subTest(score=score), self.assertRaises(ContractError):
+                normalize_response(request(), raw, score_semantics="liquid_lfm3_median")
+
+    def test_median_keeps_distribution_and_legend_checks(self):
+        changes = (
+            ("probabilities", {"0": 0.1, "1": 0.5}),
+            ("probabilities", {"0": -0.1, "1": 0.7, "2": 0.4}),
+            ("probabilities", {"0": 0.5, "1": 0.5, "2": 0.4}),
+            ("legend", {"0": "high", "1": "medium", "2": "low"}),
+        )
+        for field, value in changes:
+            raw = response()
+            raw["answers"]["impact"].update(score=1)
+            raw["answers"]["impact"][field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ContractError):
+                normalize_response(request(), raw, score_semantics="liquid_lfm3_median")
+
+    def test_unknown_modes_and_provider_fields_cannot_select_median(self):
+        for mode in (None, True, "", "median", [], {}):
+            with self.subTest(mode=mode), self.assertRaisesRegex(ContractError, "score_semantics"):
+                normalize_response(request(), response(), score_semantics=mode)
+        raw = response()
+        raw["score_semantics"] = "liquid_lfm3_median"
+        raw["answers"]["impact"].update(score=1, score_semantics="liquid_lfm3_median")
+        with self.assertRaisesRegex(ContractError, "score_expectation_mismatch"):
+            normalize_response(request(), raw)
+
+    def test_v1_bundles_reject_optional_profile_fields(self):
+        for profile in ({"model_alias": MODEL}, {"score_semantics": "expectation"},
+                        {"model_alias": MODEL, "score_semantics": "liquid_lfm3_median"}):
+            with self.subTest(profile=profile), self.assertRaisesRegex(ContractError, "bundle_profile_schema"):
+                validate_bundle({**bundle(), **profile})
+
+    def test_v2_bundles_require_at_least_one_valid_profile_binding(self):
+        for profile in ({"model_alias": MODEL}, {"score_semantics": "liquid_lfm3_median"},
+                        {"model_alias": MODEL, "score_semantics": "expectation"}):
+            frozen = {**bundle(), "schema_version": 2, **profile}
+            with self.subTest(profile=profile):
+                self.assertEqual(validate_bundle(frozen), frozen)
+        with self.assertRaisesRegex(ContractError, "bundle_profile_schema"):
+            validate_bundle({**bundle(), "schema_version": 2})
+        for version in (0, 3, True, "2"):
+            with self.subTest(version=version), self.assertRaisesRegex(ContractError, "bundle_schema"):
+                validate_bundle({**bundle(), "schema_version": version})
+
+    def test_run_schema_must_match_the_validated_bundle(self):
+        legacy = run_bundle(bundle())
+        self.assertEqual(legacy["schema_version"], 1)
+        extended = {**bundle(), "schema_version": 2, "score_semantics": "expectation"}
+        extended_run = {**legacy, "schema_version": 2, "score_semantics": "expectation"}
+        self.assertEqual(validate_run(extended, extended_run), extended_run)
+        for frozen, run in ((bundle(), {**legacy, "schema_version": 2}),
+                            (extended, {**extended_run, "schema_version": 1}),
+                            (bundle(), {**legacy, "schema_version": True})):
+            with self.subTest(version=run["schema_version"]), self.assertRaisesRegex(ContractError, "run_schema"):
+                validate_run(frozen, run)
+
+    def test_equal_median_and_expectation_without_normalized_still_requires_v2(self):
+        raw = response()
+        raw["answers"]["impact"].update(score=1, probabilities={"0": 0.25, "1": 0.5, "2": 0.25})
+        run = run_bundle(bundle(1), lambda _: raw, execution_mode="replay")
+        del run["records"][0]["normalized"]
+        run["score_semantics"] = "liquid_lfm3_median"
+        frozen = {**bundle(1), "score_semantics": "liquid_lfm3_median"}
+        with self.assertRaisesRegex(ContractError, "bundle_profile_schema"):
+            validate_run(frozen, run)
+        frozen["schema_version"] = run["schema_version"] = 2
+        checked = validate_run(frozen, run)
+        answer = checked["records"][0]["normalized"]["answers"]["impact"]
+        self.assertEqual(answer["score"], 1)
+        self.assertEqual(answer["derived_expectation"], 1)
+        self.assertEqual(answer["score_semantics"], "liquid_lfm3_median")
+
+    def test_bundle_binds_explicit_alias_without_replacing_candidate_identity(self):
+        frozen = liquid_bundle()
+        self.assertEqual(validate_bundle(frozen), frozen)
+        self.assertEqual(frozen["candidate_id"], "LiquidAI/d1-2B-GGUF")
+        for alias in (None, "other-alias", frozen["candidate_id"]):
+            raw = copy.deepcopy(frozen)
+            if alias is None:
+                del raw["model_alias"]
+            else:
+                raw["model_alias"] = alias
+            with self.subTest(alias=alias), self.assertRaisesRegex(ContractError, "bundle_model_mismatch"):
+                validate_bundle(raw)
+        for field, value in (("model_alias", ""), ("model_alias", None), ("model_alias", True),
+                             ("score_semantics", "median"), ("score_semantics", None),
+                             ("score_semantics", [])):
+            raw = bundle()
+            raw["schema_version"] = 2
+            raw[field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ContractError):
+                validate_bundle(raw)
+
+    def test_run_requires_optional_identity_presence_and_value_match(self):
+        legacy = run_bundle(bundle())
+        self.assertEqual(legacy["schema_version"], 1)
+        self.assertNotIn("model_alias", legacy)
+        self.assertNotIn("score_semantics", legacy)
+        for field, value, changed in (("model_alias", MODEL, "different"),
+                                      ("score_semantics", "expectation", "liquid_lfm3_median")):
+            frozen = {**bundle(), "schema_version": 2}
+            frozen[field] = value
+            matching = {**copy.deepcopy(legacy), "schema_version": 2}
+            matching[field] = value
+            with self.subTest(field=field):
+                self.assertEqual(validate_run(frozen, matching), matching)
+                for source, run in ((frozen, {**legacy, "schema_version": 2}),
+                                    (bundle(), {**matching, "schema_version": 1}),
+                                    (frozen, {**matching, field: changed})):
+                    with self.assertRaisesRegex(ContractError, "run_identity_mismatch"):
+                        validate_run(source, run)
+
+
 class NativeRunnerTests(unittest.TestCase):
     def test_preflight_never_invokes_and_retains_denominator(self):
         invoke = Mock(side_effect=AssertionError("must not execute"))
@@ -258,6 +469,76 @@ class NativeRunnerTests(unittest.TestCase):
         result["records"][0]["response"] = response()
         with self.assertRaisesRegex(ContractError, "error_payload"):
             validate_run(bundle(), result)
+
+    def test_liquid_replay_preserves_raw_score_and_binds_profile(self):
+        frozen = liquid_bundle()
+        raw = liquid_response()
+        result = run_bundle(frozen, lambda _: copy.deepcopy(raw), execution_mode="replay")
+        self.assertEqual(result["schema_version"], 2)
+        self.assertEqual(result["model_alias"], frozen["model_alias"])
+        self.assertEqual(result["score_semantics"], frozen["score_semantics"])
+        self.assertEqual(result["valid_responses"], 2)
+        self.assertFalse(result["inference_executed"])
+        self.assertEqual(result["qualification_status"], "unqualified")
+        for record in result["records"]:
+            self.assertEqual(record["raw_response"], raw)
+            self.assertEqual(record["response"], raw)
+            self.assertEqual(record["normalized"]["answers"]["impact"]["score"], 1)
+            self.assertEqual(record["normalized"]["answers"]["impact"]["derived_expectation"], 1.3)
+            self.assertEqual(record["normalized"]["usage"], raw["usage"])
+        for field, value in (("score", 1.3), ("derived_expectation", 1),
+                             ("score_semantics", "expectation")):
+            altered = copy.deepcopy(result)
+            altered["records"][0]["normalized"]["answers"]["impact"][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ContractError, "normalized_mismatch"):
+                validate_run(frozen, altered)
+
+    def test_liquid_preflight_does_not_invoke_or_invent_responses(self):
+        invoke = Mock(side_effect=AssertionError("must not execute"))
+        result = run_bundle(liquid_bundle(), invoke)
+        self.assertEqual(result["schema_version"], 2)
+        invoke.assert_not_called()
+        self.assertEqual(result["model_alias"], "liquid-d1-q4-research")
+        self.assertEqual(result["score_semantics"], "liquid_lfm3_median")
+        self.assertEqual(result["attempted_requests"], 0)
+        self.assertEqual(len(result["records"]), 2)
+        self.assertTrue(all(row["error"] == "preflight_only" for row in result["records"]))
+
+    def test_interrupted_liquid_preflight_reserves_v2_profile_and_cannot_overwrite(self):
+        frozen = liquid_bundle()
+        with tempfile.TemporaryDirectory() as directory:
+            source, output = (Path(directory) / name for name in ("bundle.json", "run.json"))
+            body = request_bytes(frozen)
+            source.write_bytes(body)
+            args = ["--bundle", str(source), "--output", str(output)]
+            with patch("models_lang_decisions.runner.run_bundle", side_effect=KeyboardInterrupt) as record:
+                with self.assertRaises(KeyboardInterrupt):
+                    main(args)
+                marker = decode_object(output.read_bytes())
+                self.assertEqual(marker["schema_version"], 2)
+                self.assertEqual(marker["evidence_kind"], "native_decision_run_reservation")
+                self.assertEqual(marker["model_alias"], frozen["model_alias"])
+                self.assertEqual(marker["score_semantics"], frozen["score_semantics"])
+                self.assertEqual(marker["bundle_sha256"], hashlib.sha256(body).hexdigest())
+                before = output.read_bytes()
+                with self.assertRaises(SystemExit):
+                    main(args)
+                self.assertEqual(output.read_bytes(), before)
+                self.assertEqual(record.call_count, 1)
+
+    def test_extended_profiles_cannot_reuse_generic_live_admission(self):
+        for field, value in (("model_alias", MODEL), ("score_semantics", "expectation")):
+            frozen = {**bundle(), "schema_version": 2}
+            frozen[field] = value
+            for reviewed in (admission(), {"schema_version": 2}):
+                invoke = Mock(side_effect=AssertionError("must not execute"))
+                with patch("models_lang_decisions.runner.validate_cpu_ready") as cpu_ready:
+                    with self.subTest(field=field, schema=reviewed["schema_version"]), self.assertRaisesRegex(
+                        ContractError, "response_profile_not_admitted",
+                    ):
+                        run_bundle(frozen, invoke, execution_mode="live", admission=reviewed)
+                    cpu_ready.assert_not_called()
+                invoke.assert_not_called()
 
     def test_endpoint_rejects_remote_dns_auth_redirect_and_wrong_protocol(self):
         endpoints = [

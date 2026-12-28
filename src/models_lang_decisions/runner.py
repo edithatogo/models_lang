@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 from . import __version__
 from .cpu_admission import validate_cpu_ready
 from .contract import (
-    IDENTITY_FIELDS, MAX_RESPONSE_BYTES, ContractError, as_object,
+    IDENTITY_FIELDS, OPTIONAL_IDENTITY_FIELDS, MAX_RESPONSE_BYTES, ContractError, as_object,
     decode_object, normalize_response, request_bytes, require,
     validate_bundle, validate_run,
 )
@@ -30,6 +30,10 @@ def validate_admission(
     bundle: Mapping[str, object], admission: Mapping[str, object],
 ) -> dict[str, object]:
     """Bind reviewed evidence declarations; this does not verify their substance."""
+    # New response/alias profiles support preflight and replay only. Their
+    # evidence must not inherit a legacy CUDA or Nemotron live admission.
+    require(not any(key in bundle for key in OPTIONAL_IDENTITY_FIELDS),
+            "response_profile_not_admitted")
     result = dict(admission)
     if type(result.get("schema_version")) is int and result["schema_version"] == 2:
         return validate_cpu_ready(bundle, result)
@@ -98,7 +102,10 @@ def run_bundle(
             # Only retain a raw object if it is bounded, valid JSON.
             require(len(request_bytes(raw)) <= MAX_RESPONSE_BYTES, "response_too_large")
             record["raw_response"] = raw
-            normalized = normalize_response(as_object(entry["request"]), raw)
+            normalized = normalize_response(
+                as_object(entry["request"]), raw,
+                score_semantics=cast(str, frozen.get("score_semantics", "expectation")),
+            )
             record.update(status="response", response=raw, normalized=normalized, error=None)
             valid += 1
         except ContractError as error:
@@ -119,8 +126,9 @@ def run_bundle(
         recorder_version=__version__,
     )
     result: dict[str, object] = {
-        "schema_version": 1, "evidence_kind": "native_decision_run",
+        "schema_version": frozen["schema_version"], "evidence_kind": "native_decision_run",
         **{key: frozen[key] for key in IDENTITY_FIELDS},
+        **{key: frozen[key] for key in OPTIONAL_IDENTITY_FIELDS if key in frozen},
         "execution_mode": execution_mode,
         "inference_executed": execution_mode == "live" and valid > 0,
         "qualification_status": "unqualified",
@@ -210,11 +218,12 @@ def main(argv: list[str] | None = None) -> int:
         # must not repeat a call whose remote outcome is unknown.
         with args.output.open("x", encoding="utf-8") as handle:
             reservation = {
-                "schema_version": 1,
+                "schema_version": bundle["schema_version"],
                 "evidence_kind": "native_decision_run_reservation",
                 "status": "incomplete", "qualification_status": "unqualified",
                 "execution_mode": args.mode, "bundle_sha256": bundle_digest,
                 **{key: bundle[key] for key in IDENTITY_FIELDS},
+                **{key: bundle[key] for key in OPTIONAL_IDENTITY_FIELDS if key in bundle},
                 "reserved_at": datetime.now(timezone.utc).isoformat(),
             }
             json.dump(reservation, handle, ensure_ascii=False, indent=2, allow_nan=False)

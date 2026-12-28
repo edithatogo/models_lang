@@ -24,9 +24,32 @@ Requests contain model, state and questions, with choice, noul and score
 primitives. They are not chat requests. Every declared question must return.
 Choice requires a complete probability distribution and an argmax-consistent
 selection. Nouls are scalar probabilities of true; their complementary binary
-distribution is derived without inventing provider confidence. Score is an
-expected ordinal level index, checked against its complete level distribution.
+distribution is derived without inventing provider confidence. By default,
+score is an expected ordinal level index, checked against its complete level distribution.
 A supplied legend must match the ordered rubric.
+
+Starting with package 0.2.0, an explicit
+`normalize_response(..., score_semantics="liquid_lfm3_median")` profile supports
+the pinned Liquid LFM3 readout. It checks the emitted score against the first
+numeric rubric level whose sequentially accumulated probability reaches one
+half. The original `score` and distribution remain intact; `derived_expectation`
+records the separately calculated mean, and `score_semantics` names the profile.
+Provider fields cannot select this interpretation. The expectation default and
+its normalized output shape remain unchanged.
+
+Extended request bundles and run ledgers use schema version 2. Optional
+`model_alias` and `score_semantics` fields bind the explicit wire identity and
+readout interpretation; at least one must be present. Runs must preserve the
+bundle version and each optional field's presence and value. The actual model
+repository remains `candidate_id`, independently of its serving alias. Historical
+version-1 bundles and runs retain their existing shape and accept neither new
+profile field. Older readers reject version 2 rather than ignoring its profile.
+The recorder carries the same version and bindings into interrupted reservations.
+
+Version-2 profiles support preflight and replay only. Generic live admission
+rejects them before invocation; they do not inherit CUDA or Nemotron CPU
+admission. See the [held Liquid issue canary](liquid-issue-triage-canary.md) for
+the first source-bound mixed-question workload and its open runtime prerequisites.
 
 Provider confidence is retained independently of the selected probability; it is
 not established probability of correctness. Absent usage counters stay absent.

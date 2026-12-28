@@ -365,3 +365,48 @@ Before any real canary, review the frozen protocol and source bytes, device/buil
 Additive C3/C4/C5/C7 candidate stacked on the exact parent `bf9f649ce34d74dbeec702169acefc237d4dbf3e`; retain #33 and its independent-review packet without modification. The [extension protocol](../../../training/decision_models/paired_decoder_extensions/protocol.json), [vision fixture bytes](../../../training/decision_models/paired_decoder_extensions/vision-fixtures.json), [separate references](../../../training/decision_models/paired_decoder_extensions/vision-references.json), [offline plan/scoring reference](../../../training/decision_models/freeze_paired_decoder_extensions.py) and [statistical and modality semantics](../../../docs/paired-decoder-qualification.md) add 128 sampled text pairs, 32 greedy image-text pairs and 128 sampled image-text pairs (288 pairs/576 prospective arm slots). The original 32 greedy text pairs remain unchanged. No new benchmark observations or automatic dispatch. The separate sampled confirmatory precision calculation is not a scheduled experiment; its 5,176 pairs per condition is a conservative, provisional bounded-feature design requiring independent statistical and feasibility review, not a full output-distribution claim. The initial sampled canaries are descriptive only.
 
 Vision uses exact LFM3-VL-2B GGUF target, matching vision drafters, the pinned F16 projector and eight authored synthetic still-image contrasts. Preserve raw image-byte digests, preprocessing, independent reference answers and per-fixture/contrast-group grounding; no text-only substitution. Actual LFM3 DSpark probabilistic verification and multimodal accelerated support remain unverified. Require native configuration evidence or retain unsupported status. Independent reviewers must inspect the images, answer labels, sampling design and actual runtime support, and confirm the parent/extension protected receiving and all existing native admission gates before any run. No consumer promotion, weight download, spending or new authority is introduced. Original C3/C4/C5/C7 acceptance remains open.
+
+### 28 December — Liquid issue-triage producer preparation
+
+Continue the existing C4 native recording boundary for Repository Standards
+F03/F06 after received [consumer PR #736](https://github.com/edithatogo/repository-standards/pull/736),
+commit `3f7abd1236011d8e7ee66c5be79cb77c525055f9`. The pinned Liquid LFM3
+runtime reports a median ordinal score, while the shared contract previously
+accepted only its probability-weighted expectation. It also serves the explicit
+alias `liquid-d1-q4-research`, distinct from the model repository identity.
+
+Package 0.2.0 adds an explicit median profile that retains the emitted score,
+distribution and confidence, recording a separately named derived expectation.
+Extended request bundles, run ledgers and reservations use version 2 and bind
+the alias and score semantics. Existing version-1 records and expectation output
+shapes remain unchanged. The version boundary prevents older readers from
+silently ignoring the interpretation. Existing CUDA and Nemotron admission
+remain separate: new profiles are refused by generic live admission before any
+callback or transport is invoked.
+
+The [held Liquid issue canary](../../../docs/liquid-issue-triage-canary.md)
+reuses the received consumer's actual question catalogue and request ordering.
+Four benign authored synthetic documentation cases cover zero through three
+candidates, with 11 through 14 questions. Two ordered repetitions freeze eight
+prospective requests and 100 answers, without oracle labels or model responses.
+The fixtures preserve original snapshots, policy/request hashes, selected
+consumer source hashes and expected asset/runtime references. The same shared
+recorder handles offline preflight and explicit saved-response replay; it
+retains all planned rows and keeps replay separate from inference evidence.
+
+The protocol fixes prospective time, token, memory and input-size ceilings.
+Actual expanded tokenization, context fit, runtime and weight-byte verification,
+current capacity/isolation and native resource fit remain unknown. No model is
+downloaded or executed by the wrapper or its CI step. The expected runtime
+description is not an actual runtime receipt, and no existing binary-question
+probe is promoted into mixed-workload qualification.
+
+Source acceptance requires focused and compatibility tests, installed-package
+typing, independent agent-panel review and the existing hosted checks. The
+historical evidence-recovery chain, maintained dependency identities and other
+consumer pins remain unchanged. The next runtime increment needs an explicit
+Liquid workload admission, actual mounted identities, complete token counts,
+external supervision and cleanup receipts; downstream use also needs a reviewed
+immutable package pin and explicit response-profile support. Independent issue
+labels, grouped holdout/calibration, reranker benefit, routine inference and F03
+writer authority remain open. C4/C5/C7 are not completed by source reception.
