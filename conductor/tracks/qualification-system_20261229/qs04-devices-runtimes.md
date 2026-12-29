@@ -251,6 +251,33 @@ failed native observation. The failed run remains unchanged; any corrected manua
 has a new run/source binding. Greedy, sampled, vision and task-utility acceptance
 remains dependent on actual evidence.
 
+### Exact metadata review and privacy receiving
+
+The corrective [PR #72](https://github.com/edithatogo/models_lang/pull/72)
+retains its original failed privacy job `162310741236`. It detected three
+`tokenizer_witness.tokenizer_sha256` values in the native metadata receipts.
+Independent reconstruction from the immutable Git blobs reproduced the
+canonical metadata digests and established their noncredential role. The raw
+receipts have not been redacted, renamed or changed to avoid detection.
+
+[Repository Standards #762](https://github.com/edithatogo/repository-standards/pull/762)
+received three exact original identities and three complete-blob merge-copy
+bindings at `b25997a3d728f0c239ca9394573cd34502fc7046`. The seven focused
+producer tests passed with the exact consumer source and verified scanner.
+All required producer checks passed. A separate hosted historical fixture
+failed because it combined an older finding registry with newer copy records;
+that failure remains recorded and its bounded fixture repair is pending.
+The producer's full local suite ran 4,621 tests with 97 capability skips and
+three failures caused by unavailable Unix-socket creation in this executor;
+it is not recorded as a clean local pass.
+
+The consumer now pins that received action revision and its isolated
+CPython 3.15.1 tooling. Application runtime requirements are unchanged. Fresh
+consumer CI is required. Squash integration will create actual new commit
+identities; reconcile those exact findings through the producer's existing
+review process and repin normally before claiming complete receiving. No
+detector rule, review limit, exclusion or required gate has been relaxed.
+
 Record the implemented interface, actual new receipts and exact source/test
 receiving here as they become available. Keep engineering checks, actual-device
 observations, hosted functional results and independently assessed task utility
