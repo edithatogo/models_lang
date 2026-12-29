@@ -144,10 +144,9 @@ def collect_transaction(inputs: dict, ordinal: int, metadata: dict, *,
     # replay repeats it to validate retained evidence independently.
     props = read("/props", None)
     template = props.get("chat_template")
-    _string(template, "reported native chat template")
+    adapter.validate_runtime_chat_template(template, metadata)
     settings = props.get("default_generation_settings")
-    if (hashlib.sha256(template.encode("utf-8")).hexdigest() != metadata["chat_template_sha256"]
-            or not isinstance(settings, dict) or type(settings.get("n_ctx")) is not int
+    if (not isinstance(settings, dict) or type(settings.get("n_ctx")) is not int
             or settings["n_ctx"] != CONTEXT):
         raise ValueError("reported template or context differs from held condition")
     started = time.monotonic()

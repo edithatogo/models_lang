@@ -98,6 +98,44 @@ def mapped_libraries(pid: int) -> list[dict]:
     return rows
 
 
+def load_properties_witness(props: dict, metadata: dict, native_launch: dict | None = None) -> dict:
+    """Validate the pinned props shape without claiming active draft execution.
+
+    server-context.cpp get_res_props (5690-5726 at the pinned revision) creates
+    fresh task_params and copies only sampling. Its speculative.types is a
+    default-task value, independent of the configured server launch mode.
+    """
+    projection = adapter.validate_runtime_chat_template(
+        props.get("chat_template"), metadata, required=native_launch is not None)
+    settings = props.get("default_generation_settings")
+    if (type(props.get("total_slots")) is not int or props["total_slots"] != 1
+            or not isinstance(settings, dict) or type(settings.get("n_ctx")) is not int
+            or settings["n_ctx"] != CONTEXT):
+        raise ValueError("loaded slot count or context differs from condition")
+    result = {"runtime_chat_template": projection, "configured_decoder_mode": None,
+              "reported_default_task_speculative_types": None, "reported_build_info": None,
+              "draft_activity_verified": False, "decoder_compatibility_verified": False}
+    if native_launch is not None:
+        if (set(settings) != {"params", "n_ctx"} or not isinstance(settings["params"], dict)
+                or settings["params"].get("speculative.types") != "none"):
+            raise ValueError("reported default-task settings differ from pinned props source")
+        if props.get("model_path") != native_launch["assets"]["target"]["local_path"]:
+            raise ValueError("reported target path differs from verified asset")
+        if props.get("build_info") != "b13358-08c00f2be":
+            raise ValueError("reported build identity differs from pinned executable")
+        argv = native_launch["argv"]
+        if argv.count("--spec-type") != 1 or argv.index("--spec-type") + 1 >= len(argv):
+            raise ValueError("configured decoder mode unavailable")
+        mode = argv[argv.index("--spec-type") + 1]
+        if (mode not in ("none", "draft-dflash2", "draft-dspark")
+                or (mode != "none") != ("drafter" in native_launch["assets"])):
+            raise ValueError("configured decoder mode differs from verified launch assets")
+        result.update(configured_decoder_mode=mode,
+                      reported_default_task_speculative_types=settings["params"]["speculative.types"],
+                      reported_build_info=props["build_info"])
+    return result
+
+
 def _observe(inputs: dict, metadata: dict, work: Path, *, spawn, port: int,
              budget_end: float, sample, limits: supervisor.Limits,
              native_launch: dict | None) -> dict:
@@ -109,6 +147,8 @@ def _observe(inputs: dict, metadata: dict, work: Path, *, spawn, port: int,
             or metadata.get("tokenizer_sha256") != _digest(metadata["fields"])
             or not metadata.get("chat_template_sha256")):
         raise ValueError("missing target metadata witness")
+    if native_launch is not None:
+        adapter.template_projection(metadata, required=True)
     ordinals = load_ordinals(inputs)
     plan = adapter.arm_plan(inputs, ordinals["standard"])
     work.mkdir(exist_ok=False)
@@ -128,6 +168,12 @@ def _observe(inputs: dict, metadata: dict, work: Path, *, spawn, port: int,
         "prompt_witnesses": {}, "steps": [], "startup_seconds": None,
         "process_affinity": None, "elapsed_seconds": None,
         "launch_descriptor_sha256": _digest(native_launch) if native_launch else None,
+        "raw_gguf_chat_template_sha256": metadata["chat_template_sha256"],
+        "reported_runtime_chat_template_sha256": None,
+        "runtime_chat_template": None,
+        "configured_decoder_mode": None, "reported_default_task_speculative_types": None,
+        "reported_build_info": None, "draft_activity_verified": False,
+        "decoder_compatibility_verified": False,
     }
 
     def publish():
@@ -238,19 +284,9 @@ def _observe(inputs: dict, metadata: dict, work: Path, *, spawn, port: int,
         session._remaining(task_end)
         props = read("/props", None, task_end)
         template = props.get("chat_template")
-        settings = props.get("default_generation_settings")
-        if (not isinstance(template, str)
-                or hashlib.sha256(template.encode("utf-8")).hexdigest() != metadata["chat_template_sha256"]
-                or type(props.get("total_slots")) is not int or props["total_slots"] != 1
-                or not isinstance(settings, dict) or type(settings.get("n_ctx")) is not int
-                or settings["n_ctx"] != CONTEXT):
-            raise ValueError("loaded template, slot count or context differs from condition")
-        if native_launch is not None:
-            if props.get("model_path") != native_launch["assets"]["target"]["local_path"]:
-                raise ValueError("reported target path differs from verified asset")
-            speculative = settings.get("speculative")
-            if speculative is not ("drafter" in native_launch["assets"]):
-                raise ValueError("reported speculative availability differs from condition")
+        if isinstance(template, str):
+            report["reported_runtime_chat_template_sha256"] = hashlib.sha256(template.encode("utf-8")).hexdigest()
+        report.update(load_properties_witness(props, metadata, native_launch))
         for fixture in inputs["fixtures"]["cases"]:
             rendered = read("/apply-template", fixture["request"], task_end).get("prompt")
             if not isinstance(rendered, str) or not rendered.strip():
