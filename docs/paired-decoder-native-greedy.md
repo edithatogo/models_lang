@@ -12,8 +12,9 @@ The [controller](../training/decision_models/paired_decoder_native_condition.py)
 from the historical held protocol. **One full 64-arm run completed; the fourth
 repeat failed at 38 completed / 1 failed / 25 unattempted.** DFlash2 output
 repeats across two observed CPU/backends, while DSpark/full-condition repetition
-remains incomplete. Evidence/registry, diagnostic-only source and disabled
-sampled-source receiving remain pending. All failures are preserved; native
+remains incomplete. Both receiving bundles and thirteen functional records were
+received in #83. Diagnostic-only and disabled sampled collector/receiver/workflow
+source are prepared for receiving; real activation remains separate. All failures are preserved; native
 sampled/vision execution and independent task qualification remain open.
 
 ## Prerequisites and execution boundary
@@ -106,8 +107,8 @@ removed. The original receipt retains `inference_executed: true`,
 `admission: none`; its SHA-256 is
 `9a69998b9acce0e15ae5cb7a9d5b3e16cab6dacc1ac494827a8b86bd05bbadfd`.
 The [QS-04 receiving note](../conductor/tracks/qualification-system_20261229/qs04-devices-runtimes.md#third-native-greedy-observation-independently-verified)
-records the export counts and diagnostic excerpt limit. Archive and registry
-receiving remain pending.
+records the export counts and diagnostic excerpt limit. Its archive reference
+and registry records were subsequently received in #83.
 
 The [fourth fresh attempt](https://github.com/edithatogo/models_lang/actions/runs/52505309411/job/162437474216)
 ran source `a821010dd77dd107ccb457929ac8157a6c85b5dc`, attempt 1, and
@@ -127,12 +128,17 @@ match the complete third run. The actual host/backend changed from Xeon
 `libggml-cpu-icelake.so`. Both are four-CPU public Ubuntu 24.04 allocations.
 This is repeated output under that declared class, not identical-device/backend
 replication. **DSpark and the complete 64-arm condition still have one complete
-run.** The prepared registry preserves all observations in thirteen functional
-records; archive and registry receiving remain pending.
+run.** [PR #83](https://github.com/edithatogo/models_lang/pull/83) received both
+compact receiving bundles and thirteen functional records at
+`e999a63112bcd97352d3da0a175bf075d310fc2c`, with the exact candidate/test-merge
+tree `de1001a1d8d1e8a8032bd83b0e66699af5649fd4`. All six PR checks and all
+eight receiving checks passed.
 
 The diagnostic-only source update is not yet received and changes no lifecycle
-limit or failure decision. The reviewed disabled sampled native candidate and
-its separate strict activation/manual workflow are also not received or enabled.
+limit or failure decision. It and the disabled sampled collector, strict
+receiver and manual-workflow source are prepared for receiving. Both sampled
+execution switches remain false and the activation reference is null; a real
+activation receipt and switch change follow received source separately.
 One bounded diagnostic sampled observation can follow those receiving steps
 and the reviewed failure disposition; full-condition C4 repetition remains a
 separate acceptance question. The completed greedy canary supplies no independent

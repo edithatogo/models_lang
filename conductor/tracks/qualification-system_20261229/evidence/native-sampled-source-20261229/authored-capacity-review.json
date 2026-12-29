@@ -1,0 +1,68 @@
+{
+  "additional_width_allowances": {
+    "context_and_error_bytes": 4096,
+    "manifest_entry_bytes": 16,
+    "manifest_entry_count": 2071,
+    "outcome_count": 256,
+    "per_outcome_bytes": 256,
+    "per_witness_bytes": 512,
+    "witness_count": 128
+  },
+  "admission": "none",
+  "all_data_authored": true,
+  "dflash2_authored_completed_arms": 128,
+  "elapsed_seconds": 20.997509979002643,
+  "evidence_kind": "authored_offline_sampled_serialization_capacity_review",
+  "existing_reducers_used": [
+    "paired_decoder_sampled_replay.replay_saved_transaction",
+    "paired_decoder_sampled_ledger.summarize",
+    "paired_decoder_ledger._portable",
+    "paired_decoder_receipt.validate_and_summarize"
+  ],
+  "fixed_file_bytes": {
+    "ledger/schedule.json": 120775,
+    "plan.json": 647948
+  },
+  "held_dspark_baselines": 64,
+  "limitations": [
+    "This measures serialization of all scheduled authored outcomes and verifier-witness shapes, not hardware performance or native completion feasibility.",
+    "The manifest projects the existing fixed acquisition/arm file inventory and maximal declared file-size decimal widths. Additional future artifact kinds require a new calculation.",
+    "Additional numeric/context widths are explicit conservative allowances, not a formal bound for arbitrary provider JSON or unbounded integers.",
+    "The 32 MiB whole-run allowance remains subject to the existing before-next-arm stop and final export checks; per-file overflow still invalidates complete export.",
+    "No observed receipt, model result, execution approval or qualification is created."
+  ],
+  "manifest_file_identities": 2071,
+  "maximum_representative_witness_bytes": 3385,
+  "native_condition_sha256": "b74cd60e4a7b89a6c66838820da957bfc2e1f3d73c32d5f98f98deb4eeaa4432",
+  "native_execution": false,
+  "per_file_limit_bytes": 1048576,
+  "representative_each_file_within_limit": true,
+  "representative_terminal_file_bytes": {
+    "dflash2-receipt.json": 79683,
+    "dspark-receipt.json": 69126,
+    "evidence-manifest.json": 308125,
+    "receipt.json": 424554,
+    "sampled-summary.json": 153010
+  },
+  "representative_terminal_pool_within_reserve": true,
+  "representative_terminal_total_bytes": 1034498,
+  "schema_version": 1,
+  "source_hashes": {
+    "training/decision_models/paired_decoder_native_condition.py": "63c917c3f0fffbe9f210445b059eaf12974f975264e7bdbb6a84d41209493aa7",
+    "training/decision_models/paired_decoder_sampled_native_condition.json": "b74cd60e4a7b89a6c66838820da957bfc2e1f3d73c32d5f98f98deb4eeaa4432",
+    "training/decision_models/paired_decoder_sampled_native_condition.py": "a7d447e405f145005531b0da537eee6117cf5f9808200af8a248026ee8547856"
+  },
+  "terminal_pool_reserved_bytes": 4194304,
+  "total_outcome_slots": 256,
+  "unsupported_dspark_accelerated": 64,
+  "width_allowance_each_file_within_limit": true,
+  "width_allowance_terminal_file_bytes": {
+    "dflash2-receipt.json": 112451,
+    "dspark-receipt.json": 101894,
+    "evidence-manifest.json": 341261,
+    "receipt.json": 494186,
+    "sampled-summary.json": 218546
+  },
+  "width_allowance_terminal_pool_within_reserve": true,
+  "width_allowance_terminal_total_bytes": 1268338
+}

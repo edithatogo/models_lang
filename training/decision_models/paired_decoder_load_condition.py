@@ -397,14 +397,30 @@ def execute(work: Path) -> int:
     return 0 if result is not None and result["status"] == "completed" else 1
 
 
-def emit_evidence(work: Path) -> bool:
+def emit_evidence(work: Path, *, maximum_json_file_bytes: int = 1024 * 1024,
+                  maximum_exported_json_bytes: int = 4 * 1024 * 1024,
+                  maximum_diagnostic_file_bytes: int | None = None,
+                  maximum_exported_diagnostic_bytes: int | None = None) -> bool:
     """Emit bounded, reconstructable JSON and diagnostic excerpts to job logs.
 
     Only the evidence directory is read. The private model/runtime/reader
-    directory is never uploaded, cached or printed. Excerpts are labelled.
+    directory is never uploaded, cached or printed. Default excerpts are
+    labelled. Two explicit diagnostic limits opt into exact raw log chunks;
+    any omitted log then makes the full evidence export incomplete.
     """
+    if (type(maximum_json_file_bytes) is not int or maximum_json_file_bytes <= 0
+            or type(maximum_exported_json_bytes) is not int
+            or maximum_exported_json_bytes < maximum_json_file_bytes):
+        raise ValueError("explicit finite JSON export bounds required")
+    exact_diagnostics = maximum_diagnostic_file_bytes is not None or maximum_exported_diagnostic_bytes is not None
+    if exact_diagnostics and (type(maximum_diagnostic_file_bytes) is not int
+            or maximum_diagnostic_file_bytes <= 0
+            or type(maximum_exported_diagnostic_bytes) is not int
+            or maximum_exported_diagnostic_bytes < maximum_diagnostic_file_bytes):
+        raise ValueError("both explicit finite diagnostic export bounds required")
     evidence = work / "evidence"
     complete, used = True, 0
+    diagnostics_complete, diagnostic_used = True, 0
     for path in sorted(evidence.rglob("*")):
         if not path.is_file() or path.is_symlink() or path.suffix not in (".json", ".log"):
             continue
@@ -413,7 +429,8 @@ def emit_evidence(work: Path) -> bool:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
         row = {"evidence_kind": "paired_load_evidence_file", "path": str(path.relative_to(evidence)),
                "size_bytes": size, "sha256": digest}
-        if path.suffix == ".json" and size <= 1024 * 1024 and used + size <= 4 * 1024 * 1024:
+        if (path.suffix == ".json" and size <= maximum_json_file_bytes
+                and used + size <= maximum_exported_json_bytes):
             raw = path.read_bytes()
             chunks = [raw[index:index + 24576] for index in range(0, len(raw), 24576)] or [b""]
             for index, chunk in enumerate(chunks):
@@ -423,18 +440,39 @@ def emit_evidence(work: Path) -> bool:
             used += size
             continue
         elif path.suffix == ".log":
-            with path.open("rb") as stream:
-                raw = stream.read(8192)
-            row["diagnostic_excerpt_utf8"] = raw.decode("utf-8", errors="replace")
-            row["excerpt_truncated"] = size > len(raw)
+            if exact_diagnostics:
+                if (size <= maximum_diagnostic_file_bytes
+                        and diagnostic_used + size <= maximum_exported_diagnostic_bytes):
+                    with path.open("rb") as stream:
+                        raw = stream.read(maximum_diagnostic_file_bytes + 1)
+                    if len(raw) == size and hashlib.sha256(raw).hexdigest() == digest:
+                        chunks = [raw[index:index + 24576] for index in range(0, len(raw), 24576)] or [b""]
+                        for index, chunk in enumerate(chunks):
+                            print(json.dumps({**row, "chunk_index": index, "chunk_count": len(chunks),
+                                              "raw_base64": base64.b64encode(chunk).decode("ascii")}, sort_keys=True),
+                                  flush=True)
+                        diagnostic_used += size
+                        continue
+                    row["omitted_due_to_unstable_bytes"] = True
+                else:
+                    row["omitted_due_to_export_bound"] = True
+                diagnostics_complete = False
+            else:
+                with path.open("rb") as stream:
+                    raw = stream.read(8192)
+                row["diagnostic_excerpt_utf8"] = raw.decode("utf-8", errors="replace")
+                row["excerpt_truncated"] = size > len(raw)
         else:
             row["omitted_due_to_export_bound"] = True
             complete = False
         print(json.dumps(row, sort_keys=True), flush=True)
-    print(json.dumps({"evidence_kind": "paired_load_log_export", "json_bytes": used,
-                      "all_json_exported": complete, "artifact_uploads": 0,
-                      "weight_bytes_exported": 0}, sort_keys=True), flush=True)
-    return complete
+    summary = {"evidence_kind": "paired_load_log_export", "json_bytes": used,
+               "all_json_exported": complete, "artifact_uploads": 0, "weight_bytes_exported": 0}
+    if exact_diagnostics:
+        summary.update(diagnostic_bytes=diagnostic_used, all_diagnostics_exported=diagnostics_complete,
+                       all_evidence_exported=complete and diagnostics_complete)
+    print(json.dumps(summary, sort_keys=True), flush=True)
+    return complete and diagnostics_complete
 
 
 def main(argv=None) -> int:

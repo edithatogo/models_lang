@@ -1,0 +1,246 @@
+{
+  "accounting": {
+    "full_plan_complete_after_dflash2_only": false,
+    "held_dspark_baselines": 64,
+    "independent_task_groups": 0,
+    "planned_arm_slots": 256,
+    "planned_pairs": 128,
+    "prospective_dflash2_arms": 128,
+    "prospective_dflash2_pairs": 64,
+    "unsupported_dspark_accelerated": 64
+  },
+  "activation_reference": null,
+  "admission": "none",
+  "assessed_on": "2026-12-29",
+  "base_revision": "e999a63112bcd97352d3da0a175bf075d310fc2c",
+  "base_tree": "de1001a1d8d1e8a8032bd83b0e66699af5649fd4",
+  "collector_source_sha256": {
+    "src/models_lang_decisions/contract.py": "6c609bbb03a8cd9c11990f2f3f495d6c84760a7b428a0c5c1326f7d01502ca89",
+    "training/decision_models/device_inventory.py": "7f0758efd7b80ba287503107b281c5ae52198d20d6866b2244b17a5d0fd70c15",
+    "training/decision_models/freeze_paired_decoder_extensions.py": "977167b550826a668d8be5317c5646cba0532c59f7ade48f4cd597b64884a15c",
+    "training/decision_models/liquid_cpu_canary.py": "6442ba0da5681f5f9b06769cffbf145165eade929ea57e094e6cafc09fb4c942",
+    "training/decision_models/liquid_cpu_isolation.py": "d9688a1f92add3aba06bc776dfcffdb677783e3874a37556182861e9f6e89409",
+    "training/decision_models/paired_decoder_ledger.py": "b0e6c5267b21f8acda8541b0a20a993f3fddc86e6bd52da11558efdb9fa7e7ab",
+    "training/decision_models/paired_decoder_llama_adapter.py": "d4c0ac7a057499082397e163dce7d93ebf79e3fa0f7f9d1650cf5f03d9a5b76a",
+    "training/decision_models/paired_decoder_llama_session.py": "ac94cabf6585e22cd0b6f8b8576cc5d00ae546ce3db0118810551be14d365990",
+    "training/decision_models/paired_decoder_load_condition.py": "7609377feb58f79a3cd8c1c18e5c6326e01b8355bfbf110fef1dc2543d761fb4",
+    "training/decision_models/paired_decoder_native_condition.py": "63c917c3f0fffbe9f210445b059eaf12974f975264e7bdbb6a84d41209493aa7",
+    "training/decision_models/paired_decoder_receipt.py": "4962a345786f4f626be6d7dc853e223ef9247732bd063ef4fb42cb23badb3519",
+    "training/decision_models/paired_decoder_sampled_contract.py": "3e6ae9b6966ffede0c194647ebf2211ac4266eba7a0bd46e08914929f8f70d38",
+    "training/decision_models/paired_decoder_sampled_ledger.py": "a0d20cabd151fa3f92c4e626aab422e479238ff6b5a9a13cf1be6a2b8d476486",
+    "training/decision_models/paired_decoder_sampled_native_condition.json": "749465610702648bf1475ca6c44d7a6c9096f7b401a061112909baffe13a3c00",
+    "training/decision_models/paired_decoder_sampled_native_condition.py": "f86ccfdc1db2b26042a68551c9ae2b8e2927c5cbdff39aac384663a7e8c87a95",
+    "training/decision_models/paired_decoder_sampled_replay.py": "dfe1f0e4f7cae03151405055bb6eb15cd4dc65f76eaa1d1af456bd737690e9ee",
+    "training/decision_models/paired_decoder_supervisor.py": "2ed33496831b1a05819ed997670faf143a6802f03842cd6c9b816c2326c7318f",
+    "training/decision_models/probe_public_cpu.py": "a1e8bfd5c82f695613ec3ad7aec7ab91b946d55ee99acb1157983d2bd790e8b0",
+    "training/decision_models/runner_policy.py": "a2f8c4272ca7e7d0e2d7aec85ca49d8502c028d6247e955756e8ae388f7bff21",
+    "training/decision_models/score_paired_decoder_native.py": "0036c5c10a6d0a29db4c940ae8e6c4aad62ad68f6017097c10b4417b3e6e70ea"
+  },
+  "condition_sha256": "749465610702648bf1475ca6c44d7a6c9096f7b401a061112909baffe13a3c00",
+  "decision": "reviewed_disabled_source",
+  "execution_enabled": false,
+  "findings_resolved": [
+    "Bind the complete retained-file inventory used by sampled portable receipts.",
+    "Require typed finite ordered cleanup-exit proof with an exact integer zero exit code.",
+    "Bind and forward the actual sampled workflow ref and source revision, alongside its file hash.",
+    "Retain every required sampled diagnostic as bounded exact-byte chunks; fail complete export on omitted bytes while preserving default greedy serialization."
+  ],
+  "limitations": [
+    "Reviewed disabled source only: actual receiving revision/tree and separate activation must follow normal receiving; no future receiving identity is asserted.",
+    "Hashes bind retained bytes, not reviewer independence, physical-device authenticity or receiving truth.",
+    "Authored capacity evidence retains its earlier source snapshot. Additive admission metadata changes the current plan size, separately recorded here. Context-width allowances are not formal bounds for arbitrary provider JSON.",
+    "No native sampled observation, direct probabilistic verifier trace, distributional equivalence, general speedup, task quality, personal-device or vision qualification is established.",
+    "The 21,000-second and 32-MiB limits belong to a separate sampled condition. Every greedy bound and historical outcome remains unchanged.",
+    "Diagnostic bytes have separate prospective 4-MiB per-file and 16-MiB aggregate bounds with an 8-MiB next-arm reserve. Complete log delivery still requires verification from the actual run."
+  ],
+  "native_qualification": false,
+  "parent_failure_disposition": {
+    "basis": "Required live cleanup RSS was unavailable; later successful exits do not repair that observation. The diagnostic patch retains bounded error categories and all previous status decisions. No specific process transition or native reproduction is claimed.",
+    "decision": "one_bounded_dflash2_sampled_diagnostic_after_received_activation",
+    "failed_arm_slots": 1,
+    "failed_completed_arms": 38,
+    "failed_run": "52505309411",
+    "failed_unattempted_slots": 25,
+    "limits_changed": false,
+    "observed_failure": "cleanup_rss_unavailable_headroom_known",
+    "original_outcomes_preserved": true,
+    "prior_complete_run": "52502286928",
+    "underlying_cause": "not_established"
+  },
+  "preserved_condition_sha256": "3e63bbe420b8e74b3e8d8962b74d3019e62645ecab25a58d1a5accb235b873fc",
+  "profile": "qs04-disabled-sampled-source-review-v1",
+  "resource_scope": {
+    "bounds": {
+      "cleanup_seconds": 10,
+      "logical_cpus": 4,
+      "maximum_observation_gap_seconds": 1,
+      "maximum_observed_rss_bytes": 8589934592,
+      "maximum_spend_usd": 0,
+      "minimum_disk_free_bytes": 4294967296,
+      "minimum_effective_available_memory_bytes": 12884901888,
+      "minimum_observed_available_bytes": 2147483648,
+      "overall_seconds": 21000,
+      "poll_seconds": 0.25,
+      "preparation_seconds": 1500,
+      "ready_seconds": 45,
+      "rest_seconds": 2,
+      "task_seconds": 90,
+      "terminal_reserve_seconds": 300
+    },
+    "budget_derivation": {
+      "all_dflash2_arm_phase_seconds": 18816,
+      "bounded_preparation_subprocess_and_transfer_seconds": 1350,
+      "completion_guaranteed": false,
+      "diagnostic_retention": "exact base64 chunks; independent finite budget; no terminal log creation",
+      "limitations": "local hashing, validation and scheduling use the finite overall allowance; unexpected response size or any stop retains all missing outcomes; per-file overflow invalidates complete export",
+      "maximum_diagnostic_file_bytes": 4194304,
+      "maximum_existing_diagnostic_bytes_before_another_arm": 8388608,
+      "maximum_existing_json_bytes_before_another_arm": 14680064,
+      "maximum_exported_diagnostic_bytes": 16777216,
+      "next_arm_diagnostic_file_reservations": 2,
+      "next_arm_json_file_reservations": 14,
+      "per_arm_phase_allowance_seconds": 147,
+      "preparation_reserve_seconds": 1500,
+      "remaining_overhead_allowance_seconds": 384,
+      "terminal_reserve_seconds": 300
+    },
+    "completion_guaranteed": false,
+    "evidence": {
+      "cache": false,
+      "maximum_diagnostic_file_bytes": 4194304,
+      "maximum_exported_diagnostic_bytes": 16777216,
+      "maximum_exported_json_bytes": 33554432,
+      "maximum_json_file_bytes": 1048576,
+      "maximum_server_log_bytes": 4194304,
+      "next_arm_diagnostic_reserve_bytes": 8388608,
+      "next_arm_json_reserve_bytes": 14680064,
+      "terminal_json_reserve_bytes": 4194304,
+      "uploads": false
+    },
+    "true_peak_measured": false
+  },
+  "review_evidence": [
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-source-20261229/diagnostic-review.json",
+      "sha256": "9081a2c8aebdb535dad9cb78f942c1fe2c88ae68a844cbef2eab5f78ce400944",
+      "size_bytes": 1497
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-source-20261229/authored-capacity-review.json",
+      "sha256": "b7b86b9cd1b74f99104bec739276fafd58710bfbffa75b2787da6533999720ab",
+      "size_bytes": 3176
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-source-20261229/exact-diagnostic-export-review.json",
+      "sha256": "75c7f42cf6f30b43df513fa6f8f0957b7f91c13cc06c4db0483b355285320f00",
+      "size_bytes": 4312
+    }
+  ],
+  "review_roles": [
+    "Author agent: isolated implementation, authored/inert regression tests and frozen patches.",
+    "Separate CI agent: independent source review and focused tests; final exact workflow command passed.",
+    "Primary agent: source/diff review, exact-file integration, full active offline harness and receiving coordination."
+  ],
+  "schema_version": 1,
+  "source_files": [
+    {
+      "path": ".github/workflows/paired-decoder-native-sampled.yml",
+      "sha256": "0620a305bb5ef7c067787807a36f51b083c6e8ac26952e54e73b5aa5eeeff549",
+      "size_bytes": 4326
+    },
+    {
+      "path": "training/decision_models/paired_decoder_ledger.py",
+      "sha256": "b0e6c5267b21f8acda8541b0a20a993f3fddc86e6bd52da11558efdb9fa7e7ab",
+      "size_bytes": 12104
+    },
+    {
+      "path": "training/decision_models/paired_decoder_llama_session.py",
+      "sha256": "ac94cabf6585e22cd0b6f8b8576cc5d00ae546ce3db0118810551be14d365990",
+      "size_bytes": 9428
+    },
+    {
+      "path": "training/decision_models/paired_decoder_load_condition.py",
+      "sha256": "7609377feb58f79a3cd8c1c18e5c6326e01b8355bfbf110fef1dc2543d761fb4",
+      "size_bytes": 28191
+    },
+    {
+      "path": "training/decision_models/paired_decoder_native_condition.py",
+      "sha256": "63c917c3f0fffbe9f210445b059eaf12974f975264e7bdbb6a84d41209493aa7",
+      "size_bytes": 77884
+    },
+    {
+      "path": "training/decision_models/paired_decoder_sampled_ledger.py",
+      "sha256": "a0d20cabd151fa3f92c4e626aab422e479238ff6b5a9a13cf1be6a2b8d476486",
+      "size_bytes": 5372
+    },
+    {
+      "path": "training/decision_models/paired_decoder_sampled_native_condition.json",
+      "sha256": "749465610702648bf1475ca6c44d7a6c9096f7b401a061112909baffe13a3c00",
+      "size_bytes": 2375
+    },
+    {
+      "path": "training/decision_models/paired_decoder_sampled_native_condition.py",
+      "sha256": "f86ccfdc1db2b26042a68551c9ae2b8e2927c5cbdff39aac384663a7e8c87a95",
+      "size_bytes": 52181
+    },
+    {
+      "path": "training/tests/test_paired_decoder_native_condition.py",
+      "sha256": "600c464be90689a778667674949a5cbd871bf010e44ddbedc3cda656cfa6e2cb",
+      "size_bytes": 55120
+    },
+    {
+      "path": "training/tests/test_paired_decoder_sampled_admission.py",
+      "sha256": "fed7c31c6b440fd90faa81c66ce14b86d0470de71cbd871344506b1152269ed3",
+      "size_bytes": 12750
+    },
+    {
+      "path": "training/tests/test_paired_decoder_sampled_native_condition.py",
+      "sha256": "f316e23ac529ce3e2703ec636dd34b15fd39cc1e37a10e19abd094f051e16c1c",
+      "size_bytes": 42306
+    }
+  ],
+  "verification": {
+    "authored_exact_diagnostic_export": {
+      "scope": "Long and arbitrary-byte diagnostic round trip through the complete unchanged binder; finite omission/reserve cases and exact default serialization.",
+      "seconds": 6.57,
+      "subtests_passed": 15,
+      "tests_passed": 9
+    },
+    "counts_are_not_additive": true,
+    "current_disabled_plan_json_bytes": 648442,
+    "earlier_author_sampled_and_admission": {
+      "subtests_passed": 70,
+      "tests_passed": 23
+    },
+    "earlier_integrated_common_harness": {
+      "command": "PYTHONPATH=src .venv/bin/python tools/check.py --base-ref e999a63112bcd97352d3da0a175bf075d310fc2c",
+      "log_sha256": "492c35b547633247a029c708e168be3b0f4699df30885d8205e468b27a40a774",
+      "seconds": 68.47,
+      "skipped": 6,
+      "strict_typed_source_files": 7,
+      "subtests_passed": 1118,
+      "tests_passed": 657
+    },
+    "greedy_default_header_bytes": 12267,
+    "greedy_default_header_sha256": "8131ed3ce0c463ab4b10fdf7acbec6cd1d754105b13ed0d9fd400468bf63ddbb",
+    "independent_admission_slice_unittest": {
+      "seconds": 34.075,
+      "skipped": 0,
+      "tests_passed": 23
+    },
+    "independent_cleanup_diagnostic": {
+      "seconds": 9.48,
+      "subtests_passed": 25,
+      "tests_passed": 6
+    },
+    "integrated_common_harness": {
+      "command": "PYTHONPATH=src .venv/bin/python tools/check.py --base-ref e999a63112bcd97352d3da0a175bf075d310fc2c",
+      "log_sha256": "36b7edc0ed138521c22a54be8a8adc036d9870993c56f27779538c831a06cdb1",
+      "seconds": 67.48,
+      "skipped": 6,
+      "strict_typed_source_files": 7,
+      "subtests_passed": 1130,
+      "tests_passed": 662
+    }
+  }
+}

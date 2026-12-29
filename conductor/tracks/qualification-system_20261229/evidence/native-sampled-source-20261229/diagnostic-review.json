@@ -1,0 +1,27 @@
+{
+  "combined_patch_sha256": "c4fb45eaf7e5f31c2ca834dd0688e1ced3e9ad6aa01576f46bc4ff70278d97fe",
+  "combined_sampled_native_module_sha256": "63c917c3f0fffbe9f210445b059eaf12974f975264e7bdbb6a84d41209493aa7",
+  "evidence_kind": "independent_read_only_cleanup_diagnostic_review",
+  "findings": [],
+  "historical_failure_reclassified": false,
+  "independent_focused_tests": {
+    "scope": "new diagnostics plus existing unknown/low/breach/proved-exit cases; owned inert Python fixtures only",
+    "seconds": 9.48,
+    "subtests_passed": 25,
+    "tests_passed": 6
+  },
+  "native_models_executed": false,
+  "primary_patch_applied_only_in_private_temporary_copy": true,
+  "primary_patch_sha256": "7a6824e59a0cde5292b248cd771aef9def1b5117a86a6fb89e80580f3410b3ca",
+  "primary_target_sha256": {
+    "training/decision_models/paired_decoder_native_condition.py": "a11a9a696ffe436dff2e0d710ff0522ce766a612b91733cdf1e0efe1a09facff",
+    "training/tests/test_paired_decoder_native_condition.py": "600c464be90689a778667674949a5cbd871bf010e44ddbedc3cda656cfa6e2cb"
+  },
+  "repository_files_modified": false,
+  "reviewed_properties": [
+    "Fixed reader stage and exception class categories",
+    "Errno restricted to exact integer 0..4095 or null",
+    "Raw proc filename projected to fixed abstract entry type; no path, PID/TID, exception message or traceback retained",
+    "Headroom-first ordering, tuple values, unknown live-read failure, known breach stops and proved-worker-exit handling unchanged"
+  ]
+}

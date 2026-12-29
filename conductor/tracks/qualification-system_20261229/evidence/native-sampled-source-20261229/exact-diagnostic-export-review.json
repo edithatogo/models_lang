@@ -1,0 +1,81 @@
+{
+  "activation_granted": false,
+  "condition_comparison": {
+    "activation_reference": null,
+    "added_evidence_fields": {
+      "maximum_diagnostic_file_bytes": 4194304,
+      "maximum_exported_diagnostic_bytes": 16777216,
+      "next_arm_diagnostic_reserve_bytes": 8388608
+    },
+    "condition_execution_enabled": false,
+    "current_sha256": "749465610702648bf1475ca6c44d7a6c9096f7b401a061112909baffe13a3c00",
+    "existing_execution_and_resource_bounds_preserved": true,
+    "only_changes": "three additive prospective diagnostic allowance fields",
+    "prior_sha256": "b74cd60e4a7b89a6c66838820da957bfc2e1f3d73c32d5f98f98deb4eeaa4432",
+    "sampled_json_file_limit_bytes": 1048576,
+    "sampled_json_total_limit_bytes": 33554432,
+    "source_execution_enabled": false
+  },
+  "decision": "cleared_for_disabled_source_receiving",
+  "diff_whitespace_check_passed": true,
+  "evidence_kind": "independent_read_only_sampled_exact_diagnostic_export_review",
+  "findings": [],
+  "independent_focused_tests": {
+    "deselected": 37,
+    "modules": [
+      "training/tests/test_paired_decoder_load_condition.py",
+      "training/tests/test_paired_decoder_sampled_native_condition.py"
+    ],
+    "scope": "authored data and pure saved-transaction replay; no model runtime or acquisition",
+    "seconds": 6.53,
+    "selection": "diagnostic or export or condition_is_held",
+    "subtests_passed": 15,
+    "tests_passed": 9
+  },
+  "limitations": [
+    "Tests validate authored export and replay behavior, not native sampled completion or runtime performance.",
+    "The diagnostic allowances are prospective stop limits; overflow still prevents complete receiving.",
+    "Actual received source identity and separately reviewed activation remain required before native sampled execution.",
+    "The later receiving reconstructor must assemble raw log chunks as bytes and verify size and digest, without treating them as JSON documents."
+  ],
+  "native_models_executed": false,
+  "original_evidence_modified": false,
+  "patch_manifest_sha256": "ad998fb0b8d1e4c33bf1f254c7a8ff6af6499046ccbfb2970a8e414ea3dccaf9",
+  "patch_sha256": "19e85fe7d389c17c81318a70cb76fe841e23307e145fe6291ce071bf5a773072",
+  "repository_files_modified_by_reviewer": false,
+  "reviewed_properties": [
+    "Optional diagnostic limits must both be supplied as strict positive integers; aggregate must cover one file.",
+    "Exact diagnostic mode preserves raw bytes in bounded base64 chunks, including logs longer than 8192 bytes and non-UTF8 data.",
+    "The authored reconstructed inventory matches every original file identity and produces identical full sampled binder output.",
+    "Per-file or aggregate overflow emits an omission identity and makes diagnostic and overall export incomplete.",
+    "Changed diagnostic bytes are explicitly omitted rather than exported under a mismatched identity.",
+    "Default JSON and excerpt serialization remains byte-identical; legacy JSON limits remain one MiB per file and four MiB total.",
+    "Two per-arm diagnostic files receive an eight MiB reserve before another arm; terminal overflow retains unknown status and all 256 outcomes.",
+    "The sampled report command forwards both diagnostic allowances explicitly.",
+    "Integrated primary files are byte-identical to the independently reviewed and tested four-file delta."
+  ],
+  "schema_version": 1,
+  "source_files": [
+    {
+      "path": "training/decision_models/paired_decoder_load_condition.py",
+      "sha256": "7609377feb58f79a3cd8c1c18e5c6326e01b8355bfbf110fef1dc2543d761fb4",
+      "size_bytes": 28191
+    },
+    {
+      "path": "training/decision_models/paired_decoder_sampled_native_condition.py",
+      "sha256": "f86ccfdc1db2b26042a68551c9ae2b8e2927c5cbdff39aac384663a7e8c87a95",
+      "size_bytes": 52181
+    },
+    {
+      "path": "training/decision_models/paired_decoder_sampled_native_condition.json",
+      "sha256": "749465610702648bf1475ca6c44d7a6c9096f7b401a061112909baffe13a3c00",
+      "size_bytes": 2375
+    },
+    {
+      "path": "training/tests/test_paired_decoder_sampled_native_condition.py",
+      "sha256": "f316e23ac529ce3e2703ec636dd34b15fd39cc1e37a10e19abd094f051e16c1c",
+      "size_bytes": 42306
+    }
+  ],
+  "unchanged_workflow_sha256": "0620a305bb5ef7c067787807a36f51b083c6e8ac26952e54e73b5aa5eeeff549"
+}
