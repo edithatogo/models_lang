@@ -4,8 +4,10 @@ This C4 implementation supplies the execution path for the existing [frozen
 Liquid issue-triage canary](liquid-issue-triage-canary.md). The original protocol
 and fixture bytes are unchanged. The separate
 [execution condition](../training/decision_models/liquid_cpu_condition.json)
-is **disabled** because use-specific eligibility under the pinned model licence
-has not yet been established. Source tests do not qualify a model.
+is **enabled for explicit manual execution** following the owner's 29 December
+2026 confirmation that Liquid may be used in this context. The workflow input
+still defaults false, and actual runtime admission is mandatory. Source tests
+and owner confirmation do not qualify a model.
 
 Package 0.3.0 adds admission schema 3, specific to `liquid_d1_q4_cpu_v1`.
 Native bundle/run schema 2 and the explicit `liquid_lfm3_median` readout are
@@ -138,18 +140,20 @@ Evidence includes `bundle.json`, `assets.json`, `tokenization.json`,
 `manifest.json` as far as the attempt reached. Missing files and partial writes
 are interruption evidence. A finalization error does not assert that no model ran.
 
-## Rights hold and remaining acceptance
+## Rights disposition and remaining acceptance
 
 The [pinned model licence](https://huggingface.co/LiquidAI/d1-2B-GGUF/blob/4a181094d1b6addfaa3a0956f78e7ab2aa406a0c/LICENSE)
 is LFM Open License v1.0, 10,574 bytes, SHA-256
 `4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c`.
-Its use conditions require a workload-specific eligibility decision. Public
-synthetic fixtures do not establish the user's entity or use status. The
-condition records this as unresolved rather than assuming personal-only use or
-employer eligibility. Documented clearance may be recorded while execution
-stays held; enabling execution is a separate reviewed source change.
+Its use conditions require a workload-specific eligibility decision. The owner
+confirmed on 29 December 2026, "I can use liquid in this context", and instructed
+continuation. The condition records that confirmation for this exact authored
+synthetic issue-triage functional canary. It does not infer personal, commercial,
+entity or revenue facts. The earlier unresolved disposition at #55 receiving
+is preserved in the Conductor history. Documented clearance and the execution
+switch remain separate fields; the workflow input continues to default false.
 
-After that factual disposition and source receiving, one explicit manual
+After receiving this enablement, one explicit manual
 canary can establish mounted identities, token counts, native responses,
 timing, memory and cleanup. Failed fit retains the same limits and denominator.
 Independent issue labels, grouped held-out accuracy, calibration, reranker

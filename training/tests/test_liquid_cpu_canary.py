@@ -35,15 +35,17 @@ class LiquidCpuCanaryTests(unittest.TestCase):
     def reserve(self):
         return cpu.reserve(self.work, self.condition, self.bundle, self.context, self.hardware)
 
-    def test_default_plan_and_disabled_run_perform_no_process_or_network_work(self):
+    def test_default_plan_and_explicitly_disabled_run_perform_no_process_or_network_work(self):
         with patch.object(cpu.subprocess, 'run') as launch, patch.object(cpu.subprocess, 'check_output') as git:
             report = cpu.plan()
-            self.assertFalse(report['execution_enabled'])
+            self.assertEqual(report['execution_enabled'], self.condition['execution_enabled'])
             self.assertFalse(report['model_executed'])
             self.assertEqual(report['planned_requests'], 8)
             self.assertEqual(report['planned_answers'], 100)
-            with self.assertRaisesRegex(ContractError, 'liquid_execution_disabled'):
-                cpu.execute(self.work)
+            disabled = {**self.condition, 'execution_enabled': False}
+            with patch.object(cpu, 'condition_and_bundle', return_value=(disabled, self.bundle)):
+                with self.assertRaisesRegex(ContractError, 'liquid_execution_disabled'):
+                    cpu.execute(self.work)
         launch.assert_not_called()
         git.assert_not_called()
         self.assertFalse(self.work.exists())
@@ -52,6 +54,7 @@ class LiquidCpuCanaryTests(unittest.TestCase):
         path = self.parent / 'condition.json'
         candidate = copy.deepcopy(self.condition)
         candidate['execution_enabled'] = True
+        candidate['rights'].update(disposition='held_use_specific_eligibility_unresolved', use_basis=None)
         path.write_text(json.dumps(candidate))
         with self.assertRaisesRegex(ContractError, 'liquid_rights_unresolved'):
             cpu.condition_and_bundle(path)
