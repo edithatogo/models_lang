@@ -9,9 +9,10 @@ unchanged.
 
 ## Current evidence
 
-[`catalog/qualifications.json`](../catalog/qualifications.json) indexes three
-existing observations: the fourth failed Liquid canary, the fifth passing
-Liquid functional canary, and the incomplete Nemotron CPU experiment. Their
+[`catalog/qualifications.json`](../catalog/qualifications.json) indexes five
+observations: the fourth failed Liquid canary, the fifth passing
+Liquid functional canary, the incomplete Nemotron CPU experiment, the passing
+D03 Liquid diagnostic and the separate passing authored Qwen reranker canary. Their
 local source receipts are bound by SHA-256. Loading the registry verifies those
 local bytes; it does not re-download original model weights or remote artifacts.
 The original receipts retain the full asset/runtime and execution evidence.
@@ -20,7 +21,7 @@ dated functional receipt and its execution condition, with their original
 source paths and commit in an archive manifest. Later edits to the active
 condition therefore do not rewrite this historical record.
 
-All three records have **functional** scope. The passing Liquid run returned
+All five records have **functional** scope. The earlier passing Liquid run returned
 eight valid responses and 100 structurally valid answers. Its consumer replay
 produced zero reranker observations. Four authored cases repeated twice do not
 constitute an independent labelled holdout. There are currently **no passing
@@ -157,3 +158,7 @@ paired decoder qualification, held-out adaptation/export comparisons, durable
 rights-cleared remote archives and release receiving. Existing native runtime
 validators remain authoritative for model bytes, process identity, budgets,
 cleanup and admission.
+
+### D03 and Qwen receipts — 29 December 2026
+
+The [D03 functional receipt](../conductor/tracks/qualification-system_20261229/evidence/d03-qwen-functional-20261229/liquid-d03-functional.json) binds the original producer run and exact consumer replay. Ten requests and 111 answers were structurally valid, with zero eligible reranker cases. The [Qwen functional receipt](../conductor/tracks/qualification-system_20261229/evidence/d03-qwen-functional-20261229/qwen-functional.json) binds the separate three-forward authored canary, not a paired Liquid/Qwen observation. The original archives were checked against GitHub artifact digests, and all 29 manifest-listed members were verified; the consumer replay matched the ten actual response objects. The new registry entries are functional-only, approval `none`, with zero independently adjudicated groups. No task selector may infer promotion from these results. Prior records and invalidations are unchanged.
