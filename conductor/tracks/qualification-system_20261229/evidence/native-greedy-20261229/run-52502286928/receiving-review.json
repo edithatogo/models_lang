@@ -1,0 +1,169 @@
+{
+  "admission": "none",
+  "arm_status_counts": {
+    "completed": 64
+  },
+  "conditions": [
+    {
+      "all_accelerated_completed_with_draft_activity": true,
+      "arms": {
+        "accelerated": {
+          "completed_scored": 16,
+          "correct": 14,
+          "draft_activity_observed": 16,
+          "draft_activity_unknown": 0,
+          "draft_activity_zero": 0,
+          "scheduled": 16,
+          "status_counts": {
+            "cancelled": 0,
+            "completed": 16,
+            "failed": 0,
+            "not_attempted": 0,
+            "timed_out": 0,
+            "unknown": 0,
+            "unsupported": 0
+          },
+          "valid_json": 16
+        },
+        "baseline": {
+          "completed_scored": 16,
+          "correct": 14,
+          "draft_activity_observed": null,
+          "draft_activity_unknown": null,
+          "draft_activity_zero": null,
+          "scheduled": 16,
+          "status_counts": {
+            "cancelled": 0,
+            "completed": 16,
+            "failed": 0,
+            "not_attempted": 0,
+            "timed_out": 0,
+            "unknown": 0,
+            "unsupported": 0
+          },
+          "valid_json": 16
+        }
+      },
+      "complete_pairs": 16,
+      "matching_stop_type_pairs": 16,
+      "matching_token_pairs": 16,
+      "method": "dflash2",
+      "planned_pairs": 16,
+      "token_fidelity_complete": true
+    },
+    {
+      "all_accelerated_completed_with_draft_activity": true,
+      "arms": {
+        "accelerated": {
+          "completed_scored": 16,
+          "correct": 14,
+          "draft_activity_observed": 16,
+          "draft_activity_unknown": 0,
+          "draft_activity_zero": 0,
+          "scheduled": 16,
+          "status_counts": {
+            "cancelled": 0,
+            "completed": 16,
+            "failed": 0,
+            "not_attempted": 0,
+            "timed_out": 0,
+            "unknown": 0,
+            "unsupported": 0
+          },
+          "valid_json": 16
+        },
+        "baseline": {
+          "completed_scored": 16,
+          "correct": 14,
+          "draft_activity_observed": null,
+          "draft_activity_unknown": null,
+          "draft_activity_zero": null,
+          "scheduled": 16,
+          "status_counts": {
+            "cancelled": 0,
+            "completed": 16,
+            "failed": 0,
+            "not_attempted": 0,
+            "timed_out": 0,
+            "unknown": 0,
+            "unsupported": 0
+          },
+          "valid_json": 16
+        }
+      },
+      "complete_pairs": 16,
+      "matching_stop_type_pairs": 16,
+      "matching_token_pairs": 16,
+      "method": "dspark",
+      "planned_pairs": 16,
+      "token_fidelity_complete": true
+    }
+  ],
+  "declared_collector_sources_verified": 8,
+  "evidence_kind": "derived_native_receiving_review",
+  "functional_endpoint": "all planned greedy pairs complete with exact token/stop agreement and positive draft activity for both methods",
+  "inventory_collector_sources_verified": 3,
+  "job_log_sha256": "6506f09c53a68116eea5adccfd47f73771888b681ca4f3055bfab11cc00745ba",
+  "limitations": [
+    "Run/job identity relies on the explicitly supplied retrieval provenance; this tool makes no GitHub request.",
+    "Hashes establish retained-byte consistency, not new execution, physical-device authenticity, or task qualification.",
+    "Temporary weights and runtime binaries were deleted by the run; only their retained identity/verification records are checked.",
+    "Diagnostic excerpts do not verify absent full-file bytes; only complete logs enter the existing receipt binder.",
+    "Resources are sampled observations, not a proven true peak; gaps before the first and after the last sample are not reconstructed.",
+    "The original collector retains successful HTTP bodies; transport/non-200 failure bodies may be unavailable.",
+    "Failed and unknown ledger outcomes are preserved even when a worker retained a valid response.",
+    "One complete run is retained here; separate repeated execution remains required.",
+    "Eight authored fixtures repeated twice provide zero independently adjudicated task groups.",
+    "Agent evidence reviews do not provide independent task labels or scientific validation.",
+    "The registry verifies local receiving-file hashes; it does not fetch or authenticate the externally archived bytes.",
+    "No general speedup, sampled/vision, personal-device, task or service qualification is established."
+  ],
+  "model_or_runtime_execution_during_review": false,
+  "native_job_id": 162427170265,
+  "native_qualification": false,
+  "original_files_modified": false,
+  "producer_manifest_full_file_bytes_verified": 1046,
+  "producer_manifest_identity_links_verified": 1047,
+  "raw_http_wrappers_verified": 320,
+  "recorded_canary_fidelity_complete": true,
+  "recorded_completion_dispatches_unknown": 0,
+  "recorded_completion_requests_with_received_response": 64,
+  "recorded_inference_executed": true,
+  "recorded_run_status": "completed",
+  "reference_error": "chronology remains incorrect in both repetitions for both arms and methods",
+  "resources": {
+    "all_64_child_exits_zero": true,
+    "all_64_cleanup_and_rest_confirmed": true,
+    "energy_joules": null,
+    "maximum_between_sample_gap_seconds": 0.2569321490000078,
+    "maximum_observed_rss_bytes": 2755956736,
+    "minimum_observed_available_bytes": 14322819072,
+    "retained_samples": 985,
+    "temperature_celsius": null,
+    "true_peak_measured": false
+  },
+  "retrieval_witness": {
+    "archive_member": "review/receiving-witness.json",
+    "sha256": "b2a3921acc1a7a5fad5e2286a361daf9f2069c1bc208fdcead67ec9aebb9582f",
+    "size_bytes": 1407
+  },
+  "review_roles": [
+    "Primary agent: GitHub retrieval/source identity, original outcome inspection and archive byte preservation.",
+    "Separate CI agent: source-bound read-only reconstruction, existing scorer/binder and process/resource/cleanup reconciliation."
+  ],
+  "run_attempt": 1,
+  "run_id": 52502286928,
+  "schema_version": 1,
+  "source_sha": "0c6921281761e7c4829e18a3548d3aaa5ddd3b8c",
+  "source_tree": "ec8a3757f930951faa14675dab84556f6078cf31",
+  "source_url": "https://github.com/edithatogo/models_lang/actions/runs/52502286928/job/162427170265",
+  "temporary_assets_removed": true,
+  "top_level_completion_and_fidelity_accounting_verified": true,
+  "verification": "consistent_saved_evidence",
+  "verification_report": {
+    "archive_member": "review/native-verification.json",
+    "sha256": "1d7f3c572ddecfe6f82e4ec1ccaf86c7d632d7abc7463877c8a34146b6378738",
+    "size_bytes": 72032
+  },
+  "verifier_source_sha256": "e43675ad972b6878c62e221eedc75ce07d99a87c24e08e838b0871573d27c501"
+}

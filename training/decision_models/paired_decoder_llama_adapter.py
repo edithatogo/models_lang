@@ -15,13 +15,22 @@ import stat
 
 from .freeze_paired_decoder_canary import build_plan, canonical_input, _digest
 from .paired_decoder_ledger import MAX_RAW_BYTES
-from .paired_decoder_receipt import _integer, _number, _object, _string
+from .paired_decoder_receipt import _hashes, _integer, _number, _object, _string
 from .score_paired_decoder_native import (
     CONTEXT, MAX_OUTPUT, _completed, _ids, _strict_json, planned_arms,
 )
 
 RUNTIME_REVISION = "08c00f2becc85024ef5cb4d705e402bf9a65b0a0"
 BINARY_SHA256 = "742960b859e995b141a47d3f6e41112aaad3077f3ed9f7708a99741e16e56f0f"
+TEMPLATE_PROJECTION = {
+    "profile": "llama_cpp_jinja_lexer_template_v1",
+    "runtime_revision": RUNTIME_REVISION,
+    "source_blobs": {
+        "common/jinja/lexer.cpp": "8007631534cecace322beb5a794111454a14e854",
+        "common/chat.cpp": "6420652ef3b2eca3d99fa830eaf3b1215c553a2d",
+        "tools/server/server-context.cpp": "5fddbbf48eae3efc10135ff545a0d01578a783d7",
+    },
+}
 # The observed byte-verification receipt received in #39, not mutable hub refs.
 ASSETS = {
     "target": (
@@ -137,6 +146,58 @@ def verify_file(path: Path, size: int, expected_sha256: str) -> dict:
     return {"size_bytes": count, "sha256": digest.hexdigest()}
 
 
+def runtime_chat_template_witness(raw_template: str) -> dict:
+    """Project the pinned lexer's source transformation, preserving raw identity.
+
+    lexer.cpp normalizes CRLF and CR, then tests the ORIGINAL final byte to
+    remove one LF. common_chat_template stores that source, returned by props.
+    Other whitespace and template content remain unchanged. This does not
+    render Jinja or establish prompt equivalence.
+    """
+    if not isinstance(raw_template, str):
+        raise ValueError("raw chat template must be a string")
+    effective = raw_template.replace("\r\n", "\n").replace("\r", "\n")
+    if raw_template.endswith("\n"):
+        effective = effective[:-1]
+    raw, projected = raw_template.encode("utf-8"), effective.encode("utf-8")
+    return {
+        **copy.deepcopy(TEMPLATE_PROJECTION),
+        "raw_sha256": hashlib.sha256(raw).hexdigest(), "raw_utf8_bytes": len(raw),
+        "effective_sha256": hashlib.sha256(projected).hexdigest(),
+        "effective_utf8_bytes": len(projected),
+    }
+
+
+def template_projection(metadata: dict, *, required: bool = False) -> dict | None:
+    value = metadata.get("runtime_chat_template")
+    if value is None:
+        if required:
+            raise ValueError("native template requires the pinned runtime projection")
+        return None
+    _object(value, "profile runtime_revision source_blobs raw_sha256 raw_utf8_bytes "
+            "effective_sha256 effective_utf8_bytes", "runtime template projection")
+    if any(value[key] != expected for key, expected in TEMPLATE_PROJECTION.items()):
+        raise ValueError("runtime template projection source differs")
+    _hashes(value, "raw_sha256 effective_sha256", "runtime template projection")
+    for key in ("raw_utf8_bytes", "effective_utf8_bytes"):
+        _integer(value[key], "runtime template " + key)
+    if (value["raw_sha256"] != metadata.get("chat_template_sha256")
+            or value["effective_utf8_bytes"] > value["raw_utf8_bytes"]):
+        raise ValueError("runtime template projection does not bind the raw GGUF identity")
+    return copy.deepcopy(value)
+
+
+def validate_runtime_chat_template(template: str, metadata: dict, *, required: bool = False) -> dict | None:
+    _string(template, "reported runtime chat template")
+    raw = template.encode("utf-8")
+    projection = template_projection(metadata, required=required)
+    expected = projection["effective_sha256"] if projection else metadata.get("chat_template_sha256")
+    if (hashlib.sha256(raw).hexdigest() != expected
+            or projection is not None and len(raw) != projection["effective_utf8_bytes"]):
+        raise ValueError("reported runtime template differs from the exact pinned projection")
+    return projection
+
+
 def tokenizer_witness(fields) -> dict | None:
     """Consume pinned GGUFReader field parts, not a separate GGUF parser.
 
@@ -166,6 +227,7 @@ def tokenizer_witness(fields) -> dict | None:
         "chat_template_sha256": (
             hashlib.sha256(template.encode("utf-8")).hexdigest() if template is not None else None
         ),
+        "runtime_chat_template": runtime_chat_template_witness(template) if template is not None else None,
     }
 
 
@@ -173,6 +235,20 @@ def _same_setting(actual, expected) -> bool:
     if type(expected) in (int, float):
         return type(actual) in (int, float) and actual == expected
     return type(actual) is type(expected) and actual == expected
+
+
+def validate_generation_settings(effective: object, plan: dict) -> None:
+    """Check the pinned settings echo only, without admitting an arm outcome."""
+    expected = {key: plan["completion_settings"][key] for key in ECHO_KEYS}
+    # At RUNTIME_REVISION, common/common.h initializes types with NONE and
+    # common/arg.cpp appends --spec-type. server-schema.cpp copies the vector;
+    # server-task.cpp serializes its ordered comma join from common/speculative.cpp.
+    expected.update({"speculative.types": "none," + plan["decoder_mode"], "backend_sampling": False})
+    if not isinstance(effective, dict) or any(
+        key not in effective or not _same_setting(effective[key], value)
+        for key, value in expected.items()
+    ):
+        raise ValueError("effective echoed generation settings differ from held condition")
 
 
 def replay_fixture_arm(inputs: dict, ordinal: int, metadata: dict,
@@ -208,10 +284,9 @@ def replay_fixture_arm(inputs: dict, ordinal: int, metadata: dict,
 
     props = read(0, "/props", None)
     template = props.get("chat_template")
-    _string(template, "reported native chat template")
+    projection = validate_runtime_chat_template(template, metadata)
     settings = props.get("default_generation_settings")
-    if (hashlib.sha256(template.encode("utf-8")).hexdigest() != metadata["chat_template_sha256"]
-            or not isinstance(settings, dict) or type(settings.get("n_ctx")) is not int
+    if (not isinstance(settings, dict) or type(settings.get("n_ctx")) is not int
             or settings["n_ctx"] != CONTEXT):
         raise ValueError("reported template or context differs from held condition")
     rendered = read(1, "/apply-template", plan["template_request"]).get("prompt")
@@ -222,13 +297,7 @@ def replay_fixture_arm(inputs: dict, ordinal: int, metadata: dict,
                CONTEXT - MAX_OUTPUT, allow_empty=False)
     response = read(3, "/completion", {**plan["completion_settings"], "prompt": ids})
     effective = response.get("generation_settings")
-    expected = {key: plan["completion_settings"][key] for key in ECHO_KEYS}
-    expected.update({"speculative.types": plan["decoder_mode"], "backend_sampling": False})
-    if not isinstance(effective, dict) or any(
-        key not in effective or not _same_setting(effective[key], value)
-        for key, value in expected.items()
-    ):
-        raise ValueError("effective echoed generation settings differ from held condition")
+    validate_generation_settings(effective, plan)
     _number(whole_task_ms, "fixture whole task duration")
     record = {
         "pair_id": plan["pair_id"], "arm": plan["arm"], "status": "completed",
@@ -244,6 +313,7 @@ def replay_fixture_arm(inputs: dict, ordinal: int, metadata: dict,
         "witness": {
             "plan_sha256": _digest(plan), "tokenizer_sha256": metadata["tokenizer_sha256"],
             "chat_template_sha256": metadata["chat_template_sha256"],
+            **({"runtime_chat_template": projection} if projection is not None else {}),
             "rendered_prompt_sha256": hashlib.sha256(rendered.encode("utf-8")).hexdigest(),
             "prompt_ids_sha256": _digest(ids), "echoed_settings_sha256": _digest(effective),
             "steps": steps,

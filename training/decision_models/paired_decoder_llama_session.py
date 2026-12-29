@@ -43,7 +43,16 @@ def prepare_launch(inputs: dict, ordinal: int, runtime: Path,
     device and four-CPU affinity are independent prerequisites. Recheck the
     files at the eventual admitted launch; this is a point-in-time witness.
     """
-    plan = adapter.arm_plan(inputs, ordinal)
+    return prepare_validated_arm_launch(adapter.arm_plan(inputs, ordinal), runtime, assets, home)
+
+
+def prepare_validated_arm_launch(plan: dict, runtime: Path, assets: Path, home: Path) -> dict:
+    """Prepare inert local bytes for a caller-validated frozen arm contract.
+
+    The condition-specific caller owns plan validation and execution admission.
+    This helper performs the same file/argument preparation as the greedy path;
+    accepting a plan here never grants permission to launch its executable.
+    """
     runtime, assets, home = map(_directory, (runtime, assets, home))
     binary = _file(runtime, "llama-server")
     if not os.access(binary, os.X_OK):
@@ -117,6 +126,23 @@ def collect_transaction(inputs: dict, ordinal: int, metadata: dict, *,
     The return value remains a synthetic fixture record, never an observed
     model receipt. No server or model is launched here.
     """
+    plan = adapter.arm_plan(inputs, ordinal)
+    return collect_validated_arm_transaction(
+        plan, metadata, port=port, deadline=deadline, retained=retained,
+        prior_prompt=prior_prompt,
+        replay=lambda journal, duration: adapter.replay_fixture_arm(
+            inputs, ordinal, metadata, journal, duration))
+
+
+def collect_validated_arm_transaction(plan: dict, metadata: dict, *, port: int,
+                                      deadline: float, retained: list, replay,
+                                      prior_prompt: dict | None = None, validate_properties=None) -> dict:
+    """Reuse fixed transport and pre-completion checks for a validated arm.
+
+    ``replay`` is a trusted local condition validator, never input-selected
+    code. It must bind the supplied journal and return the existing arm record.
+    Owned-process supervision and source admission remain caller obligations.
+    """
     if type(port) is not int or not 1024 <= port <= 65535:
         raise ValueError("invalid owned loopback port")
     if type(deadline) not in (int, float) or not math.isfinite(deadline):
@@ -129,7 +155,6 @@ def collect_transaction(inputs: dict, ordinal: int, metadata: dict, *,
             or metadata.get("tokenizer_sha256") != _digest(metadata["fields"])
             or not metadata.get("chat_template_sha256")):
         raise ValueError("missing target tokenizer/template witness")
-    plan = adapter.arm_plan(inputs, ordinal)
 
     def read(path, request):
         raw = _read_local(port, path, request, deadline)
@@ -144,12 +169,13 @@ def collect_transaction(inputs: dict, ordinal: int, metadata: dict, *,
     # replay repeats it to validate retained evidence independently.
     props = read("/props", None)
     template = props.get("chat_template")
-    _string(template, "reported native chat template")
+    adapter.validate_runtime_chat_template(template, metadata)
     settings = props.get("default_generation_settings")
-    if (hashlib.sha256(template.encode("utf-8")).hexdigest() != metadata["chat_template_sha256"]
-            or not isinstance(settings, dict) or type(settings.get("n_ctx")) is not int
+    if (not isinstance(settings, dict) or type(settings.get("n_ctx")) is not int
             or settings["n_ctx"] != CONTEXT):
         raise ValueError("reported template or context differs from held condition")
+    if validate_properties is not None:
+        validate_properties(props)
     started = time.monotonic()
     rendered = read("/apply-template", plan["template_request"]).get("prompt")
     _string(rendered, "rendered prompt")
@@ -161,8 +187,9 @@ def collect_transaction(inputs: dict, ordinal: int, metadata: dict, *,
     if prior_prompt is not None and prior_prompt != witness:
         raise ValueError("prompt witness differs from earlier frozen arm")
     read("/completion", {**plan["completion_settings"], "prompt": ids})
-    result = adapter.replay_fixture_arm(inputs, ordinal, metadata, retained,
-                                        (time.monotonic() - started) * 1000)
+    result = replay(retained, (time.monotonic() - started) * 1000)
+    if (result["record"]["pair_id"], result["record"]["arm"]) != (plan["pair_id"], plan["arm"]):
+        raise ValueError("validated transaction differs from its requested arm")
     # Include strict local validation in the measured fixture transaction time.
     result["record"]["whole_task_ms"] = (time.monotonic() - started) * 1000
     _remaining(deadline)

@@ -36,6 +36,7 @@ PROPERTIES = (
     "ControlGroup", "User", "Type", "MemoryAccounting", "MemoryMax", "MemorySwapMax",
     "RuntimeMaxUSec", "TimeoutStopUSec", "KillMode", "SendSIGKILL", "Restart", "OOMPolicy",
     "RemainAfterExit", "PrivateNetwork", "PrivateDevices", "NoNewPrivileges",
+    "ReadOnlyPaths", "CPUQuotaPerSecUSec", "TasksMax",
     "ProtectSystem", "ReadWritePaths", "WorkingDirectory", "ExecStart", "InvocationID",
 )
 
@@ -59,6 +60,12 @@ def _description(work: Path) -> str:
     return "models_lang Liquid CPU canary " + str(work)
 
 
+def _worker_module(work: Path) -> str:
+    if re.fullmatch(r"d03-wave-(base|rubric|pairs|rank)-[1-9][0-9]*", work.name):
+        return "training.decision_models.d03_wave"
+    return "training.decision_models.liquid_cpu_canary"
+
+
 def service_command(unit: str, work: Path, repo: Path, python: Path, uid: int) -> list[str]:
     """Return the fixed transient-service command; do not run or download it."""
     unit, work, repo, python = _unit(unit), _path(work), _path(repo), _path(python)
@@ -70,6 +77,10 @@ def service_command(unit: str, work: Path, repo: Path, python: Path, uid: int) -
         "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1", "TRANSFORMERS_OFFLINE": "1",
         "TOKENIZERS_PARALLELISM": "false", "OMP_NUM_THREADS": "3", "MKL_NUM_THREADS": "3",
     }
+    wave = _worker_module(work) == "training.decision_models.d03_wave"
+    if wave:
+        environment.update(HOME=str(work), TMPDIR=str(work), LANG="C.UTF-8",
+                           HF_HUB_DISABLE_TELEMETRY="1", CUDA_VISIBLE_DEVICES="")
     properties = {
         "Type": "exec", "User": str(uid), "WorkingDirectory": str(repo),
         "Environment": "PYTHONPATH=" + environment["PYTHONPATH"],
@@ -83,12 +94,14 @@ def service_command(unit: str, work: Path, repo: Path, python: Path, uid: int) -
         "StandardOutput": "append:" + str(work / "worker.log"),
         "StandardError": "append:" + str(work / "worker.log"),
     }
+    if wave:
+        properties.update(ReadOnlyPaths=str(work / "assets"), CPUQuota="300%", TasksMax="128")
     return [
         "sudo", "-n", "/usr/bin/systemd-run", "--system", "--no-ask-password",
         "--unit=" + unit, "--description=" + _description(work), "--expand-environment=no",
         *("--property=" + key + "=" + value for key, value in properties.items()),
         "/usr/bin/env", "-i", *(key + "=" + value for key, value in environment.items()),
-        str(python), "-B", "-m", "training.decision_models.liquid_cpu_canary", "worker",
+        str(python), "-B", "-m", _worker_module(work), "worker",
         "--work", str(work),
     ]
 
@@ -176,7 +189,7 @@ def _owned(values: dict, unit: str, work: Path) -> bool:
             and values.get("WorkingDirectory") == str(Path(__file__).resolve().parents[2])
             and values.get("ControlGroup") in ("", "/system.slice/" + unit)
             and "path=/usr/bin/env ;" in command
-            and " -B -m training.decision_models.liquid_cpu_canary worker --work " + str(work) + " ;" in command
+            and " -B -m " + _worker_module(work) + " worker --work " + str(work) + " ;" in command
             and re.fullmatch(r"[0-9a-f]{32}", values.get("InvocationID", "")) is not None)
 
 
@@ -244,6 +257,10 @@ def _service_memory_observation(unit: str, *, expected_parent_netns: str | None 
     if work is not None:
         expected.update(Description=_description(_path(work)), ReadWritePaths=str(_path(work)))
     declared_work = _path(values.get("ReadWritePaths", "")) if work is None else _path(work)
+    if _worker_module(declared_work) == "training.decision_models.d03_wave":
+        expected.update(ReadOnlyPaths=str(declared_work / "assets"), TasksMax="128")
+        if _seconds(values.get("CPUQuotaPerSecUSec", "")) != 3:
+            raise ValueError("wave CPU quota mismatch")
     manager_ok = (os.getuid() > 0 and all(values.get(key) == value for key, value in expected.items())
                   and _owned(values, unit, declared_work)
                   and _seconds(values.get("RuntimeMaxUSec", "")) == ACTIVE_SECONDS

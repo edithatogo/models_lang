@@ -53,7 +53,7 @@ Work-package IDs are local to this track and do not renumber C1–C7 or consumer
 | QS-01 / P0 | C1, C4, C7 | Consolidate current documentation and historical ledger; provide one deterministic command covering all active offline tests, catalogue/contract checks and conflict markers; run it in ordinary PR CI. Preserve existing specialised CI and CodeQL. Keep historical evidence outside automatic dependency updates. | Received in #64 for the common harness and provenance guards; hosted checks passed and quality issues were reconciled |
 | QS-02 / P1 | C1, C4, C5, C7 | Add a versioned qualification registry with exact identities, evidence links, statuses, units, denominators and invalidation; validate offline. Add deterministic constraint selection that returns qualifying exact profiles or an explicit no-match. Preserve v1 historical result compatibility. | Initial registry, selector and generated report received in #64; no task-qualified entry inferred |
 | QS-03 / P0 | C3, C5, C7 | Complete useful consumer decision/reranker comparisons with independent labels and grouped holdout; compare deterministic, classical, native-decision, structured-generative and conditional-rerank routes on matched inputs and budgets. | Review-only intake received in #67; compatible collector profile implemented. Qwen acquisition repair, paired native observations and independent labels remain open |
-| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Inventory received in #69; six hosted collections passed. Separate three-profile native load condition reviewed/prepared; native decoder/task acceptance and personal-device access remain open |
+| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Six hosted inventories and 3/3 text load profiles observed. One complete 64-arm greedy run; fourth repeat failed at 38/1/25 completed/failed/unattempted. DFlash2 repeated all 16 pairs across two observed CPU/backends; DSpark/full-condition repetition remains incomplete. Evidence and thirteen functional records received in #83. Diagnostic-only and sampled source are received in #84. Separate manual activation binds that source; native sampled observations, vision and task qualification remain open. Personal testing is user-owned |
 | QS-05 / P2 | C3, C4, C5, C6 | Make training/retrieval preparation reproducible; pin source/data revisions, seeds and splits; validate all dataset rows; improve retrieval persistence where evidenced. Compare prompt/retrieval/calibration before adaptation and compare exports on a held-out set. | Bounded revision/seed, Intel evaluation/padding, grouped ColBERT validation and sidecar corrections received in #64; scientific and runtime validation remain |
 | QS-06 / P1–P2 | C1, C7 | Version releases and compatibility; preserve large permitted evidence at immutable archive revisions; generate reports from the registry; verify effective repository protection and settle root code licensing. | Package source and generated report received in #64; publication, archive and owner/admin decisions remain open |
 
@@ -143,23 +143,104 @@ the phased acceptance, current access observations and existing lifecycle
 boundaries before implementation. The collector and six-label hosted inventory
 workflow were received in [#69](https://github.com/edithatogo/models_lang/pull/69)
 with all six actual collection/validation jobs passing. The separate
-[native load condition](../../../docs/paired-decoder-load-only.md) has completed
-independent review and offline tests, pending receiving and its manual run.
-Preserve separate records
-for the accessible executor, each hosted runner and any personal device.
-An inventory is not a runtime or task qualification.
+[native load condition](../../../docs/paired-decoder-load-only.md) was received
+in #70. Its first actual run loaded the standard target but failed the
+properties check; later modes were unattempted and cleanup was confirmed.
+The exact failure and source-backed API corrections are recorded in the plan;
+the corrections and original evidence were received in #72. Exact privacy
+reconciliation and the fresh full-history audit passed after #77. The corrected
+[load-readiness observation](evidence/native-load-20261229/run-52479507213/)
+at received source `b48681cc317f4ddca27d4e9f962b1ed31d82066d` completed all
+three profiles: standard, DFlash2 and DSpark. Eight prompt witnesses matched
+across them; cleanup was confirmed and no inference was attempted. The
+[frozen greedy controller](../../../docs/paired-decoder-native-greedy.md) and
+its exact readiness binding were activated through #78 at received source
+`b27062e4ade3345e4dae2ff3476274f6c6dbaea1`. The first native greedy run
+`52481704035` retained one actual 24-token generation response, then failed
+collector validation on the first baseline. It completed 0/64 arms; one failed
+and 63 remain unattempted, with confirmed cleanup. The original evidence is
+preserved. The collector correction and compatibility evidence were received
+in [#79](https://github.com/edithatogo/models_lang/pull/79) at
+`1ee2f67deb6798800cc19b01cc382649e2216b90`; all six receiving push workflows
+passed. The [corrected native observation](https://github.com/edithatogo/models_lang/actions/runs/52484516541/job/162367106144)
+on that source, manual attempt 1, failed with **5 completed / 1 failed /
+58 unattempted arms**, retaining six actual completion responses. Two of 16
+DFlash2 pairs completed with matching returned tokens and stop types and
+positive draft activity; DSpark was not reached. Arm 005 failed a later parent
+resource observation despite its valid terminal acknowledgement, completed
+worker record and zero exits. Cleanup/rest and temporary-asset removal were
+confirmed. The unavailable field and underlying cause are not established by
+the retained failure detail. Preserve this [second failure](evidence/native-greedy-20261229/run-52484516541/README.md)
+and the original failed run. The lifecycle and terminal-accounting corrections
+were independently reviewed and received in [#80](https://github.com/edithatogo/models_lang/pull/80)
+at `6ac688654892db42626e9d4326c457c02ff1794a`. The exact receiving checksum
+producer review was received in Repository Standards #772 and adopted in
+[#81](https://github.com/edithatogo/models_lang/pull/81) at
+`0c6921281761e7c4829e18a3548d3aaa5ddd3b8c`. The fresh
+[manual full-history audit](https://github.com/edithatogo/models_lang/actions/runs/52501907316/job/162425681522)
+passed with 18 detected / 18 reviewed / zero blocking Gitleaks findings.
+Presidio covered 497/501 files with 208 advisories and zero blocking findings;
+four historical binary gaps remain. The original failed audit is unchanged.
+The [third native greedy job](https://github.com/edithatogo/models_lang/actions/runs/52502286928/job/162427170265)
+completed on that received source, manual attempt 1. Its original receipt
+reports 64/64 arms complete and, for each method, 16/16 pairs with matching
+returned tokens and stop types and 16/16 accelerated arms with positive draft
+activity. Independent evidence verification passed; archive references and registry
+records were subsequently received in #83. The receipt retains
+`native_qualification: false` and `admission: none`.
+The [fourth greedy repeat](evidence/native-greedy-20261229/run-52505309411/README.md)
+on `a821010dd77dd107ccb457929ac8157a6c85b5dc` failed with 38 complete,
+one failed and 25 unattempted arms. DFlash2 completed 16/16 pairs; DSpark
+completed 3/16 before a missing live cleanup RSS observation. All attempted
+cleanup/rest and zero-exit proofs remain valid without repairing that failure.
+All 32 corresponding DFlash2 outputs match the preceding run, but the observed
+8573C/Sapphire Rapids and 8370C/Ice Lake CPU/backend profiles differ. This is
+repeated output under the declared host class, not identical-backend replication
+or a second complete full run. DSpark/full-condition C4 repetition remains open;
+the diagnostic-only correction is received in #84 without changing that failed result.
+Preserve separate records for the accessible executor, each hosted runner and
+any personal device. Load readiness is not decoder fidelity or task qualification.
 
 The session access check found no Tailscale CLI/socket, configured SSH target or
 agent, or installed remote executor for the user's personal devices. The SSH
-binary alone supplies no connection. Personal-device measurements therefore
-await an accessible connection or a locally collected receipt; this does not
-block inventory tooling, source review or the existing public GitHub route.
+binary alone supplies no connection. That access observation does not block
+inventory tooling, source review or the existing public GitHub route.
 GitHub source/CI and manual workflow access are available. Existing permissions and received source
 are reconciled against their exact conditions rather than reopened as new
 generic approval requirements.
 
-Continue the received paired load-only lane before the frozen greedy comparison;
-sampled and vision conditions retain their own support and evidence requirements.
+The user subsequently confirmed they will test their own devices locally.
+That local testing is user-owned follow-up under the collection instructions;
+hosted runtime implementation continues here without requesting another connection.
+
+The actual failure evidence, reviewed lifecycle correction and producer pin
+are received, and the fresh full-history audit has completed. Preserve the
+failed slots independently of their worker results. The independently verified
+third and fourth receiving bundles and thirteen functional records were received
+in [#83](https://github.com/edithatogo/models_lang/pull/83) at
+`e999a63112bcd97352d3da0a175bf075d310fc2c`, tree
+`de1001a1d8d1e8a8032bd83b0e66699af5649fd4`; all six PR checks and all eight
+receiving checks passed. A separately held [sampled-text source contract](sampled-text-native-contract-draft.md)
+and offline plan/echo validator were independently checked and received in #80;
+they preserve the complete frozen schedule and enable no native execution.
+The additional [saved-transaction replay](../../../training/decision_models/paired_decoder_sampled_replay.py)
+was independently checked and received in #81; it validates supplied
+journals while leaving runtime provenance, clocks and native execution unverified.
+The [disabled native sampled increment](qs04-devices-runtimes.md#disabled-native-sampled-increment)
+was received in #84 at `26c4a6df3feaadc7ccd5bdd2e6b7445e8feb875e`, with nine
+applicable PR checks and eleven receiving checks passing. Its exact log export
+closes the independent full-byte replay gap. The
+[separate activation receipt](evidence/native-sampled-activation-20261229/activation.json)
+binds that source for one bounded diagnostic observation after activation
+receiving. No native sampled result or full C4 reproducibility is claimed. The
+[sampled compatibility review](evidence/native-compatibility-20261229/), received
+in #79, binds the observed text DSpark flag and pinned source: its exact probabilistic-
+draft/rejection condition is unsupported, with all 64 pairs / 128 arm slots
+retained and no sampled observations. Raw GGUF flag presence is unknown;
+vision heads remain unverified. Sampled and vision conditions retain their own
+support and evidence requirements. The [bounded remaining checklist](qs04-devices-runtimes.md#bounded-remaining-acceptance)
+separates hosted work, the user's local follow-up and consumer-owned utility
+qualification.
 Keep the common capacity helpers and distinct Liquid, Nemotron and paired
 terminal guarantees. The work is in progress; QS-04 and C2/C4/C5 are not declared
 complete by a source implementation, historical hosted result or synthetic test.
@@ -403,7 +484,7 @@ qualification is claimed by this ledger.
 | QS-02 registry and selection | [Qualification module](../../../src/models_lang_decisions/qualification.py), complementary [v2 result schema](../../../contracts/qualification-result-v2.schema.json) and [registry schema](../../../contracts/qualification-registry.schema.json); constrained selection and generated status report | Received in #64; schema, three-record registry, selector and report checks passed; functional evidence remains ineligible for task selection |
 | QS-05 training preparation | [Intel revision/seed controls, optional bounded evaluation and dynamic padding](../../../training/fine-tuning/intel_lora_train.py) and [ColBERT complete-row normalisation, seeded grouping and final validation evaluation](../../../training/mem0/lfm2_colbert_finetune.py) | Received in #64; independent source review and the complete hosted suite passed; real training remains unqualified |
 | QS-05 sidecar correctness | [Atomic metadata replacement and real rebuild behavior](../../../training/mem0/lfm2_colbert_sidecar.py); ten focused tests cover failure preservation/reopen, rebuild after initialisation and explicit recovery after a failed index rebuild | Bounded source received in #64; native engine compatibility and durable index/metadata coordination remain open |
-| QS-03 / QS-04 native, utility and device qualification | Existing immutable experimental receipts and consumer dependencies above | Open; no new result inferred |
+| QS-03 / QS-04 native, utility and device qualification | Existing immutable experimental receipts, corrected three-profile load evidence and consumer dependencies above | One complete full greedy run and a preserved failed fourth repeat. DFlash2 output repeats across two observed CPU/backends; DSpark/full-condition repetition remains incomplete. Both receiving bundles and thirteen functional records received in #83, with all prior results retained. Diagnostic-only and sampled source are received in #84; separate manual activation binds that source. Native sampled observations, vision, personal-device testing and independent task qualification remain open |
 | QS-06 archive, releases and administration | Generated registry report is included in QS-02; permitted archive route, release receipt, root licence choice and effective protection read remain separate | Open; no publication or administration change inferred |
 
 Training controls preserve optional revision arguments for compatibility. An
@@ -511,3 +592,8 @@ approval, or claim actual-device/model quality from configuration alone.
 
 See [the frozen D03 producer condition and receiving boundary](./d03-producer-execution-20261229.md).
 The candidate implements a distinct ten-request/111-question path, not a change to the historical eight-request condition. Hosted source checks, ordinary receiving, native execution and downstream paired evaluation remain separate gates.
+
+
+### QS-03 prompt-panel comparison programme (29 December)
+
+[Cross-model prompt panels and catalogue coverage](./qs03-prompt-panel-comparison-20261229.md) continue the D03 diagnostic without changing its historical evidence. Repository Standards owns the semantic compiler and evaluator. This candidate maps the named model inventory to role-appropriate experiments; exact native qualification, independent labels, execution and task-local admission remain separate.

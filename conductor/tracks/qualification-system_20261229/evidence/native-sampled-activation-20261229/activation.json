@@ -1,0 +1,68 @@
+{
+  "admission": "none",
+  "decision": "manual_condition_admitted",
+  "execution_scope": "fixed_public_cpu_dflash2_sampled_text_only",
+  "load_readiness": {
+    "path": "conductor/tracks/qualification-system_20261229/evidence/native-load-20261229/run-52479507213/receipt.json",
+    "sha256": "cc60e28d491e5664aa5d96420d703aa394c24aa9890a9061c27200c6062784c7"
+  },
+  "native_qualification": false,
+  "parent_greedy_disposition": {
+    "decision": "one_bounded_dflash2_sampled_diagnostic",
+    "failed_run": {
+      "receipt": {
+        "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52505309411/receipt.json",
+        "sha256": "8e28588052b8a754e8d3ea66fa5e5379af63000cf328ab4c30c1b99896209c20"
+      },
+      "run_id": "52505309411",
+      "source_revision": "a821010dd77dd107ccb457929ac8157a6c85b5dc"
+    },
+    "limits_changed": false,
+    "observed_failure": "cleanup_rss_unavailable_headroom_known",
+    "original_outcomes_preserved": true,
+    "prior_complete_run": {
+      "receipt": {
+        "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52502286928/receipt.json",
+        "sha256": "9a69998b9acce0e15ae5cb7a9d5b3e16cab6dacc1ac494827a8b86bd05bbadfd"
+      },
+      "run_id": "52502286928",
+      "source_revision": "0c6921281761e7c4829e18a3548d3aaa5ddd3b8c"
+    },
+    "review": {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-source-20261229/review.json",
+      "sha256": "070a0a292ebc1556e9afc59999c83ca64075c3718ce187a11cd0f2803ee77b24"
+    },
+    "underlying_cause": "not_established"
+  },
+  "preserved_condition_sha256": "3e63bbe420b8e74b3e8d8962b74d3019e62645ecab25a58d1a5accb235b873fc",
+  "profile": "paired-sampled-native-activation-v1",
+  "reviewed_disabled_source": {
+    "repository": "edithatogo/models_lang",
+    "review_path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-source-20261229/review.json",
+    "review_sha256": "070a0a292ebc1556e9afc59999c83ca64075c3718ce187a11cd0f2803ee77b24",
+    "revision": "26c4a6df3feaadc7ccd5bdd2e6b7445e8feb875e",
+    "tree": "08aba82599c72287ed1af7f3616b103f70fc3b5d"
+  },
+  "reviewed_unchanged_helper_sha256": {
+    ".github/workflows/paired-decoder-native-sampled.yml": "0620a305bb5ef7c067787807a36f51b083c6e8ac26952e54e73b5aa5eeeff549",
+    "src/models_lang_decisions/contract.py": "6c609bbb03a8cd9c11990f2f3f495d6c84760a7b428a0c5c1326f7d01502ca89",
+    "training/decision_models/device_inventory.py": "7f0758efd7b80ba287503107b281c5ae52198d20d6866b2244b17a5d0fd70c15",
+    "training/decision_models/freeze_paired_decoder_extensions.py": "977167b550826a668d8be5317c5646cba0532c59f7ade48f4cd597b64884a15c",
+    "training/decision_models/liquid_cpu_canary.py": "6442ba0da5681f5f9b06769cffbf145165eade929ea57e094e6cafc09fb4c942",
+    "training/decision_models/liquid_cpu_isolation.py": "d9688a1f92add3aba06bc776dfcffdb677783e3874a37556182861e9f6e89409",
+    "training/decision_models/paired_decoder_ledger.py": "b0e6c5267b21f8acda8541b0a20a993f3fddc86e6bd52da11558efdb9fa7e7ab",
+    "training/decision_models/paired_decoder_llama_adapter.py": "d4c0ac7a057499082397e163dce7d93ebf79e3fa0f7f9d1650cf5f03d9a5b76a",
+    "training/decision_models/paired_decoder_llama_session.py": "ac94cabf6585e22cd0b6f8b8576cc5d00ae546ce3db0118810551be14d365990",
+    "training/decision_models/paired_decoder_load_condition.py": "7609377feb58f79a3cd8c1c18e5c6326e01b8355bfbf110fef1dc2543d761fb4",
+    "training/decision_models/paired_decoder_native_condition.py": "63c917c3f0fffbe9f210445b059eaf12974f975264e7bdbb6a84d41209493aa7",
+    "training/decision_models/paired_decoder_receipt.py": "4962a345786f4f626be6d7dc853e223ef9247732bd063ef4fb42cb23badb3519",
+    "training/decision_models/paired_decoder_sampled_contract.py": "3e6ae9b6966ffede0c194647ebf2211ac4266eba7a0bd46e08914929f8f70d38",
+    "training/decision_models/paired_decoder_sampled_ledger.py": "a0d20cabd151fa3f92c4e626aab422e479238ff6b5a9a13cf1be6a2b8d476486",
+    "training/decision_models/paired_decoder_sampled_replay.py": "dfe1f0e4f7cae03151405055bb6eb15cd4dc65f76eaa1d1af456bd737690e9ee",
+    "training/decision_models/paired_decoder_supervisor.py": "2ed33496831b1a05819ed997670faf143a6802f03842cd6c9b816c2326c7318f",
+    "training/decision_models/probe_public_cpu.py": "a1e8bfd5c82f695613ec3ad7aec7ab91b946d55ee99acb1157983d2bd790e8b0",
+    "training/decision_models/runner_policy.py": "a2f8c4272ca7e7d0e2d7aec85ca49d8502c028d6247e955756e8ae388f7bff21",
+    "training/decision_models/score_paired_decoder_native.py": "0036c5c10a6d0a29db4c940ae8e6c4aad62ad68f6017097c10b4417b3e6e70ea"
+  },
+  "schema_version": 1
+}

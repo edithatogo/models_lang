@@ -368,6 +368,12 @@ def tokenize_bundle(bundle, metadata, tokenize):
 
     _, _, _, budgets = profile(bundle)
     render = prompts.render_d03_request if d03_bundle(bundle) else prompts.render_request
+    return count_prompt_tokens(bundle, metadata, tokenize, render, budgets)
+
+
+def count_prompt_tokens(bundle, metadata, tokenize, render, budgets):
+    from training.decision_models import liquid_prompt_tokens as prompts
+
     started = time.monotonic()
     calls = 0
 
@@ -581,6 +587,75 @@ def remaining_native_seconds(request_started, inference_started, now):
     return min(per_request, aggregate)
 
 
+def verified_server_inputs(work, report):
+    """Verify the fixed model, runtime and metadata before launch."""
+    from training.decision_models import liquid_prompt_tokens as prompts
+
+    assets = read_json(work / 'assets.json')
+    directory = work / 'assets'
+    model = directory / frozen.RUNTIME_REFERENCE['model_asset']['filename']
+    archive = directory / frozen.RUNTIME_REFERENCE['runtime_asset']['filename']
+    verify_asset(model, frozen.RUNTIME_REFERENCE['model_asset'])
+    verify_asset(archive, frozen.RUNTIME_REFERENCE['runtime_asset'])
+    verify_extracted_files(assets)
+    metadata_diagnostic = {
+        'evidence_kind': 'liquid_gguf_metadata_observation',
+        'model_sha256': frozen.RUNTIME_REFERENCE['model_asset']['sha256'],
+        'model_asset_verified': True, 'metadata_admitted': False,
+    }
+    report['phase'] = 'metadata_validation'
+    checkpoint(work / 'receipt.json', report)
+    try:
+        metadata = prompts.read_metadata(model, diagnostic=metadata_diagnostic)
+        metadata_diagnostic['metadata_admitted'] = True
+    finally:
+        checkpoint(work / 'metadata.json', metadata_diagnostic, exclusive=True)
+    binary = Path(assets['binary'])
+    require(binary.resolve().is_relative_to(directory.resolve()), 'liquid_binary_path')
+    environment = runtime_environment(binary, directory)
+    version = subprocess.run([str(binary), '--version'], cwd=directory, env=environment,
+                             capture_output=True, timeout=10, check=False)
+    version_text = (version.stdout + version.stderr).decode('utf-8', errors='strict')
+    require(version.returncode == 0 and len(version_text) <= 16384
+            and '11960' in version_text and frozen.RUNTIME_REFERENCE['source_revision'][:7] in version_text,
+            'liquid_runtime_version')
+    report['runtime']['version_output'] = version_text
+    # Check the isolated namespace's listener before starting our owned process.
+    with socket.socket() as port_probe:
+        port_probe.bind(('127.0.0.1', PORT))
+    return assets, directory, model, metadata, binary, environment
+
+
+def verify_server(work, report, server, assets, directory, model, binary):
+    """Check the running process and its mounted dependencies."""
+    deadline = report['runtime']['load_started_monotonic'] + BUDGETS['load_seconds']
+    while True:
+        require(server.poll() is None, 'liquid_server_exited_during_load')
+        remaining = deadline - time.monotonic()
+        require(remaining > 0, 'liquid_load_deadline')
+        try:
+            health = local_json('/health', seconds=min(2, remaining))
+            if health.get('status') == 'ok':
+                break
+        except (OSError, TimeoutError):
+            pass
+        time.sleep(min(0.1, max(0, deadline - time.monotonic())))
+    report['runtime']['model_load_elapsed_seconds'] = time.monotonic() - report['runtime']['server_started_monotonic']
+    require(Path(f'/proc/{server.pid}/exe').resolve() == binary.resolve(), 'liquid_process_executable')
+    require(Path(f'/proc/{server.pid}/cmdline').read_bytes().split(b'\0')[:-1]
+            == [os.fsencode(str(binary)), *(os.fsencode(arg) for arg in SERVER_ARGUMENTS)],
+            'liquid_process_arguments')
+    require(Path(f'/proc/{server.pid}/cwd').resolve() == directory.resolve(), 'liquid_process_directory')
+    require(Path(f'/proc/{server.pid}/cgroup').read_bytes() == Path('/proc/self/cgroup').read_bytes(),
+            'liquid_server_cgroup')
+    verify_asset(model, frozen.RUNTIME_REFERENCE['model_asset'])
+    verify_extracted_files(assets)
+    dependencies = mounted_dependencies(server.pid, Path(assets['runtime_directory']), assets['runtime_files'])
+    binary_receipt = {'bytes': binary.stat().st_size, 'sha256': sha256(binary),
+                      'archive_member_verified': True, 'process_executable_verified': True}
+    return dependencies, binary_receipt
+
+
 def worker(work):
     """Private-network, CPU-only service worker; the parent owns external deadlines."""
     from training.decision_models import liquid_cpu_isolation as isolation
@@ -611,38 +686,7 @@ def worker(work):
                                            expected_parent_netns=report['parent_netns'])
         require(memory['active'] and memory['limits_read_back_verified']
                 and memory['all_processes_contained'], 'liquid_memory_enforcement')
-        assets = read_json(work / 'assets.json')
-        directory = work / 'assets'
-        model = directory / frozen.RUNTIME_REFERENCE['model_asset']['filename']
-        archive = directory / frozen.RUNTIME_REFERENCE['runtime_asset']['filename']
-        verify_asset(model, frozen.RUNTIME_REFERENCE['model_asset'])
-        verify_asset(archive, frozen.RUNTIME_REFERENCE['runtime_asset'])
-        verify_extracted_files(assets)
-        metadata_diagnostic = {
-            'evidence_kind': 'liquid_gguf_metadata_observation',
-            'model_sha256': frozen.RUNTIME_REFERENCE['model_asset']['sha256'],
-            'model_asset_verified': True, 'metadata_admitted': False,
-        }
-        report['phase'] = 'metadata_validation'
-        checkpoint(work / 'receipt.json', report)
-        try:
-            metadata = prompts.read_metadata(model, diagnostic=metadata_diagnostic)
-            metadata_diagnostic['metadata_admitted'] = True
-        finally:
-            checkpoint(work / 'metadata.json', metadata_diagnostic, exclusive=True)
-        binary = Path(assets['binary'])
-        require(binary.resolve().is_relative_to(directory.resolve()), 'liquid_binary_path')
-        environment = runtime_environment(binary, directory)
-        version = subprocess.run([str(binary), '--version'], cwd=directory, env=environment,
-                                 capture_output=True, timeout=10, check=False)
-        version_text = (version.stdout + version.stderr).decode('utf-8', errors='strict')
-        require(version.returncode == 0 and len(version_text) <= 16384
-                and '11960' in version_text and frozen.RUNTIME_REFERENCE['source_revision'][:7] in version_text,
-                'liquid_runtime_version')
-        report['runtime']['version_output'] = version_text
-        # Check the isolated namespace's listener before starting our owned process.
-        with socket.socket() as port_probe:
-            port_probe.bind(('127.0.0.1', PORT))
+        assets, directory, model, metadata, binary, environment = verified_server_inputs(work, report)
         report['phase'] = 'loading'
         report['runtime']['server_started_monotonic'] = time.monotonic()
         checkpoint(work / 'receipt.json', report)
@@ -651,31 +695,7 @@ def worker(work):
                                   stdout=server_log, stderr=subprocess.STDOUT, start_new_session=True)
         report['runtime']['server_pid'] = server.pid
         checkpoint(work / 'receipt.json', report)
-        deadline = report['runtime']['load_started_monotonic'] + BUDGETS['load_seconds']
-        while True:
-            require(server.poll() is None, 'liquid_server_exited_during_load')
-            remaining = deadline - time.monotonic()
-            require(remaining > 0, 'liquid_load_deadline')
-            try:
-                health = local_json('/health', seconds=min(2, remaining))
-                if health.get('status') == 'ok':
-                    break
-            except (OSError, TimeoutError):
-                pass
-            time.sleep(min(0.1, max(0, deadline - time.monotonic())))
-        report['runtime']['model_load_elapsed_seconds'] = time.monotonic() - report['runtime']['server_started_monotonic']
-        require(Path(f'/proc/{server.pid}/exe').resolve() == binary.resolve(), 'liquid_process_executable')
-        require(Path(f'/proc/{server.pid}/cmdline').read_bytes().split(b'\0')[:-1]
-                == [os.fsencode(str(binary)), *(os.fsencode(arg) for arg in SERVER_ARGUMENTS)],
-                'liquid_process_arguments')
-        require(Path(f'/proc/{server.pid}/cwd').resolve() == directory.resolve(), 'liquid_process_directory')
-        require(Path(f'/proc/{server.pid}/cgroup').read_bytes() == Path('/proc/self/cgroup').read_bytes(),
-                'liquid_server_cgroup')
-        verify_asset(model, frozen.RUNTIME_REFERENCE['model_asset'])
-        verify_extracted_files(assets)
-        dependencies = mounted_dependencies(server.pid, Path(assets['runtime_directory']), assets['runtime_files'])
-        binary_receipt = {'bytes': binary.stat().st_size, 'sha256': sha256(binary),
-                          'archive_member_verified': True, 'process_executable_verified': True}
+        dependencies, binary_receipt = verify_server(work, report, server, assets, directory, model, binary)
         report['phase'] = 'tokenizing'
         checkpoint(work / 'receipt.json', report)
         tokens = tokenize_bundle(bundle, metadata, lambda payload: local_json('/tokenize', payload, seconds=5))
@@ -884,6 +904,23 @@ def finish(work, supervision):
     return 0 if passed else 1
 
 
+def acquire_verified_assets(work, report, condition):
+    directory = work / 'assets'
+    directory.mkdir()
+    deadline = time.monotonic() + condition['asset_acquisition_seconds']
+    report['phase'] = 'preparing'
+    checkpoint(work / 'receipt.json', report)
+    acquire_asset(condition['rights']['source_url'], directory / 'LICENSE', condition['rights'], deadline)
+    model = acquire_asset(MODEL_URL, directory / frozen.RUNTIME_REFERENCE['model_asset']['filename'],
+                          frozen.RUNTIME_REFERENCE['model_asset'], deadline)
+    runtime = acquire_asset(RUNTIME_URL, directory / frozen.RUNTIME_REFERENCE['runtime_asset']['filename'],
+                            frozen.RUNTIME_REFERENCE['runtime_asset'], deadline)
+    binary, files = extract_runtime(directory / runtime['filename'], directory / 'runtime')
+    assets = {'model': model, 'runtime_archive': runtime, 'binary': str(binary),
+              'runtime_directory': str(directory / 'runtime'), 'runtime_files': files}
+    checkpoint(work / 'assets.json', assets, exclusive=True)
+
+
 def execute(work, *, d03_input=None):
     from training.decision_models import liquid_cpu_isolation as isolation
 
@@ -906,20 +943,7 @@ def execute(work, *, d03_input=None):
     report = reserve(work, condition, bundle, context, hardware, input_files=files)
     supervision = {'status': 'failed', 'stop_reason': 'preparation_failed', 'service_started': False}
     try:
-        directory = work / 'assets'
-        directory.mkdir()
-        deadline = time.monotonic() + condition['asset_acquisition_seconds']
-        report['phase'] = 'preparing'
-        checkpoint(work / 'receipt.json', report)
-        acquire_asset(condition['rights']['source_url'], directory / 'LICENSE', condition['rights'], deadline)
-        model = acquire_asset(MODEL_URL, directory / frozen.RUNTIME_REFERENCE['model_asset']['filename'],
-                              frozen.RUNTIME_REFERENCE['model_asset'], deadline)
-        runtime = acquire_asset(RUNTIME_URL, directory / frozen.RUNTIME_REFERENCE['runtime_asset']['filename'],
-                                frozen.RUNTIME_REFERENCE['runtime_asset'], deadline)
-        binary, files = extract_runtime(directory / runtime['filename'], directory / 'runtime')
-        assets = {'model': model, 'runtime_archive': runtime, 'binary': str(binary),
-                  'runtime_directory': str(directory / 'runtime'), 'runtime_files': files}
-        checkpoint(work / 'assets.json', assets, exclusive=True)
+        acquire_verified_assets(work, report, condition)
         hardware = isolation.hardware_preflight(work)
         require(hardware['passed'], 'liquid_hardware_headroom')
         report['hardware_preflight'] = hardware

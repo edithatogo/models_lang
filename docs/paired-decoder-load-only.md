@@ -35,6 +35,32 @@ HTTP protocol failures and deleted shared-library mappings. Regression tests
 use mocks, inert files and owned synthetic servers; their success is not a
 native model observation.
 
+### Raw and effective template identities
+
+The first [actual run](../conductor/tracks/qualification-system_20261229/evidence/native-load-20261229/run-52465040043/README.md)
+loaded the standard target but failed a collector assumption about `/props`.
+Its failed outcome is retained. The pinned runtime's
+[lexer](https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/common/jinja/lexer.cpp#L34-L60)
+normalizes CRLF and CR to LF, then removes one final LF only if the original
+input ended in LF. The chat constructor stores this effective source, which
+`/props` reports. It does not generally trim spaces or template content.
+
+The collector therefore retains the raw GGUF template's original hash and a
+separate exact projection with the pinned source identities, raw/effective
+byte lengths and hashes. Native collection requires this projection and exact
+agreement with the reported effective template. Older fictional fixtures keep
+their exact raw-template comparison when no projection is supplied. Neither
+comparison establishes prompt equivalence by itself; native rendering and
+tokenization remain required observations.
+
+The same pinned `/props` API supplies nested default task settings. Its
+`params["speculative.types"]` field reports `none` for the newly constructed
+default task; it is not an active-drafter indicator. The collector records
+that reported default separately from the decoder mode in the verified launch.
+Draft activity and decoder compatibility stay unverified in load-only evidence.
+Actual positive draft counts and output fidelity require the separate paired
+generation path.
+
 ## Execution and resource bounds
 
 The [workflow](../.github/workflows/paired-decoder-load-only.yml) runs offline

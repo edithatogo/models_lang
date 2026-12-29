@@ -1,0 +1,58 @@
+{
+  "source_sha": "b27062e4ade3345e4dae2ff3476274f6c6dbaea1",
+  "run_id": 52481704035,
+  "native_job_id": 162357738804,
+  "receipt_sha256": "08723934a71dd48b0be68dd52a371df7a6cd34d11a246bec87fe56e5203f6e2c",
+  "export_integrity": {
+    "json_count": 29,
+    "json_bytes": 183506,
+    "diagnostic_complete": 12,
+    "diagnostic_incomplete": [
+      {
+        "complete_file_verified": false,
+        "path": "runtime-help.log",
+        "retained_bytes": 8192,
+        "retained_sha256": "57a1dfdefb734419dde640266e7b40b72a7242af4c367947922e56ceb919c0ad",
+        "sha256": "a04e5e2da8e076512aa4ee57783906721d977527a80fce8388cb4915f13a53ac",
+        "size_bytes": 64511
+      }
+    ]
+  },
+  "manifest_file_count": 37,
+  "collector_source_matches": {
+    "training/decision_models/paired_decoder_native_condition.py": true,
+    "training/decision_models/paired_decoder_load_condition.py": true,
+    "training/decision_models/paired_decoder_llama_adapter.py": true,
+    "training/decision_models/paired_decoder_llama_session.py": true,
+    "training/decision_models/paired_decoder_ledger.py": true,
+    "training/decision_models/paired_decoder_supervisor.py": true
+  },
+  "echo_mismatch": {
+    "speculative.types": {
+      "expected": "none",
+      "actual": "none,none"
+    }
+  },
+  "arm_status_counts": {
+    "failed": 1,
+    "not_attempted": 63
+  },
+  "portable_receipts_validated": [
+    "dflash2-receipt.json",
+    "dspark-receipt.json"
+  ],
+  "actual_returned_tokens": 24,
+  "raw_response_sha256": "9723fed3b6a577bff0647b7e2bde2e2ce5b0fa77e7218e718f353bba1ddb528e",
+  "raw_server_timings": {
+    "cache_n": 0,
+    "prompt_n": 47,
+    "prompt_ms": 578.856,
+    "prompt_per_token_ms": 12.316085106382978,
+    "prompt_per_second": 81.19463217104081,
+    "predicted_n": 24,
+    "predicted_ms": 745.369,
+    "predicted_per_token_ms": 32.407347826086955,
+    "predicted_per_second": 30.857199588391786
+  },
+  "native_or_model_execution_during_review": false
+}

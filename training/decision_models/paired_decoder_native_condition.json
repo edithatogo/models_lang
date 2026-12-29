@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "condition_id": "lfm3-text-greedy-public-cpu-20261229",
+  "purpose": "personal_noncommercial_synthetic_development_canary",
+  "acquisition_condition_path": "training/decision_models/paired_decoder_load_condition.json",
+  "acquisition_condition_sha256": "71dc9978ba80e33bb6b320540fd43f38998fc1c1abed96652c860e3a112ab087",
+  "frozen_plan_sha256": "8b4fa57ba915c33a38573e24de362a4e5304b37c0fce9d8a2f5ae6f49be71409",
+  "planned_pairs": 32,
+  "planned_arm_slots": 64,
+  "received_load_readiness": {
+    "path": "conductor/tracks/qualification-system_20261229/evidence/native-load-20261229/run-52479507213/receipt.json",
+    "sha256": "cc60e28d491e5664aa5d96420d703aa394c24aa9890a9061c27200c6062784c7"
+  },
+  "intended_use_confirmation": "https://github.com/edithatogo/models_lang/pull/33#issuecomment-7997970112",
+  "requires_separate_received_source_gate": true,
+  "qualification_admission": "none",
+  "original_frozen_protocol_execution_enabled": false,
+  "evidence": {
+    "maximum_json_file_bytes": 1048576,
+    "maximum_exported_json_bytes": 4194304,
+    "maximum_server_log_bytes": 4194304,
+    "uploads": false,
+    "cache": false
+  },
+  "bounds": {
+    "maximum_spend_usd": 0,
+    "logical_cpus": 4,
+    "minimum_effective_available_memory_bytes": 12884901888,
+    "minimum_disk_free_bytes": 4294967296,
+    "overall_seconds": 3300,
+    "ready_seconds": 45,
+    "task_seconds": 90,
+    "cleanup_seconds": 10,
+    "rest_seconds": 2,
+    "poll_seconds": 0.25,
+    "maximum_observed_rss_bytes": 8589934592,
+    "minimum_observed_available_bytes": 2147483648,
+    "asset_transfer_seconds": 100,
+    "runtime_transfer_seconds": 90,
+    "source_transfer_seconds": 25,
+    "reader_seconds": 55
+  },
+  "native_decoder_metadata": {
+    "required_before_any_arm": true,
+    "reader_process_seconds": 55,
+    "uses_existing_pinned_reader": true,
+    "records": [
+      "decoded_mask_token_id",
+      "vocabulary_count",
+      "block_size_metadata",
+      "raw_field_hashes"
+    ],
+    "runtime_startup_must_match": true
+  },
+  "template_identity_semantics": {
+    "v1_target_chat_template_sha256": "raw_gguf_utf8",
+    "effective_runtime_template": "separately_bound_exact_pinned_projection"
+  }
+}

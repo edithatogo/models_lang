@@ -1,0 +1,20 @@
+0.00.006.818 I srv  llama_server: initializing ...
+0.00.006.833 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.006.979 I srv  init_listene: The UI is disabled
+0.00.006.981 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.007.067 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.008.465 I srv    load_model: loading model '/home/runner/work/_temp/paired-load-52479507213/private/assets/LFM3-1.7B-QAD-Q4_0.gguf'
+0.00.625.735 I cmn          init: llama threadpool init, n_threads = 4
+0.00.625.840 I common_speculative_init_result: loading draft model '/home/runner/work/_temp/paired-load-52479507213/private/assets/LFM3-1.7B-DSpark-Q4_0.gguf'
+0.00.858.315 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'
+0.00.858.361 I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dspark'
+0.00.858.362 I common_speculative_impl_draft_dflash: - n_max=9, n_min=0, p_min=0.00
+0.00.858.362 I common_speculative_impl_draft_dflash: - block_size=9, mask_token_id=124893, n_extract=5
+0.00.858.366 I common_speculative_impl_draft_dspark: - sample_from_anchor=true, has_markov_context=false
+0.00.858.485 I init: DFlash target features via device buffer
+0.00.876.322 W srv          init: --cache-idle-slots requires --cache-ram, disabling
+0.00.879.863 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.00.879.970 I srv  server_run_i: model loaded
+0.00.880.245 I srv  server_on_li: listening on http://127.0.0.1:9931
+0.01.080.837 I srv    operator(): operator(): cleaning up before exit...
+0.01.148.269 W ~llama_context:        CPU compute buffer size of 504.4895 MiB, does not match expectation of  71.7755 MiB

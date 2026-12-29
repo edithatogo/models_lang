@@ -202,6 +202,988 @@
         "RSS is sampled and can double-count shared pages; it is not a kernel cgroup peak.",
         "Further trained execution remains disabled; no task accuracy or qualification is established."
       ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "liquid-d03-cpu-52467004338",
+      "candidate_id": "LiquidAI/d1-2B-GGUF",
+      "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+      "source_revision": "5283a57a15b4ccd49cf71257a57f9d15f67b8011",
+      "task_id": "authored-synthetic-d03-diagnostic",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-cpu-3threads",
+      "runtime_id": "llama.cpp@8642541b255bfb5dc39cd351a178be09013a55d6:Q4_0",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "authored_synthetic_d03_diagnostic",
+      "qualification_scope": "functional",
+      "status": "passed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "8c8f94a797e88daa6e5442ea26b88ff1cca1c4744c30b34449a5dde94af7c1c2",
+        "planned_cases": 10,
+        "observed_cases": 10,
+        "independent_groups": 0,
+        "grouping": "Ten authored residual requests; four deterministic controls excluded. No independently adjudicated groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "valid_response_fraction": {
+          "value": 1,
+          "unit": "ratio",
+          "sample_count": 10,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "native_interval_seconds": {
+          "value": 92.44712237599998,
+          "unit": "seconds",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "terminal_cgroup_peak_bytes": {
+          "value": 1413427200,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "validated_answer_records": {
+          "value": 111,
+          "unit": "count",
+          "sample_count": 10,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "reranker_observations": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 10,
+          "independent_groups": 0,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/d03-qwen-functional-20261229/liquid-d03-functional.json",
+          "sha256": "d87a180034cdbbe31b6e473d63ac7eb05fc33ea6c1435499fbecd503ae0d0e17"
+        }
+      ],
+      "limitations": [
+        "Original archive and all 15 manifest-listed member digests verified; exact native-run and collection bytes and ten replay envelopes matched.",
+        "Zero reranker-eligible cases; replay completed without a second model call. No ranking benefit evaluated.",
+        "Authored synthetic cases, not independent task labels. No calibrated quality metric or routine execution approval."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "qwen-reranker-cpu-52462073969",
+      "candidate_id": "Qwen/Qwen3-Reranker-0.6B",
+      "checkpoint_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "source_revision": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
+      "task_id": "authored-reranker-functional-canary",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-cpu-3threads",
+      "runtime_id": "torch-2.13.0+cpu:transformers-5.25.0:sdpa:float32:python-3.12.16:3threads",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "authored_reranker_functional_canary",
+      "qualification_scope": "functional",
+      "status": "passed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "3e2387c7193d2eb8eb1d9bdf30392218bd03d8d0f598df24e5fae84f8fff6e5b",
+        "planned_cases": 3,
+        "observed_cases": 3,
+        "independent_groups": 0,
+        "grouping": "Three candidate forwards from one authored query, not three independent labelled issue families.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "valid_response_fraction": {
+          "value": 1,
+          "unit": "ratio",
+          "sample_count": 3,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "native_interval_seconds": {
+          "value": 2.557457035,
+          "unit": "seconds",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "terminal_cgroup_peak_bytes": {
+          "value": 2762989568,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/d03-qwen-functional-20261229/qwen-functional.json",
+          "sha256": "fb6bb1c53967b8386af06c4af5ebfca68dfb38ff1c0e5f23bc502596304aa1fb"
+        }
+      ],
+      "limitations": [
+        "Source revision belongs to repository-standards; source repository and exact runtime lock are bound in evidence.",
+        "Original archive and all 14 manifest-listed member digests verified; natural exit and terminal memory proof passed.",
+        "The decision input was an authored test fixture, not a Liquid observation. No paired ranking benefit, independent accuracy, licence expansion or service approval."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "lfm3-dflash2-greedy-cpu-52481704035",
+      "candidate_id": "LiquidAI/LFM3-1.7B-GGUF",
+      "checkpoint_revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "source_revision": "b27062e4ade3345e4dae2ff3476274f6c6dbaea1",
+      "task_id": "lfm3-text-greedy-paired-canary-20261223",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-cpu-4threads",
+      "runtime_id": "llama.cpp-b13358:08c00f2becc85024ef5cb4d705e402bf9a65b0a0:QAD-Q4_0:dflash2:cpu4",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "personal_noncommercial_synthetic_development_canary",
+      "qualification_scope": "functional",
+      "status": "failed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "5ad3ce35a38e1a94711ebc4fb0d1d6acdd07ae211b3baabc74f89e8a63b10f78",
+        "planned_cases": 16,
+        "observed_cases": 0,
+        "independent_groups": 0,
+        "grouping": "Eight authored fixtures repeated twice; 16 paired comparisons / 32 arm slots for this method. Observed cases count pairs with both arms complete; no independently adjudicated groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "completed_pairs": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_token_pairs": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_stop_type_pairs": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "accelerated_draft_activity_observations": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "completed_arm_slots": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 32,
+          "independent_groups": 0,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52481704035/receipt.json",
+          "sha256": "08723934a71dd48b0be68dd52a371df7a6cd34d11a246bec87fe56e5203f6e2c"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52481704035/native-summary.json",
+          "sha256": "1a888b4c7d56959a1841b9e862aead0146ddf975160e8c87f0c58ab8c3cbb560"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52481704035/evidence-manifest.json",
+          "sha256": "2783a890b81a10ecf30e4f4614d68dab8362825e235f941ea7a854b40cae0f5d"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52481704035/manifest.json",
+          "sha256": "93a53c889d2370398cc3f5226c59dde574700e853e77647f4f63f352a9548bcb"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52481704035/device-inventory.json",
+          "sha256": "ace5c10a9b7b7884f53ca426bcfd8a9831b873d1e5bc49b6acc168da16985c07"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52481704035/plan.json",
+          "sha256": "9aa924a231536ea66bcee9da985335cdcb25dcc3e7724a4e6eddeea1bb5807fd"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52481704035/rights-review.json",
+          "sha256": "7dd42abd181347765d8d144a0b9b7dd0c07594ea8aadd91ba7bd04c4a5dd4a49"
+        }
+      ],
+      "limitations": [
+        "The full run retained 32 pairs / 64 arms: one failed baseline and 63 unattempted arms. No accelerated arm ran.",
+        "One baseline completion returned 24 tokens and EOS; its echoed decoder setting failed collector validation. The original receipt retains inference_executed null, not evidence of zero inference.",
+        "DFlash2 comparison failed at its first baseline; DSpark comparison was blocked before execution. This is a collector compatibility failure, not a measured model-quality failure or unsupported greedy decoder.",
+        "No completed paired observations, token-fidelity claim, paired speedup, independent task qualification, sampled/vision support, personal-device support or service approval.",
+        "Complete bounded export and both partial portable receipts are preserved in the public job log and named Library checkpoint. The local coverage manifest identifies the first-arm/accounting subset; the registry does not recursively validate external bytes.",
+        "Twelve diagnostic files are complete; runtime-help retains 8192 of 64511 bytes. Resource values are sampled process-tree observations; terminal acknowledgement and validated whole-task latency are absent for the failed arm."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "lfm3-dspark-greedy-cpu-52481704035",
+      "candidate_id": "LiquidAI/LFM3-1.7B-GGUF",
+      "checkpoint_revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "source_revision": "b27062e4ade3345e4dae2ff3476274f6c6dbaea1",
+      "task_id": "lfm3-text-greedy-paired-canary-20261223",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-cpu-4threads",
+      "runtime_id": "llama.cpp-b13358:08c00f2becc85024ef5cb4d705e402bf9a65b0a0:QAD-Q4_0:dspark:cpu4",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "personal_noncommercial_synthetic_development_canary",
+      "qualification_scope": "functional",
+      "status": "blocked",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "5ad3ce35a38e1a94711ebc4fb0d1d6acdd07ae211b3baabc74f89e8a63b10f78",
+        "planned_cases": 16,
+        "observed_cases": 0,
+        "independent_groups": 0,
+        "grouping": "Eight authored fixtures repeated twice; 16 paired comparisons / 32 arm slots for this method. Observed cases count pairs with both arms complete; no independently adjudicated groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "completed_pairs": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_token_pairs": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_stop_type_pairs": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "accelerated_draft_activity_observations": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "completed_arm_slots": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 32,
+          "independent_groups": 0,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52481704035/receipt.json",
+          "sha256": "08723934a71dd48b0be68dd52a371df7a6cd34d11a246bec87fe56e5203f6e2c"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52481704035/native-summary.json",
+          "sha256": "1a888b4c7d56959a1841b9e862aead0146ddf975160e8c87f0c58ab8c3cbb560"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52481704035/evidence-manifest.json",
+          "sha256": "2783a890b81a10ecf30e4f4614d68dab8362825e235f941ea7a854b40cae0f5d"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52481704035/manifest.json",
+          "sha256": "93a53c889d2370398cc3f5226c59dde574700e853e77647f4f63f352a9548bcb"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52481704035/device-inventory.json",
+          "sha256": "ace5c10a9b7b7884f53ca426bcfd8a9831b873d1e5bc49b6acc168da16985c07"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52481704035/plan.json",
+          "sha256": "9aa924a231536ea66bcee9da985335cdcb25dcc3e7724a4e6eddeea1bb5807fd"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52481704035/rights-review.json",
+          "sha256": "7dd42abd181347765d8d144a0b9b7dd0c07594ea8aadd91ba7bd04c4a5dd4a49"
+        }
+      ],
+      "limitations": [
+        "The full run retained 32 pairs / 64 arms: one failed baseline and 63 unattempted arms. No accelerated arm ran.",
+        "One baseline completion returned 24 tokens and EOS; its echoed decoder setting failed collector validation. The original receipt retains inference_executed null, not evidence of zero inference.",
+        "DFlash2 comparison failed at its first baseline; DSpark comparison was blocked before execution. This is a collector compatibility failure, not a measured model-quality failure or unsupported greedy decoder.",
+        "No completed paired observations, token-fidelity claim, paired speedup, independent task qualification, sampled/vision support, personal-device support or service approval.",
+        "Complete bounded export and both partial portable receipts are preserved in the public job log and named Library checkpoint. The local coverage manifest identifies the first-arm/accounting subset; the registry does not recursively validate external bytes.",
+        "Twelve diagnostic files are complete; runtime-help retains 8192 of 64511 bytes. Resource values are sampled process-tree observations; terminal acknowledgement and validated whole-task latency are absent for the failed arm."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "lfm3-dflash2-greedy-cpu-52484516541",
+      "candidate_id": "LiquidAI/LFM3-1.7B-GGUF",
+      "checkpoint_revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "source_revision": "1ee2f67deb6798800cc19b01cc382649e2216b90",
+      "task_id": "lfm3-text-greedy-paired-canary-20261223",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-cpu-4threads",
+      "runtime_id": "llama.cpp-b13358:08c00f2becc85024ef5cb4d705e402bf9a65b0a0:QAD-Q4_0:dflash2:cpu4",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "personal_noncommercial_synthetic_development_canary",
+      "qualification_scope": "functional",
+      "status": "failed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "5ad3ce35a38e1a94711ebc4fb0d1d6acdd07ae211b3baabc74f89e8a63b10f78",
+        "planned_cases": 16,
+        "observed_cases": 2,
+        "independent_groups": 0,
+        "grouping": "Eight authored fixtures repeated twice; 16 paired comparisons / 32 arm slots for this method. Observed cases count pairs with both arms complete; no independently adjudicated groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "completed_pairs": {
+          "value": 2,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_token_pairs": {
+          "value": 2,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_stop_type_pairs": {
+          "value": 2,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "accelerated_draft_activity_observations": {
+          "value": 2,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "completed_arm_slots": {
+          "value": 5,
+          "unit": "count",
+          "sample_count": 32,
+          "independent_groups": 0,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/receipt.json",
+          "sha256": "cb91afaad60b4b70a32239cc7bff1b3ab3c268f50d5dbe22757556d1fdd31e26"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/native-summary.json",
+          "sha256": "2e12310135428d00db12d09d423a151a6334220530d69cef23a7ba7f970aa5fe"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/evidence-manifest.json",
+          "sha256": "bedd13445d159ec44b15c4df17d6e1fe6a43170f73377672e03bae9a71a0d265"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/manifest.json",
+          "sha256": "ad41ac29dd2bd0573851735939287c30c36f874ec64246bf245eea1bc1322c92"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/device-inventory.json",
+          "sha256": "d04dcc5a11beb9b254475eb61ee7a1766c353dd55b2a6b9c33b0363ac2d6e214"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/plan.json",
+          "sha256": "9aa924a231536ea66bcee9da985335cdcb25dcc3e7724a4e6eddeea1bb5807fd"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/dflash2-receipt.json",
+          "sha256": "82c3a3427a611ed2a6981355465f0f36308e717b654234b425d1134863ef7beb"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/receiving-review.json",
+          "sha256": "c4c1035a5a5d3a87207c0d56a2234d21391a98ded1e3b8b21b4873acaec76a4e"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/rights-review.json",
+          "sha256": "6f413555b18f2aa120d53f0c6ef61d42e252ec109e50c8be53983d8d5a991aa4"
+        }
+      ],
+      "limitations": [
+        "The full run preserves 32 planned pairs / 64 arms: five completed, one failed accelerated arm and 58 unattempted. Six actual completion responses were retained.",
+        "DFlash2 has two complete matching token/stop pairs out of 16 planned and two completed accelerated arms with positive draft activity. DSpark was not reached; this does not classify greedy DSpark as unsupported.",
+        "The failed sixth arm has a completed worker response, a parent terminal resource acknowledgement and clean exits; the parent subsequently reported unavailable resource data. Its original failed outcome is preserved. The underlying missing field/process was not retained, so a particular teardown race is not established.",
+        "One admitted baseline chronology answer was incorrect under the frozen reference. Authored fixtures and repetitions are not independently adjudicated task groups, and these records provide no task-quality estimate.",
+        "No complete decoder-fidelity result, general speedup, independent task qualification, sampled/vision support, personal-device support or service approval is established.",
+        "The local manifest identifies 63 original JSON documents covering all started-arm completion/terminal records and the full planned denominator. All 101 original JSON documents / 400106 bytes and diagnostic exports are retained in the public job log and named Library checkpoint; the registry does not recursively validate external bytes.",
+        "Twenty-two diagnostic files are complete; runtime-help retains 8192 of 64511 bytes. All six started arms have terminal resource acknowledgements and confirmed process cleanup/rest; temporary assets were removed. Resource values are sampled process-tree observations, not measured kernel peaks; energy is unmeasured."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "lfm3-dspark-greedy-cpu-52484516541",
+      "candidate_id": "LiquidAI/LFM3-1.7B-GGUF",
+      "checkpoint_revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "source_revision": "1ee2f67deb6798800cc19b01cc382649e2216b90",
+      "task_id": "lfm3-text-greedy-paired-canary-20261223",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-cpu-4threads",
+      "runtime_id": "llama.cpp-b13358:08c00f2becc85024ef5cb4d705e402bf9a65b0a0:QAD-Q4_0:dspark:cpu4",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "personal_noncommercial_synthetic_development_canary",
+      "qualification_scope": "functional",
+      "status": "blocked",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "5ad3ce35a38e1a94711ebc4fb0d1d6acdd07ae211b3baabc74f89e8a63b10f78",
+        "planned_cases": 16,
+        "observed_cases": 0,
+        "independent_groups": 0,
+        "grouping": "Eight authored fixtures repeated twice; 16 paired comparisons / 32 arm slots for this method. Observed cases count pairs with both arms complete; no independently adjudicated groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "completed_pairs": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_token_pairs": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_stop_type_pairs": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "accelerated_draft_activity_observations": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "completed_arm_slots": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 32,
+          "independent_groups": 0,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/receipt.json",
+          "sha256": "cb91afaad60b4b70a32239cc7bff1b3ab3c268f50d5dbe22757556d1fdd31e26"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/native-summary.json",
+          "sha256": "2e12310135428d00db12d09d423a151a6334220530d69cef23a7ba7f970aa5fe"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/evidence-manifest.json",
+          "sha256": "bedd13445d159ec44b15c4df17d6e1fe6a43170f73377672e03bae9a71a0d265"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/manifest.json",
+          "sha256": "ad41ac29dd2bd0573851735939287c30c36f874ec64246bf245eea1bc1322c92"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/device-inventory.json",
+          "sha256": "d04dcc5a11beb9b254475eb61ee7a1766c353dd55b2a6b9c33b0363ac2d6e214"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/plan.json",
+          "sha256": "9aa924a231536ea66bcee9da985335cdcb25dcc3e7724a4e6eddeea1bb5807fd"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/dspark-receipt.json",
+          "sha256": "1b009874dfd3f056b7091bba254465b333f92fb3833d3a8682273079b31a38bd"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/receiving-review.json",
+          "sha256": "c4c1035a5a5d3a87207c0d56a2234d21391a98ded1e3b8b21b4873acaec76a4e"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/rights-review.json",
+          "sha256": "6f413555b18f2aa120d53f0c6ef61d42e252ec109e50c8be53983d8d5a991aa4"
+        }
+      ],
+      "limitations": [
+        "The full run preserves 32 planned pairs / 64 arms: five completed, one failed accelerated arm and 58 unattempted. Six actual completion responses were retained.",
+        "DFlash2 has two complete matching token/stop pairs out of 16 planned and two completed accelerated arms with positive draft activity. DSpark was not reached; this does not classify greedy DSpark as unsupported.",
+        "The failed sixth arm has a completed worker response, a parent terminal resource acknowledgement and clean exits; the parent subsequently reported unavailable resource data. Its original failed outcome is preserved. The underlying missing field/process was not retained, so a particular teardown race is not established.",
+        "One admitted baseline chronology answer was incorrect under the frozen reference. Authored fixtures and repetitions are not independently adjudicated task groups, and these records provide no task-quality estimate.",
+        "No complete decoder-fidelity result, general speedup, independent task qualification, sampled/vision support, personal-device support or service approval is established.",
+        "The local manifest identifies 63 original JSON documents covering all started-arm completion/terminal records and the full planned denominator. All 101 original JSON documents / 400106 bytes and diagnostic exports are retained in the public job log and named Library checkpoint; the registry does not recursively validate external bytes.",
+        "Twenty-two diagnostic files are complete; runtime-help retains 8192 of 64511 bytes. All six started arms have terminal resource acknowledgements and confirmed process cleanup/rest; temporary assets were removed. Resource values are sampled process-tree observations, not measured kernel peaks; energy is unmeasured."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "lfm3-dflash2-greedy-cpu-52502286928",
+      "candidate_id": "LiquidAI/LFM3-1.7B-GGUF",
+      "checkpoint_revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "source_revision": "0c6921281761e7c4829e18a3548d3aaa5ddd3b8c",
+      "task_id": "lfm3-text-greedy-paired-canary-20261223",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-xeon8573c-cpu4-a8a28bb4",
+      "runtime_id": "llama.cpp-b13358:08c00f2becc85024ef5cb4d705e402bf9a65b0a0:QAD-Q4_0:dflash2:cpu4",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "personal_noncommercial_synthetic_development_canary",
+      "qualification_scope": "functional",
+      "status": "passed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "5ad3ce35a38e1a94711ebc4fb0d1d6acdd07ae211b3baabc74f89e8a63b10f78",
+        "planned_cases": 16,
+        "observed_cases": 16,
+        "independent_groups": 0,
+        "grouping": "Eight authored fixtures repeated twice; 16 paired comparisons / 32 arm slots for this method. Observed cases count pairs with both arms complete; no independently adjudicated groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "completed_pairs": {
+          "value": 16,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_token_pairs": {
+          "value": 16,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_stop_type_pairs": {
+          "value": 16,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "accelerated_draft_activity_observations": {
+          "value": 16,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "completed_arm_slots": {
+          "value": 32,
+          "unit": "count",
+          "sample_count": 32,
+          "independent_groups": 0,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52502286928/receipt.json",
+          "sha256": "9a69998b9acce0e15ae5cb7a9d5b3e16cab6dacc1ac494827a8b86bd05bbadfd"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52502286928/manifest.json",
+          "sha256": "2751b3aeb61c821897f6526882084ea8001d3f74678f72570f673c8606787abb"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52502286928/receiving-review.json",
+          "sha256": "bac9ae1d18a20cbba7186c58ec87e710a4a533ecea4976eb11c1579c88ae9ad2"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52502286928/rights-review.json",
+          "sha256": "e2507bbd615a56660aff688cd617cd65e27c141cc66097dae1436be9488351ba"
+        }
+      ],
+      "limitations": [
+        "This exact run completed all 32 planned pairs / 64 arm slots; each method has 16/16 token and stop matches and positive draft activity in all 16 accelerated arms.",
+        "All responses are valid JSON. Each method/arm has 14/16 correct answers; chronology remains incorrect in both repetitions. Eight authored fixtures and repeats provide zero independent task groups.",
+        "This functional result retains approval none and establishes no task-quality estimate, consumer/service admission, sampled/vision support or personal-device support.",
+        "One complete run does not satisfy repeated execution. Timing remains descriptive; no general speedup is claimed.",
+        "The exact complete archive is bound by the local receiving manifest. The registry verifies only local receiving-file hashes and does not recursively fetch or authenticate external bytes.",
+        "All 913 original JSON documents and diagnostic exports are retained; runtime-help is an 8192/64511-byte excerpt. Of 1047 manifest identity links, 1046 have complete-file byte verification.",
+        "All 64 arms have confirmed cleanup/rest and zero child exits; temporary assets were removed. Resources are sampled process-tree observations, not true peaks. Energy and temperature are unmeasured.",
+        "Earlier failed results remain unchanged; this new observation does not replace them."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "lfm3-dspark-greedy-cpu-52502286928",
+      "candidate_id": "LiquidAI/LFM3-1.7B-GGUF",
+      "checkpoint_revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "source_revision": "0c6921281761e7c4829e18a3548d3aaa5ddd3b8c",
+      "task_id": "lfm3-text-greedy-paired-canary-20261223",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-xeon8573c-cpu4-a8a28bb4",
+      "runtime_id": "llama.cpp-b13358:08c00f2becc85024ef5cb4d705e402bf9a65b0a0:QAD-Q4_0:dspark:cpu4",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "personal_noncommercial_synthetic_development_canary",
+      "qualification_scope": "functional",
+      "status": "passed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "5ad3ce35a38e1a94711ebc4fb0d1d6acdd07ae211b3baabc74f89e8a63b10f78",
+        "planned_cases": 16,
+        "observed_cases": 16,
+        "independent_groups": 0,
+        "grouping": "Eight authored fixtures repeated twice; 16 paired comparisons / 32 arm slots for this method. Observed cases count pairs with both arms complete; no independently adjudicated groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "completed_pairs": {
+          "value": 16,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_token_pairs": {
+          "value": 16,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_stop_type_pairs": {
+          "value": 16,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "accelerated_draft_activity_observations": {
+          "value": 16,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "completed_arm_slots": {
+          "value": 32,
+          "unit": "count",
+          "sample_count": 32,
+          "independent_groups": 0,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52502286928/receipt.json",
+          "sha256": "9a69998b9acce0e15ae5cb7a9d5b3e16cab6dacc1ac494827a8b86bd05bbadfd"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52502286928/manifest.json",
+          "sha256": "2751b3aeb61c821897f6526882084ea8001d3f74678f72570f673c8606787abb"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52502286928/receiving-review.json",
+          "sha256": "bac9ae1d18a20cbba7186c58ec87e710a4a533ecea4976eb11c1579c88ae9ad2"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52502286928/rights-review.json",
+          "sha256": "e2507bbd615a56660aff688cd617cd65e27c141cc66097dae1436be9488351ba"
+        }
+      ],
+      "limitations": [
+        "This exact run completed all 32 planned pairs / 64 arm slots; each method has 16/16 token and stop matches and positive draft activity in all 16 accelerated arms.",
+        "All responses are valid JSON. Each method/arm has 14/16 correct answers; chronology remains incorrect in both repetitions. Eight authored fixtures and repeats provide zero independent task groups.",
+        "This functional result retains approval none and establishes no task-quality estimate, consumer/service admission, sampled/vision support or personal-device support.",
+        "One complete run does not satisfy repeated execution. Timing remains descriptive; no general speedup is claimed.",
+        "The exact complete archive is bound by the local receiving manifest. The registry verifies only local receiving-file hashes and does not recursively fetch or authenticate external bytes.",
+        "All 913 original JSON documents and diagnostic exports are retained; runtime-help is an 8192/64511-byte excerpt. Of 1047 manifest identity links, 1046 have complete-file byte verification.",
+        "All 64 arms have confirmed cleanup/rest and zero child exits; temporary assets were removed. Resources are sampled process-tree observations, not true peaks. Energy and temperature are unmeasured.",
+        "Earlier failed results remain unchanged; this new observation does not replace them."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "lfm3-dflash2-greedy-cpu-52505309411",
+      "candidate_id": "LiquidAI/LFM3-1.7B-GGUF",
+      "checkpoint_revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "source_revision": "a821010dd77dd107ccb457929ac8157a6c85b5dc",
+      "task_id": "lfm3-text-greedy-paired-canary-20261223",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-xeon8370c-cpu4-4741adfb",
+      "runtime_id": "llama.cpp-b13358:08c00f2becc85024ef5cb4d705e402bf9a65b0a0:QAD-Q4_0:dflash2:cpu4",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "personal_noncommercial_synthetic_development_canary",
+      "qualification_scope": "functional",
+      "status": "passed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "5ad3ce35a38e1a94711ebc4fb0d1d6acdd07ae211b3baabc74f89e8a63b10f78",
+        "planned_cases": 16,
+        "observed_cases": 16,
+        "independent_groups": 0,
+        "grouping": "Eight authored fixtures repeated twice; 16 paired comparisons / 32 arm slots for this method. Observed cases count pairs with both arms complete; no independently adjudicated groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "completed_pairs": {
+          "value": 16,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_token_pairs": {
+          "value": 16,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_stop_type_pairs": {
+          "value": 16,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "accelerated_draft_activity_observations": {
+          "value": 16,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "completed_arm_slots": {
+          "value": 32,
+          "unit": "count",
+          "sample_count": 32,
+          "independent_groups": 0,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52505309411/receipt.json",
+          "sha256": "8e28588052b8a754e8d3ea66fa5e5379af63000cf328ab4c30c1b99896209c20"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52505309411/manifest.json",
+          "sha256": "9c8332fe84994e1960ab881a4c1c338ecf2d3e17c941a42a71a9b91d7df450d8"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52505309411/receiving-review.json",
+          "sha256": "4fb151beaad5618cdb7dabde48f656973e2dbbf703e278e364561f75956cb967"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52505309411/rights-review.json",
+          "sha256": "03012a556c01a830d8080ef1d2e8bab803b25389d0ed1e2c32afb179c3e1565e"
+        }
+      ],
+      "limitations": [
+        "Overall run failed: 38 completed, one failed and 25 unattempted of 64 arm slots. DFlash2 completed 16/16 pairs; DSpark completed 3/16. The failed arm response stays retained and unscored.",
+        "DFlash2 has 14/16 correct answers per arm; DSpark has 2/3 among completed answers. Eight authored fixtures and repeats provide zero independent task groups.",
+        "DFlash2 outputs match its complete schedule in run 52502286928. Actual CPU/backend differs: Xeon 8370C/Ice Lake here versus 8573C/Sapphire Rapids. Identical-hardware/backend replication is not established.",
+        "DSpark and the complete 64-arm condition have only one complete run. Unknown live cleanup RSS remains a failure despite later zero exit and cleanup; the original exception cause was not retained.",
+        "Approval remains none; no task-quality estimate, consumer/service admission, general speedup, sampled/vision or personal-device qualification is established.",
+        "The complete archive is bound by the local receiving manifest. The registry verifies only local receiving-file hashes and does not fetch or authenticate external bytes.",
+        "All 563 original JSON files and diagnostics are retained; runtime-help is an 8192/64511-byte excerpt. Of 647 identity links, 646 have complete-file byte verification.",
+        "All 39 attempted arms have confirmed cleanup/rest and zero child exits; temporary assets were removed. Resource samples are not true peaks, and energy/temperature are unmeasured.",
+        "All earlier records and original outcomes remain unchanged."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "lfm3-dspark-greedy-cpu-52505309411",
+      "candidate_id": "LiquidAI/LFM3-1.7B-GGUF",
+      "checkpoint_revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "source_revision": "a821010dd77dd107ccb457929ac8157a6c85b5dc",
+      "task_id": "lfm3-text-greedy-paired-canary-20261223",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-xeon8370c-cpu4-4741adfb",
+      "runtime_id": "llama.cpp-b13358:08c00f2becc85024ef5cb4d705e402bf9a65b0a0:QAD-Q4_0:dspark:cpu4",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "personal_noncommercial_synthetic_development_canary",
+      "qualification_scope": "functional",
+      "status": "failed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "5ad3ce35a38e1a94711ebc4fb0d1d6acdd07ae211b3baabc74f89e8a63b10f78",
+        "planned_cases": 16,
+        "observed_cases": 3,
+        "independent_groups": 0,
+        "grouping": "Eight authored fixtures repeated twice; 16 paired comparisons / 32 arm slots for this method. Observed cases count pairs with both arms complete; no independently adjudicated groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "completed_pairs": {
+          "value": 3,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_token_pairs": {
+          "value": 3,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_stop_type_pairs": {
+          "value": 3,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "accelerated_draft_activity_observations": {
+          "value": 3,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "completed_arm_slots": {
+          "value": 6,
+          "unit": "count",
+          "sample_count": 32,
+          "independent_groups": 0,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52505309411/receipt.json",
+          "sha256": "8e28588052b8a754e8d3ea66fa5e5379af63000cf328ab4c30c1b99896209c20"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52505309411/manifest.json",
+          "sha256": "9c8332fe84994e1960ab881a4c1c338ecf2d3e17c941a42a71a9b91d7df450d8"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52505309411/receiving-review.json",
+          "sha256": "4fb151beaad5618cdb7dabde48f656973e2dbbf703e278e364561f75956cb967"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52505309411/rights-review.json",
+          "sha256": "03012a556c01a830d8080ef1d2e8bab803b25389d0ed1e2c32afb179c3e1565e"
+        }
+      ],
+      "limitations": [
+        "Overall run failed: 38 completed, one failed and 25 unattempted of 64 arm slots. DFlash2 completed 16/16 pairs; DSpark completed 3/16. The failed arm response stays retained and unscored.",
+        "DFlash2 has 14/16 correct answers per arm; DSpark has 2/3 among completed answers. Eight authored fixtures and repeats provide zero independent task groups.",
+        "DFlash2 outputs match its complete schedule in run 52502286928. Actual CPU/backend differs: Xeon 8370C/Ice Lake here versus 8573C/Sapphire Rapids. Identical-hardware/backend replication is not established.",
+        "DSpark and the complete 64-arm condition have only one complete run. Unknown live cleanup RSS remains a failure despite later zero exit and cleanup; the original exception cause was not retained.",
+        "Approval remains none; no task-quality estimate, consumer/service admission, general speedup, sampled/vision or personal-device qualification is established.",
+        "The complete archive is bound by the local receiving manifest. The registry verifies only local receiving-file hashes and does not fetch or authenticate external bytes.",
+        "All 563 original JSON files and diagnostics are retained; runtime-help is an 8192/64511-byte excerpt. Of 647 identity links, 646 have complete-file byte verification.",
+        "All 39 attempted arms have confirmed cleanup/rest and zero child exits; temporary assets were removed. Resource samples are not true peaks, and energy/temperature are unmeasured.",
+        "All earlier records and original outcomes remain unchanged."
+      ]
     }
   ],
   "invalidations": []

@@ -1,0 +1,90 @@
+[
+  {
+    "diagnostic_excerpt_utf8": "",
+    "evidence_kind": "paired_load_evidence_file",
+    "excerpt_truncated": false,
+    "path": "metadata-dflash2.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_bytes": 0
+  },
+  {
+    "diagnostic_excerpt_utf8": "",
+    "evidence_kind": "paired_load_evidence_file",
+    "excerpt_truncated": false,
+    "path": "metadata-dspark.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_bytes": 0
+  },
+  {
+    "diagnostic_excerpt_utf8": "",
+    "evidence_kind": "paired_load_evidence_file",
+    "excerpt_truncated": false,
+    "path": "metadata-target.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_bytes": 0
+  },
+  {
+    "diagnostic_excerpt_utf8": "No broken requirements found.\n",
+    "evidence_kind": "paired_load_evidence_file",
+    "excerpt_truncated": false,
+    "path": "reader-check.log",
+    "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+    "size_bytes": 30
+  },
+  {
+    "diagnostic_excerpt_utf8": "Collecting numpy@ https://files.pythonhosted.org/packages/99/61/522b973ba38987b22a4a71beaed2ea6ac9fd4f687baaa2bc9a45100625e0/numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r /home/runner/work/_temp/paired-load-52465040043/private/reader-wheels.txt (line 1))\n  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 15.7/15.7 MB 429.1 MB/s eta 0:00:00\nCollecting pyyaml@ https://files.pythonhosted.org/packages/04/ab/fceba584a2f90d2a598200c932c94f1c2ce6f01290a0b0a4971097e46004/pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r /home/runner/work/_temp/paired-load-52465040043/private/reader-wheels.txt (line 2))\n  Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)\n     \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 848.8/848.8 kB 814.2 MB/s eta 0:00:00\nInstalling collected packages: pyyaml, numpy\nSuccessfully installed numpy-2.5.5 pyyaml-6.0.5\n",
+    "evidence_kind": "paired_load_evidence_file",
+    "excerpt_truncated": false,
+    "path": "reader-install.log",
+    "sha256": "be034d6d106bbf7be2dde4a95ee7c2ff7ea5e10ad3588ffd612cd2e5c49472b8",
+    "size_bytes": 1223
+  },
+  {
+    "diagnostic_excerpt_utf8": "",
+    "evidence_kind": "paired_load_evidence_file",
+    "excerpt_truncated": false,
+    "path": "reader-venv.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_bytes": 0
+  },
+  {
+    "diagnostic_excerpt_utf8": "",
+    "evidence_kind": "paired_load_evidence_file",
+    "excerpt_truncated": false,
+    "path": "runtime-attestation.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_bytes": 0
+  },
+  {
+    "diagnostic_excerpt_utf8": "",
+    "evidence_kind": "paired_load_evidence_file",
+    "excerpt_truncated": false,
+    "path": "runtime-extraction.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_bytes": 0
+  },
+  {
+    "diagnostic_excerpt_utf8": "----- common params -----\n\n-h,    --help, --usage                  print usage and exit\n--version                               show version and build info\n-cl,   --cache-list                     show list of models in cache\n--completion-bash                       print source-able bash completion script for llama.cpp\n-t,    --threads N                      number of CPU threads to use during generation (default: -1)\n                                        (env: LLAMA_ARG_THREADS)\n-tb,   --threads-batch N                number of threads to use during batch and prompt processing (default:\n                                        same as --threads)\n-C,    --cpu-mask M                     CPU affinity mask: arbitrarily long hex. Complements cpu-range\n                                        (default: \"\")\n-Cr,   --cpu-range lo-hi                range of CPUs for affinity. Complements --cpu-mask\n--cpu-strict <0|1>                      use strict CPU placement (default: 0)\n--prio N                                set process/thread priority : low(-1), normal(0), medium(1), high(2),\n                                        realtime(3) (default: 0)\n--poll <0...100>                        use polling level to wait for work (0 - no polling, default: 50)\n-Cb,   --cpu-mask-batch M               CPU affinity mask: arbitrarily long hex. Complements cpu-range-batch\n                                        (default: same as --cpu-mask)\n-Crb,  --cpu-range-batch lo-hi          ranges of CPUs for affinity. Complements --cpu-mask-batch\n--cpu-strict-batch <0|1>                use strict CPU placement (default: same as --cpu-strict)\n--prio-batch N                          set process/thread priority : 0-normal, 1-medium, 2-high, 3-realtime\n                                        (default: 0)\n--poll-batch <0|1>                      use polling to wait for work (default: same as --poll)\n-c,    --ctx-size N                     size of the prompt context (default: 0, 0 = loaded from model)\n                                        (env: LLAMA_ARG_CTX_SIZE)\n-n,    --predict, --n-predict N         number of tokens to predict (default: -1, -1 = infinity)\n                                        (env: LLAMA_ARG_N_PREDICT)\n-b,    --batch-size N                   logical maximum batch size (default: 2048)\n                                        (env: LLAMA_ARG_BATCH)\n-ub,   --ubatch-size N                  physical maximum batch size (default: 512)\n                                        (env: LLAMA_ARG_UBATCH)\n--keep N                                number of tokens to keep from the initial prompt (default: 0, -1 =\n                                        all)\n--swa-full                              use full-size SWA cache (default: false)\n                                        [(more\n                                        info)](https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)\n                                        (env: LLAMA_ARG_SWA_FULL)\n-fa,   --flash-attn [on|off|auto]       set Flash Attention use ('on', 'off', or 'auto', default: 'auto')\n                                        (env: LLAMA_ARG_FLASH_ATTN)\n--perf, --no-perf                       whether to enable internal libllama performance timings (default:\n                                        false)\n                                        (env: LLAMA_ARG_PERF)\n-e,    --escape, --no-escape            whether to process escapes sequences (\\n, \\r, \\t, \\', \\\", \\\\)\n                                        (default: true)\n--rope-scaling {none,linear,yarn}       RoPE frequency scaling method, defaults to linear unless specified by\n                                        the model\n                                        (env: LLAMA_ARG_ROPE_SCALING_TYPE)\n--rope-scale N                          RoPE context scaling factor, expands context by a factor of N\n                                        (env: LLAMA_ARG_ROPE_SCALE)\n--rope-freq-base N                      RoPE base frequency, used by NTK-aware scaling (default: loaded from\n                                        model)\n                                        (env: LLAMA_ARG_ROPE_FREQ_BASE)\n--rope-freq-scale N                     RoPE frequency scaling factor, expands context by a factor of 1/N\n                                        (env: LLAMA_ARG_ROPE_FREQ_SCALE)\n--yarn-orig-ctx N                       YaRN: original context size of model (default: 0 = model training\n                                        context size)\n                                        (env: LLAMA_ARG_YARN_ORIG_CTX)\n--yarn-ext-factor N                     YaRN: extrapolation mix factor (default: -1.00, 0.0 = full\n                                        interpolation)\n                                        (env: LLAMA_ARG_YARN_EXT_FACTOR)\n--yarn-attn-factor N                    YaRN: scale sqrt(t) or attention magnitude (default: -1.00)\n                                        (env: LLAMA_ARG_YARN_ATTN_FACTOR)\n--yarn-beta-slow N                      YaRN: high correction dim or alpha (default: -1.00)\n                                        (env: LLAMA_ARG_YARN_BETA_SLOW)\n--yarn-beta-fast N                      YaRN: low correction dim or beta (default: -1.00)\n                                        (env: LLAMA_ARG_YARN_BETA_FAST)\n-kvo,  --kv-offload, -nkvo, --no-kv-offload\n                                        whether to enable KV cache offloading (default: enabled)\n                                        (env: LLAMA_ARG_KV_OFFLOAD)\n--repack, -nr, --no-repack              whether to enable weight repacking (default: enabled)\n                                        (env: LLAMA_ARG_REPACK)\n--no-host                               bypass host buffer allowing extra buffers to be used\n                                        (env: LLAMA_ARG_NO_HOST)\n-ctk,  --cache-type-k TYPE              KV cache data type for K\n                                        allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl,\n                                        q5_0, q5_1\n                                        (default: f16)\n                                        (env: LLAMA_ARG_CACHE_TYPE_K)\n-ctv,  --cache-type-v TYPE              KV cache data type for V\n                                        allowed values: f32, f16, bf16, f8_e4m3, q8_0, q4_0, q4_1, iq4_nl,\n                                        q5_0, q5_1\n                                        (default: f16)\n                                        (env: LLAMA_ARG_CACHE_TYPE_V)\n--rpc SERVERS                           comma-separated list of RPC servers (host:port)\n                                        (env: LLAMA_ARG_RPC)\n-lm,   --load-mode MODE                 model loading mode (default: auto)\n                                        - auto: mmap, unless a device does not support it\n                                        - none: no special loading mode\n                                        - mmap: memory-map model (if mmap disabled, slower load but may reduce\n                                        pageouts if not using mlock)\n                                        - mlock: force system to keep model in RAM rather than swapping or\n                                        compressing\n                                        - mmap+mlock: mmap + force system to keep model in RAM rather than\n                                        swapping or compressing\n                                        - dio: use DirectIO if available\n                                        \n                                        (env: LLAMA_ARG_LOAD_MODE)\n-lzm,  --lazy-mode MODE                 on-demand reading of certain tensors, for example per-layer embeddings\n                                        (default: auto)\n                                        - on: read the rows of such tensors from disk on demand instead of\n                                        keeping them resident (requires mmap)\n                                        - auto: on, but only for tensors larger than 4 GiB\n                                        - off: always keep them resident\n                                        (env: LLAMA_ARG_LAZY_MODE)\n--numa TY",
+    "evidence_kind": "paired_load_evidence_file",
+    "excerpt_truncated": true,
+    "path": "runtime-help.log",
+    "sha256": "a04e5e2da8e076512aa4ee57783906721d977527a80fce8388cb4915f13a53ac",
+    "size_bytes": 64511
+  },
+  {
+    "diagnostic_excerpt_utf8": "version: 1.1.1-dev (build 13358, commit 08c00f2be)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+    "evidence_kind": "paired_load_evidence_file",
+    "excerpt_truncated": false,
+    "path": "runtime-version.log",
+    "sha256": "0d3144376e4ca6d2a0540fb1628c21ba99313e66613530b9dd90a32bea60a575",
+    "size_bytes": 90
+  },
+  {
+    "diagnostic_excerpt_utf8": "0.00.006.286 I srv  llama_server: initializing ...\n0.00.006.300 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.006.448 I srv  init_listene: The UI is disabled\n0.00.006.451 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable\n0.00.006.526 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.007.888 I srv    load_model: loading model '/home/runner/work/_temp/paired-load-52465040043/private/assets/LFM3-1.7B-QAD-Q4_0.gguf'\n0.00.390.151 I cmn          init: llama threadpool init, n_threads = 4\n0.00.441.305 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'\n0.00.441.363 W srv          init: --cache-idle-slots requires --cache-ram, disabling\n0.00.444.960 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)\n0.00.445.009 I srv  server_run_i: model loaded\n0.00.445.169 I srv  server_on_li: listening on http://127.0.0.1:9931\n0.00.554.793 I srv    operator(): operator(): cleaning up before exit...\n",
+    "evidence_kind": "paired_load_evidence_file",
+    "excerpt_truncated": false,
+    "path": "standard/server.log",
+    "sha256": "1ff3b4a3b21bec55348ff23ddcec798c91272fb8f04c7f786302ef915bf4ce44",
+    "size_bytes": 1207
+  }
+]

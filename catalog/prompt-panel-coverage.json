@@ -1,0 +1,989 @@
+{
+  "schema_version": 1,
+  "programme": "QS-03/F06 cross-model prompt panels",
+  "execution_enabled": false,
+  "policy_changes_authorized": false,
+  "promotion_authorized": false,
+  "source_scope": "Named current producer catalogue and selected consumer source inventories; not every discovered provider model or deployment.",
+  "sources": {
+    "producer_catalogue": {
+      "repository": "edithatogo/models_lang",
+      "revision": "c58832d5e77fe39bb196272fde285c0f97eb4e6f",
+      "path": "catalog/candidates.json",
+      "blob": "d1c05797b6fb81b7886667db477b011b6622aa5d"
+    },
+    "producer_drafters": {
+      "repository": "edithatogo/models_lang",
+      "revision": "c58832d5e77fe39bb196272fde285c0f97eb4e6f",
+      "path": "catalog/candidates.json",
+      "blob": "d1c05797b6fb81b7886667db477b011b6622aa5d"
+    },
+    "producer_trials": {
+      "repository": "edithatogo/models_lang",
+      "revision": "c58832d5e77fe39bb196272fde285c0f97eb4e6f",
+      "path": "catalog/decision-trials.json",
+      "blob": "a8bd5aa6a3cdce1c8493fc9a5544c9e3c69438ff"
+    },
+    "consumer_profiles": {
+      "repository": "edithatogo/repository-standards",
+      "revision": "b25997a3d728f0c239ca9394573cd34502fc7046",
+      "path": "profiles/merge-conflict-models.json",
+      "blob": "4e407fd639276ef2b5415afcdb83600485cb15ad"
+    },
+    "consumer_seeds": {
+      "repository": "edithatogo/repository-standards",
+      "revision": "b25997a3d728f0c239ca9394573cd34502fc7046",
+      "path": "scripts/model_catalogue_watch.py",
+      "blob": "b2dbd23985a8d87799541941c6208ef3173b020e"
+    },
+    "consumer_local_tiers": {
+      "repository": "edithatogo/repository-standards",
+      "revision": "b25997a3d728f0c239ca9394573cd34502fc7046",
+      "path": "scripts/local_agent_maintenance.py",
+      "blob": "17b4b1b6ac12b1a922555db44b1189112fa04e92"
+    },
+    "consumer_roles": {
+      "repository": "edithatogo/repository-standards",
+      "revision": "b25997a3d728f0c239ca9394573cd34502fc7046",
+      "path": "registry/model-roles.json",
+      "blob": "20440eba27f982d6620eb6414f1c435e4986e111"
+    },
+    "panel_compiler_candidate": {
+      "repository": "edithatogo/repository-standards",
+      "revision": "92cb58b05494e5c6560500d560b7057b515a49b3",
+      "path": "scripts/issue_prompt_panels.py",
+      "blob": "9928b0867cf3b574f79780efdbd2b1f44a06ccef"
+    }
+  },
+  "source_entry_counts": {
+    "producer_catalogue": 21,
+    "producer_drafters": 8,
+    "consumer_profiles": 12,
+    "consumer_seeds": 16,
+    "consumer_local_tiers": 2
+  },
+  "consumer_registry_roles": [
+    "embedding",
+    "reranking",
+    "decision",
+    "nli",
+    "coding",
+    "language",
+    "reasoning",
+    "graph",
+    "world",
+    "vision",
+    "verification",
+    "ci_diagnosis",
+    "privacy_detection",
+    "security_review"
+  ],
+  "producer_decision_trial_ids": [
+    "baselabs/mammoth-1",
+    "baselabs/elephant-1",
+    "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+    "LiquidAI/d1-2B-GGUF",
+    "baselabs/joey-1",
+    "baselabs/bison-1"
+  ],
+  "role_contracts": {
+    "decision": {
+      "control": "P00",
+      "variants": "P01-P07, P09-P12; P08/P13 deferred",
+      "task": "fixed authored D03 text diagnostic",
+      "output": "typed native choice/noul/score",
+      "state": "prepared_logical"
+    },
+    "generative_decision": {
+      "control": "G00 with P00",
+      "variants": "G01/G02 with each native semantic arm",
+      "task": "same fixed D03 items",
+      "output": "discrete label/boolean/ordinal/null; no native-probability claim",
+      "state": "prepared_logical"
+    },
+    "reranking": {
+      "control": "R00",
+      "variants": "R01-R03",
+      "task": "matched separately adjudicated multi-candidate relevance",
+      "output": "native relevance score/order",
+      "state": "prepared_single_pair_only"
+    },
+    "embedding": {
+      "control": "E00 uninstructed query and document",
+      "variants": "E01 task instruction if supported; E02 title versus title/body",
+      "task": "same labelled retrieval corpus",
+      "output": "embedding similarity; recall@k, nDCG",
+      "state": "requires_fixture"
+    },
+    "nli": {
+      "control": "N00 premise-hypothesis native labels",
+      "variants": "N01 atomic claims; N02 evidence span context",
+      "task": "labelled benign claim/evidence pairs",
+      "output": "entailment/contradiction/neutral",
+      "state": "requires_fixture"
+    },
+    "coding": {
+      "control": "C00 bounded benign test-repair specification",
+      "variants": "C01 explicit acceptance tests; C02 independent development examples",
+      "task": "disposable synthetic local test-repair",
+      "output": "independent test results, regression, diff and cost",
+      "state": "requires_fixture"
+    },
+    "language": {
+      "control": "L00 direct documentation revision",
+      "variants": "L01 source-grounded rubric; L02 independent examples",
+      "task": "fixed benign documentation source and reference",
+      "output": "supported claims and reference integrity",
+      "state": "requires_fixture"
+    },
+    "reasoning": {
+      "control": "A00 direct read-only plan assessment",
+      "variants": "A01 structured evidence and constraints",
+      "task": "same labelled benign plan",
+      "output": "plan validity, evidence support, abstention",
+      "state": "requires_fixture"
+    },
+    "graph": {
+      "control": "H00 verified deterministic graph",
+      "variants": "H01 typed node/edge evidence rubric",
+      "task": "labelled source-derived graph",
+      "output": "edge precision/recall and provenance",
+      "state": "requires_fixture"
+    },
+    "world": {
+      "control": "W00 explicit finite state baseline",
+      "variants": "W01 fixed state and allowed transitions",
+      "task": "synthetic finite-state transition prediction",
+      "output": "transition correctness",
+      "state": "requires_fixture"
+    },
+    "vision": {
+      "control": "V00 direct benign image question",
+      "variants": "V01 explicit region/rubric",
+      "task": "fixed pixels and grounded annotations",
+      "output": "grounded answer accuracy",
+      "state": "requires_fixture"
+    },
+    "verification": {
+      "control": "K00 native independent oracle",
+      "variants": "K01 claim/evidence; K02 explicit rubric",
+      "task": "benign read-only verification",
+      "output": "false acceptance and missed findings",
+      "state": "requires_fixture"
+    },
+    "ci_diagnosis": {
+      "control": "I00 structured benign failure rules",
+      "variants": "I01 short log; I02 structured test evidence",
+      "task": "inert ordinary test failures",
+      "output": "diagnostic precision, recall, abstention",
+      "state": "requires_fixture"
+    },
+    "privacy_detection": {
+      "control": "D00 native synthetic entity types",
+      "variants": "D01 explicit type definitions",
+      "task": "inert synthetic text spans",
+      "output": "span precision/recall",
+      "state": "requires_fixture"
+    },
+    "security_review": {
+      "control": "S00 deterministic static policy checks",
+      "variants": "S01 read-only policy-evidence classification rubric",
+      "task": "inert synthetic conformance evidence only",
+      "output": "false findings and missed labelled nonconformance",
+      "state": "requires_fixture"
+    },
+    "document_parsing": {
+      "control": "O00 native parser",
+      "variants": "O01 extraction schema; O02 layout rubric",
+      "task": "same benign pages",
+      "output": "field/table fidelity and reading order",
+      "state": "requires_fixture"
+    },
+    "visual_embedding": {
+      "control": "VE00 native representation",
+      "variants": "VE01 supported task instruction",
+      "task": "same image retrieval corpus",
+      "output": "recall@k, nDCG",
+      "state": "requires_fixture"
+    },
+    "speculative_drafter": {
+      "control": "SD00 exact target-only decoding",
+      "variants": "SD01 exact target+drafter, identical target prompts",
+      "task": "same target decoding condition",
+      "output": "output equivalence, throughput, memory",
+      "state": "requires_runtime_qualification"
+    },
+    "clinical": {
+      "control": "none",
+      "variants": "none",
+      "task": "separate clinical task owner, labels and rights required",
+      "output": "not repository-issue triage",
+      "state": "deferred_separate_scope"
+    },
+    "audio": {
+      "control": "none",
+      "variants": "none",
+      "task": "separate modality task and transcript control",
+      "output": "modality-specific measures",
+      "state": "deferred_separate_scope"
+    }
+  },
+  "entries": [
+    {
+      "source": "producer_catalogue",
+      "entry": "LiquidAI/LFM3-1.7B",
+      "model_id": "LiquidAI/LFM3-1.7B",
+      "revision": "f72dfe953f534820b0cbbbff63b003fd2d43ced5",
+      "comparison_roles": [
+        "generative_decision",
+        "language"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "small_text"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "LiquidAI/d1-2B",
+      "model_id": "LiquidAI/d1-2B",
+      "revision": "8d1a2371d74692795ed438fef5c425f2978c80f0",
+      "comparison_roles": [
+        "decision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "typed_decision"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "LiquidAI/d1-Omni-2B",
+      "model_id": "LiquidAI/d1-Omni-2B",
+      "revision": null,
+      "comparison_roles": [
+        "audio"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "typed_decision_audio"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "LiquidAI/LFM2.5-8B-A1B",
+      "model_id": "LiquidAI/LFM2.5-8B-A1B",
+      "revision": null,
+      "comparison_roles": [
+        "generative_decision",
+        "language"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "small_moe"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "LiquidAI/LFM2.5-24B-A2B",
+      "model_id": "LiquidAI/LFM2.5-24B-A2B",
+      "revision": null,
+      "comparison_roles": [
+        "generative_decision",
+        "language"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "larger_moe"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "Qwen/Qwen3.5-4B",
+      "model_id": "Qwen/Qwen3.5-4B",
+      "revision": null,
+      "comparison_roles": [
+        "generative_decision",
+        "language"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "small_general"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+      "model_id": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+      "revision": null,
+      "comparison_roles": [
+        "generative_decision",
+        "coding"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "small_coding"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "Qwen/Qwen3.8-27B",
+      "model_id": "Qwen/Qwen3.8-27B",
+      "revision": null,
+      "comparison_roles": [
+        "generative_decision",
+        "reasoning"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "reasoning_general"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "Qwen/Qwen3-Coder-Next",
+      "model_id": "Qwen/Qwen3-Coder-Next",
+      "revision": null,
+      "comparison_roles": [
+        "generative_decision",
+        "coding"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "coding_moe"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "google/gemma-4-31B-it",
+      "model_id": "google/gemma-4-31B-it",
+      "revision": null,
+      "comparison_roles": [
+        "generative_decision",
+        "vision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "multimodal_general"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "google/medgemma-1.5-4b-it",
+      "model_id": "google/medgemma-1.5-4b-it",
+      "revision": null,
+      "comparison_roles": [
+        "clinical"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "gated_medical"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "google/medgemma-27b-text-it",
+      "model_id": "google/medgemma-27b-text-it",
+      "revision": null,
+      "comparison_roles": [
+        "clinical"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "gated_medical"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "baselabs/bison-1",
+      "model_id": "baselabs/bison-1",
+      "revision": "bf8350b2c59eb6c36e95d02a2af870aec18724a7",
+      "comparison_roles": [
+        "decision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "typed_decision"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "baselabs/joey-1",
+      "model_id": "baselabs/joey-1",
+      "revision": "87eb48acc94c1ed7ebc7bff6c66ca326ce578bf9",
+      "comparison_roles": [
+        "decision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "typed_decision"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "LiquidAI/d1-2B-GGUF",
+      "model_id": "LiquidAI/d1-2B-GGUF",
+      "revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+      "comparison_roles": [
+        "decision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "typed_decision"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "baselabs/mammoth-1",
+      "model_id": "baselabs/mammoth-1",
+      "revision": "858aab610d4d124315ebf72d2f36c5e7341f758f",
+      "comparison_roles": [
+        "decision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "typed_decision"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "baselabs/elephant-1",
+      "model_id": "baselabs/elephant-1",
+      "revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+      "comparison_roles": [
+        "decision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "typed_decision"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+      "comparison_roles": [
+        "decision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "typed_decision"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "LiquidAI/LFM3-VL-2B",
+      "model_id": "LiquidAI/LFM3-VL-2B",
+      "revision": "f0d0e1df7bbbfad5bee7ea013f07ab1e9045645e",
+      "comparison_roles": [
+        "generative_decision",
+        "vision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "small_vision_language"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "LiquidAI/LFM3-1.7B-GGUF",
+      "model_id": "LiquidAI/LFM3-1.7B-GGUF",
+      "revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "comparison_roles": [
+        "generative_decision",
+        "language"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "small_text"
+    },
+    {
+      "source": "producer_catalogue",
+      "entry": "LiquidAI/LFM3-VL-2B-GGUF",
+      "model_id": "LiquidAI/LFM3-VL-2B-GGUF",
+      "revision": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+      "comparison_roles": [
+        "generative_decision",
+        "vision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_role": "small_vision_language"
+    },
+    {
+      "source": "producer_drafters",
+      "entry": "LiquidAI/LFM3-1.7B-DFlash2",
+      "model_id": "LiquidAI/LFM3-1.7B-DFlash2",
+      "revision": "2e5428869729d8afd7824b06d88c531d06593a92",
+      "comparison_roles": [
+        "speculative_drafter"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "target_id": "LiquidAI/LFM3-1.7B"
+    },
+    {
+      "source": "producer_drafters",
+      "entry": "LiquidAI/LFM3-VL-2B-DFlash2",
+      "model_id": "LiquidAI/LFM3-VL-2B-DFlash2",
+      "revision": "dcde2473c3979cbdc00417ed5d2db6ff97759b40",
+      "comparison_roles": [
+        "speculative_drafter"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "target_id": "LiquidAI/LFM3-VL-2B"
+    },
+    {
+      "source": "producer_drafters",
+      "entry": "LiquidAI/LFM3-1.7B-DSpark",
+      "model_id": "LiquidAI/LFM3-1.7B-DSpark",
+      "revision": "c1e21ea78e304d36c2f110563feba34c10cdb53b",
+      "comparison_roles": [
+        "speculative_drafter"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "target_id": "LiquidAI/LFM3-1.7B"
+    },
+    {
+      "source": "producer_drafters",
+      "entry": "LiquidAI/LFM3-VL-2B-DSpark",
+      "model_id": "LiquidAI/LFM3-VL-2B-DSpark",
+      "revision": "443e8b24c83b3d04af543f42e3a6f8d25de08e51",
+      "comparison_roles": [
+        "speculative_drafter"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "target_id": "LiquidAI/LFM3-VL-2B"
+    },
+    {
+      "source": "producer_drafters",
+      "entry": "LiquidAI/LFM3-1.7B-DFlash2-GGUF",
+      "model_id": "LiquidAI/LFM3-1.7B-DFlash2-GGUF",
+      "revision": "d061c25fbbc1c516a1e0ff077e0195bf860d2277",
+      "comparison_roles": [
+        "speculative_drafter"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "target_id": "LiquidAI/LFM3-1.7B-GGUF"
+    },
+    {
+      "source": "producer_drafters",
+      "entry": "LiquidAI/LFM3-VL-2B-DFlash2-GGUF",
+      "model_id": "LiquidAI/LFM3-VL-2B-DFlash2-GGUF",
+      "revision": "029d22bdaef815fd6ec44e9a6b01521b947a1729",
+      "comparison_roles": [
+        "speculative_drafter"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "target_id": "LiquidAI/LFM3-VL-2B-GGUF"
+    },
+    {
+      "source": "producer_drafters",
+      "entry": "LiquidAI/LFM3-1.7B-DSpark-GGUF",
+      "model_id": "LiquidAI/LFM3-1.7B-DSpark-GGUF",
+      "revision": "b97c93b75ee67b3dc0d59aa81f30026581e99475",
+      "comparison_roles": [
+        "speculative_drafter"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "target_id": "LiquidAI/LFM3-1.7B-GGUF"
+    },
+    {
+      "source": "producer_drafters",
+      "entry": "LiquidAI/LFM3-VL-2B-DSpark-GGUF",
+      "model_id": "LiquidAI/LFM3-VL-2B-DSpark-GGUF",
+      "revision": "72de8b7c68c5d25a7e08ec09ffaf38033d5f8575",
+      "comparison_roles": [
+        "speculative_drafter"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "target_id": "LiquidAI/LFM3-VL-2B-GGUF"
+    },
+    {
+      "source": "consumer_profiles",
+      "entry": "minilm_nli",
+      "model_id": "cross-encoder/nli-MiniLM2-L6-H768",
+      "revision": "c847a3c0e1cad93a5343183ef183f3044e3fc7c2",
+      "comparison_roles": [
+        "nli"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated"
+    },
+    {
+      "source": "consumer_profiles",
+      "entry": "deberta_xsmall_nli",
+      "model_id": "cross-encoder/nli-deberta-v3-xsmall",
+      "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+      "comparison_roles": [
+        "nli"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated"
+    },
+    {
+      "source": "consumer_profiles",
+      "entry": "qwen_embedding_06b",
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "comparison_roles": [
+        "embedding"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated"
+    },
+    {
+      "source": "consumer_profiles",
+      "entry": "qwen_reranker_06b",
+      "model_id": "Qwen/Qwen3-Reranker-0.6B",
+      "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "comparison_roles": [
+        "reranking"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated"
+    },
+    {
+      "source": "consumer_profiles",
+      "entry": "qwen_coder_15b",
+      "model_id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+      "comparison_roles": [
+        "coding"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated"
+    },
+    {
+      "source": "consumer_profiles",
+      "entry": "qwen_coder_7b",
+      "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+      "comparison_roles": [
+        "coding"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated"
+    },
+    {
+      "source": "consumer_profiles",
+      "entry": "granite_42_3b",
+      "model_id": "ibm-granite/granite-4.2-3b",
+      "revision": "4e9c275e232f10211ec88644d106a1f6a1b60e06",
+      "comparison_roles": [
+        "coding"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated"
+    },
+    {
+      "source": "consumer_profiles",
+      "entry": "qwen3_coder_30b",
+      "model_id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+      "comparison_roles": [
+        "coding"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated"
+    },
+    {
+      "source": "consumer_profiles",
+      "entry": "granite_docling_v2_500m",
+      "model_id": "ibm-granite/granite-docling-v2-500m",
+      "revision": "54ee27705cf09546fe711a6641a30fc65db52bf9",
+      "comparison_roles": [
+        "document_parsing"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated"
+    },
+    {
+      "source": "consumer_profiles",
+      "entry": "granite_docling_v2_2b",
+      "model_id": "ibm-granite/granite-docling-v2-2b",
+      "revision": "1a542535d21bf6cc423f9b0fa96e94641b65217a",
+      "comparison_roles": [
+        "document_parsing"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated"
+    },
+    {
+      "source": "consumer_profiles",
+      "entry": "granite_vision_50_4b",
+      "model_id": "ibm-granite/granite-vision-5.0-4b",
+      "revision": "3f336654d2c97e104c69039dbaa86aad50754069",
+      "comparison_roles": [
+        "vision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated"
+    },
+    {
+      "source": "consumer_profiles",
+      "entry": "granite_embedding_748m_vision_r2",
+      "model_id": "ibm-granite/granite-embedding-748m-vision-r2",
+      "revision": "7998c8b63ecc66aa266005eff1bba8b920c1b2d5",
+      "comparison_roles": [
+        "visual_embedding"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated"
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "nli_experimental",
+      "model_id": "cross-encoder/nli-MiniLM2-L6-H768",
+      "revision": "c847a3c0e1cad93a5343183ef183f3044e3fc7c2",
+      "comparison_roles": [
+        "nli"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "nli"
+      ]
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "embedding_qwen",
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": null,
+      "comparison_roles": [
+        "embedding"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "embedding"
+      ]
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "reranker_qwen",
+      "model_id": "Qwen/Qwen3-Reranker-0.6B",
+      "revision": null,
+      "comparison_roles": [
+        "reranking"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "reranking"
+      ]
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "modernbert_nli",
+      "model_id": "tasksource/ModernBERT-base-nli",
+      "revision": null,
+      "comparison_roles": [
+        "nli",
+        "ci_diagnosis"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "nli",
+        "ci_diagnosis"
+      ]
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "coder_qwen",
+      "model_id": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+      "revision": null,
+      "comparison_roles": [
+        "coding"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "coding"
+      ]
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "liquid_decision",
+      "model_id": "LiquidAI/d1-2B",
+      "revision": null,
+      "comparison_roles": [
+        "decision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "decision"
+      ]
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "bison_decision",
+      "model_id": "baselabs/bison-1",
+      "revision": null,
+      "comparison_roles": [
+        "decision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "decision"
+      ]
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "joey_decision",
+      "model_id": "baselabs/joey-1",
+      "revision": null,
+      "comparison_roles": [
+        "decision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "decision"
+      ]
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "mammoth_decision",
+      "model_id": "baselabs/mammoth-1",
+      "revision": "858aab610d4d124315ebf72d2f36c5e7341f758f",
+      "comparison_roles": [
+        "decision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "decision"
+      ]
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "elephant_decision",
+      "model_id": "baselabs/elephant-1",
+      "revision": "2e80345f1e41b2c1eaff8ae2538c0ac657210c44",
+      "comparison_roles": [
+        "decision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "decision"
+      ]
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "nemotron_decision",
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+      "comparison_roles": [
+        "decision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "decision"
+      ]
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "liquid_instruction",
+      "model_id": "LiquidAI/LFM2.5-1.2B-Instruct",
+      "revision": null,
+      "comparison_roles": [
+        "generative_decision",
+        "language",
+        "ci_diagnosis"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "decision",
+        "language",
+        "ci_diagnosis"
+      ]
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "liquid_reasoning",
+      "model_id": "LiquidAI/LFM2.5-1.2B-Thinking-GGUF",
+      "revision": null,
+      "comparison_roles": [
+        "reasoning",
+        "verification"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "reasoning",
+        "verification"
+      ]
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "gliner",
+      "model_id": "urchade/gliner_multi-v2.1",
+      "revision": null,
+      "comparison_roles": [
+        "privacy_detection"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "privacy_detection"
+      ]
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "guard_qwen",
+      "model_id": "Qwen/Qwen3Guard-Stream-0.6B",
+      "revision": null,
+      "comparison_roles": [
+        "security_review"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "security_review"
+      ]
+    },
+    {
+      "source": "consumer_seeds",
+      "entry": "multimodal_qwen",
+      "model_id": "Qwen/Qwen3.5-2B",
+      "revision": null,
+      "comparison_roles": [
+        "language",
+        "coding",
+        "vision",
+        "generative_decision"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "catalogue_roles": [
+        "language",
+        "coding",
+        "vision"
+      ]
+    },
+    {
+      "source": "consumer_local_tiers",
+      "entry": "accurate",
+      "model_id": "unsloth/Qwen3.5-9B-MTP-GGUF",
+      "revision": null,
+      "comparison_roles": [
+        "generative_decision",
+        "coding"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "model_file": "Qwen3.5-9B-Q4_K_M.gguf"
+    },
+    {
+      "source": "consumer_local_tiers",
+      "entry": "fast",
+      "model_id": "unsloth/Qwen3.5-4B-MTP-GGUF",
+      "revision": null,
+      "comparison_roles": [
+        "generative_decision",
+        "coding"
+      ],
+      "execution_enabled": false,
+      "panel_result_status": "not_evaluated",
+      "model_file": "Qwen3.5-4B-Q4_K_M.gguf"
+    }
+  ],
+  "distinct_model_id_count": 50,
+  "execution_boundary": "No execution bundle, runtime admission, inference, deployment, provider acquisition or model promotion. Each selected experiment requires exact checkpoint/runtime/rendering/readout, rights, resource, labelled task and reviewed bounded condition."
+}
