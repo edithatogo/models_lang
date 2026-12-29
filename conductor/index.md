@@ -35,6 +35,8 @@ records its exact source, hosted checks and still-open qualification work.
 [Phase 2](tracks/qualification-system_20261229/index.md#phase-2--consumer-evaluation-intake)
 adds [consumer evaluation intake](../docs/consumer-evaluation-intake.md) for the
 exact Repository Standards D03 report. It preserves the existing evaluator,
-case populations and metrics, and returns a review-only result. Source receiving
-is pending; independent labels, actual paired model observations and utility
+case populations and metrics, and returns a review-only result. Initial source
+is received in [PR #67](https://github.com/edithatogo/models_lang/pull/67); the
+compatible collection-source profile preserves its exact newer revision.
+Independent labels, actual paired model observations and utility
 qualification remain open. No task qualification is created by the intake.

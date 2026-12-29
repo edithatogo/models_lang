@@ -15,6 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 INTAKE = Path("catalog/evaluations/repository-standards-d03-20261229.json")
 ENVELOPE = json.loads((ROOT / INTAKE).read_text(encoding="utf-8"))
 REPORT = json.loads((ROOT / ENVELOPE["report"]["path"]).read_text(encoding="utf-8"))
+PROFILE_PAIRS = (
+    ("repository-standards-d03-native-v1", "3008994c03eb57472baa63f842b61853dad8ae0f"),
+    ("repository-standards-d03-collection-v1", "c2295df0a283dbf154e36bab336cd1f1f6686db5"),
+)
 
 
 def write_intake(tmp_path, report, *, raw=None, envelope=None):
@@ -198,12 +202,46 @@ def test_cli_rejection_is_a_reason_code(tmp_path, capsys):
     ("repository", "other/repository"), ("revision", "0" * 40),
     ("evaluator_path", "scripts/different.py"), ("evaluator_sha256", "0" * 64),
 ])
-def test_source_profile_is_exact(tmp_path, field, value):
+@pytest.mark.parametrize("profile,revision", PROFILE_PAIRS)
+def test_source_profile_is_exact(tmp_path, field, value, profile, revision):
     envelope = deepcopy(ENVELOPE)
+    envelope["profile"] = profile
+    envelope["consumer"]["revision"] = revision
     envelope["consumer"][field] = value
     path = write_intake(tmp_path, REPORT, envelope=envelope)
     with pytest.raises(ContractError, match="intake_consumer"):
         load_intake(tmp_path, path)
+
+
+@pytest.mark.parametrize("profile,revision", PROFILE_PAIRS)
+def test_compatible_profiles_preserve_raw_report_and_review_boundaries(tmp_path, profile, revision):
+    envelope = deepcopy(ENVELOPE)
+    envelope["profile"] = profile
+    envelope["consumer"]["revision"] = revision
+    result = load_intake(tmp_path, write_intake(tmp_path, REPORT, envelope=envelope))
+    assert result["profile"] == profile
+    assert result["consumer"] == envelope["consumer"]
+    assert result["consumer_report"] == REPORT
+    assert result["status"] == "review_only"
+    assert result["execution_authorised"] is False
+    assert result["qualification_admitted"] is False
+    assert result["provenance_verified"] is False
+    schema = json.loads((ROOT / "contracts/consumer-evaluation-intake.schema.json").read_text())
+    jsonschema.Draft202012Validator(schema).validate(envelope)
+
+
+@pytest.mark.parametrize("profile,revision", [
+    (PROFILE_PAIRS[0][0], PROFILE_PAIRS[1][1]),
+    (PROFILE_PAIRS[1][0], PROFILE_PAIRS[0][1]),
+])
+def test_consumer_revision_cannot_cross_profile_pair(tmp_path, profile, revision):
+    envelope = deepcopy(ENVELOPE)
+    envelope["profile"] = profile
+    envelope["consumer"]["revision"] = revision
+    with pytest.raises(ContractError, match="intake_consumer"):
+        load_intake(tmp_path, write_intake(tmp_path, REPORT, envelope=envelope))
+    schema = json.loads((ROOT / "contracts/consumer-evaluation-intake.schema.json").read_text())
+    assert list(jsonschema.Draft202012Validator(schema).iter_errors(envelope))
 
 
 @pytest.mark.parametrize("raw", [
@@ -220,6 +258,15 @@ def test_envelope_json_rejects_duplicate_keys(tmp_path):
     path = write_intake(tmp_path, REPORT)
     path.write_text('{"schema_version":1,"schema_version":1}', encoding="utf-8")
     with pytest.raises(ContractError, match="duplicate_key"):
+        load_intake(tmp_path, path)
+
+
+@pytest.mark.parametrize("profile", [None, {}, ""])
+def test_invalid_profile_keeps_existing_diagnostic(tmp_path, profile):
+    envelope = deepcopy(ENVELOPE)
+    envelope["profile"] = profile
+    path = write_intake(tmp_path, REPORT, envelope=envelope)
+    with pytest.raises(ContractError, match="^intake_profile$"):
         load_intake(tmp_path, path)
 
 

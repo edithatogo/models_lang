@@ -52,7 +52,7 @@ Work-package IDs are local to this track and do not renumber C1–C7 or consumer
 | --- | --- | --- | --- |
 | QS-01 / P0 | C1, C4, C7 | Consolidate current documentation and historical ledger; provide one deterministic command covering all active offline tests, catalogue/contract checks and conflict markers; run it in ordinary PR CI. Preserve existing specialised CI and CodeQL. Keep historical evidence outside automatic dependency updates. | Received in #64 for the common harness and provenance guards; hosted checks passed and quality issues were reconciled |
 | QS-02 / P1 | C1, C4, C5, C7 | Add a versioned qualification registry with exact identities, evidence links, statuses, units, denominators and invalidation; validate offline. Add deterministic constraint selection that returns qualifying exact profiles or an explicit no-match. Preserve v1 historical result compatibility. | Initial registry, selector and generated report received in #64; no task-qualified entry inferred |
-| QS-03 / P0 | C3, C5, C7 | Complete useful consumer decision/reranker comparisons with independent labels and grouped holdout; compare deterministic, classical, native-decision, structured-generative and conditional-rerank routes on matched inputs and budgets. | Phase 2 review-only intake implementation is pending receiving; consumer-owned native scorer, paired observations and independent labels remain prerequisites |
+| QS-03 / P0 | C3, C5, C7 | Complete useful consumer decision/reranker comparisons with independent labels and grouped holdout; compare deterministic, classical, native-decision, structured-generative and conditional-rerank routes on matched inputs and budgets. | Review-only intake received in #67; compatible collector profile implemented. Qwen acquisition repair, paired native observations and independent labels remain open |
 | QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Planned; device access and exact native receipts needed for qualification |
 | QS-05 / P2 | C3, C4, C5, C6 | Make training/retrieval preparation reproducible; pin source/data revisions, seeds and splits; validate all dataset rows; improve retrieval persistence where evidenced. Compare prompt/retrieval/calibration before adaptation and compare exports on a held-out set. | Bounded revision/seed, Intel evaluation/padding, grouped ColBERT validation and sidecar corrections received in #64; scientific and runtime validation remain |
 | QS-06 / P1–P2 | C1, C7 | Version releases and compatibility; preserve large permitted evidence at immutable archive revisions; generate reports from the registry; verify effective repository protection and settle root code licensing. | Package source and generated report received in #64; publication, archive and owner/admin decisions remain open |
@@ -180,7 +180,7 @@ administration merely to complete this implementation.
 
 ## Phase 2 — consumer evaluation intake
 
-**Status: implementation and independent review complete; hosted receiving pending.**
+**Status: source phase implemented; initial intake received in [PR #67](https://github.com/edithatogo/models_lang/pull/67). Actual utility qualification remains open.**
 This is the next bounded QS-03/C3/C5/C7 increment after the received foundation.
 The [consumer intake guide](../../../docs/consumer-evaluation-intake.md) describes
 the source-bound profile, command and unchanged scientific limits.
@@ -310,7 +310,55 @@ The reviewed intake module SHA-256 is
 `ab0d2eb2ffb9702932b063e3a0f6d7848ec3ec17f2237a868be30f0534a0e161`;
 the focused test file SHA-256 is
 `be7edd2b8596ffbb16faa0ac7236abd3bfd65cd89c7f19006cb5df8820a76b7e`.
-Hosted receiving remains to be recorded. QS-03 utility qualification remains open.
+PR #67 was received at `86d374a46fe0aaf4c5e9168d337884451f6da447`.
+Its tested merge `668f11327f32ad03bbfc91e2f921ce1105711c8f`, reviewed candidate
+`293a3ef23b38519e1b2303c2ac7babe47899e3fe` and received commit all have tree
+`531ff91f3ea7ba1b1951e587ed6eb4c8caed6395`. The
+[hosted offline gate](https://github.com/edithatogo/models_lang/actions/runs/52449962351)
+confirmed 510 tests, 734 subtests and seven typed source files; the
+[installed-package check](https://github.com/edithatogo/models_lang/actions/runs/52449962367)
+verified package 0.5.0 and the intake command. All eight applicable checks passed;
+the two actual-native jobs were skipped as designed. All six subsequent push
+workflows also passed, including
+[main's offline validation](https://github.com/edithatogo/models_lang/actions/runs/52450172878).
+QS-03 utility qualification remains open.
+
+### Compatible collector follow-through
+
+During receiving, the consumer merged the Qwen scorer in
+[#750](https://github.com/edithatogo/repository-standards/pull/750) at
+`1220816902d14e24bb2efeb5431b1d2c316af32c`, then the D03 collection boundary in
+[#751](https://github.com/edithatogo/repository-standards/pull/751) at
+`c2295df0a283dbf154e36bab336cd1f1f6686db5`. Independent source inspection found
+all 25 frozen consumer modules and the model-profile bytes unchanged from
+`3008994c…`. The new collector retains the raw D03 report inside `evaluation`
+and adds wrapper/import receipts; these receipts must remain separate and intact.
+
+The small source correction was recorded here before its edits. Source version
+0.5.1 adds `repository-standards-d03-collection-v1`, bound only to `c2295df…` and
+the unchanged evaluator digest. It preserves the original profile/source pairing
+and rejects crossed declarations. The intake continues
+to receive the raw `evaluation` object; it does not execute or replace the
+collector, discard its wrapper provenance, or authenticate a native run.
+The [source comparison receipt](evidence/d03-collector-compatibility-20261229/receipt.json)
+and [deliberate extraction procedure](../../../docs/consumer-evaluation-intake.md#receive-a-collected-replay)
+preserve the original wrapper and report-byte identities. Existing evidence
+and catalogue entries are unchanged.
+
+Local verification of the compatibility increment passed **521 tests and 734
+subtests**, including **93 intake tests**, and strict typing over seven source
+files. The 0.5.1 wheel built and installed in a fresh environment with no runtime
+dependencies; both explicit profile fixtures, all three commands and the typing
+marker passed. Ordinary hosted checks and receiving are recorded on the
+implementation pull request; this record grants no model execution or admission.
+
+The first Qwen manual attempt
+[52448309695](https://github.com/edithatogo/repository-standards/actions/runs/52448309695)
+failed during asset acquisition before native scoring was observed. Incumbent
+[#752](https://github.com/edithatogo/repository-standards/pull/752) owns acquisition
+diagnostics/compatibility. Preserve the failed attempt; a received scorer is
+not a successful native run. Actual Qwen scoring, a distinct producer D03
+execution condition, paired collection and scientific qualification remain open.
 
 ## Implementation ledger
 
