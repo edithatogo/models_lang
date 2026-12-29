@@ -1,0 +1,94 @@
+{
+  "ahead_by": 3,
+  "base": "c2295df0a283dbf154e36bab336cd1f1f6686db5",
+  "base_commit": {
+    "html_url": "https://github.com/edithatogo/repository-standards/commit/c2295df0a283dbf154e36bab336cd1f1f6686db5",
+    "sha": "c2295df0a283dbf154e36bab336cd1f1f6686db5",
+    "url": "https://api.github.com/repos/edithatogo/repository-standards/commits/c2295df0a283dbf154e36bab336cd1f1f6686db5"
+  },
+  "behind_by": 0,
+  "files": [
+    {
+      "additions": 2,
+      "changes": 2,
+      "deletions": 0,
+      "filename": "conductor/tracks/frontier_03_managed_remediation_20261113/local-semantic-maintenance-20261228.md",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 34,
+      "changes": 39,
+      "deletions": 5,
+      "filename": "conductor/tracks/frontier_06_agent_assurance_20261113/d03-native-collection-20261229.md",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 103,
+      "changes": 103,
+      "deletions": 0,
+      "filename": "conductor/tracks/frontier_06_agent_assurance_20261113/qwen-cpu-acquisition-20261229.md",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 14,
+      "changes": 14,
+      "deletions": 0,
+      "filename": "docs/qwen-reranker-cpu-canary.md",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 80,
+      "changes": 84,
+      "deletions": 4,
+      "filename": "docs/systemone-issue-collection.md",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 118,
+      "changes": 150,
+      "deletions": 32,
+      "filename": "scripts/issue_reranker_canary.py",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 248,
+      "changes": 248,
+      "deletions": 0,
+      "filename": "scripts/systemone_issue_execution_bundle.py",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 270,
+      "changes": 270,
+      "deletions": 0,
+      "filename": "tests/test_issue_reranker_canary.py",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 279,
+      "changes": 279,
+      "deletions": 0,
+      "filename": "tests/test_systemone_issue_execution_bundle.py",
+      "previous_filename": null,
+      "status": "added"
+    }
+  ],
+  "head": "f295b29315cc1763f73ed2d7b05212f6ed9cc52d",
+  "merge_base_commit": {
+    "html_url": "https://github.com/edithatogo/repository-standards/commit/c2295df0a283dbf154e36bab336cd1f1f6686db5",
+    "sha": "c2295df0a283dbf154e36bab336cd1f1f6686db5",
+    "url": "https://api.github.com/repos/edithatogo/repository-standards/commits/c2295df0a283dbf154e36bab336cd1f1f6686db5"
+  },
+  "repository_full_name": "edithatogo/repository-standards",
+  "status": "ahead",
+  "too_large": null,
+  "total_commits": 3
+}

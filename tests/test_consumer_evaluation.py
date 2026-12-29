@@ -13,11 +13,13 @@ from models_lang_decisions.contract import ContractError, canonical_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 INTAKE = Path("catalog/evaluations/repository-standards-d03-20261229.json")
+RECEIVED_INTAKE = Path("catalog/evaluations/repository-standards-d03-received-20261229.json")
 ENVELOPE = json.loads((ROOT / INTAKE).read_text(encoding="utf-8"))
 REPORT = json.loads((ROOT / ENVELOPE["report"]["path"]).read_text(encoding="utf-8"))
 PROFILE_PAIRS = (
     ("repository-standards-d03-native-v1", "3008994c03eb57472baa63f842b61853dad8ae0f"),
     ("repository-standards-d03-collection-v1", "c2295df0a283dbf154e36bab336cd1f1f6686db5"),
+    ("repository-standards-d03-bundle-v1", "f295b29315cc1763f73ed2d7b05212f6ed9cc52d"),
 )
 
 
@@ -163,6 +165,41 @@ def test_committed_preflight_preserves_missing_data_and_does_not_admit():
     assert REPORT["arms"]["decision_only"]["question_brier"]["category"]["brier"] is None
 
 
+def test_received_replay_preserves_original_wrapper_imports_and_unscaled_metrics():
+    envelope = json.loads((ROOT / RECEIVED_INTAKE).read_text(encoding="utf-8"))
+    directory = (ROOT / envelope["report"]["path"]).parent
+    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    for name, binding in manifest["files"].items():
+        raw = (directory / name).read_bytes()
+        assert len(raw) == binding["bytes"]
+        assert hashlib.sha256(raw).hexdigest() == binding["sha256"]
+    wrapper_raw = (directory / "paired-evaluation.json").read_bytes()
+    assert hashlib.sha256(wrapper_raw).hexdigest() == (
+        "7bb7d392d815d957ab6958e2055afde761bfc73f17179f8de53411a7233688fc"
+    )
+    wrapper = json.loads(wrapper_raw)
+    result = load_intake(ROOT, RECEIVED_INTAKE)
+    assert result["consumer_report"] == wrapper["evaluation"]
+    assert wrapper["imports"]["decision"]["present_records"] == 10
+    assert wrapper["imports"]["decision"]["verified_artifacts"] == 11
+    assert result["summary"]["decision_status_counts"] == {
+        "valid": 10, "missing": 0, "invalid": 0, "unavailable": 0, "refused": 0,
+    }
+    assert result["summary"]["eligible_reranker_cases"] == 0
+    assert result["consumer_report"]["arms"]["decision_only"]["question_brier"]["category"] == {
+        "eligible": 10, "observed": 10, "brier": 0.1300668757412843,
+    }
+    assert result["status"] == "review_only"
+    assert result["qualification_admitted"] is False
+    assert result["execution_authorised"] is False
+    assert result["provenance_verified"] is False
+    assert {key: value for key, value in result.items() if key != "consumer_report"} == (
+        json.loads((directory / "intake-receipt.json").read_text(encoding="utf-8"))
+    )
+    schema = json.loads((ROOT / "contracts/consumer-evaluation-intake.schema.json").read_text())
+    jsonschema.Draft202012Validator(schema).validate(envelope)
+
+
 def test_published_schema_agrees_on_received_envelope_and_invalid_claims(tmp_path):
     schema = json.loads((ROOT / "contracts/consumer-evaluation-intake.schema.json").read_text())
     jsonschema.Draft202012Validator.check_schema(schema)
@@ -231,8 +268,9 @@ def test_compatible_profiles_preserve_raw_report_and_review_boundaries(tmp_path,
 
 
 @pytest.mark.parametrize("profile,revision", [
-    (PROFILE_PAIRS[0][0], PROFILE_PAIRS[1][1]),
-    (PROFILE_PAIRS[1][0], PROFILE_PAIRS[0][1]),
+    (profile, other_revision)
+    for profile, revision in PROFILE_PAIRS
+    for _, other_revision in PROFILE_PAIRS if other_revision != revision
 ])
 def test_consumer_revision_cannot_cross_profile_pair(tmp_path, profile, revision):
     envelope = deepcopy(ENVELOPE)

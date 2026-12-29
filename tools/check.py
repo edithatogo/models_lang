@@ -109,6 +109,12 @@ def main() -> int:
          "--output", "docs/qualification-status.md", "--check"],
         ["-m", "models_lang_decisions.consumer_evaluation", "--root", ".",
          "--intake", "catalog/evaluations/repository-standards-d03-20261229.json", "--summary"],
+        ["-m", "models_lang_decisions.consumer_evaluation", "--root", ".",
+         "--intake", "catalog/evaluations/repository-standards-d03-received-20261229.json", "--summary"],
+        ["-m", "models_lang_decisions.dataset", "validate", "--root", ".",
+         "--manifest", "catalog/datasets/d03-development-20261229/manifest.json"],
+        ["-m", "models_lang_decisions.dataset", "validate", "--root", ".",
+         "--manifest", "catalog/datasets/d03-multicandidate-development-20261229/manifest.json"],
         ["-m", "pytest", "-q", "tests", "training/tests"],
         ["-m", "mypy", "--strict", "src/models_lang_decisions"],
     ]

@@ -1,0 +1,57 @@
+{
+  "consumer_revision": "f295b29315cc1763f73ed2d7b05212f6ed9cc52d",
+  "member": "evaluation",
+  "metric_scale_brier": [
+    0,
+    2
+  ],
+  "operation": "JSON member projection; original numerical values retained without rescaling",
+  "original_archive": {
+    "bytes": 57918,
+    "file": "d03-replay-52468582497.zip",
+    "id": 18123520109,
+    "repository": "edithatogo/models_lang",
+    "run": 52468582497,
+    "sha256": "514227eaa4c7178621b77c725660286c1aaeb7c11f8446f295dbf4e4977e7269"
+  },
+  "original_wrapper_and_import_receipts_preserved": true,
+  "output_path": "evaluation.json",
+  "output_sha256": "8a06d16c3113d8ba6b8402f132e61437d6af6eb8bea097fa405e3ae7e67a0452",
+  "profile": "repository-standards-d03-bundle-v1",
+  "source_binding_files_verified": {
+    "scripts/decision_systemone.py": "4637a7cffda2a7c263227dbc0250eeab8969e172f11b1946fac488c89c02b5ed",
+    "scripts/issue_reranker_assets.py": "01cb4dc36d16a9614dfd2f01af0910ca41d2e328665b187d79aed91511470f4e",
+    "scripts/issue_triage.py": "338d59f69ac131b52adb799b927ad887678640cfb19943268192eb7657fddb6a",
+    "scripts/issue_triage_native.py": "a8a48d555785f08044ff514f7d6a70c880da6563e752ec63d9dd4ea5ab14d779",
+    "scripts/issue_triage_rerank.py": "0feec0986ae25f9bee990a1731e706f9f4cb5bf5726297bcf0decc9cea7f078d",
+    "scripts/paired_maintenance_evaluation.py": "21cde2c8aa824392c94be15a93cc3e28cdb7e330ba66431ec59efbb7b67f298a",
+    "scripts/systemone_issue_benchmark.py": "69bde1ab1f31c53dbc3137f5925a890da5887dbfff7b8158a6268b03720ec13a",
+    "scripts/systemone_issue_collection.py": "30a8f82f2a99d128c149480016dfb61a267f9867b28207672363a0acf81d6588",
+    "tooling/decision-native-assets.sha256": "641281714e32a8f8dfe3e74079ab7b0126167256faf7ef1092cb990cd0484ad0"
+  },
+  "source_path": "paired-evaluation.json",
+  "source_sha256": "7bb7d392d815d957ab6958e2055afde761bfc73f17179f8de53411a7233688fc",
+  "summary": {
+    "cases": 14,
+    "decision_status_counts": {
+      "invalid": 0,
+      "missing": 0,
+      "refused": 0,
+      "unavailable": 0,
+      "valid": 10
+    },
+    "deterministic_controls": 4,
+    "eligible_reranker_cases": 0,
+    "rank_diagnostics": {},
+    "reranker_status_counts": {
+      "blocked": 0,
+      "invalid": 0,
+      "missing": 0,
+      "refused": 0,
+      "unavailable": 0,
+      "valid": 0
+    },
+    "residual_cases": 10,
+    "valid_saved_decisions": 10
+  }
+}
