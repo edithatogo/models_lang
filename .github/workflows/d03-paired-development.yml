@@ -1,0 +1,123 @@
+name: D03 paired development
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute_development:
+        description: Run frozen synthetic Liquid panels and matched Qwen shadow scoring
+        type: boolean
+        required: true
+        default: false
+  pull_request:
+    paths:
+      - '.github/workflows/d03-paired-development.yml'
+      - 'training/decision_models/d03_wave.py'
+      - 'training/decision_models/liquid_*.py'
+      - 'training/tests/test_d03_wave.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/d03-paired-development.yml'
+      - 'training/decision_models/d03_wave.py'
+      - 'training/decision_models/liquid_*.py'
+      - 'training/tests/test_d03_wave.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: d03-paired-development-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONPATH: src
+  WAVE_CONSUMER: '1'
+
+jobs:
+  inventory:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: producer
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/repository-standards
+          ref: 6df7e32428b66b90773524cce719e18b259fc566
+          path: consumer
+          persist-credentials: false
+      - name: Verify frozen inventories without inference
+        working-directory: producer
+        run: |
+          python3 -B -m training.decision_models.d03_wave plan
+          python3 -B -m unittest training.tests.test_d03_wave -v
+
+  native:
+    needs: inventory
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.execute_development == true &&
+      github.repository == 'edithatogo/models_lang' && github.repository_id == '1255096671' &&
+      github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [base, rubric, pairs]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 37
+    env:
+      DECISION_RUNNER_LABEL: ubuntu-24.04
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: producer
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/repository-standards
+          ref: 6df7e32428b66b90773524cce719e18b259fc566
+          path: consumer
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.16'
+      - name: Run bounded native decisions
+        working-directory: producer
+        run: python -B -m training.decision_models.d03_wave "$PART"
+      - name: Collect matched shadow rankings only after successful pilot decisions
+        if: matrix.part == 'pairs'
+        working-directory: producer
+        run: |
+          set -euo pipefail
+          python -B - <<'PY' > "$RUNNER_TEMP/wave.lock"
+          from training.decision_models import d03_wave as wave
+          wave.checked_sources()
+          wave.verify_plan('rank', wave.plans()['rank'])
+          import issue_reranker_canary as canary
+          print(canary.requirements(canary.load_inputs()[1]['runtime_lock']), end='')
+          PY
+          python -m venv --copies "$RUNNER_TEMP/wave-runtime"
+          runtime="$RUNNER_TEMP/wave-runtime/bin/python"
+          timeout --signal=TERM --kill-after=5 240 "$runtime" -m pip --isolated install \
+            --disable-pip-version-check --no-cache-dir --no-index --no-deps \
+            --only-binary=:all: --require-hashes --retries 0 --timeout 30 \
+            --report "$RUNNER_TEMP/install.json" -r "$RUNNER_TEMP/wave.lock"
+          "$runtime" -m pip check
+          "$runtime" -B -m training.decision_models.d03_wave rank
+      - name: Preserve partial and successful evidence without assets
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: d03-wave-${{ matrix.part }}-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/d03-wave-*-${{ github.run_id }}/*.json
+            ${{ runner.temp }}/d03-wave-*-${{ github.run_id }}/worker.log
+            ${{ runner.temp }}/d03-wave-*-${{ github.run_id }}/server.log
