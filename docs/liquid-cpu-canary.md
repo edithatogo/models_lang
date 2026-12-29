@@ -123,6 +123,16 @@ shared pages may be double-counted and between-sample peaks may be missed.
 Controller limits, peak, events, process containment and network isolation are
 read back. Unknown controls cannot admit inference.
 
+Liquid's RSS sampler excludes only a non-root descendant whose process status
+explicitly reports `Z (zombie)` or `X (dead)`, has no `VmRSS` field, and has a
+readable singleton task with no children. Such an exited process has released
+its address space. The worker itself must remain
+live; missing, unreadable, contradictory or unknown process records remain
+failures. This handles ordinary child shutdown without changing Nemotron's
+sampler. Every verified cgroup peak is retained before RSS sampling, and fixed
+observation-stage labels identify a later sampling failure. Successful worker
+exit, final terminal-memory proof and owned-service cleanup remain mandatory.
+
 The worker cleans up its owned server group even when the leader has exited.
 The parent stops only its verified owned service and checks that its group is
 empty or gone. Timeout, cancellation or unknown cleanup cannot become a passing
