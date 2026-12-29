@@ -519,3 +519,25 @@ Vocabulary/other array limits, exact metadata/template validation, model and
 runtime pins, frozen workload, controller and native budgets are unchanged.
 The next distinct manual run follows independent review and source receiving;
 it retains its own result and does not replace either failed preparation run.
+
+### 29 December — complete metadata admission and runtime argument correction
+
+The merge-table reader [#58](https://github.com/edithatogo/models_lang/pull/58)
+was received at `b353f2e5dd4a550b6fa5641f49e242a0804da3ec`, matching reviewed
+tree `63e5a4c299607944db4748c0fd48e2a63f37512e`, with 84 hosted tests passing.
+[Manual run 52430215977](https://github.com/edithatogo/models_lang/actions/runs/52430215977)
+then admitted all metadata and the exact named template, consuming the actual
+293,320-entry merge table within the unchanged byte bound. The verified runtime
+rejected the unsupported `--no-mmap` argument during server startup. Zero of
+eight requests/100 answers were attempted; cleanup was confirmed and no OOM
+occurred. [All ten original artifact files](evidence/liquid-cpu-52430215977/README.md)
+are preserved with independently verified ZIP and manifest identities.
+
+The exact pinned parser and loader support `--load-mode none` for the intended
+ordinary allocated loading. The shared worker/admission argument tuple adopts
+that spelling and its derived digest; regression coverage rejects historical
+argv and auto/mmap substitutions even with a recomputed digest. All model,
+runtime, condition, workload, time/memory/token, isolation and spending bounds
+remain unchanged. A distinct manual run follows independent review and source
+receiving. Metadata admission is observed; model loading, tokenization, runtime
+fit, native answers, task quality and consumer promotion remain open.
