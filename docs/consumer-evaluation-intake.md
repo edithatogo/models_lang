@@ -1,19 +1,30 @@
 # Consumer evaluation intake: D03
 
-Package source version 0.5.0 adds an offline intake interface alongside the
+Package source version 0.5.0 introduced an offline intake interface alongside the
 registry introduced in 0.4.0. It checks a declared consumer source, local report
 bytes and frozen cohort structure, and returns `review_only`. It preserves the
 existing consumer report and metrics without running its evaluator or a model.
+Version 0.5.1 also accepts the explicitly reviewed collection-source profile.
 The version change does not publish a package, upgrade consumers or admit a task
 qualification. This work belongs to [QS-03, phase 2](../conductor/tracks/qualification-system_20261229/index.md#phase-2--consumer-evaluation-intake).
 
-## Frozen first profile
+## Supported frozen profiles
+
+| Profile | Required consumer source revision |
+| --- | --- |
+| `repository-standards-d03-native-v1` | `3008994c03eb57472baa63f842b61853dad8ae0f` |
+| `repository-standards-d03-collection-v1` | `c2295df0a283dbf154e36bab336cd1f1f6686db5` |
+
+Each profile accepts only its paired revision. The
+[compatible-source receipt](../conductor/tracks/qualification-system_20261229/evidence/d03-collector-compatibility-20261229/receipt.json)
+records that the 25 frozen consumer Python modules, model-profile file and
+licence are byte-identical at these sources. The second source adds the
+[received collection interface](https://github.com/edithatogo/repository-standards/blob/c2295df0a283dbf154e36bab336cd1f1f6686db5/docs/systemone-issue-collection.md).
+Both profiles preserve the same evaluator, raw report and scientific limits.
 
 | Binding | Value |
 | --- | --- |
-| Profile | `repository-standards-d03-native-v1` |
 | Consumer | `edithatogo/repository-standards` |
-| Source revision | `3008994c03eb57472baa63f842b61853dad8ae0f` |
 | Evaluator | `scripts/systemone_issue_benchmark.py` |
 | Fixture | `ab233f9d9ca6819c9509e9d4c2e66b1cb62059caef0b2d2a2501d1e160363456` |
 | Full cohort | 14 authored cases: seven development, seven diagnostic |
@@ -63,9 +74,65 @@ follows the [intake schema](../contracts/consumer-evaluation-intake.schema.json)
 | `consumer.evaluator_path`, `consumer.evaluator_sha256` | Reviewed evaluator path and file identity |
 | `report.path`, `report.sha256` | Local report location and expected original byte identity |
 
-A different evaluator or fixture requires a separately reviewed profile. Merely
+A different source, evaluator or fixture requires a separately reviewed profile. Merely
 updating a declaration to match changed bytes does not validate their provenance
 or scientific claims.
+
+## Receive a collected replay
+
+The received D03 collection CLI exports exact requests, imports saved files and
+replays them through the existing evaluator. Its output is a wrapper containing
+`evaluation` and separate collection/import receipts. Keep that original wrapper,
+indexes, saved responses and execution receipts intact. The intake consumes only
+the raw `evaluation` object; it does not validate or replace the collection
+importer's file checks.
+
+For a replay from the exact supported `c2295df…` source, deliberately export its
+evaluation and use the collection profile. For example, in a directory containing
+the original `collection-replay.json`, the following creates new files without
+overwriting an earlier export:
+
+```python
+import hashlib
+import json
+from pathlib import Path
+from models_lang_decisions.contract import as_object, decode_object
+
+wrapper = Path("collection-replay.json")
+original = wrapper.read_bytes()
+evaluation = as_object(decode_object(original, 16 * 1024 * 1024)["evaluation"])
+raw = (json.dumps(evaluation, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
+report = Path("d03-evaluation.json")
+with report.open("xb") as stream:
+    stream.write(raw)
+
+envelope = {
+    "schema_version": 1,
+    "profile": "repository-standards-d03-collection-v1",
+    "consumer": {
+        "repository": "edithatogo/repository-standards",
+        "revision": "c2295df0a283dbf154e36bab336cd1f1f6686db5",
+        "evaluator_path": "scripts/systemone_issue_benchmark.py",
+        "evaluator_sha256": "69bde1ab1f31c53dbc3137f5925a890da5887dbfff7b8158a6268b03720ec13a",
+    },
+    "report": {"path": report.name, "sha256": hashlib.sha256(raw).hexdigest()},
+}
+extraction = {
+    "original_wrapper": wrapper.name,
+    "original_wrapper_sha256": hashlib.sha256(original).hexdigest(),
+    "exported_report": envelope["report"],
+    "provenance_verified": False,
+}
+for name, value in (("d03-intake.json", envelope), ("d03-extraction.json", extraction)):
+    with Path(name).open("x", encoding="utf-8") as stream:
+        json.dump(value, stream, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n")
+```
+
+Then run `consumer-evaluation-intake --root . --intake d03-intake.json --summary`.
+The extraction record binds the original wrapper and exported report for review;
+the intake does not authenticate it. A report from any other source must not be
+relabeled as either accepted revision.
 
 ## Meaning of a successful intake
 
@@ -126,11 +193,15 @@ performance score.
 
 ## Remaining utility qualification
 
-The incumbent Qwen scorer in [consumer PR #750](https://github.com/edithatogo/repository-standards/pull/750)
-is an external dependency. At initial phase reconciliation its candidate was
-unreceived and the inspected workflow skipped native execution. Its separate
-authored three-candidate canary cannot itself establish ranking benefit. Recheck
-its exact source and receiving state before admitting later evidence.
+The Qwen scorer in [consumer PR #750](https://github.com/edithatogo/repository-standards/pull/750)
+and collection interface in [#751](https://github.com/edithatogo/repository-standards/pull/751)
+are received. The first manual Qwen attempt,
+[52448309695](https://github.com/edithatogo/repository-standards/actions/runs/52448309695),
+failed at asset acquisition before native scoring was observed. The incumbent's
+[#752](https://github.com/edithatogo/repository-standards/pull/752) addresses acquisition
+diagnostics/compatibility. Its separate authored three-candidate canary cannot
+itself establish ranking benefit. Recheck exact source and receiving state
+before admitting later evidence; retain the original failed attempt.
 
 A future task qualification requires:
 

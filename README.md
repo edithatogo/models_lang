@@ -48,7 +48,8 @@ The three requested decision trials use the [free public runner policy](docs/fre
 The active [qualification-system track](conductor/tracks/qualification-system_20261229/index.md)
 now advances a bounded D03 consumer-intake phase after the received offline
 verification, evidence-registry and reproducibility foundation. The intake
-source is pending review and receiving. Consumer decision/reranker utility,
+source is received in [PR #67](https://github.com/edithatogo/models_lang/pull/67),
+with an explicit compatibility profile for the received D03 collector. Consumer decision/reranker utility,
 independent labels, actual-device tests and measured optimisation remain
 separately evidenced acceptance items.
 

@@ -1,4 +1,4 @@
-"""Read-only intake of the pinned Repository Standards D03 replay report.
+"""Read-only intake of pinned Repository Standards D03 replay reports.
 
 This checks the received report's structure and accounting, not its labels,
 model execution or performance. The original consumer report remains intact.
@@ -25,6 +25,13 @@ CONSUMER = {
     "revision": "3008994c03eb57472baa63f842b61853dad8ae0f",
     "evaluator_path": "scripts/systemone_issue_benchmark.py",
     "evaluator_sha256": "69bde1ab1f31c53dbc3137f5925a890da5887dbfff7b8158a6268b03720ec13a",
+}
+CONSUMER_PROFILES = {
+    PROFILE: CONSUMER,
+    "repository-standards-d03-collection-v1": {
+        **CONSUMER,
+        "revision": "c2295df0a283dbf154e36bab336cd1f1f6686db5",
+    },
 }
 FIXTURE_SHA256 = "ab233f9d9ca6819c9509e9d4c2e66b1cb62059caef0b2d2a2501d1e160363456"
 SPLITS = {
@@ -467,9 +474,12 @@ def load_intake(root: Path, path: Path) -> dict[str, object]:
     envelope = _object(decode_object(_read(intake_path, MAX_INTAKE_BYTES), MAX_INTAKE_BYTES),
                        {"schema_version", "profile", "consumer", "report"})
     _count(envelope["schema_version"], 1)
-    require(envelope["profile"] == PROFILE, "intake_profile")
-    consumer = _object(envelope["consumer"], set(CONSUMER))
-    require(consumer == CONSUMER, "intake_consumer")
+    profile_value = envelope["profile"]
+    require(isinstance(profile_value, str) and profile_value in CONSUMER_PROFILES, "intake_profile")
+    profile = cast(str, profile_value)
+    expected_consumer = CONSUMER_PROFILES[profile]
+    consumer = _object(envelope["consumer"], set(expected_consumer))
+    require(consumer == expected_consumer, "intake_consumer")
     reference = _object(envelope["report"], {"path", "sha256"})
     path_text = _text(reference["path"])
     require("\x00" not in path_text, "intake_report_path")
@@ -484,7 +494,7 @@ def load_intake(root: Path, path: Path) -> dict[str, object]:
     report = decode_object(raw, MAX_REPORT_BYTES)
     summary = _validate_report(report)
     return {
-        "schema_version": 1, "profile": PROFILE, "status": "review_only",
+        "schema_version": 1, "profile": profile, "status": "review_only",
         "consumer": dict(consumer), "report_sha256": digest, "consumer_report": report,
         "summary": summary, "prerequisites": list(PREREQUISITES),
         "execution_authorised": False, "qualification_admitted": False, "provenance_verified": False,
