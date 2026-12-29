@@ -1,0 +1,268 @@
+{
+  "active_markdown_documents": 13,
+  "base_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+  "broken_relative_targets": [],
+  "candidate_offline_gate": {
+    "actual_saved_task_scoring": false,
+    "existing_skips": 7,
+    "exit_code": 0,
+    "log": "evidence/current-native-source-20261229/complete-offline.log",
+    "native_execution": false,
+    "strict_typed_modules": 8,
+    "subtests_passed": 1406,
+    "tests_passed": 887,
+    "warnings": 2
+  },
+  "gate_log_sha256": "e1a199e86d0b5369cec4e5625c36e5ee3fedcb5557aaad6e5a480d57ba3ecdfd",
+  "gate_rerun_by_this_reviewer": false,
+  "held_source_profiles": [
+    {
+      "condition_enabled": false,
+      "profile": "paired_decoder_local_load",
+      "received_activation": null,
+      "source_enabled": false
+    },
+    {
+      "condition_enabled": false,
+      "profile": "paired_decoder_vision_load_condition",
+      "received_activation": null,
+      "source_enabled": false
+    }
+  ],
+  "historical_failed_native_wave_preserved": true,
+  "historical_status_snapshot_byte_identical": true,
+  "historical_status_snapshot_sha256": "d1ef9174e437a23b9ded7b17561f51a53ef68139900e3c56f5ce441e8c11049c",
+  "matrix_relative_evidence_references_checked": 33,
+  "native_execution": false,
+  "original_C_markdown_acceptance_section_unchanged": true,
+  "original_QS_markdown_criteria_unchanged": 6,
+  "relative_markdown_targets_checked": 182,
+  "resolved_findings": [
+    "R1 frozen sampled text 128/256 denominator restored",
+    "R2 active standards_check downstream post-merge state reconciled",
+    "R3 candidate offline success separated from pending hosted receiving"
+  ],
+  "reviewed_files": [
+    {
+      "bytes": 4621,
+      "git_blob": "69e4d1c2127e40ff2e94c24e760fd55a9f72e2fb",
+      "path": "CHANGELOG.md",
+      "sha256": "4acd301e3a69f8e5f531b52183e62c74da7f4156c7663cd22c8c016d05296692"
+    },
+    {
+      "bytes": 60926,
+      "git_blob": "b29484cfc34594cf3e7752877e51961bb48fb480",
+      "path": "conductor/tracks/local-model-qualification_20261108/index.md",
+      "sha256": "6a2038cd14cd5d14ba07c51c622d0f61be1ef098025db30fc2e50861f4b457ae"
+    },
+    {
+      "bytes": 46576,
+      "git_blob": "111f8da3409e860f3fbd73ce972144b091f1df93",
+      "path": "conductor/tracks/qualification-system_20261229/index.md",
+      "sha256": "cf705fe2f2344faa945814b55986fb4a3ade947edb3b17ca1aaf1408386aff64"
+    },
+    {
+      "bytes": 11851,
+      "git_blob": "d8a16c378f58a44f70593dcff8e4f06206df6e5a",
+      "path": "conductor/tracks/qualification-system_20261229/native-development-receiving-20261229.md",
+      "sha256": "6ee07362e5d63932d19125a3e65b6338fc90a23fabeadd13ccc6a3c1e269e4ce"
+    },
+    {
+      "bytes": 10966,
+      "git_blob": "e66dbe5ef21644951e31884a9567d85e2c1cbbab",
+      "path": "conductor/tracks/qualification-system_20261229/qs03-prompt-panel-comparison-20261229.md",
+      "sha256": "189b077aed4220362875d071ed194e7f9ff3218cc7d919955d621af1e058c22e"
+    },
+    {
+      "bytes": 70208,
+      "git_blob": "38d1d0de0ec2750ec88de4366f8c6f371ffc7c78",
+      "path": "conductor/tracks/qualification-system_20261229/qs04-devices-runtimes.md",
+      "sha256": "d2d3977945c82b2ba5b4a0133dbabbc7fda93cab233ac01d5ca0e2b7e6585961"
+    },
+    {
+      "bytes": 16279,
+      "git_blob": "c187754d82ac42c699ff04bac6effc204c0a8940",
+      "path": "conductor/tracks/qualification-system_20261229/qs06-release-archive-20261229.md",
+      "sha256": "52304584ea62da472abb96c66c77bc55191b6d9af84b7976dbb97bc00a0addf8"
+    },
+    {
+      "bytes": 18201,
+      "git_blob": "d2776375975bd3c6c85625e7252e878955d51b9b",
+      "path": "conductor/tracks/qualification-system_20261229/qualification-receiving-20261229.md",
+      "sha256": "ffd941ab4a70b01d36ea13def9164fbf559a80e68b4e62bdc3a38b685747f555"
+    },
+    {
+      "bytes": 20901,
+      "git_blob": "f1859c4fc97f63305712c5cff9144e5b391d2c13",
+      "path": "docs/consumer-evaluation-intake.md",
+      "sha256": "75f13297d4ef93f072d9df20c4c45fe1dc4edf57b36e3991c827ee7c606e9f12"
+    },
+    {
+      "bytes": 8609,
+      "git_blob": "57536036b338f5dedd6316e655cbffe3c3e16108",
+      "path": "docs/d03-wave-replay.md",
+      "sha256": "49e5d445d27adf1b93164ca3c9109a5c0dedf45fee8c4190ced386e790b7c68a"
+    },
+    {
+      "bytes": 16893,
+      "git_blob": "225abb171f0e22c17f9f2de34fd9eada9d2c48b2",
+      "path": "docs/device-evidence-return.md",
+      "sha256": "26c4fed1fcb42443198481d216e8e73c9defe67efbcd3e31d0372dc387ccf289"
+    },
+    {
+      "bytes": 12651,
+      "git_blob": "94ec5f1c7fcb872f483c185e4333eaf0d66a9b33",
+      "path": "docs/paired-decoder-local-load.md",
+      "sha256": "81d16e6a9b9df717277bd4eb00c6d665f0f654a7c36016f4027ac523ef2502db"
+    },
+    {
+      "bytes": 2484,
+      "git_blob": "b2be92c3117c43a20a575af0f0fe228dd04b7c39",
+      "path": "docs/qualification-status.md",
+      "sha256": "fc0a53074a546015eb3dcad0002b4b33a47c18c973b70edfc4120fc259c163ac"
+    },
+    {
+      "bytes": 83058,
+      "git_blob": "b3bd45de85aa29b00fa1dee11faca543152150f7",
+      "path": "conductor/tracks/qualification-system_20261229/programme-status-20261229.json",
+      "sha256": "97f014e8fd62f0d0c120cfc8f4540d2a28431da682a7c898cf27f13eee9f2939"
+    }
+  ],
+  "reviewer": "/root/consumer_d03",
+  "saved_response_scoring": false,
+  "schema_version": 1,
+  "scope": "Independent documentation, Conductor and source/evidence integration review; no source edits or native/saved-response scoring.",
+  "seven_downstream_authority_flags_remain_false": true,
+  "tracks": [
+    {
+      "status": "source-complete",
+      "track": "QS-01",
+      "unchanged": {
+        "criterion": true,
+        "crosswalk": true,
+        "owner": true,
+        "source": true
+      }
+    },
+    {
+      "status": "source-complete",
+      "track": "QS-02",
+      "unchanged": {
+        "criterion": true,
+        "crosswalk": true,
+        "owner": true,
+        "source": true
+      }
+    },
+    {
+      "status": "blocked",
+      "track": "QS-03",
+      "unchanged": {
+        "criterion": true,
+        "crosswalk": true,
+        "owner": true,
+        "source": true
+      }
+    },
+    {
+      "status": "blocked",
+      "track": "QS-04",
+      "unchanged": {
+        "criterion": true,
+        "crosswalk": true,
+        "owner": true,
+        "source": true
+      }
+    },
+    {
+      "status": "blocked",
+      "track": "QS-05",
+      "unchanged": {
+        "criterion": true,
+        "crosswalk": true,
+        "owner": true,
+        "source": true
+      }
+    },
+    {
+      "status": "blocked",
+      "track": "QS-06",
+      "unchanged": {
+        "criterion": true,
+        "crosswalk": true,
+        "owner": true,
+        "source": true
+      }
+    },
+    {
+      "status": "source-complete",
+      "track": "C1",
+      "unchanged": {
+        "criterion": true,
+        "crosswalk": true,
+        "owner": true,
+        "source": true
+      }
+    },
+    {
+      "status": "blocked",
+      "track": "C2",
+      "unchanged": {
+        "criterion": true,
+        "crosswalk": true,
+        "owner": true,
+        "source": true
+      }
+    },
+    {
+      "status": "blocked",
+      "track": "C3",
+      "unchanged": {
+        "criterion": true,
+        "crosswalk": true,
+        "owner": true,
+        "source": true
+      }
+    },
+    {
+      "status": "blocked",
+      "track": "C4",
+      "unchanged": {
+        "criterion": true,
+        "crosswalk": true,
+        "owner": true,
+        "source": true
+      }
+    },
+    {
+      "status": "blocked",
+      "track": "C5",
+      "unchanged": {
+        "criterion": true,
+        "crosswalk": true,
+        "owner": true,
+        "source": true
+      }
+    },
+    {
+      "status": "blocked",
+      "track": "C6",
+      "unchanged": {
+        "criterion": true,
+        "crosswalk": true,
+        "owner": true,
+        "source": true
+      }
+    },
+    {
+      "status": "blocked",
+      "track": "C7",
+      "unchanged": {
+        "criterion": true,
+        "crosswalk": true,
+        "owner": true,
+        "source": true
+      }
+    }
+  ]
+}

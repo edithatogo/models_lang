@@ -1397,6 +1397,598 @@
         "All attempted cleanup/rest and zero exits are recorded; assets were removed. Resources are sampled, not true peaks. Energy and temperature are unmeasured.",
         "Earlier records, original outcomes and invalidations remain unchanged. No task/service, vision or personal-device qualification is established."
       ]
+    },
+    {
+      "schema_version": 2,
+      "source_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "qualification_scope": "functional",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "record_id": "lfm3-vl-standard-load-cpu-52557389537",
+      "candidate_id": "LiquidAI/LFM3-VL-2B-GGUF",
+      "checkpoint_revision": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+      "task_id": "lfm3-vision-load-only-public-cpu-held-20261229",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-xeon6975pc-cpu4-run52557389537",
+      "runtime_id": "llama.cpp-b13358:08c00f2becc85024ef5cb4d705e402bf9a65b0a0:QAD-Q4_0:standard:load-only:cpu4",
+      "rights_scope": "personal_noncommercial_synthetic_load_readiness",
+      "status": "passed",
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "e1c00941e154c2f02d9a2af3df813d243b2aeba3b9525c98326dcebb53610fab",
+        "planned_cases": 1,
+        "observed_cases": 1,
+        "independent_groups": 0,
+        "grouping": "One configured load-readiness observation under the condition digest; three total planned profiles. Health/properties requests only, no image or task inputs, and no independent task groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "completed_load_observations": {
+          "value": 1,
+          "unit": "count",
+          "sample_count": 1,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "image_encoding_attempts": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 1,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "inference_attempts": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 1,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "sampled_peak_rss_bytes": {
+          "value": 2593685504,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "minimum_observed_available_bytes": {
+          "value": 13862801408,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "startup_seconds": {
+          "value": 0.770586403999971,
+          "unit": "seconds",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "observation_elapsed_seconds": {
+          "value": 2.9237296609999817,
+          "unit": "seconds",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-receipt.json",
+          "sha256": "8398cbd36f74b29801e0aed0666b254851f23846d7c6eaf4346702330b1428cf"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-receipt-verification.json",
+          "sha256": "8909a48a2ed804ecc1344774c316c780320f45eba4b26d606810d3980dda4196"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/transport-manifest.json",
+          "sha256": "bd11773b1021e15a9b01e01860a4e454899532820fbadef20760ce251d5cadb6"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-vision-52557389537-original-receiving.zip",
+          "sha256": "f5cfc9154269d9ac95983987cc946c1254e0d9746275b7db73cc8b642fa5e1cb"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-rights-review.json",
+          "sha256": "73f6f2e73bdaec8e5937faf186c43469fef22c64d7d86867ea07daf9fb0865b2"
+        }
+      ],
+      "limitations": [
+        "Load-readiness only: zero image encodings and zero inference attempts. Configuring a drafter does not establish draft activity, decoding compatibility, fidelity or benefit.",
+        "All three planned profiles completed readiness and cleanup on the observed public hosted Xeon 6975P-C. This is not an owner-device receipt.",
+        "Original source, target/projector/drafter/runtime/reader/licence hashes and every complete exporter file are retained. The archive is a receiving transport bundle, not an original GitHub artifact.",
+        "Process-tree memory values are sampled observations, not true peaks. Energy and temperature are unmeasured; preprocessing and image encoding are unverified.",
+        "The target checkpoint identifies this configuration; exact drafter and projector identities are in the original receipt condition. No task-quality metric, task qualification or deployment approval is admitted."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "source_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "qualification_scope": "functional",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "record_id": "lfm3-vl-dflash2-load-cpu-52557389537",
+      "candidate_id": "LiquidAI/LFM3-VL-2B-GGUF",
+      "checkpoint_revision": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+      "task_id": "lfm3-vision-load-only-public-cpu-held-20261229",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-xeon6975pc-cpu4-run52557389537",
+      "runtime_id": "llama.cpp-b13358:08c00f2becc85024ef5cb4d705e402bf9a65b0a0:QAD-Q4_0:dflash2:load-only:cpu4",
+      "rights_scope": "personal_noncommercial_synthetic_load_readiness",
+      "status": "passed",
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "e1c00941e154c2f02d9a2af3df813d243b2aeba3b9525c98326dcebb53610fab",
+        "planned_cases": 1,
+        "observed_cases": 1,
+        "independent_groups": 0,
+        "grouping": "One configured load-readiness observation under the condition digest; three total planned profiles. Health/properties requests only, no image or task inputs, and no independent task groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "completed_load_observations": {
+          "value": 1,
+          "unit": "count",
+          "sample_count": 1,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "image_encoding_attempts": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 1,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "inference_attempts": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 1,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "sampled_peak_rss_bytes": {
+          "value": 3068932096,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "minimum_observed_available_bytes": {
+          "value": 13690740736,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "startup_seconds": {
+          "value": 1.0217256239999983,
+          "unit": "seconds",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "observation_elapsed_seconds": {
+          "value": 3.2690772830000014,
+          "unit": "seconds",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-receipt.json",
+          "sha256": "8398cbd36f74b29801e0aed0666b254851f23846d7c6eaf4346702330b1428cf"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-receipt-verification.json",
+          "sha256": "8909a48a2ed804ecc1344774c316c780320f45eba4b26d606810d3980dda4196"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/transport-manifest.json",
+          "sha256": "bd11773b1021e15a9b01e01860a4e454899532820fbadef20760ce251d5cadb6"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-vision-52557389537-original-receiving.zip",
+          "sha256": "f5cfc9154269d9ac95983987cc946c1254e0d9746275b7db73cc8b642fa5e1cb"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-rights-review.json",
+          "sha256": "73f6f2e73bdaec8e5937faf186c43469fef22c64d7d86867ea07daf9fb0865b2"
+        }
+      ],
+      "limitations": [
+        "Load-readiness only: zero image encodings and zero inference attempts. Configuring a drafter does not establish draft activity, decoding compatibility, fidelity or benefit.",
+        "All three planned profiles completed readiness and cleanup on the observed public hosted Xeon 6975P-C. This is not an owner-device receipt.",
+        "Original source, target/projector/drafter/runtime/reader/licence hashes and every complete exporter file are retained. The archive is a receiving transport bundle, not an original GitHub artifact.",
+        "Process-tree memory values are sampled observations, not true peaks. Energy and temperature are unmeasured; preprocessing and image encoding are unverified.",
+        "The target checkpoint identifies this configuration; exact drafter and projector identities are in the original receipt condition. No task-quality metric, task qualification or deployment approval is admitted."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "source_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "qualification_scope": "functional",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "record_id": "lfm3-vl-dspark-load-cpu-52557389537",
+      "candidate_id": "LiquidAI/LFM3-VL-2B-GGUF",
+      "checkpoint_revision": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+      "task_id": "lfm3-vision-load-only-public-cpu-held-20261229",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-xeon6975pc-cpu4-run52557389537",
+      "runtime_id": "llama.cpp-b13358:08c00f2becc85024ef5cb4d705e402bf9a65b0a0:QAD-Q4_0:dspark:load-only:cpu4",
+      "rights_scope": "personal_noncommercial_synthetic_load_readiness",
+      "status": "passed",
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "e1c00941e154c2f02d9a2af3df813d243b2aeba3b9525c98326dcebb53610fab",
+        "planned_cases": 1,
+        "observed_cases": 1,
+        "independent_groups": 0,
+        "grouping": "One configured load-readiness observation under the condition digest; three total planned profiles. Health/properties requests only, no image or task inputs, and no independent task groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "completed_load_observations": {
+          "value": 1,
+          "unit": "count",
+          "sample_count": 1,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "image_encoding_attempts": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 1,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "inference_attempts": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 1,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "sampled_peak_rss_bytes": {
+          "value": 3033305088,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "minimum_observed_available_bytes": {
+          "value": 13680898048,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "startup_seconds": {
+          "value": 1.1132482219999815,
+          "unit": "seconds",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "observation_elapsed_seconds": {
+          "value": 3.482069175999982,
+          "unit": "seconds",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-receipt.json",
+          "sha256": "8398cbd36f74b29801e0aed0666b254851f23846d7c6eaf4346702330b1428cf"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-receipt-verification.json",
+          "sha256": "8909a48a2ed804ecc1344774c316c780320f45eba4b26d606810d3980dda4196"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/transport-manifest.json",
+          "sha256": "bd11773b1021e15a9b01e01860a4e454899532820fbadef20760ce251d5cadb6"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-vision-52557389537-original-receiving.zip",
+          "sha256": "f5cfc9154269d9ac95983987cc946c1254e0d9746275b7db73cc8b642fa5e1cb"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-rights-review.json",
+          "sha256": "73f6f2e73bdaec8e5937faf186c43469fef22c64d7d86867ea07daf9fb0865b2"
+        }
+      ],
+      "limitations": [
+        "Load-readiness only: zero image encodings and zero inference attempts. Configuring a drafter does not establish draft activity, decoding compatibility, fidelity or benefit.",
+        "All three planned profiles completed readiness and cleanup on the observed public hosted Xeon 6975P-C. This is not an owner-device receipt.",
+        "Original source, target/projector/drafter/runtime/reader/licence hashes and every complete exporter file are retained. The archive is a receiving transport bundle, not an original GitHub artifact.",
+        "Process-tree memory values are sampled observations, not true peaks. Energy and temperature are unmeasured; preprocessing and image encoding are unverified.",
+        "The target checkpoint identifies this configuration; exact drafter and projector identities are in the original receipt condition. No task-quality metric, task qualification or deployment approval is admitted."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "lfm3-dflash2-greedy-cpu-52557531045",
+      "candidate_id": "LiquidAI/LFM3-1.7B-GGUF",
+      "checkpoint_revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "source_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "task_id": "lfm3-text-greedy-paired-canary-20261223",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-xeon6975pc-cpu4-run52557531045",
+      "runtime_id": "llama.cpp-b13358:08c00f2becc85024ef5cb4d705e402bf9a65b0a0:QAD-Q4_0:dflash2:cpu4",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "personal_noncommercial_synthetic_development_canary",
+      "qualification_scope": "functional",
+      "status": "failed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "5ad3ce35a38e1a94711ebc4fb0d1d6acdd07ae211b3baabc74f89e8a63b10f78",
+        "planned_cases": 16,
+        "observed_cases": 11,
+        "independent_groups": 0,
+        "grouping": "Eight authored fixtures repeated twice; 16 paired comparisons / 32 arm slots for this method. Observed cases count pairs with both arms complete; no independently adjudicated groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "completed_pairs": {
+          "value": 11,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_token_pairs": {
+          "value": 11,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_stop_type_pairs": {
+          "value": 11,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "completed_baseline_arms": {
+          "value": 11,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "completed_accelerated_arms": {
+          "value": 11,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "failed_baseline_arms": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "failed_accelerated_arms": {
+          "value": 1,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "unattempted_baseline_arms": {
+          "value": 5,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "unattempted_accelerated_arms": {
+          "value": 4,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/greedy-receipt.json",
+          "sha256": "bbb8477e0c35ea6d1daf511e9557cbf201894e936ddeb7ff76145da14d7be1da"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/greedy-receipt-verification.json",
+          "sha256": "f710cb919b654c6af6cc52a7bc89a855cc6ccb40c075d72ac524b59bd16e341d"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/transport-manifest.json",
+          "sha256": "bd11773b1021e15a9b01e01860a4e454899532820fbadef20760ce251d5cadb6"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-greedy-52557531045-original-receiving.zip",
+          "sha256": "3bcc6b7154fedf343872d07c6ae77845732774c5d587642926b403768f05bd28"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/greedy-rights-review.json",
+          "sha256": "abd3b67d57a92df421e20a6b4758b4f1afd1694ca26c1205492bfb5456a464d8"
+        }
+      ],
+      "limitations": [
+        "Original run failed: 22 completed, one failed and 41 not attempted out of 64 arms. DFlash2 has 11/16 complete pairs; DSpark has 0/16 because collection stopped before its arms. Zero DSpark observations are not measured quality or a model failure.",
+        "The accelerated dflash2:numeric_table:1 arm received a response, then failed a required cleanup RSS observation. That response remains unscored; later zero exit and cleanup do not override the failure.",
+        "Original hosted counters report matching tokens and stop types in the 11 complete DFlash2 pairs. The incomplete schedule does not satisfy full-condition repetition or prove task benefit, statistical equivalence or general speedup.",
+        "All original 339 exported JSON files are retained. The 57 diagnostic records contain original full-file digest declarations and excerpts; missing full diagnostic bytes are not reconstructed.",
+        "The original task scores and per-arm resource measurements remain in the archive. No task scores, uncertainty intervals or performance aggregates were recomputed by receiving.",
+        "The observed CPU/backend differs from previous runs. Same-source/same-device replication, sampled or image fidelity, physical-device qualification and deployment approval remain unestablished.",
+        "All prior registry records, original failed observations and invalidations are unchanged. Approval remains none and quality_metric remains null."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "lfm3-dspark-greedy-cpu-52557531045",
+      "candidate_id": "LiquidAI/LFM3-1.7B-GGUF",
+      "checkpoint_revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "source_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "task_id": "lfm3-text-greedy-paired-canary-20261223",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-xeon6975pc-cpu4-run52557531045",
+      "runtime_id": "llama.cpp-b13358:08c00f2becc85024ef5cb4d705e402bf9a65b0a0:QAD-Q4_0:dspark:cpu4",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "personal_noncommercial_synthetic_development_canary",
+      "qualification_scope": "functional",
+      "status": "blocked",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "5ad3ce35a38e1a94711ebc4fb0d1d6acdd07ae211b3baabc74f89e8a63b10f78",
+        "planned_cases": 16,
+        "observed_cases": 0,
+        "independent_groups": 0,
+        "grouping": "Eight authored fixtures repeated twice; 16 paired comparisons / 32 arm slots for this method. Observed cases count pairs with both arms complete; no independently adjudicated groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "completed_pairs": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_token_pairs": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "matching_stop_type_pairs": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "completed_baseline_arms": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "completed_accelerated_arms": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "failed_baseline_arms": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "failed_accelerated_arms": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "unattempted_baseline_arms": {
+          "value": 16,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "unattempted_accelerated_arms": {
+          "value": 16,
+          "unit": "count",
+          "sample_count": 16,
+          "independent_groups": 0,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/greedy-receipt.json",
+          "sha256": "bbb8477e0c35ea6d1daf511e9557cbf201894e936ddeb7ff76145da14d7be1da"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/greedy-receipt-verification.json",
+          "sha256": "f710cb919b654c6af6cc52a7bc89a855cc6ccb40c075d72ac524b59bd16e341d"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/transport-manifest.json",
+          "sha256": "bd11773b1021e15a9b01e01860a4e454899532820fbadef20760ce251d5cadb6"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-greedy-52557531045-original-receiving.zip",
+          "sha256": "3bcc6b7154fedf343872d07c6ae77845732774c5d587642926b403768f05bd28"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/greedy-rights-review.json",
+          "sha256": "abd3b67d57a92df421e20a6b4758b4f1afd1694ca26c1205492bfb5456a464d8"
+        }
+      ],
+      "limitations": [
+        "Original run failed: 22 completed, one failed and 41 not attempted out of 64 arms. DFlash2 has 11/16 complete pairs; DSpark has 0/16 because collection stopped before its arms. Zero DSpark observations are not measured quality or a model failure.",
+        "The accelerated dflash2:numeric_table:1 arm received a response, then failed a required cleanup RSS observation. That response remains unscored; later zero exit and cleanup do not override the failure.",
+        "Original hosted counters report matching tokens and stop types in the 11 complete DFlash2 pairs. The incomplete schedule does not satisfy full-condition repetition or prove task benefit, statistical equivalence or general speedup.",
+        "All original 339 exported JSON files are retained. The 57 diagnostic records contain original full-file digest declarations and excerpts; missing full diagnostic bytes are not reconstructed.",
+        "The original task scores and per-arm resource measurements remain in the archive. No task scores, uncertainty intervals or performance aggregates were recomputed by receiving.",
+        "The observed CPU/backend differs from previous runs. Same-source/same-device replication, sampled or image fidelity, physical-device qualification and deployment approval remain unestablished.",
+        "All prior registry records, original failed observations and invalidations are unchanged. Approval remains none and quality_metric remains null."
+      ]
     }
   ],
   "invalidations": []

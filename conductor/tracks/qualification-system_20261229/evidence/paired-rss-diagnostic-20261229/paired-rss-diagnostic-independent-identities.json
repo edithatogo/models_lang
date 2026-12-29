@@ -1,0 +1,41 @@
+{
+  "base": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+  "files": [
+    {
+      "path": "training/decision_models/paired_decoder_native_condition.py",
+      "sha256": "8a9d584d60afc3c75a867ca3fa6c0b6971597c3ad61160b66bc75d72865a7b77",
+      "base_sha256": "63c917c3f0fffbe9f210445b059eaf12974f975264e7bdbb6a84d41209493aa7"
+    },
+    {
+      "path": "training/tests/test_paired_decoder_native_condition.py",
+      "sha256": "fc233d66fe33f3989ad5dcc6c2c1b103573d0641c2a2b3a884e6751126e5aa02",
+      "base_sha256": "600c464be90689a778667674949a5cbd871bf010e44ddbedc3cda656cfa6e2cb"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_load_condition.py",
+      "sha256": "3780542dfff05a284b2e8100109eab4e4754e5640a04a68334f705237a108f36",
+      "base_sha256": "070e116cbdca5fd5641a4c8f2dd40e99625d6753cbf95673d4cb3259dab96de0"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_load_condition.json",
+      "sha256": "983c9a1b3e61b033755ea2a787eb28825b08d50c3d011985bc989bc67b0e9f79",
+      "base_sha256": "e1c00941e154c2f02d9a2af3df813d243b2aeba3b9525c98326dcebb53610fab"
+    },
+    {
+      "path": "training/tests/test_paired_decoder_vision_admission.py",
+      "sha256": "a49a3d700192310f4c066ad9266185590fc617947e451ec52ad6e4712d2e2082",
+      "base_sha256": "f30f3642a21c9544e9eef2a9ffd044af4968ab90ba02e8a0f047a77b947f8b22"
+    }
+  ],
+  "vision_condition_changed_fields": [
+    "received_activation",
+    "execution_enabled"
+  ],
+  "vision_code_only_two_gate_assignments_changed": true,
+  "unchanged_authored_activation_and_wrapper_test_classes": [
+    "VisionAdmissionTests",
+    "VisionWrapperTests"
+  ],
+  "native_execution": false,
+  "saved_response_scoring": false
+}

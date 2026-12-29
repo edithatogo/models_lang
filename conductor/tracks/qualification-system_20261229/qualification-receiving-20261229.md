@@ -1,5 +1,17 @@
 # Qualification receiving increment — 29 December 2026
 
+## Latest additive receiving observation
+
+PR90 is received at `35af8227bc62824fd2170e3965dbfaaa98e7fe7c`; package 0.7.0
+and all applicable candidate/post-merge checks passed. RS issue780 is closed
+following fresh consumer privacy success. standards_check PR226 post-merge
+checks passed. The [native development receiving record](native-development-receiving-20261229.md)
+contains exact identities, two actual hosted consumer reports, the complete
+new 360-slot native wave, successful vision load and preserved greedy failure.
+Its additive source/evidence candidate awaits its own receiving. Older sections
+below retain their original observations.
+
+
 This is an increment of QS-01–QS-06 and C1–C7, not a new roadmap. It records
 the current owned changes and the boundary between source completion, observed
 native execution, task qualification and deployment approval.

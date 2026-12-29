@@ -1,0 +1,106 @@
+{
+  "base_commit": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+  "files": [
+    {
+      "git_blob": "34bfcd9f1e28583c7491a8e8e4a447619212ffe1",
+      "path": "training/decision_models/paired_decoder_native_condition.py",
+      "sha256": "8a9d584d60afc3c75a867ca3fa6c0b6971597c3ad61160b66bc75d72865a7b77",
+      "size_bytes": 78219
+    },
+    {
+      "git_blob": "4d2e64e332e2e8b23c8181897316105140ed1bdc",
+      "path": "training/tests/test_paired_decoder_native_condition.py",
+      "sha256": "fc233d66fe33f3989ad5dcc6c2c1b103573d0641c2a2b3a884e6751126e5aa02",
+      "size_bytes": 61531
+    },
+    {
+      "git_blob": "f49d7bf7c676a0b09f7c835a678aef296c42de1f",
+      "path": "training/decision_models/paired_decoder_vision_load_condition.py",
+      "sha256": "3780542dfff05a284b2e8100109eab4e4754e5640a04a68334f705237a108f36",
+      "size_bytes": 31888
+    },
+    {
+      "git_blob": "70ec8439eede2811128f80f4a0b0fec65e324743",
+      "path": "training/decision_models/paired_decoder_vision_load_condition.json",
+      "sha256": "983c9a1b3e61b033755ea2a787eb28825b08d50c3d011985bc989bc67b0e9f79",
+      "size_bytes": 4101
+    },
+    {
+      "git_blob": "3f268e842cb277a4b9201cc96c9f17c166f808e5",
+      "path": "training/tests/test_paired_decoder_vision_admission.py",
+      "sha256": "a49a3d700192310f4c066ad9266185590fc617947e451ec52ad6e4712d2e2082",
+      "size_bytes": 30789
+    }
+  ],
+  "future_vision_dispatch": "explicitly held: source switch false; condition execution_enabled false; received_activation null; original history retained",
+  "independent_source_review": "requested_from_science_agent_pending",
+  "native_execution_performed": false,
+  "patch_sha256": "49e02e4434df99b6501ce4ee8cf47c483181e1f7e9e9a3a682a94508665413d6",
+  "qualification_admission": "none",
+  "remaining_receiving": "independent review, hosted checks and ordinary source receiving; any later vision activation must separately bind the actual received disabled source, with full existing validator",
+  "retry_authorised": false,
+  "saved_native_scoring_performed": false,
+  "scope": "diagnostic-only forwarding of existing bounded Liquid RSS context; explicit vision hold after shared-helper change",
+  "validation": {
+    "archived_evidence_modified": false,
+    "authored_activation_history_and_wrapper_test_ASTs_unchanged": true,
+    "condition_fields_other_than_holds_and_activation_unchanged": true,
+    "differential": {
+      "authored_cases": 72,
+      "comparisons": 144,
+      "proc_read_order_and_capacity_calls_identical": true,
+      "raises": 6,
+      "returned_values_exceptions_and_legacy_diagnostics_identical": true,
+      "returns": 138,
+      "script": "agent-reports/paired-rss-diagnostic-differential.py",
+      "script_sha256": "e8e5c3274fdd43f4393aa03b43c1d9d9bf6db05a1cfd8cb39d1e5839a3d0b436"
+    },
+    "final_complete_offline_gate": {
+      "failed": 0,
+      "passed": 864,
+      "pytest_seconds": 62.14,
+      "registry_dashboard_intake_and_dataset_checks_passed": true,
+      "skipped": 7,
+      "source_guards_passed": true,
+      "status": "passed",
+      "strict_package_typing_source_files": 8,
+      "subtests_passed": 1363,
+      "warnings": 2
+    },
+    "first_complete_offline_gate_before_explicit_vision_hold": {
+      "failed": 1,
+      "failure": "ReceivedVisionActivationTests.test_current_activation_is_source_bound_and_authorises_only_loads",
+      "passed": 863,
+      "reason": "old exact vision activation helper binding correctly rejected changed paired module",
+      "seconds": 65.54,
+      "skipped": 7,
+      "status": "failed",
+      "strict_package_typing_reached": false,
+      "subtests_passed": 1363,
+      "warnings": 2
+    },
+    "focused_native_module": {
+      "passed": 30,
+      "seconds": 9.517,
+      "tests": 30
+    },
+    "focused_vision_modules": {
+      "passed": 35,
+      "seconds": 1.982,
+      "tests": 35
+    },
+    "git_diff_check": "passed",
+    "python": "3.12.16",
+    "tdd_before_rss_source_change": {
+      "error": "KeyError: process_tree; newly required diagnostic field absent",
+      "errors": 3,
+      "tests": 3
+    },
+    "tdd_before_vision_hold_change": {
+      "error": "AssertionError: True is not False at required explicit hold",
+      "failures": 1,
+      "tests": 1
+    }
+  },
+  "worktree": "/workspace/scratch/d0fb80ffd22f/paired-rss-diagnostic-35af"
+}

@@ -92,6 +92,14 @@ def main() -> int:
     print("Source guards passed.", flush=True)
     if args.source_only:
         return 0
+    intakes = sorted((ROOT / "catalog/evaluations").glob("*.json"))
+    required_intakes = {"repository-standards-d03-20261229.json",
+                        "repository-standards-d03-received-20261229.json"}
+    missing_intakes = required_intakes - {path.name for path in intakes}
+    if missing_intakes:
+        print("Required consumer intakes missing: " + ", ".join(sorted(missing_intakes)),
+              file=sys.stderr)
+        return 1
     environment = {
         **os.environ,
         "PYTHONPATH": os.pathsep.join((str(ROOT), str(ROOT / "src"))),
@@ -107,10 +115,8 @@ def main() -> int:
         ["-m", "models_lang_decisions.qualification", "validate", "--root", "."],
         ["-m", "models_lang_decisions.qualification", "dashboard", "--root", ".",
          "--output", "docs/qualification-status.md", "--check"],
-        ["-m", "models_lang_decisions.consumer_evaluation", "--root", ".",
-         "--intake", "catalog/evaluations/repository-standards-d03-20261229.json", "--summary"],
-        ["-m", "models_lang_decisions.consumer_evaluation", "--root", ".",
-         "--intake", "catalog/evaluations/repository-standards-d03-received-20261229.json", "--summary"],
+        *[["-m", "models_lang_decisions.consumer_evaluation", "--root", ".",
+           "--intake", path.relative_to(ROOT).as_posix(), "--summary"] for path in intakes],
         ["-m", "models_lang_decisions.dataset", "validate", "--root", ".",
          "--manifest", "catalog/datasets/d03-development-20261229/manifest.json"],
         ["-m", "models_lang_decisions.dataset", "validate", "--root", ".",

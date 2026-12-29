@@ -1,0 +1,523 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "standardflow_qualification_preflight_receiving",
+  "repository": "edithatogo/standards_check",
+  "pull_request": 226,
+  "pull_request_url": "https://github.com/edithatogo/standards_check/pull/226",
+  "status": "source-complete; protected receiving and applicable hosted checks verified",
+  "base_revision": "feb1e3aff0444ccd22a06fde1eb501cabbe59b0a",
+  "candidate_revision": "20547d51afba3b5f4ba7241a196303dcb35812bc",
+  "tested_merge_revision": "11255266ec12061137989ae231f3b64dfba78128",
+  "received_revision": "52e1e1d8dffc16b35d6b3102441ffaa1484953d2",
+  "received_tree": "75a3a4e757347854a1bc65be606700bd75353d63",
+  "received_parent": "feb1e3aff0444ccd22a06fde1eb501cabbe59b0a",
+  "current_main": "52e1e1d8dffc16b35d6b3102441ffaa1484953d2",
+  "main_protected": true,
+  "source_verification": {
+    "exact_changed_file_set": true,
+    "actual_candidate_blobs_independently_rehashed": 9,
+    "received_tree_equals_verified_candidate_tree": true,
+    "received_blobs_match_candidate": 9,
+    "files": [
+      {
+        "path": "experiments/native-decision-qualification/preflight.py",
+        "git_blob": "bbe9c7f623bb9b304e8e78c38fe9c833c29914e0",
+        "sha256": "25520d6eddd971033e3ebcaacfa12d55f9fd45a76e7ba283d9b4b393bac68e4d",
+        "bytes": 7358
+      },
+      {
+        "path": "experiments/native-decision-qualification/test_preflight.py",
+        "git_blob": "d0f41317212f376ae971ec5342454d54f05529cd",
+        "sha256": "e1f589d5c5f583e56b5cde1d8934e746b7c9ba104ecb79c2afbcfc40fdc28578",
+        "bytes": 12248
+      },
+      {
+        "path": "experiments/native-decision-qualification/README.md",
+        "git_blob": "cf1a064c6154d0b656d6156e913bc4d1edfab5e0",
+        "sha256": "cd87952a81d276cc3adcf77d4b888fb8a9acf43411610042fad97b04b4fc68bd",
+        "bytes": 6517
+      },
+      {
+        "path": ".github/workflows/native-decision-qualification.yml",
+        "git_blob": "5d796add044919dcf0b055f10c67c1f61deaadf1",
+        "sha256": "ac966eaef9015346add136a3848992336b3be12840f5110a9f917c1fa900acfc",
+        "bytes": 3334
+      },
+      {
+        "path": "conductor/tracks/01-canonical-standard-pack/plan.md",
+        "git_blob": "fb548c6c328e2acb1c5c621fad50f0aab0c5e580",
+        "sha256": "29b666070e99173c95c05e60724522c17f3b2887a4301539f75b6f2c524bf772",
+        "bytes": 73216
+      },
+      {
+        "path": "conductor/tracks/01-canonical-standard-pack/evidence/native-decision-qualification-20261229/standards-check-preflight-independent-review.md",
+        "git_blob": "a295ac7f8c779c2497e5312b8d596bfa1e00123f",
+        "sha256": "d2a2cf1f772357ae913273e770d045411b221c4c321e73c63e7af54fd3cfbd5a",
+        "bytes": 11218
+      },
+      {
+        "path": "conductor/tracks/01-canonical-standard-pack/evidence/native-decision-qualification-20261229/standards-check-preflight-independent-review-freeze.json",
+        "git_blob": "b7330ecc42fc83cf403f847fe5324c0961583b45",
+        "sha256": "7eb5a3e734630a210099083c92e971a417a1f97b85a07ede8c0966df0a2fbddc",
+        "bytes": 3064
+      },
+      {
+        "path": "conductor/tracks/01-canonical-standard-pack/evidence/native-decision-qualification-20261229/standards-check-source-retrospective-scope.json",
+        "git_blob": "e2a5180a8d2579cdca5d07b8f12586b9f925258c",
+        "sha256": "d28f9dd46d9215245bfb7f3dc2a56bc1e9f48651e372e2411755b651a1e7620f",
+        "bytes": 687
+      },
+      {
+        "path": "conductor/tracks/01-canonical-standard-pack/evidence/native-decision-qualification-20261229/standards-check-source-retrospective-scope.log",
+        "git_blob": "66703e2084ac75d0d6b1609bb43f465d26021d61",
+        "sha256": "d8c0445b3afb648e26bfb329f750b2707eb2b0114fcc04213d0294f4d0b7d5b8",
+        "bytes": 1112
+      }
+    ]
+  },
+  "versions": {
+    "rust_workspace_version": "0.1.0-alpha.1",
+    "root_node_package": {
+      "name": "standards_check",
+      "version": "1.0.0"
+    },
+    "api_node_package": {
+      "name": "standards_check",
+      "version": "1.0.0"
+    },
+    "native_protocol": {
+      "schema_version": 1,
+      "protocol_id": "standardflow-native-decision-development-v1",
+      "planned_requests": 36,
+      "reference_status": "consumed_synthetic_development"
+    },
+    "native_fixture": {
+      "schema_version": 1
+    },
+    "optional_preflight": {
+      "schema_version": 1,
+      "profile": "standardflow-native-decision-qualification-v1",
+      "task_id": "standardflow-native-decision-development-v1",
+      "rights_scope": "standardflow_synthetic_standards_comparison_development"
+    },
+    "shared_selector": {
+      "SELECTOR_REVISION": "f07555443d26459ffb6412c210e59b44034e4f63",
+      "SELECTOR_TREE": "e7389f6a13556aac6cf8d5bbd8e2aac60ca608d0",
+      "SELECTOR_VERSION": "0.6.0"
+    }
+  },
+  "version_source_identities": [
+    {
+      "path": "Cargo.toml",
+      "git_blob": "7d53d4cae3adacd15a7c0332245aafddff2f8938",
+      "sha256": "6736f253aa3707808be62ea08fba13fb117814690d2e6c180fd5f62036a1a5a2"
+    },
+    {
+      "path": "package.json",
+      "git_blob": "e52a26ffe120b12f8b9ad4c6a5844a53b763b549",
+      "sha256": "e1c449ea23f9a5d6ffcc61805ebde5f0b8c78123de0a3d92bb02117a11ad2d5d"
+    },
+    {
+      "path": "api/package.json",
+      "git_blob": "dea77360a60da3c2d2f9aa4f685ce7110282a2d9",
+      "sha256": "02549320482ec7beb3ae929287975add15377d78eb49bd18eefd7091b771f342"
+    },
+    {
+      "path": "contracts/examples/native-decision-development-v1.protocol.json",
+      "git_blob": "7da4f102f160ebdab4f20d6294c84ead6b9b6558",
+      "sha256": "d56791d2c6a7b48cde0972625ab6c6247998152c3c43b439c4786b614bf5ee98"
+    },
+    {
+      "path": "contracts/examples/semantic-reconciliation-synthetic-v1.json",
+      "git_blob": "d23505d7bf0d5f7f504569abb01cf23de86b1f20",
+      "sha256": "55d1dd465c413a4d64890974de42a9719c63b7a711f8172eb70b35160b28c3d0"
+    },
+    {
+      "path": "experiments/native-decision-qualification/preflight.py",
+      "git_blob": "bbe9c7f623bb9b304e8e78c38fe9c833c29914e0",
+      "sha256": "25520d6eddd971033e3ebcaacfa12d55f9fd45a76e7ba283d9b4b393bac68e4d"
+    }
+  ],
+  "hosted_checks": {
+    "candidate": {
+      "counts": {
+        "success": 30,
+        "skipped": 1
+      },
+      "skipped": [
+        {
+          "name": "repohealth",
+          "reason": "Existing workflow excludes pull_request events."
+        }
+      ],
+      "runs": [
+        {
+          "id": 52551760388,
+          "name": "Dependency inventories",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52551760388"
+        },
+        {
+          "id": 52551760534,
+          "name": "Assurance",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52551760534"
+        },
+        {
+          "id": 52551760351,
+          "name": "Qodana OpenGrep supplement",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52551760351"
+        },
+        {
+          "id": 52551760340,
+          "name": "Privacy and secrets",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52551760340"
+        },
+        {
+          "id": 52551760532,
+          "name": "StandardFlow foundation",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52551760532"
+        },
+        {
+          "id": 52551760412,
+          "name": "Canonical Standard Pack",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52551760412"
+        },
+        {
+          "id": 52551760574,
+          "name": "Native decision qualification preflight",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52551760574"
+        },
+        {
+          "id": 52551760347,
+          "name": "Repository health",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52551760347"
+        },
+        {
+          "id": 52551756621,
+          "name": "PR #226",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52551756621"
+        }
+      ]
+    },
+    "received": {
+      "counts": {
+        "success": 33,
+        "skipped": 1
+      },
+      "skipped": [
+        {
+          "name": "dependency-review",
+          "reason": "Existing Assurance dependency-review job runs for pull_request only."
+        }
+      ],
+      "event_counts": {
+        "workflow_run": 2,
+        "issues": 1,
+        "push": 10,
+        "dynamic": 1
+      },
+      "runs": [
+        {
+          "id": 52553204804,
+          "name": "Merge conflict reconciliation",
+          "event": "workflow_run",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52553204804"
+        },
+        {
+          "id": 52553153639,
+          "name": "Conductor issue reconciliation",
+          "event": "issues",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52553153639"
+        },
+        {
+          "id": 52552954870,
+          "name": "Merge conflict reconciliation",
+          "event": "workflow_run",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52552954870"
+        },
+        {
+          "id": 52552869718,
+          "name": "Native decision qualification preflight",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52552869718"
+        },
+        {
+          "id": 52552869678,
+          "name": "StandardFlow foundation",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52552869678"
+        },
+        {
+          "id": 52552869668,
+          "name": "Canonical Standard Pack",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52552869668"
+        },
+        {
+          "id": 52552869777,
+          "name": "Privacy and secrets",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52552869777"
+        },
+        {
+          "id": 52552869918,
+          "name": "Repository health",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52552869918"
+        },
+        {
+          "id": 52552869689,
+          "name": "OpenSSF Scorecard",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52552869689"
+        },
+        {
+          "id": 52552869674,
+          "name": "Qodana OpenGrep supplement",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52552869674"
+        },
+        {
+          "id": 52552870480,
+          "name": "Merge conflict reconciliation",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52552870480"
+        },
+        {
+          "id": 52552869656,
+          "name": "Dependency inventories",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52552869656"
+        },
+        {
+          "id": 52552869696,
+          "name": "Assurance",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52552869696"
+        },
+        {
+          "id": 52552868766,
+          "name": "Push on main",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/standards_check/actions/runs/52552868766"
+        }
+      ]
+    }
+  },
+  "tests": {
+    "candidate_python": {
+      "run_id": 52551760534,
+      "job_id": 162595662854,
+      "passed": 1118,
+      "skipped": 3,
+      "warnings": 130,
+      "seconds": 43.26,
+      "python": "3.12.16",
+      "pytest": "9.2.0"
+    },
+    "received_python": {
+      "run_id": 52552869696,
+      "job_id": 162599553487,
+      "passed": 1118,
+      "skipped": 3,
+      "warnings": 130,
+      "seconds": 30.31,
+      "python": "3.12.16",
+      "pytest": "9.2.0"
+    },
+    "additional_searchright_conservation_test": {
+      "candidate_passed": 1,
+      "received_passed": 1,
+      "separate_from_main_pytest_summary": true
+    },
+    "optional_preflight": {
+      "candidate_run_id": 52551760574,
+      "candidate_job_id": 162595663303,
+      "received_run_id": 52552869718,
+      "received_job_id": 162599552605,
+      "passed_each": 13,
+      "suite_scope": "Authored fixtures and existing registry metadata lookup, using exact f075 shared selector."
+    },
+    "candidate_rust_platform_passed": {
+      "ubuntu": 100,
+      "macos": 99,
+      "windows": 95
+    },
+    "candidate_api_passed": 41,
+    "boundary_mutations": {
+      "candidate_assertion_kills": 10,
+      "report_passed": true
+    },
+    "skipped_python_cases": [
+      {
+        "classname": "tests.test_classical_linguistic_nlp.ReferenceTests",
+        "name": "test_spacy_dependency_roles_and_scope",
+        "message": "optional spaCy reference not installed"
+      },
+      {
+        "classname": "tests.test_classical_linguistic_nlp.ReferenceLoadingTests",
+        "name": "test_local_reference_loader_requires_english_directory",
+        "message": "optional spaCy reference not installed"
+      },
+      {
+        "classname": "tests.test_linguistic_role_scope.RoleTests",
+        "name": "test_role_identity_invariant_to_voice_and_modality_but_not_actor",
+        "message": "optional spaCy reference not installed"
+      }
+    ],
+    "counts_not_summed_across_repeated_workflows": true,
+    "python_junit_accounting": {
+      "suite_tests_attribute": 2047,
+      "actual_testcase_elements": 1121,
+      "skipped_elements": 3,
+      "note": "Console summary and 1121 explicit testcase elements agree on 1118 passed and three skipped. The XML suite tests attribute is 2047; it is preserved and is not reported as 2047 standalone tests."
+    }
+  },
+  "coverage": {
+    "python": {
+      "candidate_and_received_match": true,
+      "statements": [
+        11379,
+        12293
+      ],
+      "branches": [
+        4178,
+        4784
+      ],
+      "combined": [
+        15557,
+        17077
+      ],
+      "display_percent": 91.1
+    },
+    "candidate_rust_lines": [
+      3245,
+      3532
+    ],
+    "candidate_api_lines": [
+      143,
+      143
+    ],
+    "candidate_api_branches": [
+      41,
+      42
+    ],
+    "scope": "Repository software-test coverage; not model performance or device/runtime qualification."
+  },
+  "privacy_candidate": {
+    "run_id": 52551760340,
+    "job_id": 162595661877,
+    "tooling_revision": "ed8070a3d95364b00d197471378febc46ff1ec87",
+    "python": "3.15.2",
+    "gitleaks_detected": 0,
+    "gitleaks_reviewed_nonsecret": 0,
+    "presidio_selected_files": 9,
+    "presidio_scanned_files": 9,
+    "presidio_skipped_files": 0,
+    "presidio_blocking_findings": 0,
+    "presidio_advisory_findings": 0,
+    "limitations": "Supported-identifier baseline only; no anonymity or comprehensive privacy claim."
+  },
+  "supplemental_static_analysis": {
+    "candidate_run_id": 52551760351,
+    "mode": "supplemental-advisory",
+    "advisory_findings": 208,
+    "analysis_errors": 0,
+    "scanned_files": 333,
+    "semantic_detection_coverage": "not_established",
+    "historical_registry_parity": "unavailable"
+  },
+  "branch_pruning": {
+    "source_branch": "feat/native-qualification-preflight-20261229",
+    "status": "absent after merge",
+    "verification": "Exact Git ref GET returned HTTP 404 while repository and receiving main remained readable. No deletion was performed by this reviewer."
+  },
+  "original_python_test_artifact": {
+    "artifact_id": 18156893074,
+    "run_id": 52551760534,
+    "url": "https://github.com/edithatogo/standards_check/actions/runs/52551760534/artifacts/18156893074",
+    "bytes": 995915,
+    "sha256": "075a9dc1e1621f56b5c4dea77c793f856e19427b010fd1277fddd76f2a5268b7",
+    "junit_member": "python-junit.xml",
+    "junit_sha256": "ed2be4fea63cc344dcd1a786452526b8cf24f898f814140a17b9e5cabcaefd04"
+  },
+  "qualification_boundaries": {
+    "original_protocol_requests": 36,
+    "reference_status": "consumed_synthetic_development",
+    "selector_version": "0.6.0",
+    "selector_revision": "f07555443d26459ffb6412c210e59b44034e4f63",
+    "original_native_parser_revision": "ae72bcc2c39e2ea91319af5b11e29d69547ec987",
+    "registry_preflight_outcome": "no_match",
+    "task_qualified_matching_records": 0,
+    "model_inference_executed_by_preflight": false,
+    "new_task_qualification": false,
+    "deployment_authorised": false,
+    "canonical_packs_promoted": 0
+  },
+  "review": {
+    "independent_report_path": "conductor/tracks/01-canonical-standard-pack/evidence/native-decision-qualification-20261229/standards-check-preflight-independent-review.md",
+    "sha256": "d2a2cf1f772357ae913273e770d045411b221c4c321e73c63e7af54fd3cfbd5a",
+    "finding": "R1 decoder error classification resolved; no remaining substantive source finding."
+  },
+  "remaining_work": [
+    "No unresolved source/CI receiving blocker observed for this optional preflight.",
+    "Independent references, actual model execution/task qualification and downstream deployment decisions remain separate holds.",
+    "Supplemental advisory findings and the preserved JUnit aggregate-count discrepancy are not represented as zero findings or extra independent tests."
+  ],
+  "reviewer_remote_mutations": 0,
+  "saved_native_response_scoring_by_reviewer": 0
+}

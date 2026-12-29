@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/consumer_d03",
+  "integrator": "/root",
+  "disposition": "accepted_as_review_only_development_evidence",
+  "open_substantive_findings": 0,
+  "scope": "Original byte bindings, copied report fields, denominator and claim boundaries only",
+  "metrics_or_uncertainty_recomputed": false,
+  "evaluator_invoked_locally": false,
+  "native_execution": false,
+  "qualification_admitted": false,
+  "remote_mutations": false,
+  "staged_files_edited": false,
+  "artifacts": {
+    "hosted-wave-independent-evidence-review.md": {
+      "bytes": 8398,
+      "sha256": "740f2abb118fdf383dc2704db18a6c4fb37800c43a74fa3aab02366b3aed979f"
+    },
+    "hosted-wave-independent-byte-verification.json": {
+      "bytes": 21401,
+      "sha256": "9a51f73fdf29f342a132bfd95ac14aa98c336e6b8d27a3abab27f93d5a96784d"
+    },
+    "verify_hosted_wave_receiving_bytes.py": {
+      "bytes": 16284,
+      "sha256": "8580eff87023566abe334bdeeda3f3ccbf26d828a0ccc67fb7d7cedabd5f37e6"
+    },
+    "hosted-wave-independent-run-metadata.json": {
+      "bytes": 60741,
+      "sha256": "1cd5118a03c3d9d0ace66ae5a5746efe759c9663d2c701b17dec59eb96edff23"
+    },
+    "hosted-wave-independent-artifact-metadata.json": {
+      "bytes": 1799,
+      "sha256": "8ea2e09b33b5fcc0869c88d59b5a9d4012a40b4042bed6d3330a9f6afaef4eb7"
+    },
+    "hosted-wave-independent-original-run-metadata.json": {
+      "bytes": 39891,
+      "sha256": "6f7d976b9f3c2b65db950c949f0f28960a70ca52a6202fffcf56abcf9774c143"
+    },
+    "hosted-wave-independent-evaluator-source.json": {
+      "bytes": 69956,
+      "sha256": "36a4b5014eb387b3d452b045a922c6b19658c7b1342de2a7ee2a36b1f24d41b8"
+    }
+  },
+  "staged_evidence_freeze": {
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/archive-receiving.json": {
+      "bytes": 6233,
+      "sha256": "de56e272ce0ca92d3836ddf41eedb5aa474e9d0937d71fb68ef3f9978ddd8105"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/observed-report-summary.json": {
+      "bytes": 110594,
+      "sha256": "125e5991aebdb8298d875f56a64880d9d8fca8c7651622e518f73eda0dc7531d"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/original-byte-verification.json": {
+      "bytes": 1059,
+      "sha256": "646bee3e4e3f607ffea6890e43310f9e612ca5e830112c58e1cf6bcedf45f216"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52556989322/analysis-manifest.json": {
+      "bytes": 5854,
+      "sha256": "589545e8bc1e913e1e043352a39ba5b9ebc83186606ff1b12b58a261243f3a8b"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52556989322/consumer-evaluation-intake.json": {
+      "bytes": 501,
+      "sha256": "de3a34edfca813dfa65aca133ff89ef71ac3f6d64268c68bf205d2a38da8477a"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52556989322/consumer-wrapper.json": {
+      "bytes": 914186,
+      "sha256": "b45728ce5ca0320ef34ebd2b21f85bba9b14d34d9231dcc3e8a625437e51922e"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52556989322/evaluator-identity.json": {
+      "bytes": 202,
+      "sha256": "a4306736319ac3811b6210af9a5c25162f157acfc3291af5168b75319540f8c7"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52556989322/import-receipt.json": {
+      "bytes": 5904,
+      "sha256": "e18e485134a2410523fd0b965d94168852dc9c4bcd46a8fcaa180b9dbafd48ba"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52556989322/intake-receipt.json": {
+      "bytes": 917434,
+      "sha256": "1eec9e563de452b9dd15e30bc069953208e3a48fd5c711718857378af44b8859"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52556989322/original-workflow-artifact.zip": {
+      "bytes": 865872,
+      "sha256": "3bc6669952dd053f59c150f2b271dae8216f3e70b3d4a7396b478a6ed0a5c7b1"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52556989322/raw-evaluation.json": {
+      "bytes": 296736,
+      "sha256": "25163bcd7fe0083b476320f12473dcc4461d09e03d3a91a41ef8a6ef4095feb6"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52556989322/receiving-manifest.json": {
+      "bytes": 2028,
+      "sha256": "8f741a0540c1eb7239e9dfcd9eb7b2eafe51f93b6a144f9d5cf35b06303d8e64"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52557143264/analysis-manifest.json": {
+      "bytes": 5706,
+      "sha256": "9158eee598b7bd493408c358b91c0caa6f1e7a527df8d0de23e9bf8e49c50080"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52557143264/consumer-evaluation-intake.json": {
+      "bytes": 501,
+      "sha256": "9e045a9ea335e464227438546bc710c0736ec444876a875cecd4659226667763"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52557143264/consumer-wrapper.json": {
+      "bytes": 856606,
+      "sha256": "2180940f8e253dae9f6b854ff78cedbb067891b0ea5ed65c796f423dea6e81d3"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52557143264/evaluator-identity.json": {
+      "bytes": 202,
+      "sha256": "a4306736319ac3811b6210af9a5c25162f157acfc3291af5168b75319540f8c7"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52557143264/import-receipt.json": {
+      "bytes": 5749,
+      "sha256": "0f8bc828ffbf442d9dd45b1c70d46bf558e60648f6324694b26af0ba16731b3f"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52557143264/intake-receipt.json": {
+      "bytes": 859867,
+      "sha256": "a37bade11c992198517018bc977badd4efc3b9ebec32524558d62f18f91d161d"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52557143264/original-workflow-artifact.zip": {
+      "bytes": 821541,
+      "sha256": "bb00451964ce80aff13b16644f23cabe258933d1161d544f043d97e8cffea50c"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52557143264/raw-evaluation.json": {
+      "bytes": 232073,
+      "sha256": "8598aef4d23103ed3471b248067d876970868ac7e569e250d85cd5e396de1831"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52557143264/receiving-manifest.json": {
+      "bytes": 2028,
+      "sha256": "3833918c65e754076a66ea21a1902f8e6e56c1dd562c1ea53f0b2a124beb4694"
+    }
+  },
+  "catalogue_envelopes": [
+    {
+      "path": "catalog/evaluations/repository-standards-d03-wave-52556989322.json",
+      "bytes": 666,
+      "sha256": "519b2f06a7b8340ca08a0bb93bb1fd776d2e94cef19c6c908a8b65f09977e28b"
+    },
+    {
+      "path": "catalog/evaluations/repository-standards-d03-wave-52557143264.json",
+      "bytes": 666,
+      "sha256": "54d3ec941d9c5813d0fcb3fe1e20213f663291962e8be355a8af876ce24aba03"
+    }
+  ]
+}

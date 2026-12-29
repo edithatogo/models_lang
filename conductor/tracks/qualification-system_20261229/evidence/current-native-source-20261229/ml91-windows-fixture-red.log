@@ -1,0 +1,20 @@
+test_local_load_return_preserves_original_partial_evidence_without_qualification (training.tests.test_device_evidence_intake.DeviceEvidenceIntakeTests.test_local_load_return_preserves_original_partial_evidence_without_qualification) ... ERROR
+
+======================================================================
+ERROR: test_local_load_return_preserves_original_partial_evidence_without_qualification (training.tests.test_device_evidence_intake.DeviceEvidenceIntakeTests.test_local_load_return_preserves_original_partial_evidence_without_qualification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0fb80ffd22f/native-receiving-candidate/training/tests/test_device_evidence_intake.py", line 105, in test_local_load_return_preserves_original_partial_evidence_without_qualification
+    sealed = local.seal(work)
+             ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0fb80ffd22f/native-receiving-candidate/training/decision_models/paired_decoder_local_load.py", line 464, in seal
+    checkpoint(evidence / "local-load-receipt.json", receipt, exclusive=True)
+  File "/workspace/scratch/d0fb80ffd22f/native-receiving-candidate/training/decision_models/liquid_cpu_canary.py", line 101, in checkpoint
+    descriptor = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+                                                    ^^^^^^^^^^^^^^
+AttributeError: module 'os' has no attribute 'O_DIRECTORY'. Did you mean: 'O_DIRECT'?
+
+----------------------------------------------------------------------
+Ran 1 test in 0.090s
+
+FAILED (errors=1)

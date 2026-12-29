@@ -60,13 +60,16 @@ def _hardware_matches(inventory, receipt, inventory_digest):
             _need(hardware[key] == observation["value"], "return_hardware_" + key)
 
 
-def _prepare(root, inventory_name, paired_names, manifest_name):
+def _prepare(root, inventory_name, paired_names, manifest_name, local_load_name=None):
     root = Path(root).resolve(strict=True)
     _need(root.is_dir(), "return_input_directory")
-    _need(bool(paired_names) == (manifest_name is not None), "return_manifest_receipt_pair_required")
+    _need(not (paired_names and local_load_name), "return_separate_collection_profiles_required")
+    _need(bool(paired_names or local_load_name) == (manifest_name is not None), "return_manifest_receipt_pair_required")
     inventory_name = _name(inventory_name)
     paired_names = [_name(name) for name in paired_names]
-    selected = [inventory_name, *paired_names] + ([] if manifest_name is None else [_name(manifest_name)])
+    local_load_name = None if local_load_name is None else _name(local_load_name)
+    selected = [inventory_name, *paired_names] + ([] if local_load_name is None else [local_load_name])
+    selected += [] if manifest_name is None else [_name(manifest_name)]
     _need(len({name.casefold() for name in selected}) == len(selected), "return_duplicate_input")
     files, aliases = {}, {}
     total = 0
@@ -125,7 +128,7 @@ def _prepare(root, inventory_name, paired_names, manifest_name):
                   and isinstance(entry["sha256"], str) and re.fullmatch(r"[0-9a-f]{64}", entry["sha256"]),
                   "return_manifest_member")
             name = _name((PurePosixPath(manifest_name).parent / _name(entry["path"])).as_posix())
-            _need(name.casefold() not in members and name not in (*paired_names, manifest_name),
+            _need(name.casefold() not in members and name not in (*paired_names, local_load_name, manifest_name),
                   "return_duplicate_manifest_member")
             members.add(name.casefold())
             raw = read(name)
@@ -153,7 +156,7 @@ def _prepare(root, inventory_name, paired_names, manifest_name):
 
     result = {
         "profile": "device-evidence-return", "schema_version": 1,
-        "status": "review_only" if paired else "inventory_only", "admission": "none",
+        "status": "review_only" if paired or local_load_name else "inventory_only", "admission": "none",
         "execution_authorized": False, "qualification_admitted": False,
         "measurements_authenticated": False, "rights_authenticated": False,
         "inventory": {"path": inventory_name, "input_sha256": inventory_digest,
@@ -169,12 +172,28 @@ def _prepare(root, inventory_name, paired_names, manifest_name):
             "No local native collector, execution condition, task qualification or deployment approval is supplied.",
         ],
     }
+    if local_load_name is not None:
+        from . import paired_decoder_local_load as local
+        parent = PurePosixPath(manifest_name).parent
+        _need(PurePosixPath(local_load_name).parent == parent
+              and PurePosixPath(inventory_name) == parent / "device-inventory.json",
+              "return_local_load_layout")
+        originals = {PurePosixPath(name).relative_to(parent).as_posix(): raw
+                     for name, raw in files.items() if name.casefold() in members}
+        raw = read(local_load_name)
+        receipt = decode_object(raw, MAX_FILE_BYTES)
+        expected = local.return_receipt(originals, files[manifest_name])
+        _need(canonical_bytes(receipt) == canonical_bytes(expected), "return_local_load_receipt_changed")
+        _need(expected["inventory_sha256"] == inventory_digest, "return_inventory_byte_binding")
+        result["local_load_receipt"] = {**_identity(local_load_name, raw), "summary": expected}
+        result["files"] = [_identity(name, raw) for name, raw in sorted(files.items())]
+        result["limitations"][-1] = "Local load readiness is review-only; no completion, task qualification or deployment approval."
     return result, files
 
 
-def create_bundle(root, inventory_name, paired_names, manifest_name, output):
+def create_bundle(root, inventory_name, paired_names, manifest_name, output, *, local_load_name=None):
     """Copy only declared original evidence into a new directory; manifest last."""
-    result, files = _prepare(root, inventory_name, paired_names, manifest_name)
+    result, files = _prepare(root, inventory_name, paired_names, manifest_name, local_load_name)
     output = Path(output)
     output.mkdir(exist_ok=False)
     for name, raw in files.items():
@@ -197,7 +216,8 @@ def validate_bundle(root):
     try:
         manifest_name = value["evidence_manifest"]["path"] if value["evidence_manifest"] is not None else None
         result, files = _prepare(root, value["inventory"]["path"],
-                                 [row["path"] for row in value["paired_receipts"]], manifest_name)
+                                 [row["path"] for row in value["paired_receipts"]], manifest_name,
+                                 value["local_load_receipt"]["path"] if "local_load_receipt" in value else None)
     except (KeyError, TypeError) as error:
         raise ValueError("return_manifest_shape") from error
     _need(canonical_bytes(value) == canonical_bytes(result), "return_manifest_changed")
@@ -217,13 +237,15 @@ def main(argv=None):
     create.add_argument("--root", required=True, type=Path)
     create.add_argument("--inventory", required=True)
     create.add_argument("--paired", action="append", default=[])
+    create.add_argument("--local-load", help="original separately activated local load-only receipt")
     create.add_argument("--evidence-manifest")
     create.add_argument("--output", required=True, type=Path)
     commands.add_parser("validate").add_argument("root", type=Path)
     args = parser.parse_args(argv)
     try:
         if args.command == "create":
-            result = create_bundle(args.root, args.inventory, args.paired, args.evidence_manifest, args.output)
+            result = create_bundle(args.root, args.inventory, args.paired, args.evidence_manifest, args.output,
+                                   local_load_name=args.local_load)
             root = args.output
         else:
             result = validate_bundle(args.root)

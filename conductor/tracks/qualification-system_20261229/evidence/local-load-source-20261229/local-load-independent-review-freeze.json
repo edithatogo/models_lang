@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/consumer_d03",
+  "author": "/root/science_reconciliation",
+  "disposition": "accepted_for_source_integration",
+  "open_substantive_findings": 0,
+  "resolved_findings": [
+    "R1"
+  ],
+  "reviewed_source_files": {
+    "training/decision_models/paired_decoder_local_load.py": {
+      "bytes": 34349,
+      "sha256": "a11f758573aa76ce918acfdda4eb03052a153c53363a29aa570d74adb3f0ae9b",
+      "git_blob": "618a6aa787dba8a4e7dc4c3f69d977e6a98a0834"
+    },
+    "training/decision_models/paired_decoder_local_load.json": {
+      "bytes": 1558,
+      "sha256": "4177c72ff6bbffea461d2c80a0807d1c813c90b2ce22a9049952823b832512bf",
+      "git_blob": "e393d980502acca2ea859d6645a72ab5337c0118"
+    },
+    "training/tests/test_paired_decoder_local_load.py": {
+      "bytes": 33653,
+      "sha256": "7b40691582c0ccdc4c784da3b58d1c0efdc202c2d8d8a5018fa1b9dcf8772305",
+      "git_blob": "17624b6db9a833cbca8f1d7f5092a3db3c1a1d33"
+    },
+    "training/decision_models/device_evidence_intake.py": {
+      "bytes": 13603,
+      "sha256": "f2d49ff155ef906aa59a95aac152aec0c79dfcd7ebea6aa2c733d7b4bc379c1c",
+      "git_blob": "cae079fdf8389e2781f87b9f846faf4e4b8eda7e"
+    },
+    "training/tests/test_device_evidence_intake.py": {
+      "bytes": 18907,
+      "sha256": "d374d0bdab8447e5bd6b12f59a881751e0ee1123e27e0b5e2ba53f83855534dc",
+      "git_blob": "8a004eccc1d0a80363960fd36336348d4a1568b4"
+    },
+    "docs/paired-decoder-local-load.md": {
+      "bytes": 12651,
+      "sha256": "81d16e6a9b9df717277bd4eb00c6d665f0f654a7c36016f4027ac523ef2502db",
+      "git_blob": "94ec5f1c7fcb872f483c185e4333eaf0d66a9b33"
+    }
+  },
+  "artifacts": {
+    "local-load-independent-review.md": {
+      "bytes": 10616,
+      "sha256": "403bdeb43e4e851fb4438f9ee11144015d48642b364ecda7ad13f665fff770dd"
+    },
+    "local-load-independent-checks.json": {
+      "bytes": 9618,
+      "sha256": "a9c3985a1a57155e11e3ca1ae8b77e57877e0d94d04e74703748474290866a9d"
+    },
+    "local_load_independent_checks.py": {
+      "bytes": 8809,
+      "sha256": "40af288a2d63340e9dd4d1d2c0bb6c28df55996177742705f9effffdd60aefaa"
+    },
+    "local-load-independent-focused-final.log": {
+      "bytes": 148,
+      "sha256": "5a2b478c4919c025b11559a119a2a806ef4a88e91eb2b8b7405603456f38d755"
+    },
+    "local-load-independent-fixtures.log": {
+      "bytes": 1172,
+      "sha256": "32e33a6ce2cdb0a8d35a550bc3143d3c87ec3650f70f45139237f28d4a4f1778"
+    },
+    "local-load-review-r1-red.log": {
+      "bytes": 1465,
+      "sha256": "a7dd5554c5ad2a5705725ea9a1d57581b41c42ab4f746bd8eb33511965944748"
+    },
+    "local-load-offline-check-final-r1.log": {
+      "bytes": 7155,
+      "sha256": "37491295a5ac942965b1d2edfd4b215a09d505285426518c5f8b3d8dd764f2b7"
+    }
+  },
+  "independent_validation": {
+    "focused_passed": 59,
+    "focused_subtests_passed": 132,
+    "additional_authored_tests_passed": 6
+  },
+  "author_full_validation_log_inspected": {
+    "passed": 815,
+    "subtests_passed": 1317,
+    "skipped": 7,
+    "warnings": 1,
+    "strict_mypy_files": 8,
+    "independently_reexecuted": false
+  },
+  "native_execution": false,
+  "actual_native_saved_response_scoring": false,
+  "activation_or_qualification_admitted": false,
+  "candidate_source_edited_by_reviewer": false,
+  "integration_target": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+  "administrative_main_protection_observed": false
+}

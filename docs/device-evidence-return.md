@@ -6,13 +6,14 @@ It validates the existing contracts and copies the original bytes into a new
 directory. It does not run a model, install a runtime, download assets, publish
 files, authenticate measurements or create a qualification record.
 
-**Personal-device native execution remains separate.** The repository's paired
-load and decoding controllers run only under their received hosted conditions.
-A local native condition and collector are not implemented by this return tool.
-Do not recreate GitHub environment variables to invoke the hosted controllers,
-or relabel fictional test fixtures as observed receipts. You can return an
-inventory now, or portable receipts produced by a separately permitted external
-collector. This is not a turnkey local native-model test command.
+**Personal-device native execution remains separate.** The new
+[Debian 13 load-only adapter](paired-decoder-local-load.md) supplies a distinct
+x86-64/glibc CPU condition and a `--local-load` return route. Its source is
+disabled pending receiving and a separate activation bound to the actual
+received commit and independent review. It makes no completion request and
+does not qualify decoding or task performance. The existing hosted controllers
+retain their own conditions; do not emulate their GitHub environment locally.
+Inventory and already permitted portable-receipt returns remain available now.
 
 ## Inventory-only return
 
@@ -141,8 +142,10 @@ packaging implementation makes no filesystem power-loss durability claim.
 ## Local native preparation: the remaining QS-04 / C2 / C4 boundary
 
 Inventory collection and return validation are ready to run using the commands
-above. **Generating native paired receipts on a personal device still requires
-collector implementation and review.** This is the existing
+above. The held Debian 13 adapter completes source preparation for one
+load-only condition; its separately reviewed activation and the owner's actual
+receipts remain necessary. **Local native text-decoding and other OS/backend
+conditions still need their own implementation and review.** This is the existing
 [QS-04 device/runtime work](../conductor/tracks/qualification-system_20261229/qs04-devices-runtimes.md),
 under [C2 hardware discovery and C4 reproducible runs](../conductor/tracks/local-model-qualification_20261108/index.md).
 The following prerequisites do not create a separate programme or close that
@@ -208,7 +211,8 @@ missing observations cannot be replaced by total installed RAM or estimates.
 
 | Device route | Remaining source and evidence gap |
 | --- | --- |
-| Linux x64 CPU, including a Linux NAS | Reuse the existing readers where the actual host exposes complete accounting, but implement the local condition/source identity and retain actual process-group, executable/library, affinity and terminal-resource proof. A container's hidden ancestor limits or an unobservable process tree cannot be treated as unlimited capacity. |
+| Debian 13 x64/glibc CPU, including the intended Linux NAS | The [held load-only adapter](paired-decoder-local-load.md) reuses exact readers, acquisition, process and resource proof. Receive source and its separate activation, then obtain the owner's actual prerequisites and complete receipt bundle. No local decoding or hardware compatibility is inferred. |
+| Other Linux x64 CPU | Review the actual OS/runtime condition and complete accounting before reusing the adapter. Hidden ancestor limits or an unobservable process tree cannot be treated as unlimited capacity. |
 | Linux ARM64 | The same local condition and resource requirements apply; additionally verify an ARM64 runtime build and its libraries. The pinned Ubuntu x64 executable is not interchangeable. |
 | Windows x64 or ARM64 | A matching native runtime/build and local collector are absent. Implement and test Windows process ownership, descendant cleanup, effective job/process memory limits, executable/library identity and timing/resource observations. The inventory's OS-visible RAM does not establish those limits. |
 | macOS Intel or Apple Silicon | A matching build and local collector are absent. Bind actual process/library identity, cleanup, effective memory and clocks. CPU and Metal are separate backend conditions; total unified memory alone does not establish usable inference capacity or GPU peak usage. |
@@ -219,8 +223,9 @@ runtime/backend, whether execution would be native or inside a VM/container,
 and any preferred time/memory constraints. These are inputs for selecting the
 smallest relevant condition, not instructions to run an unreviewed controller.
 No remote connection or access to personal devices is required for this
-handoff. The implementation agent's next action is to add the selected local
-condition and OS evidence adapter using the reuse points above, with fault and
-return-bundle tests. Until that source is implemented, independently reviewed
-and received, the turnkey local commands here collect and return inventory;
-already permitted external portable evidence can use the existing return path.
+handoff. The immediate implementation step for Debian 13 is actual source
+receiving followed by the narrowly bound activation described in its guide.
+Other selected local conditions still require their OS evidence adapter and
+fault/return tests. The commands above collect and return inventory or already
+permitted portable evidence; the separate local guide supplies the complete
+load-only run/create/validate sequence after activation.

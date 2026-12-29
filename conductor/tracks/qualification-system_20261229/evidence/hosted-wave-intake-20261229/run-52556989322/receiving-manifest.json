@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "analysis_run_id": "52556989322",
+  "files": {
+    "analysis-manifest.json": {
+      "bytes": 5854,
+      "sha256": "589545e8bc1e913e1e043352a39ba5b9ebc83186606ff1b12b58a261243f3a8b"
+    },
+    "consumer-evaluation-intake.json": {
+      "bytes": 501,
+      "sha256": "de3a34edfca813dfa65aca133ff89ef71ac3f6d64268c68bf205d2a38da8477a"
+    },
+    "consumer-wrapper.json": {
+      "bytes": 914186,
+      "sha256": "b45728ce5ca0320ef34ebd2b21f85bba9b14d34d9231dcc3e8a625437e51922e"
+    },
+    "evaluator-identity.json": {
+      "bytes": 202,
+      "sha256": "a4306736319ac3811b6210af9a5c25162f157acfc3291af5168b75319540f8c7"
+    },
+    "import-receipt.json": {
+      "bytes": 5904,
+      "sha256": "e18e485134a2410523fd0b965d94168852dc9c4bcd46a8fcaa180b9dbafd48ba"
+    },
+    "intake-receipt.json": {
+      "bytes": 917434,
+      "sha256": "1eec9e563de452b9dd15e30bc069953208e3a48fd5c711718857378af44b8859"
+    },
+    "original-workflow-artifact.zip": {
+      "bytes": 865872,
+      "sha256": "3bc6669952dd053f59c150f2b271dae8216f3e70b3d4a7396b478a6ed0a5c7b1"
+    },
+    "raw-evaluation.json": {
+      "bytes": 296736,
+      "sha256": "25163bcd7fe0083b476320f12473dcc4461d09e03d3a91a41ef8a6ef4095feb6"
+    }
+  },
+  "original_byte_verification": {
+    "run_id": "52556989322",
+    "source": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+    "files_verified": 39,
+    "archive_members_verified": 29,
+    "wrapper_sha256": "b45728ce5ca0320ef34ebd2b21f85bba9b14d34d9231dcc3e8a625437e51922e",
+    "raw_evaluation_sha256": "25163bcd7fe0083b476320f12473dcc4461d09e03d3a91a41ef8a6ef4095feb6",
+    "profile": "d03-wave-52524294766-v1",
+    "intake_status": "review_only",
+    "metrics_recomputed": false,
+    "qualification_admitted": false,
+    "deployment_authorised": false
+  },
+  "catalogue_envelope": "catalog/evaluations/repository-standards-d03-wave-52556989322.json",
+  "original_artifact_contains_complete_producer_and_replay_files": true,
+  "metrics_recomputed": false,
+  "qualification_admitted": false
+}

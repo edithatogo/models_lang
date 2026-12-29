@@ -1,0 +1,1646 @@
+{
+  "archives": [
+    {
+      "bytes": 327520,
+      "files": {
+        "artifacts-metadata.json": {
+          "bytes": 22,
+          "sha256": "fb09a9699b26ad536855bb4263ff01baa31a107d9af48b348e96cb4a9eb2b8d9"
+        },
+        "jobs-api-original.json": {
+          "bytes": 4121,
+          "sha256": "7ba483832c7aa576a48e00faa483a6783d237a15ce8bcfd2c3ea087dae8c771c"
+        },
+        "jobs-metadata.json": {
+          "bytes": 2580,
+          "sha256": "201f00288eb18a3125a7dba5638366cfa6e754f94fe05ad86c25be1d62864915"
+        },
+        "log-acquisition-manifest.json": {
+          "bytes": 2383,
+          "sha256": "c888cff4a4e76ee83eba8b553ab15660ad7c7d5f4c7b33c0c13bee9646b0e3d1"
+        },
+        "original-job-162615352315.log": {
+          "bytes": 28850,
+          "sha256": "641131e92b5c4f7dc70c3a9c4ff81b5750c63d9148841a342efc15e956298e47"
+        },
+        "original-job-162615511288.log": {
+          "bytes": 346208,
+          "sha256": "5d7e32a5ed7064693ddf43baa581d2810b348e23457d30000cf8c77282ffe9be"
+        },
+        "receipt-verification.json": {
+          "bytes": 32699,
+          "sha256": "8909a48a2ed804ecc1344774c316c780320f45eba4b26d606810d3980dda4196"
+        },
+        "reconstructed/evidence/capacity.json": {
+          "bytes": 273,
+          "sha256": "17d84687f080c4f39b92b14a8e8eae62a770da6d32465e08ede151bd43f63f43"
+        },
+        "reconstructed/evidence/device-inventory.json": {
+          "bytes": 6940,
+          "sha256": "bba9952c60ec316070cb14df9a7fe13d520c8e02f35b8f931d33fec647be9daa"
+        },
+        "reconstructed/evidence/dflash2-launch.json": {
+          "bytes": 3469,
+          "sha256": "3e383050beae4cdc938a55c2008956cdb2cefda5556c4a9fc4ee80753c62670a"
+        },
+        "reconstructed/evidence/dflash2-start.json": {
+          "bytes": 130,
+          "sha256": "eb09964d7dd14e4de5f8cf9b3127b83413ddccaa1740296211c9d961b9a71652"
+        },
+        "reconstructed/evidence/dflash2/result.json": {
+          "bytes": 5308,
+          "sha256": "f442a7d7f6b14ee1efc0987fe3e1a2ab7fc14b91046f46923a7fe14fe1691377"
+        },
+        "reconstructed/evidence/dflash2/server.log": {
+          "bytes": 2211,
+          "sha256": "2f7dc793613ccc6c0f381e3ca819d2c41c3fb77ef210efd5d444a8395ae043d2"
+        },
+        "reconstructed/evidence/dflash2/start.json": {
+          "bytes": 272,
+          "sha256": "79ef4504135a860d1d1684fff6f2948a5e4361c41c89153d0f4b244ce823cefc"
+        },
+        "reconstructed/evidence/dflash2/step-000.json": {
+          "bytes": 183,
+          "sha256": "09bbebc8dd995dddae9acb3d02e8a975f2e5aef6f6b766d5c25a3e39e5502887"
+        },
+        "reconstructed/evidence/dflash2/step-001.json": {
+          "bytes": 19813,
+          "sha256": "31708a579376b86f90520bb1e6d19213a660505123bfc952bba4d803b559fb86"
+        },
+        "reconstructed/evidence/dspark-launch.json": {
+          "bytes": 3463,
+          "sha256": "9fd76afddc3ff615428fc58fffd2ae2d27ca71ee17e53df60931f805bac2b017"
+        },
+        "reconstructed/evidence/dspark-start.json": {
+          "bytes": 129,
+          "sha256": "3d635e63ad10173eb236c0c7b72c3dd4e1a39450a5d8e2e22a3c2489cf233352"
+        },
+        "reconstructed/evidence/dspark/result.json": {
+          "bytes": 5301,
+          "sha256": "b35465242f01d085e99be52eb09e284906fe43597d3076088d9797c078902dc5"
+        },
+        "reconstructed/evidence/dspark/server.log": {
+          "bytes": 2312,
+          "sha256": "6770ad128d947aa14afd58586217745f9a83eb01da535e6be9bb02cce2b633d9"
+        },
+        "reconstructed/evidence/dspark/start.json": {
+          "bytes": 272,
+          "sha256": "7e09d480fec5b7cc732f3892be62ed6b12b14b57c2c3d496a3484aef6598edc0"
+        },
+        "reconstructed/evidence/dspark/step-000.json": {
+          "bytes": 183,
+          "sha256": "09bbebc8dd995dddae9acb3d02e8a975f2e5aef6f6b766d5c25a3e39e5502887"
+        },
+        "reconstructed/evidence/dspark/step-001.json": {
+          "bytes": 19813,
+          "sha256": "160d6b81b194f9943a1ab0f49f543ec91b8b67e50b4926b57ba778c3893676a2"
+        },
+        "reconstructed/evidence/evidence-manifest.json": {
+          "bytes": 9630,
+          "sha256": "4f7f6242602bbebdd93c1ed0dce0d822ab092c9e5182459348b9b793a8a74fd5"
+        },
+        "reconstructed/evidence/metadata-dflash2.json": {
+          "bytes": 9084,
+          "sha256": "c085aa277dce42ef2846cea9524aba1ce834ecbac641722ce91491713bc53d3e"
+        },
+        "reconstructed/evidence/metadata-dflash2.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "reconstructed/evidence/metadata-dspark.json": {
+          "bytes": 9289,
+          "sha256": "59eb56174e546afdf315e5c59d60e616305a1a2a63a45ed0dfd444352882b667"
+        },
+        "reconstructed/evidence/metadata-dspark.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "reconstructed/evidence/metadata-projector.json": {
+          "bytes": 8423,
+          "sha256": "a01d086b1f82845bcaf66b7bd4a45e712864b8d3b2fdba89c04d74d23db5dbb5"
+        },
+        "reconstructed/evidence/metadata-projector.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "reconstructed/evidence/metadata-target.json": {
+          "bytes": 10029,
+          "sha256": "e71eed80307e466e25bf0d80d432fa27fac875c94ba26d8ad3f20cd9a911e5f7"
+        },
+        "reconstructed/evidence/metadata-target.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "reconstructed/evidence/plan.json": {
+          "bytes": 8634,
+          "sha256": "fdb2580403c992ceadb09c334f7414c79b0bf2189042c32065bf0f83cd5f1dbd"
+        },
+        "reconstructed/evidence/reader-check.log": {
+          "bytes": 30,
+          "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+        },
+        "reconstructed/evidence/reader-install.log": {
+          "bytes": 1239,
+          "sha256": "b94e49e789bef33865cd0a37469297938a6b34a7b7df1f59391b37cd541eff96"
+        },
+        "reconstructed/evidence/reader-source.json": {
+          "bytes": 2382,
+          "sha256": "5c6912218df5851ebc78610bf9b98e8ab39bb8083a256cc3b9440f5fb5b15b13"
+        },
+        "reconstructed/evidence/reader-venv.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "reconstructed/evidence/reader-wheels.json": {
+          "bytes": 713,
+          "sha256": "c6a8cf72238bef931eaf68ccce0e490255648681b615472bccbd4c8f6242d493"
+        },
+        "reconstructed/evidence/receipt.json": {
+          "bytes": 9700,
+          "sha256": "8398cbd36f74b29801e0aed0666b254851f23846d7c6eaf4346702330b1428cf"
+        },
+        "reconstructed/evidence/rights-review.json": {
+          "bytes": 1488,
+          "sha256": "73f6f2e73bdaec8e5937faf186c43469fef22c64d7d86867ea07daf9fb0865b2"
+        },
+        "reconstructed/evidence/runtime-attestation.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "reconstructed/evidence/runtime-extraction.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "reconstructed/evidence/runtime-help.log": {
+          "bytes": 64511,
+          "sha256": "a04e5e2da8e076512aa4ee57783906721d977527a80fce8388cb4915f13a53ac"
+        },
+        "reconstructed/evidence/runtime-version.log": {
+          "bytes": 90,
+          "sha256": "0d3144376e4ca6d2a0540fb1628c21ba99313e66613530b9dd90a32bea60a575"
+        },
+        "reconstructed/evidence/runtime.json": {
+          "bytes": 605,
+          "sha256": "ec4da8429e82c1fc3e026070f3267eb47b50780c00afa421509790cc5a6029f5"
+        },
+        "reconstructed/evidence/standard-launch.json": {
+          "bytes": 2551,
+          "sha256": "c5433fcdd129ed9b9416103ef61a703bcb6f2f61d22af240c8d21098eda31b75"
+        },
+        "reconstructed/evidence/standard-start.json": {
+          "bytes": 131,
+          "sha256": "ba094e3e8266ef5e78032290b84bd34e60ed7eca17ae5227634080871f28d8d3"
+        },
+        "reconstructed/evidence/standard/result.json": {
+          "bytes": 5298,
+          "sha256": "0efb1b7de0a8e6904e3b3d539ed8e86be913868fe7510ced1f52f7f55a4c5a44"
+        },
+        "reconstructed/evidence/standard/server.log": {
+          "bytes": 1567,
+          "sha256": "f88093020aae7db3222ee725c8c1aeb11ba0d41deae1238b25a4622474e4c5aa"
+        },
+        "reconstructed/evidence/standard/start.json": {
+          "bytes": 272,
+          "sha256": "85c7c6f31febd1173e3f3beb84559a532c2f0a779caa7ec119e66c02bb4e7734"
+        },
+        "reconstructed/evidence/standard/step-000.json": {
+          "bytes": 183,
+          "sha256": "09bbebc8dd995dddae9acb3d02e8a975f2e5aef6f6b766d5c25a3e39e5502887"
+        },
+        "reconstructed/evidence/standard/step-001.json": {
+          "bytes": 19813,
+          "sha256": "0c7c87f4d831f4baa85a1a785ac020384c60f007e842bb8b2cfc76dc61946756"
+        },
+        "reconstructed/original-job.log": {
+          "bytes": 346208,
+          "sha256": "5d7e32a5ed7064693ddf43baa581d2810b348e23457d30000cf8c77282ffe9be"
+        },
+        "reconstructed/reconstruction.json": {
+          "bytes": 22687,
+          "sha256": "f4de679c9790f1036443d4e39779766627f3f99c47a1715d5368e7b3bd12ef48"
+        },
+        "run-metadata.json": {
+          "bytes": 19826,
+          "sha256": "5c943be32f93840ddca0c3378186f9fecc522020f18b4700491ec288bdc00f62"
+        }
+      },
+      "kind": "vision",
+      "path": "paired-vision-52557389537-original-receiving.zip",
+      "run_id": "52557389537",
+      "sha256": "f5cfc9154269d9ac95983987cc946c1254e0d9746275b7db73cc8b642fa5e1cb",
+      "transport": "Locally packaged unchanged connector-returned decoded job logs, original API data, exactly reconstructed complete exporter files, separately labelled diagnostic excerpts and derived verification; not a GitHub artifact ZIP."
+    },
+    {
+      "bytes": 1728812,
+      "files": {
+        "artifacts-metadata.json": {
+          "bytes": 22,
+          "sha256": "fb09a9699b26ad536855bb4263ff01baa31a107d9af48b348e96cb4a9eb2b8d9"
+        },
+        "jobs-api-original.json": {
+          "bytes": 4059,
+          "sha256": "5ae7896b070950acd40b2fe43a1deb96d62f31a00206cc41ff77c1d3f023f825"
+        },
+        "jobs-metadata.json": {
+          "bytes": 2534,
+          "sha256": "3b64d9aa86fd3afb1dee8777d7b74dac62e6c6f00bcfc8ee9552c7774fc0b5d5"
+        },
+        "log-acquisition-manifest.json": {
+          "bytes": 2273,
+          "sha256": "57d987cdb9f3a5adaac6388365372295604509f505f601d1406227bb2bf26f92"
+        },
+        "original-job-162615849330.log": {
+          "bytes": 34893,
+          "sha256": "3a6ae4e89a14c413fe49655d3fadd59025ba0ccaed678f88a520c5d4e1feb5f2"
+        },
+        "original-job-162616049314.log": {
+          "bytes": 1713028,
+          "sha256": "3d2aec117664a5dfbcf7fa6501499f88e1b60c657cf71389847d010eadea76e3"
+        },
+        "receipt-verification.json": {
+          "bytes": 152463,
+          "sha256": "f710cb919b654c6af6cc52a7bc89a855cc6ccb40c075d72ac524b59bd16e341d"
+        },
+        "reconstructed/evidence/arms/000/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/000/launch.json": {
+          "bytes": 1729,
+          "sha256": "a39b9d7fb831b30b28added341ba5bd09e8f0c6bb77a1d4cd9bf4cf722a4955b"
+        },
+        "reconstructed/evidence/arms/000/ready.json": {
+          "bytes": 172,
+          "sha256": "22baf9c90dd23ec130722c051bda1c8b8bfe2b7e719f67a7ca3df70e52370028"
+        },
+        "reconstructed/evidence/arms/000/resource-ack.json": {
+          "bytes": 133,
+          "sha256": "f17f3f8120fa9fd4946c57af80d8f2738f17f63b16ab606cc91647768a8c8590"
+        },
+        "reconstructed/evidence/arms/000/step-000.json": {
+          "bytes": 19801,
+          "sha256": "6fba3a969fd8e3e015c8d67a2658055011ec6da3af94834889e242b6ad97febe"
+        },
+        "reconstructed/evidence/arms/000/step-001.json": {
+          "bytes": 682,
+          "sha256": "bed9d77f5111b398daad3afd74ad233f3b20381cbc7721c8d613d66d3611de6a"
+        },
+        "reconstructed/evidence/arms/000/step-002.json": {
+          "bytes": 790,
+          "sha256": "546116374bed05048ed3f88985463e3824d4b8bd428f2d83e4ae89f6e75ad372"
+        },
+        "reconstructed/evidence/arms/000/step-003.json": {
+          "bytes": 3490,
+          "sha256": "9c4e7e0ee0820740574d05d214cf6369ce66d9b4cadc18e4d24625424c31bc3f"
+        },
+        "reconstructed/evidence/arms/000/supervision.json": {
+          "bytes": 1297,
+          "sha256": "14e4cdcb620bf4724ceda1603fc8565934ad6812f88bd549b2c9cbff9182df0e"
+        },
+        "reconstructed/evidence/arms/000/task-finished.json": {
+          "bytes": 124,
+          "sha256": "b469fb5f805d760f166369a04c3ef25f489afdd1b6633b726185cc3baaf68741"
+        },
+        "reconstructed/evidence/arms/000/transaction-start.json": {
+          "bytes": 38,
+          "sha256": "a990ad3f2e7e82ad5ee863b747ac860802acc9c7dd7880498e7de369fccc6d25"
+        },
+        "reconstructed/evidence/arms/000/worker-result.json": {
+          "bytes": 8405,
+          "sha256": "de379f6ceaceb172780405c9af7eb7fde6a9bb7ea81fa4d34ea6eccba59d6b10"
+        },
+        "reconstructed/evidence/arms/001/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/001/launch.json": {
+          "bytes": 2477,
+          "sha256": "3de6de643b0b244d035550601d251b780819eabaacc0650f9bce3088eed5787d"
+        },
+        "reconstructed/evidence/arms/001/ready.json": {
+          "bytes": 172,
+          "sha256": "9ed2c8ab602c8b005430887a19f310ad728b5f650f20902730e71bb2f78b1f6e"
+        },
+        "reconstructed/evidence/arms/001/resource-ack.json": {
+          "bytes": 133,
+          "sha256": "f2763aa5e64ceef087f5bd711ee5599d68ec9b716da0fd3359f404a03bb960b7"
+        },
+        "reconstructed/evidence/arms/001/step-000.json": {
+          "bytes": 19801,
+          "sha256": "7a96ef096a5f5ca7b13cbf52a2216bf7c9779224bc01de5f1a9e1c1d22343347"
+        },
+        "reconstructed/evidence/arms/001/step-001.json": {
+          "bytes": 682,
+          "sha256": "bed9d77f5111b398daad3afd74ad233f3b20381cbc7721c8d613d66d3611de6a"
+        },
+        "reconstructed/evidence/arms/001/step-002.json": {
+          "bytes": 790,
+          "sha256": "546116374bed05048ed3f88985463e3824d4b8bd428f2d83e4ae89f6e75ad372"
+        },
+        "reconstructed/evidence/arms/001/step-003.json": {
+          "bytes": 3546,
+          "sha256": "92234b7df07dd26e8cc98950e6becff15578a237645107b144d7ba15549933ca"
+        },
+        "reconstructed/evidence/arms/001/supervision.json": {
+          "bytes": 1258,
+          "sha256": "b7c3743b428e477844bb9beaf341fe84fe3191a0216b2d5a91cb4c6ff79df65e"
+        },
+        "reconstructed/evidence/arms/001/task-finished.json": {
+          "bytes": 124,
+          "sha256": "d22e38466f2ea614eb34e4f3832e80c5912e9436812e3d20b6e42be6a090e930"
+        },
+        "reconstructed/evidence/arms/001/transaction-start.json": {
+          "bytes": 38,
+          "sha256": "1e5a4ee1460d4a66e8f737bbb04f9daddfeffb5e9a1f7fc5516a491807ac7d9b"
+        },
+        "reconstructed/evidence/arms/001/worker-result.json": {
+          "bytes": 8824,
+          "sha256": "9f90e82fc557460e0a006c5541b42498600c22813e649b1d453e9fe8dadd9e04"
+        },
+        "reconstructed/evidence/arms/002/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/002/launch.json": {
+          "bytes": 2477,
+          "sha256": "54c947be1824ff442e34a11fb0a983356e08e3e62769f306a4be7d289762bc10"
+        },
+        "reconstructed/evidence/arms/002/ready.json": {
+          "bytes": 171,
+          "sha256": "aed5af7757c13bdef9423f572261757c0bd6cd2a415be72d654c184e3a148d58"
+        },
+        "reconstructed/evidence/arms/002/resource-ack.json": {
+          "bytes": 133,
+          "sha256": "d1e316338909792fda522089d792e69c1b2e467e9a2f723fdbf43fe0405ffd1d"
+        },
+        "reconstructed/evidence/arms/002/step-000.json": {
+          "bytes": 19801,
+          "sha256": "446fddc387f5ec04d10520c80ed189318f6bb799fdef7e2d6cfe405801a1442b"
+        },
+        "reconstructed/evidence/arms/002/step-001.json": {
+          "bytes": 591,
+          "sha256": "73c8c1283d05af10185074c29d1bbf78c673fd2c38852f7bf6f6b2ce060c0bfd"
+        },
+        "reconstructed/evidence/arms/002/step-002.json": {
+          "bytes": 663,
+          "sha256": "4d75a523c5ca685aa3763338b79056090d5c03af3f71ae9d11033917f1f20ec9"
+        },
+        "reconstructed/evidence/arms/002/step-003.json": {
+          "bytes": 3263,
+          "sha256": "66b6aa50190e696b6cb2dd7ea779c485a4821650a344e896a0c9cf7e1f98245f"
+        },
+        "reconstructed/evidence/arms/002/supervision.json": {
+          "bytes": 1172,
+          "sha256": "c3bb67eaafafcfb756a7b45e6c0dc4bb8202ae9fc3ae387bfb4554ada620a1c8"
+        },
+        "reconstructed/evidence/arms/002/task-finished.json": {
+          "bytes": 124,
+          "sha256": "bdd7c7e222fda18d8338209876cbef1cef91578ac60f8c743444824dd6358bde"
+        },
+        "reconstructed/evidence/arms/002/transaction-start.json": {
+          "bytes": 37,
+          "sha256": "48ecaafb17672dfe3b2840515e1bc8220f414a603d8c47a4e51199dd14549cdf"
+        },
+        "reconstructed/evidence/arms/002/worker-result.json": {
+          "bytes": 8495,
+          "sha256": "9e24714a5d211674555b883070b5c62241e82c12a67cfd3d76d93ae196b105c4"
+        },
+        "reconstructed/evidence/arms/003/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/003/launch.json": {
+          "bytes": 1729,
+          "sha256": "df61f40da4dce09d9e43d0e800074e817a073f8168fb16cdbf6c0cb96a5992e6"
+        },
+        "reconstructed/evidence/arms/003/ready.json": {
+          "bytes": 172,
+          "sha256": "ed42f490dfab3a3321c38fd99614d42472ce8fb4204cf335605d1210d6997b0e"
+        },
+        "reconstructed/evidence/arms/003/resource-ack.json": {
+          "bytes": 133,
+          "sha256": "9a4c0dbce9168918202539c7bdf214d88cc7f17e5b00a55d4e394cf51e1e7175"
+        },
+        "reconstructed/evidence/arms/003/step-000.json": {
+          "bytes": 19801,
+          "sha256": "24bfa240425b1f5d0c290d3c4456992d7ba0a326d51160d7d628e6012c287a98"
+        },
+        "reconstructed/evidence/arms/003/step-001.json": {
+          "bytes": 591,
+          "sha256": "73c8c1283d05af10185074c29d1bbf78c673fd2c38852f7bf6f6b2ce060c0bfd"
+        },
+        "reconstructed/evidence/arms/003/step-002.json": {
+          "bytes": 663,
+          "sha256": "4d75a523c5ca685aa3763338b79056090d5c03af3f71ae9d11033917f1f20ec9"
+        },
+        "reconstructed/evidence/arms/003/step-003.json": {
+          "bytes": 3199,
+          "sha256": "2d2aa75bc4412f415e3d1d7f9cc31a8dd3298da592a18690ad9b46131154dc73"
+        },
+        "reconstructed/evidence/arms/003/supervision.json": {
+          "bytes": 1086,
+          "sha256": "7ab0e3cfac4b1ade7e44f71b387ed69ee5501daff9a836f27c7d1e90824d9dba"
+        },
+        "reconstructed/evidence/arms/003/task-finished.json": {
+          "bytes": 124,
+          "sha256": "e69d0ee4dd280fc54611dd1817d5bab3d176805844fee0cb31b6f491e593029b"
+        },
+        "reconstructed/evidence/arms/003/transaction-start.json": {
+          "bytes": 38,
+          "sha256": "28d5816acd5a8c1f9cb7e35788d4d8d0d5c642767dcea7981ac78764690c1900"
+        },
+        "reconstructed/evidence/arms/003/worker-result.json": {
+          "bytes": 8069,
+          "sha256": "34999f7068477b1f17ee259550853acb48a473e6b35411cae4331abfb818face"
+        },
+        "reconstructed/evidence/arms/004/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/004/launch.json": {
+          "bytes": 1729,
+          "sha256": "879464bf4eff61dfa76291a2cff1ac32cdd788e409499f8c4991252e34a8dfee"
+        },
+        "reconstructed/evidence/arms/004/ready.json": {
+          "bytes": 172,
+          "sha256": "2c98c3e11d67e328e4f136a06fa0cf9cb2520f7938df409ad7d9fcf17b8494d7"
+        },
+        "reconstructed/evidence/arms/004/resource-ack.json": {
+          "bytes": 133,
+          "sha256": "7479f30b8276936ed1d76df5313fec2b537ee6b58318f09f90fdffae0090314a"
+        },
+        "reconstructed/evidence/arms/004/step-000.json": {
+          "bytes": 19801,
+          "sha256": "eb8f61ff989c806ad3e3fad3d69dc0234c6528ccbecf470b17f5432cc874e9e5"
+        },
+        "reconstructed/evidence/arms/004/step-001.json": {
+          "bytes": 633,
+          "sha256": "d286d39643ae0f403404cff739a6339f4d1651ee79cf085f53cf7c5b4147aacc"
+        },
+        "reconstructed/evidence/arms/004/step-002.json": {
+          "bytes": 785,
+          "sha256": "b79279221cc19526006167f371484a5910dbf8b4376bf8021b8df50df8cdbc3e"
+        },
+        "reconstructed/evidence/arms/004/step-003.json": {
+          "bytes": 3434,
+          "sha256": "cc16f82bbbe01b564c2aa2f29f1ee74e3ef7d18f8e7f2f833167cc196229e29a"
+        },
+        "reconstructed/evidence/arms/004/supervision.json": {
+          "bytes": 1173,
+          "sha256": "9fe69a6e59aab6f192bcd80d770fdc63f3014fdcd2a64915db0a6ab1369b5725"
+        },
+        "reconstructed/evidence/arms/004/task-finished.json": {
+          "bytes": 124,
+          "sha256": "25af56a4f4ded2d1ccaa514a1c5daf5eab770e36f3d480398afdd617db583e2c"
+        },
+        "reconstructed/evidence/arms/004/transaction-start.json": {
+          "bytes": 38,
+          "sha256": "cf2e01e089f2668fbdd21d9597408996bc5d3c719ed8f3f2a49f07e5b8a50329"
+        },
+        "reconstructed/evidence/arms/004/worker-result.json": {
+          "bytes": 8323,
+          "sha256": "0ecd75e291655a3722d63580469220b6538cfdfc2e33846c7f015aa8fcf5d646"
+        },
+        "reconstructed/evidence/arms/005/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/005/launch.json": {
+          "bytes": 2477,
+          "sha256": "42037bca1100dd96084c3937b22a7296cf9d2679d1f89324c8e09c123a64451c"
+        },
+        "reconstructed/evidence/arms/005/ready.json": {
+          "bytes": 172,
+          "sha256": "7c1be2624f714a5c3a024b50849f9b87d2963ffbc227fc30eca0d3bf00264834"
+        },
+        "reconstructed/evidence/arms/005/resource-ack.json": {
+          "bytes": 133,
+          "sha256": "768c28a7280c83dd0fce304a8582503fd91decd58a0191d392cdfb9f10a713d4"
+        },
+        "reconstructed/evidence/arms/005/step-000.json": {
+          "bytes": 19801,
+          "sha256": "f47c87ce1e012d9006229f0da709cbe4ce921371285c75d58e8715f7d725d9db"
+        },
+        "reconstructed/evidence/arms/005/step-001.json": {
+          "bytes": 633,
+          "sha256": "d286d39643ae0f403404cff739a6339f4d1651ee79cf085f53cf7c5b4147aacc"
+        },
+        "reconstructed/evidence/arms/005/step-002.json": {
+          "bytes": 785,
+          "sha256": "b79279221cc19526006167f371484a5910dbf8b4376bf8021b8df50df8cdbc3e"
+        },
+        "reconstructed/evidence/arms/005/step-003.json": {
+          "bytes": 3494,
+          "sha256": "8558bf5f171ceed737eb84f247183c14426ea2d07e045e1bf43ca4c402b73273"
+        },
+        "reconstructed/evidence/arms/005/supervision.json": {
+          "bytes": 1252,
+          "sha256": "e90788b9fd917cadaaeb22a414bb243fbfa1d83df01d21ebe34158348ef5b15f"
+        },
+        "reconstructed/evidence/arms/005/task-finished.json": {
+          "bytes": 124,
+          "sha256": "fe1541077e38b565f24e3ac4e71cf87687ad60e8205ef6abe1a8bb97d24250e5"
+        },
+        "reconstructed/evidence/arms/005/transaction-start.json": {
+          "bytes": 38,
+          "sha256": "1a23d601690825d09c5bb4b086bac3838825a60c2988a69708582d7d5ded61b6"
+        },
+        "reconstructed/evidence/arms/005/worker-result.json": {
+          "bytes": 8746,
+          "sha256": "021a0d6e5a7dfffa37f18e2ac0b69ed2dbfb254eb7d4aa2d218137f4b25dc4ee"
+        },
+        "reconstructed/evidence/arms/006/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/006/launch.json": {
+          "bytes": 2477,
+          "sha256": "b67e93e5367842060bff5c838ee2edf4d62ede6333e31229956af300ee1110c1"
+        },
+        "reconstructed/evidence/arms/006/ready.json": {
+          "bytes": 172,
+          "sha256": "188f2f6543dc70fead767a26aedd2169a5a637ff840e7d16cc8721bf9b3be74f"
+        },
+        "reconstructed/evidence/arms/006/resource-ack.json": {
+          "bytes": 133,
+          "sha256": "1421df2291e5935d575f31047937b2cdd11a293c494f8dc06679ed60f604130c"
+        },
+        "reconstructed/evidence/arms/006/step-000.json": {
+          "bytes": 19801,
+          "sha256": "15f3bc7bbd25bfba308adb30d9e486127ddcb8395e7ade4f0f2427889f416d90"
+        },
+        "reconstructed/evidence/arms/006/step-001.json": {
+          "bytes": 673,
+          "sha256": "2fdb234efb19edbff70a5a58bf7fdf1e6f482fea4f59f68030025bdf804d1a1b"
+        },
+        "reconstructed/evidence/arms/006/step-002.json": {
+          "bytes": 737,
+          "sha256": "4f96967e3a147052b371fb405c411fe3882236d565cdee92db98479d95619215"
+        },
+        "reconstructed/evidence/arms/006/step-003.json": {
+          "bytes": 3377,
+          "sha256": "558992a6df5373410ad2bd4312af090c0a3abbe75d84fa65ed66429354ff84d6"
+        },
+        "reconstructed/evidence/arms/006/supervision.json": {
+          "bytes": 1215,
+          "sha256": "77d9cc8ea17ae8bf6e97eacac3c85c9539850e47e73866813265de303ff2e950"
+        },
+        "reconstructed/evidence/arms/006/task-finished.json": {
+          "bytes": 124,
+          "sha256": "f964827a8d701d4ade06fd7339bc58a14f7fed15ff6049d900350fe70249f697"
+        },
+        "reconstructed/evidence/arms/006/transaction-start.json": {
+          "bytes": 42,
+          "sha256": "0b29ff4b1ad80dae02e58b7089041a72119f61e4def7a116d668de75473903c2"
+        },
+        "reconstructed/evidence/arms/006/worker-result.json": {
+          "bytes": 8648,
+          "sha256": "9523d9df2f850576aceea5676dc6292dcf3ab3d7b9357285d999311c553f3970"
+        },
+        "reconstructed/evidence/arms/007/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/007/launch.json": {
+          "bytes": 1729,
+          "sha256": "487f8d02693dbd43634935820c0cb0d860c8d90b658bc132ff857a92906eb12e"
+        },
+        "reconstructed/evidence/arms/007/ready.json": {
+          "bytes": 172,
+          "sha256": "643ed471aa4c612680dc6ca61f1ca532f91fca665de90cbabdf2ae389c6b42fe"
+        },
+        "reconstructed/evidence/arms/007/resource-ack.json": {
+          "bytes": 133,
+          "sha256": "b0389262752bef3f3c22f97d8a47e1b80aca0e08911d49a196ee43d588268cfa"
+        },
+        "reconstructed/evidence/arms/007/step-000.json": {
+          "bytes": 19801,
+          "sha256": "5ee8d86e0329030738161be4033eb36210404faaee90fd19fb5ef173198722c3"
+        },
+        "reconstructed/evidence/arms/007/step-001.json": {
+          "bytes": 673,
+          "sha256": "2fdb234efb19edbff70a5a58bf7fdf1e6f482fea4f59f68030025bdf804d1a1b"
+        },
+        "reconstructed/evidence/arms/007/step-002.json": {
+          "bytes": 737,
+          "sha256": "4f96967e3a147052b371fb405c411fe3882236d565cdee92db98479d95619215"
+        },
+        "reconstructed/evidence/arms/007/step-003.json": {
+          "bytes": 3317,
+          "sha256": "a4a7061dc3202acf85ae40310c2039bac659dd815a7f2f8c1bdc806efdd04aa9"
+        },
+        "reconstructed/evidence/arms/007/supervision.json": {
+          "bytes": 1128,
+          "sha256": "93ec862532f0d2a5cd6215c6e57c5cdb197d1ef440b2e21f4b69fe6b1377d31b"
+        },
+        "reconstructed/evidence/arms/007/task-finished.json": {
+          "bytes": 124,
+          "sha256": "900c964f56772c982c82cf5bc6ea683dfe28cf913349999541b4f4f6347f3130"
+        },
+        "reconstructed/evidence/arms/007/transaction-start.json": {
+          "bytes": 42,
+          "sha256": "3ee255376455c5b3a774086a9dcba103c3d64f1c94c33a8efa5bb80c62a38480"
+        },
+        "reconstructed/evidence/arms/007/worker-result.json": {
+          "bytes": 8225,
+          "sha256": "c3736931368e522a807497ee4fbc3b69249fcfe3af22ac5023b2211237fb2956"
+        },
+        "reconstructed/evidence/arms/008/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/008/launch.json": {
+          "bytes": 1729,
+          "sha256": "5e7b67b97dc0c195b354ca3d66e2aae50d2fb6d83110c57bcecbac7cb51efc38"
+        },
+        "reconstructed/evidence/arms/008/ready.json": {
+          "bytes": 172,
+          "sha256": "543440ca8ea58be1a07f96890e720c3493903c1a802ce7df0721898698b49b3c"
+        },
+        "reconstructed/evidence/arms/008/resource-ack.json": {
+          "bytes": 133,
+          "sha256": "9616647ccd97f674a49016aee4a33f5fddf172804e145783b9f0deafc913ffb1"
+        },
+        "reconstructed/evidence/arms/008/step-000.json": {
+          "bytes": 19801,
+          "sha256": "16bb00d2cba92c8608249d1e1bb95d711ae4117967a4ff79d35969774212bab7"
+        },
+        "reconstructed/evidence/arms/008/step-001.json": {
+          "bytes": 626,
+          "sha256": "f052b9b4fff27068e35ced9e2235b78387acf58d0472cd9f2adf1e0b2a1e8bbb"
+        },
+        "reconstructed/evidence/arms/008/step-002.json": {
+          "bytes": 794,
+          "sha256": "db578f41ccdb435377dc4f7a75d179a610867e69ed5b5cdfff644a3b59e29f54"
+        },
+        "reconstructed/evidence/arms/008/step-003.json": {
+          "bytes": 3418,
+          "sha256": "cd58abaea8dd59167ec1ba2254d9571ff72bb49203a43bb3fdea39a00badcb63"
+        },
+        "reconstructed/evidence/arms/008/supervision.json": {
+          "bytes": 1174,
+          "sha256": "4b5bc910fc2027a925b146ad7d11f14ee0afe6adbf3391967df0c5699d92de4c"
+        },
+        "reconstructed/evidence/arms/008/task-finished.json": {
+          "bytes": 123,
+          "sha256": "b74d2d4d5fd55fade1add3984757d468937f62d22c1c8aca886915ca80cb03f0"
+        },
+        "reconstructed/evidence/arms/008/transaction-start.json": {
+          "bytes": 38,
+          "sha256": "91ace500930365c0f1783f1d951daf5a287a669c318a86ca1bd29fee5981fe98"
+        },
+        "reconstructed/evidence/arms/008/worker-result.json": {
+          "bytes": 8307,
+          "sha256": "3e1c54fbcffb1554e6e565044e593d800ee591b5889f729027f1584ff030c481"
+        },
+        "reconstructed/evidence/arms/009/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/009/launch.json": {
+          "bytes": 2477,
+          "sha256": "06a2dc76708a090d7faefe75f8e603969bd84c57240ee4c97ee5bcd38a430f84"
+        },
+        "reconstructed/evidence/arms/009/ready.json": {
+          "bytes": 172,
+          "sha256": "7c100cd240b7686b38483466e91269b49caeeca2a8dd3d7f0f44d234479f65e9"
+        },
+        "reconstructed/evidence/arms/009/resource-ack.json": {
+          "bytes": 133,
+          "sha256": "568105b555d39248a3a8c4f4c659310f303ec6accee4dc3e0455020a2e367b90"
+        },
+        "reconstructed/evidence/arms/009/step-000.json": {
+          "bytes": 19801,
+          "sha256": "9d83d3dedb1ec8ee0a8e6ad3c0ec1a71e897f4cf2a7ad9534b55ae489d94bf25"
+        },
+        "reconstructed/evidence/arms/009/step-001.json": {
+          "bytes": 626,
+          "sha256": "f052b9b4fff27068e35ced9e2235b78387acf58d0472cd9f2adf1e0b2a1e8bbb"
+        },
+        "reconstructed/evidence/arms/009/step-002.json": {
+          "bytes": 794,
+          "sha256": "db578f41ccdb435377dc4f7a75d179a610867e69ed5b5cdfff644a3b59e29f54"
+        },
+        "reconstructed/evidence/arms/009/step-003.json": {
+          "bytes": 3474,
+          "sha256": "c2eb3791eae86bf39a08424cd3dae6448776175874dc634dd34bc6978b2aef91"
+        },
+        "reconstructed/evidence/arms/009/supervision.json": {
+          "bytes": 1256,
+          "sha256": "825bfd0ffc70c76632e81e2787c26e3af8cba20ade8767bd9a0cb2119a7f098a"
+        },
+        "reconstructed/evidence/arms/009/task-finished.json": {
+          "bytes": 124,
+          "sha256": "212fde4f50fc51918ef3bdd5182bcfad3865bcabe7f2ceacf415b48d1c83a0ca"
+        },
+        "reconstructed/evidence/arms/009/transaction-start.json": {
+          "bytes": 42,
+          "sha256": "c6c19a9b48da46fc25156de1b615d90aa408200eb27cb140f01888c55eec6f7b"
+        },
+        "reconstructed/evidence/arms/009/worker-result.json": {
+          "bytes": 8727,
+          "sha256": "9a6271e8178e7d4dc19038d1e7347061769725b17af19708b288fabb0369109d"
+        },
+        "reconstructed/evidence/arms/010/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/010/launch.json": {
+          "bytes": 2477,
+          "sha256": "3c5d4949ce161f3db89063769cbfa14f9328e42b0be46aae1a23250c231b308e"
+        },
+        "reconstructed/evidence/arms/010/ready.json": {
+          "bytes": 172,
+          "sha256": "91ca61defef3f3f0f8d80f0e94e9b095c693665845c130f8896caa0f4815d38c"
+        },
+        "reconstructed/evidence/arms/010/resource-ack.json": {
+          "bytes": 134,
+          "sha256": "51353fafe7dc6eeb2d35d20e7e912445b1453049aed16aedec286144d6edd125"
+        },
+        "reconstructed/evidence/arms/010/step-000.json": {
+          "bytes": 19801,
+          "sha256": "e53e2d2ebb5567607431b74f1b16c0b22060761d5f512814419e88999e0f5598"
+        },
+        "reconstructed/evidence/arms/010/step-001.json": {
+          "bytes": 723,
+          "sha256": "c1a9fe7db291606664afe9909706ec36f3ea9b3e3ae952a405a06a290ee63b7d"
+        },
+        "reconstructed/evidence/arms/010/step-002.json": {
+          "bytes": 819,
+          "sha256": "c228c17469e6eebf8adbf3201b1f92322446e6a8e8c3daa6a84a78bbad6ff64a"
+        },
+        "reconstructed/evidence/arms/010/step-003.json": {
+          "bytes": 3530,
+          "sha256": "2a89ff3ab1061709f883f6efc879cb664bbf1987c7d429cafe4f6706b13aa7d9"
+        },
+        "reconstructed/evidence/arms/010/supervision.json": {
+          "bytes": 1213,
+          "sha256": "a0bd2b4993cb4ed57ee7334964e11a731606b507c6a273977ddc8ac67f28b41f"
+        },
+        "reconstructed/evidence/arms/010/task-finished.json": {
+          "bytes": 125,
+          "sha256": "7a013ed57c5af2160804f973682617ddb6f5944a65ec5474e94b5b0af078f127"
+        },
+        "reconstructed/evidence/arms/010/transaction-start.json": {
+          "bytes": 39,
+          "sha256": "b22a8dc4fb6e0fae812f66f794613c0aa88f3f704f6ab1452d224f53c4ee1d3a"
+        },
+        "reconstructed/evidence/arms/010/worker-result.json": {
+          "bytes": 8830,
+          "sha256": "283bdeb5368883f1fbe0f2a6e5d9a89e84998163ab4072a925f7da8ff5302e60"
+        },
+        "reconstructed/evidence/arms/011/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/011/launch.json": {
+          "bytes": 1729,
+          "sha256": "1cda1f686fce034a60599753a17472bcc610cd7e516eb4fe89c6d50fc17d82ac"
+        },
+        "reconstructed/evidence/arms/011/ready.json": {
+          "bytes": 171,
+          "sha256": "560368b395df1f9ad9420c6392b9f0c3f9697afdfb16fbe3aec4e1abd8cf2fec"
+        },
+        "reconstructed/evidence/arms/011/resource-ack.json": {
+          "bytes": 134,
+          "sha256": "465d4e88ce4b4b4c26957e730007f3c155199b81d366041ed5a511aeaec1499e"
+        },
+        "reconstructed/evidence/arms/011/step-000.json": {
+          "bytes": 19801,
+          "sha256": "e3ba3539b2322db8535cd4cc11043ae7354e5fa5954662b3fd36511c9707facf"
+        },
+        "reconstructed/evidence/arms/011/step-001.json": {
+          "bytes": 723,
+          "sha256": "c1a9fe7db291606664afe9909706ec36f3ea9b3e3ae952a405a06a290ee63b7d"
+        },
+        "reconstructed/evidence/arms/011/step-002.json": {
+          "bytes": 819,
+          "sha256": "c228c17469e6eebf8adbf3201b1f92322446e6a8e8c3daa6a84a78bbad6ff64a"
+        },
+        "reconstructed/evidence/arms/011/step-003.json": {
+          "bytes": 3458,
+          "sha256": "ab90a01b878f8f28acb26598b1e1355b0c08004e681593d8a96829f7d70eb023"
+        },
+        "reconstructed/evidence/arms/011/supervision.json": {
+          "bytes": 1174,
+          "sha256": "f92f52b897af65b7fbaf265d196f8f72a8e1d8338cdb4b3774f565d83829b0a7"
+        },
+        "reconstructed/evidence/arms/011/task-finished.json": {
+          "bytes": 125,
+          "sha256": "b932901ee02fbabe0dd4b5d645ecb11553ef23d8003cf4e053603020abbd32a5"
+        },
+        "reconstructed/evidence/arms/011/transaction-start.json": {
+          "bytes": 38,
+          "sha256": "3dff8490ad3ad912d5e44b814bcc9a6d255739bccdebe29a04ca403047e0decf"
+        },
+        "reconstructed/evidence/arms/011/worker-result.json": {
+          "bytes": 8395,
+          "sha256": "dd5a218c32f0eb6a91f5290bc184916f84898de96b474b5af8749cd00f8cd7d6"
+        },
+        "reconstructed/evidence/arms/012/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/012/launch.json": {
+          "bytes": 1729,
+          "sha256": "74e256c5fb661e17a64d062160f2cca170c3fd85655f8c8bb1daae83073760a7"
+        },
+        "reconstructed/evidence/arms/012/ready.json": {
+          "bytes": 172,
+          "sha256": "e42d58ef5d7dfb2ad854e86314fec5b583d7829fea1d6ed63a6622a0c9e642d1"
+        },
+        "reconstructed/evidence/arms/012/resource-ack.json": {
+          "bytes": 134,
+          "sha256": "50db723b8d3747ce494c0f1f411754038220231e05ee70e318d216bc66112956"
+        },
+        "reconstructed/evidence/arms/012/step-000.json": {
+          "bytes": 19801,
+          "sha256": "2c6dbe5db6b514a4978555bc1f5d09eddb3c0561335314fab5db70853c9b6110"
+        },
+        "reconstructed/evidence/arms/012/step-001.json": {
+          "bytes": 759,
+          "sha256": "76a2fbe1a80b8082c5d44347c80b5846224c70508d381d39c58804f1f840d1a9"
+        },
+        "reconstructed/evidence/arms/012/step-002.json": {
+          "bytes": 831,
+          "sha256": "5af754243998edbfee1064f9b5af9b81e81224b11bbd8b499b34250cc2205075"
+        },
+        "reconstructed/evidence/arms/012/step-003.json": {
+          "bytes": 3421,
+          "sha256": "3e978656a1b5d49e514d4db40fb02bfcd2bd07fbb01067f4aa7d932ea679ec94"
+        },
+        "reconstructed/evidence/arms/012/supervision.json": {
+          "bytes": 1126,
+          "sha256": "cc14e9c6275fcf2c354ac96a6fcd3f1fa7f7056a7f3c1b0e722c1995788a1c3e"
+        },
+        "reconstructed/evidence/arms/012/task-finished.json": {
+          "bytes": 125,
+          "sha256": "1d0eb6ad3634142c2ce534a448d06dc5e10d05cd26663c48d3d2db9f52fda57d"
+        },
+        "reconstructed/evidence/arms/012/transaction-start.json": {
+          "bytes": 39,
+          "sha256": "1c4976b0d98e9c8035e3cc2c920af30611e936f8946502201d2c22772fb2b797"
+        },
+        "reconstructed/evidence/arms/012/worker-result.json": {
+          "bytes": 8374,
+          "sha256": "a1e18783940b976c9d3921a45fa653051a936bfe6701a181d0d5f04d52aba405"
+        },
+        "reconstructed/evidence/arms/013/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/013/launch.json": {
+          "bytes": 2477,
+          "sha256": "4d29cca05eb234b9f30d9823b81e50949e3da5db87c2fb9adf45494ab8a96c42"
+        },
+        "reconstructed/evidence/arms/013/ready.json": {
+          "bytes": 172,
+          "sha256": "8df45f50097313eab64cd4c06310ed151dd0efebe987fdfd798345d13df383ef"
+        },
+        "reconstructed/evidence/arms/013/resource-ack.json": {
+          "bytes": 134,
+          "sha256": "cc24ff23fa3e504351b8e388563382bf80b8ac5ef002522004b6a6626c764618"
+        },
+        "reconstructed/evidence/arms/013/step-000.json": {
+          "bytes": 19801,
+          "sha256": "3773203d5d2128de9e27d7c3032c86ccfb22ab98af62ab1e26e6d0259be8045d"
+        },
+        "reconstructed/evidence/arms/013/step-001.json": {
+          "bytes": 759,
+          "sha256": "76a2fbe1a80b8082c5d44347c80b5846224c70508d381d39c58804f1f840d1a9"
+        },
+        "reconstructed/evidence/arms/013/step-002.json": {
+          "bytes": 831,
+          "sha256": "5af754243998edbfee1064f9b5af9b81e81224b11bbd8b499b34250cc2205075"
+        },
+        "reconstructed/evidence/arms/013/step-003.json": {
+          "bytes": 3469,
+          "sha256": "aac0734f6402e61f791408648ed924e9c593227c43d66ae1200a7a134fa7815c"
+        },
+        "reconstructed/evidence/arms/013/supervision.json": {
+          "bytes": 1218,
+          "sha256": "60d6254a4c1c1ceb7d602cb6a560e97c15f4808394a2751e301c2078d6e683c0"
+        },
+        "reconstructed/evidence/arms/013/task-finished.json": {
+          "bytes": 125,
+          "sha256": "f13ed50f1f09c9dd7ef356d78168040cd8284987364230eae364f2bcc9648065"
+        },
+        "reconstructed/evidence/arms/013/transaction-start.json": {
+          "bytes": 43,
+          "sha256": "d027fbd43bba118e4df6ec7c59d358e5dc67e4af660a4cc0627cc9196f6750a4"
+        },
+        "reconstructed/evidence/arms/013/worker-result.json": {
+          "bytes": 8785,
+          "sha256": "d7295057d3ee5ca5323fd6d41d6326617c2b07fcb252214ce915c63da40e4098"
+        },
+        "reconstructed/evidence/arms/014/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/014/launch.json": {
+          "bytes": 2477,
+          "sha256": "7c2c81d631001a532a87ed74fe008a9119fdd3e0da023dd703e6e8e73bf0b59a"
+        },
+        "reconstructed/evidence/arms/014/ready.json": {
+          "bytes": 172,
+          "sha256": "5a56f7c6bfb092e75d236451101421293cb94541a34e685d2f7a809b5e66af40"
+        },
+        "reconstructed/evidence/arms/014/resource-ack.json": {
+          "bytes": 134,
+          "sha256": "a9ea87a777786af545ec1b29d971cace5a284abb7be3996c2c39d0a77e5461d2"
+        },
+        "reconstructed/evidence/arms/014/step-000.json": {
+          "bytes": 19801,
+          "sha256": "395bc7e3b19968b804a1f54a98250779ee93d22eb2775c865568623b460ad664"
+        },
+        "reconstructed/evidence/arms/014/step-001.json": {
+          "bytes": 674,
+          "sha256": "105c071733db6da86a53e260ee3a8e76deba1ddf1173c04550d160c83adc459d"
+        },
+        "reconstructed/evidence/arms/014/step-002.json": {
+          "bytes": 738,
+          "sha256": "92c1acc7d1a421a257f0e1e3063e14e65d5252553b606aec3009a8add8f8ee9e"
+        },
+        "reconstructed/evidence/arms/014/step-003.json": {
+          "bytes": 3385,
+          "sha256": "94c4736ffbb15527cc28da87f410d719b9458ef37e667c13644d1b91061e18e7"
+        },
+        "reconstructed/evidence/arms/014/supervision.json": {
+          "bytes": 1216,
+          "sha256": "4b0bae38749cf63becad72b7e61a58b5d6dbbb8fee9a4508db13c37b78b104e9"
+        },
+        "reconstructed/evidence/arms/014/task-finished.json": {
+          "bytes": 124,
+          "sha256": "e9686bd0a9c8718347f61ea9d0bc24ec3e7a111deb8bfd6d5a03a6030456409c"
+        },
+        "reconstructed/evidence/arms/014/transaction-start.json": {
+          "bytes": 39,
+          "sha256": "e4e2517ec82ad867c3e9e80f40e216fc1800b7b37cbf1443404f819a3c40f6bf"
+        },
+        "reconstructed/evidence/arms/014/worker-result.json": {
+          "bytes": 8668,
+          "sha256": "e874b728b894ba2a81715724ce92870503faf19f7d3919c748bc6ae1b55c3e0d"
+        },
+        "reconstructed/evidence/arms/015/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/015/launch.json": {
+          "bytes": 1729,
+          "sha256": "b860170ffa7b2a1e5f730118cd26eb1800d80dde66d72dd1b5ddb63ca04b4ad1"
+        },
+        "reconstructed/evidence/arms/015/ready.json": {
+          "bytes": 172,
+          "sha256": "4ed529ece1523bd6ad4325f3784be575b123325c93a95c98b674c392b434a7ca"
+        },
+        "reconstructed/evidence/arms/015/resource-ack.json": {
+          "bytes": 134,
+          "sha256": "6bdff3a70b19fa8d7008fec21c79771f4ed29fec8ec257f4841e49e1ee207794"
+        },
+        "reconstructed/evidence/arms/015/step-000.json": {
+          "bytes": 19801,
+          "sha256": "43ef52351e812a922f373fc8b8117c39aeaede52a553b6261a3c87e25957d85a"
+        },
+        "reconstructed/evidence/arms/015/step-001.json": {
+          "bytes": 674,
+          "sha256": "105c071733db6da86a53e260ee3a8e76deba1ddf1173c04550d160c83adc459d"
+        },
+        "reconstructed/evidence/arms/015/step-002.json": {
+          "bytes": 738,
+          "sha256": "92c1acc7d1a421a257f0e1e3063e14e65d5252553b606aec3009a8add8f8ee9e"
+        },
+        "reconstructed/evidence/arms/015/step-003.json": {
+          "bytes": 3313,
+          "sha256": "d9fe7ee9d72b05e0ceb9067044c48689e6e887ad5135b02676be228094c46e74"
+        },
+        "reconstructed/evidence/arms/015/supervision.json": {
+          "bytes": 1129,
+          "sha256": "0bfd4aff8ea6bb0a753dadcd0a625ed29a071da491c6961592b572652b7f0f39"
+        },
+        "reconstructed/evidence/arms/015/task-finished.json": {
+          "bytes": 125,
+          "sha256": "9d00aaa2908593f9ef12ab7c6050e5d4d9c9f5c70e7486d2267b5224bece4c3d"
+        },
+        "reconstructed/evidence/arms/015/transaction-start.json": {
+          "bytes": 43,
+          "sha256": "520d211a7fa4fd728daed03d0f2ad51f411c8fd009627b4d99e56f0e39bb6810"
+        },
+        "reconstructed/evidence/arms/015/worker-result.json": {
+          "bytes": 8232,
+          "sha256": "374c396ff0ef5aab89ac3db72574b4c41b4a55af567d2a2d33d03405198f8176"
+        },
+        "reconstructed/evidence/arms/016/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/016/launch.json": {
+          "bytes": 1729,
+          "sha256": "6eb94bb67691d5ccaf2c8e1cbfb289ef102d89163ad5ffbeb2911bac659527d2"
+        },
+        "reconstructed/evidence/arms/016/ready.json": {
+          "bytes": 172,
+          "sha256": "5f55aa0a366357d09f8e8d1e9b01e0a963bd61130a3510b02bfd75e9477e733f"
+        },
+        "reconstructed/evidence/arms/016/resource-ack.json": {
+          "bytes": 134,
+          "sha256": "3cdf3124b1cf9f774c2505b2aeddb4e28d3d5a052bfa1c4bb7196829dac44438"
+        },
+        "reconstructed/evidence/arms/016/step-000.json": {
+          "bytes": 19801,
+          "sha256": "50775fb9d4e1b1dc0145ed4566dc2932caeeb3414d34c78296f6d3e508d23e03"
+        },
+        "reconstructed/evidence/arms/016/step-001.json": {
+          "bytes": 674,
+          "sha256": "105c071733db6da86a53e260ee3a8e76deba1ddf1173c04550d160c83adc459d"
+        },
+        "reconstructed/evidence/arms/016/step-002.json": {
+          "bytes": 738,
+          "sha256": "92c1acc7d1a421a257f0e1e3063e14e65d5252553b606aec3009a8add8f8ee9e"
+        },
+        "reconstructed/evidence/arms/016/step-003.json": {
+          "bytes": 3313,
+          "sha256": "f73ffed3751af2667d32720f25d25242d219ce7dd375a637aa6918e64f87cdb5"
+        },
+        "reconstructed/evidence/arms/016/supervision.json": {
+          "bytes": 1130,
+          "sha256": "76f4c3e6f71833466654953d5513e0b00d229253720c94e20c87c45ac53c8daa"
+        },
+        "reconstructed/evidence/arms/016/task-finished.json": {
+          "bytes": 125,
+          "sha256": "c28971b6f9bb39489d84b9dbc1fa4e8fd9930ae0259854994b44e0daeac4ff94"
+        },
+        "reconstructed/evidence/arms/016/transaction-start.json": {
+          "bytes": 43,
+          "sha256": "05b628ac066a1f7f93ebcdcb06124e1995bde1a37b37c190f137579e5e1cec7c"
+        },
+        "reconstructed/evidence/arms/016/worker-result.json": {
+          "bytes": 8233,
+          "sha256": "fdccf3fb329ec44e7330ebe2903518099c6e85c8610304c6a46acd428628961e"
+        },
+        "reconstructed/evidence/arms/017/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/017/launch.json": {
+          "bytes": 2477,
+          "sha256": "bb71d3db6e465ad5e79f4de63804aea1674416552dfd3798259271c46e2a9d44"
+        },
+        "reconstructed/evidence/arms/017/ready.json": {
+          "bytes": 172,
+          "sha256": "7f93ae548aea991e551ba62712e807d46263c79fb9c656b422a82800643d75f3"
+        },
+        "reconstructed/evidence/arms/017/resource-ack.json": {
+          "bytes": 134,
+          "sha256": "cb96019011de257257099b309b3263af702ad72187c7ba5acf0d24614032ba76"
+        },
+        "reconstructed/evidence/arms/017/step-000.json": {
+          "bytes": 19801,
+          "sha256": "19a1e6ebb3fa96df677ee620aa0896461ac8fcc29b33661e133c7972a5fd6f6b"
+        },
+        "reconstructed/evidence/arms/017/step-001.json": {
+          "bytes": 674,
+          "sha256": "105c071733db6da86a53e260ee3a8e76deba1ddf1173c04550d160c83adc459d"
+        },
+        "reconstructed/evidence/arms/017/step-002.json": {
+          "bytes": 738,
+          "sha256": "92c1acc7d1a421a257f0e1e3063e14e65d5252553b606aec3009a8add8f8ee9e"
+        },
+        "reconstructed/evidence/arms/017/step-003.json": {
+          "bytes": 3369,
+          "sha256": "4760ae5d1a938bc0c69f23533db3e7036033b2037e528fcc820997fe9719a311"
+        },
+        "reconstructed/evidence/arms/017/supervision.json": {
+          "bytes": 1217,
+          "sha256": "a544caeca3d2d63027d7b8051bcbd4680e1b76ab95ab9a1a994b289b46fa0daf"
+        },
+        "reconstructed/evidence/arms/017/task-finished.json": {
+          "bytes": 125,
+          "sha256": "564ad2523f7fa9b037f17d90c4a35948098eb9f3336a82db171e2e0d9a0953f4"
+        },
+        "reconstructed/evidence/arms/017/transaction-start.json": {
+          "bytes": 39,
+          "sha256": "1415eb0d6448e34d9f3d82d568fcdf5297424a6146d6388e7df164cbd08e5a3d"
+        },
+        "reconstructed/evidence/arms/017/worker-result.json": {
+          "bytes": 8651,
+          "sha256": "de9560435603cc7a800ec1d83f71b8dd7aa89f39f927f90be3d4f9190621d95a"
+        },
+        "reconstructed/evidence/arms/018/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/018/launch.json": {
+          "bytes": 2477,
+          "sha256": "cda9a158ee0ccebdc334e6cfbe625b749060c1ce336dc5ae2a91b110c86a5ee3"
+        },
+        "reconstructed/evidence/arms/018/ready.json": {
+          "bytes": 172,
+          "sha256": "08ea3a5ada4d36654282c218c5d80705e087a923f728b4b12e8fe0fdf8acb3b9"
+        },
+        "reconstructed/evidence/arms/018/resource-ack.json": {
+          "bytes": 134,
+          "sha256": "6b270281a2be51cdf5bb9ae879191c282aad77f5c04849d0bafa507d0046b682"
+        },
+        "reconstructed/evidence/arms/018/step-000.json": {
+          "bytes": 19801,
+          "sha256": "82113f5f347d8c6c8c08350ad043a5e587ad6b50c4d333a1c8ce678b3553f8dd"
+        },
+        "reconstructed/evidence/arms/018/step-001.json": {
+          "bytes": 759,
+          "sha256": "76a2fbe1a80b8082c5d44347c80b5846224c70508d381d39c58804f1f840d1a9"
+        },
+        "reconstructed/evidence/arms/018/step-002.json": {
+          "bytes": 831,
+          "sha256": "5af754243998edbfee1064f9b5af9b81e81224b11bbd8b499b34250cc2205075"
+        },
+        "reconstructed/evidence/arms/018/step-003.json": {
+          "bytes": 3481,
+          "sha256": "4c980b2fe2e5b9181f5c687d847993ac42ef1332474161576941e28d78730b63"
+        },
+        "reconstructed/evidence/arms/018/supervision.json": {
+          "bytes": 1217,
+          "sha256": "1ae0aa0da2774669a1c23686d0e1d012bbc7291d27e699ca65ec197dead13258"
+        },
+        "reconstructed/evidence/arms/018/task-finished.json": {
+          "bytes": 125,
+          "sha256": "9c10eff4afad7d72525fabeea97749fae4c680b4bd95ccf9665d6ebe4ecdb6ce"
+        },
+        "reconstructed/evidence/arms/018/transaction-start.json": {
+          "bytes": 39,
+          "sha256": "a5d338a62328d01b8a21132f59ef8f2c15583baeb285235a60908fad9c9dcc31"
+        },
+        "reconstructed/evidence/arms/018/worker-result.json": {
+          "bytes": 8797,
+          "sha256": "bd149390f8bd672e7864b8774ab660d8454d728c473b25eb3ec84021aeddb43c"
+        },
+        "reconstructed/evidence/arms/019/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/019/launch.json": {
+          "bytes": 1729,
+          "sha256": "c10faae5713b78cfa1afbfa70f17c14fee7166ebf96e57dc55c0fe2d27d31957"
+        },
+        "reconstructed/evidence/arms/019/ready.json": {
+          "bytes": 172,
+          "sha256": "2b459094b89ff8832f09459c6c2b71dff0aa2156f865794cd86915641c041d1c"
+        },
+        "reconstructed/evidence/arms/019/resource-ack.json": {
+          "bytes": 134,
+          "sha256": "0916a39869c5a1f915d299676b26aa1f180f046424530e53aa74da5bf87da64f"
+        },
+        "reconstructed/evidence/arms/019/step-000.json": {
+          "bytes": 19801,
+          "sha256": "c02af10fca7686a10bf563ca35b81ce623c4af784747e68c6160f8324cdf864c"
+        },
+        "reconstructed/evidence/arms/019/step-001.json": {
+          "bytes": 759,
+          "sha256": "76a2fbe1a80b8082c5d44347c80b5846224c70508d381d39c58804f1f840d1a9"
+        },
+        "reconstructed/evidence/arms/019/step-002.json": {
+          "bytes": 831,
+          "sha256": "5af754243998edbfee1064f9b5af9b81e81224b11bbd8b499b34250cc2205075"
+        },
+        "reconstructed/evidence/arms/019/step-003.json": {
+          "bytes": 3409,
+          "sha256": "9746b979dfcdff51a409569d47f1e240a5486c7aa08cfa3fa30c62f757d7ba94"
+        },
+        "reconstructed/evidence/arms/019/supervision.json": {
+          "bytes": 1133,
+          "sha256": "beb43210ffcd055b49f491b70d718b34c1e18299811d8005e74bcdb6ad45a9e4"
+        },
+        "reconstructed/evidence/arms/019/task-finished.json": {
+          "bytes": 125,
+          "sha256": "c4e6d7183d459964cc169bafa12a4fcb2d9e43cb892463b3bb30e3f80d8d50ca"
+        },
+        "reconstructed/evidence/arms/019/transaction-start.json": {
+          "bytes": 39,
+          "sha256": "2ff8e6949d43c0c417ba5fd64bceda2cdc24fb9ce0d6b8b5f81d8cc64f00d735"
+        },
+        "reconstructed/evidence/arms/019/worker-result.json": {
+          "bytes": 8362,
+          "sha256": "91af15386540da9ac9bccd489ff7df91fc741a47ca9610c20b3e0e1d8f160957"
+        },
+        "reconstructed/evidence/arms/020/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/020/launch.json": {
+          "bytes": 1729,
+          "sha256": "4a9eb4d2e9f0dbfcf906a60cfac691cde30398d692281251e9301bb50a06fe27"
+        },
+        "reconstructed/evidence/arms/020/ready.json": {
+          "bytes": 172,
+          "sha256": "d89148a8fec06148d23bc42da4ccbd1c31a1989bad6aeee753d2103b0a0c6c90"
+        },
+        "reconstructed/evidence/arms/020/resource-ack.json": {
+          "bytes": 134,
+          "sha256": "77f5ba849d1d4a3bc98731781fe47f81012abf4def85b73ffaea8da0494315a1"
+        },
+        "reconstructed/evidence/arms/020/step-000.json": {
+          "bytes": 19801,
+          "sha256": "16d7001d4ba98bae627f6190302f0b300945eb0ac1656ca629c7109cb0ea3628"
+        },
+        "reconstructed/evidence/arms/020/step-001.json": {
+          "bytes": 723,
+          "sha256": "c1a9fe7db291606664afe9909706ec36f3ea9b3e3ae952a405a06a290ee63b7d"
+        },
+        "reconstructed/evidence/arms/020/step-002.json": {
+          "bytes": 819,
+          "sha256": "c228c17469e6eebf8adbf3201b1f92322446e6a8e8c3daa6a84a78bbad6ff64a"
+        },
+        "reconstructed/evidence/arms/020/step-003.json": {
+          "bytes": 3458,
+          "sha256": "d57cdf78e8a8437e4034654c60435ccdcc06ec082607f6d7eb2eb0742981f592"
+        },
+        "reconstructed/evidence/arms/020/supervision.json": {
+          "bytes": 1172,
+          "sha256": "a58f1cc3d6787692ce70e34adaa82eab6d2b3d65a067fe83b3c8390022011438"
+        },
+        "reconstructed/evidence/arms/020/task-finished.json": {
+          "bytes": 125,
+          "sha256": "4abb059d81c519a6ed30b975cf59cc89b4b289fd9edceacbe8535f4fd98b8894"
+        },
+        "reconstructed/evidence/arms/020/transaction-start.json": {
+          "bytes": 39,
+          "sha256": "ab1cb55b545e02c309fc9ea73caee94015cb1dcfa418acabb275aa23392faace"
+        },
+        "reconstructed/evidence/arms/020/worker-result.json": {
+          "bytes": 8394,
+          "sha256": "cde8cec6c96b138ed83f2a7cc656c796dd2a8c677504b964e68c8f81e369d813"
+        },
+        "reconstructed/evidence/arms/021/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/021/launch.json": {
+          "bytes": 2477,
+          "sha256": "2ca2cf6cd5b2a634516b5e6c5e35bd1f1c0b5d18a3b33316316df49e1030ac93"
+        },
+        "reconstructed/evidence/arms/021/ready.json": {
+          "bytes": 172,
+          "sha256": "ddeebfa8f661a92f895e59d01cb66ee7ce8ffecae0435da0a14aad637a0be61d"
+        },
+        "reconstructed/evidence/arms/021/resource-ack.json": {
+          "bytes": 134,
+          "sha256": "1fc114a96abfe9e53a9fb6688cafcdd2084a92d5b96291e11618eb3143948ff4"
+        },
+        "reconstructed/evidence/arms/021/step-000.json": {
+          "bytes": 19801,
+          "sha256": "e9ccbb3907442b926e351c8ac83b63a42991ce1e937747dd7f883983dc842805"
+        },
+        "reconstructed/evidence/arms/021/step-001.json": {
+          "bytes": 723,
+          "sha256": "c1a9fe7db291606664afe9909706ec36f3ea9b3e3ae952a405a06a290ee63b7d"
+        },
+        "reconstructed/evidence/arms/021/step-002.json": {
+          "bytes": 819,
+          "sha256": "c228c17469e6eebf8adbf3201b1f92322446e6a8e8c3daa6a84a78bbad6ff64a"
+        },
+        "reconstructed/evidence/arms/021/step-003.json": {
+          "bytes": 3514,
+          "sha256": "9792aafc3eb7db736ff987b14af3210fa05bab2f8a5ab3a64b051c42cd6fddc7"
+        },
+        "reconstructed/evidence/arms/021/supervision.json": {
+          "bytes": 1210,
+          "sha256": "bed045346144eb50f7934e9338f2a52b4d7dcec95064be7eae5c2186f3737e95"
+        },
+        "reconstructed/evidence/arms/021/task-finished.json": {
+          "bytes": 125,
+          "sha256": "f3d79ac734172b5a3b233e2fd4a147561b4efdd40264c73152aa24333e70d30c"
+        },
+        "reconstructed/evidence/arms/021/transaction-start.json": {
+          "bytes": 39,
+          "sha256": "cb075d551295d3cad51acf7ef42c70e788ec468e45c1f31f5cca182ea6297ffe"
+        },
+        "reconstructed/evidence/arms/021/worker-result.json": {
+          "bytes": 8814,
+          "sha256": "d96b3eac15cf4e231009a9bfd3306a8d6e07cda41de5ddac0d42563158068fc5"
+        },
+        "reconstructed/evidence/arms/022/health-response.json": {
+          "bytes": 148,
+          "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+        },
+        "reconstructed/evidence/arms/022/launch.json": {
+          "bytes": 2477,
+          "sha256": "a87c78c1e5e7123cdb9eed8171a6933ba0d34cf9bffaedd810eb66e5c1a2e734"
+        },
+        "reconstructed/evidence/arms/022/ready.json": {
+          "bytes": 172,
+          "sha256": "4db598c48bea30ecb4dd5b6b29aa638f2c2e234d4a5b1d53be4f2454c1aa4011"
+        },
+        "reconstructed/evidence/arms/022/resource-ack.json": {
+          "bytes": 134,
+          "sha256": "cda93c4c6c5363059c77082076f5f67298693f52e714ee6044030b2400d52e88"
+        },
+        "reconstructed/evidence/arms/022/step-000.json": {
+          "bytes": 19801,
+          "sha256": "f6eb63d8fc4e44d7f8e84d226e56cb77042fa8426e561fae51271c5ce9425b34"
+        },
+        "reconstructed/evidence/arms/022/step-001.json": {
+          "bytes": 626,
+          "sha256": "f052b9b4fff27068e35ced9e2235b78387acf58d0472cd9f2adf1e0b2a1e8bbb"
+        },
+        "reconstructed/evidence/arms/022/step-002.json": {
+          "bytes": 794,
+          "sha256": "db578f41ccdb435377dc4f7a75d179a610867e69ed5b5cdfff644a3b59e29f54"
+        },
+        "reconstructed/evidence/arms/022/step-003.json": {
+          "bytes": 3474,
+          "sha256": "2d67ba4f1f573346d1567a0745edcad99febfc246676f9ac0b2896476c0a0106"
+        },
+        "reconstructed/evidence/arms/022/supervision.json": {
+          "bytes": 1557,
+          "sha256": "b19e34416b5fdf5f7051c5d184154ccbf76ad6a373eeba8a6f02d786e587191e"
+        },
+        "reconstructed/evidence/arms/022/task-finished.json": {
+          "bytes": 124,
+          "sha256": "9473c7b6657f10897b029cac44d687b9fd502e57c293617e63a8b71c9e219b3e"
+        },
+        "reconstructed/evidence/arms/022/transaction-start.json": {
+          "bytes": 39,
+          "sha256": "1a2d4dceb229747624de30d73db92238419c30960ed6913d25b116dd5ece0588"
+        },
+        "reconstructed/evidence/arms/022/worker-result.json": {
+          "bytes": 8728,
+          "sha256": "1de748c75b4c71120125fcc3469ef94e49bced8eae70e60fa0453a039bd3a07b"
+        },
+        "reconstructed/evidence/capacity.json": {
+          "bytes": 272,
+          "sha256": "0aa2b3e311600001b45dc15df16c2fa4381075b80fbce106e116585cc5e5f75d"
+        },
+        "reconstructed/evidence/device-inventory.json": {
+          "bytes": 6941,
+          "sha256": "ee29862242d1b21e60628513ce16253b7ff2b27ac995b817e2ae10e57c9823ed"
+        },
+        "reconstructed/evidence/dflash2-receipt.json": {
+          "bytes": 21193,
+          "sha256": "2f48f2fbc1258ee946b8b9353300bd4328120b169b597a948e650ce8190eb698"
+        },
+        "reconstructed/evidence/dspark-receipt.json": {
+          "bytes": 18268,
+          "sha256": "d08d04b88f1144f2a5d2c4fab87c4bdf9d1e05d92477db09438e890c06ac705c"
+        },
+        "reconstructed/evidence/evidence-manifest.json": {
+          "bytes": 57976,
+          "sha256": "adf9d8767d3fc3894c8ae33ca6d4a7163836841acacc88cf4149169fa246d7f5"
+        },
+        "reconstructed/evidence/ledger/000.result.json": {
+          "bytes": 3640,
+          "sha256": "e8909978d99afd8fd0c77c64acbffb9ef242dcec66ee9a87733a4db35b422bd9"
+        },
+        "reconstructed/evidence/ledger/000.start.json": {
+          "bytes": 148,
+          "sha256": "538ba0fb468df736e45331a9a3830d51dd9d92712bead74c86aa08546c07f3fc"
+        },
+        "reconstructed/evidence/ledger/001.result.json": {
+          "bytes": 3701,
+          "sha256": "e2837cbedcd4ee6b9635fb375d196c8f3acf45f40d5c91ed705ffb1186edcb9a"
+        },
+        "reconstructed/evidence/ledger/001.start.json": {
+          "bytes": 151,
+          "sha256": "96bb8fc4e57f6b9416f030de67e1defe865a061bd8af756ca747a744831dbb9d"
+        },
+        "reconstructed/evidence/ledger/002.result.json": {
+          "bytes": 3367,
+          "sha256": "f3fb0ab5c956660b8232a2cf0bbaf48ab2bbb04b60d74544ba910ee3049c825b"
+        },
+        "reconstructed/evidence/ledger/002.start.json": {
+          "bytes": 145,
+          "sha256": "5019171824cf6784bd5e05c7bcf5f97f73dac3b30aa9e9f556c1e667644504f8"
+        },
+        "reconstructed/evidence/ledger/003.result.json": {
+          "bytes": 3297,
+          "sha256": "bd5f0ac57029810807d26472e6feb2d3191fee299a158b81762c9b70cfd980f8"
+        },
+        "reconstructed/evidence/ledger/003.start.json": {
+          "bytes": 142,
+          "sha256": "273ba34f430e723ef67463e3e780232970e0d3074bca5effa43e556730f74257"
+        },
+        "reconstructed/evidence/ledger/004.result.json": {
+          "bytes": 3554,
+          "sha256": "5decbca1656dd47414007a0c465f4355e672964995753233d9989c1525c0e31d"
+        },
+        "reconstructed/evidence/ledger/004.start.json": {
+          "bytes": 144,
+          "sha256": "a425b9f41f3d410c9d49ea6d8041d0404ab7bc54f61b48b65a27424767d24d72"
+        },
+        "reconstructed/evidence/ledger/005.result.json": {
+          "bytes": 3620,
+          "sha256": "763fa2d3d2ad8d038f061ffcd2b44f4d74de505dc7251e8e2774f5542f0d37ef"
+        },
+        "reconstructed/evidence/ledger/005.start.json": {
+          "bytes": 147,
+          "sha256": "17a51e74c30aa21617964354f587cbdf66aabc1b4712fa28033fd31299cbabac"
+        },
+        "reconstructed/evidence/ledger/006.result.json": {
+          "bytes": 3524,
+          "sha256": "b5536563b7be5f2f2b406f1c2c357922fdd8173cd470daf86e62eef67a37da04"
+        },
+        "reconstructed/evidence/ledger/006.start.json": {
+          "bytes": 150,
+          "sha256": "ec4cd9284fafac5dfa9fb4c5419fcdc31932b62359b7e2693e5d77298c5e5b8b"
+        },
+        "reconstructed/evidence/ledger/007.result.json": {
+          "bytes": 3459,
+          "sha256": "77723730cd9d1b182b3aa35c674d4d1266c261eed10192715290e7a6a60ed749"
+        },
+        "reconstructed/evidence/ledger/007.start.json": {
+          "bytes": 147,
+          "sha256": "0475eb9ac3b4d4e72643449a93d2cd6f7166b14207805bb512cc8aeaabd6e2ad"
+        },
+        "reconstructed/evidence/ledger/008.result.json": {
+          "bytes": 3541,
+          "sha256": "9213ea2a994a15120f85fd35245067396491a1afca03661211e05262d9f0d024"
+        },
+        "reconstructed/evidence/ledger/008.start.json": {
+          "bytes": 147,
+          "sha256": "8360f1aded5dd158fdf0576ac6023876c94f7fc948beca6069c0555bbf79df60"
+        },
+        "reconstructed/evidence/ledger/009.result.json": {
+          "bytes": 3603,
+          "sha256": "92dd1bdf431775e061d5b0fce269133d6659ffcf17c06ff84b2c96fd385a9f98"
+        },
+        "reconstructed/evidence/ledger/009.start.json": {
+          "bytes": 150,
+          "sha256": "3a7340535c7d34fceebe5b0141d41c6e1e735f12f75a45b68146464e3ddc4bfe"
+        },
+        "reconstructed/evidence/ledger/010.result.json": {
+          "bytes": 3711,
+          "sha256": "417f61e102d42b59ddbae8f39226a21108a8e98485a3ae0411362bcca5c0ddbc"
+        },
+        "reconstructed/evidence/ledger/010.start.json": {
+          "bytes": 156,
+          "sha256": "e260c79218ccb2fb651bbedd6fa5edff7bb0585ff0504b09a38bbe6c51811a42"
+        },
+        "reconstructed/evidence/ledger/011.result.json": {
+          "bytes": 3633,
+          "sha256": "289588c8cf28a4e84c5d901e9a3973d3c0c641d325ec9732d245d3915ecd5f7b"
+        },
+        "reconstructed/evidence/ledger/011.start.json": {
+          "bytes": 153,
+          "sha256": "ba216c49e4739348455293aaa2d06e3aed7987b19ec6c01c4c93993fc77df81a"
+        },
+        "reconstructed/evidence/ledger/012.result.json": {
+          "bytes": 3612,
+          "sha256": "8b24eee3ba8204fe59766673512b1eb0f8e7175f620f4c9e48ca7465d23d52ae"
+        },
+        "reconstructed/evidence/ledger/012.start.json": {
+          "bytes": 153,
+          "sha256": "b923db92b35f9904e7803c0746919085954e0738eb2a4ec9dc9cc94d825864ac"
+        },
+        "reconstructed/evidence/ledger/013.result.json": {
+          "bytes": 3666,
+          "sha256": "bcd0db294dc2911b5f33619788709e7c8179abccac649270853deca51d14b77c"
+        },
+        "reconstructed/evidence/ledger/013.start.json": {
+          "bytes": 156,
+          "sha256": "ec07d6b4c1f68f3c7222dddd68256e3470c6fc616b08972d47d712307c9d01c3"
+        },
+        "reconstructed/evidence/ledger/014.result.json": {
+          "bytes": 3553,
+          "sha256": "f77ed3f25a3600a9802504dfc02d4dcd6a419a02477c4577c33e77a6a4c7fdd5"
+        },
+        "reconstructed/evidence/ledger/014.start.json": {
+          "bytes": 160,
+          "sha256": "5d2dd3eefa680fcff246d6ff7c9b0f348cc6c666da520b4105810f3964dc994d"
+        },
+        "reconstructed/evidence/ledger/015.result.json": {
+          "bytes": 3475,
+          "sha256": "5ec273bc88c8bd02e9f6b6d8e7bf62c57adeb8487d112666b166af468432a515"
+        },
+        "reconstructed/evidence/ledger/015.start.json": {
+          "bytes": 157,
+          "sha256": "bf7f6b15a36e5c829bae6c61b0ba4db8b2221dae3f21af531153c995ae9f8f22"
+        },
+        "reconstructed/evidence/ledger/016.result.json": {
+          "bytes": 3475,
+          "sha256": "1fa64e6101f3621f7b87f100c511da7006b76b0b3bc490cf8120b82b7eda0b28"
+        },
+        "reconstructed/evidence/ledger/016.start.json": {
+          "bytes": 157,
+          "sha256": "1e75dcf4e2bf6e3dfcb7ab480d1feb9ba28c8175a8d713b66f7aae114e9fdd3f"
+        },
+        "reconstructed/evidence/ledger/017.result.json": {
+          "bytes": 3536,
+          "sha256": "731bd54394b5ff1799522852d0074a6ca6f5fb4d677b1f0bfabf4323200c49c7"
+        },
+        "reconstructed/evidence/ledger/017.start.json": {
+          "bytes": 160,
+          "sha256": "e99b8d16668b97bd4582a9be83bf2c2a6b18012436ddd2db112801fe5a86af5b"
+        },
+        "reconstructed/evidence/ledger/018.result.json": {
+          "bytes": 3678,
+          "sha256": "e6e2904fee32b1ea4bc030edb1cca4dce0c046baca23bd5419b4d220418cd6e1"
+        },
+        "reconstructed/evidence/ledger/018.start.json": {
+          "bytes": 156,
+          "sha256": "1663641a9d73d1404ebc56d22c3533dab255cd18b2e9b92700297374e886c730"
+        },
+        "reconstructed/evidence/ledger/019.result.json": {
+          "bytes": 3600,
+          "sha256": "771f320d11892eb956c0eff711724d7482c1c2f8085a1fdcf559668767a480ba"
+        },
+        "reconstructed/evidence/ledger/019.start.json": {
+          "bytes": 153,
+          "sha256": "ebeac01177618d1ace944772fffad53fbda5001eceb6554d5bd7a5f41211a560"
+        },
+        "reconstructed/evidence/ledger/020.result.json": {
+          "bytes": 3632,
+          "sha256": "cb15a736a78f18c5e704f2a95004978d770f239452ae42514162dcfd2cc8d41b"
+        },
+        "reconstructed/evidence/ledger/020.start.json": {
+          "bytes": 153,
+          "sha256": "8fb56e79b5c33757409eab4e4a019b1beab1a590a5a8dd5bf5d0d236c51d1f22"
+        },
+        "reconstructed/evidence/ledger/021.result.json": {
+          "bytes": 3695,
+          "sha256": "b501dd95996a63776156175f4be5ac7d1f2a5ddd754419a512cbcd24c5fd918f"
+        },
+        "reconstructed/evidence/ledger/021.start.json": {
+          "bytes": 156,
+          "sha256": "89f635e5878a7b9f69871040307ad955d655ec33434b574e65abb5e21c6464d2"
+        },
+        "reconstructed/evidence/ledger/022.result.json": {
+          "bytes": 3650,
+          "sha256": "3e5c40cf65be634c26310b5817d9d782c75dcf8648b5ae8c146c6f87b93c503c"
+        },
+        "reconstructed/evidence/ledger/022.start.json": {
+          "bytes": 151,
+          "sha256": "e21c46fb171e0f6869bac3a2ce792043ebf1ab7a924c0136be6e4e8d75e74fc4"
+        },
+        "reconstructed/evidence/ledger/schedule.json": {
+          "bytes": 23680,
+          "sha256": "744a352820bf70ffd5857a794b725fdb5ffe898cadfdd122fc538475c883a33c"
+        },
+        "reconstructed/evidence/metadata-dflash2.json": {
+          "bytes": 2970,
+          "sha256": "ceb41d88337d84fb8f7fffc33b4604ff7bb38bb8d00619012c476bce09e2bb40"
+        },
+        "reconstructed/evidence/metadata-dspark.json": {
+          "bytes": 2968,
+          "sha256": "095cea2a71e98e524181e69ef86f72e759b2ebfbae26b98423e7921c06f5617d"
+        },
+        "reconstructed/evidence/metadata-target.json": {
+          "bytes": 2827,
+          "sha256": "af8825a2686e52b4b4be61b0ee57ebbd186eaa5934a9ca1b67db82f908dd0256"
+        },
+        "reconstructed/evidence/native-decoder-metadata.json": {
+          "bytes": 2508,
+          "sha256": "b398fe357aea233bec41b2fa3ec18db94bf694568e7d05bedb146aa066cf36ac"
+        },
+        "reconstructed/evidence/native-summary.json": {
+          "bytes": 45046,
+          "sha256": "299d0ba08e292d0f9aa5d936ce388438a9e9908503591027dee6336e409ed26b"
+        },
+        "reconstructed/evidence/plan.json": {
+          "bytes": 10425,
+          "sha256": "9aa924a231536ea66bcee9da985335cdcb25dcc3e7724a4e6eddeea1bb5807fd"
+        },
+        "reconstructed/evidence/reader-source.json": {
+          "bytes": 2382,
+          "sha256": "5c6912218df5851ebc78610bf9b98e8ab39bb8083a256cc3b9440f5fb5b15b13"
+        },
+        "reconstructed/evidence/reader-wheels.json": {
+          "bytes": 713,
+          "sha256": "c6a8cf72238bef931eaf68ccce0e490255648681b615472bccbd4c8f6242d493"
+        },
+        "reconstructed/evidence/receipt.json": {
+          "bytes": 3297,
+          "sha256": "bbb8477e0c35ea6d1daf511e9557cbf201894e936ddeb7ff76145da14d7be1da"
+        },
+        "reconstructed/evidence/rights-review.json": {
+          "bytes": 502,
+          "sha256": "abd3b67d57a92df421e20a6b4758b4f1afd1694ca26c1205492bfb5456a464d8"
+        },
+        "reconstructed/evidence/runtime.json": {
+          "bytes": 605,
+          "sha256": "ec4da8429e82c1fc3e026070f3267eb47b50780c00afa421509790cc5a6029f5"
+        },
+        "reconstructed/original-job.log": {
+          "bytes": 1713028,
+          "sha256": "3d2aec117664a5dfbcf7fa6501499f88e1b60c657cf71389847d010eadea76e3"
+        },
+        "reconstructed/reconstruction.json": {
+          "bytes": 254340,
+          "sha256": "d19ace676e802d5bb1fb32f4f673019031431e073e94063c8682349b3cfd1ef4"
+        },
+        "run-metadata.json": {
+          "bytes": 19807,
+          "sha256": "bf298bcfea49b7af353438cb0d0ca99e4c19c4671e6392bbaa251e4d1ce70912"
+        }
+      },
+      "kind": "greedy",
+      "path": "paired-greedy-52557531045-original-receiving.zip",
+      "run_id": "52557531045",
+      "sha256": "3bcc6b7154fedf343872d07c6ae77845732774c5d587642926b403768f05bd28",
+      "transport": "Locally packaged unchanged connector-returned decoded job logs, original API data, exactly reconstructed complete exporter files, separately labelled diagnostic excerpts and derived verification; not a GitHub artifact ZIP."
+    }
+  ],
+  "evidence_kind": "original_hosted_log_transport_archives",
+  "new_native_execution": false,
+  "new_task_scoring": false,
+  "qualification_admitted": false,
+  "schema_version": 1,
+  "source_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c"
+}

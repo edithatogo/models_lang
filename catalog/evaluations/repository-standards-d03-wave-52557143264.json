@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "profile": "repository-standards-d03-prompt-wave-v1",
+  "consumer": {
+    "repository": "edithatogo/repository-standards",
+    "revision": "a9eed3f1590bfe5a2cfa764921a13e310c1ba869",
+    "tree": "1ad40762b231f25a52ed107e6358770a4d950918",
+    "evaluator_path": "scripts/issue_prompt_panel_evaluation.py",
+    "evaluator_sha256": "7d3846430ab3050c64ce6bce7e937b8a94d6f5d4932714ef601eb5a44deca040"
+  },
+  "report": {
+    "path": "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/run-52557143264/consumer-wrapper.json",
+    "sha256": "2180940f8e253dae9f6b854ff78cedbb067891b0ea5ed65c796f423dea6e81d3"
+  }
+}

@@ -1,5 +1,18 @@
 # Consumer evaluation intake: D03
 
+## Received development-wave observations
+
+The existing `repository-standards-d03-prompt-wave-v1` interface has now
+received actual Actions wrappers from runs52556989322 and52557143264 in the
+current evidence tranche. Their separate catalogue envelopes and original
+archives are described in the [native development receiving record](../conductor/tracks/qualification-system_20261229/native-development-receiving-20261229.md).
+The common offline gate validates all catalogue intakes; none grants task
+qualification. Original collector wrappers, raw reports and import receipts
+remain unchanged. Failure denominators, insertion order and Brier0–2 are
+preserved. The new complete native wave52557266059 requires its own exact
+profile receiving and hosted evaluation before a third report can be admitted.
+
+
 Package source version 0.5.0 introduced an offline intake interface alongside the
 registry introduced in 0.4.0. It checks a declared consumer source, local report
 bytes and frozen cohort structure, and returns `review_only`. It preserves the

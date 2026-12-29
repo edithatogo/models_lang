@@ -1,0 +1,384 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "current_repository_read_only_reconciliation",
+  "models_lang": {
+    "branch": {
+      "name": "main",
+      "commit": {
+        "sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+        "node_id": "C_kwDOSs9BX9oAKDM1YWY4MjI3YmM2MjgyNGZkMjE3MGUzOTY1ZGJmYWFhOThlN2ZlN2M",
+        "commit": {
+          "author": {
+            "name": "Dylan A Mordaunt",
+            "email": "15080672+edithatogo@users.noreply.github.com",
+            "date": "2026-12-29T15:43:03Z"
+          },
+          "committer": {
+            "name": "GitHub",
+            "email": "noreply@github.com",
+            "date": "2026-12-29T15:43:03Z"
+          },
+          "message": "feat: receive exact-pinned D03 wave evaluation and diagnostics (#90)\n\n## Problem and outcome\nNative D03 development waves have original saved responses but no\nreceived source path for evaluating those exact waves through the\nexisting consumer. Add a byte-bound replay bridge and the existing\nintake's additive saved-wave profile, using the actual protected\nRepository Standards evaluator received in PR785. Preserve each failed\nattempt and its complete denominator; no actual saved-native scoring was\nperformed locally.\n\n## Existing programme and ownership\nThis advances the existing QS-01–QS-06 and C1–C7 tracks. The maintained\nthirteen-row status record preserves their original acceptance criteria,\nowners, dependencies, source/functional/task/deployment boundaries and\nnext evidence. Seven downstream repositories were reconciled; the\nseparate Standards Check preflight is received through its PR226 with\nits original native protocol unchanged.\n\n## Source changes\n- Package source0.7.0, zero runtime dependencies, existing four CLI\nentry points.\n- Separate immutable profiles for native runs52524294766 and52534037656.\nOriginal ZIP/member identities, receipt contexts, raw statuses, resource\nevidence and all360 planned slots are retained. The failed\nrubric/ranking parts contribute no admitted successful score.\n- GitHub Actions replay calls Repository Standards' existing evaluator\nat received\na9eed3f1590bfe5a2cfa764921a13e310c1ba869/tree1ad40762b231f25a52ed107e6358770a4d950918,\nexact\nscriptSHA7d3846430ab3050c64ce6bce7e937b8a94d6f5d4932714ef601eb5a44deca040.\nThe original compiler remains separately pinned\nto6df7e32428b66b90773524cce719e18b259fc566.\n- The existing consumer-evaluation-intake preserves the entire original\nwrapper, imports, request order, raw evaluation and0–2Brier scale. It\nreturns review_only with no provenance authentication, task admission or\nexecution authority.\n- Bounded diagnostic-only RSS stage/PID-role/state/field-shape\nobservations retain the existing resource, deadline, process-exit,\nterminal-memory and cleanup predicates. Independent differential checks\npreserved243 RSS outcomes and12 optional status-read cases.\n- The privacy caller adopts actual RS788 receiving\nb521d4c0e593a80c8f4cc02fe7a41d58d7c86033. Reversing the single pin\nreplacement reproduces the old workflow exactly; scanner rules, limits\nand native conditions are unchanged.\n- Preserve original independent review artifacts, failed-run\nverification, private archive-preparation manifests and precise\nlocal-device/native/archive/rights limitations. The separate\nlocal-device collector under development is not part of this candidate.\n\n## Exact candidate and validation\nHead a97e99f0fe1405c9ac799ccbf70c95be613761c8, tree\nfcacd23ef826515fd994f9ad6a1e571b9b0a322f, base\nf07555443d26459ffb6412c210e59b44034e4f63.55 changed paths.\n\nFinal complete offline gate:861 tests and1,347 subtests passed, seven\nexisting skips, strict typing across eight package modules. The two\nwarnings are an existing Starlette deprecation and the intentional\nduplicate-ZIP fixture.\n\nAn isolated installed0.7.0 wheel verifies all eight source modules,\npy.typed, zero dependencies and the four CLIs;46 legacy native-contract\nand15 device-return unittest cases pass. Wheel\nSHA2561dfdec36bc1dc75a47bc82095769b6a13100a5e8716acd121136660a52c4a6f3.\n\nSource guards and the actual staged Gitleaks8.30.1 scan pass with zero\nfindings. Three original review/handoff copies retain their original\nblank line at EOF; ordinary diff-check reports those style observations,\nand their original bytes/hashes are deliberately preserved.\n\nSeparate actual agent reviews cover source/interface compatibility,\nscientific accounting, failure classification, RSS reliability,\nreceiving pins and Conductor/documentation. Substantive findings were\nrepaired with failing regressions and independently rechecked. All\noriginals remain in the new evidence directories. No human approval is\nfabricated.\n\n## Receiving and scientific limits\nFresh full hosted checks, exact received-tree verification and\npost-merge workflows remain required. RS issue780 stays open until fresh\nconsumer candidate and receiving privacy checks succeed. Actual\nsaved-wave evaluation and additional native observations will occur only\nin the reviewed hosted workflows after their receiving prerequisites.\n\nThe current registry still has15 functional-scope records and zero\ntask-qualified records. Authored development examples are not an\nindependent holdout. Failed native responses are not promoted,\nindependent labels are not invented, and no model is deployed.\n\nLive repository evidence records models_lang main as unprotected with no\napplicable rulesets. This PR uses ordinary review and applicable checks\nwithout administrative bypass or a protection-setting change. That\nadministrative enforcement gap remains an explicit QS-06 owner action; a\nchecked merge is not proof of enforced branch protection.\n\n## Rollback and publication\nThe three existing intake profiles and historical evidence remain\nunchanged. Reverting the additive source increment restores the previous\ninterfaces; do not rewrite archived observations. No package-index\nrelease, model/data redistribution, public HF payload publication,\nroot-code licence choice or downstream deployment is included.\n\n## Hosted candidate checkpoint\nAll 28 current checks completed at\n`a97e99f0fe1405c9ac799ccbf70c95be613761c8`: 21 succeeded and seven\nnative/replay jobs were correctly skipped on this PR. Offline\nvalidation, privacy, the saved-wave fixture workflow, all applicable\nnative preflight guards, both CodeQL language checks and all eight\ninstalled-package jobs succeeded. The integrator independently verified\nall 55 remote blobs and modes against the reviewed publication manifest.\nThe candidate tree is `fcacd23ef826515fd994f9ad6a1e571b9b0a322f`. No\nnative execution or actual saved-wave evaluation is inferred from these\nPR checks. Post-merge verification remains required before the reviewed\nmanual work.",
+          "tree": {
+            "sha": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+            "url": "https://api.github.com/repos/edithatogo/models_lang/git/trees/fcacd23ef826515fd994f9ad6a1e571b9b0a322f"
+          },
+          "url": "https://api.github.com/repos/edithatogo/models_lang/git/commits/35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+          "comment_count": 0,
+          "verification": {
+            "verified": true,
+            "reason": "valid",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrM9UHCRC1aQ7uu5UhlAAAG8AQAK2aoY7ETqknpa2KnjVqE7h7\nv3PPwoY4PbUSU74TnVNV7Kz0UJaG4LwDX3ulFyj2hPZCrYNm/BC7HX1HZPDAA8Yz\nkXwcDDC+on+yuIjvV9WbdqE2Ltk/7CCMBkv+LDSjuOaQljXwrPvhok8q0E+sQgAc\nYVXh7+zfAAVA4VVQje2JN8GNwiWmav1C6YuhhJl6LkZMuusHkohIvUvkkh97XNgT\nTP51fpb80D/Fhv3HeO2y7Bx4+TPLWDGxkKr4VjZ4c23XfxiJ1v4D26l8Qx7ZulR7\nHk1Jvc4lN/ogk1tW58wlUVxBefb4WoaHSHe+MPUW/EFedZNWV21/ouQ/E6d0LXLw\nV6LTAKwMRSIHU2uHsv6cO4MBby+JSY3IX3IxHmJq724gW7TuPD+EZeAsuZikTtld\nJpXeVgMy1jEiK4jTMET1j5lZ/MQV7gZOrcmDn/m/00gKNBa6pO3mY3qNds0wTd2a\nT0qyWl+KCHPFo0KT3YCcGluxzl7AfpD72sZDeHvfW74ZZ2sqQcXHZmCVA/vMgMy2\nGJKDyBtXNgcgRV2uICliuM8oGQuYvxhw9jYjLdvfNZDtccYnmvGav1TGcnsPQ9V4\nWIKvFAQkx7vg9w0wUWv+v0wxp/vp2Bcv6XeXGz1uj0T3o84XbSoBqF9L10XAlvQI\n0FRJU/Dm3ZnpA1WRj114\n=QN47\n-----END PGP SIGNATURE-----\n",
+            "payload": "tree fcacd23ef826515fd994f9ad6a1e571b9b0a322f\nparent f07555443d26459ffb6412c210e59b44034e4f63\nauthor Dylan A Mordaunt <15080672+edithatogo@users.noreply.github.com> 1798558983 +1000\ncommitter GitHub <noreply@github.com> 1798558983 +1000\n\nfeat: receive exact-pinned D03 wave evaluation and diagnostics (#90)\n\n## Problem and outcome\nNative D03 development waves have original saved responses but no\nreceived source path for evaluating those exact waves through the\nexisting consumer. Add a byte-bound replay bridge and the existing\nintake's additive saved-wave profile, using the actual protected\nRepository Standards evaluator received in PR785. Preserve each failed\nattempt and its complete denominator; no actual saved-native scoring was\nperformed locally.\n\n## Existing programme and ownership\nThis advances the existing QS-01–QS-06 and C1–C7 tracks. The maintained\nthirteen-row status record preserves their original acceptance criteria,\nowners, dependencies, source/functional/task/deployment boundaries and\nnext evidence. Seven downstream repositories were reconciled; the\nseparate Standards Check preflight is received through its PR226 with\nits original native protocol unchanged.\n\n## Source changes\n- Package source0.7.0, zero runtime dependencies, existing four CLI\nentry points.\n- Separate immutable profiles for native runs52524294766 and52534037656.\nOriginal ZIP/member identities, receipt contexts, raw statuses, resource\nevidence and all360 planned slots are retained. The failed\nrubric/ranking parts contribute no admitted successful score.\n- GitHub Actions replay calls Repository Standards' existing evaluator\nat received\na9eed3f1590bfe5a2cfa764921a13e310c1ba869/tree1ad40762b231f25a52ed107e6358770a4d950918,\nexact\nscriptSHA7d3846430ab3050c64ce6bce7e937b8a94d6f5d4932714ef601eb5a44deca040.\nThe original compiler remains separately pinned\nto6df7e32428b66b90773524cce719e18b259fc566.\n- The existing consumer-evaluation-intake preserves the entire original\nwrapper, imports, request order, raw evaluation and0–2Brier scale. It\nreturns review_only with no provenance authentication, task admission or\nexecution authority.\n- Bounded diagnostic-only RSS stage/PID-role/state/field-shape\nobservations retain the existing resource, deadline, process-exit,\nterminal-memory and cleanup predicates. Independent differential checks\npreserved243 RSS outcomes and12 optional status-read cases.\n- The privacy caller adopts actual RS788 receiving\nb521d4c0e593a80c8f4cc02fe7a41d58d7c86033. Reversing the single pin\nreplacement reproduces the old workflow exactly; scanner rules, limits\nand native conditions are unchanged.\n- Preserve original independent review artifacts, failed-run\nverification, private archive-preparation manifests and precise\nlocal-device/native/archive/rights limitations. The separate\nlocal-device collector under development is not part of this candidate.\n\n## Exact candidate and validation\nHead a97e99f0fe1405c9ac799ccbf70c95be613761c8, tree\nfcacd23ef826515fd994f9ad6a1e571b9b0a322f, base\nf07555443d26459ffb6412c210e59b44034e4f63.55 changed paths.\n\nFinal complete offline gate:861 tests and1,347 subtests passed, seven\nexisting skips, strict typing across eight package modules. The two\nwarnings are an existing Starlette deprecation and the intentional\nduplicate-ZIP fixture.\n\nAn isolated installed0.7.0 wheel verifies all eight source modules,\npy.typed, zero dependencies and the four CLIs;46 legacy native-contract\nand15 device-return unittest cases pass. Wheel\nSHA2561dfdec36bc1dc75a47bc82095769b6a13100a5e8716acd121136660a52c4a6f3.\n\nSource guards and the actual staged Gitleaks8.30.1 scan pass with zero\nfindings. Three original review/handoff copies retain their original\nblank line at EOF; ordinary diff-check reports those style observations,\nand their original bytes/hashes are deliberately preserved.\n\nSeparate actual agent reviews cover source/interface compatibility,\nscientific accounting, failure classification, RSS reliability,\nreceiving pins and Conductor/documentation. Substantive findings were\nrepaired with failing regressions and independently rechecked. All\noriginals remain in the new evidence directories. No human approval is\nfabricated.\n\n## Receiving and scientific limits\nFresh full hosted checks, exact received-tree verification and\npost-merge workflows remain required. RS issue780 stays open until fresh\nconsumer candidate and receiving privacy checks succeed. Actual\nsaved-wave evaluation and additional native observations will occur only\nin the reviewed hosted workflows after their receiving prerequisites.\n\nThe current registry still has15 functional-scope records and zero\ntask-qualified records. Authored development examples are not an\nindependent holdout. Failed native responses are not promoted,\nindependent labels are not invented, and no model is deployed.\n\nLive repository evidence records models_lang main as unprotected with no\napplicable rulesets. This PR uses ordinary review and applicable checks\nwithout administrative bypass or a protection-setting change. That\nadministrative enforcement gap remains an explicit QS-06 owner action; a\nchecked merge is not proof of enforced branch protection.\n\n## Rollback and publication\nThe three existing intake profiles and historical evidence remain\nunchanged. Reverting the additive source increment restores the previous\ninterfaces; do not rewrite archived observations. No package-index\nrelease, model/data redistribution, public HF payload publication,\nroot-code licence choice or downstream deployment is included.\n\n## Hosted candidate checkpoint\nAll 28 current checks completed at\n`a97e99f0fe1405c9ac799ccbf70c95be613761c8`: 21 succeeded and seven\nnative/replay jobs were correctly skipped on this PR. Offline\nvalidation, privacy, the saved-wave fixture workflow, all applicable\nnative preflight guards, both CodeQL language checks and all eight\ninstalled-package jobs succeeded. The integrator independently verified\nall 55 remote blobs and modes against the reviewed publication manifest.\nThe candidate tree is `fcacd23ef826515fd994f9ad6a1e571b9b0a322f`. No\nnative execution or actual saved-wave evaluation is inferred from these\nPR checks. Post-merge verification remains required before the reviewed\nmanual work.",
+            "verified_at": "2026-12-29T15:43:03Z"
+          }
+        },
+        "url": "https://api.github.com/repos/edithatogo/models_lang/commits/35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+        "html_url": "https://github.com/edithatogo/models_lang/commit/35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+        "comments_url": "https://api.github.com/repos/edithatogo/models_lang/commits/35af8227bc62824fd2170e3965dbfaaa98e7fe7c/comments",
+        "author": {
+          "login": "edithatogo",
+          "id": 15080672,
+          "node_id": "MDQ6VXNlcjE1MDgwNjcy",
+          "avatar_url": "https://avatars.githubusercontent.com/u/15080672?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/edithatogo",
+          "html_url": "https://github.com/edithatogo",
+          "followers_url": "https://api.github.com/users/edithatogo/followers",
+          "following_url": "https://api.github.com/users/edithatogo/following{/other_user}",
+          "gists_url": "https://api.github.com/users/edithatogo/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/edithatogo/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/edithatogo/subscriptions",
+          "organizations_url": "https://api.github.com/users/edithatogo/orgs",
+          "repos_url": "https://api.github.com/users/edithatogo/repos",
+          "events_url": "https://api.github.com/users/edithatogo/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/edithatogo/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "committer": {
+          "login": "web-flow",
+          "id": 19864447,
+          "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/web-flow",
+          "html_url": "https://github.com/web-flow",
+          "followers_url": "https://api.github.com/users/web-flow/followers",
+          "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+          "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+          "organizations_url": "https://api.github.com/users/web-flow/orgs",
+          "repos_url": "https://api.github.com/users/web-flow/repos",
+          "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/web-flow/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "parents": [
+          {
+            "sha": "f07555443d26459ffb6412c210e59b44034e4f63",
+            "url": "https://api.github.com/repos/edithatogo/models_lang/commits/f07555443d26459ffb6412c210e59b44034e4f63",
+            "html_url": "https://github.com/edithatogo/models_lang/commit/f07555443d26459ffb6412c210e59b44034e4f63"
+          }
+        ]
+      },
+      "_links": {
+        "self": "https://api.github.com/repos/edithatogo/models_lang/branches/main",
+        "html": "https://github.com/edithatogo/models_lang/tree/main"
+      },
+      "protected": false,
+      "protection": {
+        "enabled": false,
+        "required_status_checks": {
+          "enforcement_level": "off",
+          "contexts": [],
+          "checks": []
+        }
+      },
+      "protection_url": "https://api.github.com/repos/edithatogo/models_lang/branches/main/protection"
+    }
+  },
+  "repository_standards": {
+    "branch": {
+      "name": "main",
+      "commit": {
+        "sha": "81ea2e3fbd8692ed684bc5a75aa20c36518d3a4c",
+        "node_id": "C_kwDOTo_DodoAKDgxZWEyZTNmYmQ4NjkyZWQ2ODRiYzVhNzVhYTIwYzM2NTE4ZDNhNGM",
+        "commit": {
+          "author": {
+            "name": "Dylan A Mordaunt",
+            "email": "15080672+edithatogo@users.noreply.github.com",
+            "date": "2026-12-29T16:05:51Z"
+          },
+          "committer": {
+            "name": "GitHub",
+            "email": "noreply@github.com",
+            "date": "2026-12-29T16:05:51Z"
+          },
+          "message": "test(conflicts): sign retained native development evidence (#784)\n\n## Why this change is needed\n\nThe first native 9B development comparison produced real responses but\nno signed main-branch evidence. The existing admission verifier\ncorrectly refuses unsigned PR artifacts. This PR supplies that evidence\nprerequisite while preserving the task failures and the separate\noperational gates.\n\n## Changes\n\n- Reuse the existing pinned Qwen3.5-9B tier and native collector on the\nunchanged six-case development corpus.\n- Expose the original upload artifact identity and digest. An isolated\nsigner runs only for an explicitly requested first-attempt dispatch on\nmain; it performs no checkout or inference.\n- Add a read-only receiver that downloads the bounded original ZIP and\nreuses the unchanged `attested_evidence.authenticate_bytes` contract. It\nbinds repository, source, run, attempt, artifact and digest, reobserves\nprovider metadata, and retains original bytes and refusal receipts.\n- Keep PR development artifacts unsigned. Signed failed or partial\ncollections retain their failed or partial meaning.\n- Update the existing F03/F06/F07 Conductor records, MoSCoW acceptance\nand Mermaid design with exact received source, model, consumer, queue\nand historical-completion receipts.\n\nNo registry, scheduler, inference framework, live journal commissioning\nor unattended writer is added.\n\n## Exact source and independent review\n\nProtected parent\n[#778](https://github.com/edithatogo/repository-standards/pull/778) is\nreceived at `a592f0843ec95a960f454ebe726cab93ee0e70d9`, tree\n`868680de75b0072797b9c32ad0326a47b1cdb605`.\n\nCurrent candidate: `6e021bed652cf747b53e99238ca0d8bb1f0c486b`, tree\n`7ea2914284d47a428ca47d95d1ad00d900fbeb31`. Its ordered parents preserve\nthe original 9B PR head `9064c11044f4ec19d65504492ca6b6dbb0226660` and\nthe actually received parent.\n\nThe 15-file integration preserves all five frozen producer files and\nunchanged authentication/runtime/registry/session dependencies.\nIndependent implementation and authority review passed, receipt SHA-256\n`44065f248bd792f5808d663e2abea553737294467613ea3c484919705474d24a`.\nSigning-code review:\n`af9d16a50f275e05d8fa2d066d07a5dfe3f1b0f7839b2c394cadc10268037907`.\nIndependent seven-collection note review:\n`f2d13d0f920cc7a687010b3e0fa41b3ca8abbb763801a4a23e998483fcf0cb4e`.\n\n## Actual native evidence\n\nThe original [9B run\n52536922720](https://github.com/edithatogo/repository-standards/actions/runs/52536922720)\nretained 12 responses and scored **5/6 in each pass**. The incorrect\nregion intersection remains a task failure. Original artifact\n`18151864685` has ZIP SHA-256\n`f69e4b01f5ec6ae309d3724813ff7c53f4378c6ab7a13219a03f33098563d5bf`.\n\nThe frozen seven-collection checkpoint retains 84 responses on the same\nsix cases, with 4B scores of 3/6 or 2/6 and the 9B score of 5/6. A\nseparately verified later Haswell 4B collection scored 3/6 with\nadditional cross-run answer differences. These are repeated development\ncases, not an independent holdout. No required-abstention case, task\nadmission or controlled hardware performance comparison is claimed.\n\n## Validation\n\n- Retained RED regressions, followed by 17 new receiver tests.\n- Existing offline/receiver/native/development/attestation/trigger\nchecks pass; independent source review ran 55 focused tests.\n- All five integration preflight groups pass for the 15 changed paths on\nthe received parent; the final small source-bound documentation delta\npasses the focused diff checks.\n- The parent’s original PR and post-merge policy evidence each verifies\n4,952 tests, 145 capability skips and zero failures/errors, with all\nstatic checks passing.\n- Fresh full native policy and applicable Actions checks on this\ncandidate remain required before its own ordinary protected receiving.\nThe original older-source scanner failure is retained; this candidate\ninherits the actual received policy prerequisite rather than adding a\nwaiver.\n\n## Remaining acceptance\n\nAfter protected receiving, one explicitly authorized main fixture\ncollection must demonstrate actual signing and independent original-byte\nverification. A workflow success or configuration flag cannot replace\nthat evidence.\n\nTask-specific independent holdout and appropriate abstention, exact\nhardware/runtime admission, authenticated operational claim handling,\nreal consumer acceptance and separate publication qualification remain\nopen. The failed stale-base transaction in #24 is preserved. All\ntrack-wide readiness and operational model/writer authority remain\nfalse.",
+          "tree": {
+            "sha": "7ea2914284d47a428ca47d95d1ad00d900fbeb31",
+            "url": "https://api.github.com/repos/edithatogo/repository-standards/git/trees/7ea2914284d47a428ca47d95d1ad00d900fbeb31"
+          },
+          "url": "https://api.github.com/repos/edithatogo/repository-standards/git/commits/81ea2e3fbd8692ed684bc5a75aa20c36518d3a4c",
+          "comment_count": 0,
+          "verification": {
+            "verified": true,
+            "reason": "valid",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrM9pfCRC1aQ7uu5UhlAAAHewQAJKIrTsSxh/t7XKbWthxOfDW\n5cN6Tu5hPyHf5vSN5X4cIUaiI2myEFv67jVOS0Rx/H5uWuvB3y1DPOsIDjfCuLgd\nYRzCDQS7Wv8+LTAmtj/PWW8f9qlkoR7hNq2OnAHum21XRE6B/nuP3mNmWi4nOQd3\n/Xed1VPAmIpTlupCYcoT6YoNd+xZVdl7kqhVx4w69BbXcKyY6DEPZEu4KiLuuCBH\nIbiftqA9C6O48qWVN1PNBCx6SSStsOs8mej47Fw/IZJ0I4sI4EAyVXUUREimfIoy\nwSht0y57ydR97jcJfOk8Q7lUvUDMgxHAWWSxF8HN8ivGEsKupAppZqvK/xh2pm1x\nC9PPotNPr7ZTfiz+ZMwM3XMcN7xMoLwi7Z0E8hXaRgldYG2cJ5j00lOTcl5MxDGg\nFxFo4sImLth50DFyDLjlW53kPI4GJFh9XKhhCzCcX3w4L07jjcl29PG+beItqe61\npCx/CY9F2lWgE0pg4Ij4QIWbDbxsINDvn4QmGC6xfk2M4oaN5OnNv6nQWohYCrKu\n46GKw7y1vQncMLGQ/U9KA4sfs/8voXhBDcvLKuCNthWArGyVyRpRslHYewsCr6rl\nG6vyIFywd3CsrfOKgOFJBroHf4aG5OU0FRb8ptMu/GAFZ0Si3qaYAxNoZMg1fnND\ngeKYCd3krlFO+cBro2Dj\n=QHLk\n-----END PGP SIGNATURE-----\n",
+            "payload": "tree 7ea2914284d47a428ca47d95d1ad00d900fbeb31\nparent a592f0843ec95a960f454ebe726cab93ee0e70d9\nauthor Dylan A Mordaunt <15080672+edithatogo@users.noreply.github.com> 1798560351 +1000\ncommitter GitHub <noreply@github.com> 1798560351 +1000\n\ntest(conflicts): sign retained native development evidence (#784)\n\n## Why this change is needed\n\nThe first native 9B development comparison produced real responses but\nno signed main-branch evidence. The existing admission verifier\ncorrectly refuses unsigned PR artifacts. This PR supplies that evidence\nprerequisite while preserving the task failures and the separate\noperational gates.\n\n## Changes\n\n- Reuse the existing pinned Qwen3.5-9B tier and native collector on the\nunchanged six-case development corpus.\n- Expose the original upload artifact identity and digest. An isolated\nsigner runs only for an explicitly requested first-attempt dispatch on\nmain; it performs no checkout or inference.\n- Add a read-only receiver that downloads the bounded original ZIP and\nreuses the unchanged `attested_evidence.authenticate_bytes` contract. It\nbinds repository, source, run, attempt, artifact and digest, reobserves\nprovider metadata, and retains original bytes and refusal receipts.\n- Keep PR development artifacts unsigned. Signed failed or partial\ncollections retain their failed or partial meaning.\n- Update the existing F03/F06/F07 Conductor records, MoSCoW acceptance\nand Mermaid design with exact received source, model, consumer, queue\nand historical-completion receipts.\n\nNo registry, scheduler, inference framework, live journal commissioning\nor unattended writer is added.\n\n## Exact source and independent review\n\nProtected parent\n[#778](https://github.com/edithatogo/repository-standards/pull/778) is\nreceived at `a592f0843ec95a960f454ebe726cab93ee0e70d9`, tree\n`868680de75b0072797b9c32ad0326a47b1cdb605`.\n\nCurrent candidate: `6e021bed652cf747b53e99238ca0d8bb1f0c486b`, tree\n`7ea2914284d47a428ca47d95d1ad00d900fbeb31`. Its ordered parents preserve\nthe original 9B PR head `9064c11044f4ec19d65504492ca6b6dbb0226660` and\nthe actually received parent.\n\nThe 15-file integration preserves all five frozen producer files and\nunchanged authentication/runtime/registry/session dependencies.\nIndependent implementation and authority review passed, receipt SHA-256\n`44065f248bd792f5808d663e2abea553737294467613ea3c484919705474d24a`.\nSigning-code review:\n`af9d16a50f275e05d8fa2d066d07a5dfe3f1b0f7839b2c394cadc10268037907`.\nIndependent seven-collection note review:\n`f2d13d0f920cc7a687010b3e0fa41b3ca8abbb763801a4a23e998483fcf0cb4e`.\n\n## Actual native evidence\n\nThe original [9B run\n52536922720](https://github.com/edithatogo/repository-standards/actions/runs/52536922720)\nretained 12 responses and scored **5/6 in each pass**. The incorrect\nregion intersection remains a task failure. Original artifact\n`18151864685` has ZIP SHA-256\n`f69e4b01f5ec6ae309d3724813ff7c53f4378c6ab7a13219a03f33098563d5bf`.\n\nThe frozen seven-collection checkpoint retains 84 responses on the same\nsix cases, with 4B scores of 3/6 or 2/6 and the 9B score of 5/6. A\nseparately verified later Haswell 4B collection scored 3/6 with\nadditional cross-run answer differences. These are repeated development\ncases, not an independent holdout. No required-abstention case, task\nadmission or controlled hardware performance comparison is claimed.\n\n## Validation\n\n- Retained RED regressions, followed by 17 new receiver tests.\n- Existing offline/receiver/native/development/attestation/trigger\nchecks pass; independent source review ran 55 focused tests.\n- All five integration preflight groups pass for the 15 changed paths on\nthe received parent; the final small source-bound documentation delta\npasses the focused diff checks.\n- The parent’s original PR and post-merge policy evidence each verifies\n4,952 tests, 145 capability skips and zero failures/errors, with all\nstatic checks passing.\n- Fresh full native policy and applicable Actions checks on this\ncandidate remain required before its own ordinary protected receiving.\nThe original older-source scanner failure is retained; this candidate\ninherits the actual received policy prerequisite rather than adding a\nwaiver.\n\n## Remaining acceptance\n\nAfter protected receiving, one explicitly authorized main fixture\ncollection must demonstrate actual signing and independent original-byte\nverification. A workflow success or configuration flag cannot replace\nthat evidence.\n\nTask-specific independent holdout and appropriate abstention, exact\nhardware/runtime admission, authenticated operational claim handling,\nreal consumer acceptance and separate publication qualification remain\nopen. The failed stale-base transaction in #24 is preserved. All\ntrack-wide readiness and operational model/writer authority remain\nfalse.",
+            "verified_at": "2026-12-29T16:05:51Z"
+          }
+        },
+        "url": "https://api.github.com/repos/edithatogo/repository-standards/commits/81ea2e3fbd8692ed684bc5a75aa20c36518d3a4c",
+        "html_url": "https://github.com/edithatogo/repository-standards/commit/81ea2e3fbd8692ed684bc5a75aa20c36518d3a4c",
+        "comments_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/81ea2e3fbd8692ed684bc5a75aa20c36518d3a4c/comments",
+        "author": {
+          "login": "edithatogo",
+          "id": 15080672,
+          "node_id": "MDQ6VXNlcjE1MDgwNjcy",
+          "avatar_url": "https://avatars.githubusercontent.com/u/15080672?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/edithatogo",
+          "html_url": "https://github.com/edithatogo",
+          "followers_url": "https://api.github.com/users/edithatogo/followers",
+          "following_url": "https://api.github.com/users/edithatogo/following{/other_user}",
+          "gists_url": "https://api.github.com/users/edithatogo/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/edithatogo/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/edithatogo/subscriptions",
+          "organizations_url": "https://api.github.com/users/edithatogo/orgs",
+          "repos_url": "https://api.github.com/users/edithatogo/repos",
+          "events_url": "https://api.github.com/users/edithatogo/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/edithatogo/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "committer": {
+          "login": "web-flow",
+          "id": 19864447,
+          "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/web-flow",
+          "html_url": "https://github.com/web-flow",
+          "followers_url": "https://api.github.com/users/web-flow/followers",
+          "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+          "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+          "organizations_url": "https://api.github.com/users/web-flow/orgs",
+          "repos_url": "https://api.github.com/users/web-flow/repos",
+          "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/web-flow/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "parents": [
+          {
+            "sha": "a592f0843ec95a960f454ebe726cab93ee0e70d9",
+            "url": "https://api.github.com/repos/edithatogo/repository-standards/commits/a592f0843ec95a960f454ebe726cab93ee0e70d9",
+            "html_url": "https://github.com/edithatogo/repository-standards/commit/a592f0843ec95a960f454ebe726cab93ee0e70d9"
+          }
+        ]
+      },
+      "_links": {
+        "self": "https://api.github.com/repos/edithatogo/repository-standards/branches/main",
+        "html": "https://github.com/edithatogo/repository-standards/tree/main"
+      },
+      "protected": true,
+      "protection": {
+        "enabled": false,
+        "required_status_checks": {
+          "enforcement_level": "off",
+          "contexts": [],
+          "checks": []
+        }
+      },
+      "protection_url": "https://api.github.com/repos/edithatogo/repository-standards/branches/main/protection"
+    },
+    "commit": {
+      "sha": "81ea2e3fbd8692ed684bc5a75aa20c36518d3a4c",
+      "node_id": "C_kwDOTo_DodoAKDgxZWEyZTNmYmQ4NjkyZWQ2ODRiYzVhNzVhYTIwYzM2NTE4ZDNhNGM",
+      "url": "https://api.github.com/repos/edithatogo/repository-standards/git/commits/81ea2e3fbd8692ed684bc5a75aa20c36518d3a4c",
+      "html_url": "https://github.com/edithatogo/repository-standards/commit/81ea2e3fbd8692ed684bc5a75aa20c36518d3a4c",
+      "author": {
+        "name": "Dylan A Mordaunt",
+        "email": "15080672+edithatogo@users.noreply.github.com",
+        "date": "2026-12-29T16:05:51Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-12-29T16:05:51Z"
+      },
+      "tree": {
+        "sha": "7ea2914284d47a428ca47d95d1ad00d900fbeb31",
+        "url": "https://api.github.com/repos/edithatogo/repository-standards/git/trees/7ea2914284d47a428ca47d95d1ad00d900fbeb31"
+      },
+      "message": "test(conflicts): sign retained native development evidence (#784)\n\n## Why this change is needed\n\nThe first native 9B development comparison produced real responses but\nno signed main-branch evidence. The existing admission verifier\ncorrectly refuses unsigned PR artifacts. This PR supplies that evidence\nprerequisite while preserving the task failures and the separate\noperational gates.\n\n## Changes\n\n- Reuse the existing pinned Qwen3.5-9B tier and native collector on the\nunchanged six-case development corpus.\n- Expose the original upload artifact identity and digest. An isolated\nsigner runs only for an explicitly requested first-attempt dispatch on\nmain; it performs no checkout or inference.\n- Add a read-only receiver that downloads the bounded original ZIP and\nreuses the unchanged `attested_evidence.authenticate_bytes` contract. It\nbinds repository, source, run, attempt, artifact and digest, reobserves\nprovider metadata, and retains original bytes and refusal receipts.\n- Keep PR development artifacts unsigned. Signed failed or partial\ncollections retain their failed or partial meaning.\n- Update the existing F03/F06/F07 Conductor records, MoSCoW acceptance\nand Mermaid design with exact received source, model, consumer, queue\nand historical-completion receipts.\n\nNo registry, scheduler, inference framework, live journal commissioning\nor unattended writer is added.\n\n## Exact source and independent review\n\nProtected parent\n[#778](https://github.com/edithatogo/repository-standards/pull/778) is\nreceived at `a592f0843ec95a960f454ebe726cab93ee0e70d9`, tree\n`868680de75b0072797b9c32ad0326a47b1cdb605`.\n\nCurrent candidate: `6e021bed652cf747b53e99238ca0d8bb1f0c486b`, tree\n`7ea2914284d47a428ca47d95d1ad00d900fbeb31`. Its ordered parents preserve\nthe original 9B PR head `9064c11044f4ec19d65504492ca6b6dbb0226660` and\nthe actually received parent.\n\nThe 15-file integration preserves all five frozen producer files and\nunchanged authentication/runtime/registry/session dependencies.\nIndependent implementation and authority review passed, receipt SHA-256\n`44065f248bd792f5808d663e2abea553737294467613ea3c484919705474d24a`.\nSigning-code review:\n`af9d16a50f275e05d8fa2d066d07a5dfe3f1b0f7839b2c394cadc10268037907`.\nIndependent seven-collection note review:\n`f2d13d0f920cc7a687010b3e0fa41b3ca8abbb763801a4a23e998483fcf0cb4e`.\n\n## Actual native evidence\n\nThe original [9B run\n52536922720](https://github.com/edithatogo/repository-standards/actions/runs/52536922720)\nretained 12 responses and scored **5/6 in each pass**. The incorrect\nregion intersection remains a task failure. Original artifact\n`18151864685` has ZIP SHA-256\n`f69e4b01f5ec6ae309d3724813ff7c53f4378c6ab7a13219a03f33098563d5bf`.\n\nThe frozen seven-collection checkpoint retains 84 responses on the same\nsix cases, with 4B scores of 3/6 or 2/6 and the 9B score of 5/6. A\nseparately verified later Haswell 4B collection scored 3/6 with\nadditional cross-run answer differences. These are repeated development\ncases, not an independent holdout. No required-abstention case, task\nadmission or controlled hardware performance comparison is claimed.\n\n## Validation\n\n- Retained RED regressions, followed by 17 new receiver tests.\n- Existing offline/receiver/native/development/attestation/trigger\nchecks pass; independent source review ran 55 focused tests.\n- All five integration preflight groups pass for the 15 changed paths on\nthe received parent; the final small source-bound documentation delta\npasses the focused diff checks.\n- The parent’s original PR and post-merge policy evidence each verifies\n4,952 tests, 145 capability skips and zero failures/errors, with all\nstatic checks passing.\n- Fresh full native policy and applicable Actions checks on this\ncandidate remain required before its own ordinary protected receiving.\nThe original older-source scanner failure is retained; this candidate\ninherits the actual received policy prerequisite rather than adding a\nwaiver.\n\n## Remaining acceptance\n\nAfter protected receiving, one explicitly authorized main fixture\ncollection must demonstrate actual signing and independent original-byte\nverification. A workflow success or configuration flag cannot replace\nthat evidence.\n\nTask-specific independent holdout and appropriate abstention, exact\nhardware/runtime admission, authenticated operational claim handling,\nreal consumer acceptance and separate publication qualification remain\nopen. The failed stale-base transaction in #24 is preserved. All\ntrack-wide readiness and operational model/writer authority remain\nfalse.",
+      "parents": [
+        {
+          "sha": "a592f0843ec95a960f454ebe726cab93ee0e70d9",
+          "url": "https://api.github.com/repos/edithatogo/repository-standards/git/commits/a592f0843ec95a960f454ebe726cab93ee0e70d9",
+          "html_url": "https://github.com/edithatogo/repository-standards/commit/a592f0843ec95a960f454ebe726cab93ee0e70d9"
+        }
+      ],
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrM9pfCRC1aQ7uu5UhlAAAHewQAJKIrTsSxh/t7XKbWthxOfDW\n5cN6Tu5hPyHf5vSN5X4cIUaiI2myEFv67jVOS0Rx/H5uWuvB3y1DPOsIDjfCuLgd\nYRzCDQS7Wv8+LTAmtj/PWW8f9qlkoR7hNq2OnAHum21XRE6B/nuP3mNmWi4nOQd3\n/Xed1VPAmIpTlupCYcoT6YoNd+xZVdl7kqhVx4w69BbXcKyY6DEPZEu4KiLuuCBH\nIbiftqA9C6O48qWVN1PNBCx6SSStsOs8mej47Fw/IZJ0I4sI4EAyVXUUREimfIoy\nwSht0y57ydR97jcJfOk8Q7lUvUDMgxHAWWSxF8HN8ivGEsKupAppZqvK/xh2pm1x\nC9PPotNPr7ZTfiz+ZMwM3XMcN7xMoLwi7Z0E8hXaRgldYG2cJ5j00lOTcl5MxDGg\nFxFo4sImLth50DFyDLjlW53kPI4GJFh9XKhhCzCcX3w4L07jjcl29PG+beItqe61\npCx/CY9F2lWgE0pg4Ij4QIWbDbxsINDvn4QmGC6xfk2M4oaN5OnNv6nQWohYCrKu\n46GKw7y1vQncMLGQ/U9KA4sfs/8voXhBDcvLKuCNthWArGyVyRpRslHYewsCr6rl\nG6vyIFywd3CsrfOKgOFJBroHf4aG5OU0FRb8ptMu/GAFZ0Si3qaYAxNoZMg1fnND\ngeKYCd3krlFO+cBro2Dj\n=QHLk\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 7ea2914284d47a428ca47d95d1ad00d900fbeb31\nparent a592f0843ec95a960f454ebe726cab93ee0e70d9\nauthor Dylan A Mordaunt <15080672+edithatogo@users.noreply.github.com> 1798560351 +1000\ncommitter GitHub <noreply@github.com> 1798560351 +1000\n\ntest(conflicts): sign retained native development evidence (#784)\n\n## Why this change is needed\n\nThe first native 9B development comparison produced real responses but\nno signed main-branch evidence. The existing admission verifier\ncorrectly refuses unsigned PR artifacts. This PR supplies that evidence\nprerequisite while preserving the task failures and the separate\noperational gates.\n\n## Changes\n\n- Reuse the existing pinned Qwen3.5-9B tier and native collector on the\nunchanged six-case development corpus.\n- Expose the original upload artifact identity and digest. An isolated\nsigner runs only for an explicitly requested first-attempt dispatch on\nmain; it performs no checkout or inference.\n- Add a read-only receiver that downloads the bounded original ZIP and\nreuses the unchanged `attested_evidence.authenticate_bytes` contract. It\nbinds repository, source, run, attempt, artifact and digest, reobserves\nprovider metadata, and retains original bytes and refusal receipts.\n- Keep PR development artifacts unsigned. Signed failed or partial\ncollections retain their failed or partial meaning.\n- Update the existing F03/F06/F07 Conductor records, MoSCoW acceptance\nand Mermaid design with exact received source, model, consumer, queue\nand historical-completion receipts.\n\nNo registry, scheduler, inference framework, live journal commissioning\nor unattended writer is added.\n\n## Exact source and independent review\n\nProtected parent\n[#778](https://github.com/edithatogo/repository-standards/pull/778) is\nreceived at `a592f0843ec95a960f454ebe726cab93ee0e70d9`, tree\n`868680de75b0072797b9c32ad0326a47b1cdb605`.\n\nCurrent candidate: `6e021bed652cf747b53e99238ca0d8bb1f0c486b`, tree\n`7ea2914284d47a428ca47d95d1ad00d900fbeb31`. Its ordered parents preserve\nthe original 9B PR head `9064c11044f4ec19d65504492ca6b6dbb0226660` and\nthe actually received parent.\n\nThe 15-file integration preserves all five frozen producer files and\nunchanged authentication/runtime/registry/session dependencies.\nIndependent implementation and authority review passed, receipt SHA-256\n`44065f248bd792f5808d663e2abea553737294467613ea3c484919705474d24a`.\nSigning-code review:\n`af9d16a50f275e05d8fa2d066d07a5dfe3f1b0f7839b2c394cadc10268037907`.\nIndependent seven-collection note review:\n`f2d13d0f920cc7a687010b3e0fa41b3ca8abbb763801a4a23e998483fcf0cb4e`.\n\n## Actual native evidence\n\nThe original [9B run\n52536922720](https://github.com/edithatogo/repository-standards/actions/runs/52536922720)\nretained 12 responses and scored **5/6 in each pass**. The incorrect\nregion intersection remains a task failure. Original artifact\n`18151864685` has ZIP SHA-256\n`f69e4b01f5ec6ae309d3724813ff7c53f4378c6ab7a13219a03f33098563d5bf`.\n\nThe frozen seven-collection checkpoint retains 84 responses on the same\nsix cases, with 4B scores of 3/6 or 2/6 and the 9B score of 5/6. A\nseparately verified later Haswell 4B collection scored 3/6 with\nadditional cross-run answer differences. These are repeated development\ncases, not an independent holdout. No required-abstention case, task\nadmission or controlled hardware performance comparison is claimed.\n\n## Validation\n\n- Retained RED regressions, followed by 17 new receiver tests.\n- Existing offline/receiver/native/development/attestation/trigger\nchecks pass; independent source review ran 55 focused tests.\n- All five integration preflight groups pass for the 15 changed paths on\nthe received parent; the final small source-bound documentation delta\npasses the focused diff checks.\n- The parent’s original PR and post-merge policy evidence each verifies\n4,952 tests, 145 capability skips and zero failures/errors, with all\nstatic checks passing.\n- Fresh full native policy and applicable Actions checks on this\ncandidate remain required before its own ordinary protected receiving.\nThe original older-source scanner failure is retained; this candidate\ninherits the actual received policy prerequisite rather than adding a\nwaiver.\n\n## Remaining acceptance\n\nAfter protected receiving, one explicitly authorized main fixture\ncollection must demonstrate actual signing and independent original-byte\nverification. A workflow success or configuration flag cannot replace\nthat evidence.\n\nTask-specific independent holdout and appropriate abstention, exact\nhardware/runtime admission, authenticated operational claim handling,\nreal consumer acceptance and separate publication qualification remain\nopen. The failed stale-base transaction in #24 is preserved. All\ntrack-wide readiness and operational model/writer authority remain\nfalse.",
+        "verified_at": "2026-12-29T16:05:51Z"
+      }
+    },
+    "recent_closed_prs": [
+      {
+        "number": 784,
+        "title": "test(conflicts): sign retained native development evidence on received source",
+        "merged_at": "2026-12-29T16:05:51Z",
+        "merge_commit_sha": "81ea2e3fbd8692ed684bc5a75aa20c36518d3a4c",
+        "head": "6e021bed652cf747b53e99238ca0d8bb1f0c486b"
+      },
+      {
+        "number": 778,
+        "title": "feat(conflicts): retained receiving and native development evidence",
+        "merged_at": "2026-12-29T15:43:37Z",
+        "merge_commit_sha": "a592f0843ec95a960f454ebe726cab93ee0e70d9",
+        "head": "51468ad64c4590aed90a8ba99c69164dc77eed37"
+      },
+      {
+        "number": 788,
+        "title": "fix(privacy): receive exact sampled tokenizer checksum occurrences",
+        "merged_at": "2026-12-29T15:32:28Z",
+        "merge_commit_sha": "b521d4c0e593a80c8f4cc02fe7a41d58d7c86033",
+        "head": "2e87a69bb86f4267429b741b1619c8f76e32487d"
+      },
+      {
+        "number": 790,
+        "title": "docs: receive native release profile qualification evidence",
+        "merged_at": "2026-12-29T15:15:51Z",
+        "merge_commit_sha": "ed5f3c1f7e612459cc15657830ff67771b065320",
+        "head": "ef33777c51c60f29595197d23247606eb13b9800"
+      },
+      {
+        "number": 785,
+        "title": "feat: evaluate frozen D03 prompt and ranking observations",
+        "merged_at": "2026-12-29T15:09:25Z",
+        "merge_commit_sha": "a9eed3f1590bfe5a2cfa764921a13e310c1ba869",
+        "head": "30acb66595b75ca9dfa3b396cd856120b3158201"
+      }
+    ]
+  },
+  "standards_check": {
+    "branch": {
+      "name": "main",
+      "commit": {
+        "sha": "52e1e1d8dffc16b35d6b3102441ffaa1484953d2",
+        "node_id": "C_kwDOPbFwGtoAKDUyZTFlMWQ4ZGZmYzE2YjM1ZDZiMzEwMjQ0MWZmYWExNDg0OTUzZDI",
+        "commit": {
+          "author": {
+            "name": "Dylan A Mordaunt",
+            "email": "15080672+edithatogo@users.noreply.github.com",
+            "date": "2026-12-29T15:29:53Z"
+          },
+          "committer": {
+            "name": "GitHub",
+            "email": "noreply@github.com",
+            "date": "2026-12-29T15:29:53Z"
+          },
+          "message": "feat: add optional qualification registry preflight (#226)\n\n## Problem and outcome\nThe existing synthetic standards-comparison experiment has a frozen\nnative protocol but no compatible lookup of shared task-qualification\nevidence. Add an optional metadata preflight that calls the received\nmodels_lang validator and deterministic selector, binds its exact\nsource/schema bytes, and distinguishes valid no-match from missing or\ninvalid evidence.\n\n## Ownership and scope\nExisting Track 01 T01.063–064, issues #111/#158 and Track 05. The\ntask/use scope is fixed to benign synthetic standards comparison.\nHardware, runtime and snapshot date are explicit inputs. The adapter\ngrants no inference, task qualification, deployment or canonical-pack\npromotion.\n\nThe original ae72 native parser dependency, 36-request protocol,\nfixture, question order, thresholds and dependency files remain\nbyte-identical. The new selector pin is separately received models_lang\n0.6.0 at f07555443d26459ffb6412c210e59b44034e4f63, tree\ne7389f6a13556aac6cf8d5bbd8e2aac60ca608d0.\n\n## Exact candidate and independent review\nCandidate 20547d51afba3b5f4ba7241a196303dcb35812bc, tree\n75a3a4e757347854a1bc65be606700bd75353d63, based on received main\nfeb1e3aff0444ccd22a06fde1eb501cabbe59b0a. Nine changed paths: five\nauthored files and four original review/scope artifacts.\n\nIndependent agent review is retained in\n`conductor/tracks/01-canonical-standard-pack/evidence/native-decision-qualification-20261229/`.\nR1 reproduced an oversized-integer decoder error escaping the structured\nCLI boundary; the narrow repair and failing regression were\nindependently rechecked. No unresolved substantive finding remains. This\nis an actual agent review, not a human approval.\n\n## Evidence and remaining gates\n- 45 authored compatibility tests and 13 subtests pass; the same 13\noptional cases also pass through the workflow's stdlib entry point.\n- The actual received registry yields no_match: 15 exclusions, zero\neligible records, no execution authority.\n- Seven existing native/protocol/dependency paths are unchanged.\n- Markdown, 57-item source index, offline Conductor reconciliation (215\nitems,19 issues,six tracks), staged diff and exact configured\nGitleaks8.30.1 scan pass; zero scanner findings/exemptions.\n- Baseline quick Python checks completed63 passes/4 skips. Cargo was\nunavailable locally, so the complete quick/full profile is not claimed\npassed.\n- The existing source-receipt retrospective explicitly rejects this\nmetadata schema; its original rejection and scope explanation are\nretained without invented inputs or conversion.\n\nFull applicable hosted CI, live Conductor, complete privacy/Presidio,\nCodeQL, assurance and dependency inventory checks remain required on the\nactual candidate. Resolve any substantive findings before ordinary\nprotected receiving and verify post-merge workflows. No bypass is\nrequested.\n\n## Contract and release implications\nThe core package and native protocol are unchanged. The optional\nworkflow is contents-read only, uses existing exact Actions pins and\nperforms authored tests plus metadata lookup. No model runtime, network\ninference, saved-response scoring, archive publication or consequential\ndeployment is introduced. Remove this optional lane to roll back; the\nfrozen native experiment is unaffected.\n\n## Optional review and automated disposition\nKeep existing protection and optional-human-review policy. Independent\nlabels, actual device/runtime evidence and consumer-specific\nscientific/operational acceptance remain open. This source integration\ndoes not close those gates.\n\n## Hosted receiving checkpoint\nAt head20547d51afba3b5f4ba7241a196303dcb35812bc, all31 current checks\ncompleted:30 success and one expected repohealth skip. All nine\nworkflows succeeded, including the new optional preflight, complete\nprivacy scan, all four CodeQL language checks, assurance,\nPython/Rust/API coverage, dependency inventories and hosted\nLinux/macOS/Windows checks. The actual merge-test\ntree11255266ec12061137989ae231f3b64dfba78128 equals candidate\ntree75a3a4e757347854a1bc65be606700bd75353d63. The full privacy scan\ncovered all nine changed files with no skipped files, blocking or\nadvisory findings. All nine remote candidate blobs were independently\nrehashed against the frozen publication manifest. Receiving-main\nverification remains required.",
+          "tree": {
+            "sha": "75a3a4e757347854a1bc65be606700bd75353d63",
+            "url": "https://api.github.com/repos/edithatogo/standards_check/git/trees/75a3a4e757347854a1bc65be606700bd75353d63"
+          },
+          "url": "https://api.github.com/repos/edithatogo/standards_check/git/commits/52e1e1d8dffc16b35d6b3102441ffaa1484953d2",
+          "comment_count": 0,
+          "verification": {
+            "verified": true,
+            "reason": "valid",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrM9HxCRC1aQ7uu5UhlAAADk0QABNV+CNTwqVcCPKh9bqxg+5P\nPXIS3lbNPFa8VAlf14sDVvcZ4XwS61i15Dq/96yQMETd39eGCnSQTBL1EaJp1Ikd\nOIXasL3+SrN238t1Z/EW24cKCqQ6TMBlk3H09jICrrpRclVxQbw2km3Yr/vyjBTC\n0W6DSRBzzyQbBrGyvdgReBaCNtODOQZgikb1PWNji8gxoFe5FVv7k1qFoWk8VCD1\nz2BQiIqQ7jseeWaQj1/qTw2tjMF7s2UWOrjW+HopXYdGwUXZ7GB+cuaRJ+6iW65o\nOqfTSGUUhHEFPIFVCHajDVl32JkCx3+h5sg200+ia3A1AC39UMwHE1BEl2d+54p+\nO68bVyHFP4efpNHu7WSjJPujVHiwaby63PPb2gXtJ2pdh8nVMDfC0CDbgTuDv7MV\nWL2x/5DRj9RrpGCuTr3blhiprWwBoDjYmt9pyfxNCzNzHSrrYjLWc+myY/izoiCy\nhPF5wKgnn1T3LzBJbwKXxwAxmjAIgyqzAIw3Ifei2zxTLfq75P0pSuKOKbmrFVkE\nM8SO95EY4APvOCKwruY4VMOjcXX0jA1/EQqaPQUa2oSFV817S9PAKoL7IWGFqh5n\nepkSlKQVSowYdgFY6o7kXRh0aokynqSVfBGNOpnqxfzZ+TcD3Fo8SA4dl+BaEIko\n60g0MzCbmIm1aPT8gnlB\n=Lent\n-----END PGP SIGNATURE-----\n",
+            "payload": "tree 75a3a4e757347854a1bc65be606700bd75353d63\nparent feb1e3aff0444ccd22a06fde1eb501cabbe59b0a\nauthor Dylan A Mordaunt <15080672+edithatogo@users.noreply.github.com> 1798558193 +1000\ncommitter GitHub <noreply@github.com> 1798558193 +1000\n\nfeat: add optional qualification registry preflight (#226)\n\n## Problem and outcome\nThe existing synthetic standards-comparison experiment has a frozen\nnative protocol but no compatible lookup of shared task-qualification\nevidence. Add an optional metadata preflight that calls the received\nmodels_lang validator and deterministic selector, binds its exact\nsource/schema bytes, and distinguishes valid no-match from missing or\ninvalid evidence.\n\n## Ownership and scope\nExisting Track 01 T01.063–064, issues #111/#158 and Track 05. The\ntask/use scope is fixed to benign synthetic standards comparison.\nHardware, runtime and snapshot date are explicit inputs. The adapter\ngrants no inference, task qualification, deployment or canonical-pack\npromotion.\n\nThe original ae72 native parser dependency, 36-request protocol,\nfixture, question order, thresholds and dependency files remain\nbyte-identical. The new selector pin is separately received models_lang\n0.6.0 at f07555443d26459ffb6412c210e59b44034e4f63, tree\ne7389f6a13556aac6cf8d5bbd8e2aac60ca608d0.\n\n## Exact candidate and independent review\nCandidate 20547d51afba3b5f4ba7241a196303dcb35812bc, tree\n75a3a4e757347854a1bc65be606700bd75353d63, based on received main\nfeb1e3aff0444ccd22a06fde1eb501cabbe59b0a. Nine changed paths: five\nauthored files and four original review/scope artifacts.\n\nIndependent agent review is retained in\n`conductor/tracks/01-canonical-standard-pack/evidence/native-decision-qualification-20261229/`.\nR1 reproduced an oversized-integer decoder error escaping the structured\nCLI boundary; the narrow repair and failing regression were\nindependently rechecked. No unresolved substantive finding remains. This\nis an actual agent review, not a human approval.\n\n## Evidence and remaining gates\n- 45 authored compatibility tests and 13 subtests pass; the same 13\noptional cases also pass through the workflow's stdlib entry point.\n- The actual received registry yields no_match: 15 exclusions, zero\neligible records, no execution authority.\n- Seven existing native/protocol/dependency paths are unchanged.\n- Markdown, 57-item source index, offline Conductor reconciliation (215\nitems,19 issues,six tracks), staged diff and exact configured\nGitleaks8.30.1 scan pass; zero scanner findings/exemptions.\n- Baseline quick Python checks completed63 passes/4 skips. Cargo was\nunavailable locally, so the complete quick/full profile is not claimed\npassed.\n- The existing source-receipt retrospective explicitly rejects this\nmetadata schema; its original rejection and scope explanation are\nretained without invented inputs or conversion.\n\nFull applicable hosted CI, live Conductor, complete privacy/Presidio,\nCodeQL, assurance and dependency inventory checks remain required on the\nactual candidate. Resolve any substantive findings before ordinary\nprotected receiving and verify post-merge workflows. No bypass is\nrequested.\n\n## Contract and release implications\nThe core package and native protocol are unchanged. The optional\nworkflow is contents-read only, uses existing exact Actions pins and\nperforms authored tests plus metadata lookup. No model runtime, network\ninference, saved-response scoring, archive publication or consequential\ndeployment is introduced. Remove this optional lane to roll back; the\nfrozen native experiment is unaffected.\n\n## Optional review and automated disposition\nKeep existing protection and optional-human-review policy. Independent\nlabels, actual device/runtime evidence and consumer-specific\nscientific/operational acceptance remain open. This source integration\ndoes not close those gates.\n\n## Hosted receiving checkpoint\nAt head20547d51afba3b5f4ba7241a196303dcb35812bc, all31 current checks\ncompleted:30 success and one expected repohealth skip. All nine\nworkflows succeeded, including the new optional preflight, complete\nprivacy scan, all four CodeQL language checks, assurance,\nPython/Rust/API coverage, dependency inventories and hosted\nLinux/macOS/Windows checks. The actual merge-test\ntree11255266ec12061137989ae231f3b64dfba78128 equals candidate\ntree75a3a4e757347854a1bc65be606700bd75353d63. The full privacy scan\ncovered all nine changed files with no skipped files, blocking or\nadvisory findings. All nine remote candidate blobs were independently\nrehashed against the frozen publication manifest. Receiving-main\nverification remains required.",
+            "verified_at": "2026-12-29T15:29:54Z"
+          }
+        },
+        "url": "https://api.github.com/repos/edithatogo/standards_check/commits/52e1e1d8dffc16b35d6b3102441ffaa1484953d2",
+        "html_url": "https://github.com/edithatogo/standards_check/commit/52e1e1d8dffc16b35d6b3102441ffaa1484953d2",
+        "comments_url": "https://api.github.com/repos/edithatogo/standards_check/commits/52e1e1d8dffc16b35d6b3102441ffaa1484953d2/comments",
+        "author": {
+          "login": "edithatogo",
+          "id": 15080672,
+          "node_id": "MDQ6VXNlcjE1MDgwNjcy",
+          "avatar_url": "https://avatars.githubusercontent.com/u/15080672?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/edithatogo",
+          "html_url": "https://github.com/edithatogo",
+          "followers_url": "https://api.github.com/users/edithatogo/followers",
+          "following_url": "https://api.github.com/users/edithatogo/following{/other_user}",
+          "gists_url": "https://api.github.com/users/edithatogo/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/edithatogo/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/edithatogo/subscriptions",
+          "organizations_url": "https://api.github.com/users/edithatogo/orgs",
+          "repos_url": "https://api.github.com/users/edithatogo/repos",
+          "events_url": "https://api.github.com/users/edithatogo/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/edithatogo/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "committer": {
+          "login": "web-flow",
+          "id": 19864447,
+          "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/web-flow",
+          "html_url": "https://github.com/web-flow",
+          "followers_url": "https://api.github.com/users/web-flow/followers",
+          "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+          "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+          "organizations_url": "https://api.github.com/users/web-flow/orgs",
+          "repos_url": "https://api.github.com/users/web-flow/repos",
+          "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/web-flow/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "parents": [
+          {
+            "sha": "feb1e3aff0444ccd22a06fde1eb501cabbe59b0a",
+            "url": "https://api.github.com/repos/edithatogo/standards_check/commits/feb1e3aff0444ccd22a06fde1eb501cabbe59b0a",
+            "html_url": "https://github.com/edithatogo/standards_check/commit/feb1e3aff0444ccd22a06fde1eb501cabbe59b0a"
+          }
+        ]
+      },
+      "_links": {
+        "self": "https://api.github.com/repos/edithatogo/standards_check/branches/main",
+        "html": "https://github.com/edithatogo/standards_check/tree/main"
+      },
+      "protected": true,
+      "protection": {
+        "enabled": false,
+        "required_status_checks": {
+          "enforcement_level": "off",
+          "contexts": [],
+          "checks": []
+        }
+      },
+      "protection_url": "https://api.github.com/repos/edithatogo/standards_check/branches/main/protection"
+    }
+  },
+  "models_lang_open_prs": [],
+  "consumer_evaluator_pin_unchanged": "a9eed3f1590bfe5a2cfa764921a13e310c1ba869",
+  "shared_privacy_action_pin_unchanged": "b521d4c0e593a80c8f4cc02fe7a41d58d7c86033",
+  "other_agents_work_modified": false,
+  "administration_changed": false
+}

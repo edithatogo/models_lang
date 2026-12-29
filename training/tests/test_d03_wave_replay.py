@@ -1,4 +1,4 @@
-"""Authored receipt fixtures test the bridge; no model or task evaluator executes."""
+"""Bridge fixtures and original receipt identities; no model or task scoring."""
 from copy import deepcopy
 import hashlib
 import io
@@ -23,6 +23,38 @@ def sha(raw):
 
 
 class Archives(unittest.TestCase):
+    def test_received_successful_wave_profile_binds_original_archives_and_manifests(self):
+        """Check transport identities against retained receipts without task scoring."""
+        root = Path(__file__).resolve().parents[2]
+        evidence = root / 'conductor/tracks/qualification-system_20261229/evidence/native-d03-52557266059'
+        originals = json.loads((evidence / 'artifact-receiving.json').read_bytes())
+        profile = replay.PROFILES['d03-wave-52557266059-v1']
+        observed = {}
+        for original in originals:
+            artifact = original['artifact']
+            part = artifact['name'].split('-')[2]
+            binding = profile['archives'][part]
+            self.assertEqual(binding['artifact_id'], artifact['id'])
+            self.assertEqual(binding['bytes'], artifact['size_in_bytes'])
+            self.assertEqual('sha256:' + binding['sha256'], artifact['digest'])
+            self.assertEqual(set(binding['members']), set(original['members']))
+            self.assertEqual(profile['source'], artifact['workflow_run']['head_sha'])
+            self.assertEqual(profile['run_id'], str(artifact['workflow_run']['id']))
+            files = replay.verified_archive(evidence / original['local_file'], binding)
+            for name, raw in files.items():
+                directory, filename = name.split('/')
+                observed.setdefault(directory.split('-')[2], {})[filename] = raw
+        self.assertEqual(profile['attempt'], 1)
+        self.assertEqual(set(observed), set(replay.COUNTS))
+        for part, files in observed.items():
+            with self.subTest(part=part):
+                replay.verify_manifest(files)
+                receipt = json.loads(files['receipt.json'])
+                supervision = json.loads(files['supervision.json'])
+                self.assertEqual(receipt['planned_calls'], replay.COUNTS[part])
+                self.assertEqual(len(receipt['records']), replay.COUNTS[part])
+                replay.verify_terminal(receipt, supervision)
+
     def fixture(self, directory, names=None):
         names = names or {'d03-wave-base-99/receipt.json': b'{"fictional":true}'}
         raw = io.BytesIO()

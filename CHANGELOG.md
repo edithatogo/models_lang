@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased — native evidence receiving and local preparation
+
+- Preserve two actual hosted development-wave evaluations with their original
+  archives, wrappers, imports, raw reports and full failure denominators.
+  Validate every catalogue evaluation through the existing intake interface.
+- Append the exact successful 360-slot native run52557266059 replay profile;
+  keep both earlier failed profiles and the separately received evaluator pin.
+- Receive first vision load readiness and the additional failed greedy run as
+  functional-only evidence. Keep task qualification and approval absent.
+- Prepare a separate Debian13/x86-64/glibc CPU load-only collector and complete
+  original-byte return pathway. Source remains held until actual receiving
+  and a separately reviewed activation; physical-device evidence is absent.
+- Forward bounded existing RSS-reader diagnostics without changing values,
+  limits, sampling, deadlines or cleanup. Explicitly hold the older vision
+  activation after its source binding changes; preserve historical receipts.
+
+Package source remains0.7.0; these repository experiments and evidence do not
+create package-index publication, task qualification or deployment authority.
+
 ## 0.7.0 — saved development-wave interoperability
 
 - Extend the existing consumer-evaluation intake with a separate exact-source

@@ -1,0 +1,28 @@
+[
+  {
+    "run_id": "52556989322",
+    "source": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+    "files_verified": 39,
+    "archive_members_verified": 29,
+    "wrapper_sha256": "b45728ce5ca0320ef34ebd2b21f85bba9b14d34d9231dcc3e8a625437e51922e",
+    "raw_evaluation_sha256": "25163bcd7fe0083b476320f12473dcc4461d09e03d3a91a41ef8a6ef4095feb6",
+    "profile": "d03-wave-52524294766-v1",
+    "intake_status": "review_only",
+    "metrics_recomputed": false,
+    "qualification_admitted": false,
+    "deployment_authorised": false
+  },
+  {
+    "run_id": "52557143264",
+    "source": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+    "files_verified": 38,
+    "archive_members_verified": 28,
+    "wrapper_sha256": "2180940f8e253dae9f6b854ff78cedbb067891b0ea5ed65c796f423dea6e81d3",
+    "raw_evaluation_sha256": "8598aef4d23103ed3471b248067d876970868ac7e569e250d85cd5e396de1831",
+    "profile": "d03-wave-52534037656-v1",
+    "intake_status": "review_only",
+    "metrics_recomputed": false,
+    "qualification_admitted": false,
+    "deployment_authorised": false
+  }
+]

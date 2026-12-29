@@ -1,0 +1,728 @@
+{
+  "run": {
+    "id": 52557266059,
+    "name": "D03 paired development",
+    "node_id": "WFR_kwLOSs9BX88AAAAMPKg8iw",
+    "head_branch": "main",
+    "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+    "path": ".github/workflows/d03-paired-development.yml",
+    "display_title": "D03 paired development",
+    "run_number": 9,
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 472833044,
+    "check_suite_id": 142130486615,
+    "check_suite_node_id": "CS_kwDOSs9BX88AAAAhF6MdVw",
+    "url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52557266059",
+    "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52557266059",
+    "pull_requests": [],
+    "created_at": "2026-12-29T15:53:19Z",
+    "updated_at": "2026-12-29T16:03:10Z",
+    "actor": {
+      "login": "edithatogo",
+      "id": 15080672,
+      "node_id": "MDQ6VXNlcjE1MDgwNjcy",
+      "avatar_url": "https://avatars.githubusercontent.com/u/15080672?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/edithatogo",
+      "html_url": "https://github.com/edithatogo",
+      "followers_url": "https://api.github.com/users/edithatogo/followers",
+      "following_url": "https://api.github.com/users/edithatogo/following{/other_user}",
+      "gists_url": "https://api.github.com/users/edithatogo/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/edithatogo/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/edithatogo/subscriptions",
+      "organizations_url": "https://api.github.com/users/edithatogo/orgs",
+      "repos_url": "https://api.github.com/users/edithatogo/repos",
+      "events_url": "https://api.github.com/users/edithatogo/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/edithatogo/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-29T15:53:19Z",
+    "triggering_actor": {
+      "login": "edithatogo",
+      "id": 15080672,
+      "node_id": "MDQ6VXNlcjE1MDgwNjcy",
+      "avatar_url": "https://avatars.githubusercontent.com/u/15080672?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/edithatogo",
+      "html_url": "https://github.com/edithatogo",
+      "followers_url": "https://api.github.com/users/edithatogo/followers",
+      "following_url": "https://api.github.com/users/edithatogo/following{/other_user}",
+      "gists_url": "https://api.github.com/users/edithatogo/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/edithatogo/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/edithatogo/subscriptions",
+      "organizations_url": "https://api.github.com/users/edithatogo/orgs",
+      "repos_url": "https://api.github.com/users/edithatogo/repos",
+      "events_url": "https://api.github.com/users/edithatogo/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/edithatogo/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52557266059/jobs",
+    "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52557266059/logs",
+    "check_suite_url": "https://api.github.com/repos/edithatogo/models_lang/check-suites/142130486615",
+    "artifacts_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52557266059/artifacts",
+    "cancel_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52557266059/cancel",
+    "rerun_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52557266059/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/edithatogo/models_lang/actions/workflows/472833044",
+    "head_commit": {
+      "id": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "tree_id": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "message": "feat: receive exact-pinned D03 wave evaluation and diagnostics (#90)\n\n## Problem and outcome\nNative D03 development waves have original saved responses but no\nreceived source path for evaluating those exact waves through the\nexisting consumer. Add a byte-bound replay bridge and the existing\nintake's additive saved-wave profile, using the actual protected\nRepository Standards evaluator received in PR785. Preserve each failed\nattempt and its complete denominator; no actual saved-native scoring was\nperformed locally.\n\n## Existing programme and ownership\nThis advances the existing QS-01–QS-06 and C1–C7 tracks. The maintained\nthirteen-row status record preserves their original acceptance criteria,\nowners, dependencies, source/functional/task/deployment boundaries and\nnext evidence. Seven downstream repositories were reconciled; the\nseparate Standards Check preflight is received through its PR226 with\nits original native protocol unchanged.\n\n## Source changes\n- Package source0.7.0, zero runtime dependencies, existing four CLI\nentry points.\n- Separate immutable profiles for native runs52524294766 and52534037656.\nOriginal ZIP/member identities, receipt contexts, raw statuses, resource\nevidence and all360 planned slots are retained. The failed\nrubric/ranking parts contribute no admitted successful score.\n- GitHub Actions replay calls Repository Standards' existing evaluator\nat received\na9eed3f1590bfe5a2cfa764921a13e310c1ba869/tree1ad40762b231f25a52ed107e6358770a4d950918,\nexact\nscriptSHA7d3846430ab3050c64ce6bce7e937b8a94d6f5d4932714ef601eb5a44deca040.\nThe original compiler remains separately pinned\nto6df7e32428b66b90773524cce719e18b259fc566.\n- The existing consumer-evaluation-intake preserves the entire original\nwrapper, imports, request order, raw evaluation and0–2Brier scale. It\nreturns review_only with no provenance authentication, task admission or\nexecution authority.\n- Bounded diagnostic-only RSS stage/PID-role/state/field-shape\nobservations retain the existing resource, deadline, process-exit,\nterminal-memory and cleanup predicates. Independent differential checks\npreserved243 RSS outcomes and12 optional status-read cases.\n- The privacy caller adopts actual RS788 receiving\nb521d4c0e593a80c8f4cc02fe7a41d58d7c86033. Reversing the single pin\nreplacement reproduces the old workflow exactly; scanner rules, limits\nand native conditions are unchanged.\n- Preserve original independent review artifacts, failed-run\nverification, private archive-preparation manifests and precise\nlocal-device/native/archive/rights limitations. The separate\nlocal-device collector under development is not part of this candidate.\n\n## Exact candidate and validation\nHead a97e99f0fe1405c9ac799ccbf70c95be613761c8, tree\nfcacd23ef826515fd994f9ad6a1e571b9b0a322f, base\nf07555443d26459ffb6412c210e59b44034e4f63.55 changed paths.\n\nFinal complete offline gate:861 tests and1,347 subtests passed, seven\nexisting skips, strict typing across eight package modules. The two\nwarnings are an existing Starlette deprecation and the intentional\nduplicate-ZIP fixture.\n\nAn isolated installed0.7.0 wheel verifies all eight source modules,\npy.typed, zero dependencies and the four CLIs;46 legacy native-contract\nand15 device-return unittest cases pass. Wheel\nSHA2561dfdec36bc1dc75a47bc82095769b6a13100a5e8716acd121136660a52c4a6f3.\n\nSource guards and the actual staged Gitleaks8.30.1 scan pass with zero\nfindings. Three original review/handoff copies retain their original\nblank line at EOF; ordinary diff-check reports those style observations,\nand their original bytes/hashes are deliberately preserved.\n\nSeparate actual agent reviews cover source/interface compatibility,\nscientific accounting, failure classification, RSS reliability,\nreceiving pins and Conductor/documentation. Substantive findings were\nrepaired with failing regressions and independently rechecked. All\noriginals remain in the new evidence directories. No human approval is\nfabricated.\n\n## Receiving and scientific limits\nFresh full hosted checks, exact received-tree verification and\npost-merge workflows remain required. RS issue780 stays open until fresh\nconsumer candidate and receiving privacy checks succeed. Actual\nsaved-wave evaluation and additional native observations will occur only\nin the reviewed hosted workflows after their receiving prerequisites.\n\nThe current registry still has15 functional-scope records and zero\ntask-qualified records. Authored development examples are not an\nindependent holdout. Failed native responses are not promoted,\nindependent labels are not invented, and no model is deployed.\n\nLive repository evidence records models_lang main as unprotected with no\napplicable rulesets. This PR uses ordinary review and applicable checks\nwithout administrative bypass or a protection-setting change. That\nadministrative enforcement gap remains an explicit QS-06 owner action; a\nchecked merge is not proof of enforced branch protection.\n\n## Rollback and publication\nThe three existing intake profiles and historical evidence remain\nunchanged. Reverting the additive source increment restores the previous\ninterfaces; do not rewrite archived observations. No package-index\nrelease, model/data redistribution, public HF payload publication,\nroot-code licence choice or downstream deployment is included.\n\n## Hosted candidate checkpoint\nAll 28 current checks completed at\n`a97e99f0fe1405c9ac799ccbf70c95be613761c8`: 21 succeeded and seven\nnative/replay jobs were correctly skipped on this PR. Offline\nvalidation, privacy, the saved-wave fixture workflow, all applicable\nnative preflight guards, both CodeQL language checks and all eight\ninstalled-package jobs succeeded. The integrator independently verified\nall 55 remote blobs and modes against the reviewed publication manifest.\nThe candidate tree is `fcacd23ef826515fd994f9ad6a1e571b9b0a322f`. No\nnative execution or actual saved-wave evaluation is inferred from these\nPR checks. Post-merge verification remains required before the reviewed\nmanual work.",
+      "timestamp": "2026-12-29T15:43:03Z",
+      "author": {
+        "name": "Dylan A Mordaunt",
+        "email": "15080672+edithatogo@users.noreply.github.com"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com"
+      }
+    },
+    "repository": {
+      "id": 1255096671,
+      "node_id": "R_kgDOSs9BXw",
+      "name": "models_lang",
+      "full_name": "edithatogo/models_lang",
+      "private": false,
+      "owner": {
+        "login": "edithatogo",
+        "id": 15080672,
+        "node_id": "MDQ6VXNlcjE1MDgwNjcy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/15080672?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/edithatogo",
+        "html_url": "https://github.com/edithatogo",
+        "followers_url": "https://api.github.com/users/edithatogo/followers",
+        "following_url": "https://api.github.com/users/edithatogo/following{/other_user}",
+        "gists_url": "https://api.github.com/users/edithatogo/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/edithatogo/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/edithatogo/subscriptions",
+        "organizations_url": "https://api.github.com/users/edithatogo/orgs",
+        "repos_url": "https://api.github.com/users/edithatogo/repos",
+        "events_url": "https://api.github.com/users/edithatogo/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/edithatogo/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/edithatogo/models_lang",
+      "description": null,
+      "fork": false,
+      "url": "https://api.github.com/repos/edithatogo/models_lang",
+      "forks_url": "https://api.github.com/repos/edithatogo/models_lang/forks",
+      "keys_url": "https://api.github.com/repos/edithatogo/models_lang/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/edithatogo/models_lang/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/edithatogo/models_lang/teams",
+      "hooks_url": "https://api.github.com/repos/edithatogo/models_lang/hooks",
+      "issue_events_url": "https://api.github.com/repos/edithatogo/models_lang/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/edithatogo/models_lang/events",
+      "assignees_url": "https://api.github.com/repos/edithatogo/models_lang/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/edithatogo/models_lang/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/edithatogo/models_lang/tags",
+      "blobs_url": "https://api.github.com/repos/edithatogo/models_lang/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/edithatogo/models_lang/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/edithatogo/models_lang/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/edithatogo/models_lang/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/edithatogo/models_lang/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/edithatogo/models_lang/languages",
+      "stargazers_url": "https://api.github.com/repos/edithatogo/models_lang/stargazers",
+      "contributors_url": "https://api.github.com/repos/edithatogo/models_lang/contributors",
+      "subscribers_url": "https://api.github.com/repos/edithatogo/models_lang/subscribers",
+      "subscription_url": "https://api.github.com/repos/edithatogo/models_lang/subscription",
+      "commits_url": "https://api.github.com/repos/edithatogo/models_lang/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/edithatogo/models_lang/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/edithatogo/models_lang/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/edithatogo/models_lang/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/edithatogo/models_lang/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/edithatogo/models_lang/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/edithatogo/models_lang/merges",
+      "archive_url": "https://api.github.com/repos/edithatogo/models_lang/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/edithatogo/models_lang/downloads",
+      "issues_url": "https://api.github.com/repos/edithatogo/models_lang/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/edithatogo/models_lang/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/edithatogo/models_lang/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/edithatogo/models_lang/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/edithatogo/models_lang/labels{/name}",
+      "releases_url": "https://api.github.com/repos/edithatogo/models_lang/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/edithatogo/models_lang/deployments"
+    },
+    "head_repository": {
+      "id": 1255096671,
+      "node_id": "R_kgDOSs9BXw",
+      "name": "models_lang",
+      "full_name": "edithatogo/models_lang",
+      "private": false,
+      "owner": {
+        "login": "edithatogo",
+        "id": 15080672,
+        "node_id": "MDQ6VXNlcjE1MDgwNjcy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/15080672?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/edithatogo",
+        "html_url": "https://github.com/edithatogo",
+        "followers_url": "https://api.github.com/users/edithatogo/followers",
+        "following_url": "https://api.github.com/users/edithatogo/following{/other_user}",
+        "gists_url": "https://api.github.com/users/edithatogo/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/edithatogo/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/edithatogo/subscriptions",
+        "organizations_url": "https://api.github.com/users/edithatogo/orgs",
+        "repos_url": "https://api.github.com/users/edithatogo/repos",
+        "events_url": "https://api.github.com/users/edithatogo/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/edithatogo/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/edithatogo/models_lang",
+      "description": null,
+      "fork": false,
+      "url": "https://api.github.com/repos/edithatogo/models_lang",
+      "forks_url": "https://api.github.com/repos/edithatogo/models_lang/forks",
+      "keys_url": "https://api.github.com/repos/edithatogo/models_lang/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/edithatogo/models_lang/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/edithatogo/models_lang/teams",
+      "hooks_url": "https://api.github.com/repos/edithatogo/models_lang/hooks",
+      "issue_events_url": "https://api.github.com/repos/edithatogo/models_lang/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/edithatogo/models_lang/events",
+      "assignees_url": "https://api.github.com/repos/edithatogo/models_lang/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/edithatogo/models_lang/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/edithatogo/models_lang/tags",
+      "blobs_url": "https://api.github.com/repos/edithatogo/models_lang/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/edithatogo/models_lang/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/edithatogo/models_lang/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/edithatogo/models_lang/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/edithatogo/models_lang/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/edithatogo/models_lang/languages",
+      "stargazers_url": "https://api.github.com/repos/edithatogo/models_lang/stargazers",
+      "contributors_url": "https://api.github.com/repos/edithatogo/models_lang/contributors",
+      "subscribers_url": "https://api.github.com/repos/edithatogo/models_lang/subscribers",
+      "subscription_url": "https://api.github.com/repos/edithatogo/models_lang/subscription",
+      "commits_url": "https://api.github.com/repos/edithatogo/models_lang/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/edithatogo/models_lang/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/edithatogo/models_lang/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/edithatogo/models_lang/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/edithatogo/models_lang/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/edithatogo/models_lang/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/edithatogo/models_lang/merges",
+      "archive_url": "https://api.github.com/repos/edithatogo/models_lang/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/edithatogo/models_lang/downloads",
+      "issues_url": "https://api.github.com/repos/edithatogo/models_lang/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/edithatogo/models_lang/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/edithatogo/models_lang/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/edithatogo/models_lang/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/edithatogo/models_lang/labels{/name}",
+      "releases_url": "https://api.github.com/repos/edithatogo/models_lang/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/edithatogo/models_lang/deployments"
+    }
+  },
+  "artifacts": {
+    "total_count": 3,
+    "artifacts": [
+      {
+        "id": 18161565296,
+        "node_id": "MDg6QXJ0aWZhY3QxODE2MTU2NTI5Ng==",
+        "name": "d03-wave-base-52557266059-1",
+        "size_in_bytes": 40550,
+        "url": "https://api.github.com/repos/edithatogo/models_lang/actions/artifacts/18161565296",
+        "archive_download_url": "https://api.github.com/repos/edithatogo/models_lang/actions/artifacts/18161565296/zip",
+        "expired": false,
+        "digest": "sha256:19d82ded86301f09c009179b9200cd3839dcb5589ee18ed18c609e6987c50996",
+        "created_at": "2026-12-29T15:57:03Z",
+        "updated_at": "2026-12-29T15:57:03Z",
+        "expires_at": "2027-01-05T15:57:02Z",
+        "workflow_run": {
+          "id": 52557266059,
+          "repository_id": 1255096671,
+          "head_repository_id": 1255096671,
+          "head_branch": "main",
+          "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c"
+        }
+      },
+      {
+        "id": 18159423644,
+        "node_id": "MDg6QXJ0aWZhY3QxODE1OTQyMzY0NA==",
+        "name": "d03-wave-pairs-52557266059-1",
+        "size_in_bytes": 86338,
+        "url": "https://api.github.com/repos/edithatogo/models_lang/actions/artifacts/18159423644",
+        "archive_download_url": "https://api.github.com/repos/edithatogo/models_lang/actions/artifacts/18159423644/zip",
+        "expired": false,
+        "digest": "sha256:bdd83b8b66384fa73f969e6c320accefbe4b458e25dcf3b08d47525d3abd7201",
+        "created_at": "2026-12-29T16:03:05Z",
+        "updated_at": "2026-12-29T16:03:05Z",
+        "expires_at": "2027-01-05T16:03:05Z",
+        "workflow_run": {
+          "id": 52557266059,
+          "repository_id": 1255096671,
+          "head_repository_id": 1255096671,
+          "head_branch": "main",
+          "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c"
+        }
+      },
+      {
+        "id": 18158479251,
+        "node_id": "MDg6QXJ0aWZhY3QxODE1ODQ3OTI1MQ==",
+        "name": "d03-wave-rubric-52557266059-1",
+        "size_in_bytes": 45998,
+        "url": "https://api.github.com/repos/edithatogo/models_lang/actions/artifacts/18158479251",
+        "archive_download_url": "https://api.github.com/repos/edithatogo/models_lang/actions/artifacts/18158479251/zip",
+        "expired": false,
+        "digest": "sha256:58f1a3e7ec396c1c10a08eafac5e450a7200b189283a3640ec336fe91f648d6d",
+        "created_at": "2026-12-29T15:57:06Z",
+        "updated_at": "2026-12-29T15:57:06Z",
+        "expires_at": "2027-01-05T15:57:05Z",
+        "workflow_run": {
+          "id": 52557266059,
+          "repository_id": 1255096671,
+          "head_repository_id": 1255096671,
+          "head_branch": "main",
+          "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c"
+        }
+      }
+    ]
+  },
+  "jobs": {
+    "total_count": 4,
+    "jobs": [
+      {
+        "id": 162614922519,
+        "run_id": 52557266059,
+        "workflow_name": "D03 paired development",
+        "head_branch": "main",
+        "run_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52557266059",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOSs9BX88AAAAl3JrNFw",
+        "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+        "url": "https://api.github.com/repos/edithatogo/models_lang/actions/jobs/162614922519",
+        "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52557266059/job/162614922519",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-29T15:53:20Z",
+        "started_at": "2026-12-29T15:53:23Z",
+        "completed_at": "2026-12-29T15:53:31Z",
+        "name": "inventory",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-29T15:53:23Z",
+            "completed_at": "2026-12-29T15:53:24Z"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-29T15:53:24Z",
+            "completed_at": "2026-12-29T15:53:25Z"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-29T15:53:25Z",
+            "completed_at": "2026-12-29T15:53:27Z"
+          },
+          {
+            "name": "Verify frozen inventories without inference",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-29T15:53:27Z",
+            "completed_at": "2026-12-29T15:53:28Z"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-29T15:53:28Z",
+            "completed_at": "2026-12-29T15:53:28Z"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-29T15:53:28Z",
+            "completed_at": "2026-12-29T15:53:28Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9,
+            "started_at": "2026-12-29T15:53:28Z",
+            "completed_at": "2026-12-29T15:53:28Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/edithatogo/models_lang/check-runs/162614922519",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1001269034,
+        "runner_name": "GitHub Actions 1001269034",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 162615041385,
+        "run_id": 52557266059,
+        "workflow_name": "D03 paired development",
+        "head_branch": "main",
+        "run_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52557266059",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOSs9BX88AAAAl3JydaQ",
+        "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+        "url": "https://api.github.com/repos/edithatogo/models_lang/actions/jobs/162615041385",
+        "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52557266059/job/162615041385",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-29T15:53:31Z",
+        "started_at": "2026-12-29T15:53:33Z",
+        "completed_at": "2026-12-29T15:57:05Z",
+        "name": "native (base)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-29T15:53:34Z",
+            "completed_at": "2026-12-29T15:53:35Z"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-29T15:53:35Z",
+            "completed_at": "2026-12-29T15:53:40Z"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-29T15:53:40Z",
+            "completed_at": "2026-12-29T15:53:41Z"
+          },
+          {
+            "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-29T15:53:41Z",
+            "completed_at": "2026-12-29T15:53:41Z"
+          },
+          {
+            "name": "Run bounded native decisions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-29T15:53:41Z",
+            "completed_at": "2026-12-29T15:57:02Z"
+          },
+          {
+            "name": "Collect matched shadow rankings only after successful pilot decisions",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-29T15:57:02Z",
+            "completed_at": "2026-12-29T15:57:02Z"
+          },
+          {
+            "name": "Preserve partial and successful evidence without assets",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-29T15:57:02Z",
+            "completed_at": "2026-12-29T15:57:03Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-29T15:57:03Z",
+            "completed_at": "2026-12-29T15:57:03Z"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-29T15:57:03Z",
+            "completed_at": "2026-12-29T15:57:03Z"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-29T15:57:03Z",
+            "completed_at": "2026-12-29T15:57:03Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-29T15:57:03Z",
+            "completed_at": "2026-12-29T15:57:03Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/edithatogo/models_lang/check-runs/162615041385",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1001269035,
+        "runner_name": "GitHub Actions 1001269035",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 162615041454,
+        "run_id": 52557266059,
+        "workflow_name": "D03 paired development",
+        "head_branch": "main",
+        "run_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52557266059",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOSs9BX88AAAAl3Jydrg",
+        "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+        "url": "https://api.github.com/repos/edithatogo/models_lang/actions/jobs/162615041454",
+        "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52557266059/job/162615041454",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-29T15:53:31Z",
+        "started_at": "2026-12-29T15:53:33Z",
+        "completed_at": "2026-12-29T16:03:09Z",
+        "name": "native (pairs)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-29T15:53:34Z",
+            "completed_at": "2026-12-29T15:53:34Z"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-29T15:53:35Z",
+            "completed_at": "2026-12-29T15:53:36Z"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-29T15:53:36Z",
+            "completed_at": "2026-12-29T15:53:38Z"
+          },
+          {
+            "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-29T15:53:38Z",
+            "completed_at": "2026-12-29T15:53:38Z"
+          },
+          {
+            "name": "Run bounded native decisions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-29T15:53:38Z",
+            "completed_at": "2026-12-29T15:58:01Z"
+          },
+          {
+            "name": "Collect matched shadow rankings only after successful pilot decisions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-29T15:58:01Z",
+            "completed_at": "2026-12-29T16:03:05Z"
+          },
+          {
+            "name": "Preserve partial and successful evidence without assets",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-29T16:03:05Z",
+            "completed_at": "2026-12-29T16:03:06Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-29T16:03:06Z",
+            "completed_at": "2026-12-29T16:03:06Z"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-29T16:03:06Z",
+            "completed_at": "2026-12-29T16:03:06Z"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-29T16:03:06Z",
+            "completed_at": "2026-12-29T16:03:06Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-29T16:03:06Z",
+            "completed_at": "2026-12-29T16:03:06Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/edithatogo/models_lang/check-runs/162615041454",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1001269037,
+        "runner_name": "GitHub Actions 1001269037",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      },
+      {
+        "id": 162615041517,
+        "run_id": 52557266059,
+        "workflow_name": "D03 paired development",
+        "head_branch": "main",
+        "run_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52557266059",
+        "run_attempt": 1,
+        "node_id": "CR_kwDOSs9BX88AAAAl3Jyd7Q",
+        "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+        "url": "https://api.github.com/repos/edithatogo/models_lang/actions/jobs/162615041517",
+        "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52557266059/job/162615041517",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-29T15:53:31Z",
+        "started_at": "2026-12-29T15:53:33Z",
+        "completed_at": "2026-12-29T15:57:08Z",
+        "name": "native (rubric)",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-29T15:53:33Z",
+            "completed_at": "2026-12-29T15:53:35Z"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-29T15:53:35Z",
+            "completed_at": "2026-12-29T15:53:40Z"
+          },
+          {
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-29T15:53:40Z",
+            "completed_at": "2026-12-29T15:53:41Z"
+          },
+          {
+            "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-29T15:53:41Z",
+            "completed_at": "2026-12-29T15:53:41Z"
+          },
+          {
+            "name": "Run bounded native decisions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-29T15:53:41Z",
+            "completed_at": "2026-12-29T15:57:05Z"
+          },
+          {
+            "name": "Collect matched shadow rankings only after successful pilot decisions",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 6,
+            "started_at": "2026-12-29T15:57:05Z",
+            "completed_at": "2026-12-29T15:57:05Z"
+          },
+          {
+            "name": "Preserve partial and successful evidence without assets",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-29T15:57:05Z",
+            "completed_at": "2026-12-29T15:57:06Z"
+          },
+          {
+            "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12,
+            "started_at": "2026-12-29T15:57:06Z",
+            "completed_at": "2026-12-29T15:57:06Z"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13,
+            "started_at": "2026-12-29T15:57:06Z",
+            "completed_at": "2026-12-29T15:57:06Z"
+          },
+          {
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14,
+            "started_at": "2026-12-29T15:57:06Z",
+            "completed_at": "2026-12-29T15:57:06Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-29T15:57:06Z",
+            "completed_at": "2026-12-29T15:57:06Z"
+          }
+        ],
+        "check_run_url": "https://api.github.com/repos/edithatogo/models_lang/check-runs/162615041517",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "runner_id": 1001269036,
+        "runner_name": "GitHub Actions 1001269036",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions"
+      }
+    ]
+  }
+}

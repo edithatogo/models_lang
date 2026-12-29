@@ -1,0 +1,32 @@
+test_archive_bytes_and_all_member_bytes_are_preserved (training.tests.test_d03_wave_replay.Archives.test_archive_bytes_and_all_member_bytes_are_preserved) ... ok
+test_duplicate_paths_and_expansion_limits_are_rejected (training.tests.test_d03_wave_replay.Archives.test_duplicate_paths_and_expansion_limits_are_rejected) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/zipfile/__init__.py:1650: UserWarning: Duplicate name: 'd03-wave-base-99/receipt.json'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+ok
+test_producer_manifest_must_match_every_original_json_member (training.tests.test_d03_wave_replay.Archives.test_producer_manifest_must_match_every_original_json_member) ... ok
+test_received_successful_wave_profile_binds_original_archives_and_manifests (training.tests.test_d03_wave_replay.Archives.test_received_successful_wave_profile_binds_original_archives_and_manifests)
+Check transport identities against retained receipts without task scoring. ... ok
+test_liquid_model_weight_runtime_and_renderer_bindings (training.tests.test_d03_wave_replay.Identity.test_liquid_model_weight_runtime_and_renderer_bindings) ... ok
+test_rank_checkpoint_weight_and_observed_runtime_identity (training.tests.test_d03_wave_replay.Identity.test_rank_checkpoint_weight_and_observed_runtime_identity) ... ok
+test_cli_accepts_relative_output_without_reordering_the_saved_receipt (training.tests.test_d03_wave_replay.Intake.test_cli_accepts_relative_output_without_reordering_the_saved_receipt) ... ok
+test_existing_intake_receiver_preserves_original_bytes_and_nested_order (training.tests.test_d03_wave_replay.Intake.test_existing_intake_receiver_preserves_original_bytes_and_nested_order) ... ok
+test_rejected_report_never_produces_an_intake_receipt (training.tests.test_d03_wave_replay.Intake.test_rejected_report_never_produces_an_intake_receipt) ... ok
+test_unreceived_or_mismatched_intake_pin_precedes_output (training.tests.test_d03_wave_replay.Intake.test_unreceived_or_mismatched_intake_pin_precedes_output) ... ok
+test_claimed_success_still_requires_passed_server_cleanup (training.tests.test_d03_wave_replay.LiquidFailureClassification.test_claimed_success_still_requires_passed_server_cleanup) ... ok
+test_interrupted_parts_still_require_all_identity_request_and_token_bindings (training.tests.test_d03_wave_replay.LiquidFailureClassification.test_interrupted_parts_still_require_all_identity_request_and_token_bindings) ... ok
+test_interrupted_twenty_row_part_without_terminal_cleanup_remains_failed (training.tests.test_d03_wave_replay.LiquidFailureClassification.test_interrupted_twenty_row_part_without_terminal_cleanup_remains_failed) ... ok
+test_archive_changed_after_validation_is_not_copied_as_verified (training.tests.test_d03_wave_replay.Preparation.test_archive_changed_after_validation_is_not_copied_as_verified) ... ok
+test_archive_profile_is_required_before_any_output (training.tests.test_d03_wave_replay.Preparation.test_archive_profile_is_required_before_any_output) ... ok
+test_failed_rank_is_diagnostic_with_every_planned_slot_and_original_bytes (training.tests.test_d03_wave_replay.Preparation.test_failed_rank_is_diagnostic_with_every_planned_slot_and_original_bytes) ... ok
+test_missing_and_invalid_archives_keep_all_slots_and_invalid_bytes (training.tests.test_d03_wave_replay.Preparation.test_missing_and_invalid_archives_keep_all_slots_and_invalid_bytes) ... ok
+test_unreceived_evaluator_cannot_be_selected (training.tests.test_d03_wave_replay.Preparation.test_unreceived_evaluator_cannot_be_selected) ... ok
+test_envelope_serialization_preserves_order_sensitive_request_identity (training.tests.test_d03_wave_replay.Rows.test_envelope_serialization_preserves_order_sensitive_request_identity) ... ok
+test_every_missing_slot_remains_and_duplicates_are_invalid (training.tests.test_d03_wave_replay.Rows.test_every_missing_slot_remains_and_duplicates_are_invalid) ... ok
+test_failed_execution_retains_raw_row_and_original_status (training.tests.test_d03_wave_replay.Rows.test_failed_execution_retains_raw_row_and_original_status) ... ok
+test_mismatched_request_and_nonfinite_elapsed_are_rejected (training.tests.test_d03_wave_replay.Rows.test_mismatched_request_and_nonfinite_elapsed_are_rejected) ... ok
+test_terminal_resource_success_requires_all_original_gates (training.tests.test_d03_wave_replay.Terminal.test_terminal_resource_success_requires_all_original_gates) ... ok
+test_worker_snapshot_identity_cleanup_and_service_deadline_are_bound (training.tests.test_d03_wave_replay.Terminal.test_worker_snapshot_identity_cleanup_and_service_deadline_are_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.069s
+
+OK

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "review_scope": "post9ee_receiving_documentation_only",
+  "baseline_revision": "9ee8170fe894ae5a2f21363f16d04560de5c098c",
+  "baseline_tree": "62d5c5ec1d4728179a64920a8a5ca131cb190c19",
+  "files": [
+    {
+      "path": "conductor/tracks/qualification-system_20261229/native-development-receiving-20261229.md",
+      "bytes": 13606,
+      "sha256": "8ab1d6c2c808f9afeeeca170f7e21ccf4b3568d173acd23a323bafd44bbcfed4"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/programme-status-20261229.json",
+      "bytes": 83777,
+      "sha256": "60bdc09ecebeff21ffb0ffeb0ec7515d131434a903f35c8df72a47d89f5e23c2"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/current-native-source-20261229/ml91-initial-hosted-checks.json",
+      "bytes": 10210,
+      "sha256": "14207f42fae8ea3ff359213974488aeaf0c7948d848f3b9efa9f054521181de3"
+    }
+  ],
+  "all_13_track_objects_including_criteria_owners_unchanged": true,
+  "all_criteria_reconciliation_unchanged": true,
+  "only_current_source_candidate_semantic_json_delta": true,
+  "prior_receiving_document_bytes_retained_as_prefix": true,
+  "all_24_initial_check_rows_independently_confirmed": true,
+  "initial_totals": {
+    "success": 16,
+    "failure": 3,
+    "skipped": 5,
+    "pending": 0
+  },
+  "decoded_original_job_logs": {
+    "162644276939": {
+      "path": "agent-reports/ml91-documentation-independent-job-162644276939.json",
+      "decoded_bytes": 62721,
+      "decoded_sha256": "754d20b54e5718890a906ff23afb068a187b017b3517e43c6b687ed58291c510"
+    },
+    "162644276853": {
+      "path": "agent-reports/ml91-documentation-independent-job-162644276853.json",
+      "decoded_bytes": 49008,
+      "decoded_sha256": "030eca83eb9da0f116ae4478b69f78dec8136764ef46f19987a896836bbbdf50"
+    },
+    "162644276855": {
+      "path": "agent-reports/ml91-documentation-independent-job-162644276855.json",
+      "decoded_bytes": 49042,
+      "decoded_sha256": "5193a7078d953c7ac6cb54af8cdcd51f104b69cc1ec21dd1e38a011acb04c188"
+    },
+    "162644277417": {
+      "path": "agent-reports/ml91-documentation-independent-job-162644277417.json",
+      "decoded_bytes": 63887,
+      "decoded_sha256": "8c9b8083a5ffec3f5dad6c3814da4dc25122734efde2d918828b7619f33dcd12"
+    }
+  },
+  "reviewed_test_repair_sha256": "44047cdfdb2037c6ba5195dd93feb3d8bfa3925583d0175944c05654f0c87348",
+  "reviewed_test_repair_independent_report_sha256": "0b2241e029972f1a81a0c17e17f8369307a404581e0ad77cbe451d3e61c82cb4",
+  "root_full_gate_log_sha256": "ef4755f421c8431c08a6821f866617ad9800dc5ac6be6da897190c8eb1caf05a",
+  "new_native_execution": false,
+  "saved_response_scoring": false,
+  "native_archives_re_reviewed": false,
+  "repository_files_edited": false,
+  "new_receiving_or_device_qualification_claimed": false,
+  "disposition": "no_unresolved_substantive_findings"
+}

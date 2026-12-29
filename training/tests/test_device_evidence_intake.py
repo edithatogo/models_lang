@@ -76,6 +76,64 @@ class DeviceEvidenceIntakeTests(unittest.TestCase):
             self.assertEqual(set(p.name for p in (root / "return").iterdir()), {"inventory.json", "return-manifest.json"})
             self.assertEqual(intake.validate_bundle(root / "return"), result)
 
+    def test_local_load_return_preserves_original_partial_evidence_without_qualification(self):
+        from unittest.mock import patch
+        from training.tests.test_paired_decoder_local_load import inventory, source_identity
+        from training.decision_models import paired_decoder_local_load as local
+
+        def fictional_checkpoint(path, value, *, exclusive):
+            self.assertTrue(exclusive)
+            with path.open("xb") as stream:
+                stream.write(canonical_bytes(value) + b"\n")
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            work = root / "fictional-collection"
+            evidence = work / "evidence"
+            evidence.mkdir(parents=True)
+            condition = deepcopy(local.read_condition())
+            condition.update(execution_enabled=True, received_activation={"path": "fictional", "sha256": "0" * 64})
+            activation = {"fictional_unit_test_activation": True}
+            write_json(evidence / "device-inventory.json", inventory())
+            original = write_json(evidence / "receipt.json", {
+                "evidence_kind": "local_load_only_condition_receipt", "condition": condition,
+                "condition_sha256": local.CONDITION_SHA256, "activation": activation,
+                "context": {"execution_scope": local.SCOPE, "device_class": "local_owner_controlled_environment",
+                            **source_identity(),
+                            "collector_source_sha256": local.source_bindings(), "inference_executed": False},
+                "preparation_status": "failed", "failure": "authored preparation failure",
+                "temporary_assets_removed": True, "status": "failed", "inference_attempts": 0,
+                "native_qualification": False, "admission": "none",
+            })
+            with patch.object(local, "read_condition", return_value=condition), \
+                    patch.object(local, "NATIVE_LOCAL_LOAD_ENABLED", True), \
+                    patch.object(local, "load_activation", return_value=activation):
+                # Fictional input construction does not test Debian directory fsync.
+                # The actual portable intake below retains its real file operations.
+                with patch.object(local, "checkpoint", side_effect=fictional_checkpoint) as writer:
+                    sealed = local.seal(work)
+                    self.assertEqual(writer.call_count, 1)
+                with patch.object(local, "checkpoint", side_effect=AssertionError("native writer called")) as writer:
+                    result = intake.create_bundle(
+                        evidence, "device-inventory.json", [], "evidence-manifest.json", root / "return",
+                        local_load_name="local-load-receipt.json")
+                    self.assertEqual(result["status"], "review_only")
+                    self.assertEqual(result["local_load_receipt"]["summary"], sealed)
+                    self.assertEqual(sealed["summary"]["planned_condition_count"], 3)
+                    self.assertEqual([r["status"] for r in sealed["summary"]["conditions"]], ["not_attempted"] * 3)
+                    self.assertFalse(result["qualification_admitted"])
+                    self.assertFalse(result["measurements_authenticated"])
+                    self.assertEqual((root / "return/receipt.json").read_bytes(), original)
+                    self.assertEqual(intake.validate_bundle(root / "return"), result)
+                    with self.assertRaises(ValueError):
+                        local.seal(work)
+                    receipt = json.loads((root / "return/local-load-receipt.json").read_bytes())
+                    receipt["status"] = "completed"
+                    write_json(root / "return/local-load-receipt.json", receipt)
+                    with self.assertRaises(ValueError):
+                        intake.validate_bundle(root / "return")
+                    writer.assert_not_called()
+
     def test_paired_return_binds_all_original_files_without_admission(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

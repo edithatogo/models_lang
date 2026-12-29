@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/consumer_d03",
+  "author": "/root",
+  "base_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+  "disposition": "accepted_for_source_receiving",
+  "open_substantive_findings": 0,
+  "files": {
+    "tools/check.py": {
+      "bytes": 6049,
+      "sha256": "9808043ac5666a160ca2a436796f696c884cab1c28f16e084cd0dbf91001c284",
+      "git_blob": "f5aa1887b4cdc1b552bd5472aa77f0d70b6dc554"
+    },
+    "tests/test_offline_checks.py": {
+      "bytes": 5801,
+      "sha256": "7459ac9152cd7c48a44d48384fbc18541e79b47ebad86177ddc0702db56d618e",
+      "git_blob": "94d767341caadae97633be1006f863ff69b73784"
+    }
+  },
+  "artifacts": {
+    "all-intakes-gate-independent-review.md": {
+      "bytes": 3224,
+      "sha256": "6534df5af6e6805839540a3f80ebed4991299e6c7d226d4a0f3cfdba3b831464"
+    },
+    "all-intakes-gate-independent-tests.log": {
+      "bytes": 99,
+      "sha256": "463ab729dff946035d45a5caf93b242c8a04f169983b028d6a4cae429efca324"
+    }
+  },
+  "independent_tests_passed": 10,
+  "independent_test_seconds": 0.2,
+  "git_diff_check_exit": 0,
+  "actual_saved_native_response_scoring": false,
+  "native_execution": false,
+  "reviewer_source_edits": false
+}
