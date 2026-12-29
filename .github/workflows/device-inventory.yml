@@ -1,0 +1,99 @@
+name: Device inventory
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/device-inventory.yml'
+      - 'training/decision_models/device_inventory.py'
+      - 'training/decision_models/probe_public_cpu.py'
+      - 'training/tests/test_device_inventory.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/device-inventory.yml'
+      - 'training/decision_models/device_inventory.py'
+      - 'training/decision_models/probe_public_cpu.py'
+      - 'training/tests/test_device_inventory.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    name: Inventory (${{ matrix.runner }})
+    if: github.event.repository.visibility == 'public'
+    # These fixed labels are standard public runners. No larger/self-hosted
+    # runner, artifact storage, dependency cache or model execution is used.
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - ubuntu-24.04
+          - ubuntu-24.04-arm
+          - windows-2025
+          - windows-11-arm
+          - macos-15
+          - macos-15-intel
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      INVENTORY_RUNNER_LABEL: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Validate inventory behavior without models or optional packages
+        run: python -B -m unittest training.tests.test_device_inventory -v
+      - name: Collect and retain the actual hosted inventory in job logs
+        shell: python
+        run: |
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          if os.environ.get('RUNNER_ENVIRONMENT') != 'github-hosted':
+              raise SystemExit('standard GitHub-hosted runner required')
+          event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+          repository = event['repository']
+          if repository.get('private') is not False or repository.get('visibility') != 'public':
+              raise SystemExit('public repository required')
+          source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          if source != os.environ['GITHUB_SHA']:
+              raise SystemExit('checkout identity differs from workflow source')
+          label = os.environ['INVENTORY_RUNNER_LABEL']
+          device_id = 'github-' + label.replace('.', '-')
+          output = Path(os.environ['RUNNER_TEMP']) / 'device-inventory.json'
+          subprocess.run([sys.executable, '-B', '-m', 'training.decision_models.device_inventory',
+                          'collect', '--device-id', device_id, '--output', str(output)], check=True)
+          subprocess.run([sys.executable, '-B', '-m', 'training.decision_models.device_inventory',
+                          'validate', str(output)], check=True)
+          raw = output.read_bytes()
+          if len(raw) > 65536:
+              raise SystemExit('inventory exceeds log receipt bound')
+          binding = {
+              'evidence_kind': 'github_hosted_inventory_binding',
+              'source_revision': source,
+              'run_url': 'https://github.com/' + os.environ['GITHUB_REPOSITORY'] + '/actions/runs/' + os.environ['GITHUB_RUN_ID'],
+              'run_attempt': int(os.environ['GITHUB_RUN_ATTEMPT']),
+              'runner_label': label,
+              'runner_environment': 'github-hosted',
+              'inventory_sha256': hashlib.sha256(raw).hexdigest(),
+              'maximum_spend_usd': 0,
+              'model_executed': False,
+              'runtime_qualified': False,
+              'admission': 'none',
+          }
+          print('DEVICE_INVENTORY_JSON=' + json.dumps(json.loads(raw), sort_keys=True))
+          print('DEVICE_INVENTORY_BASE64=' + base64.b64encode(raw).decode('ascii'))
+          print('DEVICE_INVENTORY_BINDING=' + json.dumps(binding, sort_keys=True))
