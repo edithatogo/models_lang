@@ -1,0 +1,341 @@
+{
+  "complete_bounded_export_checkpoint": {
+    "all_exported_json_preserved": true,
+    "bytes": 122884,
+    "entries": 48,
+    "filename": "models-lang-qs04-greedy-52481704035.zip",
+    "model_weight_bytes": 0,
+    "public_source": "https://github.com/edithatogo/models_lang/actions/runs/52481704035/job/162357738804",
+    "sha256": "6e095e67ab6424157ff643f20c80aa08a6f6353736af0e0da2a32b68c05c284c",
+    "storage": "User ChatGPT Library"
+  },
+  "diagnostic_excerpts_are_not_complete_truncated_logs": true,
+  "diagnostics": [
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 2097,
+      "path": "arms/000/server.log",
+      "producer_full_file_sha256": "7731819a656c409b9ff40dde602e45365f810d735e2ed730f665128d62e931a1",
+      "retained_bytes": 2097,
+      "retained_sha256": "7731819a656c409b9ff40dde602e45365f810d735e2ed730f665128d62e931a1"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 0,
+      "path": "arms/000/worker.log",
+      "producer_full_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 0,
+      "path": "metadata-dflash2.log",
+      "producer_full_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 0,
+      "path": "metadata-dspark.log",
+      "producer_full_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 0,
+      "path": "metadata-target.log",
+      "producer_full_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 0,
+      "path": "native-decoder-metadata.log",
+      "producer_full_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 30,
+      "path": "reader-check.log",
+      "producer_full_file_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "retained_bytes": 30,
+      "retained_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 1227,
+      "path": "reader-install.log",
+      "producer_full_file_sha256": "72dd502f71641a793b1b1e3e91261cda186713f9b66690780193e78aab5c5fec",
+      "retained_bytes": 1227,
+      "retained_sha256": "72dd502f71641a793b1b1e3e91261cda186713f9b66690780193e78aab5c5fec"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 0,
+      "path": "reader-venv.log",
+      "producer_full_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 0,
+      "path": "runtime-attestation.log",
+      "producer_full_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 0,
+      "path": "runtime-extraction.log",
+      "producer_full_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "complete_file_independently_verified": false,
+      "excerpt_truncated": true,
+      "full_file_bytes": 64511,
+      "path": "runtime-help.log",
+      "producer_full_file_sha256": "a04e5e2da8e076512aa4ee57783906721d977527a80fce8388cb4915f13a53ac",
+      "retained_bytes": 8192,
+      "retained_sha256": "57a1dfdefb734419dde640266e7b40b72a7242af4c367947922e56ceb919c0ad"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 90,
+      "path": "runtime-version.log",
+      "producer_full_file_sha256": "0d3144376e4ca6d2a0540fb1628c21ba99313e66613530b9dd90a32bea60a575",
+      "retained_bytes": 90,
+      "retained_sha256": "0d3144376e4ca6d2a0540fb1628c21ba99313e66613530b9dd90a32bea60a575"
+    }
+  ],
+  "export": {
+    "all_json_exported": true,
+    "artifact_uploads": 0,
+    "evidence_kind": "paired_load_log_export",
+    "json_bytes": 183506,
+    "weight_bytes_exported": 0
+  },
+  "job_id": 162357738804,
+  "job_url": "https://github.com/edithatogo/models_lang/actions/runs/52481704035/job/162357738804",
+  "json_files": [
+    {
+      "bytes": 148,
+      "included_in_repository": true,
+      "path": "arms/000/health-response.json",
+      "sha256": "7e772e1e381975d34da27e1cfae45be60eace384691c3be89bbada8872a4f459"
+    },
+    {
+      "bytes": 1729,
+      "included_in_repository": true,
+      "path": "arms/000/launch.json",
+      "sha256": "06746f144cc13a91dfbb12a8a263a0ca77da86fe3b9e44ec2013249793aa3d0d"
+    },
+    {
+      "bytes": 172,
+      "included_in_repository": true,
+      "path": "arms/000/ready.json",
+      "sha256": "88c55eded625d3b5bca7b9888f23e190f6466a606aaa2a2bd1577bd8d69cf2b4"
+    },
+    {
+      "bytes": 19801,
+      "included_in_repository": true,
+      "path": "arms/000/step-000.json",
+      "sha256": "1bd463bf5f944a74f25e2fafa2981d0a43c5dd8018de457bbdbb6173e0f6f0e0"
+    },
+    {
+      "bytes": 682,
+      "included_in_repository": true,
+      "path": "arms/000/step-001.json",
+      "sha256": "bed9d77f5111b398daad3afd74ad233f3b20381cbc7721c8d613d66d3611de6a"
+    },
+    {
+      "bytes": 790,
+      "included_in_repository": true,
+      "path": "arms/000/step-002.json",
+      "sha256": "546116374bed05048ed3f88985463e3824d4b8bd428f2d83e4ae89f6e75ad372"
+    },
+    {
+      "bytes": 3490,
+      "included_in_repository": true,
+      "path": "arms/000/step-003.json",
+      "sha256": "9bff691508dc48420980e7213938d32c201acd9b5df81aadb5c831ef6cca12ba"
+    },
+    {
+      "bytes": 1131,
+      "included_in_repository": true,
+      "path": "arms/000/supervision.json",
+      "sha256": "1f0fd566caa26be94f79c3f053edd993a677979141674766a58f68b38d8a2b64"
+    },
+    {
+      "bytes": 38,
+      "included_in_repository": true,
+      "path": "arms/000/transaction-start.json",
+      "sha256": "c99aedb631943c8628bf0a6d9980f4e6d889c8e704037d9c4aae3b330ff14bed"
+    },
+    {
+      "bytes": 8452,
+      "included_in_repository": true,
+      "path": "arms/000/worker-result.json",
+      "sha256": "bbefebab9193c1a255fec8cf3fbbe93c0b61eac4356f73cea46afc823a79d7ea"
+    },
+    {
+      "bytes": 272,
+      "included_in_repository": false,
+      "path": "capacity.json",
+      "sha256": "f05c6b22c0c848bd8a454261d41f82154ef9eceafb43a1427c85c2e38a53e98d"
+    },
+    {
+      "bytes": 6836,
+      "included_in_repository": true,
+      "path": "device-inventory.json",
+      "sha256": "ace5c10a9b7b7884f53ca426bcfd8a9831b873d1e5bc49b6acc168da16985c07"
+    },
+    {
+      "bytes": 18422,
+      "included_in_repository": false,
+      "path": "dflash2-receipt.json",
+      "sha256": "562293b1baff8b9266bcb1eda4ffd1c492e63b24e296fe4ce61f6ca175dfd98f"
+    },
+    {
+      "bytes": 18268,
+      "included_in_repository": false,
+      "path": "dspark-receipt.json",
+      "sha256": "ace80ea043a3446061659f7fdf4da0b139fda0472f79a8e6183682aab4a755a0"
+    },
+    {
+      "bytes": 6895,
+      "included_in_repository": true,
+      "path": "evidence-manifest.json",
+      "sha256": "2783a890b81a10ecf30e4f4614d68dab8362825e235f941ea7a854b40cae0f5d"
+    },
+    {
+      "bytes": 3696,
+      "included_in_repository": true,
+      "path": "ledger/000.result.json",
+      "sha256": "22fd01c941605209e8e000d1cab5de39c1f36fc471add65452c6a4758ae08664"
+    },
+    {
+      "bytes": 148,
+      "included_in_repository": false,
+      "path": "ledger/000.start.json",
+      "sha256": "538ba0fb468df736e45331a9a3830d51dd9d92712bead74c86aa08546c07f3fc"
+    },
+    {
+      "bytes": 23680,
+      "included_in_repository": true,
+      "path": "ledger/schedule.json",
+      "sha256": "744a352820bf70ffd5857a794b725fdb5ffe898cadfdd122fc538475c883a33c"
+    },
+    {
+      "bytes": 2970,
+      "included_in_repository": false,
+      "path": "metadata-dflash2.json",
+      "sha256": "ceb41d88337d84fb8f7fffc33b4604ff7bb38bb8d00619012c476bce09e2bb40"
+    },
+    {
+      "bytes": 2968,
+      "included_in_repository": false,
+      "path": "metadata-dspark.json",
+      "sha256": "095cea2a71e98e524181e69ef86f72e759b2ebfbae26b98423e7921c06f5617d"
+    },
+    {
+      "bytes": 2827,
+      "included_in_repository": false,
+      "path": "metadata-target.json",
+      "sha256": "af8825a2686e52b4b4be61b0ee57ebbd186eaa5934a9ca1b67db82f908dd0256"
+    },
+    {
+      "bytes": 2508,
+      "included_in_repository": false,
+      "path": "native-decoder-metadata.json",
+      "sha256": "b398fe357aea233bec41b2fa3ec18db94bf694568e7d05bedb146aa066cf36ac"
+    },
+    {
+      "bytes": 39647,
+      "included_in_repository": true,
+      "path": "native-summary.json",
+      "sha256": "1a888b4c7d56959a1841b9e862aead0146ddf975160e8c87f0c58ab8c3cbb560"
+    },
+    {
+      "bytes": 10425,
+      "included_in_repository": true,
+      "path": "plan.json",
+      "sha256": "9aa924a231536ea66bcee9da985335cdcb25dcc3e7724a4e6eddeea1bb5807fd"
+    },
+    {
+      "bytes": 2382,
+      "included_in_repository": false,
+      "path": "reader-source.json",
+      "sha256": "5c6912218df5851ebc78610bf9b98e8ab39bb8083a256cc3b9440f5fb5b15b13"
+    },
+    {
+      "bytes": 713,
+      "included_in_repository": false,
+      "path": "reader-wheels.json",
+      "sha256": "c6a8cf72238bef931eaf68ccce0e490255648681b615472bccbd4c8f6242d493"
+    },
+    {
+      "bytes": 3309,
+      "included_in_repository": true,
+      "path": "receipt.json",
+      "sha256": "08723934a71dd48b0be68dd52a371df7a6cd34d11a246bec87fe56e5203f6e2c"
+    },
+    {
+      "bytes": 502,
+      "included_in_repository": true,
+      "path": "rights-review.json",
+      "sha256": "7dd42abd181347765d8d144a0b9b7dd0c07594ea8aadd91ba7bd04c4a5dd4a49"
+    },
+    {
+      "bytes": 605,
+      "included_in_repository": false,
+      "path": "runtime.json",
+      "sha256": "ec4da8429e82c1fc3e026070f3267eb47b50780c00afa421509790cc5a6029f5"
+    }
+  ],
+  "repository_import_scope": "First-arm transaction and terminal-accounting subset, with all planned outcomes preserved. Remaining raw preparation metadata and portable documents remain byte-exact in the complete bounded export.",
+  "repository_imported_files": [
+    "arms/000/health-response.json",
+    "arms/000/launch.json",
+    "arms/000/ready.json",
+    "arms/000/step-000.json",
+    "arms/000/step-001.json",
+    "arms/000/step-002.json",
+    "arms/000/step-003.json",
+    "arms/000/supervision.json",
+    "arms/000/transaction-start.json",
+    "arms/000/worker-result.json",
+    "receipt.json",
+    "native-summary.json",
+    "evidence-manifest.json",
+    "rights-review.json",
+    "device-inventory.json",
+    "plan.json",
+    "ledger/000.result.json",
+    "ledger/schedule.json"
+  ],
+  "run_attempt": 1,
+  "run_id": 52481704035,
+  "source_commit": "b27062e4ade3345e4dae2ff3476274f6c6dbaea1"
+}

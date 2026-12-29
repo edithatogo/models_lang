@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "source_bound_compatibility_review",
+  "review_date": "2026-12-29",
+  "classification": "unsupported_for_frozen_probabilistic_draft_rejection_condition",
+  "admission": "none",
+  "scope": {
+    "modality": "text",
+    "mode": "sampled",
+    "method": "dspark",
+    "planned_pairs": 64,
+    "planned_arm_slots": 128,
+    "planned_baseline_arm_slots": 64,
+    "planned_accelerated_arm_slots": 64,
+    "sampled_observations": 0,
+    "sampled_inference_attempts": 0
+  },
+  "frozen_protocol": {
+    "path": "training/decision_models/paired_decoder_extensions/protocol.json",
+    "sha256": "a798a909ab6d7cc53d7c1aa22777b9a64912e7d026cb529597ea97728f253bbc",
+    "unchanged": true
+  },
+  "identities": {
+    "runtime_revision": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0",
+    "server_sha256": "742960b859e995b141a47d3f6e41112aaad3077f3ed9f7708a99741e16e56f0f",
+    "target": {
+      "repository": "LiquidAI/LFM3-1.7B-GGUF",
+      "revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "path": "LFM3-1.7B-QAD-Q4_0.gguf",
+      "sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452"
+    },
+    "drafter": {
+      "repository": "LiquidAI/LFM3-1.7B-DSpark-GGUF",
+      "revision": "b97c93b75ee67b3dc0d59aa81f30026581e99475",
+      "path": "LFM3-1.7B-DSpark-Q4_0.gguf",
+      "sha256": "808008c748bb4f50b29c455ea4320cab1de84a5bda283e0c16d3a415161a4710"
+    }
+  },
+  "native_load_observation": {
+    "source_commit": "b48681cc317f4ddca27d4e9f962b1ed31d82066d",
+    "run_id": 52479507213,
+    "job_id": 162350421953,
+    "run_attempt": 1,
+    "job_url": "https://github.com/edithatogo/models_lang/actions/runs/52479507213/job/162350421953",
+    "receipt_sha256": "cc60e28d491e5664aa5d96420d703aa394c24aa9890a9061c27200c6062784c7",
+    "diagnostic": {
+      "path": "dspark-server.log",
+      "source_export_path": "dspark/server.log",
+      "size_bytes": 1944,
+      "sha256": "08ae1fda188a06a3ae62b82e162f953c6e78f92174c4a59afdf39b64d3503f78",
+      "complete": true
+    },
+    "effective_sample_from_anchor": true,
+    "effective_has_markov_context": false,
+    "raw_gguf_has_markov_context_field_presence": "unknown_in_retained_metadata"
+  },
+  "source_proof": [
+    {
+      "path": "common/speculative.cpp",
+      "git_blob": "6c3536279086c754786af717a98d83a2ce1ca1ff",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/common/speculative.cpp#L1404-L1669",
+      "finding": "The effective flag defaults false and is changed by metadata. DSpark fills draft distributions only in its probabilistic branch, whose guard requires has_markov_context=true."
+    },
+    {
+      "path": "tools/server/server-context.cpp",
+      "git_blob": "5fddbbf48eae3efc10135ff545a0d01578a783d7",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/server/server-context.cpp#L3889-L3926",
+      "finding": "The server clears previous draft distributions before a new draft and supplies their destination at positive target temperature."
+    },
+    {
+      "path": "tools/server/server-context.cpp",
+      "git_blob": "5fddbbf48eae3efc10135ff545a0d01578a783d7",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/server/server-context.cpp#L4936-L4958",
+      "finding": "The normal rejection-verification branch requires nonempty draft distributions. Its alternate path does not satisfy the frozen probabilistic-draft condition."
+    }
+  ],
+  "interpretation": {
+    "basis": "Observed effective runtime flag combined with the exact pinned source contract; not a sampled execution outcome.",
+    "independent_source_review": "completed_in_session",
+    "fallback_substitution_permitted": false,
+    "raw_field_absent_or_false_distinguished": false,
+    "vision_head_status": "unverified_separate_assets",
+    "greedy_condition_status": "not_determined_by_this_review",
+    "outcome_accounting": "Preserve all 64 pairs and 128 slots. An unsupported accelerated arm has no measured outcomes; an unexecuted baseline remains not_attempted.",
+    "reassessment": "A different asset, runtime or specified algorithm needs its own source and observed evidence."
+  }
+}

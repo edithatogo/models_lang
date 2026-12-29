@@ -9,10 +9,13 @@ unchanged.
 
 ## Current evidence
 
-[`catalog/qualifications.json`](../catalog/qualifications.json) indexes five
+[`catalog/qualifications.json`](../catalog/qualifications.json) indexes seven
 observations: the fourth failed Liquid canary, the fifth passing
 Liquid functional canary, the incomplete Nemotron CPU experiment, the passing
-D03 Liquid diagnostic and the separate passing authored Qwen reranker canary. Their
+D03 Liquid diagnostic, the separate passing authored Qwen reranker canary, and
+two method-specific entries from the first native greedy run. The latter retain
+the DFlash2 comparison as failed at its first baseline and DSpark as blocked
+before execution. Their
 local source receipts are bound by SHA-256. Loading the registry verifies those
 local bytes; it does not re-download original model weights or remote artifacts.
 The original receipts retain the full asset/runtime and execution evidence.
@@ -21,7 +24,7 @@ dated functional receipt and its execution condition, with their original
 source paths and commit in an archive manifest. Later edits to the active
 condition therefore do not rewrite this historical record.
 
-All five records have **functional** scope. The earlier passing Liquid run returned
+All seven records have **functional** scope. The earlier passing Liquid run returned
 eight valid responses and 100 structurally valid answers. Its consumer replay
 produced zero reranker observations. Four authored cases repeated twice do not
 constitute an independent labelled holdout. There are currently **no passing
@@ -162,3 +165,21 @@ cleanup and admission.
 ### D03 and Qwen receipts — 29 December 2026
 
 The [D03 functional receipt](../conductor/tracks/qualification-system_20261229/evidence/d03-qwen-functional-20261229/liquid-d03-functional.json) binds the original producer run and exact consumer replay. Ten requests and 111 answers were structurally valid, with zero eligible reranker cases. The [Qwen functional receipt](../conductor/tracks/qualification-system_20261229/evidence/d03-qwen-functional-20261229/qwen-functional.json) binds the separate three-forward authored canary, not a paired Liquid/Qwen observation. The original archives were checked against GitHub artifact digests, and all 29 manifest-listed members were verified; the consumer replay matched the ten actual response objects. The new registry entries are functional-only, approval `none`, with zero independently adjudicated groups. No task selector may infer promotion from these results. Prior records and invalidations are unchanged.
+
+### First native greedy observation — 29 December 2026
+
+[Run 52481704035](https://github.com/edithatogo/models_lang/actions/runs/52481704035)
+returned one baseline completion before the collector rejected the pinned
+runtime's exact `none,none` speculative-type echo. The registry retains the
+DFlash2 comparison as `failed` and the untouched DSpark comparison as `blocked`.
+Each record preserves 16 planned pairs / 32 arm slots and zero complete paired
+observations; these states do not establish a model-quality failure or an
+unsupported greedy decoder. The full run retained one failed and 63 unattempted
+arms. The response proves an actual generation even though the original
+aggregate receipt conservatively retains `inference_executed: null`.
+
+The [receiving archive](../conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52481704035/README.md)
+identifies its exact transaction/accounting subset and the complete bounded
+export in the public log and Library checkpoint. All five earlier records and
+invalidations are unchanged. Correcting the collector does not rewrite this
+failed observation; any later run receives new records.

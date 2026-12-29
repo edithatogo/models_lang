@@ -1,6 +1,6 @@
 # QS-04: devices and runtimes
 
-**Status: inventory #69, native load condition #70, correction/evidence #72 and disabled greedy controller #76 received. The explicit full-history audit found three historical metadata checksums requiring exact reviews; producer #767 and consumer #77 are received, and the fresh full-history audit passed. Corrected load readiness is observed for 3/3 profiles. The greedy activation candidate awaits review/receiving; native decoder and task qualification remain open.**
+**Status: inventory #69, native load condition #70, correction/evidence #72 and disabled greedy controller #76 received. The explicit full-history audit found three historical metadata checksums requiring exact reviews; producer #767 and consumer #77 are received, and the fresh full-history audit passed. Corrected load readiness is observed for 3/3 profiles. Greedy activation #78 is received; its first run retained one generation response but failed collector validation (0/64 completed arms). The correction awaits review/receiving. Exact text DSpark probabilistic sampling is source-bound unsupported; decoder fidelity and task qualification remain open.**
 This is the current C2/C4/C5 work plan within the
 [qualification-system track](index.md#qs-04--device-runtime-and-optimisation).
 Initial source reconciliation used `9a44504074cf29beeb7e979b310648ec3e623882`.
@@ -80,8 +80,8 @@ these snapshots do not establish model runtime support.
 | Windows OpenVINO experiment | Actual tiny synthetic-network conversion, quantisation and timing observations; INT8 mean latency exceeded floating-point mean latency | Exact CPU/device identity and real-checkpoint quality/fidelity are absent from that result |
 | LFM3 text/vision assets | Seven of seven historical file-byte checks matched; temporary weights were deleted | Verify current local assets before a run; metadata and earlier checks do not establish current possession |
 | LFM3 runtime/reader preflight | Corrected run `52479507213` completed exact preparation and all three load profiles; eight prompt IDs and rendered-prompt witnesses match across profiles | Actual completions, draft activity and decoder fidelity remain unobserved |
-| Paired runtime implementation | #70 received the manual load condition; #72 preserved the initial failure and corrected API checks; after #77 the fresh audit passed and all three load profiles completed with cleanup | Receive the exact evidence binding and reviewed greedy activation candidate; load readiness does not establish inference |
-| Paired greedy, sampled and vision results | Disabled greedy source received in #76; a separate activation candidate binds observed load readiness, with review and receiving pending. No native paired inference results recorded here | Execute and assess the frozen 32-pair/64-arm condition only after candidate receiving; sampled and vision retain their own requirements |
+| Paired runtime implementation | #70 received the manual load condition; #72 preserved the initial failure and corrected API checks; after #77 the fresh audit passed and all three load profiles completed with cleanup | Greedy activation was received in #78; its first attempted baseline failed collector validation after one generation response. Load readiness does not establish decoder fidelity |
+| Paired greedy, sampled and vision results | Activation #78 received; first greedy run has 0 completed / 1 failed / 63 unattempted arms, preserving one actual 24-token baseline response. Exact text DSpark probabilistic condition is source-bound unsupported | Receive the collector correction before a new manual run; preserve all greedy and extension denominators. Vision and DFlash2 sampled operation remain unverified |
 
 Sources: [public CPU resource receipt](../local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/public-cpu-resource-preflight.json),
 [Liquid functional receipt](../local-model-qualification_20261108/liquid-cpu-functional-receipt-20261229.md),
@@ -346,7 +346,7 @@ unchanged.
 Independent evidence review verified all 76 exported JSON files, totalling
 166,541 bytes, and their exact identities. The
 [readiness archive](evidence/native-load-20261229/run-52479507213/) retains
-the receipt and six launch/result files used by the activation candidate.
+the receipt and six launch/result files bound by the received greedy activation.
 The exact receipt SHA-256 is
 `cc60e28d491e5664aa5d96420d703aa394c24aa9890a9061c27200c6062784c7`.
 
@@ -364,19 +364,20 @@ an 8,192-byte excerpt of a 64,511-byte source log; the other 12 diagnostic
 exports are complete. The evidence remains `admission: none` and does not
 establish decoder compatibility, positive draft activity or task qualification.
 
-### Frozen greedy controller and activation candidate
+### Frozen greedy controller and first native attempt
 
 The [native greedy condition](../../../docs/paired-decoder-native-greedy.md)
 implements the existing 32-pair/64-arm schedule using the current acquisition,
 capacity, ledger, transaction and evaluator components. It preserves the
 original frozen protocol and the separate Liquid/Nemotron lifecycle contracts.
-The source received in #76 was disabled. A separate activation candidate now
-binds the successful load receipt and exact launch/result bytes, and enables
-only the fixed greedy condition. Independent review and ordinary receiving of
-that change remain pending. None of its 32 pairs / 64 arm slots has been
-executed natively. Every planned slot survives interruption. Actual positive
-draft activity, matching returned tokens and stop types, and complete
-process/resource proof remain necessary for its functional fidelity endpoint.
+The source received in #76 was disabled. The separate activation and exact
+load-evidence binding were received in [#78](https://github.com/edithatogo/models_lang/pull/78)
+at `b27062e4ade3345e4dae2ff3476274f6c6dbaea1`, preserving reviewed tree
+`5f934bb93c5c38a296f136906d510c8efa9bf436`. Eight applicable PR checks and
+six receiving push workflows passed; the two automatic native jobs were skipped.
+Every planned slot survives interruption. Actual positive draft activity,
+matching returned tokens and stop types, and complete process/resource proof
+remain necessary for its functional fidelity endpoint.
 
 The full active offline gate on received #72 plus this slice passed **594 tests
 and 819 subtests**, with five explicit D03-export-dependent skips. Strict typing
@@ -389,9 +390,25 @@ model execution. Independent engineering/scientific review passed after
 checking the pinned ReaderField and speculative-startup source interfaces;
 its separate focused run passed all 17 tests and ten subtests. Source receiving
 completed in #76 in disabled form. The later 3/3 native load observation above
-supplies readiness evidence; the new binding and activation candidate still
-need review and receiving. No drafting activity, task score or speed gain is
-inferred from these software checks or load observations.
+supplied readiness evidence for activation #78. No drafting activity, task score
+or speed gain is inferred from these software checks or load observations.
+
+The [first native greedy run](https://github.com/edithatogo/models_lang/actions/runs/52481704035)
+on that exact received source failed on its first baseline after retaining one
+actual generation response containing 24 tokens. The collector expected the
+speculative-type echo `none`; the pinned runtime reported `none,none`, combining
+its default NONE entry with the CLI-appended NONE entry. This was a collector
+assumption failure after generation, not a repair to model output.
+
+The [original evidence archive](evidence/native-greedy-20261229/run-52481704035/)
+preserves **0 completed / 1 failed / 63 unattempted arm slots** out of 64,
+confirmed cleanup, and the original receipt's `inference_executed: null`.
+That null is unchanged; the raw 24-token response independently establishes
+actual generation. Accelerated modes were not attempted, so no token-agreement,
+draft-activity or paired-timing result exists. A bounded collector correction
+is being prepared; independent review and ordinary receiving remain pending
+before any new manual run. The failed run and full planned denominator remain
+part of the record.
 
 ### Sampled and vision readiness
 
@@ -402,7 +419,7 @@ only the greedy text parent; it does not execute these extensions.
 
 | Frozen extension | Pairs / arms | Concrete remaining implementation |
 | --- | ---: | --- |
-| Sampled text | 128 / 256 | Exact sampler order/defaults and RNG conventions, frozen pair seeds, extension-specific native receipt binding, and observed probabilistic verification for each exact drafter |
+| Sampled text | 128 / 256 | Text DSpark probabilistic-draft/rejection condition is source-bound unsupported (64 pairs / 128 arms retained, no sampled observations). DFlash2 still needs exact sampler/RNG settings, extension receipt binding and native probabilistic verification |
 | Greedy image-text | 32 / 64 | Fresh verification of the four vision files, projector loading, multimodal rendering/encoding witnesses, vision-aware native collection and contrast-group scoring |
 | Sampled image-text | 128 / 256 | Both sets of prerequisites, independently established for the exact vision heads |
 
@@ -410,14 +427,18 @@ At the pinned runtime revision, the
 [DFlash2 implementation](https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/common/speculative.cpp#L1759-L1824)
 has a probabilistic draft path. The
 [DSpark branch](https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/common/speculative.cpp#L1529-L1543)
-also depends on the exact head's `dflash.has_markov_context` value. That value
-is absent from the retained tokenizer manifests and remains unverified for the
-selected heads. The
-[server selects a fallback](https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/server/server-context.cpp#L4939-L4958)
-when draft probabilities are absent; accepting that fallback would not establish
-the frozen probabilistic method. Keep these combinations held until the actual
-asset and verification path are established; do not label them unsupported
-solely because the witness is missing.
+requires the effective `has_markov_context` flag for probabilistic drafting.
+The corrected load's complete text DSpark startup log reports that flag false.
+The [source-bound compatibility review](evidence/native-compatibility-20261229/)
+therefore classifies this exact text head/runtime's frozen probabilistic-draft/
+rejection condition as unsupported. Its **64 pairs / 128 arm slots remain
+planned, with zero sampled observations**. The flag's raw GGUF presence is
+unknown; the effective runtime value is observed. The distinct vision heads
+remain unverified, and this conclusion does not classify greedy DSpark support.
+The
+[server selects an alternate path](https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/server/server-context.cpp#L4939-L4958)
+when draft probabilities are absent; substituting it would not complete the
+frozen probabilistic condition. The original extension protocol is unchanged.
 
 The [native multimodal input route](https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/server/server-common.cpp#L1214-L1253)
 accepts a structured prompt and image bytes when a compatible projector is

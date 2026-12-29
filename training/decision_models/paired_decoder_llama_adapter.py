@@ -237,6 +237,20 @@ def _same_setting(actual, expected) -> bool:
     return type(actual) is type(expected) and actual == expected
 
 
+def validate_generation_settings(effective: object, plan: dict) -> None:
+    """Check the pinned settings echo only, without admitting an arm outcome."""
+    expected = {key: plan["completion_settings"][key] for key in ECHO_KEYS}
+    # At RUNTIME_REVISION, common/common.h initializes types with NONE and
+    # common/arg.cpp appends --spec-type. server-schema.cpp copies the vector;
+    # server-task.cpp serializes its ordered comma join from common/speculative.cpp.
+    expected.update({"speculative.types": "none," + plan["decoder_mode"], "backend_sampling": False})
+    if not isinstance(effective, dict) or any(
+        key not in effective or not _same_setting(effective[key], value)
+        for key, value in expected.items()
+    ):
+        raise ValueError("effective echoed generation settings differ from held condition")
+
+
 def replay_fixture_arm(inputs: dict, ordinal: int, metadata: dict,
                        transaction: list[dict], whole_task_ms: float) -> dict:
     """Validate a saved fictional transaction and derive the existing arm record.
@@ -283,13 +297,7 @@ def replay_fixture_arm(inputs: dict, ordinal: int, metadata: dict,
                CONTEXT - MAX_OUTPUT, allow_empty=False)
     response = read(3, "/completion", {**plan["completion_settings"], "prompt": ids})
     effective = response.get("generation_settings")
-    expected = {key: plan["completion_settings"][key] for key in ECHO_KEYS}
-    expected.update({"speculative.types": plan["decoder_mode"], "backend_sampling": False})
-    if not isinstance(effective, dict) or any(
-        key not in effective or not _same_setting(effective[key], value)
-        for key, value in expected.items()
-    ):
-        raise ValueError("effective echoed generation settings differ from held condition")
+    validate_generation_settings(effective, plan)
     _number(whole_task_ms, "fixture whole task duration")
     record = {
         "pair_id": plan["pair_id"], "arm": plan["arm"], "status": "completed",

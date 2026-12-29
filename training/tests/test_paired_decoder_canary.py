@@ -546,7 +546,7 @@ class PairedDecoderProcessSupervisorTests(unittest.TestCase):
 
 
 class PairedDecoderAdapterTests(unittest.TestCase):
-    """Exact pinned API shapes with fictional saved responses; no network or model."""
+    """Pinned settings and saved/inert responses; no network or model execution."""
     def setUp(self):
         from training.decision_models import paired_decoder_llama_adapter as adapter
         self.adapter = adapter
@@ -574,7 +574,7 @@ class PairedDecoderAdapterTests(unittest.TestCase):
                      "dry_multiplier", "n_predict", "ignore_eos", "stop", "stream",
                      "logit_bias", "grammar", "lora")}
         settings["backend_sampling"] = False
-        settings["speculative.types"] = plan["decoder_mode"]
+        settings["speculative.types"] = "none," + plan["decoder_mode"]
         timings = {"cache_n": 0, "prompt_ms": 1, "predicted_ms": 2}
         if plan["arm"] == "accelerated":
             timings.update(draft_n=4, draft_n_accepted=2)
@@ -646,7 +646,8 @@ class PairedDecoderAdapterTests(unittest.TestCase):
         self.assertEqual(self.adapter.tokenizer_witness({}), None)
 
     def test_saved_transaction_reuses_raw_tokens_and_binds_existing_record(self):
-        for i in (0, 1):
+        dspark = next(i for i in range(64) if self.adapter.arm_plan(self.inputs, i)["decoder_mode"] == "draft-dspark")
+        for i in (0, 1, dspark):
             tx = self.transaction(i)
             result = self.adapter.replay_fixture_arm(
                 self.inputs, i, self.metadata(), tx, 5.0)
@@ -658,6 +659,66 @@ class PairedDecoderAdapterTests(unittest.TestCase):
                              hashlib.sha256(tx[-1]["response"]).hexdigest())
             self.assertEqual(result["witness"]["tokenizer_sha256"],
                              self.metadata()["tokenizer_sha256"])
+
+    def test_saved_native_baseline_settings_match_without_admitting_an_outcome(self):
+        import base64
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[2]
+        path = root / ("conductor/tracks/qualification-system_20261229/evidence/"
+                       "native-greedy-20261229/run-52481704035/arms/000/step-003.json")
+        step_raw = path.read_bytes()
+        self.assertEqual(hashlib.sha256(step_raw).hexdigest(),
+                         "9bff691508dc48420980e7213938d32c201acd9b5df81aadb5c831ef6cca12ba")
+        step = json.loads(step_raw)
+        raw = base64.b64decode(step["raw_response_base64"], validate=True)
+        digest = "9723fed3b6a577bff0647b7e2bde2e2ce5b0fa77e7218e718f353bba1ddb528e"
+        self.assertEqual(step["path"], "/completion")
+        self.assertEqual(step["response_sha256"], digest)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
+        self.assertEqual(len(raw), step["response_bytes"])
+        response = json.loads(raw)
+        settings = response["generation_settings"]
+        before = copy.deepcopy(settings)
+        self.assertEqual(settings["speculative.types"], "none,none")
+        self.assertEqual(response["tokens_predicted"], 24)
+        # Check only the saved settings: no invented timing or completed-arm receipt.
+        self.assertIsNone(self.adapter.validate_generation_settings(
+            settings, self.adapter.arm_plan(self.inputs, 0)))
+        self.assertEqual(settings, before)
+
+    def test_exact_source_settings_echo_for_each_configured_mode(self):
+        expected = {"none": "none,none", "draft-dflash2": "none,draft-dflash2",
+                    "draft-dspark": "none,draft-dspark"}
+        for mode, echo in expected.items():
+            ordinal = next(i for i in range(64)
+                           if self.adapter.arm_plan(self.inputs, i)["decoder_mode"] == mode)
+            plan = self.adapter.arm_plan(self.inputs, ordinal)
+            settings = json.loads(self.transaction(ordinal)[-1]["response"])["generation_settings"]
+            with self.subTest(mode=mode):
+                self.assertEqual(settings["speculative.types"], echo)
+                self.assertIsNone(self.adapter.validate_generation_settings(settings, plan))
+                self.assertFalse(plan["execution_enabled"])
+                self.assertEqual(plan["admission"], "none")
+
+    def test_settings_echo_rejects_missing_wrong_reordered_or_extra_modes(self):
+        for mode in ("none", "draft-dflash2", "draft-dspark"):
+            ordinal = next(i for i in range(64)
+                           if self.adapter.arm_plan(self.inputs, i)["decoder_mode"] == mode)
+            plan = self.adapter.arm_plan(self.inputs, ordinal)
+            settings = json.loads(self.transaction(ordinal)[-1]["response"])["generation_settings"]
+            wrong_mode = "draft-dspark" if mode == "draft-dflash2" else "draft-dflash2"
+            invalid = [None, mode, "none," + wrong_mode, "none," + mode + ",none",
+                       "none, " + mode, ["none", mode]]
+            if mode != "none":
+                invalid.append(mode + ",none")
+            for echo in invalid:
+                changed = copy.deepcopy(settings)
+                if echo is None:
+                    changed.pop("speculative.types")
+                else:
+                    changed["speculative.types"] = echo
+                with self.subTest(mode=mode, echo=echo), self.assertRaisesRegex(ValueError, "echoed generation settings"):
+                    self.adapter.validate_generation_settings(changed, plan)
 
     def test_replay_rejects_changed_settings_requests_template_or_tokens(self):
         for changed in ("context", "template", "mode", "temperature", "samplers",
