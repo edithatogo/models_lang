@@ -135,6 +135,7 @@ _CAPTURE_TYPES = {
 class _Reader:
     def __init__(self, stream):
         self.stream, self.count, self.digest = stream, 0, hashlib.sha256()
+        self.skipped_merge_array = None
 
     def read(self, size):
         _require(type(size) is int and 0 <= size <= MAX_METADATA_BYTES - self.count,
@@ -159,8 +160,9 @@ class _Reader:
                 raise PromptError('gguf_invalid_utf8') from None
         return None
 
-    def value(self, kind, *, retain=False, expected=None):
+    def value(self, kind, *, retain=False, expected=None, skip_merge_strings=False):
         _require(kind in _SCALAR_FORMATS or kind in (8, 9), 'gguf_unknown_value_type')
+        _require(not skip_merge_strings or (kind == 9 and not retain), 'gguf_merge_array_type')
         if expected is not None:
             _require(kind == (expected[0] if type(expected) is tuple else expected), 'gguf_metadata_type')
         if kind == 8:
@@ -168,7 +170,17 @@ class _Reader:
         if kind == 9:
             element, count = self.number('I'), self.number('Q')
             _require(element in _SCALAR_FORMATS or element == 8, 'gguf_unsupported_array')
-            _require(count <= MAX_ARRAY_ITEMS, 'gguf_array_limit')
+            if skip_merge_strings:
+                # BPE merge rows need not be bounded by vocabulary size. They
+                # are not retained or used by this renderer. Each string needs
+                # at least its eight-byte length, and all bytes still pass the
+                # unchanged metadata/string ceilings below.
+                _require(element == 8, 'gguf_merge_array_type')
+                self.skipped_merge_array = {'declared_items': count, 'consumed_items': 0}
+                _require(count <= (MAX_METADATA_BYTES - self.count) // 8,
+                         'gguf_merge_array_byte_limit')
+            else:
+                _require(count <= MAX_ARRAY_ITEMS, 'gguf_array_limit')
             if expected is not None:
                 _require(type(expected) is tuple and element == expected[1], 'gguf_metadata_array_type')
             if element == 8:
@@ -177,6 +189,8 @@ class _Reader:
                     item = self.string(retain=retain)
                     if retain:
                         values.append(item)
+                    if skip_merge_strings:
+                        self.skipped_merge_array['consumed_items'] += 1
                 return values if retain else None
             code = _SCALAR_FORMATS[element]
             raw = self.read(count * struct.calcsize(code))
@@ -264,7 +278,8 @@ def read_metadata(path, *, diagnostic=None):
                 seen.add(key)
                 kind = reader.number('I')
                 retain = key in _CAPTURE_TYPES
-                value = reader.value(kind, retain=retain, expected=_CAPTURE_TYPES.get(key))
+                value = reader.value(kind, retain=retain, expected=_CAPTURE_TYPES.get(key),
+                                     skip_merge_strings=key == 'tokenizer.ggml.merges')
                 if retain:
                     captured[key] = value
             metadata_sha256, metadata_bytes = reader.digest.hexdigest(), reader.count
@@ -292,6 +307,7 @@ def read_metadata(path, *, diagnostic=None):
                 uncaptured_required_keys=sorted(set(_CAPTURE_TYPES) - set(captured)),
                 captured_fields=fields, metadata_prefix_bytes=reader.count if reader else 0,
                 metadata_prefix_sha256=reader.digest.hexdigest() if reader else None,
+                skipped_merge_array=reader.skipped_merge_array if reader else None,
             )
     _require(set(_CAPTURE_TYPES) <= set(captured), 'gguf_required_metadata_missing')
     _require(captured['general.architecture'] == 'lfm3'

@@ -121,6 +121,48 @@ class LiquidPromptTests(unittest.TestCase):
         self.assertNotIn('value', diagnostic['captured_fields'][prompt.TEMPLATE_KEY])
         self.assertNotIn('not retained', str(diagnostic))
 
+    def test_merge_array_streams_beyond_vocabulary_cap_inside_original_byte_limit(self):
+        count = prompt.MAX_ARRAY_ITEMS + 1
+        # Invented empty merge strings exercise framing only; no tokenizer or
+        # trained weights are loaded by this bounded metadata reader test.
+        prefix = b'GGUF' + struct.pack('<IQQ', 3, 1, len(fields()) + 1)
+        merge = string('tokenizer.ggml.merges') + struct.pack('<IIQ', 9, 8, count) + string('') * count
+        tail = metadata(fields())[24:]
+        raw = prefix + merge + tail
+        self.path.write_bytes(raw + b'NOT MODEL WEIGHTS')
+        diagnostic = {}
+        result = prompt.read_metadata(self.path, diagnostic=diagnostic)
+        self.assertEqual(result.template_sha256, self.meta.template_sha256)
+        self.assertEqual(result.tokenizer_vocab_size, 23)
+        self.assertEqual(result.metadata_bytes, len(raw))
+        self.assertEqual(result.metadata_sha256, hashlib.sha256(raw).hexdigest())
+        self.assertEqual(diagnostic['skipped_merge_array'], {'declared_items': count, 'consumed_items': count})
+        self.assertNotIn('tokenizer.ggml.merges', diagnostic['captured_fields'])
+        with patch.object(prompt, 'MAX_METADATA_BYTES', len(raw) - 1), self.assertRaisesRegex(
+                prompt.PromptError, 'gguf_metadata_byte_limit'):
+            prompt.read_metadata(self.path)
+
+        self.path.write_bytes(prefix + string('ignored.array') + struct.pack('<IIQ', 9, 8, count))
+        with self.assertRaisesRegex(prompt.PromptError, 'gguf_array_limit'):
+            prompt.read_metadata(self.path)
+
+    def test_merge_array_rejects_impossible_count_wrong_type_and_truncated_items(self):
+        prefix = b'GGUF' + struct.pack('<IQQ', 3, 1, 1) + string('tokenizer.ggml.merges')
+        for suffix, reason in (
+            (struct.pack('<IIQ', 9, 8, prompt.MAX_METADATA_BYTES // 8 + 1), 'gguf_merge_array_byte_limit'),
+            (struct.pack('<IIQ', 9, 5, 1), 'gguf_merge_array_type'),
+            (struct.pack('<II', 4, 1), 'gguf_merge_array_type'),
+            (struct.pack('<IIQQ', 9, 8, 1, prompt.MAX_STRING_BYTES + 1), 'gguf_string_limit'),
+            (struct.pack('<IIQ', 9, 8, 1), 'gguf_metadata_truncated'),
+        ):
+            self.path.write_bytes(prefix + suffix)
+            diagnostic = {}
+            with self.subTest(reason=reason), self.assertRaisesRegex(prompt.PromptError, reason):
+                prompt.read_metadata(self.path, diagnostic=diagnostic)
+            if reason == 'gguf_merge_array_byte_limit':
+                self.assertEqual(diagnostic['skipped_merge_array'], {
+                    'declared_items': prompt.MAX_METADATA_BYTES // 8 + 1, 'consumed_items': 0})
+
     def test_default_chat_template_does_not_substitute_for_named_template(self):
         entries = [(k, t, v) for k, t, v in fields() if k != prompt.TEMPLATE_KEY]
         entries.append(('tokenizer.chat_template', 8, prompt.EXPECTED_SYSTEMONE_TEMPLATE))

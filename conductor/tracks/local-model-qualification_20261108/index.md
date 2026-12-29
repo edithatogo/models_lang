@@ -498,3 +498,24 @@ tests require rejection before any version command, server process or request.
 After independent review and receiving, a distinct manual run can expose the
 actual metadata discrepancy under the same condition. There is no automatic
 retry, replacement of this failed evidence or consumer promotion.
+
+### 29 December — identified merge-table reader limit
+
+Diagnostics [#57](https://github.com/edithatogo/models_lang/pull/57) were received
+at `f45c108f4d11b75daabd244ed5cca2e10c70c6f9`, matching independently reviewed
+tree `922eefc87eea9290d46bc641e5f41375955de956`, with 82 hosted tests passing.
+The subsequent [manual run 52429364527](https://github.com/edithatogo/models_lang/actions/runs/52429364527)
+identified `gguf_array_limit` while reading `tokenizer.ggml.merges`. Captured
+profile values match expectations and vocabulary arrays have 128,000 entries;
+the named template was not yet reached. No model server or native request
+started. All eight request rows/100 planned answers remain, with cleanup
+confirmed and qualification unqualified. [All nine original artifact files](evidence/liquid-cpu-52429364527/README.md)
+are preserved with verified manifest and ZIP identities.
+
+The ordinary reader correction consumes only the non-retained, named merge
+string array within the original 32 MiB metadata limit, using a count bound
+derived from remaining bytes and checking each string's length/truncation.
+Vocabulary/other array limits, exact metadata/template validation, model and
+runtime pins, frozen workload, controller and native budgets are unchanged.
+The next distinct manual run follows independent review and source receiving;
+it retains its own result and does not replace either failed preparation run.

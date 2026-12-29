@@ -53,6 +53,14 @@ order, rubric newlines and actual control-token escaping. Unsupported metadata
 or ambiguous vocabulary overrides produce a hold. Adapted source retains the
 upstream MIT notice.
 
+The metadata reader retains a 262,144-item limit for vocabulary and other
+arrays. Only the named, non-retained BPE merge string array is consumed using
+a bound derived from the remaining 32 MiB metadata allowance: at least eight
+bytes per string length. Individual strings remain limited to 256 KiB. All
+merge bytes contribute to the metadata digest, and declared/consumed counts are
+recorded without retaining merge text. This parser rule changes no model-input,
+runtime or experiment budget.
+
 Before a decision request, the loaded runtime handles 20 tokenizer-only label
 probes and the 50 complete prompts in the four unique requests. Choice labels,
 score digits and yes/no token availability are checked. Full prompts use
@@ -159,6 +167,15 @@ metadata rejection is unknown. [Original artifact bytes and the bounded
 interpretation](../conductor/tracks/local-model-qualification_20261108/evidence/liquid-cpu-52428451765/README.md)
 are preserved separately from the diagnostic correction. Actual loaded-model
 fit, token counts and native responses remain unobserved.
+
+The [second run, 52429364527](https://github.com/edithatogo/models_lang/actions/runs/52429364527),
+on received diagnostics source `f45c108f4d11b75daabd244ed5cca2e10c70c6f9`,
+identified `gguf_array_limit` at `tokenizer.ggml.merges`. It again stopped before
+server startup, with zero attempts and confirmed cleanup. The named template
+had not yet been reached. Its [nine original evidence files](../conductor/tracks/local-model-qualification_20261108/evidence/liquid-cpu-52429364527/README.md)
+are preserved unchanged. The targeted merge-table reader correction retains
+the original byte, string and experiment limits and requires a later run to
+establish whether subsequent admission checks pass.
 
 ## Rights disposition and remaining acceptance
 
