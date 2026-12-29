@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.7.0 — saved development-wave interoperability
+
+- Extend the existing consumer-evaluation intake with a separate exact-source
+  profile for the D03 prompt/ranking wave. Preserve the complete consumer
+  wrapper, original request order, failed and missing slots, resource objects,
+  the distinct 14-case and 16-family populations, and the original 0–2 Brier
+  definition. Existing profiles and their serialization remain compatible.
+- Add original-archive receiving and a hosted saved-wave replay. Keep the
+  collection compiler and received consumer evaluator separately pinned.
+  An unreceived evaluator holds analysis; a failed execution remains failed.
+- Preserve bounded RSS failure stage, PID role and observed state diagnostics
+  while keeping admission, resource limits, exit proof and cleanup unchanged.
+  Original failed native attempts remain failed.
+- Reconcile all thirteen existing QS/C work packages and seven consumer pins;
+  document the remaining local-native collector and immutable archive scope.
+- Keep package dependencies empty. This source increment creates no task
+  qualification, deployment approval or package-index publication authority.
+
 ## 0.6.0 — qualification preparation and evidence receiving
 
 This is a source release candidate. Package publication, native execution,

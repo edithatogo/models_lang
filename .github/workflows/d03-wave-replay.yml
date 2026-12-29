@@ -1,0 +1,200 @@
+name: D03 saved wave replay
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/d03-wave-replay.yml'
+      - 'training/decision_models/d03_wave_replay.py'
+      - 'training/tests/test_d03_wave_replay.py'
+      - 'docs/d03-wave-replay.md'
+      - 'src/models_lang_decisions/consumer_evaluation.py'
+      - 'contracts/consumer-evaluation-intake.schema.json'
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Exact reviewed saved-wave profile
+        required: true
+        type: string
+        default: d03-wave-52524294766-v1
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONPATH: src
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.16'
+      - name: Check authored receipt fixtures without model or task evaluation
+        run: python -B -m unittest training.tests.test_d03_wave_replay -v
+
+  replay:
+    needs: offline
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'edithatogo/models_lang' && github.repository_id == '1255096671' &&
+      github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      WAVE_PROFILE: ${{ inputs.profile }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: producer
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/repository-standards
+          ref: 6df7e32428b66b90773524cce719e18b259fc566
+          path: consumer
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.16'
+      - name: Download only the profile's original public archives
+        working-directory: producer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -B - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          from training.decision_models import d03_wave_replay as replay
+
+          name = os.environ['WAVE_PROFILE']
+          replay.need(name in replay.PROFILES, 'unreviewed_profile')
+          profile = replay.PROFILES[name]
+          destination = Path(os.environ['RUNNER_TEMP']) / 'd03-wave-downloads'
+          destination.mkdir(exist_ok=False)
+          attempts = {}
+          for key, binding in profile['archives'].items():
+              partial = destination / (key + '.partial')
+              exit_code, reason = None, None
+              try:
+                  with partial.open('xb') as stream:
+                      result = subprocess.run(['gh', 'api', 'repos/edithatogo/models_lang/actions/artifacts/'
+                                               + str(binding['artifact_id']) + '/zip'], stdout=stream,
+                                              stderr=subprocess.DEVNULL, timeout=120, check=False)
+                  exit_code = result.returncode
+              except (OSError, subprocess.TimeoutExpired) as error:
+                  reason = type(error).__name__
+              attempts[key] = {'artifact_id': binding['artifact_id'], 'exit_code': exit_code, 'reason': reason}
+              if exit_code == 0:
+                  partial.rename(destination / (key + '.zip'))
+          (destination / 'download-receipt.json').write_bytes(replay.encode(attempts))
+          PY
+      - name: Verify original evidence and retain the complete planned denominator
+        working-directory: producer
+        run: |
+          python -B -m training.decision_models.d03_wave_replay prepare \
+            --profile "$WAVE_PROFILE" --archives "$RUNNER_TEMP/d03-wave-downloads" \
+            --output "$RUNNER_TEMP/d03-wave-replay"
+      - name: Read the independently received evaluator pin
+        id: evaluator
+        working-directory: producer
+        run: |
+          python -B - <<'PY'
+          import os
+          from training.decision_models import d03_wave_replay as replay
+          pin = replay.evaluator_pin()
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
+              stream.write('ready=' + str(pin['ready']).lower() + '\n')
+              if pin['ready']:
+                  stream.write('revision=' + pin['revision'] + '\n')
+          PY
+      - name: Check out the separately pinned consumer evaluator
+        if: steps.evaluator.outputs.ready == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/repository-standards
+          ref: ${{ steps.evaluator.outputs.revision }}
+          path: analysis
+          persist-credentials: false
+      - name: Evaluate saved observations with the original consumer interface
+        if: steps.evaluator.outputs.ready == 'true'
+        working-directory: producer
+        run: |
+          set -euo pipefail
+          python -B -m training.decision_models.d03_wave_replay verify-evaluator --consumer ../analysis
+          python -B ../analysis/scripts/issue_prompt_panel_evaluation.py \
+            --wave "$RUNNER_TEMP/d03-wave-replay/saved-wave.json" \
+            > "$RUNNER_TEMP/d03-wave-replay/consumer-wrapper.json"
+          python -B - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from training.decision_models import d03_wave_replay as replay
+          output = Path(os.environ['RUNNER_TEMP']) / 'd03-wave-replay'
+          wrapper = json.loads((output / 'consumer-wrapper.json').read_bytes())
+          with (output / 'raw-evaluation.json').open('xb') as stream:
+              stream.write(replay.encode(wrapper['evaluation']))
+          with (output / 'evaluator-identity.json').open('xb') as stream:
+              stream.write(replay.encode(replay.evaluator_pin()))
+          PY
+      - name: Receive the untouched consumer wrapper through the existing intake
+        if: steps.evaluator.outputs.ready == 'true'
+        working-directory: producer
+        run: |
+          python -B -m training.decision_models.d03_wave_replay receive-evaluation \
+            --output "$RUNNER_TEMP/d03-wave-replay"
+      - name: Preserve an explicit hold while evaluator receiving is pending
+        if: steps.evaluator.outputs.ready == 'false'
+        working-directory: producer
+        run: |
+          python -B - <<'PY'
+          import os
+          from pathlib import Path
+          from training.decision_models import d03_wave_replay as replay
+          output = Path(os.environ['RUNNER_TEMP']) / 'd03-wave-replay'
+          with (output / 'analysis-held.json').open('xb') as stream:
+              stream.write(replay.encode(replay.evaluator_pin()))
+          PY
+      - name: Bind every retained original and derived output
+        if: always()
+        working-directory: producer
+        run: |
+          python -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          output = Path(os.environ['RUNNER_TEMP']) / 'd03-wave-replay'
+          output.mkdir(exist_ok=True)
+          files = {p.relative_to(output).as_posix(): {'bytes': p.stat().st_size,
+                   'sha256': hashlib.sha256(p.read_bytes()).hexdigest()}
+                   for p in sorted(output.rglob('*')) if p.is_file()}
+          manifest = {'schema_version': 1, 'profile': os.environ['WAVE_PROFILE'], 'files': files,
+                      'analysis_run_id': os.environ['GITHUB_RUN_ID'],
+                      'analysis_source_revision': os.environ['GITHUB_SHA'],
+                      'analysis_run_attempt': int(os.environ['GITHUB_RUN_ATTEMPT']),
+                      'analysis_workflow_ref': os.environ['GITHUB_WORKFLOW_REF'],
+                      'new_model_calls': 0, 'qualification_status': 'unqualified'}
+          with (output / 'analysis-manifest.json').open('x', encoding='utf-8') as stream:
+              json.dump(manifest, stream, sort_keys=True, allow_nan=False)
+              stream.write('\n')
+          PY
+      - name: Retain original archives, imports, consumer wrapper and report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: d03-wave-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/d03-wave-replay/
+            ${{ runner.temp }}/d03-wave-downloads/

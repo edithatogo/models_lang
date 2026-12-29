@@ -41,21 +41,33 @@ evidence failure and #63 compacted digest receipt remain distinct historical
 records. Repeated answers from four authored cases are not 100 independent
 labelled observations.
 
+## Current receiving and ownership
+
+The [current receiving record](qualification-receiving-20261229.md) and
+[machine-readable programme status](programme-status-20261229.json) reconcile
+all existing QS-01–QS-06 and C1–C7 identifiers. They retain each acceptance
+criterion, owner, dependencies, source/functional/task/deployment boundary,
+evidence, next action and unresolved blocker. The older dated sections below
+remain historical observations. Package/source completion does not admit task
+qualification or downstream deployment.
+
 ## Work packages and acceptance
 
-Status values are `planned`, `implemented-pending-receiving`, `received`,
-`blocked` and `deferred-measured-gap`. A code check verifies engineering behavior;
-only the evidence criteria below can establish task or device qualification.
+Current status distinguishes `source-complete`, `functionally qualified`,
+`task-qualified`, `blocked`, `deferred` and `not applicable`. Historical source
+records also retain `planned`, `implemented-pending-receiving` and `received`.
+A code check verifies engineering behavior; only the evidence criteria below
+can establish task or device qualification.
 Work-package IDs are local to this track and do not renumber C1–C7 or consumer tracks.
 
 | ID / priority | C1–C7 | Work and acceptance | Current state / remaining dependency |
 | --- | --- | --- | --- |
-| QS-01 / P0 | C1, C4, C7 | Consolidate current documentation and historical ledger; provide one deterministic command covering all active offline tests, catalogue/contract checks and conflict markers; run it in ordinary PR CI. Preserve existing specialised CI and CodeQL. Keep historical evidence outside automatic dependency updates. | Received in #64 for the common harness and provenance guards; hosted checks passed and quality issues were reconciled |
-| QS-02 / P1 | C1, C4, C5, C7 | Add a versioned qualification registry with exact identities, evidence links, statuses, units, denominators and invalidation; validate offline. Add deterministic constraint selection that returns qualifying exact profiles or an explicit no-match. Preserve v1 historical result compatibility. | Initial registry, selector and generated report received in #64; no task-qualified entry inferred |
-| QS-03 / P0 | C3, C5, C7 | Complete useful consumer decision/reranker comparisons with independent labels and grouped holdout; compare deterministic, classical, native-decision, structured-generative and conditional-rerank routes on matched inputs and budgets. | Review-only intake received in #67; compatible collector profile implemented. Qwen acquisition repair, paired native observations and independent labels remain open |
-| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Six hosted inventories and 3/3 text load profiles observed. Greedy has one full run and preserved fourth-run failure; DFlash2 repeats across two CPU/backends, while full-condition repetition remains open. The sampled run failed at 70 completed / 1 failed / 121 unattempted / 64 unsupported slots; its receiving bundle is prepared. Vision load source is received in #86, with a separate three-profile activation candidate bound to that exact source. Image inference/replay and task qualification remain held; personal testing is user-owned |
-| QS-05 / P2 | C3, C4, C5, C6 | Make training/retrieval preparation reproducible; pin source/data revisions, seeds and splits; validate all dataset rows; improve retrieval persistence where evidenced. Compare prompt/retrieval/calibration before adaptation and compare exports on a held-out set. | Bounded revision/seed, Intel evaluation/padding, grouped ColBERT validation and sidecar corrections received in #64; scientific and runtime validation remain |
-| QS-06 / P1–P2 | C1, C7 | Version releases and compatibility; preserve large permitted evidence at immutable archive revisions; generate reports from the registry; verify effective repository protection and settle root code licensing. | Package source and generated report received in #64; publication, archive and owner/admin decisions remain open |
+| QS-01 / P0 | C1, C4, C7 | Consolidate current documentation and historical ledger; provide one deterministic command covering all active offline tests, catalogue/contract checks and conflict markers; run it in ordinary PR CI. Preserve existing specialised CI and CodeQL. Keep historical evidence outside automatic dependency updates. | Source-complete through #89: common gate, provenance guards, eight typed modules and installed-package checks. Received f075 has 797 passing tests / 1,278 subtests. RS #788 is received at b521d4c; the candidate adopts that exact privacy action and awaits fresh consumer/receiving checks. See the current receiving record. |
+| QS-02 / P1 | C1, C4, C5, C7 | Add a versioned qualification registry with exact identities, evidence links, statuses, units, denominators and invalidation; validate offline. Add deterministic constraint selection that returns qualifying exact profiles or an explicit no-match. Preserve v1 historical result compatibility. | Source-complete registry/selector/dashboard; 15 functional records (six passed, six failed, three blocked), zero task-qualified. Comparable independent task evidence is required before Pareto or operational selection profiles. |
+| QS-03 / P0 | C3, C5, C7 | Complete useful consumer decision/reranker comparisons with independent labels and grouped holdout; compare deterministic, classical, native-decision, structured-generative and conditional-rerank routes on matched inputs and budgets. | Qwen acquisition is resolved and the three-candidate functional canary is received. Original D03 has all ten decisions / 111 answers and its unchanged consumer report. Both later prompt waves failed overall. Saved-wave evaluator/intake receiving is in progress; independent labels, frozen calibration/holdout and matched comparative evidence remain blocked. |
+| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Six hosted inventories, three successful text-load profiles and one complete greedy run are received. Failed greedy repeat and sampled observations remain. #87 received sampled failure and vision load activation; first vision-load execution is pending. Local native collector and physical-device receipts remain absent; no task or image-inference qualification. |
+| QS-05 / P2 | C3, C4, C5, C6 | Make training/retrieval preparation reproducible; pin source/data revisions, seeds and splits; validate all dataset rows; improve retrieval persistence where evidenced. Compare prompt/retrieval/calibration before adaptation and compare exports on a held-out set. | Source preparation and sidecar durability received through #89, including restart/recovery/concurrency/deletion fixtures. Native PyLate and real-checkpoint OpenVINO/export/retrieval/adaptation comparisons remain scientifically unqualified. |
+| QS-06 / P1–P2 | C1, C7 | Version releases and compatibility; preserve large permitted evidence at immutable archive revisions; generate reports from the registry; verify effective repository protection and settle root code licensing. | Package 0.6.0, compatibility checks, evidence contracts and generated reports received; additive 0.7.0 saved-wave source is in preparation. Existing HF archive verified, but new packet rights/scope/publisher, package publication, root licence and administrative protection remain open. |
 
 ### QS-01 — foundation and immutable provenance
 

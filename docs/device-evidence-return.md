@@ -137,3 +137,90 @@ Creation uses a new directory and writes `return-manifest.json` last. A failure
 or interruption can leave a partial directory; keep it for diagnosis and use a
 fresh output path. Missing or invalid final manifests cannot validate. This
 packaging implementation makes no filesystem power-loss durability claim.
+
+## Local native preparation: the remaining QS-04 / C2 / C4 boundary
+
+Inventory collection and return validation are ready to run using the commands
+above. **Generating native paired receipts on a personal device still requires
+collector implementation and review.** This is the existing
+[QS-04 device/runtime work](../conductor/tracks/qualification-system_20261229/qs04-devices-runtimes.md),
+under [C2 hardware discovery and C4 reproducible runs](../conductor/tracks/local-model-qualification_20261108/index.md).
+The following prerequisites do not create a separate programme or close that
+implementation gap.
+
+### Existing code to reuse
+
+The [paired receipt validator](../training/decision_models/paired_decoder_receipt.py)
+and [portable schema](../contracts/paired-decoder-qualification.schema.json)
+already support distinct OS identities and complete planned outcome counts.
+The [frozen canary builder](../training/decision_models/freeze_paired_decoder_canary.py)
+defines the existing 32 greedy text pairs / 64 arm slots. The
+[llama.cpp adapter](../training/decision_models/paired_decoder_llama_adapter.py)
+checks exact asset bytes, template projection, returned tokens and configuration;
+the [session helper](../training/decision_models/paired_decoder_llama_session.py)
+prepares inert launch descriptors and retains ordered transactions. The
+[ledger](../training/decision_models/paired_decoder_ledger.py) preserves failed
+and unattempted slots. Their fixture paths do not issue observed receipts.
+
+The observed-receipt implementation in
+[paired_decoder_native_condition.py](../training/decision_models/paired_decoder_native_condition.py)
+binds a hosted device class, source-bound GitHub context, Linux process/library
+identity, actual affinity, resource samples and terminal cleanup. The separate
+[load condition](../training/decision_models/paired_decoder_load_condition.json)
+pins llama.cpp `08c00f2becc85024ef5cb4d705e402bf9a65b0a0`, release `b13358`,
+archive `llama-b13358-bin-ubuntu-x64.tar.gz`, and server SHA-256
+`742960b859e995b141a47d3f6e41112aaad3077f3ed9f7708a99741e16e56f0f`.
+That executable identity does not cover a Windows, macOS or ARM build.
+The current controller's hosted checks must remain intact; a local condition
+needs its own source-bound entrypoint and actual device evidence.
+
+An upstream performance report cannot fill missing receipt fields. For example,
+the [llama-bench documentation at that exact runtime revision](https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/llama-bench/README.md)
+describes throughput timings that omit tokenization and sampling. Its output
+does not supply this repository's complete paired schedule, original task/token
+observations, rights review, owned-process cleanup and resource evidence.
+Converting those timings into completed portable arm receipts would invent
+evidence. An external collector is usable only when it retains the actual
+required observations and original files described above.
+
+### Inputs and implementation needed for one local condition
+
+| Prerequisite | Exact input or reused source | Acceptance before local native execution |
+| --- | --- | --- |
+| Actual device and intended task | Original validated inventory JSON and its file-byte SHA-256; a neutral alias; intended benign task, model/checkpoint, runtime/backend and load-only or decoding scope stated separately | The condition names one actual OS/ISA/backend and binds the inventory. Unknown effective memory or runtime capability remains unknown. A hosted receipt cannot stand in for that device. |
+| Runtime and asset identity | The existing load-condition manifest, adapter `ASSETS`, and original per-asset licence/rights evidence; exact local executable, libraries, model representation, tokenizer and template | Verify current file bytes, build/source provenance and the existing intended-use basis. A different build, model, representation or use receives its own review. No new root-code or model licence is selected by this guide. |
+| Local execution and resource proof | Existing load/session/ledger logic and native controller's resource, terminal-handshake and cleanup invariants | Implement a local source-bound condition that can prove ownership of launched processes, observed effective capacity, runtime identity, deadlines and cleanup on the selected OS. No GitHub-variable emulation or bypass of the hosted condition. |
+| Frozen experiment | Existing canary protocol, fixtures, references, arm order and receipt contract; separate sampled/vision conditions if actually required | Freeze the exact target configuration, bounds, tokenizer/stopping convention, clocks, reset protocol and full denominator before collection. Preserve failed, unsupported and unattempted arms; do not replace the existing canary with a throughput-only test. |
+| Complete original return | This return tool, portable receipt validator, original evidence manifest and all referenced files | Emit original inventory, rights review, per-arm transaction/resource/cleanup evidence and full logs, then bind their exact bytes. `create` and `validate` must pass without rewriting receipts or inventing missing measurements. |
+| Receiving | Existing independent agent-panel review and protected receiving route | Verify source and native collector behavior with inert-process fault tests and applicable hosted checks; receive the local condition before owner execution. Review actual returned evidence separately. Source completion does not establish functional or task qualification. |
+
+The current hosted text condition's reference limits include four CPUs,
+12 GiB minimum effective available memory before starting, 4 GiB free working
+disk, 8 GiB maximum observed process-tree RSS, 2 GiB minimum observed available
+memory, and a 3,300-second overall deadline. Its readiness/task/cleanup limits
+are 45/90/10 seconds, with two seconds of rest and 0.25-second polling.
+These are the existing condition's limits, not a claim that an inventoried
+device fits or a newly authorised local budget. A local implementation must
+preserve the applicable gates or receive a separately justified condition;
+missing observations cannot be replaced by total installed RAM or estimates.
+
+### OS-specific collector gaps
+
+| Device route | Remaining source and evidence gap |
+| --- | --- |
+| Linux x64 CPU, including a Linux NAS | Reuse the existing readers where the actual host exposes complete accounting, but implement the local condition/source identity and retain actual process-group, executable/library, affinity and terminal-resource proof. A container's hidden ancestor limits or an unobservable process tree cannot be treated as unlimited capacity. |
+| Linux ARM64 | The same local condition and resource requirements apply; additionally verify an ARM64 runtime build and its libraries. The pinned Ubuntu x64 executable is not interchangeable. |
+| Windows x64 or ARM64 | A matching native runtime/build and local collector are absent. Implement and test Windows process ownership, descendant cleanup, effective job/process memory limits, executable/library identity and timing/resource observations. The inventory's OS-visible RAM does not establish those limits. |
+| macOS Intel or Apple Silicon | A matching build and local collector are absent. Bind actual process/library identity, cleanup, effective memory and clocks. CPU and Metal are separate backend conditions; total unified memory alone does not establish usable inference capacity or GPU peak usage. |
+| Android or iOS | No native collection application/adapter or device resource method is supplied. A supported mobile runtime, exact model representation, app/build identity, lifecycle/termination handling and original task/resource export require a separately reviewed condition. Do not relabel a phone as a qualified Linux or macOS host. |
+
+The owner can return the inventory now, together with the intended task and
+runtime/backend, whether execution would be native or inside a VM/container,
+and any preferred time/memory constraints. These are inputs for selecting the
+smallest relevant condition, not instructions to run an unreviewed controller.
+No remote connection or access to personal devices is required for this
+handoff. The implementation agent's next action is to add the selected local
+condition and OS evidence adapter using the reuse points above, with fault and
+return-bundle tests. Until that source is implemented, independently reviewed
+and received, the turnkey local commands here collect and return inventory;
+already permitted external portable evidence can use the existing return path.

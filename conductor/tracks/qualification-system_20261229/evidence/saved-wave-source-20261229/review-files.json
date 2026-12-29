@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "scope": "saved-wave source and identity review; no local native scoring",
+  "independent_human_labels": false,
+  "task_qualification": false,
+  "files": [
+    {
+      "path": "consumer-wave-intake-compatibility-review.md",
+      "bytes": 3613,
+      "sha256": "39871daf3c447f464704fcfd4c36ef04b150cb71cae44fcfbe931087da02425e"
+    },
+    {
+      "path": "d03-wave-52534037656-independent-reliability.md",
+      "bytes": 8482,
+      "sha256": "8662393d62d25e8bfa7391c72cfe6f47f2b35195218cf236c5f38d2e3e4f76af"
+    },
+    {
+      "path": "d03-wave-52534037656-verification.md",
+      "bytes": 8103,
+      "sha256": "68d014b725fe53913aff03168861ded5f758f309ffaf2eebc6ffd29da92413af"
+    },
+    {
+      "path": "d03-wave-bridge-implementation.md",
+      "bytes": 7179,
+      "sha256": "b33a0180928003ad103ba4e88546e26d1b6e7ef94b937ed91b58346ce1c2149c"
+    },
+    {
+      "path": "d03-wave-bridge-independent-review.md",
+      "bytes": 3209,
+      "sha256": "8757bde1b576dae9c3b2f9341dbaae2a3099d3390b79b40be3edb9af3aa82f37"
+    },
+    {
+      "path": "d03-wave-bridge-intake-independent-review.md",
+      "bytes": 7010,
+      "sha256": "f62ea2d70c1733c6f90c6ed2dee5a3697327839d0ad71acf97c4723a1feefe25"
+    },
+    {
+      "path": "d03-wave-bridge-intake-integration.md",
+      "bytes": 3633,
+      "sha256": "5e815602c4a14a29a22e4776f47c1c2c6eed6dbb04fb688fbc3bafc82a421bca"
+    },
+    {
+      "path": "d03-wave-failure-classification-handoff.md",
+      "bytes": 3787,
+      "sha256": "ae09fbb5deced1796682c912136e8948e05e25bbd1c76bc3d5430af2bb96e839"
+    },
+    {
+      "path": "failure-classification-independent-review.md",
+      "bytes": 1846,
+      "sha256": "ecf3773bf53b2ae40769777dda18c995a2bf791c4fe36dbde5c5b366591c007d"
+    },
+    {
+      "path": "local-device-handoff-independent-review.md",
+      "bytes": 2549,
+      "sha256": "f9cdfce202e7d2bee45169abfdc8f9c244304e5ae20717c0138b989c05ae7fce"
+    },
+    {
+      "path": "local-device-preparation-audit.md",
+      "bytes": 4395,
+      "sha256": "6ce353be27bce88a8650c113640775d4d7082321cc402fe858761b9b792e89dd"
+    },
+    {
+      "path": "saved-wave-intake-implementation.md",
+      "bytes": 5464,
+      "sha256": "42dd16e224f4237412807d20745cf0d85ec831bed057b77e551d2423af622fe0"
+    }
+  ]
+}

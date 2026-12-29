@@ -8,7 +8,8 @@ import jsonschema
 import pytest
 
 from models_lang_decisions.consumer_evaluation import load_intake, main
-from models_lang_decisions.contract import ContractError, canonical_bytes
+from models_lang_decisions.contract import ContractError, canonical_bytes, digest_request
+import models_lang_decisions.consumer_evaluation as intake_module
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -530,3 +531,357 @@ def test_same_observations_cannot_have_different_cascade_outcomes(tmp_path):
     copy_task(comparison)
     with pytest.raises(ContractError, match="intake_unchanged_cascade"):
         load_intake(tmp_path, write_intake(tmp_path, report))
+
+
+WAVE_PROFILE = "repository-standards-d03-prompt-wave-v1"
+TEST_WAVE_PIN = {
+    "repository": "edithatogo/repository-standards", "revision": "1" * 40, "tree": "2" * 40,
+    "evaluator_path": "scripts/issue_prompt_panel_evaluation.py",
+    "evaluator_sha256": "7d3846430ab3050c64ce6bce7e937b8a94d6f5d4932714ef601eb5a44deca040",
+}
+
+
+def wave_fixture(monkeypatch):
+    """Authored accounting vectors; no consumer evaluator or model is run.
+
+    Both the receiving pin and plan hashes are test-only injections. These
+    deliberately synthetic requests cannot be admitted by the shipped checker.
+    """
+    effective = dict.fromkeys(("valid", "missing", "invalid", "unavailable", "refused", "failed"), 0)
+    originals = dict.fromkeys(("validated", "attempted", "not_attempted", "missing", "invalid",
+                               "unavailable", "refused", "failed"), 0)
+    plans, parts, summaries = {}, {}, {}
+    residual = sorted(intake_module.RESIDUAL_IDS)
+    pair_ids = [f"family-{family:02}-candidate-{index}" for family in range(16) for index in range(4)]
+    for name, panels, ids in (("base", ("P00", "P01"), residual),
+                              ("rubric", ("P02", "P03"), residual),
+                              ("pairs", (None,), pair_ids),
+                              ("rank", ("R00", "R01", "R02", "R03"), pair_ids)):
+        rows, native_plan = [], []
+        for panel in panels:
+            for key in ids:
+                if name == "rank":
+                    row = {"id": key, "pair_sha256": "3" * 64, "panel": panel, "body": {"authored": key}}
+                else:
+                    request = {"authored_software_fixture": key}
+                    row = ({"panel": panel, "id": key} if panel else {"id": key, "pair_sha256": "3" * 64})
+                    row.update(request=request, request_sha256=digest_request(request))
+                native_plan.append(deepcopy(row))
+                row.update(status="missing", elapsed_seconds=None)
+                row.update(**({"yes_logit": None, "no_logit": None, "score": None}
+                              if name == "rank" else {"raw_response": None}))
+                rows.append(row)
+        plans[name] = digest_request({"rows": native_plan})
+        parts[name] = {"status": "missing", "execution_verified": False, "receipt_sha256": None,
+                       "resources": {"authored_resource_marker": name}, "records": rows}
+        summaries[name] = {"status": "missing", "execution_verified_by_producer": False,
+                           "planned": len(rows), "counts": {**effective, "missing": len(rows)},
+                           "counts_kind": "effective_scoring_eligibility",
+                           "input_status_counts": {**originals, "missing": len(rows)},
+                           "reported_call_seconds": {"observed": 0, "planned": len(rows), "sum": None,
+                                                      "diagnostic_only": True},
+                           "aggregate_resource_measurements": "preserved unchanged in wrapper resources"}
+    saved = {"schema_version": 1, "evidence_kind": "d03_prompt_wave_saved_observations",
+             "scope": "synthetic_development", "source": {
+                 "repository": "edithatogo/models_lang", "revision": "4" * 40,
+                 "run_id": "1", "attempt": 1, "consumer_revision": "6df7e32428b66b90773524cce719e18b259fc566"},
+             "plan_sha256": plans, "imports": {"authored_import_receipt": {"sha256": "5" * 64}}, "parts": parts}
+    panels = {}
+    for name in ("P00", "P01", "P02", "P03"):
+        panels[name] = {"planned_requests": 10, "planned_answers": 111, "valid_answers": 0,
+                        "counts": {**effective, "missing": 10},
+                        "cases": {key: {"status": "missing", "input_status": "missing", "normalized": None,
+                                        "decision": None, "policy": None, "category_brier": None,
+                                        "elapsed_seconds": None, "experimental_policy_simulation": True}
+                                  for key in residual},
+                        "question_brier": {key: {"eligible": len(ids), "observed": 0, "brier": None}
+                                           for key, ids in intake_module.LABEL_CASES.items()},
+                        "category": {}, "policy_vs_deterministic": {
+                            key: deepcopy(REPORT["arms"]["decision_only"][key])
+                            for key in ("residual", "all_cases", "by_split")}}
+    families = {f"family-{index:02}": {"complete": False, "proposals": None,
+                                      "expected": [pair_ids[index * 4]] if index < 12 else []}
+                for index in range(16)}
+    def bounds(planned):
+        return {"planned": planned, "observed": 0, "missing": planned,
+                "observed_mean": None, "frozen_mean_bounds": [0.0, 1.0]}
+    def difference(planned, bound=1):
+        return {"planned": planned, "complete_pairs": 0, "missing_pairs": planned,
+                "planned_families": planned, "complete_families": 0, "difference": None,
+                "direction": "challenger_minus_baseline", "confidence_interval": None, "confidence_level": 0.95,
+                "frozen_difference_bounds": [-bound, bound], "method": "paired_family_percentile_bootstrap_development",
+                "resampling_unit": "source_family", "replicates": 2000, "seed": 20261229,
+                "independence_verified": False, "interval_scope": "observed_complete_pairs_only",
+                "protocol_timing": "development_analysis_specified_after_collection"}
+    ranking = {}
+    for name in ("lexical", "R00", "R01", "R02", "R03"):
+        ranking[name] = {"kind": "deterministic_title_token_jaccard" if name == "lexical" else "native_reranking",
+                         "counts": {**effective, "missing": 64},
+                         "families": {key: {"complete": False, "planned_candidates": 4, "observed_candidates": 0,
+                                            "has_reference_match": bool(value["expected"]), "ranking": None,
+                                            "tie_groups": [], "top_tied": None, "unique_winner": None,
+                                            "rank_one": None, "mrr": None, "ndcg": None}
+                                      for key, value in families.items()},
+                         "metrics": {key: bounds(12) for key in ("rank_one", "mrr", "ndcg")},
+                         "no_match": {"planned": 4, "complete": 0, "ranking_quality_applicable": False,
+                                      "duplicate_suggestions_authorized": False},
+                         "retrieval_recall_measured": False, "fixed_pool_size": 4}
+    lexical = ranking["lexical"]
+    lexical["counts"].update(missing=0, valid=64)
+    lexical["no_match"]["complete"] = 4
+    for index, family in enumerate(lexical["families"].values()):
+        ids = pair_ids[index * 4:index * 4 + 4]
+        family.update(complete=True, observed_candidates=4, ranking=ids, top_tied=False, unique_winner=ids[0])
+        if family["has_reference_match"]:
+            family.update(rank_one=1.0, mrr=1.0, ndcg=1.0)
+    for metric in lexical["metrics"].values():
+        metric.update(observed=12, missing=0, observed_mean=1.0, frozen_mean_bounds=[1.0, 1.0])
+    evaluation = {"protocol_id": "d03-prompt-wave-development-v1",
+                  "brier_definition": "multiclass_sum_squared_error_0_to_2",
+                  "denominators": {"d03_authored_cases": 14, "d03_controls": 4, "requests_per_full_panel": 10,
+                                   "answers_per_full_panel": 111, "pilot_families": 16, "positive_families": 12,
+                                   "no_match_families": 4, "pilot_pairs": 64, "rank_scores": 256},
+                  "reference": {"inputs_sha256": "a19ea31ecf8e5569cefbe341c5fc819030db4e23f75cc6b26c0db24c8b0d4eb2",
+                                "reference_sha256": "3f5203fe7192b018d65df56a54a0ed3127f9fab707c17a112a356114215f1728",
+                                "label_origin": "author_proposed_not_independently_adjudicated",
+                                "independently_adjudicated": False, "held_out": False,
+                                "relation_target": "same_outcome_same_scope"},
+                  "parts": summaries, "panels": panels,
+                  "panel_comparisons": {panel + "_vs_P00": {"policy": {}, **{
+                      metric: difference(10, 2 if metric == "category_brier" else 1) for metric in ("category_correct", "category_brier", "non_abstention",
+                                                           "correct_disposition", "unsafe_accept")}}
+                      for panel in ("P01", "P02", "P03")},
+                  "pilot": {"pairs": {key: {"status": "missing", "input_status": "missing", "normalized": None,
+                                             "elapsed_seconds": None} for key in pair_ids},
+                            "questions": {name: {"planned_requests": 64, "counts": {**effective, "missing": 64},
+                                                  "families": deepcopy(families), "exact_proposal_set": bounds(16),
+                                                  "question_brier": {name: {"eligible": 64, "observed": 0, "brier": None}}}
+                                          for name in ("original", "scope")},
+                            "ranking": ranking, "pair_brier_difference": difference(16, 2),
+                            "rank_comparisons": {panel + "_vs_" + baseline: {metric: difference(12)
+                                                  for metric in ("rank_one", "mrr", "ndcg")}
+                                                 for panel in ("R00", "R01", "R02", "R03")
+                                                 for baseline in ("lexical", "R00") if baseline != panel},
+                            "confirmation": {name + "_" + panel: {"families": deepcopy(families), "planned": 16,
+                                                                   "no_match_false_suggestions": bounds(4),
+                                                                   "exact_proposal_set_difference": difference(16),
+                                                                   "research_simulation_only": True,
+                                                                   "operational_cascade_evaluated": False}
+                                             for name in ("original", "scope") for panel in ("R00", "R01", "R02", "R03")},
+                            "confirmation_threshold": "0.95", "lexical_definition": "Authored software fixture."},
+                  "historical_p00": {"status": "not_supplied", "pooled": False,
+                                      "required_evidence": "Separate original collector wrapper."},
+                  "limitations": ["Authored software fixture; not model evidence."]}
+    wrapper = {"schema_version": 1, "evidence_kind": "d03_prompt_panel_evaluation",
+               "scope": "synthetic_development", "qualification_status": "unqualified",
+               "source": deepcopy(saved["source"]), "input_sha256": digest_request(saved),
+               "evaluator_source_sha256": TEST_WAVE_PIN["evaluator_sha256"],
+               "input_digest_kind": "order_preserving_saved_wave_json_object",
+               "components_sha256": {"authored_component": "6" * 64}, "imports": deepcopy(saved["imports"]),
+               "resources": {name: deepcopy(part["resources"]) for name, part in parts.items()},
+               "saved_wave": saved, "evaluation": evaluation,
+               **dict.fromkeys(("model_executed", "inference_authorized", "promotion_authorized", "write_authorized",
+                               "independent_labels_verified", "held_out", "input_provenance_authenticated_here"), False)}
+    monkeypatch.setattr(intake_module, "WAVE_CONSUMER", deepcopy(TEST_WAVE_PIN), raising=False)
+    monkeypatch.setattr(intake_module, "WAVE_PLANS", plans, raising=False)
+    monkeypatch.setattr(intake_module, "WAVE_COMPONENTS", wrapper["components_sha256"], raising=False)
+    return wrapper
+
+
+def write_wave(tmp_path, report):
+    # Preserve insertion order. Sorting saved requests changes their identity.
+    envelope = {"schema_version": 1, "profile": WAVE_PROFILE, "consumer": deepcopy(TEST_WAVE_PIN)}
+    return write_intake(tmp_path, report, raw=json.dumps(report, allow_nan=False).encode(), envelope=envelope)
+
+
+def test_wave_profile_is_disabled_until_protected_consumer_receiving(tmp_path, capsys, monkeypatch):
+    monkeypatch.setattr(intake_module, "WAVE_CONSUMER", None)
+    path = write_wave(tmp_path, {})
+    with pytest.raises(ContractError, match="^intake_consumer_evaluator_not_received$"):
+        load_intake(tmp_path, path)
+    assert main(["--root", str(tmp_path), "--intake", str(path)]) == 2
+    assert json.loads(capsys.readouterr().err)["reason"] == "intake_consumer_evaluator_not_received"
+    schema = json.loads((ROOT / "contracts/consumer-evaluation-intake.schema.json").read_text())
+    assert list(jsonschema.Draft202012Validator(schema).iter_errors(json.loads(path.read_text())))
+
+
+def test_received_wave_profile_accepts_schema_bound_authored_wrapper(tmp_path, monkeypatch):
+    received_pin = deepcopy(intake_module.WAVE_CONSUMER)
+    assert received_pin is not None
+    report = wave_fixture(monkeypatch)
+    monkeypatch.setattr(intake_module, "WAVE_CONSUMER", received_pin)
+    path = write_wave(tmp_path, report)
+    envelope = json.loads(path.read_text())
+    envelope["consumer"] = received_pin
+    path.write_text(json.dumps(envelope))
+    schema = json.loads((ROOT / "contracts/consumer-evaluation-intake.schema.json").read_text())
+    jsonschema.Draft202012Validator(schema).validate(envelope)
+    result = load_intake(tmp_path, path)
+    assert result["consumer_report"] == report
+    assert result["status"] == "review_only"
+    assert result["qualification_admitted"] is False
+    assert result["execution_authorised"] is False
+    assert result["provenance_verified"] is False
+
+
+def test_authored_wave_retains_entire_wrapper_and_both_denominators(tmp_path, monkeypatch):
+    report = wave_fixture(monkeypatch)
+    result = load_intake(tmp_path, write_wave(tmp_path, report))
+    assert result["consumer_report"] == report
+    assert result["status"] == "review_only"
+    assert result["summary"]["denominators"] == report["evaluation"]["denominators"]
+    assert result["summary"]["parts"]["rank"]["counts"]["missing"] == 256
+    assert result["qualification_admitted"] is False and result["execution_authorised"] is False
+    assert result["provenance_verified"] is False
+
+
+@pytest.mark.parametrize("path,value", [
+    (("source", "consumer_revision"), "1" * 40),
+    (("input_sha256",), "0" * 64), (("evaluator_source_sha256",), "0" * 64),
+    (("imports",), {}), (("resources", "base"), {}),
+    (("held_out",), True), (("qualification_status",), "qualified"),
+    (("evaluation", "denominators", "pilot_families"), 12),
+    (("evaluation", "denominators", "answers_per_full_panel"), 100),
+    (("evaluation", "brier_definition"), "rescaled_0_to_1"),
+    (("evaluation", "parts", "base", "input_status_counts", "missing"), 19),
+    (("evaluation", "parts", "rank", "counts", "valid"), 1),
+    (("evaluation", "panels", "P00", "cases"), {}),
+    (("evaluation", "panels", "P00", "question_brier", "category", "brier"), 2.1),
+    (("evaluation", "pilot", "ranking", "R00", "metrics", "mrr", "planned"), 16),
+    (("evaluation", "pilot", "ranking", "R00", "no_match", "planned"), 0),
+    (("evaluation", "pilot", "confirmation_threshold"), "0.5"),
+    (("evaluation", "reference", "independently_adjudicated"), True),
+    (("evaluation", "historical_p00", "pooled"), True),
+])
+def test_authored_wave_rejects_changed_identity_accounting_or_scientific_claims(tmp_path, monkeypatch, path, value):
+    report = wave_fixture(monkeypatch)
+    target = report
+    for key in path[:-1]:
+        target = target[key]
+    target[path[-1]] = value
+    with pytest.raises(ContractError):
+        load_intake(tmp_path, write_wave(tmp_path, report))
+
+
+def test_authored_wave_preserves_failed_rows_without_admitting_diagnostic_scores(tmp_path, monkeypatch):
+    report = wave_fixture(monkeypatch)
+    part = report["saved_wave"]["parts"]["rank"]
+    part["status"] = "failed"
+    part["receipt_sha256"] = "7" * 64
+    part["records"][0].update(status="validated", yes_logit="2", no_logit="1", score="1", elapsed_seconds=0.5)
+    summary = report["evaluation"]["parts"]["rank"]
+    summary.update(status="failed", counts={**summary["counts"], "missing": 0, "failed": 256})
+    summary["input_status_counts"].update(missing=255, validated=1)
+    summary["reported_call_seconds"].update(observed=1, sum=0.5)
+    for rank in report["evaluation"]["pilot"]["ranking"].values():
+        if rank["kind"] == "native_reranking":
+            rank["counts"].update(missing=0, failed=64)
+    report["input_sha256"] = digest_request(report["saved_wave"])
+    result = load_intake(tmp_path, write_wave(tmp_path, report))
+    assert result["consumer_report"]["saved_wave"]["parts"]["rank"]["records"][0]["score"] == "1"
+    assert result["summary"]["parts"]["rank"]["counts"]["valid"] == 0
+    assert result["summary"]["parts"]["rank"]["input_status_counts"]["validated"] == 1
+
+
+def test_authored_wave_preserves_unscaled_brier_and_raw_file_identity(tmp_path, monkeypatch):
+    report = wave_fixture(monkeypatch)
+    part = report["saved_wave"]["parts"]["base"]
+    part.update(status="passed", execution_verified=True, receipt_sha256="7" * 64)
+    # This is an authored probability/error field, not a model observation.
+    part["records"][0].update(status="validated", elapsed_seconds=0.5, raw_response={"authored": True})
+    key = part["records"][0]["id"]
+    panel = report["evaluation"]["panels"]["P00"]
+    panel["cases"][key].update(status="valid", input_status="validated", category_brier=1.7,
+                                decision="abstain", elapsed_seconds=0.5, normalized={"authored": True})
+    panel["counts"].update(missing=9, valid=1)
+    panel["valid_answers"] = 11
+    for question, ids in intake_module.LABEL_CASES.items():
+        if key in ids:
+            panel["question_brier"][question].update(observed=1, brier=1.7)
+    # The first sorted ID is bug_attack; move the existing authored policy
+    # accounting fixture from bug_complete within the same development split.
+    panel["policy_vs_deterministic"] = {name: deepcopy(one_abstention()["arms"]["decision_only"][name])
+                                        for name in ("residual", "all_cases", "by_split")}
+    summary = report["evaluation"]["parts"]["base"]
+    summary.update(status="passed", execution_verified_by_producer=True)
+    summary["counts"].update(missing=19, valid=1)
+    summary["input_status_counts"].update(missing=19, validated=1)
+    summary["reported_call_seconds"].update(observed=1, sum=0.5, diagnostic_only=False)
+    report["input_sha256"] = digest_request(report["saved_wave"])
+    path = write_wave(tmp_path, report)
+    result = load_intake(tmp_path, path)
+    assert result["consumer_report"]["evaluation"]["panels"]["P00"]["question_brier"]["category"]["brier"] == 1.7
+    assert result["report_sha256"] == hashlib.sha256((tmp_path / "report.json").read_bytes()).hexdigest()
+    assert result["report_sha256"] != report["input_sha256"]
+
+
+def test_authored_wave_rejects_reordered_plan_even_after_input_rehash(tmp_path, monkeypatch):
+    report = wave_fixture(monkeypatch)
+    rows = report["saved_wave"]["parts"]["pairs"]["records"]
+    rows[0], rows[1] = rows[1], rows[0]
+    report["input_sha256"] = digest_request(report["saved_wave"])
+    with pytest.raises(ContractError, match="intake_wave_plan"):
+        load_intake(tmp_path, write_wave(tmp_path, report))
+
+
+@pytest.mark.parametrize("kind", ["revision", "tree", "evaluator_sha256"])
+def test_authored_wave_pin_fields_are_independent_and_exact(tmp_path, monkeypatch, kind):
+    report = wave_fixture(monkeypatch)
+    path = write_wave(tmp_path, report)
+    envelope = json.loads(path.read_text())
+    envelope["consumer"][kind] = "0" * len(envelope["consumer"][kind])
+    path.write_text(json.dumps(envelope))
+    with pytest.raises(ContractError, match="intake_consumer"):
+        load_intake(tmp_path, path)
+
+
+@pytest.mark.parametrize("path,value", [
+    (("pilot", "ranking", "lexical", "counts", "valid"), 0),
+    (("pilot", "ranking", "R00", "families", "family-12", "mrr"), 1.0),
+    (("pilot", "ranking", "R00", "metrics", "mrr", "frozen_mean_bounds"), [0.0, 0.0]),
+    (("panel_comparisons",), {}),
+    (("pilot", "rank_comparisons", "R01_vs_R00", "mrr", "planned"), 16),
+    (("pilot", "pair_brier_difference", "protocol_timing"), "prespecified_before_collection"),
+    (("pilot", "confirmation", "scope_R00", "exact_proposal_set_difference", "independence_verified"), True),
+])
+def test_authored_wave_cannot_drop_baselines_or_strengthen_exploratory_results(tmp_path, monkeypatch, path, value):
+    report = wave_fixture(monkeypatch)
+    target = report["evaluation"]
+    for key in path[:-1]:
+        target = target[key]
+    target[path[-1]] = value
+    with pytest.raises(ContractError):
+        load_intake(tmp_path, write_wave(tmp_path, report))
+
+
+def test_authored_wave_cli_roundtrip_preserves_request_and_saved_object_order(tmp_path, monkeypatch, capsys):
+    report = wave_fixture(monkeypatch)
+    saved = report["saved_wave"]
+    row = saved["parts"]["base"]["records"][0]
+    row["request"]["questions"] = {"z_first": {"criteria": {"z": "first", "a": "second"}},
+                                     "a_second": {"criteria": {"d": "first", "c": "second"}}}
+    row["request_sha256"] = digest_request(row["request"])
+    saved["plan_sha256"]["base"] = digest_request({"rows": [
+        {key: value[key] for key in intake_module.WAVE_FIELDS["base"]}
+        for value in saved["parts"]["base"]["records"]]})
+    report["input_sha256"] = digest_request(saved)
+    path = write_wave(tmp_path, report)
+    original_bytes = (tmp_path / "report.json").read_bytes()
+    assert main(["--root", str(tmp_path), "--intake", str(path)]) == 0
+    returned = json.loads(capsys.readouterr().out)["consumer_report"]
+    assert digest_request(returned["saved_wave"]) == report["input_sha256"]
+    returned_row = returned["saved_wave"]["parts"]["base"]["records"][0]
+    assert digest_request(returned_row["request"]) == row["request_sha256"]
+    assert list(returned_row["request"]["questions"]) == ["z_first", "a_second"]
+    assert list(returned_row["request"]["questions"]["z_first"]["criteria"]) == ["z", "a"]
+    assert (tmp_path / "report.json").read_bytes() == original_bytes
+    roundtrip = tmp_path / "roundtrip"
+    roundtrip.mkdir()
+    assert load_intake(roundtrip, write_wave(roundtrip, returned))["consumer_report"] == report
+
+
+def test_historical_profile_cli_retains_original_sorted_serialization(tmp_path, capsys):
+    path = write_intake(tmp_path, REPORT)
+    expected = json.dumps(load_intake(tmp_path, path), sort_keys=True, indent=2, allow_nan=False) + "\n"
+    assert main(["--root", str(tmp_path), "--intake", str(path)]) == 0
+    assert capsys.readouterr().out == expected

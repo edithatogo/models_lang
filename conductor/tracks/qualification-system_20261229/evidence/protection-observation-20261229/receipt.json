@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "read_only_repository_protection_observation",
+  "models_lang": {
+    "repository": "edithatogo/models_lang",
+    "branch": "main",
+    "revision": "f07555443d26459ffb6412c210e59b44034e4f63",
+    "branch_protected": false,
+    "rulesets_including_parents": [],
+    "branch_source": "https://api.github.com/repos/edithatogo/models_lang/branches/main",
+    "ruleset_source": "https://api.github.com/repos/edithatogo/models_lang/rulesets?includes_parents=true"
+  },
+  "repository_standards": {
+    "repository": "edithatogo/repository-standards",
+    "ruleset_id": 29688322,
+    "enforcement": "active",
+    "bypass_actors": [],
+    "current_user_can_bypass": "never",
+    "conditions": {
+      "ref_name": {
+        "exclude": [],
+        "include": [
+          "~DEFAULT_BRANCH"
+        ]
+      }
+    },
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "type": "required_linear_history"
+      },
+      {
+        "type": "pull_request",
+        "parameters": {
+          "required_approving_review_count": 0,
+          "dismiss_stale_reviews_on_push": false,
+          "required_reviewers": [],
+          "require_code_owner_review": false,
+          "require_last_push_approval": false,
+          "required_review_thread_resolution": true,
+          "require_extra_approval_for_unattributed_changes": false,
+          "allowed_merge_methods": [
+            "squash"
+          ]
+        }
+      },
+      {
+        "type": "required_status_checks",
+        "parameters": {
+          "strict_required_status_checks_policy": true,
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "policy-gate",
+              "integration_id": 15368
+            },
+            {
+              "context": "Analyze (actions)",
+              "integration_id": 15368
+            },
+            {
+              "context": "Analyze (python)",
+              "integration_id": 15368
+            }
+          ]
+        }
+      }
+    ],
+    "source": "https://api.github.com/repos/edithatogo/repository-standards/rulesets/29688322"
+  },
+  "administrative_change_performed": false,
+  "limitations": [
+    "An ordinary reviewed PR merge is not proof of administrative enforcement.",
+    "This observation does not change repository settings or grant a bypass.",
+    "Re-observe settings at receiving; repository controls may change."
+  ]
+}

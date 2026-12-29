@@ -28,6 +28,11 @@ The third profile binds the later bundle source with the same evaluator bytes;
 its [compatibility and derivation records](../conductor/tracks/qualification-system_20261229/evidence/d03-intake-20261229/)
 retain the actual replay wrapper and all original import evidence separately.
 
+The additive `repository-standards-d03-prompt-wave-v1` profile binds the
+protected receiving identity from Repository Standards PR #785. It does not change
+the three accepted profiles above. Its implementation and receiving requirements are
+described in [Saved-wave and pilot preparation](#saved-wave-and-pilot-preparation).
+
 | Binding | Value |
 | --- | --- |
 | Consumer | `edithatogo/repository-standards` |
@@ -83,6 +88,100 @@ follows the [intake schema](../contracts/consumer-evaluation-intake.schema.json)
 A different source, evaluator or fixture requires a separately reviewed profile. Merely
 updating a declaration to match changed bytes does not validate their provenance
 or scientific claims.
+
+## Saved-wave and pilot preparation
+
+The additive `repository-standards-d03-prompt-wave-v1` profile prepares intake of
+the existing consumer's `issue_prompt_panel_evaluation.evaluate_wave` result.
+The source-reviewed evaluator file has SHA-256
+`7d3846430ab3050c64ce6bce7e937b8a94d6f5d4932714ef601eb5a44deca040`.
+Its protected receiving commit is
+`a9eed3f1590bfe5a2cfa764921a13e310c1ba869`, with Git tree
+`1ad40762b231f25a52ed107e6358770a4d950918`. The same exact identity is bound
+by `WAVE_CONSUMER`, the schema and the producer bridge's `EVALUATOR` mapping.
+The reviewed candidate had 21 successful and five skipped applicable checks;
+its received evaluator bytes are unchanged. This source binding permits
+validation of an actual hosted report; it supplies no evaluation result.
+There is no environment variable, command-line flag or self-declared receipt
+that changes the accepted identity. A missing future pin still exits 2 with
+`intake_consumer_evaluator_not_received`. Authored unit tests use test fixtures
+inside the test process; they provide no execution or qualification evidence.
+
+The envelope retains the same four top-level fields. For this profile,
+`consumer` adds a required `tree` alongside `repository`, `revision`,
+`evaluator_path` and `evaluator_sha256`. These identify the received evaluator.
+The separate native compiler revision
+`6df7e32428b66b90773524cce719e18b259fc566` remains in the original saved wave's
+`source.consumer_revision`; it cannot substitute for the received evaluator pin.
+
+Unlike the older raw-evaluation profiles, `report.path` for this profile points
+to the **entire original consumer wrapper**. The returned `consumer_report`
+preserves its raw `evaluation`, `saved_wave`, original `imports`, original
+per-part `resources`, source identities and all diagnostic responses. The raw
+file's SHA-256 is `report.sha256`. The wrapper's `input_sha256` instead binds the
+saved wave's insertion-order JSON object using the existing `request_bytes`
+contract. Those two digests serve different purposes. Sorting object keys,
+rewriting requests, extracting only `evaluation`, or replacing import receipts
+breaks the new profile's bindings.
+The CLI preserves decoded object order for this profile, including nested
+question and option maps. Older profiles retain their existing sorted JSON
+serialization. Pretty-printed console output is still distinct from the
+original file bytes bound by `report.sha256`.
+
+The original D03 cohort and the multi-candidate pilot retain separate counts:
+
+| Population | Fixed accounting |
+| --- | --- |
+| Original D03 full cohort | 14 authored cases, including four deterministic controls |
+| Each complete prompt panel P00–P03 | Ten residual requests and 111 planned answers |
+| Saved base and rubric parts | Twenty requests each, covering two panels per part |
+| Separate pilot | 16 families, four supplied candidates per family, 64 candidate pairs |
+| Pilot ranking quality | Twelve proposed positive families; incomplete families remain missing |
+| Pilot no-match controls | Four families retained for abstention and false-suggestion accounting |
+| R00–R03 score inventory | 256 planned scores; a family needs all four candidates for a ranking |
+
+The checker binds the frozen plan hashes, consumer component hashes and pilot
+source/reference hashes. It checks both original input-status counts and
+effective scoring counts. A failed, missing or invalid part contributes no
+valid scored response, even when its original records contain diagnostic
+values. The eight input statuses remain visible alongside the six effective
+statuses; neither inventory is replaced with a success-only denominator.
+
+All Brier values retain the consumer's **0–2 multiclass sum-of-squared-errors
+definition**. No-match families have no positive-only ranking score. Unknown
+outcomes retain missing counts and full-cohort bounds. The fixed 0.95
+confirmation threshold and the distinction between research simulation and
+operational cascade remain explicit. Comparative intervals remain exploratory,
+specified after collection and limited to observed complete pairs; the checker
+does not recalculate scores, bootstrap intervals, rank candidates or choose a
+model. The consumer owns normalization, labels, policy evaluation and scoring.
+Matching declarations and file bytes do not authenticate their provenance or
+establish the semantic correctness of derived metrics.
+
+Activation and receiving require the following concrete steps:
+
+1. The consumer identity above is received and pinned consistently in
+   `WAVE_CONSUMER`, the schema and the producer bridge's `EVALUATOR` mapping in
+   `training/decision_models/d03_wave_replay.py`. Any later evaluator revision
+   requires a new reviewed identity; it cannot be selected through a floating ref.
+2. Run the reviewed saved-wave bridge and pinned consumer evaluator in GitHub
+   Actions. Preserve original archives, members, import receipt,
+   `saved-wave.json` and the full evaluator stdout. The bridge verifies
+   acquisition and execution receipts; this intake does not replace it or
+   repair a failed native run.
+3. Receive those original files through ordinary review and add a four-field
+   intake envelope pointing to the full wrapper's exact bytes. Keep the
+   original import receipt and raw archives alongside it. The existing
+   `consumer-evaluation-intake --root ... --intake ...` command then returns
+   `review_only`, with all execution, provenance and qualification admission
+   flags false. `--summary` only changes console output.
+
+Neither these authored development labels nor the separately exposed D03
+examples form an independent holdout. Original historical P00 results remain
+separate unless a separately reviewed paired repeat analysis is supplied.
+Task qualification, model execution permission and consumer deployment approval
+remain absent after an otherwise valid intake. No actual saved native wave was
+scored to prepare this profile.
 
 ## Receive a collected replay
 

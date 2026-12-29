@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "packet_id": "models-lang-native-evidence-20261229",
+  "source_snapshot": "f07555443d26459ffb6412c210e59b44034e4f63",
+  "package_version": "0.6.0",
+  "purpose": "owner evidence preservation and later reviewed archive intake",
+  "files": [
+    {
+      "path": "bronze/qwen-functional-52462073969.zip",
+      "bytes": 197607,
+      "sha256": "daf102475764a34ad29fd005c83e6683614afabe74e1929b3a69489925926f8f",
+      "original_repository": "edithatogo/repository-standards",
+      "original_run_id": 52462073969,
+      "original_artifact_id": 18120066599,
+      "original_run_url": "https://github.com/edithatogo/repository-standards/actions/runs/52462073969",
+      "archive_members": 15,
+      "evidence_role": "original_archive_bytes",
+      "observation_status": "functional_only",
+      "task_qualified": false,
+      "deployment_authorised": false
+    },
+    {
+      "path": "bronze/d03-native-52467004338.zip",
+      "bytes": 87356,
+      "sha256": "29e79cb1cb99262d1ac451c381d2b415d8b0d2c08fe29f70d15d306b51820372",
+      "original_repository": "edithatogo/models_lang",
+      "original_run_id": 52467004338,
+      "original_artifact_id": 18121078467,
+      "original_run_url": "https://github.com/edithatogo/models_lang/actions/runs/52467004338",
+      "archive_members": 16,
+      "evidence_role": "original_archive_bytes",
+      "observation_status": "authored_development_native",
+      "task_qualified": false,
+      "deployment_authorised": false
+    },
+    {
+      "path": "bronze/d03-replay-52468582497.zip",
+      "bytes": 57918,
+      "sha256": "514227eaa4c7178621b77c725660286c1aaeb7c11f8446f295dbf4e4977e7269",
+      "original_repository": "edithatogo/models_lang",
+      "original_run_id": 52468582497,
+      "original_artifact_id": 18123520109,
+      "original_run_url": "https://github.com/edithatogo/models_lang/actions/runs/52468582497",
+      "archive_members": 17,
+      "evidence_role": "original_archive_bytes",
+      "observation_status": "original_consumer_development_replay",
+      "task_qualified": false,
+      "deployment_authorised": false
+    },
+    {
+      "path": "bronze/d03-wave-base-52524294766-1.zip",
+      "bytes": 40513,
+      "sha256": "a610fd9b0b38fbb7eba8cf9995d64741b29ccf7e3b12bd5fa41d17bd482d5baa",
+      "original_repository": "edithatogo/models_lang",
+      "original_run_id": 52524294766,
+      "original_artifact_id": 18146685573,
+      "original_run_url": "https://github.com/edithatogo/models_lang/actions/runs/52524294766",
+      "archive_members": 8,
+      "evidence_role": "original_archive_bytes",
+      "observation_status": "partial_original_of_failed_wave",
+      "task_qualified": false,
+      "deployment_authorised": false
+    },
+    {
+      "path": "bronze/d03-wave-rubric-52524294766-1.zip",
+      "bytes": 46064,
+      "sha256": "72ef32605c52dbb907678612a4ca4f140256629bad6e0a76e2e5a9680453e5e5",
+      "original_repository": "edithatogo/models_lang",
+      "original_run_id": 52524294766,
+      "original_artifact_id": 18145439739,
+      "original_run_url": "https://github.com/edithatogo/models_lang/actions/runs/52524294766",
+      "archive_members": 8,
+      "evidence_role": "original_archive_bytes",
+      "observation_status": "partial_original_of_failed_wave",
+      "task_qualified": false,
+      "deployment_authorised": false
+    },
+    {
+      "path": "bronze/d03-wave-pairs-52524294766-1.zip",
+      "bytes": 85163,
+      "sha256": "d2ff5f2670334e066e4abc26ab83441243c3a5609420a724047801610c949b8d",
+      "original_repository": "edithatogo/models_lang",
+      "original_run_id": 52524294766,
+      "original_artifact_id": 18146308153,
+      "original_run_url": "https://github.com/edithatogo/models_lang/actions/runs/52524294766",
+      "archive_members": 13,
+      "evidence_role": "original_archive_bytes",
+      "observation_status": "failed_rank_supervision_preserved",
+      "task_qualified": false,
+      "deployment_authorised": false
+    }
+  ],
+  "derived_files": [
+    {
+      "path": "silver/historical-native-identity-resource-extract.json",
+      "bytes": 7484,
+      "sha256": "dd8d59753fcf109781bcf2bcdc0d040c570388a1fcd2e5cdba80b70520b7e7ed",
+      "derivation": "selected identity and resource fields copied from original receipts; no scores recomputed"
+    }
+  ],
+  "gold_qualification_records": [],
+  "platinum_selection_profiles": [],
+  "public_archive_destination": null,
+  "public_publication_status": "held_pending_packet_scope_rights_and_publisher",
+  "public_source_access_is_not_redistribution_permission": true,
+  "native_run_52534037656": "pending_at_packet_creation_not_included",
+  "scientific_limitations": [
+    "Authored development cases are not an independent qualification holdout.",
+    "Failed execution remains failed even when diagnostic worker responses exist.",
+    "No dataset, model or root-code licence is selected or extended by this preservation packet.",
+    "No deployment or task qualification is admitted."
+  ]
+}

@@ -1,6 +1,7 @@
 """Offline contracts for the owned service; no sudo, models or network calls."""
 from contextlib import contextmanager
 from copy import deepcopy
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -291,6 +292,133 @@ class LiquidIsolationTests(unittest.TestCase):
                             proc_tree(statuses, {11: [12]}, errors={path: error_type(path)}):
                         with self.assertRaises(error_type):
                             isolation._process_tree_rss(11)
+
+    def test_rss_failures_keep_distinct_bounded_reader_diagnostics_and_original_rejection(self):
+        cases = (
+            ("State:\tPRIVATE_UNKNOWN_STATE\nVmRSS:\t40 kB\n", {}, {},
+             "state_validation", "state_unavailable", None, 1, 1),
+            ("State:\tS (sleeping)\nPRIVATE_STATUS_CONTENT\n", {}, {},
+             "rss_validation", "rss_unavailable", "S", 1, 0),
+            ("State:\tZ (zombie)\n", {12: [12, 13]}, {},
+             "retired_tasks_validation", "retired_tasks_ambiguous", "Z", 1, 0),
+            ("State:\tZ (zombie)\n", {}, {12: [13]},
+             "retired_children_validation", "retired_children_ambiguous", "Z", 1, 0),
+            ("State:\tS (sleeping)\nVmRSS:\tPRIVATE_NUMBER kB\n", {}, {},
+             "rss_integer_validation", "integer_unavailable", "S", 1, 1),
+            (("State:\tS (sleeping)\nVmRSS:\t40 kB\n" * 100), {}, {},
+             "state_validation", "state_unavailable", None, 2, 2),
+        )
+        for status, threads, children, stage, reason, state, state_fields, rss_fields in cases:
+            with self.subTest(reason=reason, state_fields=state_fields), tempfile.TemporaryDirectory() as directory:
+                work, clock = Path(directory), Clock()
+                running = properties(work)
+                sample = self.memory_observation(work)
+                cleaning = receipt(inference_started_monotonic=100.1, inference_completed_monotonic=100.9)
+                statuses = {11: "State:\tS (sleeping)\nVmRSS:\t100 kB\n", 12: status}
+                with proc_tree(statuses, {11: [12], **children}, threads=threads), \
+                        patch.object(isolation.time, "monotonic", clock.monotonic), \
+                        patch.object(isolation.os, "getuid", return_value=1001), \
+                        patch.object(isolation, "_show", return_value=running), \
+                        patch.object(isolation, "_read_receipt", return_value=cleaning), \
+                        patch.object(isolation, "service_memory", return_value=sample), \
+                        patch.object(isolation, "_cleanup", return_value={"confirmed": True}) as cleanup:
+                    result = isolation.monitor_service(UNIT, work)
+                failure = result["resource_observation_failure"]
+                self.assertEqual((failure["stage"], failure["error_type"]), ("rss", "ValueError"))
+                detail = failure["diagnostic"]
+                self.assertEqual((detail["reader_stage"], detail["reason"]), (stage, reason))
+                self.assertEqual((detail["pid"], detail["pid_role"]), (12, "descendant"))
+                self.assertEqual((detail["state"], detail["state_fields"], detail["rss_fields"]),
+                                 (state, state_fields, rss_fields))
+                self.assertIs(detail["diagnostic_only"], True)
+                self.assertNotIn("PRIVATE_", json.dumps(result))
+                self.assertEqual(result["terminal_transition"]["stop_reason"], "terminal_memory_missing")
+                self.assertEqual(result["status"], "failed")
+                self.assertTrue(result["cleanup_confirmed"])
+                cleanup.assert_called_once()
+
+    def test_rss_read_diagnostics_preserve_permission_and_missing_errors_without_raw_text(self):
+        cases = (("/proc/11/status", "status_read", 11, "worker"),
+                 ("/proc/12/status", "status_read", 12, "descendant"),
+                 ("/proc/12/task", "task_list", 12, "descendant"),
+                 ("/proc/12/task/12/children", "children_read", 12, "descendant"))
+        statuses = {11: "State:\tS (sleeping)\nVmRSS:\t100 kB\n",
+                    12: "State:\tS (sleeping)\nVmRSS:\t40 kB\n"}
+        for path, stage, pid, role in cases:
+            for error_type in (FileNotFoundError, PermissionError):
+                with self.subTest(path=path, error_type=error_type.__name__), \
+                        proc_tree(statuses, {11: [12]}, errors={path: error_type("PRIVATE_ERROR_TEXT")}):
+                    detail = {}
+                    with self.assertRaises(error_type):
+                        isolation._process_tree_rss(11, diagnostic=detail)
+                    self.assertEqual((detail["reader_stage"], detail["reason"]), (stage, "read_failed"))
+                    self.assertEqual((detail["pid"], detail["pid_role"]), (pid, role))
+                    self.assertNotIn("PRIVATE_", json.dumps(detail))
+
+    def test_present_worker_state_is_bounded_diagnostic_only_and_never_admitted(self):
+        cases = ((b"State:\tS (sleeping)\nVmRSS:\t100 kB\nPRIVATE_DATA\n", "S", "present_process_observed"),
+                 (b"State:\tZ (zombie)\nPRIVATE_DATA\n", "Z", "present_process_observed"),
+                 (b"State:\tPRIVATE_STATE\n", None, "state_unavailable"),
+                 (b"PRIVATE_DATA" * 1000, None, "status_too_large"))
+        for raw, state, reason in cases:
+            with self.subTest(state=state, reason=reason), tempfile.TemporaryDirectory() as directory:
+                work, clock = Path(directory), Clock(now=101.5)
+                prior, completed, report, _ = self.transition_fixture(work)
+                with patch.object(isolation.time, "monotonic", clock.monotonic), \
+                        patch.object(isolation.os, "getuid", return_value=1001), \
+                        patch.object(Path, "stat", return_value=object()), \
+                        patch.object(Path, "open", return_value=io.BytesIO(raw)):
+                    with self.assertRaisesRegex(ValueError, "terminal_transition_worker_still_present"):
+                        isolation._terminal_transition(UNIT, work, completed, properties(work),
+                                                       100, {}, prior, report)
+                transition = report["terminal_transition"]
+                detail = transition["present_worker"]
+                self.assertEqual((detail["pid"], detail["pid_role"]), (11, "worker"))
+                self.assertEqual((detail["state"], detail["reason"]), (state, reason))
+                self.assertIs(detail["diagnostic_only"], True)
+                self.assertLessEqual(detail["status_bytes"], 4097)
+                self.assertFalse(transition["eligible"])
+                self.assertEqual(transition["observations"], [])
+                self.assertNotIn("PRIVATE_", json.dumps(report))
+
+    def test_present_worker_diagnostic_errors_cannot_replace_failure_or_prevent_cleanup(self):
+        for error in (PermissionError("PRIVATE_ERROR"), FileNotFoundError("PRIVATE_ERROR"),
+                      UnicodeError("PRIVATE_ERROR"), RuntimeError("PRIVATE_ERROR"), KeyboardInterrupt()):
+            with self.subTest(error_type=type(error).__name__), tempfile.TemporaryDirectory() as directory:
+                work, clock = Path(directory), Clock(now=101.25)
+                prior, completed, saved, _ = self.transition_fixture(work)
+                failed = saved["resource_observation_failure"]["observation"]
+                original_open, original_stat = Path.open, Path.stat
+
+                def open_file(path, *args, **kwargs):
+                    if str(path) == "/proc/11/status":
+                        raise error
+                    return original_open(path, *args, **kwargs)
+
+                def stat_file(path, *args, **kwargs):
+                    if str(path) == "/proc/11":
+                        return object()
+                    return original_stat(path, *args, **kwargs)
+
+                with patch.object(isolation.time, "monotonic", clock.monotonic), \
+                        patch.object(isolation.time, "sleep", clock.sleep), \
+                        patch.object(isolation.os, "getuid", return_value=1001), \
+                        patch.object(isolation, "_show", return_value=properties(work)), \
+                        patch.object(isolation, "_read_receipt", return_value=completed), \
+                        patch.object(isolation, "service_memory", side_effect=[prior, failed]), \
+                        patch.object(isolation, "_process_tree_rss", return_value=321), \
+                        patch.object(Path, "open", open_file), patch.object(Path, "stat", stat_file), \
+                        patch.object(isolation, "_cleanup", return_value={"confirmed": True}) as cleanup:
+                    result = isolation.monitor_service(UNIT, work)
+                self.assertEqual(result["status"], "failed")
+                self.assertEqual(result["stop_reason"], "supervision_observation_failed:ValueError")
+                self.assertEqual(result["resource_observation_failure"]["observation"], failed)
+                self.assertEqual(result["terminal_transition"]["stop_reason"],
+                                 "terminal_transition_worker_still_present")
+                self.assertEqual(result["terminal_transition"]["present_worker"]["reason"], "status_unavailable")
+                self.assertNotIn("PRIVATE_", json.dumps(result))
+                self.assertTrue(result["cleanup_confirmed"])
+                cleanup.assert_called_once()
 
     def test_absolute_deadlines_and_cleanup_reserve(self):
         cases = [

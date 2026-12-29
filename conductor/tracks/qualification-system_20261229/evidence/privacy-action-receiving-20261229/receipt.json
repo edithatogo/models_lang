@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "received_privacy_action_pin",
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 788,
+  "candidate_revision": "2e87a69bb86f4267429b741b1619c8f76e32487d",
+  "received_revision": "b521d4c0e593a80c8f4cc02fe7a41d58d7c86033",
+  "received_tree": "ec7c2f01b221082a774ad88959e3943f453c863f",
+  "received_parent": "ed5f3c1f7e612459cc15657830ff67771b065320",
+  "candidate_checks": {
+    "success": 32,
+    "skipped": 5,
+    "pending": 0,
+    "failed": 0
+  },
+  "full_policy": {
+    "run_id": 52551320344,
+    "job_id": 162594129514,
+    "python": "3.15.1",
+    "modules": 373,
+    "tests_including_skips": 4859,
+    "skips": 145,
+    "failures": 0,
+    "errors": 0,
+    "crashes": 0,
+    "timeouts": 0
+  },
+  "reviewed_privacy_blobs_preserved": 7,
+  "consumer_workflow": {
+    "path": ".github/workflows/privacy-secrets.yml",
+    "before_sha256": "5ddc57329d288c8ee8b2b885a2d59833e7f4911067ef127aeb48c61cecda3d8f",
+    "after_sha256": "e945207e2198fc26f2b15628c997e3193c95e2d14569edb29be6fe01107ca0d5",
+    "reverse_single_pin_replacement_reproduces_original": true
+  },
+  "post_merge_consumer_privacy": "pending",
+  "prior_failed_run_preserved": 52535228163,
+  "issue": "https://github.com/edithatogo/repository-standards/issues/780",
+  "scanner_rules_or_limits_changed": false,
+  "qualification_admitted": false
+}
