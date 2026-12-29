@@ -1,0 +1,46 @@
+{
+  "baseline_commit": "9ee8170fe894ae5a2f21363f16d04560de5c098c",
+  "disposition": "no_unresolved_substantive_findings",
+  "files": [
+    {
+      "bytes": 3727,
+      "path": "agent-reports/ml91-windows-fixture-independent-review.md",
+      "sha256": "0b2241e029972f1a81a0c17e17f8369307a404581e0ad77cbe451d3e61c82cb4"
+    },
+    {
+      "bytes": 19684,
+      "path": "native-receiving-candidate/training/tests/test_device_evidence_intake.py",
+      "sha256": "44047cdfdb2037c6ba5195dd93feb3d8bfa3925583d0175944c05654f0c87348"
+    },
+    {
+      "bytes": 1478,
+      "path": "agent-reports/ml91-windows-fixture-independent-red.log",
+      "sha256": "41523cb305cf666d53c84c910407826bcc474f069cc2223709516269de21c1a0"
+    },
+    {
+      "bytes": 3337,
+      "path": "agent-reports/ml91-windows-fixture-independent-missing-capability.log",
+      "sha256": "13446d945472ccf62a2ff76124040991395a26d5b5387b5686ed6b540ac04a13"
+    },
+    {
+      "bytes": 109,
+      "path": "agent-reports/ml91-windows-fixture-independent-normal.log",
+      "sha256": "26e94228bf4b2cd3572b3a77da4fb7d413fce6e4ef5b12042eee1d054b68513d"
+    },
+    {
+      "bytes": 1621,
+      "path": "agent-reports/ml91-windows-fixture-red.log",
+      "sha256": "962de17083b3022fc2df01825eb35070025e1aaecb31ffda53a0a91327d09d21"
+    },
+    {
+      "bytes": 3337,
+      "path": "agent-reports/ml91-windows-fixture-green.log",
+      "sha256": "0f3bc24bee8679025932037b65ac7778fde707d9049ede7d9ff87a4d15731dee"
+    }
+  ],
+  "native_model_execution": false,
+  "new_hosted_success_claimed": false,
+  "production_source_changed": false,
+  "reviewer": "/root/consumer_d03",
+  "schema_version": 1
+}

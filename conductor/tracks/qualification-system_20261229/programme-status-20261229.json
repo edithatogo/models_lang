@@ -235,7 +235,7 @@
     "current_source_candidate": {
       "base_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
       "package_version": "0.7.0",
-      "status": "Complete integrated offline gate passed:887 tests/1406 subtests,7 existing skips,strict8. Native evidence and local load-only source still require applicable hosted checks and ordinary receiving.",
+      "status": "Draft PR91; initial hosted offline gate passed887/1406/7,strict8. Windows fixture setup repaired without changing native durability; complete local gate passes again. Central exact checksum review, received action pin and fresh hosted checks remain required.",
       "native_execution_performed_locally": false,
       "saved_native_task_scoring_performed_locally": false,
       "task_qualified": false,
@@ -249,8 +249,19 @@
         "exit_code": 0,
         "native_execution": false,
         "actual_saved_task_scoring": false,
-        "log": "evidence/current-native-source-20261229/complete-offline.log"
-      }
+        "log": "evidence/current-native-source-20261229/ml91-portable-fixture-full-offline.log"
+      },
+      "pull_request": "https://github.com/edithatogo/models_lang/pull/91",
+      "initial_candidate_revision": "9ee8170fe894ae5a2f21363f16d04560de5c098c",
+      "initial_hosted_checks": "evidence/current-native-source-20261229/ml91-initial-hosted-checks.json",
+      "remaining_receiving_gates": [
+        "independently_reviewed_public_checksum_disposition_in_repository_standards",
+        "received_privacy_action_pin",
+        "fresh_windows_x64_and_arm64_package_checks",
+        "all_other_applicable_candidate_checks",
+        "ordinary_squash_receiving_and_exact_received_identity_review",
+        "post_merge_checks"
+      ]
     },
     "paired_native_observations": {
       "source_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
@@ -701,7 +712,7 @@
         "evidence/hosted-wave-intake-20261229/observed-report-summary.json"
       ],
       "remaining_blocker": "Independent holdout and comprehensive matched baseline comparisons are absent. The complete new native wave still needs hosted evaluator output and independent receiving; no end-to-end utility/Pareto or operational-threshold claim.",
-      "exact_next_action": "After receiving/evidence prerequisites, compare deterministic/classical/native/structured-generative/retrieval configurations on shared frozen benign task inputs/budgets; preserve missing/failed cases,0–2 Brier, selective review burden and paired uncertainty.",
+      "exact_next_action": "After receiving/evidence prerequisites, compare deterministic/classical/native/structured-generative/retrieval configurations on shared frozen benign task inputs/budgets; preserve missing/failed cases,0\u20132 Brier, selective review burden and paired uncertainty.",
       "remaining_work_class": [
         "additional_hosted_evaluation",
         "independent_labels_and_scientific_evidence"

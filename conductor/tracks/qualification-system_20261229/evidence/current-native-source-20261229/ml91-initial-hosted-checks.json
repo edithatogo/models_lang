@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "actual_initial_candidate_hosted_checks",
+  "repository": "edithatogo/models_lang",
+  "pull_request": 91,
+  "source_revision": "9ee8170fe894ae5a2f21363f16d04560de5c098c",
+  "source_tree": "62d5c5ec1d4728179a64920a8a5ca131cb190c19",
+  "test_merge_revision": "fa83261f2f55e6268e5661ee0e6a5b988fafd849",
+  "api_url": "https://api.github.com/repos/edithatogo/models_lang/commits/9ee8170fe894ae5a2f21363f16d04560de5c098c/check-runs?per_page=100&page=1",
+  "checks": [
+    {
+      "id": 162644825939,
+      "name": "bounded-native-sampled",
+      "status": "completed",
+      "conclusion": "skipped",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710129/job/162644825939",
+      "started_at": "2026-12-29T16:38:57Z",
+      "completed_at": "2026-12-29T16:38:57Z"
+    },
+    {
+      "id": 162644708768,
+      "name": "CodeQL",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/runs/162644708768",
+      "started_at": "2026-12-29T16:38:46Z",
+      "completed_at": "2026-12-29T16:38:49Z"
+    },
+    {
+      "id": 162644455160,
+      "name": "bounded-native-greedy",
+      "status": "completed",
+      "conclusion": "skipped",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710044/job/162644455160",
+      "started_at": "2026-12-29T16:38:22Z",
+      "completed_at": "2026-12-29T16:38:22Z"
+    },
+    {
+      "id": 162644393806,
+      "name": "bounded-vision-load-only",
+      "status": "completed",
+      "conclusion": "skipped",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710303/job/162644393806",
+      "started_at": "2026-12-29T16:38:16Z",
+      "completed_at": "2026-12-29T16:38:16Z"
+    },
+    {
+      "id": 162644380991,
+      "name": "bounded-load-only",
+      "status": "completed",
+      "conclusion": "skipped",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710193/job/162644380991",
+      "started_at": "2026-12-29T16:38:15Z",
+      "completed_at": "2026-12-29T16:38:15Z"
+    },
+    {
+      "id": 162644375571,
+      "name": "replay",
+      "status": "completed",
+      "conclusion": "skipped",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710440/job/162644375571",
+      "started_at": "2026-12-29T16:38:15Z",
+      "completed_at": "2026-12-29T16:38:14Z"
+    },
+    {
+      "id": 162644278125,
+      "name": "offline-guards",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710303/job/162644278125",
+      "started_at": "2026-12-29T16:38:07Z",
+      "completed_at": "2026-12-29T16:38:16Z"
+    },
+    {
+      "id": 162644277992,
+      "name": "offline",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710440/job/162644277992",
+      "started_at": "2026-12-29T16:38:07Z",
+      "completed_at": "2026-12-29T16:38:14Z"
+    },
+    {
+      "id": 162644277417,
+      "name": "privacy-and-secrets",
+      "status": "completed",
+      "conclusion": "failure",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710186/job/162644277417",
+      "started_at": "2026-12-29T16:38:08Z",
+      "completed_at": "2026-12-29T16:38:47Z"
+    },
+    {
+      "id": 162644277411,
+      "name": "offline-guards",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710129/job/162644277411",
+      "started_at": "2026-12-29T16:38:08Z",
+      "completed_at": "2026-12-29T16:38:56Z"
+    },
+    {
+      "id": 162644277099,
+      "name": "offline-guards",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710193/job/162644277099",
+      "started_at": "2026-12-29T16:38:07Z",
+      "completed_at": "2026-12-29T16:38:14Z"
+    },
+    {
+      "id": 162644276939,
+      "name": "Offline validation",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710253/job/162644276939",
+      "started_at": "2026-12-29T16:38:07Z",
+      "completed_at": "2026-12-29T16:40:01Z"
+    },
+    {
+      "id": 162644276855,
+      "name": "Package (windows-11-arm, Python 3.13)",
+      "status": "completed",
+      "conclusion": "failure",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710081/job/162644276855",
+      "started_at": "2026-12-29T16:38:07Z",
+      "completed_at": "2026-12-29T16:38:44Z"
+    },
+    {
+      "id": 162644276853,
+      "name": "Package (windows-2025, Python 3.13)",
+      "status": "completed",
+      "conclusion": "failure",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710081/job/162644276853",
+      "started_at": "2026-12-29T16:38:07Z",
+      "completed_at": "2026-12-29T16:38:32Z"
+    },
+    {
+      "id": 162644276780,
+      "name": "Package (ubuntu-24.04, Python 3.11)",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710081/job/162644276780",
+      "started_at": "2026-12-29T16:38:07Z",
+      "completed_at": "2026-12-29T16:38:17Z"
+    },
+    {
+      "id": 162644276737,
+      "name": "Package (macos-15-intel, Python 3.13)",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710081/job/162644276737",
+      "started_at": "2026-12-29T16:38:09Z",
+      "completed_at": "2026-12-29T16:38:31Z"
+    },
+    {
+      "id": 162644276704,
+      "name": "Package (macos-15, Python 3.13)",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710081/job/162644276704",
+      "started_at": "2026-12-29T16:38:09Z",
+      "completed_at": "2026-12-29T16:38:25Z"
+    },
+    {
+      "id": 162644276645,
+      "name": "Package (ubuntu-24.04, Python 3.15.1)",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710081/job/162644276645",
+      "started_at": "2026-12-29T16:38:07Z",
+      "completed_at": "2026-12-29T16:38:35Z"
+    },
+    {
+      "id": 162644276586,
+      "name": "Package (ubuntu-24.04-arm, Python 3.13)",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710081/job/162644276586",
+      "started_at": "2026-12-29T16:38:10Z",
+      "completed_at": "2026-12-29T16:38:23Z"
+    },
+    {
+      "id": 162644276258,
+      "name": "offline-plan",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710148/job/162644276258",
+      "started_at": "2026-12-29T16:38:07Z",
+      "completed_at": "2026-12-29T16:38:26Z"
+    },
+    {
+      "id": 162644276237,
+      "name": "offline-guards",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710044/job/162644276237",
+      "started_at": "2026-12-29T16:38:07Z",
+      "completed_at": "2026-12-29T16:38:22Z"
+    },
+    {
+      "id": 162644276108,
+      "name": "Package (ubuntu-24.04, Python 3.13)",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565710081/job/162644276108",
+      "started_at": "2026-12-29T16:38:07Z",
+      "completed_at": "2026-12-29T16:38:21Z"
+    },
+    {
+      "id": 162644271086,
+      "name": "Analyze (actions)",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565704938/job/162644271086",
+      "started_at": "2026-12-29T16:38:13Z",
+      "completed_at": "2026-12-29T16:38:56Z"
+    },
+    {
+      "id": 162644270635,
+      "name": "Analyze (python)",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52565704938/job/162644270635",
+      "started_at": "2026-12-29T16:38:22Z",
+      "completed_at": "2026-12-29T16:39:17Z"
+    }
+  ],
+  "totals": {
+    "success": 16,
+    "failure": 3,
+    "skipped": 5,
+    "pending": 0
+  },
+  "observed_failures": [
+    {
+      "workflow_run": 52565710186,
+      "job": 162644277417,
+      "kind": "review_required_public_source_checksum",
+      "detected_findings": 2,
+      "reviewed_nonsecret": 0,
+      "rule": "generic-api-key",
+      "line": 884,
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-d03-52557266059/d03-native-52557266059-independent-verification.json",
+      "central_review_pending": true,
+      "original_receipt_unchanged": true
+    },
+    {
+      "workflow_run": 52565710081,
+      "jobs": [
+        162644276853,
+        162644276855
+      ],
+      "kind": "fictional_fixture_uses_linux_only_directory_sync",
+      "test": "DeviceEvidenceIntakeTests.test_local_load_return_preserves_original_partial_evidence_without_qualification",
+      "exception": "AttributeError: module 'os' has no attribute 'O_DIRECTORY'",
+      "production_runtime_relaxed": false
+    }
+  ],
+  "local_native_execution": false,
+  "task_qualification": false,
+  "deployment_approval": false,
+  "limitations": [
+    "This is the initial candidate, not the final receiving state.",
+    "Skipped native jobs are expected for pull_request events.",
+    "Secret and privacy detection do not cover binary archive payloads; original authored/public provenance is retained separately."
+  ],
+  "complete_offline_gate": {
+    "workflow_run": 52565710253,
+    "job": 162644276939,
+    "tests_passed": 887,
+    "subtests_passed": 1406,
+    "existing_skips": 7,
+    "warnings": 2,
+    "strict_typed_modules": 8,
+    "conclusion": "success"
+  }
+}

@@ -182,3 +182,30 @@ criteria, applicable runtime/optimisation evidence, actual owner-device receipts
 and consumer-specific acceptance. Negative results and all original evidence
 remain part of that work. Registry selection, source receiving and archive
 validation grant none of those approvals implicitly.
+
+## Initial candidate receiving follow-through
+
+[Draft PR91](https://github.com/edithatogo/models_lang/pull/91) publishes the
+reviewed source at `9ee8170fe894ae5a2f21363f16d04560de5c098c`. Its initial hosted
+offline gate passed 887 tests and 1,406 subtests with seven existing skips and
+strict typing across eight modules. Six package configurations passed. Both
+Windows configurations identified the same test-fixture error: fictional input
+construction called the Debian collector's directory-sync helper, which requires
+`os.O_DIRECTORY`. The repair uses an exclusive fictional writer only during
+fixture setup and asserts that real portable intake/validation never calls that
+native writer. The production collector and its durability requirements are
+unchanged. The complete local gate passes again with the same counts; fresh
+Windows execution remains required.
+
+The initial privacy check retained two detections of one public source-file
+checksum, at the introducing commit and its test merge. Independent verification
+reproduces the checksum from the exact received public source. The original
+verification receipt remains unchanged. A centrally reviewed exact finding and
+explicit whole-file merge-copy binding, followed by a received consumer pin,
+are still required. The scanner's rules, size bounds and identity comparisons
+remain unchanged. A later squash identity requires its own actual-source review.
+
+The [initial hosted check record](evidence/current-native-source-20261229/ml91-initial-hosted-checks.json)
+preserves the failed gates. The maintained programme JSON records the current
+receiving prerequisites. No candidate or local test result implies a received
+commit, physical-device result, task qualification or deployment approval.
