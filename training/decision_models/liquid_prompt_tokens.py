@@ -387,19 +387,43 @@ def _validate_metadata(metadata):
         _require(_break_special(text, spellings) == text, 'control_schema_collision')
 
 
+_D03_FROZEN_REQUESTS = frozenset({
+    'da7d57b6250142029b68443692979baf860e61f6f805cabfc65488dbb7b2237b',
+    '15b2842aeece83ac810f3a78eb56621065e12265ae277081b8ef6f57ccfb91b1',
+    'cfce901bdc75c0bf9509dca0746b4c500f2ca1e66ace7fdb07fffeddd3d7dd24',
+    '3e5b9a4bb450265d3e55a4931bef37275c07853ccf647b527bb300d2aea99c09',
+    '649812d96247ec837af2dd209e864bf98ce7cc851f2333e0a90edbd25f24f7b0',
+    '439b71f2d398f695f23c33a5b77762f8a305737d10bf71cba1ed58d22848cee4',
+    '7b873198f5a08086974f7dd57823a13b812a25101c2eb9270329e6f8fb0bfda1',
+    'f1095cc5d3b72be0d777b9138ea08b8138538d69c4194fb72a0ce4e9b70a5c38',
+    'a23f330c9391af6123e19ba315f0541de55ddf150f1597962c00b6000374c499',
+    '8d48c041e84827f9f1e8e286dd818b13df74abff6b3664dd834882181b2e47f5',
+})
+
+
 def render_request(request, metadata, *, label_tokens):
+    """Render only the four historical frozen request wires."""
+    return _render_request(request, metadata, label_tokens=label_tokens, allowed=_FROZEN_REQUESTS)
+
+
+def render_d03_request(request, metadata, *, label_tokens):
+    """Render only the ten exact frozen D03 request wires."""
+    return _render_request(request, metadata, label_tokens=label_tokens, allowed=_D03_FROZEN_REQUESTS)
+
+
+def _render_request(request, metadata, *, label_tokens, allowed):
     """Return ordered {question_id,text,utf8_sha256} records for frozen inputs.
 
     The input state is already a JSON-encoded *string* in the frozen request.
     It is preserved verbatim, not decoded and reserialized. This intentionally
-    refuses every request outside the four frozen, order-sensitive hashes.
+    refuses every request outside the selected fixed, order-sensitive hashes.
     """
     _validate_metadata(metadata)
     _require(type(label_tokens) is dict and set(label_tokens) == set(LETTERS)
              and all(type(t) is int and 0 <= t < metadata.tokenizer_vocab_size for t in label_tokens.values())
              and len(set(label_tokens.values())) == len(LETTERS), 'verified_labels_required')
     request = validate_request(request)
-    _require(digest_request(request) in _FROZEN_REQUESTS, 'frozen_request_required')
+    _require(digest_request(request) in allowed, 'frozen_request_required')
     _require(type(request['state']) is str, 'string_state_required')
     escape = lambda text: _break_special(text, metadata.control_spellings)
     state = escape(request['state'])

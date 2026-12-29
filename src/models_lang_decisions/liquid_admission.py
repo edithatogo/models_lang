@@ -46,6 +46,20 @@ BUDGETS: dict[str, object] = {
     "worker_seconds": 660, "cpu_threads": 3, "resident_limit_bytes": 6 * GIB,
     "gpu_layers": 0,
 }
+# Separate frozen D03 workload; only the population bounds differ.
+D03_CONDITION = "liquid_d1_q4_cpu_d03_v1"
+D03_PROTOCOL_ID = "d03-liquid-native-collection-preflight-v1"
+D03_PROTOCOL_SHA256 = "6cf70d8149e203c837ac30aef1c4323e84a592e50abe11d8c4ce660890f210e5"
+D03_FIXTURE_SHA256 = "8c8f94a797e88daa6e5442ea26b88ff1cca1c4744c30b34449a5dde94af7c1c2"
+D03_FROZEN_BUNDLE_SHA256 = "ece5c668aea37b0d9547dce6a14a9251292dac002f567b4ae896d9e0d9d1f99b"
+D03_BUDGETS: dict[str, object] = {**BUDGETS, "max_requests": 10, "max_answers": 111}
+D03_INPUT_REFERENCE: dict[str, object] = {
+    "consumer_revision": "f295b29315cc1763f73ed2d7b05212f6ed9cc52d",
+    "consumer_tree": "c2d14012c43e011ab0019106e34a53124f8a9396",
+    "original_archive_sha256": "a4cc3af4f182f4f903e9d50fb96c36e6472fb73848b7d61e47f301f8847f8c73",
+    "collection_sha256": "d88f232170440f806bc0b6c00912aba92a6a6ae61a450ccd580d35c776856d6f",
+    "bundle_file_sha256": "7e573e3fd0bc7152b6b7533cadbad60b4d0eaa3b6ff4f8dc80d82712e122fc5f",
+}
 # The executable is separately verified against its archive member and /proc.
 # These arguments run from the directory containing the verified model asset.
 SERVER_ARGUMENTS = (
@@ -117,6 +131,7 @@ def _runtime(value: object) -> dict[str, object]:
 
 def _tokenization(
     value: object, bundle: Mapping[str, object], runtime: Mapping[str, object],
+    *, request_count: int = 8, answer_total: int = 100,
 ) -> None:
     proof = as_object(value, "liquid_tokenization")
     _fixed_fields(proof, {
@@ -137,7 +152,7 @@ def _tokenization(
     require(type(proof.get("records")) is list, "liquid_token_records")
     records = cast(list[object], proof["records"])
     requests = cast(list[object], bundle["requests"])
-    require(len(records) == len(requests) == 8, "liquid_token_denominator")
+    require(len(records) == len(requests) == request_count, "liquid_token_denominator")
     seen_requests: dict[str, bytes] = {}
     answer_count = 0
     for supplied, source in zip(records, requests, strict=True):
@@ -169,35 +184,60 @@ def _tokenization(
                 "liquid_repeated_tokenization")
         seen_requests[request_digest] = token_bytes
         answer_count += len(questions)
-    require(answer_count == 100, "liquid_token_answer_denominator")
+    require(answer_count == answer_total, "liquid_token_answer_denominator")
 
 
 def validate_liquid_cpu_ready(
     bundle: Mapping[str, object], admission: Mapping[str, object],
 ) -> dict[str, object]:
-    """Validate declarations for this one condition; perform no I/O or inference."""
+    """Validate declarations for the historical condition only."""
+    return _validate_liquid_ready(bundle, admission, d03=False)
+
+
+def validate_liquid_d03_cpu_ready(
+    bundle: Mapping[str, object], admission: Mapping[str, object],
+) -> dict[str, object]:
+    """Validate the distinct D03 condition; never attest execution."""
+    return _validate_liquid_ready(bundle, admission, d03=True)
+
+
+def _validate_liquid_ready(
+    bundle: Mapping[str, object], admission: Mapping[str, object], *, d03: bool,
+) -> dict[str, object]:
     frozen = validate_bundle(bundle)
+    condition = D03_CONDITION if d03 else CONDITION
+    bundle_sha = D03_FROZEN_BUNDLE_SHA256 if d03 else FROZEN_BUNDLE_SHA256
+    expected_budgets = D03_BUDGETS if d03 else BUDGETS
     result = dict(admission)
     _fixed_fields(result, {
-        "schema_version": SCHEMA_VERSION, "execution_condition": CONDITION,
+        "schema_version": SCHEMA_VERSION, "execution_condition": condition,
         "purpose": "synthetic_native_canary", "qualification_status": "unqualified",
         "licence_disposition": "synthetic_research_permitted", "paid_fallback": False,
         "run_attempt": 1, "trigger": "workflow_dispatch", "runtime_ready": True,
-        "bundle_sha256": FROZEN_BUNDLE_SHA256,
+        "bundle_sha256": bundle_sha,
     }, "liquid_admission_condition")
     _fixed_fields(frozen, {
-        "schema_version": 2, "protocol_id": "liquid-issue-triage-functional-v1",
-        "protocol_sha256": PROTOCOL_SHA256, "fixture_sha256": FIXTURE_SHA256,
+        "schema_version": 2,
+        "protocol_id": D03_PROTOCOL_ID if d03 else "liquid-issue-triage-functional-v1",
+        "protocol_sha256": D03_PROTOCOL_SHA256 if d03 else PROTOCOL_SHA256,
+        "fixture_sha256": D03_FIXTURE_SHA256 if d03 else FIXTURE_SHA256,
         "candidate_id": MODEL, "checkpoint_revision": REVISION, "data_class": "synthetic",
         "model_alias": ALIAS, "score_semantics": SEMANTICS,
     }, "liquid_frozen_identity")
     for key in (*IDENTITY_FIELDS, *OPTIONAL_IDENTITY_FIELDS):
         require(result.get(key) == frozen[key], "liquid_admission_identity")
-    require(hashlib.sha256(request_bytes(frozen)).hexdigest() == FROZEN_BUNDLE_SHA256,
+    require(hashlib.sha256(request_bytes(frozen)).hexdigest() == bundle_sha,
             "liquid_frozen_bundle")
     budgets = as_object(result.get("budgets"), "liquid_budgets")
-    require(set(budgets) == set(BUDGETS), "liquid_budgets")
-    _fixed_fields(budgets, BUDGETS, "liquid_budgets")
+    require(set(budgets) == set(expected_budgets), "liquid_budgets")
+    _fixed_fields(budgets, expected_budgets, "liquid_budgets")
+    if d03:
+        inputs = as_object(result.get("d03_inputs"), "d03_input_reference")
+        require(set(inputs) == set(D03_INPUT_REFERENCE) | {"preflight_sha256", "manifest_sha256"},
+                "d03_input_reference")
+        _fixed_fields(inputs, D03_INPUT_REFERENCE, "d03_input_reference")
+        _digest(inputs["preflight_sha256"], "d03_preflight_digest")
+        _digest(inputs["manifest_sha256"], "d03_manifest_digest")
     context = as_object(result.get("runner_context"), "liquid_runner_context")
     _fixed_fields(context, {
         "route": "github_standard_public", "repository": "edithatogo/models_lang",
@@ -229,5 +269,6 @@ def validate_liquid_cpu_ready(
         "external_supervisor": True, "absolute_deadlines": True,
         "owned_process_group": True, "cleanup_reserved": True,
     }, "liquid_external_supervision")
-    _tokenization(result.get("tokenization"), frozen, runtime)
+    _tokenization(result.get("tokenization"), frozen, runtime,
+                  request_count=10 if d03 else 8, answer_total=111 if d03 else 100)
     return result
