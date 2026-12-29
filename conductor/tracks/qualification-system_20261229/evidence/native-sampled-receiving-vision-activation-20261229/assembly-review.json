@@ -1,0 +1,150 @@
+{
+  "admission": "none",
+  "base_revision": "8d3661f98bd821644538a2691ce97b222ee51e01",
+  "base_tree": "8627ed07b462c9d9b9887df1752af7569f8430bd",
+  "checks": {
+    "all_six_documents_equal_frozen_proposal": true,
+    "current_sampled_gate_remains_retired": true,
+    "dflash2_completed_pairs": 35,
+    "dflash2_planned_pairs": 64,
+    "exact_reader_guard_and_process_transition_remain_unknown": true,
+    "failed_arm": "070",
+    "failed_observation": {
+      "available_memory_bytes": 15554658304,
+      "errno": null,
+      "exception_category": "ValueError",
+      "proc_entry": "unknown",
+      "reader_stage": "process_tree_rss",
+      "rss_bytes": null
+    },
+    "failed_stage": "required_cleanup_RSS_observation",
+    "greedy_DFlash2_repetition_distinct_from_full_condition_and_identical_backend_replication": true,
+    "historical_hardware_document_prefix_preserved": true,
+    "image_encoding_preprocessing_inference_and_qualification_remain_unadmitted": true,
+    "later_response_terminal_ack_zero_exits_cleanup_and_rest_do_not_repair_failure": true,
+    "local_document_links_resolve": true,
+    "native_vision_observation_absent_and_not_inferred_from_CI": true,
+    "no_private_workspace_paths_or_Library_identifiers_in_new_text": true,
+    "personal_device_testing_remains_user_owned": true,
+    "received_completion_responses": 71,
+    "received_disabled_source_separate_from_pending_activation_receiving": true,
+    "reverse_patch_check_passed": true,
+    "sampled_counts": {
+      "completed": 70,
+      "failed": 1,
+      "not_attempted": 121,
+      "unsupported": 64
+    },
+    "sampled_original_failed_status_and_256_slot_denominator_preserved": true,
+    "unknown_dispatches": 0
+  },
+  "decision": "cleared_exact_current_documentation_and_activation_assembly",
+  "docs_patch_sha256": "7398c786a28c001cf7d1e3bb880bff21de5c2662a669bc078cacf356bf3cf4d0",
+  "existing_root_full_gate_log_reviewed": {
+    "existing_warnings": 1,
+    "log_sha256": "27d88b80146d62361abc7967d5b6a4a7a1de19dba25a2d938a794a2763ec14c0",
+    "rerun_by_reviewer": false,
+    "seconds": 71.49,
+    "skips": 7,
+    "strict_typechecked_files": 7,
+    "subtests_passed": 1189,
+    "tests_passed": 699
+  },
+  "five_activation_files_remain_exact": [
+    {
+      "bytes": 3423,
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-vision-load-activation-20261229/activation.json",
+      "sha256": "928531f02b7c84f43eb8e750e9bd0f973ba9acc93e2a4143dcb78f43656f4b01"
+    },
+    {
+      "bytes": 4308,
+      "path": "training/decision_models/paired_decoder_vision_load_condition.json",
+      "sha256": "e1c00941e154c2f02d9a2af3df813d243b2aeba3b9525c98326dcebb53610fab"
+    },
+    {
+      "bytes": 31887,
+      "path": "training/decision_models/paired_decoder_vision_load_condition.py",
+      "sha256": "070e116cbdca5fd5641a4c8f2dd40e99625d6753cbf95673d4cb3259dab96de0"
+    },
+    {
+      "bytes": 29862,
+      "path": "training/tests/test_paired_decoder_vision_admission.py",
+      "sha256": "f30f3642a21c9544e9eef2a9ffd044af4968ab90ba02e8a0f047a77b947f8b22"
+    },
+    {
+      "bytes": 27652,
+      "path": "training/tests/test_paired_decoder_vision_load_condition.py",
+      "sha256": "e45a939169310b85f25066737f768a3bf0b7ea615a0f788e237c0b6502adf7b6"
+    }
+  ],
+  "independent_remote_readme_checks": {
+    "hosted_existing_warnings": 1,
+    "hosted_offline_job": 162482748039,
+    "hosted_offline_run": 52518822807,
+    "hosted_skips": 7,
+    "hosted_subtests_passed": 1189,
+    "hosted_tests_passed": 698,
+    "pr_head": "7b8dea4dd76950b4e6608854f3e0e5bd173424d7",
+    "pr_native_skips": 4,
+    "pr_number": 86,
+    "pr_successful_checks": 10,
+    "received_native_skips": 4,
+    "received_revision": "8d3661f98bd821644538a2691ce97b222ee51e01",
+    "received_successful_checks": 12,
+    "strict_typechecked_files": 7,
+    "successful_push_workflows": 8
+  },
+  "native_or_model_execution": false,
+  "native_qualification": false,
+  "original_evidence_modified": false,
+  "preserved_condition_sha256": "27a76d9bcbc87652a63f3b70e786dc0cecff4c2a7a5478ed71121f1bbc5ea344",
+  "primary_repository_modified": false,
+  "prior_independent_source_reviews": {
+    "activation_sha256": "0e748cf2ba6de9cef499b6475759db59c3ed4f9e7c3647afadff48ae5c3e5e81",
+    "actual_sampled_evidence_sha256": "a0e14acdbe25e509e6f0c8aefb46b40794bcc92b7b29ed3eb453deed69892704",
+    "receiving_tools_sha256": "2727b9de9501342f94394e0640228f891f249a4e6b7dcab062be031dd1f3028a"
+  },
+  "profile": "qs04-sampled-receiving-vision-activation-assembly-docs-independent-review-v1",
+  "remote_mutations_performed": false,
+  "reviewed_document_files": [
+    {
+      "bytes": 45263,
+      "path": "conductor/tracks/qualification-system_20261229/index.md",
+      "sha256": "1b0cacde8d75ce9bf7b92ede16661c96476d41d7170f8134b4eb5c7f8996720b"
+    },
+    {
+      "bytes": 69668,
+      "path": "conductor/tracks/qualification-system_20261229/qs04-devices-runtimes.md",
+      "sha256": "2b523f1870fbf1a4d337354dd54d44473fd8a29cf1833063c43c3fcef485da0f"
+    },
+    {
+      "bytes": 18746,
+      "path": "docs/paired-decoder-native-greedy.md",
+      "sha256": "d262a8efaa14d23a29012799a319a645ed5899b23f62e74b911bbf3f34cd38e0"
+    },
+    {
+      "bytes": 5152,
+      "path": "docs/paired-decoder-native-sampled.md",
+      "sha256": "dd2c8396ca25c29801420a0796ba341c2f68ad924711a1189cc2d464047052f9"
+    },
+    {
+      "bytes": 6176,
+      "path": "docs/paired-decoder-vision-load-only.md",
+      "sha256": "3de058ac40efff1236804fc695b12168e8560e886b7092512f14b23cf2b70b17"
+    },
+    {
+      "bytes": 17471,
+      "path": "conductor/tracks/local-model-qualification_20261108/hardware-profiles.md",
+      "sha256": "2641f7a21d9851da0ca7b80db463f0fbbf9123fc8250a1ad0a0c36e273f98f9e"
+    },
+    {
+      "bytes": 3641,
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-vision-load-activation-20261229/README.md",
+      "sha256": "68e2139a2609e2318257470dfdcf879f6fb7c5e5a5dad05918b157ba3eab096b"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Six current-document changes and new activation README; activation byte identity rechecked. Sampled data/registry independent review is separate.",
+  "tests_run_for_this_documentation_review": false,
+  "unchanged_received_helpers": 20
+}

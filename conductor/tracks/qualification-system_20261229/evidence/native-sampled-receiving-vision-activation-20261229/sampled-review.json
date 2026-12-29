@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "profile": "qs04_sampled_compact_independent_review_v1",
+  "review_role": "Separate Conductor agent; read-only candidate review",
+  "status": "no_material_finding",
+  "base_revision": "8d3661f98bd821644538a2691ce97b222ee51e01",
+  "base_tree": "8627ed07b462c9d9b9887df1752af7569f8430bd",
+  "candidate_patch_sha256": "276be9430a4f5f9fa79fbe4d6fbec184bf57c37826172746baf42c6bfe40228b",
+  "candidate_manifest_sha256": "76a5807bca3a42cd1f36adab68906c307abe2c88728c952decaa976eaea8fe0c",
+  "changed_paths": [
+    {
+      "path": "catalog/qualifications.json",
+      "sha256": "915381ccc00087fdd19bf547959d65d5492773f9c607208bf60b8dcb485cdb0b",
+      "size_bytes": 68374
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/README.md",
+      "sha256": "0b718d6bdfa928031a541dc1818728f411f3d8d5d8a393ee1830c17f6b3b213a",
+      "size_bytes": 4606
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/manifest.json",
+      "sha256": "37335c079fbf77411f4abf7f4b92c46dc0ac3b04c16c8de9da0c215e659744ac",
+      "size_bytes": 3797
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/receipt.json",
+      "sha256": "6986af38ddba2281c8cac8f2b84d3f415000fe8157b5bc2e08421691d911ffa0",
+      "size_bytes": 235222
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/receiving-review.json",
+      "sha256": "61dac329d0743d3b3aea0e00249fbdd9af47e6eac840440c050bd6f62e8aab9b",
+      "size_bytes": 12495
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/rights-review.json",
+      "sha256": "bba776f9bdbac25daf8c31edc5ed577c232fb6806649bb4ee0979afb6fabbddb",
+      "size_bytes": 502
+    },
+    {
+      "path": "docs/qualification-status.md",
+      "sha256": "1f0bb418b2ffa2c7765083e811d25d5ef085a183e22682a3987b629006853743",
+      "size_bytes": 1975
+    }
+  ],
+  "scope": "Five-file receiving subset, two registry records and generated dashboard; no source/runtime change",
+  "archive": {
+    "size_bytes": 5576786,
+    "sha256": "31679ca0ce6cc467df8a8381fe17773af7a620f114812c12743ab9d5459a6396",
+    "filename": "models-lang-qs04-sampled-52515117129.zip",
+    "members": 1175,
+    "unique_referenced_members_checked": 17
+  },
+  "retained_original_receipt_and_rights_byte_identical_to_archive_and_reconstruction": true,
+  "all_archive_references_in_compact_manifest_and_review_exact": true,
+  "original_inventory_counts": {
+    "json": 1011,
+    "json_bytes": 4485767,
+    "complete_diagnostics": 153,
+    "diagnostic_bytes": 238146
+  },
+  "registry": {
+    "records": 15,
+    "prior_records": 13,
+    "added_records": 2,
+    "prior_objects_and_invalidations_unchanged": true,
+    "raw_prefix_bytes": 57192,
+    "raw_prefix_sha256": "d1f918b15d69086480655103fdeb70ec14d69a13f290c297f6a4fcaa3919c09a",
+    "original_suffix_bytes_unchanged": true,
+    "existing_package_validation": "passed",
+    "generated_dashboard_exact": "passed",
+    "exact_requested_selections": {
+      "lfm3-dflash2-sampled-cpu-52515117129": {
+        "status": "no_match",
+        "eligible": 0,
+        "execution_authorised": false
+      },
+      "lfm3-dspark-sampled-cpu-52515117129": {
+        "status": "no_match",
+        "eligible": 0,
+        "execution_authorised": false
+      }
+    }
+  },
+  "original_accounting": {
+    "planned_pairs": 128,
+    "planned_arm_slots": 256,
+    "arm_status_counts": {
+      "completed": 70,
+      "failed": 1,
+      "not_attempted": 121,
+      "unsupported": 64
+    },
+    "dflash2_complete_pairs": 35,
+    "dflash2_planned_pairs": 64,
+    "retained_responses": 71,
+    "unknown_dispatches": 0
+  },
+  "failed_arm": {
+    "ordinal": 70,
+    "method": "dflash2",
+    "arm": "accelerated",
+    "original_status": "failed",
+    "score_fields_remain_null": true,
+    "rss_bytes": null,
+    "available_bytes": 15554658304,
+    "reader_diagnostic": {
+      "errno": null,
+      "exception_kind": "ValueError",
+      "proc_entry": "unknown",
+      "reader_stage": "process_tree_rss"
+    },
+    "underlying_guard_or_process_transition": "not_established",
+    "completion_promoted": false
+  },
+  "source_target_runtime_hardware_fixture_rights_bindings_reconciled": true,
+  "private_library_locators_and_local_receiving_paths_absent": true,
+  "original_files_modified": false,
+  "native_or_runtime_calls": 0,
+  "finalizer_calls": 0,
+  "remote_operations": 0,
+  "native_qualification": false,
+  "admission": "none",
+  "limitations": [
+    "The original native run failed; complete export and consistent receiving do not promote it.",
+    "Root and CI previously verified the complete original native export. This review checked the archive digest/membership and every compact archive reference, and compared all 256 retained outcome identities; it did not rerun the native verifier or recompute task metrics.",
+    "The prior source-bound verification remains an archived assertion. Local hashes do not authenticate GitHub/device/reviewer identity.",
+    "Both added records remain functional failed/blocked, quality null, zero independent groups and approval none. No task, distributional-equivalence, vision or personal-device claim is introduced.",
+    "Hosted receiving and the separate vision activation are outside this read-only candidate review."
+  ]
+}

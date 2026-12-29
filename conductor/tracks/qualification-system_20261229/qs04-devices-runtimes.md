@@ -1,6 +1,6 @@
 # QS-04: devices and runtimes
 
-**Status: six hosted inventories, three text load profiles and one complete 64-arm greedy run are observed. The fourth repeat failed at 38/1/25 completed/failed/unattempted. DFlash2 output repeated across two actual CPU/backends; DSpark/full-condition repetition remains incomplete. Both receiving bundles and thirteen functional records are received in #83. Diagnostic-only and sampled source are received in #84; activation #85 dispatched sampled run 52515117129 from its pinned source. Exact receiving remains separate. The new vision load source is disabled pending receiving and activation, and retires the current sampled gate because shared helpers change. Vision execution, personal-device testing and independent task qualification remain open. All failed observations are preserved.**
+**Status: six hosted inventories, three text load profiles and one complete 64-arm greedy run are observed. The fourth greedy failure is preserved; DFlash2 repeats across two CPU/backends, while full-condition repetition remains incomplete. The sampled run failed with 70 completed / 1 failed / 121 unattempted / 64 unsupported slots; its exact receiving bundle is prepared. Vision load source is received in #86 and a separate activation candidate binds that source. Vision image inference/replay remains held, personal-device tests remain user-owned, and no task qualification is admitted.**
 This is the current C2/C4/C5 work plan within the
 [qualification-system track](index.md#qs-04--device-runtime-and-optimisation).
 Initial source reconciliation used `9a44504074cf29beeb7e979b310648ec3e623882`.
@@ -81,7 +81,9 @@ these snapshots do not establish model runtime support.
 | LFM3 text/vision assets | Seven of seven historical file-byte checks matched; temporary weights were deleted | Verify current local assets before a run; metadata and earlier checks do not establish current possession |
 | LFM3 runtime/reader preflight | Corrected run `52479507213` completed exact preparation and all three load profiles; eight prompt IDs and rendered-prompt witnesses match across profiles | Load readiness establishes no decoder fidelity. The later greedy run records partial completion and draft activity separately below |
 | Paired runtime implementation | All three text load profiles completed. One full greedy run completed; the fourth failed a required live cleanup RSS observation, with its terminal acknowledgement and later cleanup/rest/zero exits retained | Original evidence and diagnostic-only source are received in #83/#84. DSpark/full-condition repetition remains incomplete; no resource limit or failed state is relaxed |
-| Paired greedy, sampled and vision results | DFlash2 completed 16/16 matching pairs in both latest runs, with positive activity and equal corresponding outputs. Actual 8573C/Sapphire Rapids and 8370C/Ice Lake profiles differ. DSpark completed 16/16 then 3/16. Both receiving bundles and thirteen functional records received in #83; exact text DSpark sampled condition remains source-bound unsupported | Repeated declared-host-class output is not identical-backend replication. Source is received in #84 and separate manual activation binds it; native sampled/vision results remain absent |
+| Paired greedy results | DFlash2 completed 16/16 matching pairs in both latest runs, with positive activity and equal corresponding outputs. Actual 8573C/Sapphire Rapids and 8370C/Ice Lake profiles differ. DSpark completed 16/16 then 3/16. Both bundles and thirteen functional records received in #83 | Repeated declared-host-class output is not identical-backend replication; full-condition repetition remains incomplete |
+| Sampled text | Run `52515117129` failed with 70 completed / 1 failed / 121 unattempted / 64 unsupported slots, 35/64 complete DFlash2 pairs and 71 retained responses. The exact bundle is prepared for receiving; the current source gate is retired | Preserve the failed RSS observation and unknown underlying cause. No distributional-equivalence, direct verifier-branch or task-quality admission |
+| Vision load source | Disabled source, strict receiver and manual workflow received in #86. A separate activation candidate binds its actual source/tree and unchanged helpers for standard, DFlash2 and DSpark load readiness | Receive activation and collect exact native load evidence. Image preprocessing, inference/replay and head-specific sampled support remain held or unverified |
 
 Sources: [public CPU resource receipt](../local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/public-cpu-resource-preflight.json),
 [Liquid functional receipt](../local-model-qualification_20261108/liquid-cpu-functional-receipt-20261229.md),
@@ -704,7 +706,7 @@ only the greedy text parent; it does not execute these extensions.
 
 | Frozen extension | Pairs / arms | Concrete remaining implementation |
 | --- | ---: | --- |
-| Sampled text | 128 / 256 | Text DSpark probabilistic-draft/rejection condition is source-bound unsupported (64 pairs / 128 arms retained, no sampled observations). The held DFlash2 sampler/RNG contract is received in #80; extension receipt binding, a separate execution condition and native probabilistic verification remain required |
+| Sampled text | 128 / 256 | DFlash2's activated run failed with 35/64 pairs complete and 71 retained responses; exact receiving is prepared. Text DSpark retains 64 held baselines and 64 unsupported accelerated slots, with no observations. The current gate is retired; any later observation needs its own received source binding. Distributional equivalence and direct verifier-branch evidence remain absent |
 | Greedy image-text | 32 / 64 | Fresh verification of the four vision files, projector loading, multimodal rendering/encoding witnesses, vision-aware native collection and contrast-group scoring |
 | Sampled image-text | 128 / 256 | Both sets of prerequisites, independently established for the exact vision heads |
 
@@ -880,6 +882,45 @@ activation reference to null. The original activation, source and dispatched
 run remain unchanged; the [retirement receipt](evidence/native-sampled-retirement-20261229/retirement.json)
 records that separation. No old failed result or unsupported slot is repaired.
 
+### Sampled failure retained and vision load activation prepared
+
+The [sampled receiving bundle](evidence/native-sampled-20261229/run-52515117129/README.md)
+records the failed manual attempt-1 run
+[52515117129 / job 162470708808](https://github.com/edithatogo/models_lang/actions/runs/52515117129/job/162470708808)
+on received source `a519efb1c4577c150fe97a4e292cdf81faae2f89`.
+The full 128-pair / 256-slot plan remains: **70 completed, one failed,
+121 unattempted and 64 unsupported slots**. DFlash2 completed 35/64 pairs,
+with 70 completed arms, one failed arm and 57 unattempted arms; DSpark retains
+64 held baselines and 64 unsupported accelerated slots. There are 71 retained
+completion responses and zero unknown dispatches. The exact receiving bundle
+is prepared; it preserves the original failed result and admits no qualification.
+
+Arm `070`, accelerated DFlash2, failed a required cleanup RSS observation:
+RSS is null while available memory is 15,554,658,304 bytes. The bounded
+diagnostic identifies `process_tree_rss` and `ValueError`, with errno null and
+proc entry unknown. The exact reader guard and process/thread transition
+remain unestablished. The response, terminal acknowledgement, later zero exits
+and confirmed cleanup/rest do not repair the failed arm. Its final scores
+remain null. These repeated authored cases and partial sampled results establish
+neither independent task quality nor distributional equivalence.
+
+[PR #86](https://github.com/edithatogo/models_lang/pull/86) received the disabled
+vision load source and sampled-gate retirement at
+`8d3661f98bd821644538a2691ce97b222ee51e01`, tree
+`8627ed07b462c9d9b9887df1752af7569f8430bd`. The separate
+[vision activation candidate](evidence/native-vision-load-activation-20261229/activation.json)
+binds that exact received source, its retained review and unchanged helpers,
+including the resource sampler. The preserved condition digest is
+`27a76d9bcbc87652a63f3b70e786dc0cecff4c2a7a5478ed71121f1bbc5ea344`.
+Activation receiving precedes one explicit manual attempt-1 observation on
+standard public `ubuntu-24.04`, within the existing US$0, four-CPU, 3,300-second
+condition and 60-second terminal reserve. All three load slots are retained.
+This scope verifies the four exact assets/licences and projector with health
+and properties requests; image encoding, preprocessing verification, native
+image inference/replay and vision-head sampled admission remain held. No vision
+observation is supplied by the activation. Personal-device tests remain the
+user's local follow-up.
+
 ## Bounded remaining acceptance
 
 This checklist separates completed evidence slices from the remaining QS-04
@@ -891,9 +932,9 @@ personal-device testing back into this hosted session.
 | Hosted inventory and load readiness | Received: six hosted inventory profiles and 3/3 exact text load profiles with retained witnesses and cleanup. Preserve the original failures and unknown measurements. | Completed hosted snapshots; no personal-device equivalence or decoder-fidelity inference. |
 | Corrected greedy text | One complete full run, followed by the independently verified fourth failure at 38/1/25 arms. DFlash2 completed 16/16 pairs in both; DSpark completed 16/16 then 3/16. Both receiving bundles and the thirteen-record registry received in #83; diagnostic-only source is received in #84. | Keep all failures and full denominators. Later cleanup or a retained response does not repair a failed live resource observation. |
 | C4 run-twice reproducibility | All 32 corresponding DFlash2 outputs repeat across the two observed public CPU/backend profiles. DSpark and the full 64-arm condition have one complete run. | This is declared-host-class functional repetition, not identical-device/backend replication. Full-condition repetition and broader device qualification remain open. |
-| DFlash2 sampled text | Collector, ledger, exact-byte exporter, diagnostic detail and strict receiver/workflow are received in #84. Activation #85 dispatched one observation of the frozen 64 pairs / 128 arms at run 52515117129; exact result receiving remains separate. The next shared-helper revision retires the current sampled gate. | Preserve all 256 sampled-text slots, existing descriptive projections and exact seeds/order. No sampled observation or equivalence claim currently exists. |
+| DFlash2 sampled text | Source #84 and activation #85 produced failed run `52515117129`: 35/64 pairs and 70/128 arms complete, one failed arm and 57 unattempted DFlash2 arms, with 71 retained responses. The exact receiving bundle is prepared. Source #86 retired the current sampled gate. | Keep the full 256-slot plan, including 64 held DSpark baselines and 64 unsupported accelerated slots. The unavailable cleanup RSS and unknown underlying cause remain recorded; no equivalence or direct verifier-branch admission. |
 | Exact text DSpark sampled condition | Received source-bound unsupported classification for the probabilistic-draft/rejection condition; keep all 64 pairs / 128 slots and zero sampled observations. No fallback substitution. | Compatibility conclusion is resolved for these exact identities; it is not an executed sampled canary or a claim about another head/runtime. |
-| Greedy and sampled vision | Disabled three-profile load source, strict source receiver and manual workflow are implemented. Receive and activate that source, then observe exact runtime/assets/projector readiness. Image encoding, preprocessing witnesses and contrast-group scoring remain a separate subsequent increment. Preserve the frozen 32 greedy and 128 sampled pairs and verify each sampled head's actual path independently. | Separate bounded hosted conditions; vision heads remain unverified. |
+| Greedy and sampled vision | Three-profile load source, strict receiver and manual workflow received in #86. The separate activation candidate binds its exact source/tree and preserved condition; receive it before one bounded native load observation. | All four assets/projector and three load profiles need actual receipts. Image encoding, preprocessing and native image-transaction/replay remain held; preserve 32 greedy and 128 sampled pairs and verify each vision head's sampled path independently. |
 | Personal-device evidence | Await the user's local inventory and runtime-test receipts. The current paired native interfaces are hosted-only; personal runtime qualification still needs a device-specific local condition/collector and actual outcome/cleanup evidence. | User-owned local follow-up under the [handoff instructions](../../../docs/device-inventory.md#personal-device-handoff); no remote connection or access setup is requested. Inventory remains distinct from runtime qualification. |
 | Useful task qualification / C5 | Receive independent labels, source-grouped splits, prespecified criteria, task metrics and uncertainty, plus resource and review-burden evidence through QS-03. | Existing consumer task owner and evaluator; authored fixtures and repeated decoder canaries do not replace this evidence. |
 

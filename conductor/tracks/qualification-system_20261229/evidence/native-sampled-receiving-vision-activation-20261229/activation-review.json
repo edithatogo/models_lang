@@ -1,0 +1,110 @@
+{
+  "actual_disabled_receiving": {
+    "merge_identity_independently_read_from_GitHub": true,
+    "merged": true,
+    "pull_request": 86,
+    "pull_request_url": "https://github.com/edithatogo/models_lang/pull/86",
+    "repository": "edithatogo/models_lang",
+    "revision": "8d3661f98bd821644538a2691ce97b222ee51e01",
+    "source_review_sha256": "a1493bfb3abbb153108bf235643a63e8a539e9c8d601ced2d2020c4d1ca5cd0c",
+    "tree": "8627ed07b462c9d9b9887df1752af7569f8430bd"
+  },
+  "admission": "none",
+  "author_review_sha256": "fd22a31ee365e87918df95c14f8cbf438e218dd6b6dfbf2184f3e02552031315",
+  "code_and_condition": {
+    "activation_bytes_sha256": "928531f02b7c84f43eb8e750e9bd0f973ba9acc93e2a4143dcb78f43656f4b01",
+    "all_other_condition_fields_and_asset_order_unchanged": true,
+    "bounds_and_default_false_manual_workflow_unchanged": true,
+    "condition_changes_only": [
+      "execution_enabled",
+      "received_activation"
+    ],
+    "controller_changes_only": [
+      "CONDITION_SHA256",
+      "NATIVE_VISION_LOAD_ENABLED"
+    ],
+    "current_activation_admission_checked_without_acquisition_or_execution_context": true,
+    "exact_source_binding_count": 22,
+    "exact_unchanged_helpers": 20,
+    "frozen_vision_greedy_arm_slots": 64,
+    "frozen_vision_sampled_arm_slots": 256,
+    "full_original_denominators_and_failed_unknown_outcomes_preserved": true,
+    "helper_and_workflow_bytes_equal_received_disabled_source": true,
+    "new_condition_gate": true,
+    "new_controller_source_gate": true,
+    "preserved_condition_sha256": "27a76d9bcbc87652a63f3b70e786dc0cecff4c2a7a5478ed71121f1bbc5ea344",
+    "receiver_and_Git_ancestry_validation_unchanged": true,
+    "source_gate_and_condition_gate_matrix_preserved_with_explicit_authored_held_fixtures": true,
+    "source_tree_ancestry_uncommitted_activation_and_helper_drift_controls_retained": true,
+    "standard_dflash2_dspark_load_profiles_preserved": true
+  },
+  "decision": "cleared_exact_activation_source_candidate",
+  "files": [
+    {
+      "bytes": 3423,
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-vision-load-activation-20261229/activation.json",
+      "sha256": "928531f02b7c84f43eb8e750e9bd0f973ba9acc93e2a4143dcb78f43656f4b01"
+    },
+    {
+      "bytes": 4308,
+      "path": "training/decision_models/paired_decoder_vision_load_condition.json",
+      "sha256": "e1c00941e154c2f02d9a2af3df813d243b2aeba3b9525c98326dcebb53610fab"
+    },
+    {
+      "bytes": 31887,
+      "path": "training/decision_models/paired_decoder_vision_load_condition.py",
+      "sha256": "070e116cbdca5fd5641a4c8f2dd40e99625d6753cbf95673d4cb3259dab96de0"
+    },
+    {
+      "bytes": 29862,
+      "path": "training/tests/test_paired_decoder_vision_admission.py",
+      "sha256": "f30f3642a21c9544e9eef2a9ffd044af4968ab90ba02e8a0f047a77b947f8b22"
+    },
+    {
+      "bytes": 27652,
+      "path": "training/tests/test_paired_decoder_vision_load_condition.py",
+      "sha256": "e45a939169310b85f25066737f768a3bf0b7ea615a0f788e237c0b6502adf7b6"
+    }
+  ],
+  "image_encoding_authorised": false,
+  "independent_private_validation": {
+    "base_revision": "8d3661f98bd821644538a2691ce97b222ee51e01",
+    "errors": 0,
+    "exact_five_path_patch": true,
+    "failures": 0,
+    "local_commit": "a6229fb387b878f3ec44bd62d1ec0bfe3da670c3",
+    "local_only_not_GitHub_receiving": true,
+    "same_tree_as_author_candidate": true,
+    "seconds": 2.174,
+    "skips": 0,
+    "test_log_sha256": "ab0800bf9a373121b0c99005fb40b74011c1b465faebe82ca9ad8f043451c62a",
+    "test_modules": [
+      "training.tests.test_paired_decoder_vision_load_condition",
+      "training.tests.test_paired_decoder_vision_admission"
+    ],
+    "tests": 35,
+    "tree": "1b7bb8b857ef243006258faf6f1c2a674881405f",
+    "working_tree_clean_after_tests": true
+  },
+  "inference_authorised": false,
+  "model_or_runtime_executed": false,
+  "native_or_workflow_dispatched": false,
+  "native_qualification": false,
+  "original_evidence_modified": false,
+  "primary_repository_sources_edited": false,
+  "profile": "qs04-vision-load-activation-independent-review-v1",
+  "remote_mutations_performed": false,
+  "reviewed_patch": {
+    "bytes": 15902,
+    "filename": "qs04-vision-activation-source.patch",
+    "sha256": "31de7979316a78f1d8856fe06e49d4bddd368172504926412a0eedbfcbd69417"
+  },
+  "schema_version": 1,
+  "scope": "Independent source and authored-test review; no actual vision readiness or inference observation.",
+  "scope_limits": [
+    "The activation candidate has been validated in a private local commit. It still requires normal hosted receiving before any public-main manual use.",
+    "The activation assertion binds actual received disabled source and exact local Git ancestry; source identity does not itself authenticate reviewer independence or a hosted device observation.",
+    "Admission covers only the existing fixed public CPU three-profile load/readiness condition. Image encoding, multimodal preprocessing, prompt execution and inference remain unauthorized by this activation.",
+    "No actual vision load outcome, draft activity, task quality or native qualification was inferred from these authored tests."
+  ]
+}

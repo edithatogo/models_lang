@@ -197,3 +197,19 @@ receiving and a manual workflow, with both switches false and activation null.
 It makes no image-encoding or completion request. The source increment retires
 the current sampled gate because shared helpers change, retaining the original
 activation and dispatched source. Personal-device tests remain user-owned.
+
+## Sampled failure and vision load activation — 29 December 2026
+
+The [sampled receiving bundle](../qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/README.md)
+preserves failed run `52515117129`: 70 completed, one failed, 121 unattempted and
+64 unsupported slots; 35 DFlash2 pairs and 71 retained responses. Arm `070`'s
+required cleanup RSS observation was unavailable. The exact reader guard and
+process/thread transition remain unknown; its later cleanup and zero exits do
+not repair the failure. The bundle is prepared for receiving.
+
+Vision load source was received in #86 at
+`8d3661f98bd821644538a2691ce97b222ee51e01`. Its separate activation candidate
+binds that source/tree for three-profile load readiness only; native vision
+load evidence is still absent. Image preprocessing and native image inference/
+replay remain held. These hosted changes add no personal-device observation;
+local inventory and runtime tests remain user-owned follow-up.

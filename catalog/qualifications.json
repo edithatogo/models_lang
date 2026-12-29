@@ -1184,6 +1184,219 @@
         "All 39 attempted arms have confirmed cleanup/rest and zero child exits; temporary assets were removed. Resource samples are not true peaks, and energy/temperature are unmeasured.",
         "All earlier records and original outcomes remain unchanged."
       ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "lfm3-dflash2-sampled-cpu-52515117129",
+      "candidate_id": "LiquidAI/LFM3-1.7B-GGUF",
+      "checkpoint_revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "source_revision": "a519efb1c4577c150fe97a4e292cdf81faae2f89",
+      "task_id": "lfm3-sampled-and-vision-extension-20261223:sampled-text",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-xeon8370c-cpu4-0a983a34",
+      "runtime_id": "llama.cpp-b13358:08c00f2becc85024ef5cb4d705e402bf9a65b0a0:QAD-Q4_0:dflash2:sampled:cpu4",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "personal_noncommercial_synthetic_development_canary",
+      "qualification_scope": "functional",
+      "status": "failed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "5ad3ce35a38e1a94711ebc4fb0d1d6acdd07ae211b3baabc74f89e8a63b10f78",
+        "planned_cases": 64,
+        "observed_cases": 35,
+        "independent_groups": 0,
+        "grouping": "Eight authored fixtures repeated eight times; 64 paired comparisons / 128 arm slots for this method. Observed cases count pairs with both arms complete. Repeats and arms provide no independent task groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "completed_pairs": {
+          "value": 35,
+          "unit": "count",
+          "sample_count": 64,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "completed_arm_slots": {
+          "value": 70,
+          "unit": "count",
+          "sample_count": 128,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "failed_arm_slots": {
+          "value": 1,
+          "unit": "count",
+          "sample_count": 128,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "unattempted_arm_slots": {
+          "value": 57,
+          "unit": "count",
+          "sample_count": 128,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "unsupported_arm_slots": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 128,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "retained_completion_responses": {
+          "value": 71,
+          "unit": "count",
+          "sample_count": 128,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "accelerated_draft_activity_observations": {
+          "value": 35,
+          "unit": "count",
+          "sample_count": 64,
+          "independent_groups": 0,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/receipt.json",
+          "sha256": "6986af38ddba2281c8cac8f2b84d3f415000fe8157b5bc2e08421691d911ffa0"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/manifest.json",
+          "sha256": "37335c079fbf77411f4abf7f4b92c46dc0ac3b04c16c8de9da0c215e659744ac"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/receiving-review.json",
+          "sha256": "61dac329d0743d3b3aea0e00249fbdd9af47e6eac840440c050bd6f62e8aab9b"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/rights-review.json",
+          "sha256": "bba776f9bdbac25daf8c31edc5ed577c232fb6806649bb4ee0979afb6fabbddb"
+        }
+      ],
+      "limitations": [
+        "The sampled run failed after 70 completed slots and one failed accelerated arm; 57 DFlash2 slots remained unattempted. All 64 DSpark baselines remained held and all 64 accelerated slots unsupported. The full 256-slot denominator is retained.",
+        "DFlash2 completed 35/64 pairs with 71 retained responses. Its failed arm remains unscored despite a valid response, terminal acknowledgement and later cleanup. The retained cleanup RSS reader raised ValueError; its exact guard and process transition are not established.",
+        "The exact DSpark text-head probabilistic condition is blocked by received has_markov_context=false evidence. Zero completed pairs reflects no collection, not measured task quality or absence of drafting. It is not a general DSpark or vision-head result.",
+        "DFlash2 content correctness was 25/35 baseline and 22/35 accelerated among completed responses; these are descriptive authored-canary counts, not an independent task-quality estimate. Quality remains null, independent groups zero and approval none.",
+        "Positive drafting was reported in all 35 completed DFlash2 accelerated arms. Source-bound configuration does not prove a directly observed probabilistic verifier branch. No seedwise equality, greedy fidelity, equivalence or general speedup is claimed.",
+        "The archive hash binds the complete retained JSON/log export; this registry verifies only the five-file receiving subset and does not retrieve or authenticate external bytes.",
+        "All attempted cleanup/rest and zero exits are recorded; assets were removed. Resources are sampled, not true peaks. Energy and temperature are unmeasured.",
+        "Earlier records, original outcomes and invalidations remain unchanged. No task/service, vision or personal-device qualification is established."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "lfm3-dspark-sampled-cpu-52515117129",
+      "candidate_id": "LiquidAI/LFM3-1.7B-GGUF",
+      "checkpoint_revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "source_revision": "a519efb1c4577c150fe97a4e292cdf81faae2f89",
+      "task_id": "lfm3-sampled-and-vision-extension-20261223:sampled-text",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-xeon8370c-cpu4-0a983a34",
+      "runtime_id": "llama.cpp-b13358:08c00f2becc85024ef5cb4d705e402bf9a65b0a0:QAD-Q4_0:dspark:sampled:cpu4",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "personal_noncommercial_synthetic_development_canary",
+      "qualification_scope": "functional",
+      "status": "blocked",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "5ad3ce35a38e1a94711ebc4fb0d1d6acdd07ae211b3baabc74f89e8a63b10f78",
+        "planned_cases": 64,
+        "observed_cases": 0,
+        "independent_groups": 0,
+        "grouping": "Eight authored fixtures repeated eight times; 64 paired comparisons / 128 arm slots for this method. Observed cases count pairs with both arms complete. Repeats and arms provide no independent task groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "completed_pairs": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 64,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "completed_arm_slots": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 128,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "failed_arm_slots": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 128,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "unattempted_arm_slots": {
+          "value": 64,
+          "unit": "count",
+          "sample_count": 128,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "unsupported_arm_slots": {
+          "value": 64,
+          "unit": "count",
+          "sample_count": 128,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "retained_completion_responses": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 128,
+          "independent_groups": 0,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/receipt.json",
+          "sha256": "6986af38ddba2281c8cac8f2b84d3f415000fe8157b5bc2e08421691d911ffa0"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/manifest.json",
+          "sha256": "37335c079fbf77411f4abf7f4b92c46dc0ac3b04c16c8de9da0c215e659744ac"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/receiving-review.json",
+          "sha256": "61dac329d0743d3b3aea0e00249fbdd9af47e6eac840440c050bd6f62e8aab9b"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/rights-review.json",
+          "sha256": "bba776f9bdbac25daf8c31edc5ed577c232fb6806649bb4ee0979afb6fabbddb"
+        }
+      ],
+      "limitations": [
+        "The sampled run failed after 70 completed slots and one failed accelerated arm; 57 DFlash2 slots remained unattempted. All 64 DSpark baselines remained held and all 64 accelerated slots unsupported. The full 256-slot denominator is retained.",
+        "DFlash2 completed 35/64 pairs with 71 retained responses. Its failed arm remains unscored despite a valid response, terminal acknowledgement and later cleanup. The retained cleanup RSS reader raised ValueError; its exact guard and process transition are not established.",
+        "The exact DSpark text-head probabilistic condition is blocked by received has_markov_context=false evidence. Zero completed pairs reflects no collection, not measured task quality or absence of drafting. It is not a general DSpark or vision-head result.",
+        "DFlash2 content correctness was 25/35 baseline and 22/35 accelerated among completed responses; these are descriptive authored-canary counts, not an independent task-quality estimate. Quality remains null, independent groups zero and approval none.",
+        "Positive drafting was reported in all 35 completed DFlash2 accelerated arms. Source-bound configuration does not prove a directly observed probabilistic verifier branch. No seedwise equality, greedy fidelity, equivalence or general speedup is claimed.",
+        "The archive hash binds the complete retained JSON/log export; this registry verifies only the five-file receiving subset and does not retrieve or authenticate external bytes.",
+        "All attempted cleanup/rest and zero exits are recorded; assets were removed. Resources are sampled, not true peaks. Energy and temperature are unmeasured.",
+        "Earlier records, original outcomes and invalidations remain unchanged. No task/service, vision or personal-device qualification is established."
+      ]
     }
   ],
   "invalidations": []

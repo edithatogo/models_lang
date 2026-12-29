@@ -31,7 +31,7 @@ training campaign is implied by a source implementation.
 | Exact consumer replay | Eight of eight rows take maintainer review; zero eligible rerank rows and zero reranker observations | Ranking effectiveness or independent labelled examples |
 | Earlier Liquid run | Run 52434072150 remains failed because final supervision failed | A retrospective pass after the later repair |
 | Nemotron CPU canary | Three of four responses completed; fourth reached its declared timeout; further trained execution disabled | Completed canary or model qualification |
-| Device matrix | Candidate profiles and runtime hypotheses | Actual support on the user's machines |
+| Device matrix | Six hosted inventory receipts and source-bound public CPU runtime observations | Actual support on the user's machines; personal testing remains user-owned |
 | OpenVINO smoke | Synthetic training/export/quantisation pipeline; INT8 mean latency was slower in that tiny experiment | Real-checkpoint quality, fidelity or acceleration |
 | Catalogue | Discovery entries, including unresolved revisions | Execution eligibility or task qualification |
 
@@ -53,7 +53,7 @@ Work-package IDs are local to this track and do not renumber C1–C7 or consumer
 | QS-01 / P0 | C1, C4, C7 | Consolidate current documentation and historical ledger; provide one deterministic command covering all active offline tests, catalogue/contract checks and conflict markers; run it in ordinary PR CI. Preserve existing specialised CI and CodeQL. Keep historical evidence outside automatic dependency updates. | Received in #64 for the common harness and provenance guards; hosted checks passed and quality issues were reconciled |
 | QS-02 / P1 | C1, C4, C5, C7 | Add a versioned qualification registry with exact identities, evidence links, statuses, units, denominators and invalidation; validate offline. Add deterministic constraint selection that returns qualifying exact profiles or an explicit no-match. Preserve v1 historical result compatibility. | Initial registry, selector and generated report received in #64; no task-qualified entry inferred |
 | QS-03 / P0 | C3, C5, C7 | Complete useful consumer decision/reranker comparisons with independent labels and grouped holdout; compare deterministic, classical, native-decision, structured-generative and conditional-rerank routes on matched inputs and budgets. | Review-only intake received in #67; compatible collector profile implemented. Qwen acquisition repair, paired native observations and independent labels remain open |
-| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Six hosted inventories and 3/3 text load profiles observed. One complete 64-arm greedy run; fourth repeat failed at 38/1/25 completed/failed/unattempted. DFlash2 repeated all 16 pairs across two observed CPU/backends; DSpark/full-condition repetition remains incomplete. Evidence and thirteen functional records received in #83. Sampled source #84 and activation #85 are received; one pinned sampled observation was dispatched as 52515117129 and requires exact receiving. Disabled vision load source and its source receiver/workflow are implemented; the current sampled gate is retired as shared helpers change. Vision execution and task qualification remain open. Personal testing is user-owned |
+| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Six hosted inventories and 3/3 text load profiles observed. Greedy has one full run and preserved fourth-run failure; DFlash2 repeats across two CPU/backends, while full-condition repetition remains open. The sampled run failed at 70 completed / 1 failed / 121 unattempted / 64 unsupported slots; its receiving bundle is prepared. Vision load source is received in #86, with a separate three-profile activation candidate bound to that exact source. Image inference/replay and task qualification remain held; personal testing is user-owned |
 | QS-05 / P2 | C3, C4, C5, C6 | Make training/retrieval preparation reproducible; pin source/data revisions, seeds and splits; validate all dataset rows; improve retrieval persistence where evidenced. Compare prompt/retrieval/calibration before adaptation and compare exports on a held-out set. | Bounded revision/seed, Intel evaluation/padding, grouped ColBERT validation and sidecar corrections received in #64; scientific and runtime validation remain |
 | QS-06 / P1–P2 | C1, C7 | Version releases and compatibility; preserve large permitted evidence at immutable archive revisions; generate reports from the registry; verify effective repository protection and settle root code licensing. | Package source and generated report received in #64; publication, archive and owner/admin decisions remain open |
 
@@ -232,8 +232,18 @@ applicable PR checks and eleven receiving checks passing. Its exact log export
 closes the independent full-byte replay gap. The
 [separate activation receipt](evidence/native-sampled-activation-20261229/activation.json)
 binds that source for one bounded diagnostic observation after activation
-receiving. No native sampled result or full C4 reproducibility is claimed. The
-[sampled compatibility review](evidence/native-compatibility-20261229/), received
+receiving. That activation was received in #85. The
+[failed sampled observation](evidence/native-sampled-20261229/run-52515117129/README.md)
+retains 70 completed, one failed, 121 unattempted and 64 unsupported slots,
+35 complete DFlash2 pairs and 71 responses. Its bundle is prepared for receiving;
+the failed required cleanup RSS observation is preserved and its underlying
+cause remains unknown. Vision load source was subsequently received in #86 at
+`8d3661f98bd821644538a2691ce97b222ee51e01`; the separate
+[activation candidate](evidence/native-vision-load-activation-20261229/activation.json)
+binds that actual commit and tree for three-profile load readiness only.
+Activation receiving and the first vision load observation remain separate;
+native image inference/replay is held. Full-condition C4 reproducibility is
+still open. The [sampled compatibility review](evidence/native-compatibility-20261229/), received
 in #79, binds the observed text DSpark flag and pinned source: its exact probabilistic-
 draft/rejection condition is unsupported, with all 64 pairs / 128 arm slots
 retained and no sampled observations. Raw GGUF flag presence is unknown;

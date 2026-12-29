@@ -1,0 +1,336 @@
+{
+  "actual_run_conclusion": "failure",
+  "actual_run_event": "workflow_dispatch",
+  "actual_run_status": "completed",
+  "admission": "none",
+  "all_256_original_outcomes_preserved": true,
+  "archive": {
+    "complete_diagnostics": 153,
+    "diagnostic_bytes": 238146,
+    "filename": "models-lang-qs04-sampled-52515117129.zip",
+    "members": 1175,
+    "original_json_bytes": 4485767,
+    "original_json_files": 1011,
+    "sha256": "31679ca0ce6cc467df8a8381fe17773af7a620f114812c12743ab9d5459a6396",
+    "size_bytes": 5576786
+  },
+  "arm_status_counts": {
+    "completed": 70,
+    "failed": 1,
+    "not_attempted": 121,
+    "unsupported": 64
+  },
+  "bounded_evidence_export_step_conclusion": "success",
+  "collector_source_bindings_verified": 20,
+  "completed_accelerated_draft_activity": {
+    "positive": 35,
+    "unknown": 0,
+    "zero": 0
+  },
+  "conditions": [
+    {
+      "admission": "none",
+      "complete_pairs": 35,
+      "equivalence_established": false,
+      "evidence_kind": "descriptive_sampled_score_summary",
+      "limitations": "descriptive fixed canary only; length unavailable if any pair incomplete; independently reviewed raw receipt binding required",
+      "mean_differences": {
+        "completed": 0.0,
+        "correct": -0.046875,
+        "normalised_length": null,
+        "valid_json": 0.0
+      },
+      "method": "dflash2",
+      "outcome_counts": {
+        "accelerated": {
+          "cancelled": 0,
+          "completed": 35,
+          "failed": 1,
+          "not_attempted": 28,
+          "timed_out": 0,
+          "unknown": 0,
+          "unsupported": 0
+        },
+        "baseline": {
+          "cancelled": 0,
+          "completed": 35,
+          "failed": 0,
+          "not_attempted": 29,
+          "timed_out": 0,
+          "unknown": 0,
+          "unsupported": 0
+        }
+      },
+      "planned_pairs": 64
+    },
+    {
+      "admission": "none",
+      "complete_pairs": 0,
+      "equivalence_established": false,
+      "evidence_kind": "descriptive_sampled_score_summary",
+      "limitations": "descriptive fixed canary only; length unavailable if any pair incomplete; independently reviewed raw receipt binding required",
+      "mean_differences": {
+        "completed": 0.0,
+        "correct": 0.0,
+        "normalised_length": null,
+        "valid_json": 0.0
+      },
+      "method": "dspark",
+      "outcome_counts": {
+        "accelerated": {
+          "cancelled": 0,
+          "completed": 0,
+          "failed": 0,
+          "not_attempted": 0,
+          "timed_out": 0,
+          "unknown": 0,
+          "unsupported": 64
+        },
+        "baseline": {
+          "cancelled": 0,
+          "completed": 0,
+          "failed": 0,
+          "not_attempted": 64,
+          "timed_out": 0,
+          "unknown": 0,
+          "unsupported": 0
+        }
+      },
+      "planned_pairs": 64
+    }
+  ],
+  "descriptive_completed_answers_per_arm": 35,
+  "descriptive_correct_completed_answers": {
+    "accelerated": 22,
+    "baseline": 25
+  },
+  "dflash2_complete_pairs": 35,
+  "dflash2_planned_pairs": 64,
+  "direct_verifier_branch_observed": false,
+  "equivalence_established": false,
+  "evidence_kind": "derived_sampled_receiving_review",
+  "failed_arm": {
+    "arm": "accelerated",
+    "cleanup_confirmed": true,
+    "cleanup_exit_observation": null,
+    "completion_promoted": false,
+    "method": "dflash2",
+    "ordinal": 70,
+    "pair_id": "sampled-text:dflash2:missing_value:4",
+    "parent_failure": {
+      "reason": "ValueError: native resource observation unavailable",
+      "status": "failed"
+    },
+    "raw_response_sha256": "0031cbd5ff2997142999c1245ac93d35c6d8dd0cbf9bb13de6673a806dd1f22b",
+    "reason": "ValueError: native resource observation unavailable",
+    "resource_observation_error": {
+      "available_bytes": 15554658304,
+      "kind": "invalid_resource_tuple",
+      "phase": "cleanup",
+      "reader_diagnostic": {
+        "errno": null,
+        "exception_kind": "ValueError",
+        "proc_entry": "unknown",
+        "reader_stage": "process_tree_rss"
+      },
+      "rss_bytes": null
+    },
+    "rest_completed": true,
+    "score_fields": {
+      "correct": null,
+      "decode_ms": null,
+      "output_tokens": null,
+      "prefill_ms": null,
+      "valid_json": null
+    },
+    "server_exit_code": 0,
+    "source_files": [
+      {
+        "archive_member": "arms/070/supervision.json",
+        "sha256": "263a4abc3e93d4a1882015a8b432077ae1b27f31759159ce4e699bb609a436da",
+        "size_bytes": 1928
+      },
+      {
+        "archive_member": "arms/070/worker-result.json",
+        "sha256": "83d4842d941cbdc1d5fed947a46cb0fca4875ef3bcf54e6f52112042d41dc39d",
+        "size_bytes": 8755
+      },
+      {
+        "archive_member": "arms/070/task-finished.json",
+        "sha256": "72b257d468ed8dfad5d550fade65b7862d50669e1754bcc2b8dd83f2903cb4bb",
+        "size_bytes": 125
+      },
+      {
+        "archive_member": "arms/070/resource-ack.json",
+        "sha256": "2509704c51c959f9f0735f7944229c1063c73f43780cbe6811773b1e3e85ffc3",
+        "size_bytes": 134
+      },
+      {
+        "archive_member": "arms/070/step-003.json",
+        "sha256": "09b546d0dc351ec9c5ceb3c4eff7b269224bc148352c3f3af56f234327b35893",
+        "size_bytes": 4113
+      }
+    ],
+    "status": "failed",
+    "terminal_acknowledgement": true,
+    "terminal_evidence_error": null,
+    "terminal_resource_observation": {
+      "available_bytes": 14559375360,
+      "observed_at": 793.83339635,
+      "rss_bytes": 2540126208
+    },
+    "worker_exit_code": 0
+  },
+  "failure_control_flow_review": {
+    "archive_member": "review/failure-control-flow.json",
+    "sha256": "36cdbe629f5dbf77493f8970f418916313ab9d9f9fcf3ff779889e4844651719",
+    "size_bytes": 5174
+  },
+  "functional_endpoint": "Failed partial DFlash2 sampled collection: 35/64 pairs complete. Exact DSpark probabilistic condition blocked; all 64 baselines held and all 64 accelerated slots unsupported.",
+  "hardware": {
+    "affinity_count": 4,
+    "device_inventory": {
+      "archive_member": "device-inventory.json",
+      "sha256": "0a983a3423a61d8cd1aca2752d4e504b7e8bd729f1182c71adfab1c6871ba355",
+      "size_bytes": 6688
+    },
+    "reported_architecture": "x86_64",
+    "reported_cpu_model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+  },
+  "independent_review_byte_identical": true,
+  "job_log": {
+    "archive_member": "retrieval/native-job.log",
+    "sha256": "ce40ebce4b4435d05ec5dbdc3525c90a82f842afde09232aad7fb8a993b41428",
+    "size_bytes": 6638464
+  },
+  "limitations": [
+    "Run/job/source identity comes from explicitly supplied retrieval arguments; this tool makes no GitHub request or authentication claim.",
+    "Exact source objects and hashes establish retained-byte consistency, not independent execution, device authenticity or task qualification.",
+    "Deleted runtime/model assets are checked through retained source-bound verification records, not reloaded or fetched.",
+    "All JSON and diagnostic files must have their complete raw export chunks; excerpts or omitted bytes cannot satisfy the full binder.",
+    "Only successful HTTP bodies are retained; unavailable or malformed bodies and failed/unknown original outcomes are not repaired.",
+    "Resource observations are samples, not true peaks or proof about unsampled intervals; missing cleanup observations stay missing.",
+    "64 DFlash2 pairs repeat eight authored cases; repetitions and paired arms are not independent task cases.",
+    "The full sampled plan retains 64 held DSpark baselines and 64 unsupported accelerated slots even if all 128 DFlash2 arms complete.",
+    "Positive, zero and unknown reported drafting remain distinct; matching launch/settings support pinned-source inference, not a directly observed probabilistic branch.",
+    "The live cleanup reader raised ValueError. Its exact guard and process/thread transition were not retained; no retrospective guard classification or completion is assigned.",
+    "Content correctness is descriptive among completed authored responses, not an independent task-quality estimate. The registry quality metric remains null and approval remains none.",
+    "Five local receiving files are a subset of the separately retained complete archive. Registry validation checks their local hashes; it does not retrieve or authenticate external archive bytes.",
+    "Earlier registry records, failed outcomes and invalidations remain unchanged. No seedwise equality, greedy fidelity, general speedup, vision or personal-device qualification is claimed."
+  ],
+  "method_summaries": {
+    "dflash2": {
+      "arm_status_counts": {
+        "accelerated": {
+          "completed": 35,
+          "failed": 1,
+          "not_attempted": 28
+        },
+        "baseline": {
+          "completed": 35,
+          "not_attempted": 29
+        }
+      },
+      "combined_status_counts": {
+        "completed": 70,
+        "failed": 1,
+        "not_attempted": 57
+      },
+      "complete_pairs": 35,
+      "completed_accelerated_positive_draft_activity": 35,
+      "correct_completed_tasks": {
+        "accelerated": 22,
+        "baseline": 25
+      },
+      "planned_arm_slots": 128,
+      "planned_pairs": 64,
+      "retained_completion_responses": 71,
+      "status": "failed"
+    },
+    "dspark": {
+      "arm_status_counts": {
+        "accelerated": {
+          "unsupported": 64
+        },
+        "baseline": {
+          "not_attempted": 64
+        }
+      },
+      "combined_status_counts": {
+        "not_attempted": 64,
+        "unsupported": 64
+      },
+      "complete_pairs": 0,
+      "completed_accelerated_positive_draft_activity": 0,
+      "correct_completed_tasks": {
+        "accelerated": 0,
+        "baseline": 0
+      },
+      "planned_arm_slots": 128,
+      "planned_pairs": 64,
+      "retained_completion_responses": 0,
+      "status": "blocked"
+    }
+  },
+  "model_or_runtime_execution_during_review": false,
+  "native_execution_step_conclusion": "failure",
+  "native_job_id": 162470708808,
+  "native_qualification": false,
+  "original_accounting": {
+    "completed_arm_slots": 70,
+    "dflash2_collection_status": "failed",
+    "full_plan_status": "failed",
+    "full_sampled_plan_complete": false,
+    "known_received_completion_responses": 71,
+    "recorded_inference_executed": true,
+    "unknown_completion_dispatches": 0
+  },
+  "original_files_modified": false,
+  "producer_manifest_full_file_bytes_verified": 1159,
+  "raw_http_wrappers_verified": 355,
+  "receiving_tools_review": {
+    "archive_member": "review/receiving-tools-independent-review.json",
+    "sha256": "6986c19ef943fec95cd3f52deda2f25d86e44903956f0ab52eb4317e6e2fb007",
+    "size_bytes": 4778
+  },
+  "repository": "edithatogo/models_lang",
+  "resources": {
+    "all_attempted_cleanup_and_rest_confirmed": true,
+    "all_terminal_acknowledgements": true,
+    "all_worker_and_server_exits_zero": true,
+    "attempted_arms": 71,
+    "energy_joules": null,
+    "maximum_between_sample_gap_seconds": 0.2593643560000487,
+    "maximum_observed_rss_bytes": 2544787456,
+    "minimum_observed_available_bytes": 14158450688,
+    "retained_samples": 1569,
+    "temperature_celsius": null,
+    "true_peak_measured": false
+  },
+  "retained_completion_responses": 71,
+  "retrieval_witness": {
+    "archive_member": "review/receiving-witness.json",
+    "sha256": "d2a35adf2074c7aa707e9695f9fea10673c84da27174987278b96b843afdd0e6",
+    "size_bytes": 4668
+  },
+  "review_roles": [
+    "Primary agent: live GitHub identities, exact reconstruction, read-only verification and archive preservation.",
+    "Separate CI agent: independent source-bound verification, byte-identical report, full accounting and resource review.",
+    "Separate training agent: saved failure diagnostic and pinned controller/reader control-flow review."
+  ],
+  "run_attempt": 1,
+  "run_id": 52515117129,
+  "schema_version": 1,
+  "source_sha": "a519efb1c4577c150fe97a4e292cdf81faae2f89",
+  "source_tree": "e556132bd28fa9d1c7610ffdde68aa67556061db",
+  "source_url": "https://github.com/edithatogo/models_lang/actions/runs/52515117129/job/162470708808",
+  "underlying_guard_or_process_transition": "not_established",
+  "unknown_dispatches": 0,
+  "verification": "consistent_saved_evidence",
+  "verification_report": {
+    "archive_member": "review/native-verification.json",
+    "sha256": "a0e14acdbe25e509e6f0c8aefb46b40794bcc92b7b29ed3eb453deed69892704",
+    "size_bytes": 1007329
+  },
+  "verifier_source_sha256": "e7021b3b440ea666e101488b3f420a3e2e876167618d4581130bd324bb2bc8ad"
+}
