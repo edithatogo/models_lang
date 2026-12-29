@@ -1,9 +1,27 @@
 # Local-model qualification programme
 
-Active forward track: [Cross-platform model qualification, 8 November 2026](tracks/local-model-qualification_20261108/index.md).
+Current implementation: [Qualification system, 29 December 2026](tracks/qualification-system_20261229/index.md).
+Programme and experimental history: [Cross-platform qualification, C1–C7](tracks/local-model-qualification_20261108/index.md).
 
-This repository owns the **model candidate catalogue, task benchmark definitions, hardware/runtime qualification artefacts and evidence-based adaptation comparisons**. It does not own the operational records, decisions or deployment approval of downstream products.
+This repository owns the **model candidate catalogue, task benchmark definitions,
+hardware/runtime qualification artefacts and evidence-based adaptation comparisons**.
+Consumers own their records, consequential judgements and deployment approval.
+Reuse existing training, retrieval and inference engines; a catalogue entry is
+not device support or task fitness evidence.
 
-Existing Intel/OpenVINO LoRA, mem0/LFM2-ColBERT and ONNX work remains intact. Do not duplicate retrieval or inference backends. Candidate metadata is not device support or fitness evidence.
+## Current priorities
 
-The first reviewable slice is a source-verified catalogue plus a versioned result contract. Later implementation and physical hardware tests require separate evidence.
+| Priority | Work | Owner / acceptance |
+| --- | --- | --- |
+| P0 | Consolidated evidence and comprehensive offline CI | `models_lang`, QS-01 |
+| P0 | Useful decision/reranker evaluation | Consumer-owned scorer and D03 observations, QS-03 |
+| P1 | Versioned evidence registry and deterministic constrained selection | `models_lang`, QS-02 |
+| P1 | Actual-device and paired-decoder qualification | Exact native evidence, QS-04 |
+| P2 | Reproducible retrieval/training and measured-gap optimisation | `models_lang` plus task owners, QS-05 |
+| P1–P2 | Releases, immutable archive and maintenance decisions | `models_lang` and authorised destination/admin owners, QS-06 |
+
+The [current track](tracks/qualification-system_20261229/index.md) holds status,
+acceptance criteria and remaining dependencies. The November ledger retains
+historical observations. The successful Liquid CPU canary and exact replay
+establish functional execution only; no candidate has acquired a task-quality
+or product-admission claim from this consolidation.

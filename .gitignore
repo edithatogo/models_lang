@@ -11,9 +11,6 @@ env/
 training/venv/
 pip-*/
 
-# Nested repository managed separately
-conductor/
-
 # Large model/checkpoint patterns
 *.safetensors
 *.gguf
