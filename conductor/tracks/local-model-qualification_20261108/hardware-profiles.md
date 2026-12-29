@@ -153,3 +153,18 @@ Diagnostic-only and disabled sampled source are not yet received; sampled
 activation, vision and task qualification remain open. Personal-device inventory
 and runtime testing remain the user's local follow-up, with no connection
 provisioning requested.
+
+## Native evidence receiving — 29 December 2026
+
+[PR #83](https://github.com/edithatogo/models_lang/pull/83) subsequently received
+the third and fourth compact bundles, their complete-archive references and
+thirteen functional records at `e999a63112bcd97352d3da0a175bf075d310fc2c`, tree
+`de1001a1d8d1e8a8032bd83b0e66699af5649fd4`. All six PR checks and all eight
+receiving checks passed. The historical outcomes and
+two distinct observed CPU/backend profiles above are unchanged.
+
+Diagnostic-only and disabled sampled collector/strict-receiver/manual-workflow
+source are prepared for receiving. Both sampled switches remain false and the
+activation reference is null; real activation remains separate. Vision,
+full-condition repetition and independent task qualification remain open.
+Personal-device testing remains the user's local follow-up.

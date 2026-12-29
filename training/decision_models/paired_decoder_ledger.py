@@ -8,10 +8,12 @@ from __future__ import annotations
 import base64
 import binascii
 import copy
+from dataclasses import dataclass
 import hashlib
 import os
 from pathlib import Path
 import tempfile
+from typing import Callable
 
 from .freeze_paired_decoder_canary import build_plan, canonical_input, _digest
 from .paired_decoder_receipt import ARMS, TIMES, COUNTS, _object, validate_and_summarize
@@ -58,8 +60,8 @@ def _plan(inputs: dict) -> dict:
             "arms": planned_arms(inputs)}
 
 
-def initialize(work: Path, inputs: dict) -> None:
-    plan = _plan(inputs)
+def initialize(work: Path, inputs: dict, *, contract: LedgerContract | None = None) -> None:
+    plan = _plan(inputs) if contract is None else contract.plan(inputs)
     work.mkdir(exist_ok=False)
     _put(work / "schedule.json", plan)
     directory = os.open(work.parent, os.O_RDONLY | os.O_DIRECTORY)
@@ -87,6 +89,19 @@ def _empty(row: dict, started: bool) -> dict:
             "whole_task_ms": None}
 
 
+@dataclass(frozen=True)
+class LedgerContract:
+    """Trusted condition callbacks; durable ordering and bytes stay shared.
+
+    The plan has the existing ``arms`` inventory. Validation must cover every
+    planned row, including non-executable/unsupported slots. Callbacks do not
+    select executables and confer no execution or receipt admission.
+    """
+    plan: Callable[[dict], dict]
+    validate: Callable[[dict, list[dict]], object]
+    empty: Callable[[dict, bool], dict] = _empty
+
+
 def _decode(value: dict, marker: dict) -> dict:
     _object(value, "marker record raw_response_base64 raw_response_sha256", "terminal ledger record")
     if value["marker"] != marker:
@@ -111,8 +126,9 @@ def _decode(value: dict, marker: dict) -> dict:
     return {**record, "raw_response": raw}
 
 
-def _state(work: Path, inputs: dict) -> tuple[dict, list[dict], list[str]]:
-    plan = _plan(inputs)
+def _state(work: Path, inputs: dict, *, contract: LedgerContract | None = None
+           ) -> tuple[dict, list[dict], list[str]]:
+    plan = _plan(inputs) if contract is None else contract.plan(inputs)
     if _read(work / "schedule.json") != plan:
         raise ValueError("ledger schedule differs from frozen inputs")
     rows, states = [], []
@@ -127,7 +143,8 @@ def _state(work: Path, inputs: dict) -> tuple[dict, list[dict], list[str]]:
             raise ValueError("orphan or out-of-order arm evidence")
         if started and _read(start) != _marker(plan, index):
             raise ValueError("start marker differs from frozen arm")
-        row = _decode(_read(result), _marker(plan, index)) if finished else _empty(arm, started)
+        empty = _empty if contract is None else contract.empty
+        row = _decode(_read(result), _marker(plan, index)) if finished else empty(arm, started)
         rows.append(row)
         states.append("finished" if finished else "started" if started else "unstarted")
         if not finished or row["status"] != "completed":
@@ -135,33 +152,37 @@ def _state(work: Path, inputs: dict) -> tuple[dict, list[dict], list[str]]:
     if any(path.name not in allowed and not path.name.startswith(".staging-")
            for path in work.iterdir()):
         raise ValueError("unexpected ledger entry")
-    summarize_evidence(inputs, rows)
+    (summarize_evidence if contract is None else contract.validate)(inputs, rows)
     return plan, rows, states
 
 
-def recover(work: Path, inputs: dict) -> list[dict]:
-    return _state(work, inputs)[1]
+def recover(work: Path, inputs: dict, *, contract: LedgerContract | None = None) -> list[dict]:
+    return _state(work, inputs, contract=contract)[1]
 
 
-def start_arm(work: Path, inputs: dict, index: int) -> None:
-    plan, rows, states = _state(work, inputs)
+def start_arm(work: Path, inputs: dict, index: int, *, contract: LedgerContract | None = None) -> None:
+    plan, rows, states = _state(work, inputs, contract=contract)
     if (type(index) is not int or not 0 <= index < len(states)
-            or states[index] != "unstarted"
+            or states[index] != "unstarted" or rows[index]["status"] != "not_attempted"
             or any(state != "finished" or row["status"] != "completed"
                    for state, row in zip(states[:index], rows[:index]))):
         raise ValueError("arm cannot be started or replayed")
+    if contract is not None:
+        # A condition can reject a held slot before its durable start exists.
+        contract.empty(plan["arms"][index], True)
     _put(_paths(work, index)[0], _marker(plan, index))
 
 
-def finish_arm(work: Path, inputs: dict, index: int, record: dict) -> None:
-    plan, rows, states = _state(work, inputs)
+def finish_arm(work: Path, inputs: dict, index: int, record: dict, *,
+               contract: LedgerContract | None = None) -> None:
+    plan, rows, states = _state(work, inputs, contract=contract)
     if type(index) is not int or not 0 <= index < len(states) or states[index] != "started":
         raise ValueError("arm has no unmatched start receipt")
     _object(record, RECORD_KEYS, "terminal record")
     if record["status"] in ("not_attempted", "unsupported"):
         raise ValueError("started arm cannot be relabelled unexecuted")
     rows[index] = record
-    summarize_evidence(inputs, rows)
+    (summarize_evidence if contract is None else contract.validate)(inputs, rows)
     raw = record["raw_response"]
     if raw is not None and len(raw) > MAX_RAW_BYTES:
         raise ValueError("saved response too large")

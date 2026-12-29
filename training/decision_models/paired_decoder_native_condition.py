@@ -432,19 +432,22 @@ def _stop_server(child: subprocess.Popen | None, seconds: float) -> bool:
 
 def worker_core(inputs: dict, index: int, metadata: dict, launch: dict, directory: Path, *,
                 budget_end: float, prior_prompt: dict | None, limits=supervisor.Limits(),
-                port: int = NATIVE_PORT, decoded: dict | None = None) -> dict:
+                port: int = NATIVE_PORT, decoded: dict | None = None,
+                arm_plan=None, collect_transaction=None,
+                observation_kind: str = "native_greedy_arm_observation") -> dict:
     """One trusted worker in a fresh owned group; callable with inert test assets."""
     if os.getpgrp() != os.getpid() or os.getsid(0) != os.getpid():
         raise ValueError("native worker requires its own fresh process group")
     adapter.template_projection(metadata, required=True)
-    arm = adapter.arm_plan(inputs, index)
+    arm = (adapter.arm_plan if arm_plan is None else arm_plan)(inputs, index)
+    collect = session.collect_transaction if collect_transaction is None else collect_transaction
     start = time.monotonic()
     cutoff = budget_end - limits.cleanup_seconds - limits.rest_seconds
     child = None
     journal = DurableJournal(directory, metadata, launch,
                              owner_check=lambda: child is not None and _owned_listener(child, port))
     record = ledger._empty(arm, True)
-    observation = {"evidence_kind": "native_greedy_arm_observation", "admission": "none",
+    observation = {"evidence_kind": observation_kind, "admission": "none",
                    "native_qualification": False, "ordinal": index, "launch_sha256": _digest(launch),
                    "worker_pid": os.getpid(), "server_pid": None, "server_cleanup_confirmed": False,
                    "startup_seconds": None, "mapped_libraries": [], "process_affinity": None,
@@ -504,8 +507,8 @@ def worker_core(inputs: dict, index: int, metadata: dict, launch: dict, director
         # Mark the sole completion opportunity durably. The four-step journal
         # distinguishes a successful response from an interrupted attempt.
         ledger._put(directory / "transaction-start.json", {"ordinal": index, "task_end": task_end})
-        result = session.collect_transaction(inputs, index, metadata, port=port, deadline=task_end,
-                                             retained=journal, prior_prompt=prior_prompt)
+        result = collect(inputs, index, metadata, port=port, deadline=task_end,
+                         retained=journal, prior_prompt=prior_prompt)
         record = result["record"]
         observation["properties"] = journal.properties
         ledger._put(directory / "task-finished.json", {"ordinal": index, "finished_at": time.monotonic(),
@@ -548,32 +551,60 @@ def worker_core(inputs: dict, index: int, metadata: dict, launch: dict, director
     return observation
 
 
-def sample_cleanup_resources(pid: int | None) -> tuple[int | None, int | None]:
+def _cleanup_reader_diagnostic(error: Exception, stage: str) -> dict:
+    """Project bounded failure categories, never exception text or raw paths."""
+    classes = (FileNotFoundError, PermissionError, ProcessLookupError, NotADirectoryError,
+               IsADirectoryError, TimeoutError, OSError, ValueError, RuntimeError, ImportError)
+    kind = next((item.__name__ for item in classes if isinstance(error, item)), "unknown")
+    number = getattr(error, "errno", None)
+    filename = getattr(error, "filename", None)
+    entry = "unknown"
+    if isinstance(filename, str) and len(filename) <= 96:
+        patterns = ((r"/proc/[1-9][0-9]{0,9}/status", "process_status"),
+                    (r"/proc/[1-9][0-9]{0,9}/task", "task_directory"),
+                    (r"/proc/[1-9][0-9]{0,9}/task/[1-9][0-9]{0,9}/children", "task_children"))
+        entry = next((name for pattern, name in patterns if re.fullmatch(pattern, filename)), "unknown")
+    return {"reader_stage": stage if stage in ("effective_headroom", "process_tree_rss") else "unknown",
+            "exception_kind": kind, "errno": number if type(number) is int and 0 <= number <= 4095 else None,
+            "proc_entry": entry}
+
+
+def sample_cleanup_resources(pid: int | None, *, diagnostic: dict | None = None) -> tuple[int | None, int | None]:
     """Keep live RSS/headroom checks while allowing explicitly retired children.
 
     Used only after a valid terminal task sample and acknowledgement. Liquid's
     existing reader still rejects missing or ambiguous process data; absent
     VmRSS is allowed only for a proved retired descendant, never the worker.
+    Optional diagnostics describe a failed read without changing its values.
     """
-    _, available = supervisor.sample_resources(None)
+    try:
+        _, available = supervisor.sample_resources(None)
+    except (OSError, ValueError, RuntimeError, ImportError) as error:
+        if diagnostic is not None:
+            diagnostic.update(_cleanup_reader_diagnostic(error, "effective_headroom"))
+        raise
     if type(available) is not int or available < 2 * supervisor.GIB or pid is None:
         return None, available
     try:
         rss = isolation._process_tree_rss(pid)
-    except (OSError, ValueError, RuntimeError, ImportError):
+    except (OSError, ValueError, RuntimeError, ImportError) as error:
         # Preserve the headroom already observed, including when the worker
         # exits during this read. The controller must prove that exit before
         # accepting unavailable RSS; a live or ambiguous tree still fails.
         rss = None
+        if diagnostic is not None:
+            diagnostic.update(_cleanup_reader_diagnostic(error, "process_tree_rss"))
     return rss, available
 
 
 def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, *, spawn,
                          budget_end: float, sample=supervisor.sample_resources,
-                         cleanup_sample=sample_cleanup_resources,
-                         limits=supervisor.Limits()) -> dict:
+                         cleanup_sample=None,
+                         limits=supervisor.Limits(), ledger_contract: ledger.LedgerContract | None = None,
+                         observation_kind: str = "native_greedy_arm_observation",
+                         supervision_kind: str = "native_greedy_process_supervision") -> dict:
     """Native sibling of fixture supervision; only the caller supplies a launcher."""
-    plan_value, rows, states = ledger._state(work, inputs)
+    plan_value, rows, states = ledger._state(work, inputs, contract=ledger_contract)
     if type(index) is not int or not 0 <= index < len(rows) or states[index] != "unstarted":
         raise ValueError("native arm is not an unstarted frozen slot")
     if any(row["status"] != "completed" for row in rows[:index]):
@@ -583,7 +614,7 @@ def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, 
         if prior.get("cleanup_confirmed") is not True or prior.get("rest_completed") is not True:
             raise ValueError("prior native cleanup and rest are unconfirmed")
     start = time.monotonic()
-    report = {"evidence_kind": "native_greedy_process_supervision", "admission": "none",
+    report = {"evidence_kind": supervision_kind, "admission": "none",
               "ordinal": index, "status": "not_attempted", "reason": None,
               "cleanup_confirmed": False, "rest_completed": False, "child_exit_code": None,
               "observed_peak_rss_bytes": None, "minimum_observed_available_bytes": None,
@@ -603,7 +634,7 @@ def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, 
         ledger._put(directory / "supervision.json", report)
         return report
     report["minimum_observed_available_bytes"] = available
-    ledger.start_arm(work, inputs, index)
+    ledger.start_arm(work, inputs, index, contract=ledger_contract)
     child, owned, ready_at, cleanup_at = None, False, None, None
     failure, status = None, "failed"
 
@@ -645,10 +676,18 @@ def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, 
             if now >= phase_end:
                 status, failure = "timed_out", phase + "_deadline_exhausted"
                 break
+            reader_diagnostic = {}
             try:
-                rss, available = (cleanup_sample if cleanup_at is not None else sample)(child.pid)
+                if cleanup_at is None:
+                    rss, available = sample(child.pid)
+                elif cleanup_sample is None:
+                    rss, available = sample_cleanup_resources(child.pid, diagnostic=reader_diagnostic)
+                else:
+                    rss, available = cleanup_sample(child.pid)
             except (OSError, ValueError, RuntimeError, ImportError) as error:
                 report["resource_observation_error"] = {"phase": phase, "kind": type(error).__name__}
+                if reader_diagnostic:
+                    report["resource_observation_error"]["reader_diagnostic"] = reader_diagnostic
                 # Cleanup's reader returns known headroom alongside unknown
                 # RSS. An exception here cannot establish that headroom and
                 # must not be retried after a coincident worker exit.
@@ -661,6 +700,8 @@ def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, 
                     "rss_bytes": rss if type(rss) is int and rss >= 0 else None,
                     "available_bytes": available if type(available) is int and available >= 0 else None,
                 }
+                if reader_diagnostic:
+                    report["resource_observation_error"]["reader_diagnostic"] = reader_diagnostic
                 if type(rss) is int and rss >= 0:
                     report["observed_peak_rss_bytes"] = max(report["observed_peak_rss_bytes"] or 0, rss)
                 if type(available) is int and available >= 0:
@@ -727,7 +768,8 @@ def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, 
                 report["rest_completed"] = report["rest_seconds_observed"] >= limits.rest_seconds
         except KeyboardInterrupt:
             status, failure = "unknown", "native_cleanup_or_rest_interrupted"
-    record = ledger._empty(plan_value["arms"][index], True)
+    empty = ledger._empty if ledger_contract is None else ledger_contract.empty
+    record = empty(plan_value["arms"][index], True)
     worker_path = directory / "worker-result.json"
     # A measured parent stop is independent of the worker's terminal JSON.
     # Snapshot it before reading that JSON: an invalid worker record cannot
@@ -736,7 +778,7 @@ def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, 
         report["parent_failure"] = {"status": status, "reason": failure}
     try:
         value = _json(worker_path)
-        if (value.get("evidence_kind") != "native_greedy_arm_observation" or value.get("ordinal") != index
+        if (value.get("evidence_kind") != observation_kind or value.get("ordinal") != index
                 or value.get("native_qualification") is not False or value.get("admission") != "none"):
             raise ValueError("native worker identity differs")
         record = _decoded_record(value)
@@ -750,9 +792,9 @@ def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, 
                 or report["terminal_resource_observation"] is None):
             status, failure = "unknown", "native_terminal_resource_or_cleanup_proof_incomplete"
         record.update(status=status, reason=failure)
-        recovered = ledger.recover(work, inputs)
+        recovered = ledger.recover(work, inputs, contract=ledger_contract)
         recovered[index] = record
-        summarize_evidence(inputs, recovered)
+        (summarize_evidence if ledger_contract is None else ledger_contract.validate)(inputs, recovered)
     except (OSError, ValueError, TypeError, KeyError) as error:
         report["terminal_evidence_error"] = {
             "kind": type(error).__name__, "reason": "native_terminal_evidence_unavailable_or_invalid"}
@@ -760,13 +802,13 @@ def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, 
             status, failure = report["parent_failure"]["status"], report["parent_failure"]["reason"]
         else:
             status, failure = "unknown", "native_terminal_evidence_unavailable_or_invalid"
-        record = ledger._empty(plan_value["arms"][index], True)
+        record = empty(plan_value["arms"][index], True)
     if report["cleanup_confirmed"] is not True or report["rest_completed"] is not True:
         status, failure = "unknown", "native_cleanup_or_rest_unconfirmed"
     record.update(status=status, reason=failure)
     report.update(status=status, reason=failure, elapsed_seconds=time.monotonic() - start)
     ledger._put(directory / "supervision.json", report)
-    ledger.finish_arm(work, inputs, index, record)
+    ledger.finish_arm(work, inputs, index, record, contract=ledger_contract)
     return report
 
 
@@ -910,8 +952,14 @@ def execute(work: Path) -> int:
     return 0 if result is not None and result["status"] == "completed" else 1
 
 
-def _observed_headers(evidence: Path, report: dict, manifest: dict) -> list[dict]:
-    """Build v1 identity fields only when the corresponding observations exist."""
+def _observed_identity(evidence: Path, manifest: dict, *, condition_sha256: str = CONDITION_SHA256,
+                       condition: dict | None = None) -> dict:
+    """Reuse actual runtime/asset/device/rights checks for a separate condition.
+
+    The caller supplies its received condition identity. This creates no arm
+    outcomes or qualification and does not infer a verifier branch execution.
+    """
+    condition = read_condition() if condition is None else condition
     inventory = validate_inventory(_json(evidence / "device-inventory.json"))
     validated_decoder_metadata(evidence)
     manifest_path = evidence / "evidence-manifest.json"
@@ -945,13 +993,23 @@ def _observed_headers(evidence: Path, report: dict, manifest: dict) -> list[dict
         adapter.template_projection(value["tokenizer_witness"], required=True)
     target = records["target"]["tokenizer_witness"]
     rights = _json(evidence / "rights-review.json")
-    if (rights.get("condition_sha256") != CONDITION_SHA256
-            or rights.get("intended_use_confirmation") != read_condition()["intended_use_confirmation"]
+    if (rights.get("condition_sha256") != condition_sha256
+            or rights.get("intended_use_confirmation") != condition["intended_use_confirmation"]
             or rights.get("licence_sha256") != prior["licence"]["sha256"]):
         raise ValueError("received rights declaration binding differs")
+    return {"inventory": inventory, "records": records, "target": target, "prior": prior,
+            "manifest_sha256": manifest_sha256,
+            "inventory_sha256": hashlib.sha256((evidence / "device-inventory.json").read_bytes()).hexdigest()}
+
+
+def _observed_headers(evidence: Path, report: dict, manifest: dict) -> list[dict]:
+    """Build v1 identity fields only when the corresponding observations exist."""
+    identity = _observed_identity(evidence, manifest)
+    inventory, records, target, prior = (identity[key] for key in ("inventory", "records", "target", "prior"))
+    manifest_sha256 = identity["manifest_sha256"]
     inputs = read_inputs()
     frozen = adapter.build_plan(inputs)
-    inventory_hash = hashlib.sha256((evidence / "device-inventory.json").read_bytes()).hexdigest()
+    inventory_hash = identity["inventory_sha256"]
     headers = []
     for condition in frozen["conditions"]:
         method = condition["method"]
