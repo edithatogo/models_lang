@@ -18,7 +18,8 @@ from urllib.parse import urlsplit
 from . import __version__
 from .cpu_admission import validate_cpu_ready
 from .liquid_admission import (
-    CONDITION as LIQUID_CONDITION, ENDPOINT as LIQUID_ENDPOINT, validate_liquid_cpu_ready,
+    CONDITION as LIQUID_CONDITION, ENDPOINT as LIQUID_ENDPOINT, D03_CONDITION,
+    validate_liquid_cpu_ready, validate_liquid_d03_cpu_ready,
 )
 from .contract import (
     IDENTITY_FIELDS, OPTIONAL_IDENTITY_FIELDS, MAX_RESPONSE_BYTES, ContractError, as_object,
@@ -37,6 +38,9 @@ def validate_admission(
     if (type(result.get("schema_version")) is int and result["schema_version"] == 3
             and result.get("execution_condition") == LIQUID_CONDITION):
         return validate_liquid_cpu_ready(bundle, result)
+    if (type(result.get("schema_version")) is int and result["schema_version"] == 3
+            and result.get("execution_condition") == D03_CONDITION):
+        return validate_liquid_d03_cpu_ready(bundle, result)
     # Other response/alias profiles remain preflight/replay only. They must
     # not inherit a legacy CUDA or Nemotron live admission.
     require(not any(key in bundle for key in OPTIONAL_IDENTITY_FIELDS),

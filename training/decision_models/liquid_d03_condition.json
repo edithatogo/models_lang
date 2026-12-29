@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "execution_condition": "liquid_d1_q4_cpu_d03_v1",
+  "execution_enabled": true,
+  "purpose": "synthetic_native_canary",
+  "bundle_sha256": "ece5c668aea37b0d9547dce6a14a9251292dac002f567b4ae896d9e0d9d1f99b",
+  "protocol_sha256": "6cf70d8149e203c837ac30aef1c4323e84a592e50abe11d8c4ce660890f210e5",
+  "fixture_sha256": "8c8f94a797e88daa6e5442ea26b88ff1cca1c4744c30b34449a5dde94af7c1c2",
+  "manual_dispatch_only": true,
+  "maximum_spend_usd": 0,
+  "asset_acquisition_seconds": 180,
+  "rights": {
+    "licence": "LicenseRef-LFM-Open-1.0",
+    "source_url": "https://huggingface.co/LiquidAI/d1-2B-GGUF/resolve/4a181094d1b6addfaa3a0956f78e7ab2aa406a0c/LICENSE",
+    "bytes": 10574,
+    "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+    "disposition": "synthetic_research_permitted",
+    "use_basis": "The owner confirmed use-specific approval for Liquid in this synthetic issue-triage context and explicitly requested D03 producer execution on 29 December 2026. No personal, commercial, entity or revenue status is inferred.",
+    "scope": "authored_synthetic_d03_diagnostic"
+  },
+  "qualification_status": "unqualified",
+  "input_reference": {
+    "consumer_revision": "f295b29315cc1763f73ed2d7b05212f6ed9cc52d",
+    "consumer_tree": "c2d14012c43e011ab0019106e34a53124f8a9396",
+    "original_archive_sha256": "a4cc3af4f182f4f903e9d50fb96c36e6472fb73848b7d61e47f301f8847f8c73",
+    "collection_sha256": "d88f232170440f806bc0b6c00912aba92a6a6ae61a450ccd580d35c776856d6f",
+    "bundle_file_sha256": "7e573e3fd0bc7152b6b7533cadbad60b4d0eaa3b6ff4f8dc80d82712e122fc5f"
+  }
+}

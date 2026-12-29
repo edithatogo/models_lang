@@ -1,0 +1,155 @@
+name: Liquid D03 reviewed CPU canary
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute_d03_cpu_canary:
+        description: Run only the fixed D03 synthetic diagnostic
+        type: boolean
+        required: true
+        default: false
+  pull_request:
+    paths:
+      - '.github/workflows/liquid-d03-cpu-canary.yml'
+      - 'src/models_lang_decisions/**'
+      - 'training/decision_models/liquid_*'
+      - 'training/decision_models/liquid_issue_canary/**'
+      - 'training/tests/test_liquid_*'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/liquid-d03-cpu-canary.yml'
+      - 'src/models_lang_decisions/**'
+      - 'training/decision_models/liquid_*'
+      - 'training/decision_models/liquid_issue_canary/**'
+      - 'training/tests/test_liquid_*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: liquid-d03-cpu-canary-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  frozen-preflight:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      enabled: ${{ steps.condition.outputs.enabled }}
+      artifact_id: ${{ steps.export.outputs.artifact-id }}
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/repository-standards
+          ref: f295b29315cc1763f73ed2d7b05212f6ed9cc52d
+          path: .d03-consumer
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/models_lang
+          ref: 195c374eb6cdc585dcfae538a4bd41f3bc308fe8
+          path: .d03-contract
+          persist-credentials: false
+      - name: Reproduce original frozen consumer preflight without inference
+        run: |
+          set -euo pipefail
+          test "$(git -C .d03-consumer rev-parse HEAD)" = f295b29315cc1763f73ed2d7b05212f6ed9cc52d
+          test "$(git -C .d03-consumer rev-parse 'HEAD^{tree}')" = c2d14012c43e011ab0019106e34a53124f8a9396
+          test "$(git -C .d03-contract rev-parse HEAD)" = 195c374eb6cdc585dcfae538a4bd41f3bc308fe8
+          test "$(git -C .d03-contract rev-parse 'HEAD^{tree}')" = 409d6754d6d7b9431671f04d5b8a5fe2bc8ffa62
+          printf '%s\n' '{"checkpoint_revision":"4a181094d1b6addfaa3a0956f78e7ab2aa406a0c","model_alias":"liquid-d1-q4-research","model_id":"LiquidAI/d1-2B-GGUF","runtime_sha256":"2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2","score_semantics":"liquid_lfm3_median"}' > "$RUNNER_TEMP/d03-identity.json"
+          export PYTHONPATH="$GITHUB_WORKSPACE/.d03-contract/src"
+          python3 -B .d03-consumer/scripts/systemone_issue_collection.py export \
+            --identity "$RUNNER_TEMP/d03-identity.json" \
+            --source-revision f295b29315cc1763f73ed2d7b05212f6ed9cc52d > "$RUNNER_TEMP/d03-collection.json"
+          python3 -B .d03-consumer/scripts/systemone_issue_execution_bundle.py \
+            --collection "$RUNNER_TEMP/d03-collection.json" --output-directory "$RUNNER_TEMP/d03-input"
+      - name: Verify exact input and test D03 and historical canary offline
+        env:
+          PYTHONPATH: src
+        run: |
+          export D03_TEST_DIRECTORY="$RUNNER_TEMP/d03-input"
+          python3 -B -m unittest tests.test_liquid_admission \
+            training.tests.test_liquid_issue_canary training.tests.test_liquid_prompt_tokens \
+            training.tests.test_liquid_cpu_isolation training.tests.test_liquid_cpu_canary \
+            training.tests.test_liquid_d03 -v
+      - name: Read the distinct D03 condition
+        id: condition
+        env:
+          PYTHONPATH: src
+        run: |
+          python3 -B -m training.decision_models.liquid_cpu_canary plan --d03-input "$RUNNER_TEMP/d03-input"
+          python3 -B - <<'PY'
+          import os
+          from pathlib import Path
+          from training.decision_models.liquid_cpu_canary import d03_condition_and_bundle
+          condition, _, _ = d03_condition_and_bundle(Path(os.environ['RUNNER_TEMP']) / 'd03-input')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+              out.write('enabled=' + str(condition['execution_enabled']).lower() + '\n')
+          PY
+      - name: Retain the five verified preflight inputs
+        id: export
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: liquid-d03-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/d03-input/*.json
+          if-no-files-found: error
+          retention-days: 7
+
+  bounded-native-d03:
+    needs: frozen-preflight
+    if: >-
+      needs.frozen-preflight.outputs.enabled == 'true' &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.execute_d03_cpu_canary == true &&
+      github.event.repository.visibility == 'public' &&
+      github.repository == 'edithatogo/models_lang' &&
+      github.repository_id == '1255096671' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+      DECISION_RUNNER_LABEL: ubuntu-24.04
+      LIQUID_D03_CANARY_EXECUTE: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Require the exact same-run preflight artifact ID
+        env:
+          PREFLIGHT_ID: ${{ needs.frozen-preflight.outputs.artifact_id }}
+        run: |
+          [[ "$PREFLIGHT_ID" =~ ^[1-9][0-9]*$ ]]
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.frozen-preflight.outputs.artifact_id }}
+          path: ${{ runner.temp }}/d03-input
+      - name: Execute only the exact D03 synthetic bundle
+        run: |
+          python3 -B -m training.decision_models.liquid_cpu_canary run \
+            --d03-input "$RUNNER_TEMP/d03-input" \
+            --work "$RUNNER_TEMP/liquid-d03-cpu-$GITHUB_RUN_ID"
+      - name: Preserve complete, partial and failed D03 evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: liquid-d03-cpu-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/liquid-d03-cpu-${{ github.run_id }}/*.json
+            ${{ runner.temp }}/liquid-d03-cpu-${{ github.run_id }}/*.log
+            ${{ runner.temp }}/liquid-d03-cpu-${{ github.run_id }}/.*.partial
+            ${{ runner.temp }}/liquid-d03-cpu-${{ github.run_id }}/*.tmp
+            ${{ runner.temp }}/liquid-d03-cpu-${{ github.run_id }}/.*.tmp
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
