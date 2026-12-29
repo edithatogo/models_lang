@@ -1,6 +1,6 @@
 # QS-04: devices and runtimes
 
-**Status: inventory source implemented-pending-receiving; hosted receipts, decoder and task qualification remain open.**
+**Status: inventory received in #69 with six hosted profiles observed; native load readiness prepared for separate receiving and execution. Decoder and task qualification remain open.**
 This is the current C2/C4/C5 work plan within the
 [qualification-system track](index.md#qs-04--device-runtime-and-optimisation).
 Initial source reconciliation used `9a44504074cf29beeb7e979b310648ec3e623882`.
@@ -38,12 +38,12 @@ scheduling, not observations of allocated hardware.
 
 | Planned label | Published OS/architecture | Receipt state |
 | --- | --- | --- |
-| `ubuntu-24.04` | Linux x64 | Source implemented; hosted receipt pending |
-| `ubuntu-24.04-arm` | Linux ARM64 | Source implemented; hosted receipt pending |
-| `windows-2025` | Windows x64 | Source implemented; hosted receipt pending |
-| `windows-11-arm` | Windows ARM64 | Source implemented; hosted receipt pending |
-| `macos-15` | macOS ARM64 | Source implemented; hosted receipt pending |
-| `macos-15-intel` | macOS Intel | Source implemented; hosted receipt pending |
+| `ubuntu-24.04` | Linux x64 | Collection/validation passed in run `52463910476` |
+| `ubuntu-24.04-arm` | Linux ARM64 | Collection/validation passed in run `52463910476` |
+| `windows-2025` | Windows x64 | Collection/validation passed in run `52463910476` |
+| `windows-11-arm` | Windows ARM64 | Collection/validation passed in run `52463910476` |
+| `macos-15` | macOS ARM64 | Collection/validation passed in run `52463910476` |
+| `macos-15-intel` | macOS Intel | Collection/validation passed in run `52463910476` |
 
 Each job must retain its exact source, requested label and observed OS/ISA;
 an unexpected architecture remains visible. The local Python standard-library
@@ -56,14 +56,15 @@ accelerators or runtime support. This matrix does not change the fixed host
 conditions of the separate Liquid, Nemotron or paired-decoder experiments.
 See the [collection interface](../../../docs/device-inventory.md) and
 [inventory workflow](../../../.github/workflows/device-inventory.yml) for the
-current implementation. Completed focused source review, actual hosted receipts
-and receiving remain distinct; no hosted observation is inferred from this matrix.
+current implementation. Source review, actual hosted receipts and receiving
+remain distinct. The successful run is linked in the receiving record below;
+these snapshots do not establish model runtime support.
 
 ## Current evidence matrix
 
 | Profile or lane | Evidence-supported state | Remaining requirement |
 | --- | --- | --- |
-| Portable inventory collector | Source implemented; 23 focused inventory tests passed in independent local review | Hosted portability/actual receipts and ordinary receiving |
+| Portable inventory collector | Received in #69; focused independent review and all six hosted collection/validation jobs passed | Retain exact hosted receipts; personal-device and model/runtime evidence remain separate |
 | Current local executor | Available for read-only inventory; retained current receipt pending | Actual bounded receipt, including unknown capacity where host/controller accounting is incomplete; no model support inferred |
 | Personal Windows x64/ARM64, Linux/NAS, Mac and mobile devices | No connection available in the current session | Actual device access or a locally collected inventory and exact runtime receipt |
 | Historical public CPU resource probe | Run `49922492259` records AMD EPYC 9V74, four logical CPUs, memory/disk and complete cgroup accounting | Fresh capacity and exact device/software observations for each new run |
@@ -106,9 +107,11 @@ The existing limited personal noncommercial synthetic research approval is not
 reopened merely by this documentation. Historical receiving holds are checked
 against current source rather than copied forward as unresolved blockers.
 Use the exact resource limits and US$0 public-runner conditions of the relevant
-lane; no paid fallback or automatic retry is introduced. The current load-only
-source retains `NATIVE_LOAD_ONLY_ENABLED = False` until its existing condition
-is resolved. Missing runtime support stays untested or unsupported according to
+lane; no paid fallback or automatic retry is introduced. The separately reviewed
+[load-only condition](../../../docs/paired-decoder-load-only.md) enables only
+an explicit first-attempt manual dispatch on received public main. PR/push
+checks remain offline; the original paired-inference gate stays held.
+Missing runtime support stays untested or unsupported according to
 actual evidence; do not silently substitute a sampler, backend or device.
 
 The [paired receipt](../../../docs/paired-decoder-qualification.md) and
@@ -173,8 +176,37 @@ separate from the kernel release, and missing distribution data remains unknown.
 The check covered privacy projections, strict receipt validation, CLI byte
 identity, architecture reporting, separate memory pools and conservative
 capacity results. These mocked/software checks do not establish actual
-Windows, macOS, ARM or accelerator observations. Hosted checks and source
-receiving are pending; the separate native wrapper is not admitted here.
+Windows, macOS, ARM or accelerator observations by themselves.
+
+[PR #69](https://github.com/edithatogo/models_lang/pull/69) was received at
+`93f09c241f881ee5226733136966b2cc3de833d4`. All 12 reported checks passed on
+candidate `187e616c33a9cbf88d07d27a3c5f360cae58aa14`, including six actual
+inventory jobs in [run 52463910476](https://github.com/edithatogo/models_lang/actions/runs/52463910476).
+Its checked-out test merge was `e8de1923bdc8b27f8d48652b175ebb7d3ec44af0`;
+test, candidate and receiving trees match
+`f41d653be0654ce88e86664aaad759d0d142f182`. The initial
+[run 52463434807](https://github.com/edithatogo/models_lang/actions/runs/52463434807)
+retains two Ubuntu alias-validation failures and four successful collections.
+The reviewed correction normalizes dots only in the opaque device ID and keeps
+the requested runner label intact. It does not weaken receipt validation.
+
+### Separate native load condition
+
+The [manual condition and workflow](../../../docs/paired-decoder-load-only.md)
+reuse the existing controller and exact assets for standard, DFlash2 and
+DSpark. Independent engineering and scope/resource reviews completed; review
+corrected missing temporary-cleanup evidence so it cannot count as completion.
+The thirteen reader source blobs were independently matched to the pinned
+upstream tree. The final local candidate passed the complete offline gate:
+566 tests, 772 subtests and strict typing of seven package files. These are
+source checks; no model-load result is inferred.
+
+The condition reserves three outcomes before acquisition, binds actual device
+inventory and current verified assets/runtime, and retains partial results in
+job logs with exact-file hashes. It permits no completion request, warmup or
+paired inference. Actual load readiness and source receiving are recorded
+separately after the bounded manual run; all later greedy, sampled, vision and
+task-utility acceptance remains evidence dependent.
 
 Record the implemented interface, actual new receipts and exact source/test
 receiving here as they become available. Keep engineering checks, actual-device

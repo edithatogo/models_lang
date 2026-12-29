@@ -1,9 +1,9 @@
 """Bounded load-only observation for the fixed local LFM3 server.
 
 No completion endpoint, model evaluation or inference receipt. Tests exercise
-owned inert servers. The native entrypoint remains held pending independent
-review of the explicit condition and protected receiving. A health response
-alone does not prove draft-model compatibility or active acceleration.
+owned inert servers. The native entrypoint is limited to the independently
+reviewed manual public-CPU load condition. A health response alone does not
+prove draft-model compatibility or active acceleration.
 """
 from __future__ import annotations
 
@@ -27,10 +27,10 @@ from .freeze_paired_decoder_canary import _digest
 from .runner_policy import verify_github_context
 from .score_paired_decoder_native import CONTEXT, MAX_OUTPUT, _ids, _strict_json
 
-# Only a separately reviewed receiving change may enable this condition.
-# No environment variable, command-line switch or caller-supplied boolean
-# overrides the current hold. The original paired-inference gate is separate.
-NATIVE_LOAD_ONLY_ENABLED = False
+# Enabled for the reviewed paired_decoder_load_condition and its manual
+# first-attempt public-main workflow. Changing this source flag is a reviewed
+# receiving change; the original paired-inference gate remains separate.
+NATIVE_LOAD_ONLY_ENABLED = True
 
 
 def load_ordinals(inputs: dict) -> dict[str, int]:
@@ -293,11 +293,11 @@ def observe_load_fixture(inputs: dict, metadata: dict, work: Path, *, spawn,
 def run_native_load_only(inputs: dict, method: str, runtime: Path, assets: Path,
                          home: Path, work: Path, metadata: dict, *, event: dict,
                          environment: dict, budget_end: float) -> dict:
-    """Held entrypoint for one reviewed native load-only condition.
+    """Entrypoint for one reviewed native load-only condition.
 
     A separate reviewed condition and workflow must bind actual reader/asset,
     archive attestation, rights, source and independent review evidence before
-    enabling this function. The context checks alone do not supply admission.
+    calling this function. The context checks alone do not supply admission.
     """
     if not NATIVE_LOAD_ONLY_ENABLED:
         raise ValueError("native load-only execution is held")
