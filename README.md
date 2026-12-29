@@ -16,6 +16,13 @@ semantics and a separately bound serving alias. Its eight prospective requests
 cover 100 question answers; preflight and saved-response replay remain offline,
 with native execution and consumer qualification held.
 
+The separate [Liquid CPU execution condition](docs/liquid-cpu-canary.md) adds
+complete pre-inference token accounting, actual asset/process checks, kernel
+memory isolation, absolute deadlines and interruption receipts for that frozen
+workload. Package 0.3.0 preserves the older admission routes. Its manual workflow
+defaults off, and the execution condition remains disabled until the unresolved
+use-specific licence disposition is established.
+
 The three requested decision trials use the [free public runner policy](docs/free-public-decision-runners.md): US$0 maximum spend, standard public GitHub CPU validation and separately reviewed bounded inference conditions. The [Nemotron CPU/offload experiment](docs/nemotron-cpu-canary.md) verified and loaded the pinned trained checkpoint and returned three complete native responses; its fourth request was interrupted at the declared 300-second native deadline. The full four-request canary remains incomplete, and further trained execution is disabled pending a separate review. The [complete receipts](conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-50566021716/README.md) retain all four rows and both successful and interrupted outcomes. The earlier paid A100 proposal is cancelled; unavailable free quota or capacity defers execution. No candidate is qualified by these synthetic trials.
 
 ## Current Track

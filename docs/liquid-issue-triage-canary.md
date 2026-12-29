@@ -5,6 +5,9 @@ F03/F06 issue-triage work. It prepares and replays the full consumer request
 shape without downloading assets, starting a runtime or admitting inference.
 The condition remains disabled and unqualified. Existing CUDA and Nemotron CPU
 conditions, historical results and the US$0/free-public policy remain separate.
+The subsequent [Liquid CPU execution condition](liquid-cpu-canary.md) implements
+a separately gated native path without changing this frozen preparation or its
+protocol. Its source-controlled execution switch is also disabled.
 
 ## Why the native profile is explicit
 
@@ -27,8 +30,10 @@ response profiles. `model_alias` preserves the serving name independently of
 the model repository and checkpoint. `score_semantics` is selected from the
 frozen bundle, never from provider output. Replay checks the version and both
 bindings again. Version-1 historical records and the expectation default retain
-their previous behavior. Generic live recording rejects the new profile before
-creating a transport or invoking a callback.
+their previous behavior. Package 0.2.0 generic live recording rejects the new
+profile before creating a transport or invoking a callback. Package 0.3.0 adds
+only the exact, separately reviewed Liquid schema-3 CPU admission; arbitrary
+optional profiles remain held.
 
 ## Frozen consumer workload
 

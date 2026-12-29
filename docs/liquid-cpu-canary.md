@@ -1,0 +1,175 @@
+# Bounded Liquid CPU execution condition
+
+This C4 implementation supplies the execution path for the existing [frozen
+Liquid issue-triage canary](liquid-issue-triage-canary.md). The original protocol
+and fixture bytes are unchanged. The separate
+[execution condition](../training/decision_models/liquid_cpu_condition.json)
+is **disabled** because use-specific eligibility under the pinned model licence
+has not yet been established. Source tests do not qualify a model.
+
+Package 0.3.0 adds admission schema 3, specific to `liquid_d1_q4_cpu_v1`.
+Native bundle/run schema 2 and the explicit `liquid_lfm3_median` readout are
+unchanged. Legacy CUDA and Nemotron admission and historical results retain
+their behavior. Repository Standards continues consuming its received 0.2.0
+pin until a separate consumer change is needed.
+
+## Exact workload and assets
+
+The condition binds the actual compact, order-preserving bundle bytes, not only
+the fixture hash fields. Its bundle SHA-256 is
+`b3d8ba8beb04b36816e28149db73547d7e2c310d4d91ebae2a66c45a423412c4`.
+It admits eight native `/v1/systemone` requests and 100 answers, using the four
+frozen synthetic consumer requests in their original forward/reverse order.
+Replacement questions, reordered options and different data cannot be admitted.
+
+The model is `LiquidAI/d1-2B-GGUF` at
+`4a181094d1b6addfaa3a0956f78e7ab2aa406a0c`, Q4_0, served as
+`liquid-d1-q4-research`. The runtime is llama.cpp b11960, source
+`8642541b255bfb5dc39cd351a178be09013a55d6`. Complete model and archive bytes must
+match the existing size and SHA-256 pins. Extracted files, executable, version,
+actual process executable, arguments, working directory and mapped dependencies
+are checked or recorded separately from the declared runtime-reference hash.
+
+The only native route is a first-attempt manual dispatch on received `main` in
+public `edithatogo/models_lang`, standard `ubuntu-24.04`, US$0. The workflow input
+defaults false and the native job also requires the separate condition to be
+enabled. Pull requests and pushes run offline checks. No paid runner, model
+provider API, credential, automatic retry or weight upload is introduced.
+
+## Complete token accounting before inference
+
+The pinned endpoint renders and evaluates each question separately. Its chat
+template endpoint cannot establish decision counts, and `/v1/systemone` has no
+decision dry-run branch. The [prompt module](../training/decision_models/liquid_prompt_tokens.py)
+specializes the source behavior for only the four frozen requests. After full
+asset verification, it reads a bounded GGUF metadata prefix and requires the
+named `tokenizer.chat_template.systemone` template. Its exact 1,380-byte value
+has SHA-256 `ee5fc62461a9bbbcb8389c57f4cd2cd694ccb0dec19521576bd1419049490d8b`.
+
+The module preserves the already serialized state string, question and option
+order, rubric newlines and actual control-token escaping. Unsupported metadata
+or ambiguous vocabulary overrides produce a hold. Adapted source retains the
+upstream MIT notice.
+
+Before a decision request, the loaded runtime handles 20 tokenizer-only label
+probes and the 50 complete prompts in the four unique requests. Choice labels,
+score digits and yes/no token availability are checked. Full prompts use
+`add_special=false`, `parse_special=true`; label probes use `parse_special=false`.
+Receipts retain prompt hashes, token-vector hashes and counts. Repeated rows
+bind the same request and token evidence. Tokenizer call count and elapsed time
+are recorded separately from the eight native workload calls.
+
+Every individual question and the **sum of all questions per native request**
+must fit 8,192 tokens. No character estimate, single-question substitution or
+truncation is accepted. Context, logical batch and physical batch are explicitly
+8,192 with one parallel slot. Native `usage.input_tokens` must match the
+precomputed total and `usage.output_tokens` must be zero.
+
+Pinned sources: [decision parsing/rendering](https://github.com/ggml-org/llama.cpp/blob/8642541b255bfb5dc39cd351a178be09013a55d6/tools/server/server-decision.cpp),
+[LFM2 template](https://github.com/ggml-org/llama.cpp/blob/8642541b255bfb5dc39cd351a178be09013a55d6/conversion/lfm2.py),
+[LFM3 converter](https://github.com/ggml-org/llama.cpp/blob/8642541b255bfb5dc39cd351a178be09013a55d6/conversion/lfm3.py),
+[vocabulary initialization](https://github.com/ggml-org/llama.cpp/blob/8642541b255bfb5dc39cd351a178be09013a55d6/src/llama-vocab.cpp),
+[native handlers](https://github.com/ggml-org/llama.cpp/blob/8642541b255bfb5dc39cd351a178be09013a55d6/tools/server/server-context.cpp).
+
+## Resource limits and cleanup
+
+One uniquely named transient systemd service runs as the unprivileged runner
+user with a private network namespace, private devices, a read-only system view
+and a writable experiment directory. The server binds private loopback. GPU
+layers are zero; inference and batch threads are three. Warmup, prompt caching,
+memory mapping, multimodal-projector loading and UI are disabled. The minimal
+offline worker environment cannot download assets through its private network.
+
+| Control | Ceiling or prerequisite |
+| --- | --- |
+| Native request / response | 64 KiB / 1 MiB |
+| Native requests / answers | 8 / 100 |
+| Per-request / aggregate native time | 60 / 480 seconds |
+| Pre-inference setup, including load and tokenizer probes | 120 seconds |
+| Active worker / reserved cleanup / total worker | 640 / 20 / 660 seconds |
+| Kernel cgroup memory / swap | 6 GiB / zero |
+| Sampled process-tree RSS stop threshold | 6 GiB |
+| Outer effective available memory / disk before launch | At least 8 GiB / 4 GiB |
+| Separate asset-acquisition time | 180 seconds |
+
+Both systemd and the external monitor stop active work by 640 seconds, reserving
+cleanup inside the original 660-second worker ceiling. Native 60/480-second
+limits are absolute wall-clock limits; socket timeouts alone are insufficient.
+The monitor reads durable pre-call timestamps and retains interrupted active
+calls as unknown outcomes. The complete memory hierarchy must be observable.
+
+`memory.max` limits cgroup-accounted bytes, including cache; it is not a literal
+RSS counter. Private weight loading avoids relying on model mappings charged to
+another cgroup. Sampled process-tree RSS is separately recorded as a stop policy:
+shared pages may be double-counted and between-sample peaks may be missed.
+Controller limits, peak, events, process containment and network isolation are
+read back. Unknown controls cannot admit inference.
+
+The worker cleans up its owned server group even when the leader has exited.
+The parent stops only its verified owned service and checks that its group is
+empty or gone. Timeout, cancellation or unknown cleanup cannot become a passing
+canary. Terminal memory observations are saved before exit because systemd can
+prune a finished service's cgroup. Tests use inert or mocked workloads; actual
+hosted model resource fit remains unobserved.
+
+Primary references: [systemd resource controls](https://www.freedesktop.org/software/systemd/man/255/systemd.resource-control.html),
+[service runtime/exit behavior](https://www.freedesktop.org/software/systemd/man/255/systemd.service.html),
+[execution isolation](https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html)
+and [cgroup v2](https://docs.kernel.org/admin-guide/cgroup-v2.html).
+
+## Evidence and failure behavior
+
+An exclusive reservation freezes all eight rows before acquisition. Atomic,
+durable checkpoints precede each native call and save raw JSON before semantic
+and usage checks. The first failure stops later dispatches; all unattempted
+slots remain. Valid responses establish observed inference; failed transport
+and interrupted calls retain explicit unknown outcomes.
+
+Finalization reconstructs interrupted evidence without another request,
+rechecks the frozen bundle and binds counts and rows to durable observations.
+Final files cannot overwrite previous receipts. JSON, logs and owned partial
+staging files are hashed and uploaded for seven days; asset directories and
+model/runtime archives are excluded. The receipt cap is 28 MiB: three retained
+copies of eight 1 MiB responses plus 4 MiB fixed provenance. The native response
+cap remains 1 MiB.
+
+Evidence includes `bundle.json`, `assets.json`, `tokenization.json`,
+`receipt.json`, `native-run.json`, `supervision.json`, `summary.json` and
+`manifest.json` as far as the attempt reached. Missing files and partial writes
+are interruption evidence. A finalization error does not assert that no model ran.
+
+## Rights hold and remaining acceptance
+
+The [pinned model licence](https://huggingface.co/LiquidAI/d1-2B-GGUF/blob/4a181094d1b6addfaa3a0956f78e7ab2aa406a0c/LICENSE)
+is LFM Open License v1.0, 10,574 bytes, SHA-256
+`4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c`.
+Its use conditions require a workload-specific eligibility decision. Public
+synthetic fixtures do not establish the user's entity or use status. The
+condition records this as unresolved rather than assuming personal-only use or
+employer eligibility. Documented clearance may be recorded while execution
+stays held; enabling execution is a separate reviewed source change.
+
+After that factual disposition and source receiving, one explicit manual
+canary can establish mounted identities, token counts, native responses,
+timing, memory and cleanup. Failed fit retains the same limits and denominator.
+Independent issue labels, grouped held-out accuracy, calibration, reranker
+benefit, routine inference and consumer writer authority remain separate.
+A functional canary does not close C4/C5/C7 or promote the model.
+
+## Offline verification
+
+Use Python 3.12 on Linux for the harness; the shared typed package retains its
+Python 3.11-or-newer support.
+
+```sh
+PYTHONPATH=src python -B -m training.decision_models.liquid_cpu_canary plan
+PYTHONPATH=src python -B -m unittest \
+  tests.test_liquid_admission \
+  training.tests.test_liquid_issue_canary \
+  training.tests.test_liquid_prompt_tokens \
+  training.tests.test_liquid_cpu_isolation \
+  training.tests.test_liquid_cpu_canary -v
+python -m mypy --strict src/models_lang_decisions
+```
+
+These commands perform no model downloads, trained execution or workflow dispatch.
