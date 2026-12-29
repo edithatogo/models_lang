@@ -1,9 +1,11 @@
 # QS-04: devices and runtimes
 
-**Status: implementation in progress; device, decoder and task qualification remain open.**
+**Status: inventory source implemented-pending-receiving; hosted receipts, decoder and task qualification remain open.**
 This is the current C2/C4/C5 work plan within the
 [qualification-system track](index.md#qs-04--device-runtime-and-optimisation).
 Initial source reconciliation used `9a44504074cf29beeb7e979b310648ec3e623882`.
+The [plan checkpoint](https://github.com/edithatogo/models_lang/commit/dcc65a929524fe362817162c743b65b780df326e)
+preceded source implementation.
 Preserve the earlier [hardware planning matrix](../local-model-qualification_20261108/hardware-profiles.md)
 and all original observations. This document separates current status from that
 historical record.
@@ -25,11 +27,44 @@ GitHub source and CI access is available, and the current local executor is a
 separate inventory target. Its observations must not be attributed to the
 user's devices or to a fresh GitHub runner.
 
+### Hosted inventory matrix
+
+The implemented inventory workflow uses these fixed standard public-runner
+labels. GitHub's [runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+lists each label below; its [billing documentation](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+states that standard runner compute for public repositories is free. These
+source descriptions were checked on 29 December 2026. They are expectations for
+scheduling, not observations of allocated hardware.
+
+| Planned label | Published OS/architecture | Receipt state |
+| --- | --- | --- |
+| `ubuntu-24.04` | Linux x64 | Source implemented; hosted receipt pending |
+| `ubuntu-24.04-arm` | Linux ARM64 | Source implemented; hosted receipt pending |
+| `windows-2025` | Windows x64 | Source implemented; hosted receipt pending |
+| `windows-11-arm` | Windows ARM64 | Source implemented; hosted receipt pending |
+| `macos-15` | macOS ARM64 | Source implemented; hosted receipt pending |
+| `macos-15-intel` | macOS Intel | Source implemented; hosted receipt pending |
+
+Each job must retain its exact source, requested label and observed OS/ISA;
+an unexpected architecture remains visible. The local Python standard-library
+probe performs inventory only, without model loading, inference or network
+calls. Unsupported platform probes return explicit unknown/unavailable values,
+not guessed capacities. Successful CI establishes only what the actual receipt
+observed. A hosted Mac, Windows or ARM runner is a separate machine from any
+personal host; neither label nor shared ISA establishes equivalent devices,
+accelerators or runtime support. This matrix does not change the fixed host
+conditions of the separate Liquid, Nemotron or paired-decoder experiments.
+See the [collection interface](../../../docs/device-inventory.md) and
+[inventory workflow](../../../.github/workflows/device-inventory.yml) for the
+current implementation. Completed focused source review, actual hosted receipts
+and receiving remain distinct; no hosted observation is inferred from this matrix.
+
 ## Current evidence matrix
 
 | Profile or lane | Evidence-supported state | Remaining requirement |
 | --- | --- | --- |
-| Current local executor | Available for read-only inventory; collection in progress | Actual bounded receipt, including unknown capacity where host/controller accounting is incomplete; no model support inferred |
+| Portable inventory collector | Source implemented; 23 focused inventory tests passed in independent local review | Hosted portability/actual receipts and ordinary receiving |
+| Current local executor | Available for read-only inventory; retained current receipt pending | Actual bounded receipt, including unknown capacity where host/controller accounting is incomplete; no model support inferred |
 | Personal Windows x64/ARM64, Linux/NAS, Mac and mobile devices | No connection available in the current session | Actual device access or a locally collected inventory and exact runtime receipt |
 | Historical public CPU resource probe | Run `49922492259` records AMD EPYC 9V74, four logical CPUs, memory/disk and complete cgroup accounting | Fresh capacity and exact device/software observations for each new run |
 | Liquid d1 public CPU condition | Run `52437603316` passed the bounded eight-request/100-answer functional canary with terminal-memory and cleanup proof | Task quality, other devices and routine service admission remain unqualified |
@@ -86,15 +121,41 @@ reported only where measured; capacity arithmetic is not observed runtime fit.
 ## Lifecycle fit-gap
 
 The shared capacity code is already reused: Liquid and Nemotron call
-`probe_public_cpu` memory/cgroup readers, and the paired fixture supervisor uses
-Nemotron's resource functions. Keep that reuse. Source tracing identifies
+[`probe_public_cpu`](../../../training/decision_models/probe_public_cpu.py)
+memory/cgroup readers, and the paired fixture supervisor uses Nemotron's
+`observed_available_memory` and `process_tree_rss` functions. Keep that reuse.
+Source tracing identifies
 different terminal contracts:
 
 | Lane | Existing behavior to preserve | Consequence for reuse |
 | --- | --- | --- |
-| Liquid | Owned systemd service, cgroup memory limits, pre-exit terminal-memory witness, process/listener cleanup, explicit retired-descendant RSS handling | Kernel peak and terminal proof cannot be replaced by sampled RSS or a child exit code |
-| Nemotron | Multiprocessing worker, phase-specific RSS/deadlines, durable forward counters and interrupted rows, exclusive final ledger publication | Interrupted lower bounds and original response/status semantics must survive any change |
-| Paired fixture path | Fresh owned process group, durable start/terminal records, bounded readiness/task/cleanup, shared capacity observations | Inert fixture success is source verification, not native model evidence |
+| [Liquid isolation](../../../training/decision_models/liquid_cpu_isolation.py) and [worker](../../../training/decision_models/liquid_cpu_canary.py) | Owned systemd service, cgroup memory limits, pre-exit terminal-memory witness, process/listener cleanup, explicit retired-descendant RSS handling | Kernel peak and terminal proof cannot be replaced by sampled RSS or a child exit code |
+| [Nemotron worker/supervisor](../../../training/decision_models/nemotron_cpu_canary.py) | Multiprocessing worker, phase-specific RSS/deadlines, durable forward counters and interrupted rows, exclusive final ledger publication | Interrupted lower bounds and original response/status semantics must survive any change |
+| [Paired fixture supervisor](../../../training/decision_models/paired_decoder_supervisor.py) and [ledger](../../../training/decision_models/paired_decoder_ledger.py) | Fresh owned process group, durable start/terminal records, bounded readiness/task/cleanup, shared capacity observations | Inert fixture success is source verification, not native model evidence |
+
+Liquid's terminal proof binds the final worker snapshot to its service invocation,
+PID, cgroup, network namespace and monotonic interval. It uses live terminal
+kernel counters when present and the verified pre-exit snapshot only when the
+cgroup was pruned and is empty or gone. Its RSS reader accepts only explicitly
+retired descendants with no address space or children. Nemotron's RSS reader
+requires a `VmRSS` observation for each visited process; its supervisor records
+phase peaks and the interrupted experiment independently. Treating these two
+readers as interchangeable would change their failure behavior.
+
+The paired fixture supervisor requires confirmed cleanup of each prior arm
+before starting the next. It writes process evidence before the final arm
+record, so interruption leaves a started/unknown arm rather than a replayed
+success. Its sampled RSS stop rules are not Liquid's kernel memory limit.
+The separately received [load-only controller](../../../training/decision_models/paired_decoder_load_only.py)
+adds native readiness/library/tokenizer observations without a completion call;
+it must not be described as having exercised paired inference.
+
+Existing regression sources cover these distinctions:
+[Liquid terminal proof and cleanup](../../../training/tests/test_liquid_cpu_isolation.py),
+[Nemotron interrupted publication and resource stops](../../../training/tests/test_nemotron_cpu_supervisor.py),
+and [paired ledger/cleanup integration](../../../training/tests/test_paired_decoder_canary.py).
+Their presence identifies the behavior that a change must preserve; current
+test execution and hosted receiving are recorded separately.
 
 No broad extraction is justified by this comparison. Continue the current
 helpers and separate supervisors; extract a further helper only for a concrete
@@ -102,6 +163,18 @@ need with matching behavior and focused regression evidence. This fit-gap
 decision does not block inventory or native-readiness work.
 
 ## Receiving and completion record
+
+The [collector](../../../training/decision_models/device_inventory.py),
+[focused tests](../../../training/tests/test_device_inventory.py), inventory
+workflow and user instructions have completed independent source review. All
+23 focused inventory tests passed locally. Review identified and corrected the
+Linux OS identity projection: distribution `ID` and `VERSION_ID` are now
+separate from the kernel release, and missing distribution data remains unknown.
+The check covered privacy projections, strict receipt validation, CLI byte
+identity, architecture reporting, separate memory pools and conservative
+capacity results. These mocked/software checks do not establish actual
+Windows, macOS, ARM or accelerator observations. Hosted checks and source
+receiving are pending; the separate native wrapper is not admitted here.
 
 Record the implemented interface, actual new receipts and exact source/test
 receiving here as they become available. Keep engineering checks, actual-device

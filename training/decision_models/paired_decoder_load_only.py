@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import http.client
 import math
 import os
 from pathlib import Path
@@ -74,7 +75,7 @@ def mapped_libraries(pid: int) -> list[dict]:
         if len(parts) != 6 or not parts[5].startswith("/"):
             continue
         name = parts[5]
-        if not re.search(r"\.so(?:\.|$)", Path(name).name):
+        if not re.search(r"\.so(?:\.|$)", Path(name.removesuffix(" (deleted)")).name):
             continue
         if name.endswith(" (deleted)"):
             raise ValueError("mapped library has been deleted")
@@ -212,6 +213,10 @@ def _observe(inputs: dict, metadata: dict, work: Path, *, spawn, port: int,
             if _listener_owned(child, port):
                 try:
                     health = read("/health", None, ready_end)
+                except TimeoutError:
+                    # A single short socket probe may expire while the owned
+                    # server is still starting. Keep the original phase end.
+                    session._remaining(ready_end)
                 except ValueError as exc:
                     # The pinned server reports HTTP 503 while loading.
                     # Other malformed responses fail rather than qualify.
@@ -261,7 +266,8 @@ def _observe(inputs: dict, metadata: dict, work: Path, *, spawn, port: int,
         report["status"] = "completed"
     except TimeoutError:
         report.update(status="timed_out", reason=phase + "_deadline_exhausted")
-    except (OSError, ValueError, RuntimeError, ImportError, subprocess.SubprocessError, KeyboardInterrupt) as exc:
+    except (OSError, ValueError, RuntimeError, ImportError, http.client.HTTPException,
+            subprocess.SubprocessError, KeyboardInterrupt) as exc:
         report.update(status="unknown" if isinstance(exc, KeyboardInterrupt) else "failed",
                       reason=type(exc).__name__ + ": " + str(exc)[:300])
     finally:

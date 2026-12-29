@@ -1113,6 +1113,86 @@ HTTPServer(("127.0.0.1",int(port)),Handler).serve_forever()
         saved = json.loads((self.root / "observation" / "result.json").read_bytes())
         self.assertEqual(saved, report)
 
+    def test_transient_health_timeout_retries_within_readiness_budget(self):
+        from unittest.mock import patch
+        real_read = self.load.session._read_local
+        health_attempts = []
+
+        def read(port, path, request, deadline):
+            if path == "/health":
+                health_attempts.append(deadline)
+                if len(health_attempts) == 1:
+                    raise TimeoutError("inert fixture request timed out")
+            return real_read(port, path, request, deadline)
+
+        with patch.object(self.load.session, "_read_local", side_effect=read):
+            report, calls = self.observe()
+        self.assertEqual(len(health_attempts), 2)
+        self.assertEqual(report["status"], "completed")
+        self.assertTrue(report["cleanup_confirmed"])
+        self.assertEqual(len(report["prompt_witnesses"]), 8)
+        self.assertEqual(report["inference_attempts"], 0)
+        self.assertNotIn("/completion", [json.loads(x)[0] for x in calls.read_text().splitlines()])
+
+    def test_repeated_health_timeouts_preserve_original_readiness_deadline(self):
+        from unittest.mock import patch
+        health_deadlines = []
+
+        def timeout(port, path, request, deadline):
+            self.assertEqual(path, "/health")
+            health_deadlines.append(deadline)
+            raise TimeoutError("inert fixture request timed out")
+
+        with patch.object(self.load.session, "_read_local", side_effect=timeout):
+            report, _ = self.observe(ready_seconds=0.5)
+        self.assertGreater(len(health_deadlines), 1)
+        self.assertEqual(len(set(health_deadlines)), 1)
+        self.assertEqual(report["status"], "timed_out")
+        self.assertEqual(report["reason"], "ready_deadline_exhausted")
+        self.assertFalse(report["ready_observed"])
+        self.assertTrue(report["cleanup_confirmed"])
+        saved = json.loads((self.root / "observation" / "result.json").read_bytes())
+        self.assertEqual(saved, report)
+
+    def test_http_protocol_failure_publishes_terminal_cleanup_receipt(self):
+        from http.client import IncompleteRead
+        from unittest.mock import patch
+        real_read = self.load.session._read_local
+
+        def read(port, path, request, deadline):
+            if path == "/props":
+                raise IncompleteRead(b"inert partial response", 30)
+            return real_read(port, path, request, deadline)
+
+        with patch.object(self.load.session, "_read_local", side_effect=read):
+            report, calls = self.observe()
+        self.assertEqual(report["status"], "failed")
+        self.assertTrue(report["reason"].startswith("IncompleteRead:"))
+        self.assertTrue(report["cleanup_confirmed"])
+        self.assertTrue(report["ready_observed"])
+        self.assertEqual(report["inference_attempts"], 0)
+        self.assertEqual(report["prompt_witnesses"], {})
+        self.assertNotIn("/completion", [json.loads(x)[0] for x in calls.read_text().splitlines()])
+        saved = json.loads((self.root / "observation" / "result.json").read_bytes())
+        self.assertEqual(saved, report)
+
+    def test_deleted_shared_library_mapping_is_not_omitted(self):
+        import os
+        from unittest.mock import patch
+        retained = self.root / "retained.so"
+        retained.write_bytes(b"inert library inventory fixture")
+        stat = retained.stat()
+        device = f"{os.major(stat.st_dev):x}:{os.minor(stat.st_dev):x}"
+        for name in ("removed.so", "removed.so.1"):
+            with self.subTest(name=name):
+                maps = (
+                    f"1000-2000 r--p 0000 {device} {stat.st_ino} {retained}\n"
+                    f"3000-4000 r--p 0000 {device} 1 {self.root / name} (deleted)\n"
+                )
+                with patch.object(self.load.Path, "read_text", return_value=maps):
+                    with self.assertRaisesRegex(ValueError, "mapped library has been deleted"):
+                        self.load.mapped_libraries(12345)
+
     def test_template_difference_stops_before_render_or_inference(self):
         report, calls = self.observe(bad_template=True)
         self.assertEqual(report["status"], "failed")

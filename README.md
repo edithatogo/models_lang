@@ -19,6 +19,12 @@ evaluator, report and metric definitions. Its initial empty-response preparation
 records the missing native observations explicitly. Intake returns `review_only`
 and does not admit a task qualification or authorise execution.
 
+The [device inventory](docs/device-inventory.md) collects privacy-minimal OS,
+memory, driver and installed-runtime observations with explicit unknown states.
+Its hosted portability workflow covers Linux, Windows and macOS on x64 and ARM64.
+Actual model support remains a separate measured condition in
+[QS-04](conductor/tracks/qualification-system_20261229/qs04-devices-runtimes.md).
+
 The [decision trial queue](catalog/decision-trials.json) includes Base Labs Mammoth 27B and Elephant 9B, plus NVIDIA Nemotron 3.5 Decision 8B BF16. Run `python3 training/decision_models/plan_trials.py` to resolve the pinned models, baselines and consumer task owners without downloads or inference. See the [trial plan](conductor/tracks/local-model-qualification_20261108/decision-trials-20261216.md) for native protocols and qualification steps.
 
 The [native trial package](docs/native-decision-trials.md) supplies typed response validation, order-preserving request bundles, explicit replay and a bounded loopback recorder. Its prospective synthetic canary is separate from consumer benchmarks. Offline CI and replay do not establish model quality.
@@ -46,8 +52,8 @@ The three requested decision trials use the [free public runner policy](docs/fre
 ## Current work
 
 The active [qualification-system track](conductor/tracks/qualification-system_20261229/index.md)
-now advances a bounded D03 consumer-intake phase after the received offline
-verification, evidence-registry and reproducibility foundation. The intake
+now advances QS-04 devices and runtimes after the received offline verification,
+evidence-registry, reproducibility and bounded D03 consumer-intake foundation. The intake
 source is received in [PR #67](https://github.com/edithatogo/models_lang/pull/67),
 with an explicit compatibility profile for the received D03 collector. Consumer decision/reranker utility,
 independent labels, actual-device tests and measured optimisation remain
