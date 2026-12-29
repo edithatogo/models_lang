@@ -1,0 +1,98 @@
+name: D03 saved diagnostic replay
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/d03-saved-replay.yml'
+      - 'training/decision_models/d03_saved_replay.py'
+      - 'training/tests/test_d03_saved_replay.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  replay:
+    if: >-
+      github.repository == 'edithatogo/models_lang' &&
+      github.event.repository.visibility == 'public' &&
+      (github.event_name == 'workflow_dispatch' ||
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Acquire the original immutable synthetic execution archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/edithatogo/models_lang/actions/artifacts/18121078467/zip > "$RUNNER_TEMP/d03-evidence.zip"
+          printf '%s  %s\n' '29e79cb1cb99262d1ac451c381d2b415d8b0d2c08fe29f70d15d306b51820372' "$RUNNER_TEMP/d03-evidence.zip" | sha256sum --check
+      - name: Verify archive and prepare saved response envelopes
+        run: |
+          export D03_RECEIPT_ARCHIVE="$RUNNER_TEMP/d03-evidence.zip"
+          python3 -B -m unittest training.tests.test_d03_saved_replay -v
+          python3 -B -m training.decision_models.d03_saved_replay --archive "$D03_RECEIPT_ARCHIVE" --output "$RUNNER_TEMP/d03-replay"
+      - name: Check out the exact consumer and its native contract
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/repository-standards
+          ref: f295b29315cc1763f73ed2d7b05212f6ed9cc52d
+          path: .d03-consumer
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/models_lang
+          ref: 195c374eb6cdc585dcfae538a4bd41f3bc308fe8
+          path: .d03-contract
+          persist-credentials: false
+      - name: Import exact saved responses and apply the conditional reranker policy
+        run: |
+          set -euo pipefail
+          test "$(git -C .d03-consumer rev-parse HEAD)" = f295b29315cc1763f73ed2d7b05212f6ed9cc52d
+          test "$(git -C .d03-consumer rev-parse 'HEAD^{tree}')" = c2d14012c43e011ab0019106e34a53124f8a9396
+          test "$(git -C .d03-contract rev-parse HEAD)" = 195c374eb6cdc585dcfae538a4bd41f3bc308fe8
+          test "$(git -C .d03-contract rev-parse 'HEAD^{tree}')" = 409d6754d6d7b9431671f04d5b8a5fe2bc8ffa62
+          export PYTHONPATH="$GITHUB_WORKSPACE/.d03-contract/src"
+          export D03_OUTPUT="$RUNNER_TEMP/d03-replay"
+          python3 -B .d03-consumer/scripts/systemone_issue_collection.py prepare-reranks \
+            --collection "$D03_OUTPUT/collection.json" --decision-index "$D03_OUTPUT/decision-index.json" \
+            --artifacts "$D03_OUTPUT" > "$D03_OUTPUT/rerank-plan.json"
+          python3 -B .d03-consumer/scripts/systemone_issue_collection.py replay \
+            --collection "$D03_OUTPUT/collection.json" --decision-index "$D03_OUTPUT/decision-index.json" \
+            --artifacts "$D03_OUTPUT" > "$D03_OUTPUT/paired-evaluation.json"
+          python3 -B - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          path = Path(os.environ['D03_OUTPUT'])
+          plan = json.loads((path / 'rerank-plan.json').read_bytes())
+          report = json.loads((path / 'paired-evaluation.json').read_bytes())
+          evaluation = report['evaluation']
+          assert report['imports']['decision']['present_records'] == 10
+          assert evaluation['arms']['decision_only']['counts']['valid'] == 10
+          reranker = evaluation['arms']['decision_plus_reranker']['reranker']
+          assert plan['eligible_cases'] == reranker['eligible_cases']
+          status = 'complete_no_rerank_required' if plan['eligible_cases'] == 0 else 'pending_native_rerank'
+          receipt = {'status': status, 'eligible_cases': plan['eligible_cases'],
+                     'prepared_candidate_pairs': plan['prepared_candidate_pairs'],
+                     'reranker_model_calls': 0, 'decision_counts': evaluation['arms']['decision_only']['counts'],
+                     'reranker': reranker, 'independent_labels_verified': False,
+                     'reranker_benefit_evaluated': False}
+          (path / 'replay-summary.json').write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
+          print(json.dumps(receipt, sort_keys=True))
+          PY
+      - name: Retain original bindings, exact import and evaluation
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: d03-saved-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/d03-replay/*.json
+          if-no-files-found: error
+          retention-days: 7
