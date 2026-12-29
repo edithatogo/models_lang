@@ -533,3 +533,8 @@ approval, or claim actual-device/model quality from configuration alone.
 
 See [the frozen D03 producer condition and receiving boundary](./d03-producer-execution-20261229.md).
 The candidate implements a distinct ten-request/111-question path, not a change to the historical eight-request condition. Hosted source checks, ordinary receiving, native execution and downstream paired evaluation remain separate gates.
+
+
+### QS-03 prompt-panel comparison programme (29 December)
+
+[Cross-model prompt panels and catalogue coverage](./qs03-prompt-panel-comparison-20261229.md) continue the D03 diagnostic without changing its historical evidence. Repository Standards owns the semantic compiler and evaluator. This candidate maps the named model inventory to role-appropriate experiments; exact native qualification, independent labels, execution and task-local admission remain separate.
