@@ -93,3 +93,65 @@ flowchart TD
 
 The catalogue check is intentionally sensitive to missing or changed named
 producer catalogue entries. Reconcile the mapping when the catalogue changes.
+
+## First paired development wave
+
+The inventory and the [functional registry](../../../catalog/qualifications.json)
+have been received. Existing D03 and Qwen entries retain their distinct
+conditions. This increment owns the [development worker](../../../training/decision_models/d03_wave.py),
+its offline tests, the shared server verification and isolation helpers, and
+a [dedicated manual workflow](../../../.github/workflows/d03-paired-development.yml).
+The saved-byte replay candidate #73 does not own these files.
+
+The owner requested actual paired observations and confirmed Liquid use for
+synthetic issue triage. This condition uses only the frozen consumer at
+6df7e32428b66b90773524cce719e18b259fc566. It preserves the two older Liquid
+allowlists and all live triage rules. No private issues, external inference,
+service admission, write access, paid fallback or training are in scope.
+
+- Four full Liquid arms each contain the same ten requests and 111 answers.
+  Compare P01 intent, P02 definitions and P03 completeness to a fresh P00.
+  Check P00 against the original before interpreting differences. Keep four
+  deterministic controls separate. Primary outcomes are exact category,
+  multiclass Brier, non-abstention, correct disposition and unsafe accepts.
+- A separate development arm asks Liquid both the original and P12 scope
+  questions on each of 64 single-pair states. After validated decisions and
+  confirmed cleanup, score the same pairs under Qwen R00 through R03. This
+  shadow arm covers every candidate to avoid conditioning on Liquid success.
+  It cannot turn an operational abstention into a duplicate review. No
+  second-stage benefit is assumed from an agreement or a raw logit.
+- Before inference, two isolated same-system agent reviews saw only pilot
+  inputs. Both returned the following four relations in candidate order.
+  S means same outcome and scope, R related distinct, B broader or narrower,
+  U unrelated. These correlated reviews support a provisional development
+  target only. No independent human labels or locked evaluation are claimed.
+
+| Families | Both reviews |
+| --- | --- |
+| cli-example, units-docs, format-example | SRBU |
+| config-default, example-path, test-description | RSBU |
+| install-order, api-name, version-support | RBSU |
+| changelog-entry, sample-order, doc-heading | RBUS |
+| new-guide, new-metric | RBUR |
+| new-flag, new-tutorial | RRUR |
+
+Measure rank-one success, MRR and binary nDCG within the 12 positive families,
+report all four no-match families separately, and retain paired differences
+by family. Break exact ties by original index and report ties. Compare a
+token Jaccard baseline. Separately simulate confirmation of Liquid proposals
+at the existing 0.95 duplicate threshold by agreement with a unique Qwen
+winner. Give no Qwen evidence the power to introduce a proposal. Keep all
+missing data and failures in planned denominators. The pilot has four fixed
+candidates per family, beyond the three-candidate operational limit. It
+measures ranking within the supplied pool. Retrieval recall, real-world
+coverage, calibration, independent labels and task admission remain open.
+
+Only an explicit first-attempt manual dispatch from public main can acquire
+the fixed assets. Three standard hosted CPU jobs use the pinned consumer,
+three threads, private-network workers with 6 GiB and no swap, 120 seconds
+for load, 60 seconds per request or forward, 480 seconds per inference phase
+and 20 seconds for cleanup. The two full-panel workers each run 20 decisions.
+The paired job uses separate sequential workers for 64 decisions followed
+by 256 forwards. Each part has an ordered input digest, token observations
+and retained raw responses or logits. Partial receipts remain failed.
+PR and push validation runs no model. No historical receipt is replaced.
