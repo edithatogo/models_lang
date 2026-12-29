@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "profile": "qs04-sampled-receiving-vision-load-activation-review-v1",
+  "review_date": "2026-12-29",
+  "decision": "reviewed_candidate_ready_for_hosted_receiving",
+  "base_revision": "8d3661f98bd821644538a2691ce97b222ee51e01",
+  "base_tree": "8627ed07b462c9d9b9887df1752af7569f8430bd",
+  "independent_reviews": [
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-receiving-vision-activation-20261229/activation-review.json",
+      "bytes": 5181,
+      "sha256": "0e748cf2ba6de9cef499b6475759db59c3ed4f9e7c3647afadff48ae5c3e5e81"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-receiving-vision-activation-20261229/assembly-review.json",
+      "bytes": 6262,
+      "sha256": "e2a5299d011774bfe5ed28c4b2109976eb9db3f97f334933a8f4a3dcdaf264d4"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-receiving-vision-activation-20261229/sampled-review.json",
+      "bytes": 5532,
+      "sha256": "ad7e844cccecd730044a65969e180d56041da651c384a759711d2bff6f5165f4"
+    }
+  ],
+  "reviewed_candidate_files": [
+    {
+      "path": "catalog/qualifications.json",
+      "bytes": 68374,
+      "sha256": "915381ccc00087fdd19bf547959d65d5492773f9c607208bf60b8dcb485cdb0b"
+    },
+    {
+      "path": "conductor/tracks/local-model-qualification_20261108/hardware-profiles.md",
+      "bytes": 17471,
+      "sha256": "2641f7a21d9851da0ca7b80db463f0fbbf9123fc8250a1ad0a0c36e273f98f9e"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/README.md",
+      "bytes": 4606,
+      "sha256": "0b718d6bdfa928031a541dc1818728f411f3d8d5d8a393ee1830c17f6b3b213a"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/manifest.json",
+      "bytes": 3797,
+      "sha256": "37335c079fbf77411f4abf7f4b92c46dc0ac3b04c16c8de9da0c215e659744ac"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/receipt.json",
+      "bytes": 235222,
+      "sha256": "6986af38ddba2281c8cac8f2b84d3f415000fe8157b5bc2e08421691d911ffa0"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/receiving-review.json",
+      "bytes": 12495,
+      "sha256": "61dac329d0743d3b3aea0e00249fbdd9af47e6eac840440c050bd6f62e8aab9b"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-20261229/run-52515117129/rights-review.json",
+      "bytes": 502,
+      "sha256": "bba776f9bdbac25daf8c31edc5ed577c232fb6806649bb4ee0979afb6fabbddb"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-vision-load-activation-20261229/README.md",
+      "bytes": 3641,
+      "sha256": "68e2139a2609e2318257470dfdcf879f6fb7c5e5a5dad05918b157ba3eab096b"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-vision-load-activation-20261229/activation.json",
+      "bytes": 3423,
+      "sha256": "928531f02b7c84f43eb8e750e9bd0f973ba9acc93e2a4143dcb78f43656f4b01"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/index.md",
+      "bytes": 45263,
+      "sha256": "1b0cacde8d75ce9bf7b92ede16661c96476d41d7170f8134b4eb5c7f8996720b"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/qs04-devices-runtimes.md",
+      "bytes": 69668,
+      "sha256": "2b523f1870fbf1a4d337354dd54d44473fd8a29cf1833063c43c3fcef485da0f"
+    },
+    {
+      "path": "docs/paired-decoder-native-greedy.md",
+      "bytes": 18746,
+      "sha256": "d262a8efaa14d23a29012799a319a645ed5899b23f62e74b911bbf3f34cd38e0"
+    },
+    {
+      "path": "docs/paired-decoder-native-sampled.md",
+      "bytes": 5152,
+      "sha256": "dd2c8396ca25c29801420a0796ba341c2f68ad924711a1189cc2d464047052f9"
+    },
+    {
+      "path": "docs/paired-decoder-vision-load-only.md",
+      "bytes": 6176,
+      "sha256": "3de058ac40efff1236804fc695b12168e8560e886b7092512f14b23cf2b70b17"
+    },
+    {
+      "path": "docs/qualification-status.md",
+      "bytes": 1975,
+      "sha256": "1f0bb418b2ffa2c7765083e811d25d5ef085a183e22682a3987b629006853743"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_load_condition.json",
+      "bytes": 4308,
+      "sha256": "e1c00941e154c2f02d9a2af3df813d243b2aeba3b9525c98326dcebb53610fab"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_load_condition.py",
+      "bytes": 31887,
+      "sha256": "070e116cbdca5fd5641a4c8f2dd40e99625d6753cbf95673d4cb3259dab96de0"
+    },
+    {
+      "path": "training/tests/test_paired_decoder_vision_admission.py",
+      "bytes": 29862,
+      "sha256": "f30f3642a21c9544e9eef2a9ffd044af4968ab90ba02e8a0f047a77b947f8b22"
+    },
+    {
+      "path": "training/tests/test_paired_decoder_vision_load_condition.py",
+      "bytes": 27652,
+      "sha256": "e45a939169310b85f25066737f768a3bf0b7ea615a0f788e237c0b6502adf7b6"
+    }
+  ],
+  "source_candidate_gate": {
+    "tests_passed": 699,
+    "subtests_passed": 1189,
+    "skips": 7,
+    "existing_dependency_warnings": 1,
+    "seconds": 71.49,
+    "strict_typing_files": 7,
+    "log_sha256": "27d88b80146d62361abc7967d5b6a4a7a1de19dba25a2d938a794a2763ec14c0"
+  },
+  "integrated_source_and_receiving_checks": {
+    "archive_immutability_guard": "passed",
+    "registry": "valid",
+    "registry_records": 15,
+    "dashboard_matches_existing_generator": true,
+    "unchanged_helpers": 20,
+    "historical_registry_records_preserved": 13
+  },
+  "sampled_observation": {
+    "run_id": 52515117129,
+    "native_job_id": 162470708808,
+    "source": "a519efb1c4577c150fe97a4e292cdf81faae2f89",
+    "original_status": "failed",
+    "planned_arm_slots": 256,
+    "counts": {
+      "completed": 70,
+      "failed": 1,
+      "not_attempted": 121,
+      "unsupported": 64
+    },
+    "complete_dflash2_pairs": 35,
+    "retained_responses": 71,
+    "underlying_failure_cause": "not_established",
+    "archive_sha256": "31679ca0ce6cc467df8a8381fe17773af7a620f114812c12743ab9d5459a6396",
+    "independent_original_verification_sha256": "a0e14acdbe25e509e6f0c8aefb46b40794bcc92b7b29ed3eb453deed69892704"
+  },
+  "vision_scope": {
+    "planned_load_profiles": [
+      "standard",
+      "dflash2",
+      "dspark"
+    ],
+    "execution_scope": "fixed_public_cpu_three_profile_vision_load_only",
+    "preserved_condition_sha256": "27a76d9bcbc87652a63f3b70e786dc0cecff4c2a7a5478ed71121f1bbc5ea344",
+    "maximum_spend_usd": 0,
+    "image_encoding_authorised": false,
+    "inference_authorised": false,
+    "actual_vision_outcomes": [],
+    "receiving_tools_independent_review_sha256": "2727b9de9501342f94394e0640228f891f249a4e6b7dcab062be031dd1f3028a"
+  },
+  "hosted_candidate_receiving": "pending",
+  "personal_device_testing_owner": "user",
+  "native_qualification": false,
+  "admission": "none"
+}

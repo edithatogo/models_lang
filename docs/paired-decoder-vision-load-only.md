@@ -1,13 +1,18 @@
 # Bounded vision load readiness
 
-The vision load controller is a separate, disabled condition for the pinned
-LFM3-VL target, projector, DFlash2 head and DSpark head. It reuses the existing
-acquisition and load observer. The next native step is three-profile load
-readiness; image encoding and completion require a later source-bound condition.
+The vision load controller is a separate condition for the pinned LFM3-VL
+target, projector, DFlash2 head and DSpark head. Its disabled source was received
+in [PR #86](https://github.com/edithatogo/models_lang/pull/86) at
+`8d3661f98bd821644538a2691ce97b222ee51e01`, tree
+`8627ed07b462c9d9b9887df1752af7569f8430bd`. It reuses the existing acquisition
+and load observer. The next native step is three-profile load readiness.
 
-Both source and condition switches are false, and the activation reference is
-null. Offline source checks and successful hosted CI do not establish native
-vision support. The [QS-04 record](../conductor/tracks/qualification-system_20261229/qs04-devices-runtimes.md)
+The separate [activation candidate](../conductor/tracks/qualification-system_20261229/evidence/native-vision-load-activation-20261229/activation.json)
+binds that actual source/tree, its review and unchanged helpers. This change
+enables the two execution switches and records that exact activation reference;
+activation receiving and one explicit manual attempt-1 observation remain
+separate. No vision load result is supplied by source or activation. Image
+encoding, applied preprocessing and native image inference/replay remain held. The [QS-04 record](../conductor/tracks/qualification-system_20261229/qs04-devices-runtimes.md)
 separates implementation, receiving and actual observations.
 
 ## Inspect the plan
@@ -53,9 +58,10 @@ transferred to a vision head.
 
 ## Source receiving and manual execution
 
-Before activation, receive and independently review the disabled source. The
-activation receipt must bind that actual commit and tree, the unchanged helper
-and workflow bytes, a retained source review and the preserved condition. The
+The disabled source and retained review are received in #86. The separate
+activation candidate binds that actual commit and tree, the unchanged helper
+and workflow bytes, and preserved condition digest
+`27a76d9bcbc87652a63f3b70e786dc0cecff4c2a7a5478ed71121f1bbc5ea344`. The
 receiver verifies local Git ancestry and permits only the reviewed source flag
 and condition-digest literal changes in the controller. Activation and review
 bytes must exist at the current source revision. These checks bind bytes and

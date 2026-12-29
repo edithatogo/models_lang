@@ -23,9 +23,14 @@ class VisionLoadTests(unittest.TestCase):
         self.root = Path(temporary.name)
         self.fixture = fixtures.PairedDecoderAdapterTests()
         self.fixture.setUp()
+        self.held_condition = copy.deepcopy(vision.read_condition())
+        self.held_condition["execution_enabled"] = False
+        self.held_condition["received_activation"] = None
 
     def test_offline_plan_preserves_assets_slots_and_held_admission(self):
-        with patch.object(vision.acquisition, "acquire_asset", side_effect=AssertionError("no transfer")), \
+        with patch.object(vision, "read_condition", return_value=self.held_condition), \
+                patch.object(vision, "NATIVE_VISION_LOAD_ENABLED", False), \
+                patch.object(vision.acquisition, "acquire_asset", side_effect=AssertionError("no transfer")), \
                 patch.object(vision.subprocess, "Popen", side_effect=AssertionError("no child")):
             plan = vision.plan()
         self.assertEqual(plan["asset_bytes"], 1853222080)
@@ -51,7 +56,8 @@ class VisionLoadTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "reviewed source"):
             vision.read_condition(changed)
         work = self.root / "uncreated"
-        with patch.object(vision.acquisition, "prepare_runtime_reader") as prepare, \
+        with patch.object(vision, "read_condition", return_value=self.held_condition), \
+                patch.object(vision.acquisition, "prepare_runtime_reader") as prepare, \
                 patch.object(vision.subprocess, "Popen") as spawn:
             for flag in (False, True):
                 with self.subTest(source_flag=flag), patch.object(vision, "NATIVE_VISION_LOAD_ENABLED", flag):
@@ -321,10 +327,12 @@ HTTPServer(("127.0.0.1",int(port)),Handler).serve_forever()
                 child.wait(timeout=2)
             self.addCleanup(cleanup)
             return child
-        row = vision.observe_fixture(self.fixture.metadata(), self.root / "observation", spawn=spawn,
-                                     port=port, budget_end=time.monotonic() + 12,
-                                     sample=lambda pid: (None if pid is None else 4096, available),
-                                     limits=vision.supervisor.Limits(3, 4, 1, 0.01, 0.05))
+        with patch.object(vision, "read_condition", return_value=self.held_condition), \
+                patch.object(vision, "NATIVE_VISION_LOAD_ENABLED", False):
+            row = vision.observe_fixture(self.fixture.metadata(), self.root / "observation", spawn=spawn,
+                                         port=port, budget_end=time.monotonic() + 12,
+                                         sample=lambda pid: (None if pid is None else 4096, available),
+                                         limits=vision.supervisor.Limits(3, 4, 1, 0.01, 0.05))
         return row, calls, children
 
     def test_owned_inert_readiness_has_only_health_props_and_no_image_or_token_witness(self):
@@ -408,7 +416,8 @@ HTTPServer(("127.0.0.1",int(port)),Handler).serve_forever()
             vision.finalize(work)
 
     def test_late_diagnostic_overflow_keeps_failed_slot_and_unattempted_denominator(self):
-        work = self.receipt_fixture()
+        with patch.object(vision, "read_condition", return_value=self.held_condition):
+            work = self.receipt_fixture()
         def authored_observation(target, directory, **kwargs):
             directory.mkdir()
             (directory / "server.log").write_bytes(b"x" * (4 * 1024 * 1024 + 1))
@@ -416,7 +425,9 @@ HTTPServer(("127.0.0.1",int(port)),Handler).serve_forever()
                     "inference_attempts": 0, "native_qualification": False, "admission": "none",
                     "launch_descriptor_sha256": vision._digest(kwargs["native_launch"]),
                     "cleanup_confirmed": True, "ready_observed": True, "prompt_witnesses": {}}
-        with patch.object(vision, "_require_enabled"), \
+        with patch.object(vision, "read_condition", return_value=self.held_condition), \
+                patch.object(vision, "NATIVE_VISION_LOAD_ENABLED", False), \
+                patch.object(vision, "_require_enabled"), \
                 patch.object(vision, "prepare_launch", side_effect=lambda method, *args: {"authored_method": method}), \
                 patch.object(vision.load, "observe_validated_load", side_effect=authored_observation) as observe, \
                 patch.object(vision.subprocess, "Popen", side_effect=AssertionError("no native child")):

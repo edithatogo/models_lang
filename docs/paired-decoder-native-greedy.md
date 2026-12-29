@@ -13,9 +13,11 @@ from the historical held protocol. **One full 64-arm run completed; the fourth
 repeat failed at 38 completed / 1 failed / 25 unattempted.** DFlash2 output
 repeats across two observed CPU/backends, while DSpark/full-condition repetition
 remains incomplete. Both receiving bundles and thirteen functional records were
-received in #83. Diagnostic-only and disabled sampled collector/receiver/workflow
-source are prepared for receiving; real activation remains separate. All failures are preserved; native
-sampled/vision execution and independent task qualification remain open.
+received in #83. The separate sampled run failed and its exact receiving
+bundle is prepared; its full denominator and failed arm remain intact. Vision
+load source is received in #86, with a separate activation candidate bound to
+that source. Vision image inference/replay, full-condition repetition and
+independent task qualification remain open. All failures are preserved.
 
 ## Prerequisites and execution boundary
 
@@ -277,11 +279,12 @@ remains the user's local follow-up under the
 [device inventory instructions](device-inventory.md).
 
 The separate [sampled text guide](paired-decoder-native-sampled.md) documents
-source received in #84, activation #85, the pinned manual dispatch and subsequent
-gate retirement for changed shared helpers. Its exact diagnostic
+source received in #84, activation #85, the preserved failed sampled run and
+gate retirement received in #86 for changed shared helpers. Its exact diagnostic
 transport and separate prospective budgets do not change this greedy condition,
 its default excerpt export or its historical results.
 
 The separate [vision load guide](paired-decoder-vision-load-only.md) describes
-the disabled three-profile readiness source. Actual vision loading, image
-encoding and completion remain distinct observations.
+three-profile readiness source received in #86 and its separate activation
+candidate. Actual vision loading remains unobserved; image encoding and native
+image inference/replay remain held.

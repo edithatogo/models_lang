@@ -36,8 +36,8 @@ from .score_paired_decoder_native import _strict_json
 ROOT = acquisition.ROOT
 MODULE = __package__ + ".paired_decoder_vision_load_condition"
 CONDITION_FILE = Path(__file__).with_suffix(".json")
-CONDITION_SHA256 = "983c9a1b3e61b033755ea2a787eb28825b08d50c3d011985bc989bc67b0e9f79"
-NATIVE_VISION_LOAD_ENABLED = False
+CONDITION_SHA256 = "e1c00941e154c2f02d9a2af3df813d243b2aeba3b9525c98326dcebb53610fab"
+NATIVE_VISION_LOAD_ENABLED = True
 METHODS = ("standard", "dflash2", "dspark")
 ROLES = ("target", "projector", "dflash2", "dspark")
 

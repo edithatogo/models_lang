@@ -2,8 +2,11 @@
   "schema_version": 1,
   "condition_id": "lfm3-vision-load-only-public-cpu-held-20261229",
   "purpose": "personal_noncommercial_synthetic_load_readiness",
-  "execution_enabled": false,
-  "received_activation": null,
+  "execution_enabled": true,
+  "received_activation": {
+    "path": "conductor/tracks/qualification-system_20261229/evidence/native-vision-load-activation-20261229/activation.json",
+    "sha256": "928531f02b7c84f43eb8e750e9bd0f973ba9acc93e2a4143dcb78f43656f4b01"
+  },
   "methods": [
     "standard",
     "dflash2",

@@ -1,0 +1,105 @@
+{
+  "archive": {
+    "complete_diagnostics": 153,
+    "diagnostic_bytes": 238146,
+    "filename": "models-lang-qs04-sampled-52515117129.zip",
+    "members": 1175,
+    "original_json_bytes": 4485767,
+    "original_json_files": 1011,
+    "scope": "complete_bounded_export_and_receiving_tools",
+    "sha256": "31679ca0ce6cc467df8a8381fe17773af7a620f114812c12743ab9d5459a6396",
+    "size_bytes": 5576786
+  },
+  "archive_validation_scope": "All 1175 ZIP members passed CRC checks. Every one of the 1011 original JSON files and 153 complete diagnostics matched the reconstruction manifest and retained original bytes; tool and review identities were checked. External archive retrieval is not performed by the registry.",
+  "device_inventory": {
+    "archive_member": "device-inventory.json",
+    "sha256": "0a983a3423a61d8cd1aca2752d4e504b7e8bd729f1182c71adfab1c6871ba355",
+    "size_bytes": 6688
+  },
+  "diagnostics": {
+    "bytes": 238146,
+    "complete": 153,
+    "partial": [],
+    "producer_manifest_full_file_bytes_verified": 1159
+  },
+  "evidence_kind": "derived_receiving_manifest",
+  "export_summary": {
+    "all_diagnostics_exported": true,
+    "all_evidence_exported": true,
+    "all_json_exported": true,
+    "artifact_uploads": 0,
+    "diagnostic_bytes": 238146,
+    "evidence_kind": "paired_load_log_export",
+    "json_bytes": 4485767,
+    "weight_bytes_exported": 0
+  },
+  "failure_control_flow_review": {
+    "archive_member": "review/failure-control-flow.json",
+    "sha256": "36cdbe629f5dbf77493f8970f418916313ab9d9f9fcf3ff779889e4844651719",
+    "size_bytes": 5174
+  },
+  "json_bytes": 4485767,
+  "json_count": 1011,
+  "native_job_id": 162470708808,
+  "portable_receipts": [
+    {
+      "archive_member": "dflash2-receipt.json",
+      "sha256": "e5250c321051cbc772419247869b20e31ba783a91d5d00b65e4489cd3e25a269",
+      "size_bytes": 75586
+    },
+    {
+      "archive_member": "dspark-receipt.json",
+      "sha256": "60782e489e8d25243fffc084e852aa9d3ccd755827fd50fa6a4e4d21df3b7560",
+      "size_bytes": 69133
+    }
+  ],
+  "producer_evidence_manifest": {
+    "archive_member": "evidence-manifest.json",
+    "sha256": "5282714245062eb9110c1ffbfde637e8907e4eaad9478f121a65bf9206661146",
+    "size_bytes": 169495
+  },
+  "receipt": {
+    "archive_member": "receipt.json",
+    "sha256": "6986af38ddba2281c8cac8f2b84d3f415000fe8157b5bc2e08421691d911ffa0",
+    "size_bytes": 235222
+  },
+  "receiving_witness": {
+    "archive_member": "review/receiving-witness.json",
+    "sha256": "d2a35adf2074c7aa707e9695f9fea10673c84da27174987278b96b843afdd0e6",
+    "size_bytes": 4668
+  },
+  "reconstruction_manifest": {
+    "archive_member": "manifest.json",
+    "sha256": "5ad8002fc0b51b16fb72194b45c97453edcbd4bbdc88b8398d28474bfade14cf",
+    "size_bytes": 221167
+  },
+  "repository": "edithatogo/models_lang",
+  "repository_import": {
+    "complete_git_archive": false,
+    "members": [
+      "receipt.json",
+      "manifest.json",
+      "receiving-review.json",
+      "rights-review.json",
+      "README.md"
+    ],
+    "scope": "receiving_subset"
+  },
+  "rights_review": {
+    "archive_member": "rights-review.json",
+    "sha256": "bba776f9bdbac25daf8c31edc5ed577c232fb6806649bb4ee0979afb6fabbddb",
+    "size_bytes": 502
+  },
+  "run_attempt": 1,
+  "run_id": 52515117129,
+  "run_url": "https://github.com/edithatogo/models_lang/actions/runs/52515117129",
+  "schema_version": 1,
+  "source_sha": "a519efb1c4577c150fe97a4e292cdf81faae2f89",
+  "source_tree": "e556132bd28fa9d1c7610ffdde68aa67556061db",
+  "source_url": "https://github.com/edithatogo/models_lang/actions/runs/52515117129/job/162470708808",
+  "verification_report": {
+    "archive_member": "review/native-verification.json",
+    "sha256": "a0e14acdbe25e509e6f0c8aefb46b40794bcc92b7b29ed3eb453deed69892704",
+    "size_bytes": 1007329
+  }
+}
