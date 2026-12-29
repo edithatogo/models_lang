@@ -28,6 +28,7 @@ from . import paired_decoder_llama_session as session
 from . import paired_decoder_load_condition as acquisition
 from . import paired_decoder_load_only as load
 from . import paired_decoder_supervisor as supervisor
+from . import liquid_cpu_isolation as isolation
 from .device_inventory import collect_inventory, validate_inventory
 from .freeze_paired_decoder_canary import _digest, canonical_input, read_inputs
 from .liquid_cpu_canary import checkpoint
@@ -547,8 +548,29 @@ def worker_core(inputs: dict, index: int, metadata: dict, launch: dict, director
     return observation
 
 
+def sample_cleanup_resources(pid: int | None) -> tuple[int | None, int | None]:
+    """Keep live RSS/headroom checks while allowing explicitly retired children.
+
+    Used only after a valid terminal task sample and acknowledgement. Liquid's
+    existing reader still rejects missing or ambiguous process data; absent
+    VmRSS is allowed only for a proved retired descendant, never the worker.
+    """
+    _, available = supervisor.sample_resources(None)
+    if type(available) is not int or available < 2 * supervisor.GIB or pid is None:
+        return None, available
+    try:
+        rss = isolation._process_tree_rss(pid)
+    except (OSError, ValueError, RuntimeError, ImportError):
+        # Preserve the headroom already observed, including when the worker
+        # exits during this read. The controller must prove that exit before
+        # accepting unavailable RSS; a live or ambiguous tree still fails.
+        rss = None
+    return rss, available
+
+
 def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, *, spawn,
                          budget_end: float, sample=supervisor.sample_resources,
+                         cleanup_sample=sample_cleanup_resources,
                          limits=supervisor.Limits()) -> dict:
     """Native sibling of fixture supervision; only the caller supplies a launcher."""
     plan_value, rows, states = ledger._state(work, inputs)
@@ -566,6 +588,7 @@ def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, 
               "cleanup_confirmed": False, "rest_completed": False, "child_exit_code": None,
               "observed_peak_rss_bytes": None, "minimum_observed_available_bytes": None,
               "terminal_resource_observation": None, "resource_samples": [],
+              "cleanup_exit_observation": None, "resource_observation_error": None,
               "sample_interval_seconds": limits.poll_seconds, "ready_observed": False}
     needed = limits.ready_seconds + limits.task_seconds + limits.cleanup_seconds + limits.rest_seconds
     try:
@@ -582,6 +605,24 @@ def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, 
     ledger.start_arm(work, inputs, index)
     child, owned, ready_at, cleanup_at = None, False, None, None
     failure, status = None, "failed"
+
+    def exited_during_sample() -> bool:
+        if child.poll() is None:
+            return False
+        if cleanup_at is not None:
+            # The departed worker has no live root RSS. Observe headroom once
+            # without its PID; final group/exit/terminal proof remains required.
+            # This is not a retry of a missing active-process measurement.
+            _, headroom = sample(None)
+            report["cleanup_exit_observation"] = {"child_exit_code": child.poll(),
+                                                  "available_bytes": headroom if type(headroom) is int and headroom >= 0 else None,
+                                                  "observed_at": time.monotonic()}
+            if type(headroom) is int and headroom >= 0:
+                report["minimum_observed_available_bytes"] = min(report["minimum_observed_available_bytes"], headroom)
+            if type(headroom) is not int or headroom < 2 * supervisor.GIB:
+                raise ValueError("native cleanup headroom unavailable or below bound")
+        return True
+
     try:
         child = spawn()
         if not isinstance(child, subprocess.Popen) or not supervisor._owned_group(child):
@@ -604,12 +645,32 @@ def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, 
                 status, failure = "timed_out", phase + "_deadline_exhausted"
                 break
             try:
-                rss, available = sample(child.pid)
-            except (OSError, ValueError, RuntimeError, ImportError):
-                if child.poll() is not None:
+                rss, available = (cleanup_sample if cleanup_at is not None else sample)(child.pid)
+            except (OSError, ValueError, RuntimeError, ImportError) as error:
+                report["resource_observation_error"] = {"phase": phase, "kind": type(error).__name__}
+                # Cleanup's reader returns known headroom alongside unknown
+                # RSS. An exception here cannot establish that headroom and
+                # must not be retried after a coincident worker exit.
+                if cleanup_at is None and exited_during_sample():
                     continue
                 raise ValueError("native resource observation unavailable")
             if type(rss) is not int or rss < 0 or type(available) is not int or available < 0:
+                report["resource_observation_error"] = {
+                    "phase": phase, "kind": "invalid_resource_tuple",
+                    "rss_bytes": rss if type(rss) is int and rss >= 0 else None,
+                    "available_bytes": available if type(available) is int and available >= 0 else None,
+                }
+                if type(rss) is int and rss >= 0:
+                    report["observed_peak_rss_bytes"] = max(report["observed_peak_rss_bytes"] or 0, rss)
+                if type(available) is int and available >= 0:
+                    report["minimum_observed_available_bytes"] = min(report["minimum_observed_available_bytes"], available)
+                if ((type(rss) is int and rss > 8 * supervisor.GIB)
+                        or (type(available) is int and 0 <= available < 2 * supervisor.GIB)):
+                    raise ValueError("native resource bound exceeded")
+                if cleanup_at is not None and (type(available) is not int or available < 0):
+                    raise ValueError("native cleanup headroom unavailable")
+                if cleanup_at is not None and exited_during_sample():
+                    continue
                 raise ValueError("native resource observation unavailable")
             report["resource_samples"].append([now - start, rss, available])
             report["observed_peak_rss_bytes"] = max(report["observed_peak_rss_bytes"] or 0, rss)
@@ -1075,7 +1136,8 @@ def finalize(work: Path) -> dict | None:
                     "relationship": "exact pinned lexer projection; neither digest is substituted for the other"},
                 "collector_source_sha256": {str(item.relative_to(ROOT)): hashlib.sha256(item.read_bytes()).hexdigest()
                     for item in (Path(__file__), Path(acquisition.__file__), Path(adapter.__file__),
-                                 Path(session.__file__), Path(ledger.__file__), Path(supervisor.__file__))}}
+                                 Path(session.__file__), Path(ledger.__file__), Path(supervisor.__file__),
+                                 Path(isolation.__file__), Path(isolation.capacity.__file__))}}
     checkpoint(evidence / "evidence-manifest.json", manifest)
     checkpoint(evidence / "native-summary.json", summary)
     report["evidence_manifest_sha256"] = hashlib.sha256((evidence / "evidence-manifest.json").read_bytes()).hexdigest()

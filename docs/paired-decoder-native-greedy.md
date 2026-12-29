@@ -9,12 +9,12 @@ support on another device.
 The [controller](../training/decision_models/paired_decoder_native_condition.py),
 [condition](../training/decision_models/paired_decoder_native_condition.json) and
 [workflow](../.github/workflows/paired-decoder-native-greedy.yml) are separate
-from the historical held protocol. **Activation received in #78; the first
-native run failed collector validation after one generation response.** The
-source received in #76 was disabled; #78 bound the successful three-profile
-load observation and enabled only this fixed condition. A bounded collector
-correction now awaits independent review and ordinary receiving before another
-manual run. No completed greedy arm or decoder-fidelity result is established.
+from the historical held protocol. **The corrected native run failed a later
+parent resource observation after five completed arms.** Disabled source #76,
+activation #78 and the bounded echo correction #79 are received. The corrected
+run has 5 completed, 1 failed and 58 unattempted arms; both native failures are
+preserved. The independently reviewed lifecycle correction awaits receiving. Partial
+completed pairs do not establish the full decoder-fidelity endpoint.
 
 ## Prerequisites and execution boundary
 
@@ -47,10 +47,38 @@ retains 0 completed, 1 failed and 63 unattempted arms, confirmed cleanup and
 `inference_executed: null`. The raw response establishes actual generation;
 the original null is not rewritten. Accelerated modes were unattempted, and
 no returned-token agreement, draft-activity or paired-timing result exists.
-The collector correction is a source candidate pending review and receiving;
-model output is preserved.
+The collector correction was subsequently received; model output is preserved.
 
-After the correction is received, the workflow accepts only an explicit manual
+[PR #79](https://github.com/edithatogo/models_lang/pull/79) received at
+`1ee2f67deb6798800cc19b01cc382649e2216b90`, tree
+`af9172741f0424661aab657ec3fda3f3c99668a1`. Its eight applicable PR checks
+and six receiving push workflows passed; both automatic native jobs were
+skipped. The change accepts only the exact pinned ordered mode echoes; it
+preserves the original request settings, evidence and 32-pair/64-arm schedule.
+The [corrected manual observation](https://github.com/edithatogo/models_lang/actions/runs/52484516541/job/162367106144)
+on that exact source, attempt 1, failed with **5 completed / 1 failed /
+58 unattempted arms** and six actual completion responses. DFlash2 completed
+2/16 pairs with matching returned tokens and stop types and positive draft
+activity; DSpark was not reached. The full 32-pair/64-arm denominator remains.
+
+Arm `005` has a valid parent terminal-resource acknowledgement, a completed
+worker record, and zero worker and server exits. The parent subsequently
+reported an unavailable resource observation during teardown and retained a
+failed slot. The missing field and underlying cause were not retained in the
+failure detail; no specific RSS cause is established. Cleanup and required rest
+were confirmed for all six attempted arms, and temporary assets were removed.
+The [second-run archive](../conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/README.md)
+records the original failure and the full 101-JSON / 400,106-byte export
+identities. This run's receipt records `inference_executed: true` and
+`canary_fidelity_complete: false`; neither its failed slot nor the first run's
+original null is rewritten.
+
+The narrow lifecycle correction passed independent review and awaits receiving
+before another manual run. Sampled implementation is paused for that primary
+fix. The two complete DFlash2 pairs are partial native observations, not a
+complete method-level fidelity or task-qualification result.
+
+The workflow accepts only an explicit manual
 first-attempt dispatch on received `edithatogo/models_lang` main. It selects
 the standard public `ubuntu-24.04` runner and retains the existing US$0 bound.
 It has no paid or larger-runner fallback, automatic retry, model cache or
@@ -79,8 +107,8 @@ snapshots are recorded only when the runner exposes numerical sensors.
 ## Separate sampled compatibility finding
 
 The [source-bound text DSpark review](../conductor/tracks/qualification-system_20261229/evidence/native-compatibility-20261229/)
-records observed effective `has_markov_context=false` and the pinned source
-contract. This makes the exact text head/runtime unsupported for the frozen
+was received in #79. It records observed effective `has_markov_context=false`
+and the pinned source contract. This makes the exact text head/runtime unsupported for the frozen
 probabilistic-draft/rejection condition: all 64 sampled pairs / 128 arm slots
 are retained, with zero sampled observations. Raw GGUF flag presence is unknown
 and the separate vision heads remain unverified. No fallback substitution is
@@ -128,6 +156,20 @@ recorded final process-tree RSS and available memory, then shuts down and reaps
 the server. A completed arm requires matching terminal evidence, readiness,
 worker exit status zero, confirmed server/group cleanup and the fixed rest
 interval. Failure stops further arms and retains every remaining planned slot.
+
+The lifecycle correction keeps the existing sampler through readiness, the
+transaction and the acknowledged terminal observation. During subsequent
+shutdown only, it reuses Liquid's existing strict process-tree reader: an
+explicit zombie/dead descendant may lack RSS only when it has no address-space
+measurement, exactly one task and no children. The worker itself must remain
+live for that reader; missing or ambiguous live-process data still fails.
+Headroom observations, the 0.25-second interval, numerical resource limits and
+cleanup deadline remain in force. A worker that exits during sampling needs
+separate exit/headroom accounting and the same final group-cleanup proof; no
+RSS value is fabricated for a departed root. Future manifests bind the reused
+reader and capacity source in addition to the existing six collector files.
+The original second-run failure remains unchanged and does not establish which
+resource component was unavailable.
 
 The current transport collector retains successful HTTP bodies. Transport and
 non-200 failures retain reasons and bounded diagnostics, rather than a complete

@@ -1,0 +1,37 @@
+{
+  "evidence_kind": "independent_registry_mapping_review",
+  "reviewer": "conductor_agent",
+  "review_date": "2026-12-29",
+  "source_sha": "1ee2f67deb6798800cc19b01cc382649e2216b90",
+  "status": "passed",
+  "blocking_findings": [],
+  "scope": "Retained-byte and registry mapping review against the independent root reconstruction; no new model observation.",
+  "imported_original_json_count": 63,
+  "imported_original_json_bytes": 256641,
+  "complete_export_json_count": 101,
+  "complete_export_json_bytes": 400106,
+  "registry_evidence_references_verified": 40,
+  "prior_registry_records_unchanged": 7,
+  "prior_invalidation_entries_unchanged": true,
+  "prior_tracked_evidence_files_unchanged": 237,
+  "registry_sha256": "db2a35754cdb4c7b288f36d842a4f7337e76f8b69a27f49fcfad7b9d5c441ec7",
+  "import_manifest_sha256": "ad41ac29dd2bd0573851735939287c30c36f874ec64246bf245eea1bc1322c92",
+  "new_records": {
+    "lfm3-dflash2-greedy-cpu-52484516541": {
+      "status": "failed",
+      "complete_pairs": 2,
+      "planned_pairs": 16,
+      "completed_arms": 5,
+      "planned_arms": 32
+    },
+    "lfm3-dspark-greedy-cpu-52484516541": {
+      "status": "blocked",
+      "complete_pairs": 0,
+      "planned_pairs": 16,
+      "completed_arms": 0,
+      "planned_arms": 32
+    }
+  },
+  "task_qualified_records": 0,
+  "native_or_model_execution_during_review": false
+}

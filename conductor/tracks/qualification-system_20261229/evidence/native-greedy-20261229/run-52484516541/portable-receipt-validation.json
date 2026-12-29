@@ -1,0 +1,86 @@
+{
+  "dflash2": {
+    "admission": "none",
+    "arm_status_counts": {
+      "accelerated": {
+        "cancelled": 0,
+        "completed": 2,
+        "failed": 1,
+        "not_attempted": 13,
+        "timed_out": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "baseline": {
+        "cancelled": 0,
+        "completed": 3,
+        "failed": 0,
+        "not_attempted": 13,
+        "timed_out": 0,
+        "unknown": 0,
+        "unsupported": 0
+      }
+    },
+    "assessed_completed_tasks": {
+      "accelerated": 2,
+      "baseline": 3
+    },
+    "complete_pairs": 2,
+    "correct_completed_tasks": {
+      "accelerated": 2,
+      "baseline": 2
+    },
+    "evidence_kind": "observed",
+    "greedy_agreement": {
+      "compared_pairs": 2,
+      "matching_pairs": 2
+    },
+    "input_sha256": "82c3a3427a611ed2a6981355465f0f36308e717b654234b425d1134863ef7beb",
+    "profile": "paired-decoder-summary",
+    "scheduled_pairs": 16,
+    "schema_version": 1,
+    "status": "incomplete"
+  },
+  "dspark": {
+    "admission": "none",
+    "arm_status_counts": {
+      "accelerated": {
+        "cancelled": 0,
+        "completed": 0,
+        "failed": 0,
+        "not_attempted": 16,
+        "timed_out": 0,
+        "unknown": 0,
+        "unsupported": 0
+      },
+      "baseline": {
+        "cancelled": 0,
+        "completed": 0,
+        "failed": 0,
+        "not_attempted": 16,
+        "timed_out": 0,
+        "unknown": 0,
+        "unsupported": 0
+      }
+    },
+    "assessed_completed_tasks": {
+      "accelerated": 0,
+      "baseline": 0
+    },
+    "complete_pairs": 0,
+    "correct_completed_tasks": {
+      "accelerated": 0,
+      "baseline": 0
+    },
+    "evidence_kind": "observed",
+    "greedy_agreement": {
+      "compared_pairs": 0,
+      "matching_pairs": 0
+    },
+    "input_sha256": "1b009874dfd3f056b7091bba254465b333f92fb3833d3a8682273079b31a38bd",
+    "profile": "paired-decoder-summary",
+    "scheduled_pairs": 16,
+    "schema_version": 1,
+    "status": "incomplete"
+  }
+}

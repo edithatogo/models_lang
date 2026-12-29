@@ -53,7 +53,7 @@ Work-package IDs are local to this track and do not renumber C1–C7 or consumer
 | QS-01 / P0 | C1, C4, C7 | Consolidate current documentation and historical ledger; provide one deterministic command covering all active offline tests, catalogue/contract checks and conflict markers; run it in ordinary PR CI. Preserve existing specialised CI and CodeQL. Keep historical evidence outside automatic dependency updates. | Received in #64 for the common harness and provenance guards; hosted checks passed and quality issues were reconciled |
 | QS-02 / P1 | C1, C4, C5, C7 | Add a versioned qualification registry with exact identities, evidence links, statuses, units, denominators and invalidation; validate offline. Add deterministic constraint selection that returns qualifying exact profiles or an explicit no-match. Preserve v1 historical result compatibility. | Initial registry, selector and generated report received in #64; no task-qualified entry inferred |
 | QS-03 / P0 | C3, C5, C7 | Complete useful consumer decision/reranker comparisons with independent labels and grouped holdout; compare deterministic, classical, native-decision, structured-generative and conditional-rerank routes on matched inputs and budgets. | Review-only intake received in #67; compatible collector profile implemented. Qwen acquisition repair, paired native observations and independent labels remain open |
-| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Inventory #69, load condition #70, correction/evidence #72 and disabled greedy source #76 received. Six hosted profiles observed; full-history consumer audit passed after #77; corrected load readiness observed for 3/3 profiles. Greedy activation received in #78; first run retained one 24-token response but failed collector validation (0/64 completed arms). Correction awaits review/receiving; exact text DSpark probabilistic sampling is source-bound unsupported. Personal testing is user-owned |
+| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Inventory #69, load condition #70, correction/evidence #72 and disabled greedy source #76 received. Six hosted profiles observed; full-history consumer audit passed after #77; corrected load readiness observed for 3/3 profiles. Greedy activation received in #78; first run retained one 24-token response but failed collector validation (0/64 completed arms). Correction and compatibility evidence received in #79; corrected greedy run 52484516541 failed with 5 completed, 1 failed and 58 unattempted arms. Two of 16 DFlash2 pairs matched with draft activity; reviewed lifecycle correction awaits receiving. Exact text DSpark probabilistic sampling is source-bound unsupported. Personal testing is user-owned |
 | QS-05 / P2 | C3, C4, C5, C6 | Make training/retrieval preparation reproducible; pin source/data revisions, seeds and splits; validate all dataset rows; improve retrieval persistence where evidenced. Compare prompt/retrieval/calibration before adaptation and compare exports on a held-out set. | Bounded revision/seed, Intel evaluation/padding, grouped ColBERT validation and sidecar corrections received in #64; scientific and runtime validation remain |
 | QS-06 / P1–P2 | C1, C7 | Version releases and compatibility; preserve large permitted evidence at immutable archive revisions; generate reports from the registry; verify effective repository protection and settle root code licensing. | Package source and generated report received in #64; publication, archive and owner/admin decisions remain open |
 
@@ -159,7 +159,20 @@ its exact readiness binding were activated through #78 at received source
 `52481704035` retained one actual 24-token generation response, then failed
 collector validation on the first baseline. It completed 0/64 arms; one failed
 and 63 remain unattempted, with confirmed cleanup. The original evidence is
-preserved; the collector correction awaits review and receiving.
+preserved. The collector correction and compatibility evidence were received
+in [#79](https://github.com/edithatogo/models_lang/pull/79) at
+`1ee2f67deb6798800cc19b01cc382649e2216b90`; all six receiving push workflows
+passed. The [corrected native observation](https://github.com/edithatogo/models_lang/actions/runs/52484516541/job/162367106144)
+on that source, manual attempt 1, failed with **5 completed / 1 failed /
+58 unattempted arms**, retaining six actual completion responses. Two of 16
+DFlash2 pairs completed with matching returned tokens and stop types and
+positive draft activity; DSpark was not reached. Arm 005 failed a later parent
+resource observation despite its valid terminal acknowledgement, completed
+worker record and zero exits. Cleanup/rest and temporary-asset removal were
+confirmed. The unavailable field and underlying cause are not established by
+the retained failure detail. Preserve this [second failure](evidence/native-greedy-20261229/run-52484516541/README.md)
+and the original failed run; a narrow lifecycle correction awaits independent
+review and receiving.
 Preserve separate records for the accessible executor, each hosted runner and
 any personal device. Load readiness is not decoder fidelity or task qualification.
 
@@ -175,13 +188,17 @@ The user subsequently confirmed they will test their own devices locally.
 That local testing is user-owned follow-up under the collection instructions;
 hosted runtime implementation continues here without requesting another connection.
 
-Receive the reviewed collector correction before another manual greedy run.
-The [sampled compatibility review](evidence/native-compatibility-20261229/)
-binds the observed text DSpark flag and pinned source: its exact probabilistic-
+Receive the actual failure evidence and reviewed lifecycle correction before
+another manual observation; do not promote the failed slot from its worker
+result. Sampled implementation is paused for this primary correction. The
+[sampled compatibility review](evidence/native-compatibility-20261229/), received
+in #79, binds the observed text DSpark flag and pinned source: its exact probabilistic-
 draft/rejection condition is unsupported, with all 64 pairs / 128 arm slots
 retained and no sampled observations. Raw GGUF flag presence is unknown;
 vision heads remain unverified. Sampled and vision conditions retain their own
-support and evidence requirements.
+support and evidence requirements. The [bounded remaining checklist](qs04-devices-runtimes.md#bounded-remaining-acceptance)
+separates hosted work, the user's local follow-up and consumer-owned utility
+qualification.
 Keep the common capacity helpers and distinct Liquid, Nemotron and paired
 terminal guarantees. The work is in progress; QS-04 and C2/C4/C5 are not declared
 complete by a source implementation, historical hosted result or synthetic test.
@@ -425,7 +442,7 @@ qualification is claimed by this ledger.
 | QS-02 registry and selection | [Qualification module](../../../src/models_lang_decisions/qualification.py), complementary [v2 result schema](../../../contracts/qualification-result-v2.schema.json) and [registry schema](../../../contracts/qualification-registry.schema.json); constrained selection and generated status report | Received in #64; schema, three-record registry, selector and report checks passed; functional evidence remains ineligible for task selection |
 | QS-05 training preparation | [Intel revision/seed controls, optional bounded evaluation and dynamic padding](../../../training/fine-tuning/intel_lora_train.py) and [ColBERT complete-row normalisation, seeded grouping and final validation evaluation](../../../training/mem0/lfm2_colbert_finetune.py) | Received in #64; independent source review and the complete hosted suite passed; real training remains unqualified |
 | QS-05 sidecar correctness | [Atomic metadata replacement and real rebuild behavior](../../../training/mem0/lfm2_colbert_sidecar.py); ten focused tests cover failure preservation/reopen, rebuild after initialisation and explicit recovery after a failed index rebuild | Bounded source received in #64; native engine compatibility and durable index/metadata coordination remain open |
-| QS-03 / QS-04 native, utility and device qualification | Existing immutable experimental receipts, corrected three-profile load evidence and consumer dependencies above | Three hosted load profiles observed ready; first greedy run failed collector validation after one generation response. Decoder fidelity, personal-device testing and independent task qualification remain open |
+| QS-03 / QS-04 native, utility and device qualification | Existing immutable experimental receipts, corrected three-profile load evidence and consumer dependencies above | Three hosted load profiles observed ready; the first greedy failure is preserved and correction #79 is received. Corrected observation failed after 5 completed arms; only 2/16 DFlash2 pairs completed. Lifecycle correction, full decoder fidelity, personal-device testing and independent task qualification remain open |
 | QS-06 archive, releases and administration | Generated registry report is included in QS-02; permitted archive route, release receipt, root licence choice and effective protection read remain separate | Open; no publication or administration change inferred |
 
 Training controls preserve optional revision arguments for compatibility. An
