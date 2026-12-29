@@ -3,11 +3,12 @@
 This is a bounded C4 producer increment for the existing Repository Standards
 F03/F06 issue-triage work. It prepares and replays the full consumer request
 shape without downloading assets, starting a runtime or admitting inference.
-The condition remains disabled and unqualified. Existing CUDA and Nemotron CPU
+The frozen preparation remains non-executing and unqualified. Existing CUDA and Nemotron CPU
 conditions, historical results and the US$0/free-public policy remain separate.
 The subsequent [Liquid CPU execution condition](liquid-cpu-canary.md) implements
 a separately gated native path without changing this frozen preparation or its
-protocol. Its source-controlled execution switch is also disabled.
+protocol. Its separate execution condition records the owner's 29 December 2026
+confirmation and permits explicit manual execution only after actual runtime admission.
 
 ## Why the native profile is explicit
 

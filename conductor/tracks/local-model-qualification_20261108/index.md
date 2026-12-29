@@ -449,3 +449,27 @@ passed and model startup/agent loop were skipped. Active cron remains
 not establish sustained twice-daily execution, which slot produced it or a
 provider cause. Cadence receiving remains with Repository Standards F03/F06;
 this record adds no scheduler and dispatches no replacement run.
+
+### 29 December, 11:44 Brisbane — owner-confirmed Liquid canary enablement
+
+The owner instructed continuation and confirmed, "I can use liquid in this
+context." Record that confirmation as the use-specific eligibility basis for
+the exact authored synthetic issue-triage functional canary. This supersedes the
+unresolved rights status recorded when [#55](https://github.com/edithatogo/models_lang/pull/55)
+was received at `6dccc405b652828030e6ac7521ec62c0da967985`; it does not change
+the historical receipt or infer personal, commercial, entity or revenue facts.
+
+The separate execution condition is enabled with
+`rights.disposition=synthetic_research_permitted` and the owner's stated basis.
+The original protocol and fixtures, eight requests/100 answers, model/runtime
+pins, score semantics, time/memory/token ceilings and US$0 policy are unchanged.
+The workflow input remains false by default; only a first-attempt explicit
+manual dispatch on received public `main` can enter the native job, and the
+worker must still verify every actual asset, tokenizer, controller and process
+prerequisite before inference. Offline plan/test behavior remains non-executing.
+
+The next action after independent review and receiving checks is one bounded
+native canary, preserving full and partial evidence and owned-service cleanup.
+No runtime fit, native response, task accuracy, calibration or reranker benefit
+is claimed by owner confirmation or source enablement. C4/C5/C7 and consumer
+qualification and writer authority remain open pending their actual evidence.

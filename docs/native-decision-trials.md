@@ -50,7 +50,8 @@ Version-2 profiles initially supported preflight and replay only. Package 0.3.0
 adds one explicit [Liquid CPU admission](liquid-cpu-canary.md), schema 3, for the
 exact frozen eight-request issue workload. Other optional profiles remain held;
 they do not inherit CUDA or Nemotron CPU admission. The separate Liquid condition
-is disabled pending use-specific rights, and its native workflow defaults off.
+records the owner's confirmed use-specific eligibility for this frozen canary;
+its native workflow still defaults off and requires explicit manual dispatch.
 See the [held preparation](liquid-issue-triage-canary.md) for the unchanged
 source-bound mixed-question workload and its remaining runtime prerequisites.
 
