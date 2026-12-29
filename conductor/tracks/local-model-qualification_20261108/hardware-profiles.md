@@ -40,3 +40,25 @@ All profiles remain **unverified locally; execution disabled**. The [pinned cata
 For the candidate host estate, distinguish Mac M5+ from M4/earlier; Windows CPU/CUDA and Debian NAS CPU from each other; Pixel/Android from the publisher's Snapdragon NPU. No actual host, accelerator, memory, driver, battery or throughput inventory has been collected. The native Metal reference is not a generic MLX implementation. Preserve target-only comparisons; the existing GitHub public runner policy supports bounded offline contract validation, not inference or paid fallback.
 
 The current v1 qualification-result contract already allows additive runtime/provenance fields but its OS enumeration does not represent Android/iOS. Do not label mobile runs as Linux/macOS to fit it. Review a backward-compatible, separately versioned mobile/paired-decoder receipt before admitting any such observation; do not change existing results or the current native decision contract here.
+
+## Current reconciliation — 29 December 2026
+
+The preceding sections retain the historical candidate matrix and discovery
+state. Use the [QS-04 current plan and evidence matrix](../qualification-system_20261229/qs04-devices-runtimes.md)
+for implementation status. The separate paired-decoder receipt now represents
+Android/iOS explicitly; this schema support does not establish device access or
+native compatibility.
+
+Actual historical public CPU capacity, Liquid's bounded functional pass,
+Nemotron's incomplete CPU/offload experiment and the earlier synthetic OpenVINO
+timings are recorded separately from candidate hardware profiles. Existing
+public-runner native conditions have their own limits; the earlier LFM3 planning
+statement is not a blanket prohibition on those received conditions. LFM3 asset
+bytes and software preflight were observed, while paired native results remain
+absent from the current record.
+
+The current session has no configured connection to the user's personal
+Windows, Mac, NAS or mobile devices. Inventory tooling and collection on the
+accessible local executor can proceed. Personal-device measurements require an
+accessible connection or a receipt collected on that device; neither a hosted
+runner result nor the local executor substitutes for that evidence.

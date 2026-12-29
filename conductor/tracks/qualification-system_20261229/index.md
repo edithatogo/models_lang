@@ -53,7 +53,7 @@ Work-package IDs are local to this track and do not renumber C1–C7 or consumer
 | QS-01 / P0 | C1, C4, C7 | Consolidate current documentation and historical ledger; provide one deterministic command covering all active offline tests, catalogue/contract checks and conflict markers; run it in ordinary PR CI. Preserve existing specialised CI and CodeQL. Keep historical evidence outside automatic dependency updates. | Received in #64 for the common harness and provenance guards; hosted checks passed and quality issues were reconciled |
 | QS-02 / P1 | C1, C4, C5, C7 | Add a versioned qualification registry with exact identities, evidence links, statuses, units, denominators and invalidation; validate offline. Add deterministic constraint selection that returns qualifying exact profiles or an explicit no-match. Preserve v1 historical result compatibility. | Initial registry, selector and generated report received in #64; no task-qualified entry inferred |
 | QS-03 / P0 | C3, C5, C7 | Complete useful consumer decision/reranker comparisons with independent labels and grouped holdout; compare deterministic, classical, native-decision, structured-generative and conditional-rerank routes on matched inputs and budgets. | Review-only intake received in #67; compatible collector profile implemented. Qwen acquisition repair, paired native observations and independent labels remain open |
-| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Planned; device access and exact native receipts needed for qualification |
+| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | In progress: portable inventory, current evidence matrix and existing paired-runtime readiness; personal devices are inaccessible from this session, and native decoder/task acceptance remains open |
 | QS-05 / P2 | C3, C4, C5, C6 | Make training/retrieval preparation reproducible; pin source/data revisions, seeds and splits; validate all dataset rows; improve retrieval persistence where evidenced. Compare prompt/retrieval/calibration before adaptation and compare exports on a held-out set. | Bounded revision/seed, Intel evaluation/padding, grouped ColBERT validation and sidecar corrections received in #64; scientific and runtime validation remain |
 | QS-06 / P1–P2 | C1, C7 | Version releases and compatibility; preserve large permitted evidence at immutable archive revisions; generate reports from the registry; verify effective repository protection and settle root code licensing. | Package source and generated report received in #64; publication, archive and owner/admin decisions remain open |
 
@@ -135,6 +135,29 @@ compilation, speculative decoding or distillation only for a named workload.
 Extract shared supervision/resource/receipt helpers only after tracing existing
 Liquid and Nemotron semantics and preserving their separate terminal proof,
 cleanup and failure guarantees. No new inference backend is required.
+
+#### Active QS-04 phase — 29 December 2026
+
+The [device/runtime plan and evidence matrix](qs04-devices-runtimes.md) records
+the phased acceptance, current access observations and existing lifecycle
+boundaries before implementation. Collect an actual inventory of the accessible
+executor, then preserve separate records for any hosted runner or personal
+device. An inventory is not a runtime or task qualification.
+
+The session access check found no Tailscale CLI/socket, configured SSH target or
+agent, or installed remote executor for the user's personal devices. The SSH
+binary alone supplies no connection. Personal-device measurements therefore
+await an accessible connection or a locally collected receipt; this does not
+block inventory tooling, source review or the existing public GitHub route.
+GitHub source/CI access is available. Existing permissions and received source
+are reconciled against their exact conditions rather than reopened as new
+generic approval requirements.
+
+Continue the received paired load-only lane before the frozen greedy comparison;
+sampled and vision conditions retain their own support and evidence requirements.
+Keep the common capacity helpers and distinct Liquid, Nemotron and paired
+terminal guarantees. The work is in progress; QS-04 and C2/C4/C5 are not declared
+complete by a source implementation, historical hosted result or synthetic test.
 
 ### QS-05 — retrieval and measured-gap adaptation
 
