@@ -135,10 +135,30 @@ model/runtime archives are excluded. The receipt cap is 28 MiB: three retained
 copies of eight 1 MiB responses plus 4 MiB fixed provenance. The native response
 cap remains 1 MiB.
 
-Evidence includes `bundle.json`, `assets.json`, `tokenization.json`,
+Evidence includes `bundle.json`, `assets.json`, `metadata.json`, `tokenization.json`,
 `receipt.json`, `native-run.json`, `supervision.json`, `summary.json` and
 `manifest.json` as far as the attempt reached. Missing files and partial writes
 are interruption evidence. A finalization error does not assert that no model ran.
+
+The bounded metadata observation records parsed key names, captured scalar and
+template values of at most 8 KiB each, array lengths and the consumed prefix's
+hash. Longer values retain only length and digest; key names are capped at 128
+with an explicit truncation flag. Vocabulary and tensor data are not copied.
+Rejected metadata retains its fixed reason code and failure phase. This
+diagnostic record grants no admission and supplies no fallback values.
+
+## First hosted execution
+
+The [first manual run, 52428451765](https://github.com/edithatogo/models_lang/actions/runs/52428451765),
+on received source `03e24ebfa47ded786a1fa8dfe860045ebe72a397`, verified the
+model/runtime assets and isolation controls, then failed during metadata
+validation before starting the model server. It attempted zero of eight native
+requests and received zero of 100 planned answers. Cleanup was confirmed.
+The old exception handler retained only `PromptError`, so the particular
+metadata rejection is unknown. [Original artifact bytes and the bounded
+interpretation](../conductor/tracks/local-model-qualification_20261108/evidence/liquid-cpu-52428451765/README.md)
+are preserved separately from the diagnostic correction. Actual loaded-model
+fit, token counts and native responses remain unobserved.
 
 ## Rights disposition and remaining acceptance
 

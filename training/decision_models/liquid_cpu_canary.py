@@ -497,7 +497,18 @@ def worker(work):
         verify_asset(model, frozen.RUNTIME_REFERENCE['model_asset'])
         verify_asset(archive, frozen.RUNTIME_REFERENCE['runtime_asset'])
         verify_extracted_files(assets)
-        metadata = prompts.read_metadata(model)
+        metadata_diagnostic = {
+            'evidence_kind': 'liquid_gguf_metadata_observation',
+            'model_sha256': frozen.RUNTIME_REFERENCE['model_asset']['sha256'],
+            'model_asset_verified': True, 'metadata_admitted': False,
+        }
+        report['phase'] = 'metadata_validation'
+        checkpoint(work / 'receipt.json', report)
+        try:
+            metadata = prompts.read_metadata(model, diagnostic=metadata_diagnostic)
+            metadata_diagnostic['metadata_admitted'] = True
+        finally:
+            checkpoint(work / 'metadata.json', metadata_diagnostic, exclusive=True)
         binary = Path(assets['binary'])
         require(binary.resolve().is_relative_to(directory.resolve()), 'liquid_binary_path')
         environment = runtime_environment(binary, directory)
@@ -622,7 +633,9 @@ def worker(work):
         report['valid_responses'] = run['valid_responses']
     except (ContractError, OSError, TimeoutError, ValueError, TypeError, subprocess.SubprocessError) as error:
         report['status'] = 'failed'
-        report['failure_kind'] = str(error) if isinstance(error, ContractError) else type(error).__name__
+        report['failure_phase'] = report['phase']
+        report['failure_kind'] = (str(error) if isinstance(error, (ContractError, prompts.PromptError))
+                                  else type(error).__name__)
     finally:
         report['phase'] = 'cleanup'
         try:

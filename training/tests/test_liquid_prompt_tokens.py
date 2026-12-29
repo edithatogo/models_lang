@@ -84,6 +84,43 @@ class LiquidPromptTests(unittest.TestCase):
         self.assertEqual(actual.control_spellings, self.meta.control_spellings)
         self.assertNotEqual(actual.metadata_sha256, self.meta.metadata_sha256)
 
+    def test_failure_diagnostics_preserve_observation_without_admitting_metadata(self):
+        entries = [(key, kind, 'fictional mismatch' if key == prompt.TEMPLATE_KEY else item)
+                   for key, kind, item in fields()]
+        raw = metadata(entries)
+        self.path.write_bytes(raw + b'NOT MODEL WEIGHTS')
+        diagnostic = {}
+        with self.assertRaisesRegex(prompt.PromptError, 'systemone_template_mismatch'):
+            prompt.read_metadata(self.path, diagnostic=diagnostic)
+        self.assertTrue(diagnostic['metadata_read_complete'])
+        self.assertEqual(diagnostic['metadata_prefix_sha256'], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(diagnostic['metadata_prefix_bytes'], len(raw))
+        self.assertEqual(diagnostic['uncaptured_required_keys'], [])
+        self.assertEqual(diagnostic['captured_fields'][prompt.TEMPLATE_KEY]['value'], 'fictional mismatch')
+        self.assertEqual(diagnostic['captured_fields']['tokenizer.ggml.tokens'], {'items': 23})
+        self.assertNotIn('NOT MODEL WEIGHTS', str(diagnostic))
+
+        self.path.write_bytes(raw[:-1])
+        truncated = {}
+        with self.assertRaisesRegex(prompt.PromptError, 'gguf_metadata_truncated'):
+            prompt.read_metadata(self.path, diagnostic=truncated)
+        self.assertFalse(truncated['metadata_read_complete'])
+        self.assertIn('tokenizer.ggml.token_type', truncated['uncaptured_required_keys'])
+
+    def test_diagnostics_bound_values_and_key_names_without_relaxing_checks(self):
+        entries = [(key, kind, 'x' * 8193 if key == prompt.TEMPLATE_KEY else item)
+                   for key, kind, item in fields()]
+        entries += [(f'ignored.{index}', 8, 'not retained') for index in range(130)]
+        self.path.write_bytes(metadata(entries))
+        diagnostic = {}
+        with self.assertRaisesRegex(prompt.PromptError, 'systemone_template_mismatch'):
+            prompt.read_metadata(self.path, diagnostic=diagnostic)
+        self.assertEqual(len(diagnostic['observed_keys']), 128)
+        self.assertTrue(diagnostic['observed_keys_truncated'])
+        self.assertEqual(diagnostic['observed_key_count'], len(entries))
+        self.assertNotIn('value', diagnostic['captured_fields'][prompt.TEMPLATE_KEY])
+        self.assertNotIn('not retained', str(diagnostic))
+
     def test_default_chat_template_does_not_substitute_for_named_template(self):
         entries = [(k, t, v) for k, t, v in fields() if k != prompt.TEMPLATE_KEY]
         entries.append(('tokenizer.chat_template', 8, prompt.EXPECTED_SYSTEMONE_TEMPLATE))
