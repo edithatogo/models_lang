@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "purpose": "Byte-identical snapshots of existing reviewed sources for immutable registry references; no new experiment or approval.",
+  "source_revision": "3ffb2783f9196587cc05efa007bcaf2cd32799ec",
+  "files": [
+    {
+      "path": "liquid-execution-condition.json",
+      "source_path": "training/decision_models/liquid_cpu_condition.json",
+      "sha256": "3d499622a12d5811535db80bc58021125312505f716c343264e13745b72c7baa",
+      "bytes": 1224
+    },
+    {
+      "path": "liquid-functional-receipt.md",
+      "source_path": "conductor/tracks/local-model-qualification_20261108/liquid-cpu-functional-receipt-20261229.md",
+      "sha256": "86b98db17e08fd78e2e18438bef1065fced493d23bdb11eaaad5c5e9a4c295f9",
+      "bytes": 8580
+    }
+  ]
+}

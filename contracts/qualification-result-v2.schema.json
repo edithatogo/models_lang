@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/edithatogo/models_lang/blob/main/contracts/qualification-result-v2.schema.json",
+  "title": "Task-scoped qualification evidence v2",
+  "description": "Additive evidence envelope; the v1 contract and native receipt validators remain unchanged. Runtime validation additionally checks evidence hashes, dates and denominators.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "candidate_id",
+    "checkpoint_revision",
+    "source_revision",
+    "task_id",
+    "hardware_id",
+    "runtime_id",
+    "execution_mode",
+    "data_class",
+    "rights_scope",
+    "qualification_scope",
+    "status",
+    "approval",
+    "evaluated_on",
+    "valid_until",
+    "evaluation",
+    "metrics",
+    "evidence",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2,
+      "type": "integer"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "candidate_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "checkpoint_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "source_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "hardware_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "runtime_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "execution_mode": {
+      "enum": [
+        "local",
+        "hosted"
+      ]
+    },
+    "data_class": {
+      "enum": [
+        "synthetic",
+        "public_rights_cleared",
+        "controlled_local"
+      ]
+    },
+    "rights_scope": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "qualification_scope": {
+      "enum": [
+        "functional",
+        "task"
+      ]
+    },
+    "status": {
+      "enum": [
+        "passed",
+        "failed",
+        "blocked",
+        "unverified"
+      ]
+    },
+    "approval": {
+      "enum": [
+        "none",
+        "research_only",
+        "human_reviewed",
+        "product_authorised"
+      ]
+    },
+    "evaluated_on": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "valid_until": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "split",
+        "fixture_sha256",
+        "planned_cases",
+        "observed_cases",
+        "independent_groups",
+        "grouping",
+        "quality_metric"
+      ],
+      "properties": {
+        "split": {
+          "enum": [
+            "canary",
+            "development",
+            "holdout"
+          ]
+        },
+        "fixture_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "planned_cases": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "observed_cases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "independent_groups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "grouping": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "quality_metric": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z][a-z0-9_]*$"
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "unit",
+          "sample_count",
+          "independent_groups",
+          "interval"
+        ],
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unit": {
+            "enum": [
+              "ratio",
+              "seconds",
+              "bytes",
+              "count"
+            ]
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "independent_groups": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "interval": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "lower",
+                  "upper",
+                  "confidence",
+                  "method"
+                ],
+                "properties": {
+                  "lower": {
+                    "type": "number"
+                  },
+                  "upper": {
+                    "type": "number"
+                  },
+                  "confidence": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1
+                  },
+                  "method": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "unit": {
+                  "const": "ratio"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "maximum": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "run",
+              "task_review",
+              "rights"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\).+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "contains": {
+        "properties": {
+          "role": {
+            "const": "run"
+          }
+        },
+        "required": [
+          "role"
+        ]
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "qualification_scope": {
+            "const": "task"
+          },
+          "status": {
+            "const": "passed"
+          }
+        },
+        "required": [
+          "qualification_scope",
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "enum": [
+              "research_only",
+              "human_reviewed",
+              "product_authorised"
+            ]
+          },
+          "valid_until": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "evaluation": {
+            "properties": {
+              "split": {
+                "const": "holdout"
+              },
+              "independent_groups": {
+                "minimum": 1
+              },
+              "observed_cases": {
+                "minimum": 1
+              },
+              "quality_metric": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              }
+            }
+          },
+          "evidence": {
+            "allOf": [
+              {
+                "contains": {
+                  "properties": {
+                    "role": {
+                      "const": "task_review"
+                    }
+                  },
+                  "required": [
+                    "role"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "role": {
+                      "const": "rights"
+                    }
+                  },
+                  "required": [
+                    "role"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

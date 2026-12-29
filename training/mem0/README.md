@@ -1,6 +1,7 @@
 # mem0 LFM2-ColBERT Integration
 
-This directory pins mem0 retrieval to `LiquidAI/LFM2-ColBERT-350M`.
+This directory targets `LiquidAI/LFM2-ColBERT-350M` for mem0 retrieval. A model
+identifier alone does not pin its weights or qualify retrieval performance.
 
 LFM2-ColBERT-350M is a late-interaction retriever, not a conventional
 single-vector embedding model. The mem0 integration should therefore use a
@@ -91,3 +92,27 @@ Run the retrieval fine-tune stage with a Hugging Face triplet dataset:
 ```powershell
 python training\mem0\lfm2_colbert_finetune.py --dataset-id sentence-transformers/msmarco-bm25 --dataset-name triplet --max-steps 100 --output-dir training\fine-tuning\lfm2-colbert-350m-mem0
 ```
+
+For a reproducible training request, also supply `--model-revision` and
+`--dataset-revision` with exact immutable commits. These flags are passed to the
+PyLate model and Hugging Face dataset loaders. Omitted revisions preserve the
+exploratory CLI behavior and do not supply qualification evidence. Keep the
+resolved assets and runtime environment in the qualification receipt.
+
+The trainer validates and normalizes every triplet, then assigns entire query
+groups to training or validation with an explicit `--seed` (default `42`).
+`--eval-ratio` counts distinct groups, so the resulting row fraction may differ.
+Use `--group-field source_id` (or the appropriate family/source column) when that
+is the unit that must stay independent. Group values must be non-empty strings;
+the script rejects datasets with fewer than two groups and rejects identical
+normalized queries that cross the training/validation boundary. This does not detect paraphrases or
+establish independence of shared documents; the study owner must define and
+audit the appropriate groups. Metadata columns are removed from training inputs.
+
+The seed is applied before model construction and to the Trainer's model and
+data seeds. A final validation evaluation runs after training and its metrics
+are saved by the Trainer. The validation partition is development evidence, not
+an independently adjudicated final test set. Base-versus-adapter comparisons,
+retrieval recall/ranking metrics, runtime reproducibility and final holdout
+qualification remain open. No model training or inference was run for the
+offline configuration and regression checks.

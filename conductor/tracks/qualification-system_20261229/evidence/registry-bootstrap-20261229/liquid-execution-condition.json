@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "execution_condition": "liquid_d1_q4_cpu_v1",
+  "execution_enabled": true,
+  "purpose": "synthetic_native_canary",
+  "bundle_sha256": "b3d8ba8beb04b36816e28149db73547d7e2c310d4d91ebae2a66c45a423412c4",
+  "protocol_sha256": "a5abe851e456c712f3123d32b475fa17389005913cab11d1f8881f1b9cad6794",
+  "fixture_sha256": "5273793d7c08cca251b73204136ed52c60bcb29633d278eaeac7daaa18a0aca0",
+  "manual_dispatch_only": true,
+  "maximum_spend_usd": 0,
+  "asset_acquisition_seconds": 180,
+  "rights": {
+    "licence": "LicenseRef-LFM-Open-1.0",
+    "source_url": "https://huggingface.co/LiquidAI/d1-2B-GGUF/resolve/4a181094d1b6addfaa3a0956f78e7ab2aa406a0c/LICENSE",
+    "bytes": 10574,
+    "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+    "disposition": "synthetic_research_permitted",
+    "use_basis": "The owner confirmed on 29 December 2026, 'I can use liquid in this context', and instructed continuation. This confirmation is scoped to the frozen authored synthetic issue-triage functional canary. No personal, commercial, entity or revenue status is inferred.",
+    "scope": "authored_synthetic_issue_triage_functional_canary"
+  },
+  "qualification_status": "unqualified"
+}

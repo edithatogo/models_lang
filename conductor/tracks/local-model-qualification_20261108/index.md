@@ -1,6 +1,6 @@
 # Model, hardware and task qualification — 8 November 2026
 
-**Status: planned.** This plan is not a claim that model weights were downloaded, runtime adapters were executed, clinical tests passed or any model is approved. Primary ownership: `models_lang`; consumers own their own decisions and deployment gates.
+**Status: active programme with recorded functional experiments; task qualification remains open.** Current implementation and remaining acceptance criteria are maintained in the [29 December qualification-system track](../qualification-system_20261229/index.md). This ledger preserves the original C1–C7 scope and chronological evidence. Primary ownership: `models_lang`; consumers own their decisions and deployment gates. Each dated receipt establishes only its stated result.
 
 ## Intended result
 
@@ -560,7 +560,10 @@ admission and returned all eight valid responses/100 answers. Native work took
 270.751 seconds; every request was below 60 seconds and every complete input
 below 8,192 tokens, with exact native usage agreement. The
 [eleven original artifact members](evidence/liquid-cpu-52434072150/README.md)
-are preserved with independently verified ZIP and manifest identities.
+are preserved with independently verified ZIP and manifest identities. The
+original raw candidate remains identifiable at [unreceived #60 source
+05e4f93](https://github.com/edithatogo/models_lang/tree/05e4f9382c290cd8c6fe8132c99f0dae8bdbe03b/conductor/tracks/local-model-qualification_20261108/evidence/liquid-cpu-52434072150);
+the later compacted receipt does not replace the original failed run.
 
 The overall result remains failed and unqualified: a supervision `ValueError`
 occurred during cleanup, after the last verified resource observation and
@@ -570,34 +573,6 @@ top-level peak; no complete terminal peak is inferred. Successful native
 responses are retained without changing the failed supervision status.
 
 The next source increment addresses ordinary exited-descendant RSS sampling
-while preserving strict live/unknown-process observations and every controller,
-deadline and terminal-evidence requirement. It requires independent review,
-receiving and a distinct bounded manual run. Actual task accuracy, calibration,
-grouped holdout, multi-candidate reranker benefit and operational admission
-remain open. The owner-confirmed use basis and all frozen limits are unchanged.
-||||||| 2948ed0
-
-receiving and 4,452 hosted tests with 125 explicit skips and no failures. It uses the
-unchanged D03 authored cohort and native 0.2.0 dependency; it supplies no model
-observations or ranking-quality qualification itself.
-
-[Manual run 52434072150](https://github.com/edithatogo/models_lang/actions/runs/52434072150)
-then loaded the model, measured actual complete prompt tokens, entered native
-admission and returned all eight valid responses/100 answers. Native work took
-270.751 seconds; every request was below 60 seconds and every complete input
-below 8,192 tokens, with exact native usage agreement. The
-[eleven original artifact members](https://github.com/edithatogo/models_lang/tree/05e4f9382c290cd8c6fe8132c99f0dae8bdbe03b/conductor/tracks/local-model-qualification_20261108/evidence/liquid-cpu-52434072150)
-are preserved at the immutable, unreceived #60 candidate and in the original
-Actions artifact, with independently verified ZIP and manifest identities.
-
-The overall result remains failed and unqualified: a supervision `ValueError`
-occurred during cleanup, after the last verified resource observation and
-before final worker cleanup/terminal-memory proof. External cleanup succeeded.
-The highest retained cgroup peak is 1,202,147,328 bytes, higher than the report's
-top-level peak; no complete terminal peak is inferred. Successful native
-responses are retained without changing the failed supervision status.
-
-The runtime source increment addresses ordinary exited-descendant RSS sampling
 while preserving strict live/unknown-process observations and every controller,
 deadline and terminal-evidence requirement. It requires independent review,
 receiving and a distinct bounded manual run. Actual task accuracy, calibration,

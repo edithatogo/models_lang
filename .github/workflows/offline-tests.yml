@@ -1,0 +1,37 @@
+name: Offline validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-validation:
+    name: Offline validation
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install lightweight validation dependencies
+        run: |
+          python3 -c 'import sys; assert sys.version_info[:2] == (3, 12)'
+          python3 -m venv "$RUNNER_TEMP/offline-checks"
+          "$RUNNER_TEMP/offline-checks/bin/python" -m pip install --disable-pip-version-check -r requirements-dev.txt
+          "$RUNNER_TEMP/offline-checks/bin/python" -m pip check
+      - name: Validate source, active tests and typed package
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE_SHA" ]; then
+            "$RUNNER_TEMP/offline-checks/bin/python" tools/check.py --base-ref "$BASE_SHA"
+          else
+            "$RUNNER_TEMP/offline-checks/bin/python" tools/check.py
+          fi

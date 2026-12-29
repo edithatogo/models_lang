@@ -1,10 +1,17 @@
 # models_lang
 
-Local model fine-tuning and optimization experiments.
+Task-specific local model qualification, reproducible evaluation, fine-tuning and optimisation experiments.
 
 ## Cross-platform model qualification
 
-The [Conductor qualification programme](conductor/tracks/local-model-qualification_20261108/index.md) adds a discovery-only [model candidate catalogue](catalog/candidates.json) and a [versioned result schema](contracts/qualification-result.schema.json). These are planning/contract artefacts; no candidate is certified or benchmarked merely by appearing in the catalogue. Existing training and retrieval experiments remain unchanged.
+The [Conductor programme](conductor/index.md) coordinates the discovery-only [model candidate catalogue](catalog/candidates.json), [versioned result schema](contracts/qualification-result.schema.json), native execution evidence and consumer-owned evaluation. The [current implementation track](conductor/tracks/qualification-system_20261229/index.md) records the C1–C7 work queue and acceptance criteria. A catalogue entry, passing contract check or synthetic canary does not certify task quality. Existing Intel/OpenVINO and retrieval experiments remain part of the programme.
+
+The [qualification registry and selection interface](docs/qualification-registry.md)
+provides offline validation of exact evidence records and deterministic filtering
+by task, hardware, rights and measured constraints. Its [generated status page](docs/qualification-status.md)
+keeps passing and failed functional observations visible. The initial registry
+contains no passing task qualification, so task selection returns an explicit
+`no_match`; selecting evidence never authorises model execution.
 
 The [decision trial queue](catalog/decision-trials.json) includes Base Labs Mammoth 27B and Elephant 9B, plus NVIDIA Nemotron 3.5 Decision 8B BF16. Run `python3 training/decision_models/plan_trials.py` to resolve the pinned models, baselines and consumer task owners without downloads or inference. See the [trial plan](conductor/tracks/local-model-qualification_20261108/decision-trials-20261216.md) for native protocols and qualification steps.
 
@@ -21,16 +28,24 @@ complete pre-inference token accounting, actual asset/process checks, kernel
 memory isolation, absolute deadlines and interruption receipts for that frozen
 workload. Package 0.3.0 preserves the older admission routes. Its manual workflow
 defaults off. The owner confirmed use-specific Liquid eligibility on 29 December
-2026, enabling the separate condition for the bounded synthetic canary. A manual
-main-branch dispatch and actual runtime prerequisites are still required.
+2026, enabling the separate condition for the bounded synthetic canary.
+[Run 52437603316 and its exact consumer replay](conductor/tracks/local-model-qualification_20261108/liquid-cpu-functional-receipt-20261229.md)
+completed all eight requests and 100 structurally valid answers, with verified
+terminal memory and cleanup. Every replay row required maintainer review; zero
+rows were eligible for reranking. Task quality and routine service admission
+remain open, and future native runs retain their explicit execution conditions.
 
 The three requested decision trials use the [free public runner policy](docs/free-public-decision-runners.md): US$0 maximum spend, standard public GitHub CPU validation and separately reviewed bounded inference conditions. The [Nemotron CPU/offload experiment](docs/nemotron-cpu-canary.md) verified and loaded the pinned trained checkpoint and returned three complete native responses; its fourth request was interrupted at the declared 300-second native deadline. The full four-request canary remains incomplete, and further trained execution is disabled pending a separate review. The [complete receipts](conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-50566021716/README.md) retain all four rows and both successful and interrupted outcomes. The earlier paid A100 proposal is cancelled; unavailable free quota or capacity defers execution. No candidate is qualified by these synthetic trials.
 
-## Current Track
+## Current work
 
-The active work is the Intel/OpenVINO LoRA optimization pipeline under `training/fine-tuning`.
+The active [qualification-system track](conductor/tracks/qualification-system_20261229/index.md)
+prioritises a common offline verification command, immutable evidence, a
+versioned registry with constrained selection, and reproducible training and
+retrieval preparation. Consumer decision/reranker utility, actual-device tests
+and measured optimisation remain separately evidenced acceptance items.
 
-Implemented artifacts include:
+Existing experimental artifacts include:
 
 - LoRA training scaffold with native PyTorch BF16 defaults and optional legacy IPEX hooks: `training/fine-tuning/intel_lora_train.py`
 - Hugging Face streaming dataset helpers and tests
@@ -43,6 +58,18 @@ Implemented artifacts include:
 - OpenVINO IR conversion for the exported ONNX model
 
 ## Verification Commands
+
+After the lightweight [development environment setup](CONTRIBUTING.md#development-and-validation),
+run the complete active offline gate:
+
+```sh
+.venv/bin/python tools/check.py
+```
+
+The [checker](tools/check.py) validates source guards, the registry and generated
+status, both active test directories and strict package typing. On Windows use
+`.venv\Scripts\python.exe`. The following focused tests and lane-specific
+experiment commands use their documented runtime environments:
 
 ```powershell
 python -m pytest training\tests\test_intel_lora_config.py

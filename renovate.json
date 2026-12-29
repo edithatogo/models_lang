@@ -2,5 +2,12 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>edithatogo/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "Preserve historical experiment inputs; maintain new environments outside evidence archives",
+      "matchFileNames": ["conductor/tracks/**/evidence/**"],
+      "enabled": false
+    }
   ]
 }

@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-29",
+  "records": [
+    {
+      "schema_version": 2,
+      "record_id": "liquid-cpu-52434072150",
+      "candidate_id": "LiquidAI/d1-2B-GGUF",
+      "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+      "source_revision": "2948ed0e419630b1cd05543ea04f6069af948fe3",
+      "task_id": "authored-issue-triage-canary",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-cpu-3threads",
+      "runtime_id": "llama.cpp@8642541b255bfb5dc39cd351a178be09013a55d6:Q4_0",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "authored_synthetic_issue_triage_functional_canary",
+      "qualification_scope": "functional",
+      "status": "failed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "5273793d7c08cca251b73204136ed52c60bcb29633d278eaeac7daaa18a0aca0",
+        "planned_cases": 8,
+        "observed_cases": 8,
+        "independent_groups": 4,
+        "grouping": "Four authored cases, each repeated in counterbalanced order. Groups are source cases, not independent labelled evaluation cases.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "valid_response_fraction": {
+          "value": 1,
+          "unit": "ratio",
+          "sample_count": 8,
+          "independent_groups": 4,
+          "interval": null
+        },
+        "native_interval_seconds": {
+          "value": 270.751,
+          "unit": "seconds",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "retained_cgroup_peak_bytes": {
+          "value": 1202147328,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/local-model-qualification_20261108/evidence/liquid-cpu-52434072150/README.md",
+          "sha256": "0d3d272dde6fa322e8b2a1a5891e464a52d0bc32be11f771b1f5f25c24b08049"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/local-model-qualification_20261108/evidence/liquid-cpu-52434072150/digest-manifest.json",
+          "sha256": "c0dbbcb9f1a97d9cd9bfc14e2629b11f7d0cc4132b18de37d09f3b082787c49e"
+        }
+      ],
+      "limitations": [
+        "Final supervision and terminal memory proof failed; observed answers do not repair the failed run.",
+        "Retained memory peak is not a complete terminal measurement.",
+        "Structural validity only; no independent labels, accuracy, calibration or ranking benefit."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "liquid-cpu-52437603316",
+      "candidate_id": "LiquidAI/d1-2B-GGUF",
+      "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+      "source_revision": "960c5b3d8d21398532200169c6c5bc6f0944687e",
+      "task_id": "authored-issue-triage-canary",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-cpu-3threads",
+      "runtime_id": "llama.cpp@8642541b255bfb5dc39cd351a178be09013a55d6:Q4_0",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "authored_synthetic_issue_triage_functional_canary",
+      "qualification_scope": "functional",
+      "status": "passed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "5273793d7c08cca251b73204136ed52c60bcb29633d278eaeac7daaa18a0aca0",
+        "planned_cases": 8,
+        "observed_cases": 8,
+        "independent_groups": 4,
+        "grouping": "Four authored cases, each repeated in counterbalanced order. Groups are source cases, not independent labelled evaluation cases.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "valid_response_fraction": {
+          "value": 1,
+          "unit": "ratio",
+          "sample_count": 8,
+          "independent_groups": 4,
+          "interval": null
+        },
+        "native_interval_seconds": {
+          "value": 156.946,
+          "unit": "seconds",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "terminal_cgroup_peak_bytes": {
+          "value": 1202970624,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "reranker_observations": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 8,
+          "independent_groups": 4,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/registry-bootstrap-20261229/liquid-functional-receipt.md",
+          "sha256": "86b98db17e08fd78e2e18438bef1065fced493d23bdb11eaaad5c5e9a4c295f9"
+        },
+        {
+          "role": "rights",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/registry-bootstrap-20261229/liquid-execution-condition.json",
+          "sha256": "3d499622a12d5811535db80bc58021125312505f716c343264e13745b72c7baa"
+        }
+      ],
+      "limitations": [
+        "Indexes the previously reviewed functional receipt; registry loading verifies cited local bytes, not a new download of original weights or the remote artifact.",
+        "All eight consumer replay rows took maintainer review; no reranker observation exists.",
+        "Four authored cases and their repetitions are not an independent task holdout. No accuracy or service qualification."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "nemotron-cpu-50566021716",
+      "candidate_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "checkpoint_revision": "23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+      "source_revision": "2a888dd378d02831dd3c0be27b7a35f9ddfef245",
+      "task_id": "native-functional-canary-v1",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-cpu-offload",
+      "runtime_id": "native-cpu-offload@2a888dd378d02831dd3c0be27b7a35f9ddfef245:BF16",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "nemotron_bf16_cpu_offload_v1_synthetic_canary",
+      "qualification_scope": "functional",
+      "status": "failed",
+      "approval": "none",
+      "evaluated_on": "2026-12-20",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "a1f186f6f809356634de8317088875724cf5554941787c7be19de18ce956f9f9",
+        "planned_cases": 4,
+        "observed_cases": 3,
+        "independent_groups": 2,
+        "grouping": "Two authored cases, each with original and reversed choice order.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "valid_response_fraction": {
+          "value": 0.75,
+          "unit": "ratio",
+          "sample_count": 4,
+          "independent_groups": 2,
+          "interval": null
+        },
+        "sampled_process_tree_peak_bytes": {
+          "value": 5763162112,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-50566021716/README.md",
+          "sha256": "b7ca562b109822e21d62d9d7c43326d9fd92d7f2643c0cdbce06d5074e470ac9"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-50566021716/experiment-manifest.json",
+          "sha256": "ef142d873034a6412c2aecee0f5ee95cc7e9707f2062d921728251a5d6d079e9"
+        }
+      ],
+      "limitations": [
+        "The fourth request timed out at the declared 300-second native deadline; retain all four planned cases.",
+        "RSS is sampled and can double-count shared pages; it is not a kernel cgroup peak.",
+        "Further trained execution remains disabled; no task accuracy or qualification is established."
+      ]
+    }
+  ],
+  "invalidations": []
+}
