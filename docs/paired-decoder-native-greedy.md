@@ -171,6 +171,14 @@ reader and capacity source in addition to the existing six collector files.
 The original second-run failure remains unchanged and does not establish which
 resource component was unavailable.
 
+An established parent failure, timeout or cancellation remains recorded if the
+worker's terminal JSON is subsequently unavailable or invalid. The supervisor
+records that terminal-evidence problem separately and leaves unvalidated prompt,
+response, latency and dispatch evidence unknown. Missing terminal data without
+an established parent failure still produces an unknown outcome. Unconfirmed
+cleanup or rest also continues to force unknown; this accounting rule cannot
+admit a completion or replace the required terminal proof.
+
 The current transport collector retains successful HTTP bodies. Transport and
 non-200 failures retain reasons and bounded diagnostics, rather than a complete
 error-response body. Interrupted completion dispatch may therefore be unknown;

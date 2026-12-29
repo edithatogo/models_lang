@@ -190,7 +190,9 @@ hosted runtime implementation continues here without requesting another connecti
 
 Receive the actual failure evidence and reviewed lifecycle correction before
 another manual observation; do not promote the failed slot from its worker
-result. Sampled implementation is paused for this primary correction. The
+result. A separately held [sampled-text source contract](sampled-text-native-contract-draft.md)
+and offline plan/echo validator are now prepared and independently checked;
+they preserve the complete frozen schedule and enable no native execution. The
 [sampled compatibility review](evidence/native-compatibility-20261229/), received
 in #79, binds the observed text DSpark flag and pinned source: its exact probabilistic-
 draft/rejection condition is unsupported, with all 64 pairs / 128 arm slots

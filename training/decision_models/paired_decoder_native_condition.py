@@ -589,6 +589,7 @@ def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, 
               "observed_peak_rss_bytes": None, "minimum_observed_available_bytes": None,
               "terminal_resource_observation": None, "resource_samples": [],
               "cleanup_exit_observation": None, "resource_observation_error": None,
+              "parent_failure": None, "terminal_evidence_error": None,
               "sample_interval_seconds": limits.poll_seconds, "ready_observed": False}
     needed = limits.ready_seconds + limits.task_seconds + limits.cleanup_seconds + limits.rest_seconds
     try:
@@ -728,6 +729,11 @@ def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, 
             status, failure = "unknown", "native_cleanup_or_rest_interrupted"
     record = ledger._empty(plan_value["arms"][index], True)
     worker_path = directory / "worker-result.json"
+    # A measured parent stop is independent of the worker's terminal JSON.
+    # Snapshot it before reading that JSON: an invalid worker record cannot
+    # supply a substitute failure reason or erase an already observed breach.
+    if failure is not None and status in ("failed", "timed_out", "cancelled"):
+        report["parent_failure"] = {"status": status, "reason": failure}
     try:
         value = _json(worker_path)
         if (value.get("evidence_kind") != "native_greedy_arm_observation" or value.get("ordinal") != index
@@ -747,8 +753,13 @@ def supervise_native_arm(work: Path, inputs: dict, index: int, directory: Path, 
         recovered = ledger.recover(work, inputs)
         recovered[index] = record
         summarize_evidence(inputs, recovered)
-    except (OSError, ValueError, TypeError, KeyError):
-        status, failure = "unknown", "native_terminal_evidence_unavailable_or_invalid"
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        report["terminal_evidence_error"] = {
+            "kind": type(error).__name__, "reason": "native_terminal_evidence_unavailable_or_invalid"}
+        if report["parent_failure"] is not None:
+            status, failure = report["parent_failure"]["status"], report["parent_failure"]["reason"]
+        else:
+            status, failure = "unknown", "native_terminal_evidence_unavailable_or_invalid"
         record = ledger._empty(plan_value["arms"][index], True)
     if report["cleanup_confirmed"] is not True or report["rest_completed"] is not True:
         status, failure = "unknown", "native_cleanup_or_rest_unconfirmed"

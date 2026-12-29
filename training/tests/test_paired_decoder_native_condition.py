@@ -412,13 +412,70 @@ class NativeConditionTests(unittest.TestCase):
 
                 with patch.object(native.supervisor, "_cleanup", side_effect=release_cleanup):
                     report = self.supervise(work, directory, spawn, config, cleanup_sample=lambda pid: values)
-                self.assertEqual(report["status"], "failed", report)
+                self.assertEqual(report["status"], "failed", (report, (directory / "worker.log").read_text()))
+                self.assertEqual(report["parent_failure"], {"status": "failed", "reason": report["reason"]})
                 self.assertIsNotNone(report["terminal_resource_observation"])
                 self.assertIsNone(report["cleanup_exit_observation"])
                 self.assertTrue(report["cleanup_confirmed"])
                 rows = native.ledger.recover(work, self.inputs)
                 self.assertEqual(rows[0]["status"], "failed")
                 self.assertEqual(sum(row["status"] == "not_attempted" for row in rows), 63)
+
+    @unittest.skipUnless(sys.platform == "linux", "owned inert worker is Linux only")
+    def test_parent_resource_failure_and_missing_terminal_evidence_remain_distinct(self):
+        root = self.root
+        gib = native.supervisor.GIB
+        for breached in (False, True):
+            for terminal in ("missing", "malformed"):
+                with self.subTest(breached=breached, terminal=terminal):
+                    self.root = root / (str(breached) + "-" + terminal)
+                    self.root.mkdir()
+                    work, directory, spawn, config = self.make_arm(hold_retired_server=breached)
+                    cleanup = native.supervisor._cleanup
+                    raw_digests = []
+
+                    def unavailable_terminal(child, owned, seconds):
+                        (directory / "fixture-release-cleanup").touch()
+                        cleaned = cleanup(child, owned, seconds)
+                        # Deterministically model lost/corrupt terminal JSON
+                        # after the real inert process cleanup. Keep every raw
+                        # HTTP journal byte; no signal-timing retry is needed.
+                        raw_digests.append(hashlib.sha256((directory / "step-003.json").read_bytes()).hexdigest())
+                        path = directory / "worker-result.json"
+                        if terminal == "missing":
+                            path.unlink(missing_ok=True)
+                        else:
+                            path.write_bytes(b'{"authored_incomplete_terminal":')
+                        return cleaned
+
+                    values = (1, gib) if breached else (64 * 1024 * 1024, 13 * gib)
+                    with patch.object(native.supervisor, "_cleanup", side_effect=unavailable_terminal):
+                        report = self.supervise(work, directory, spawn, config, cleanup_sample=lambda pid: values)
+                    expected = "failed" if breached else "unknown"
+                    self.assertEqual(report["status"], expected, report)
+                    self.assertTrue(report["cleanup_confirmed"] and report["rest_completed"])
+                    self.assertEqual(report["terminal_evidence_error"]["reason"],
+                                     "native_terminal_evidence_unavailable_or_invalid")
+                    if breached:
+                        self.assertEqual(report["parent_failure"], {"status": "failed", "reason": report["reason"]})
+                        self.assertIn("resource bound exceeded", report["reason"])
+                        self.assertEqual(report["minimum_observed_available_bytes"], gib)
+                    else:
+                        self.assertIsNone(report["parent_failure"])
+                    rows = native.ledger.recover(work, self.inputs)
+                    self.assertEqual(rows[0]["status"], expected)
+                    self.assertTrue(all(rows[0][key] is None for key in
+                                        ("rendered_prompt", "prompt_ids", "raw_response", "whole_task_ms")))
+                    self.assertEqual(sum(row["status"] == "not_attempted" for row in rows), 63)
+                    self.assertEqual(raw_digests, [hashlib.sha256((directory / "step-003.json").read_bytes()).hexdigest()])
+                    native.ledger._put(self.root / "evidence/receipt.json", {
+                        "preparation_status": "unknown", "temporary_assets_removed": True,
+                        "failure": "authored absent terminal evidence"})
+                    final = native.finalize(self.root)
+                    self.assertEqual(final["completed_arm_slots"], 0)
+                    self.assertEqual(final["completion_requests_with_received_response"], 0)
+                    self.assertEqual(final["completion_dispatches_unknown"], 1)
+                    self.assertIsNone(final["inference_executed"])
 
     @unittest.skipUnless(sys.platform == "linux", "owned inert worker is Linux only")
     def test_proved_worker_exit_during_cleanup_requires_fresh_known_headroom(self):
