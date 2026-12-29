@@ -7,7 +7,9 @@ Registry snapshot: **2026-12-29**. Selection never authorises execution.
 | Record | Candidate | Scope | Outcome | Observed / planned cases | Independent groups |
 | --- | --- | --- | --- | ---: | ---: |
 | lfm3-dflash2-greedy-cpu-52481704035 | LiquidAI/LFM3-1.7B-GGUF | functional | failed | 0 / 16 | 0 |
+| lfm3-dflash2-greedy-cpu-52484516541 | LiquidAI/LFM3-1.7B-GGUF | functional | failed | 2 / 16 | 0 |
 | lfm3-dspark-greedy-cpu-52481704035 | LiquidAI/LFM3-1.7B-GGUF | functional | blocked | 0 / 16 | 0 |
+| lfm3-dspark-greedy-cpu-52484516541 | LiquidAI/LFM3-1.7B-GGUF | functional | blocked | 0 / 16 | 0 |
 | liquid-cpu-52434072150 | LiquidAI/d1-2B-GGUF | functional | failed | 8 / 8 | 4 |
 | liquid-cpu-52437603316 | LiquidAI/d1-2B-GGUF | functional | passed | 8 / 8 | 4 |
 | liquid-d03-cpu-52467004338 | LiquidAI/d1-2B-GGUF | functional | passed | 10 / 10 | 0 |

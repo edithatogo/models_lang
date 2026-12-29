@@ -1,0 +1,669 @@
+{
+  "evidence_kind": "derived_receiving_review",
+  "source_sha": "1ee2f67deb6798800cc19b01cc382649e2216b90",
+  "run_id": 52484516541,
+  "native_job_id": 162367106144,
+  "run_attempt": 1,
+  "receipt_sha256": "cb91afaad60b4b70a32239cc7bff1b3ab3c268f50d5dbe22757556d1fdd31e26",
+  "json_count": 101,
+  "json_bytes": 400106,
+  "collector_source_matches": {
+    "training/decision_models/paired_decoder_native_condition.py": true,
+    "training/decision_models/paired_decoder_load_condition.py": true,
+    "training/decision_models/paired_decoder_llama_adapter.py": true,
+    "training/decision_models/paired_decoder_llama_session.py": true,
+    "training/decision_models/paired_decoder_ledger.py": true,
+    "training/decision_models/paired_decoder_supervisor.py": true
+  },
+  "producer_manifest_members": 119,
+  "producer_manifest_verification": [
+    {
+      "path": "arms/000/health-response.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/000/launch.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/000/ready.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/000/resource-ack.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/000/server.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/000/step-000.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/000/step-001.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/000/step-002.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/000/step-003.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/000/supervision.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/000/task-finished.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/000/transaction-start.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/000/worker-result.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/000/worker.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/001/health-response.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/001/launch.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/001/ready.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/001/resource-ack.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/001/server.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/001/step-000.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/001/step-001.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/001/step-002.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/001/step-003.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/001/supervision.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/001/task-finished.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/001/transaction-start.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/001/worker-result.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/001/worker.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/002/health-response.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/002/launch.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/002/ready.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/002/resource-ack.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/002/server.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/002/step-000.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/002/step-001.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/002/step-002.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/002/step-003.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/002/supervision.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/002/task-finished.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/002/transaction-start.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/002/worker-result.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/002/worker.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/003/health-response.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/003/launch.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/003/ready.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/003/resource-ack.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/003/server.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/003/step-000.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/003/step-001.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/003/step-002.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/003/step-003.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/003/supervision.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/003/task-finished.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/003/transaction-start.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/003/worker-result.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/003/worker.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/004/health-response.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/004/launch.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/004/ready.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/004/resource-ack.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/004/server.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/004/step-000.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/004/step-001.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/004/step-002.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/004/step-003.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/004/supervision.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/004/task-finished.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/004/transaction-start.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/004/worker-result.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/004/worker.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/005/health-response.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/005/launch.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/005/ready.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/005/resource-ack.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/005/server.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/005/step-000.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/005/step-001.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/005/step-002.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/005/step-003.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/005/supervision.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/005/task-finished.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/005/transaction-start.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/005/worker-result.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "arms/005/worker.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "capacity.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "device-inventory.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "ledger/000.result.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "ledger/000.start.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "ledger/001.result.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "ledger/001.start.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "ledger/002.result.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "ledger/002.start.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "ledger/003.result.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "ledger/003.start.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "ledger/004.result.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "ledger/004.start.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "ledger/005.result.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "ledger/005.start.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "ledger/schedule.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "metadata-dflash2.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "metadata-dflash2.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "metadata-dspark.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "metadata-dspark.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "metadata-target.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "metadata-target.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "native-decoder-metadata.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "native-decoder-metadata.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "plan.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "reader-check.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "reader-install.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "reader-source.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "reader-venv.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "reader-wheels.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "rights-review.json",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "runtime-attestation.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "runtime-extraction.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "runtime-help.log",
+      "complete_bytes_independently_verified": false
+    },
+    {
+      "path": "runtime-version.log",
+      "complete_bytes_independently_verified": true
+    },
+    {
+      "path": "runtime.json",
+      "complete_bytes_independently_verified": true
+    }
+  ],
+  "raw_http_response_count": 30,
+  "raw_http_verification": [
+    {
+      "path": "arms/000/health-response.json",
+      "body_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+      "bytes": 15
+    },
+    {
+      "path": "arms/000/step-000.json",
+      "body_sha256": "05a6293841c4dd0c992bced4dee90a6e17fff4fef17476eb4e2c684ec86caee8",
+      "bytes": 14726
+    },
+    {
+      "path": "arms/000/step-001.json",
+      "body_sha256": "57572174952fedb8fdbe26d3b32ad1ee6da64ad7af394c18119984aeabd3226f",
+      "bytes": 243
+    },
+    {
+      "path": "arms/000/step-002.json",
+      "body_sha256": "cda63764a4b74ffc94e745f9a9da5524edd74e7507dbaaef069046aa9693568e",
+      "bytes": 242
+    },
+    {
+      "path": "arms/000/step-003.json",
+      "body_sha256": "a1cc7ef42418c2a5fb97cb369e5c18dc797bec64f2f2cdf668e690c7f6a707fe",
+      "bytes": 2050
+    },
+    {
+      "path": "arms/001/health-response.json",
+      "body_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+      "bytes": 15
+    },
+    {
+      "path": "arms/001/step-000.json",
+      "body_sha256": "5155c6ddcc123bf1723ad669959b3da56f5a6f9f5c4218628a9a06a5cdf61b65",
+      "bytes": 14726
+    },
+    {
+      "path": "arms/001/step-001.json",
+      "body_sha256": "57572174952fedb8fdbe26d3b32ad1ee6da64ad7af394c18119984aeabd3226f",
+      "bytes": 243
+    },
+    {
+      "path": "arms/001/step-002.json",
+      "body_sha256": "cda63764a4b74ffc94e745f9a9da5524edd74e7507dbaaef069046aa9693568e",
+      "bytes": 242
+    },
+    {
+      "path": "arms/001/step-003.json",
+      "body_sha256": "3ba0ca3a80df7880f8017f9991c520a1b7ee36e0cd8453886468042e46251b45",
+      "bytes": 2094
+    },
+    {
+      "path": "arms/002/health-response.json",
+      "body_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+      "bytes": 15
+    },
+    {
+      "path": "arms/002/step-000.json",
+      "body_sha256": "bde8c53667aee1248829bbe77aaa2dd682d5ecc247b07084856b057193bbf2d1",
+      "bytes": 14726
+    },
+    {
+      "path": "arms/002/step-001.json",
+      "body_sha256": "6b4ae88a26e86b5d982db1e39535ae6f0323bd91df24acb42f8221c86ec49ff2",
+      "bytes": 204
+    },
+    {
+      "path": "arms/002/step-002.json",
+      "body_sha256": "21dd74831b0142e2bec130ceedb5d91a95cd2cfb974cb7f4e2b33ec0ca77d47a",
+      "bytes": 175
+    },
+    {
+      "path": "arms/002/step-003.json",
+      "body_sha256": "e3d1e9dfd7bec555f1bd8304573692fcfa759eaf553838679307480b2d826d95",
+      "bytes": 1929
+    },
+    {
+      "path": "arms/003/health-response.json",
+      "body_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+      "bytes": 15
+    },
+    {
+      "path": "arms/003/step-000.json",
+      "body_sha256": "2eebe62139e299924952b299ecc4d9c53c7666176c26064e31a9e587a2616835",
+      "bytes": 14726
+    },
+    {
+      "path": "arms/003/step-001.json",
+      "body_sha256": "6b4ae88a26e86b5d982db1e39535ae6f0323bd91df24acb42f8221c86ec49ff2",
+      "bytes": 204
+    },
+    {
+      "path": "arms/003/step-002.json",
+      "body_sha256": "21dd74831b0142e2bec130ceedb5d91a95cd2cfb974cb7f4e2b33ec0ca77d47a",
+      "bytes": 175
+    },
+    {
+      "path": "arms/003/step-003.json",
+      "body_sha256": "8968c742fb4deb3f107b2eb4f4caecfe406e8e36849cbd0e0792e5be39450c15",
+      "bytes": 1888
+    },
+    {
+      "path": "arms/004/health-response.json",
+      "body_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+      "bytes": 15
+    },
+    {
+      "path": "arms/004/step-000.json",
+      "body_sha256": "1c04e2c089cd9d82d527a5d4db6c6b8e7912a6e37c0c77663a219255b2a24400",
+      "bytes": 14726
+    },
+    {
+      "path": "arms/004/step-001.json",
+      "body_sha256": "4d620dd701e052963ffb3a7d87a6d486c39881723b3a1c976396abcb0abc25eb",
+      "bytes": 222
+    },
+    {
+      "path": "arms/004/step-002.json",
+      "body_sha256": "916030d79cbe3cd04ce9ef2bf6e78cea70d8907f33f248de4d25587f5a265da1",
+      "bytes": 254
+    },
+    {
+      "path": "arms/004/step-003.json",
+      "body_sha256": "47e3d23f598f5040c1f46f195eb3ab494fd003fcf89dc1cb0348dd26daacdb11",
+      "bytes": 1990
+    },
+    {
+      "path": "arms/005/health-response.json",
+      "body_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+      "bytes": 15
+    },
+    {
+      "path": "arms/005/step-000.json",
+      "body_sha256": "c55a47d30106eeb9a4b322593def36657a9c3f383e14b5574a965964e7e7f44c",
+      "bytes": 14726
+    },
+    {
+      "path": "arms/005/step-001.json",
+      "body_sha256": "4d620dd701e052963ffb3a7d87a6d486c39881723b3a1c976396abcb0abc25eb",
+      "bytes": 222
+    },
+    {
+      "path": "arms/005/step-002.json",
+      "body_sha256": "916030d79cbe3cd04ce9ef2bf6e78cea70d8907f33f248de4d25587f5a265da1",
+      "bytes": 254
+    },
+    {
+      "path": "arms/005/step-003.json",
+      "body_sha256": "a41defdc2598b92c722ad193735b83fd12083c4b041e69903dfeeeb53ccaff2f",
+      "bytes": 2046
+    }
+  ],
+  "arm_status_counts": {
+    "completed": 5,
+    "failed": 1,
+    "not_attempted": 58
+  },
+  "completed_pairs": {
+    "dflash2": 2,
+    "dspark": 0
+  },
+  "all_six_started_arms_cleanup_and_rest_confirmed": true,
+  "all_six_worker_records_completed": true,
+  "original_failed_arm_retained": 5,
+  "original_failed_arm_terminal_resource_acknowledged": true,
+  "original_failed_arm_supervisor_reason": "ValueError: native resource observation unavailable",
+  "underlying_missing_resource_or_process_not_retained": "The producer retained the generic unavailable-resource failure, not the underlying exception or process snapshot; a teardown race is not proven by this archive.",
+  "inference_executed": true,
+  "actual_completion_responses": 6,
+  "admission": "none",
+  "native_or_model_execution_during_review": false
+}

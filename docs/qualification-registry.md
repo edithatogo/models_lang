@@ -9,13 +9,14 @@ unchanged.
 
 ## Current evidence
 
-[`catalog/qualifications.json`](../catalog/qualifications.json) indexes seven
+[`catalog/qualifications.json`](../catalog/qualifications.json) indexes nine
 observations: the fourth failed Liquid canary, the fifth passing
 Liquid functional canary, the incomplete Nemotron CPU experiment, the passing
 D03 Liquid diagnostic, the separate passing authored Qwen reranker canary, and
-two method-specific entries from the first native greedy run. The latter retain
-the DFlash2 comparison as failed at its first baseline and DSpark as blocked
-before execution. Their
+two method-specific entries from each of the first two native greedy runs.
+Both retain DFlash2 as failed and DSpark as blocked before execution. The first
+run has no complete pair; the second retains two complete DFlash2 pairs out of
+16 planned before a resource-monitor failure. Their
 local source receipts are bound by SHA-256. Loading the registry verifies those
 local bytes; it does not re-download original model weights or remote artifacts.
 The original receipts retain the full asset/runtime and execution evidence.
@@ -24,7 +25,7 @@ dated functional receipt and its execution condition, with their original
 source paths and commit in an archive manifest. Later edits to the active
 condition therefore do not rewrite this historical record.
 
-All seven records have **functional** scope. The earlier passing Liquid run returned
+All nine records have **functional** scope. The earlier passing Liquid run returned
 eight valid responses and 100 structurally valid answers. Its consumer replay
 produced zero reranker observations. Four authored cases repeated twice do not
 constitute an independent labelled holdout. There are currently **no passing
@@ -183,3 +184,27 @@ identifies its exact transaction/accounting subset and the complete bounded
 export in the public log and Library checkpoint. All five earlier records and
 invalidations are unchanged. Correcting the collector does not rewrite this
 failed observation; any later run receives new records.
+
+### Second native greedy observation — 29 December 2026
+
+[Run 52484516541](https://github.com/edithatogo/models_lang/actions/runs/52484516541)
+retained six actual completion responses, five completed arms, one failed arm
+and 58 unattempted slots. DFlash2 has two complete pairs out of 16 planned;
+both agree on returned token IDs and stop type, with positive draft activity
+in their accelerated arms. DSpark was not reached. The entries remain
+`failed` and `blocked`, respectively; neither is a passing fidelity result.
+
+The sixth arm's worker reported completion, acknowledged the terminal resource
+sample and exited cleanly with its server. Its parent subsequently reported
+unavailable resource data during teardown. The missing field and underlying
+cause were not retained. The original parent failure is preserved; a future
+lifecycle correction cannot retrospectively promote this arm. One admitted
+baseline chronology answer was incorrect under the frozen reference.
+
+The [receiving archive](../conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52484516541/README.md)
+identifies 63 original JSON files covering all started-arm completion and
+terminal records, both partial portable receipts, and the full planned
+denominator. The complete 101-JSON / 400,106-byte export remains in the public
+job log and named Library checkpoint. All seven earlier records and
+invalidations are unchanged. No task admission, sampled/vision support,
+personal-device support or general speedup is inferred.

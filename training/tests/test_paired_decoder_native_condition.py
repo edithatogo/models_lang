@@ -53,8 +53,22 @@ def inert_worker(config_path):
     fixture = fixture_module.PairedDecoderAdapterTests()
     fixture.setUp()
     metadata = fixture.metadata(template="fictional chat template\n")
+    stop = native._stop_server
+
+    def stop_fixture_server(child, seconds):
+        if config.get("hold_retired_server") and child is not None and child.poll() is None:
+            child.terminate()
+            end = time.monotonic() + seconds / 2
+            while not (directory / "fixture-release-cleanup").exists() and time.monotonic() < end:
+                status = (Path("/proc") / str(child.pid) / "status").read_text()
+                if "State:\tZ (zombie)" in status:
+                    (directory / "fixture-server-retired").touch()
+                time.sleep(0.005)
+        return stop(child, seconds)
+
     with patch.object(native.os, "sched_getaffinity", return_value={0, 1, 2, 3}), \
-            patch.object(native, "telemetry", return_value={"fixture": "no physical telemetry"}):
+            patch.object(native, "telemetry", return_value={"fixture": "no physical telemetry"}), \
+            patch.object(native, "_stop_server", side_effect=stop_fixture_server):
         result = native.worker_core(fixture.inputs, 0, metadata, config["launch"], directory,
                                     budget_end=config["budget_end"], prior_prompt=None,
                                     limits=native.supervisor.Limits(**config["limits"]), port=config["port"])
@@ -224,7 +238,7 @@ class NativeConditionTests(unittest.TestCase):
         self.assertTrue(environment["PYTHONPATH"].startswith(str(self.root / "private/source/gguf-py")))
         self.assertNotIn("GH_TOKEN", environment)
 
-    def make_arm(self, *, bad_completion=False):
+    def make_arm(self, *, bad_completion=False, hold_retired_server=False):
         work = self.root / "evidence"
         work.mkdir()
         native.ledger.initialize(work / "ledger", self.inputs)
@@ -242,13 +256,14 @@ class NativeConditionTests(unittest.TestCase):
         server = self.root / "inert_server.py"
         server.write_text(SERVER)
         config_path = self.root / "inert_config.json"
-        limits = {"ready_seconds": 3, "task_seconds": 3, "cleanup_seconds": 1,
+        limits = {"ready_seconds": 3, "task_seconds": 3, "cleanup_seconds": 2 if hold_retired_server else 1,
                   "rest_seconds": 0.01, "poll_seconds": 0.02}
         launch = self.launch()
         launch["argv"] = [sys.executable, str(server), str(config_path), "--spec-type", "none"]
         launch["environment"] = {"PATH": "/usr/bin:/bin", "HOME": str(self.root)}
         config = {"port": port, "directory": str(directory), "launch": launch,
                   "budget_end": time.monotonic() + 25, "limits": limits,
+                  "hold_retired_server": hold_retired_server,
                   "transaction": [{**row, "response": base64.b64encode(row["response"]).decode()}
                                   for row in transaction]}
         config_path.write_text(json.dumps(config))
@@ -262,12 +277,15 @@ class NativeConditionTests(unittest.TestCase):
                                         stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         return work / "ledger", directory, spawn, config
 
-    def supervise(self, work, directory, spawn, config, *, sample=None):
+    def supervise(self, work, directory, spawn, config, *, sample=None, cleanup_sample=None):
         if sample is None:
             sample = lambda pid: (64 * 1024 * 1024 if pid is not None else None, 13 * native.supervisor.GIB)
+        if cleanup_sample is None:
+            cleanup_sample = sample
         with patch.object(native.shutil, "disk_usage", return_value=SimpleNamespace(free=8 * native.supervisor.GIB)):
             return native.supervise_native_arm(work, self.inputs, 0, directory, spawn=spawn,
                                                budget_end=config["budget_end"], sample=sample,
+                                               cleanup_sample=cleanup_sample,
                                                limits=native.supervisor.Limits(**config["limits"]))
 
     @unittest.skipUnless(sys.platform == "linux", "fixed native worker is Linux only")
@@ -316,6 +334,234 @@ class NativeConditionTests(unittest.TestCase):
         self.assertIsNotNone(rows[0]["raw_response"])
         self.assertTrue(all(row["status"] == "not_attempted" for row in rows[1:]))
 
+    def test_cleanup_reader_reuses_strict_retirement_and_headroom_observations(self):
+        from training.tests.test_liquid_cpu_isolation import proc_tree
+        for state in ("Z (zombie)", "X (dead)"):
+            statuses = {11: "State:\tS (sleeping)\nVmRSS:\t100 kB\n", 12: "State:\t" + state + "\n"}
+            with self.subTest(state=state), proc_tree(statuses, {11: [12]}), \
+                    patch.object(native.supervisor, "sample_resources", return_value=(None, 13 * native.supervisor.GIB)):
+                self.assertEqual(native.sample_cleanup_resources(11), (100 * 1024, 13 * native.supervisor.GIB))
+        statuses = {11: "State:\tS (sleeping)\nVmRSS:\t100 kB\n", 12: "State:\tS (sleeping)\n"}
+        with proc_tree(statuses, {11: [12]}), \
+                patch.object(native.supervisor, "sample_resources", return_value=(None, 13 * native.supervisor.GIB)):
+            self.assertEqual(native.sample_cleanup_resources(11), (None, 13 * native.supervisor.GIB))
+        with patch.object(native.supervisor, "sample_resources", return_value=(None, None)), \
+                patch.object(native.isolation, "_process_tree_rss") as rss:
+            self.assertEqual(native.sample_cleanup_resources(11), (None, None))
+            self.assertEqual(native.sample_cleanup_resources(None), (None, None))
+            rss.assert_not_called()
+
+    @unittest.skipUnless(sys.platform == "linux", "owned inert worker is Linux only")
+    def test_post_ack_retired_server_keeps_live_worker_monitoring_and_cleanup_proof(self):
+        work, directory, original_spawn, config = self.make_arm(hold_retired_server=True)
+        retired, children = [], []
+
+        def spawn():
+            child = original_spawn()
+            children.append(child)
+            return child
+
+        def sample_cleanup(pid):
+            self.assertTrue((directory / "resource-ack.json").exists())
+            # Synchronize only this inert fixture's explicit zombie state. The
+            # production reader does not retry missing or unreadable records.
+            end = time.monotonic() + 0.7
+            while not (directory / "fixture-server-retired").exists() and time.monotonic() < end:
+                time.sleep(0.005)
+            self.assertTrue((directory / "fixture-server-retired").exists())
+            server_pid = native._json(directory / "ready.json")["server_pid"]
+            status = (Path("/proc") / str(server_pid) / "status").read_text()
+            with patch.object(native.supervisor, "sample_resources", return_value=(None, 13 * native.supervisor.GIB)):
+                values = native.sample_cleanup_resources(pid)
+            if "State:\tZ (zombie)" in status:
+                retired.append(server_pid)
+                (directory / "fixture-release-cleanup").touch()
+                # Keep the test from starting a second tree read while its
+                # deliberately released fixture is being reaped. The product
+                # reader remains strict for every live ambiguous tree.
+                children[0].wait(timeout=0.8)
+            return values
+
+        report = self.supervise(work, directory, spawn, config, cleanup_sample=sample_cleanup)
+        self.assertEqual(report["status"], "completed", report)
+        self.assertTrue(retired)
+        self.assertTrue(report["cleanup_confirmed"] and report["rest_completed"])
+        self.assertGreater(report["terminal_resource_observation"]["rss_bytes"], 0)
+        self.assertTrue(native._json(directory / "worker-result.json")["terminal_resource_acknowledged"])
+        rows = native.ledger.recover(work, self.inputs)
+        self.assertEqual(rows[0]["status"], "completed")
+        self.assertEqual(sum(row["status"] == "not_attempted" for row in rows), 63)
+
+    @unittest.skipUnless(sys.platform == "linux", "owned inert worker is Linux only")
+    def test_post_ack_unknown_or_exceeded_resources_still_fail_for_live_worker(self):
+        root = self.root
+        gib = native.supervisor.GIB
+        for index, values in enumerate(((None, 13 * gib), (1, None), (9 * gib, 13 * gib),
+                                        (1, gib), (9 * gib, None), (None, gib))):
+            with self.subTest(values=values):
+                self.root = root / str(index)
+                self.root.mkdir()
+                work, directory, spawn, config = self.make_arm(hold_retired_server=True)
+                cleanup = native.supervisor._cleanup
+
+                def release_cleanup(child, owned, seconds):
+                    # Hold the fixture alive through the failed observation;
+                    # release it only once the controller begins cleanup.
+                    (directory / "fixture-release-cleanup").touch()
+                    return cleanup(child, owned, seconds)
+
+                with patch.object(native.supervisor, "_cleanup", side_effect=release_cleanup):
+                    report = self.supervise(work, directory, spawn, config, cleanup_sample=lambda pid: values)
+                self.assertEqual(report["status"], "failed", (report, (directory / "worker.log").read_text()))
+                self.assertEqual(report["parent_failure"], {"status": "failed", "reason": report["reason"]})
+                self.assertIsNotNone(report["terminal_resource_observation"])
+                self.assertIsNone(report["cleanup_exit_observation"])
+                self.assertTrue(report["cleanup_confirmed"])
+                rows = native.ledger.recover(work, self.inputs)
+                self.assertEqual(rows[0]["status"], "failed")
+                self.assertEqual(sum(row["status"] == "not_attempted" for row in rows), 63)
+
+    @unittest.skipUnless(sys.platform == "linux", "owned inert worker is Linux only")
+    def test_parent_resource_failure_and_missing_terminal_evidence_remain_distinct(self):
+        root = self.root
+        gib = native.supervisor.GIB
+        for breached in (False, True):
+            for terminal in ("missing", "malformed"):
+                with self.subTest(breached=breached, terminal=terminal):
+                    self.root = root / (str(breached) + "-" + terminal)
+                    self.root.mkdir()
+                    work, directory, spawn, config = self.make_arm(hold_retired_server=breached)
+                    cleanup = native.supervisor._cleanup
+                    raw_digests = []
+
+                    def unavailable_terminal(child, owned, seconds):
+                        (directory / "fixture-release-cleanup").touch()
+                        cleaned = cleanup(child, owned, seconds)
+                        # Deterministically model lost/corrupt terminal JSON
+                        # after the real inert process cleanup. Keep every raw
+                        # HTTP journal byte; no signal-timing retry is needed.
+                        raw_digests.append(hashlib.sha256((directory / "step-003.json").read_bytes()).hexdigest())
+                        path = directory / "worker-result.json"
+                        if terminal == "missing":
+                            path.unlink(missing_ok=True)
+                        else:
+                            path.write_bytes(b'{"authored_incomplete_terminal":')
+                        return cleaned
+
+                    values = (1, gib) if breached else (64 * 1024 * 1024, 13 * gib)
+                    with patch.object(native.supervisor, "_cleanup", side_effect=unavailable_terminal):
+                        report = self.supervise(work, directory, spawn, config, cleanup_sample=lambda pid: values)
+                    expected = "failed" if breached else "unknown"
+                    self.assertEqual(report["status"], expected, report)
+                    self.assertTrue(report["cleanup_confirmed"] and report["rest_completed"])
+                    self.assertEqual(report["terminal_evidence_error"]["reason"],
+                                     "native_terminal_evidence_unavailable_or_invalid")
+                    if breached:
+                        self.assertEqual(report["parent_failure"], {"status": "failed", "reason": report["reason"]})
+                        self.assertIn("resource bound exceeded", report["reason"])
+                        self.assertEqual(report["minimum_observed_available_bytes"], gib)
+                    else:
+                        self.assertIsNone(report["parent_failure"])
+                    rows = native.ledger.recover(work, self.inputs)
+                    self.assertEqual(rows[0]["status"], expected)
+                    self.assertTrue(all(rows[0][key] is None for key in
+                                        ("rendered_prompt", "prompt_ids", "raw_response", "whole_task_ms")))
+                    self.assertEqual(sum(row["status"] == "not_attempted" for row in rows), 63)
+                    self.assertEqual(raw_digests, [hashlib.sha256((directory / "step-003.json").read_bytes()).hexdigest()])
+                    native.ledger._put(self.root / "evidence/receipt.json", {
+                        "preparation_status": "unknown", "temporary_assets_removed": True,
+                        "failure": "authored absent terminal evidence"})
+                    final = native.finalize(self.root)
+                    self.assertEqual(final["completed_arm_slots"], 0)
+                    self.assertEqual(final["completion_requests_with_received_response"], 0)
+                    self.assertEqual(final["completion_dispatches_unknown"], 1)
+                    self.assertIsNone(final["inference_executed"])
+
+    @unittest.skipUnless(sys.platform == "linux", "owned inert worker is Linux only")
+    def test_proved_worker_exit_during_cleanup_requires_fresh_known_headroom(self):
+        root = self.root
+        for index, headroom in enumerate((13 * native.supervisor.GIB, None, native.supervisor.GIB)):
+            with self.subTest(headroom=headroom):
+                self.root = root / str(index)
+                self.root.mkdir()
+                work, directory, original_spawn, config = self.make_arm(hold_retired_server=True)
+                children, host_samples = [], []
+
+                def spawn():
+                    child = original_spawn()
+                    children.append(child)
+                    return child
+
+                def sample(pid):
+                    if pid is None:
+                        host_samples.append(True)
+                        return None, 13 * native.supervisor.GIB if len(host_samples) == 1 else headroom
+                    return 64 * 1024 * 1024, 13 * native.supervisor.GIB
+
+                def sample_cleanup(pid):
+                    self.assertTrue((directory / "resource-ack.json").exists())
+                    (directory / "fixture-release-cleanup").touch()
+                    children[0].wait(timeout=0.8)
+                    return None, 13 * native.supervisor.GIB
+
+                report = self.supervise(work, directory, spawn, config, sample=sample, cleanup_sample=sample_cleanup)
+                self.assertEqual(len(host_samples), 2)
+                passed = headroom is not None and headroom >= 2 * native.supervisor.GIB
+                self.assertEqual(report["status"], "completed" if passed else "failed", report)
+                self.assertTrue(report["cleanup_confirmed"] and report["rest_completed"])
+                self.assertEqual(report["resource_observation_error"]["phase"], "cleanup")
+                self.assertEqual(report["cleanup_exit_observation"]["available_bytes"], headroom)
+                self.assertNotIn("rss_bytes", report["cleanup_exit_observation"])
+                if headroom is not None:
+                    self.assertEqual(report["minimum_observed_available_bytes"], headroom)
+
+    @unittest.skipUnless(sys.platform == "linux", "owned inert worker is Linux only")
+    def test_worker_exit_does_not_erase_low_unknown_or_exceeded_cleanup_resources(self):
+        root = self.root
+        gib = native.supervisor.GIB
+        cases = ((None, gib), (None, None), (9 * gib, 13 * gib), (9 * gib, None), "exception")
+        for index, values in enumerate(cases):
+            with self.subTest(values=values):
+                self.root = root / str(index)
+                self.root.mkdir()
+                work, directory, original_spawn, config = self.make_arm(hold_retired_server=True)
+                children, host_samples = [], []
+
+                def spawn():
+                    child = original_spawn()
+                    children.append(child)
+                    return child
+
+                def sample(pid):
+                    if pid is None:
+                        host_samples.append(True)
+                    return (64 * 1024 * 1024 if pid is not None else None), 13 * gib
+
+                def sample_cleanup(pid):
+                    self.assertTrue((directory / "resource-ack.json").exists())
+                    observed = values
+                    if values in ((None, gib), (None, None)):
+                        with patch.object(native.supervisor, "sample_resources", return_value=(None, values[1])), \
+                                patch.object(native.isolation, "_process_tree_rss", side_effect=FileNotFoundError) as rss:
+                            observed = native.sample_cleanup_resources(pid)
+                            rss.assert_not_called()
+                    (directory / "fixture-release-cleanup").touch()
+                    children[0].wait(timeout=0.8)
+                    if values == "exception":
+                        raise FileNotFoundError("authored unavailable cleanup observation")
+                    return observed
+
+                report = self.supervise(work, directory, spawn, config, sample=sample, cleanup_sample=sample_cleanup)
+                self.assertEqual(report["status"], "failed", report)
+                self.assertEqual(len(host_samples), 1, "cleanup failure must not be replaced by a later healthy sample")
+                self.assertIsNone(report["cleanup_exit_observation"])
+                self.assertTrue(report["cleanup_confirmed"] and report["rest_completed"])
+                if values == (None, gib):
+                    self.assertEqual(report["minimum_observed_available_bytes"], gib)
+                rows = native.ledger.recover(work, self.inputs)
+                self.assertEqual(rows[0]["status"], "failed")
+                self.assertEqual(sum(row["status"] == "not_attempted" for row in rows), 63)
+
     def test_unknown_preflight_capacity_never_starts_a_worker(self):
         work, directory, _, config = self.make_arm()
         with patch.object(native.subprocess, "Popen") as spawn:
@@ -344,6 +590,10 @@ class NativeConditionTests(unittest.TestCase):
         self.assertTrue(all(row["status"] == "not_attempted"
                             for row in native.ledger.recover(work / "evidence/ledger", self.inputs)))
         self.assertFalse(report["inference_executed"])
+        sources = native._json(work / "evidence/evidence-manifest.json")["collector_source_sha256"]
+        for module in (native.isolation, native.isolation.capacity):
+            path = Path(module.__file__)
+            self.assertEqual(sources[str(path.relative_to(native.ROOT))], hashlib.sha256(path.read_bytes()).hexdigest())
 
     def test_interrupted_started_slot_preserves_unknown_inference_and_all_remaining_slots(self):
         work = self.root / "condition"

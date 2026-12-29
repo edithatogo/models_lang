@@ -1,0 +1,386 @@
+{
+  "source_sha": "1ee2f67deb6798800cc19b01cc382649e2216b90",
+  "run_id": 52484516541,
+  "native_job_id": 162367106144,
+  "receipt_sha256": "cb91afaad60b4b70a32239cc7bff1b3ab3c268f50d5dbe22757556d1fdd31e26",
+  "native_summary_sha256": "2e12310135428d00db12d09d423a151a6334220530d69cef23a7ba7f970aa5fe",
+  "evidence_manifest_sha256": "bedd13445d159ec44b15c4df17d6e1fe6a43170f73377672e03bae9a71a0d265",
+  "export_integrity": {
+    "json_files": 101,
+    "json_bytes": 400106,
+    "complete_diagnostics": 22,
+    "incomplete_diagnostics": [
+      {
+        "path": "runtime-help.log",
+        "size_bytes": 64511,
+        "sha256": "a04e5e2da8e076512aa4ee57783906721d977527a80fce8388cb4915f13a53ac",
+        "retained_bytes": 8192,
+        "retained_sha256": "57a1dfdefb734419dde640266e7b40b72a7242af4c367947922e56ceb919c0ad",
+        "complete_file_verified": false
+      }
+    ]
+  },
+  "producer_manifest_entries_verified": 119,
+  "collector_source_sha256_verified": {
+    "training/decision_models/paired_decoder_native_condition.py": "5992fc4cc21ac42716335e786279ae694bca956a64da47a9319dcd47a0177e01",
+    "training/decision_models/paired_decoder_load_condition.py": "0abb04a8aa1a97e3a930c45c260479be907abc23ecb7680eeb41773cdd2cbbd0",
+    "training/decision_models/paired_decoder_llama_adapter.py": "d4c0ac7a057499082397e163dce7d93ebf79e3fa0f7f9d1650cf5f03d9a5b76a",
+    "training/decision_models/paired_decoder_llama_session.py": "833cdf05621617446ebe8345557d0c5961c018e61e94f51271952542828dc042",
+    "training/decision_models/paired_decoder_ledger.py": "08e40b27d9dd06e39b56621e837bfcb58aa929d8cc3600fb3517b8284a2709e5",
+    "training/decision_models/paired_decoder_supervisor.py": "2ed33496831b1a05819ed997670faf143a6802f03842cd6c9b816c2326c7318f"
+  },
+  "arm_status_counts": {
+    "completed": 5,
+    "failed": 1,
+    "not_attempted": 58
+  },
+  "actual_completion_responses": 6,
+  "complete_pairs": [
+    {
+      "pair_id": "dflash2:literal_fields:0",
+      "token_and_stop_match": true,
+      "returned_tokens": 24,
+      "proposed_draft_tokens": 45,
+      "accepted_draft_tokens": 20,
+      "baseline_whole_task_ms": 1141.94475299999,
+      "accelerated_whole_task_ms": 821.8571569999824,
+      "baseline_correct": true,
+      "accelerated_correct": true
+    },
+    {
+      "pair_id": "dflash2:negation:0",
+      "token_and_stop_match": true,
+      "returned_tokens": 9,
+      "proposed_draft_tokens": 30,
+      "accepted_draft_tokens": 6,
+      "baseline_whole_task_ms": 464.15009300000065,
+      "accelerated_whole_task_ms": 535.2679049999836,
+      "baseline_correct": true,
+      "accelerated_correct": true
+    }
+  ],
+  "attempted_arms": [
+    {
+      "ordinal": 0,
+      "pair_id": "dflash2:literal_fields:0",
+      "arm": "baseline",
+      "worker_status": "completed",
+      "parent_status": "completed",
+      "parent_reason": null,
+      "received_tokens": 24,
+      "stop_type": "eos",
+      "echo": "none,none",
+      "raw_response_sha256": "a1cc7ef42418c2a5fb97cb369e5c18dc797bec64f2f2cdf668e690c7f6a707fe",
+      "whole_task_ms": 1141.94475299999,
+      "raw_server_timings": {
+        "cache_n": 0,
+        "prompt_n": 47,
+        "prompt_ms": 233.294,
+        "prompt_per_token_ms": 4.963702127659575,
+        "prompt_per_second": 201.46253225543734,
+        "predicted_n": 24,
+        "predicted_ms": 897.025,
+        "predicted_per_token_ms": 39.00108695652174,
+        "predicted_per_second": 25.64031102812073
+      },
+      "peak_sampled_rss_bytes": 2238345216,
+      "minimum_observed_available_bytes": 14363213824,
+      "terminal_resource_observation": {
+        "available_bytes": 14363373568,
+        "observed_at": 233.721934786,
+        "rss_bytes": 2238345216
+      },
+      "worker_and_server_exit_codes": [
+        0,
+        0
+      ],
+      "cleanup_rest_and_terminal_ack_confirmed": true
+    },
+    {
+      "ordinal": 1,
+      "pair_id": "dflash2:literal_fields:0",
+      "arm": "accelerated",
+      "worker_status": "completed",
+      "parent_status": "completed",
+      "parent_reason": null,
+      "received_tokens": 24,
+      "stop_type": "eos",
+      "echo": "none,draft-dflash2",
+      "raw_response_sha256": "3ba0ca3a80df7880f8017f9991c520a1b7ee36e0cd8453886468042e46251b45",
+      "whole_task_ms": 821.8571569999824,
+      "raw_server_timings": {
+        "cache_n": 0,
+        "prompt_n": 47,
+        "prompt_ms": 352.371,
+        "prompt_per_token_ms": 7.497255319148936,
+        "prompt_per_second": 133.3821455227587,
+        "predicted_n": 24,
+        "predicted_ms": 458.881,
+        "predicted_per_token_ms": 19.951347826086955,
+        "predicted_per_second": 50.12192703554952,
+        "draft_n": 45,
+        "draft_n_accepted": 20
+      },
+      "peak_sampled_rss_bytes": 2754248704,
+      "minimum_observed_available_bytes": 14060130304,
+      "terminal_resource_observation": {
+        "available_bytes": 14060130304,
+        "observed_at": 239.855023538,
+        "rss_bytes": 2754248704
+      },
+      "worker_and_server_exit_codes": [
+        0,
+        0
+      ],
+      "cleanup_rest_and_terminal_ack_confirmed": true
+    },
+    {
+      "ordinal": 2,
+      "pair_id": "dflash2:negation:0",
+      "arm": "accelerated",
+      "worker_status": "completed",
+      "parent_status": "completed",
+      "parent_reason": null,
+      "received_tokens": 9,
+      "stop_type": "eos",
+      "echo": "none,draft-dflash2",
+      "raw_response_sha256": "e3d1e9dfd7bec555f1bd8304573692fcfa759eaf553838679307480b2d826d95",
+      "whole_task_ms": 535.2679049999836,
+      "raw_server_timings": {
+        "cache_n": 0,
+        "prompt_n": 32,
+        "prompt_ms": 212.947,
+        "prompt_per_token_ms": 6.65459375,
+        "prompt_per_second": 150.2721334416545,
+        "predicted_n": 9,
+        "predicted_ms": 313.112,
+        "predicted_per_token_ms": 39.139,
+        "predicted_per_second": 25.549962952553717,
+        "draft_n": 30,
+        "draft_n_accepted": 6
+      },
+      "peak_sampled_rss_bytes": 2748682240,
+      "minimum_observed_available_bytes": 14069886976,
+      "terminal_resource_observation": {
+        "available_bytes": 14069886976,
+        "observed_at": 245.90992122,
+        "rss_bytes": 2748682240
+      },
+      "worker_and_server_exit_codes": [
+        0,
+        0
+      ],
+      "cleanup_rest_and_terminal_ack_confirmed": true
+    },
+    {
+      "ordinal": 3,
+      "pair_id": "dflash2:negation:0",
+      "arm": "baseline",
+      "worker_status": "completed",
+      "parent_status": "completed",
+      "parent_reason": null,
+      "received_tokens": 9,
+      "stop_type": "eos",
+      "echo": "none,none",
+      "raw_response_sha256": "8968c742fb4deb3f107b2eb4f4caecfe406e8e36849cbd0e0792e5be39450c15",
+      "whole_task_ms": 464.15009300000065,
+      "raw_server_timings": {
+        "cache_n": 0,
+        "prompt_n": 32,
+        "prompt_ms": 157.439,
+        "prompt_per_token_ms": 4.91996875,
+        "prompt_per_second": 203.2533235094227,
+        "predicted_n": 9,
+        "predicted_ms": 297.538,
+        "predicted_per_token_ms": 37.19225,
+        "predicted_per_second": 26.887321955514924
+      },
+      "peak_sampled_rss_bytes": 2236592128,
+      "minimum_observed_available_bytes": 14356275200,
+      "terminal_resource_observation": {
+        "available_bytes": 14356299776,
+        "observed_at": 250.891945622,
+        "rss_bytes": 2236592128
+      },
+      "worker_and_server_exit_codes": [
+        0,
+        0
+      ],
+      "cleanup_rest_and_terminal_ack_confirmed": true
+    },
+    {
+      "ordinal": 4,
+      "pair_id": "dflash2:chronology:0",
+      "arm": "baseline",
+      "worker_status": "completed",
+      "parent_status": "completed",
+      "parent_reason": null,
+      "received_tokens": 19,
+      "stop_type": "eos",
+      "echo": "none,none",
+      "raw_response_sha256": "47e3d23f598f5040c1f46f195eb3ab494fd003fcf89dc1cb0348dd26daacdb11",
+      "whole_task_ms": 937.7655859999834,
+      "raw_server_timings": {
+        "cache_n": 0,
+        "prompt_n": 52,
+        "prompt_ms": 246.248,
+        "prompt_per_token_ms": 4.735538461538462,
+        "prompt_per_second": 211.16922777037786,
+        "predicted_n": 19,
+        "predicted_ms": 680.346,
+        "predicted_per_token_ms": 37.797,
+        "predicted_per_second": 26.457126226949228
+      },
+      "peak_sampled_rss_bytes": 2239258624,
+      "minimum_observed_available_bytes": 14356746240,
+      "terminal_resource_observation": {
+        "available_bytes": 14356807680,
+        "observed_at": 256.380042353,
+        "rss_bytes": 2239258624
+      },
+      "worker_and_server_exit_codes": [
+        0,
+        0
+      ],
+      "cleanup_rest_and_terminal_ack_confirmed": true
+    },
+    {
+      "ordinal": 5,
+      "pair_id": "dflash2:chronology:0",
+      "arm": "accelerated",
+      "worker_status": "completed",
+      "parent_status": "failed",
+      "parent_reason": "ValueError: native resource observation unavailable",
+      "received_tokens": 19,
+      "stop_type": "eos",
+      "echo": "none,draft-dflash2",
+      "raw_response_sha256": "a41defdc2598b92c722ad193735b83fd12083c4b041e69903dfeeeb53ccaff2f",
+      "whole_task_ms": 851.0193609999988,
+      "raw_server_timings": {
+        "cache_n": 0,
+        "prompt_n": 52,
+        "prompt_ms": 366.416,
+        "prompt_per_token_ms": 7.046461538461538,
+        "prompt_per_second": 141.91520020959786,
+        "predicted_n": 19,
+        "predicted_ms": 474.549,
+        "predicted_per_token_ms": 26.363833333333332,
+        "predicted_per_second": 37.930751092089544,
+        "draft_n": 45,
+        "draft_n_accepted": 15
+      },
+      "peak_sampled_rss_bytes": 2755985408,
+      "minimum_observed_available_bytes": 14053376000,
+      "terminal_resource_observation": {
+        "available_bytes": 14053384192,
+        "observed_at": 262.274199501,
+        "rss_bytes": 2755985408
+      },
+      "worker_and_server_exit_codes": [
+        0,
+        0
+      ],
+      "cleanup_rest_and_terminal_ack_confirmed": true
+    }
+  ],
+  "portable_receipts": [
+    {
+      "path": "dflash2-receipt.json",
+      "bytes": 19046,
+      "sha256": "82c3a3427a611ed2a6981355465f0f36308e717b654234b425d1134863ef7beb",
+      "stable_bytes": true
+    },
+    {
+      "path": "dspark-receipt.json",
+      "bytes": 18268,
+      "sha256": "1b009874dfd3f056b7091bba254465b333f92fb3833d3a8682273079b31a38bd",
+      "stable_bytes": true
+    }
+  ],
+  "portable_validation": {
+    "dflash2-receipt.json": {
+      "profile": "paired-decoder-summary",
+      "schema_version": 1,
+      "evidence_kind": "observed",
+      "admission": "none",
+      "status": "incomplete",
+      "scheduled_pairs": 16,
+      "complete_pairs": 2,
+      "arm_status_counts": {
+        "baseline": {
+          "completed": 3,
+          "failed": 0,
+          "timed_out": 0,
+          "cancelled": 0,
+          "unsupported": 0,
+          "not_attempted": 13,
+          "unknown": 0
+        },
+        "accelerated": {
+          "completed": 2,
+          "failed": 1,
+          "timed_out": 0,
+          "cancelled": 0,
+          "unsupported": 0,
+          "not_attempted": 13,
+          "unknown": 0
+        }
+      },
+      "assessed_completed_tasks": {
+        "baseline": 3,
+        "accelerated": 2
+      },
+      "correct_completed_tasks": {
+        "baseline": 2,
+        "accelerated": 2
+      },
+      "greedy_agreement": {
+        "compared_pairs": 2,
+        "matching_pairs": 2
+      }
+    },
+    "dspark-receipt.json": {
+      "profile": "paired-decoder-summary",
+      "schema_version": 1,
+      "evidence_kind": "observed",
+      "admission": "none",
+      "status": "incomplete",
+      "scheduled_pairs": 16,
+      "complete_pairs": 0,
+      "arm_status_counts": {
+        "baseline": {
+          "completed": 0,
+          "failed": 0,
+          "timed_out": 0,
+          "cancelled": 0,
+          "unsupported": 0,
+          "not_attempted": 16,
+          "unknown": 0
+        },
+        "accelerated": {
+          "completed": 0,
+          "failed": 0,
+          "timed_out": 0,
+          "cancelled": 0,
+          "unsupported": 0,
+          "not_attempted": 16,
+          "unknown": 0
+        }
+      },
+      "assessed_completed_tasks": {
+        "baseline": 0,
+        "accelerated": 0
+      },
+      "correct_completed_tasks": {
+        "baseline": 0,
+        "accelerated": 0
+      },
+      "greedy_agreement": {
+        "compared_pairs": 0,
+        "matching_pairs": 0
+      }
+    }
+  },
+  "failure_diagnosis": "Parent continued process-tree resource sampling after acknowledging a valid terminal sample and releasing owned server cleanup. Ordinal 005 then reported an unavailable resource observation, despite worker/server zero exits and confirmed cleanup. The invalid observation itself is not retained; its exact missing component cannot be identified from the log. Original failed status remains unchanged.",
+  "native_or_model_execution_during_review": false
+}
