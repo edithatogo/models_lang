@@ -1,5 +1,6 @@
 """Offline contracts for the owned service; no sudo, models or network calls."""
 from contextlib import contextmanager
+from copy import deepcopy
 import json
 from pathlib import Path
 import subprocess
@@ -97,6 +98,35 @@ class Clock:
 
 
 class LiquidIsolationTests(unittest.TestCase):
+    def transition_fixture(self, work, *, now=101.25):
+        prior = self.memory_observation(work)
+        prior["observed_monotonic"] = 101.0
+        sample = deepcopy(prior)
+        sample["observed_monotonic"] = 101.1
+        completed = receipt(inference_started_monotonic=100.1, inference_completed_monotonic=101.0)
+        completed.update(phase="worker_complete", status="completed", worker_terminal_memory=sample)
+        failed = {**deepcopy(prior), "verified": False, "active": False,
+                  "private_network_verified": False, "network_namespace": None,
+                  "observed_monotonic": now}
+        report = {"before_stop_properties": properties(work), "last_resource_observation": failed,
+                  "resource_observation_failure": {"stage": "resource_readback",
+                                                   "failed_monotonic": now, "observation": failed}}
+        finished = properties(work, MainPID="0", SubState="exited", ExecMainCode="1",
+                              ExecMainExitTimestampMonotonic="101500000")
+        return prior, completed, report, finished
+
+    @contextmanager
+    def vanished_worker(self, error=None):
+        original = Path.stat
+
+        def stat(path, *args, **kwargs):
+            if str(path) == "/proc/11":
+                raise FileNotFoundError(str(path)) if error is None else error
+            return original(path, *args, **kwargs)
+
+        with patch.object(Path, "stat", stat):
+            yield
+
     def test_command_has_fixed_kernel_limits_and_an_empty_worker_environment(self):
         args = isolation.service_command(UNIT, Path("/tmp/work"), REPO, Path("/usr/bin/python3"), 1001)
         self.assertEqual(args[:5], ["sudo", "-n", "/usr/bin/systemd-run", "--system", "--no-ask-password"])
@@ -481,6 +511,217 @@ class LiquidIsolationTests(unittest.TestCase):
                 self.assertEqual(result["observed_cgroup_peak_bytes"], 789)
                 self.assertEqual(result["last_resource_observation"]["memory_peak_bytes"], 789)
                 self.assertNotIn("terminal_memory", result)
+
+    def test_vanished_worker_waits_for_bound_terminal_state_after_readback_or_rss_race(self):
+        for stage in ("resource_readback", "rss"):
+            for cleanup_ok in (True, False):
+                with self.subTest(stage=stage, cleanup_ok=cleanup_ok), tempfile.TemporaryDirectory() as directory:
+                    work = Path(directory)
+                    clock = Clock()
+                    prior, complete, failure, finished = self.transition_fixture(work)
+                    if stage == "resource_readback":
+                        failure["last_resource_observation"]["cgroup"] = {
+                            "accounting_complete": False, "observations": [],
+                            "hierarchy_root": {"namespace": None, "mountinfo_readable": False,
+                                               "matching_mount_count": 0, "filesystem": None,
+                                               "mount_root": None, "nested_mounts": []},
+                        }
+                        failure["last_resource_observation"]["effective_available_memory_bytes"] = None
+                    active = receipt(inference_started_monotonic=100.1)
+                    observations = [prior, failure["last_resource_observation"] if stage == "resource_readback" else prior]
+                    rss = [321] if stage == "resource_readback" else [321, FileNotFoundError("retired worker")]
+                    with self.vanished_worker(), \
+                            patch.object(isolation.time, "monotonic", clock.monotonic), \
+                            patch.object(isolation.time, "sleep", clock.sleep), \
+                            patch.object(isolation.os, "getuid", return_value=1001), \
+                            patch.object(isolation, "_show", side_effect=[properties(work)] * 4 + [finished]), \
+                            patch.object(isolation, "_read_receipt", side_effect=[active, complete, complete, complete]), \
+                            patch.object(isolation, "service_memory", side_effect=observations), \
+                            patch.object(isolation, "_process_tree_rss", side_effect=rss), \
+                            patch.object(isolation, "_counters", side_effect=FileNotFoundError()), \
+                            patch.object(isolation, "_empty_group", return_value=True), \
+                            patch.object(isolation, "_cleanup", return_value={"confirmed": cleanup_ok}):
+                        result = isolation.monitor_service(UNIT, work)
+                    self.assertEqual(result["status"], "passed" if cleanup_ok else "failed")
+                    self.assertEqual(result["resource_observation_failure"]["stage"], stage)
+                    if stage == "resource_readback":
+                        self.assertEqual(result["last_resource_observation"], failure["last_resource_observation"])
+                    self.assertEqual(result["terminal_transition"]["status"], "terminal_observed")
+                    self.assertEqual(len(result["terminal_transition"]["observations"]), 2)
+                    self.assertLessEqual(clock.now - 101.25, 2)
+                    self.assertTrue(result["terminal_memory"]["verified"])
+                    self.assertEqual(result["terminal_memory"]["worker_snapshot"], complete["worker_terminal_memory"])
+                    self.assertEqual(result["before_stop_properties"]["ExecMainStatus"], "0")
+                    self.assertEqual(result["observed_peak_rss_bytes"], 321)
+                    self.assertEqual(result["observed_cgroup_peak_bytes"], 456)
+
+    def test_terminal_transition_requires_complete_bound_proof_without_resource_faults(self):
+        faults = (
+            "no_prior", "unverified_prior", "no_sample", "unverified_sample", "incomplete_phase",
+            "failed_worker", "active_inference", "unfinished_inference", "loading", "sample_pid",
+            "sample_invocation", "sample_before_inference", "sample_in_future", "prior_pid",
+            "sample_network", "prior_oom", "sample_oom", "failed_readback_oom",
+            "sample_limit", "failed_readback_permission", "missing_readback_with_oom", "rss_permission",
+            "manager_invocation", "manager_pid",
+            "manager_limit", "nonzero_exit", "receipt_changed", "nonempty_group",
+            "failed_manager", "failed_containment", "failed_oom_group", "failed_namespace_parent",
+            "failed_namespace_changed", "failed_accounting", "failed_cgroup_namespace",
+            "failed_effective_memory", "failed_max_event_missing", "failed_max_event_invalid",
+        )
+        for fault in faults:
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as directory:
+                work = Path(directory)
+                prior, completed, report, finished = self.transition_fixture(work)
+                clock = Clock(now=101.5)
+                refreshed = deepcopy(completed)
+                if fault == "no_prior": prior = None
+                elif fault == "unverified_prior": prior["verified"] = False
+                elif fault == "no_sample": completed.pop("worker_terminal_memory")
+                elif fault == "unverified_sample": completed["worker_terminal_memory"]["verified"] = False
+                elif fault == "incomplete_phase": completed["phase"] = "cleanup"
+                elif fault == "failed_worker": completed["status"] = "failed"
+                elif fault == "active_inference": completed["runtime"]["active_request_started_monotonic"] = 101.0
+                elif fault == "unfinished_inference": completed["runtime"].pop("inference_completed_monotonic")
+                elif fault == "loading": completed["runtime"]["load_started_monotonic"] = 100.1
+                elif fault == "sample_pid": completed["worker_terminal_memory"]["main_pid"] = 12
+                elif fault == "sample_invocation": completed["worker_terminal_memory"]["properties"]["InvocationID"] = "b" * 32
+                elif fault == "sample_before_inference": completed["worker_terminal_memory"]["observed_monotonic"] = 100.5
+                elif fault == "sample_in_future": completed["worker_terminal_memory"]["observed_monotonic"] = 102
+                elif fault == "prior_pid": prior["main_pid"] = 12
+                elif fault == "sample_network": completed["worker_terminal_memory"]["network_namespace"] = "net:[9]"
+                elif fault == "prior_oom": prior["memory_events"]["oom"] = 1
+                elif fault == "sample_oom": completed["worker_terminal_memory"]["memory_events"]["oom_kill"] = 1
+                elif fault == "failed_readback_oom": report["resource_observation_failure"]["observation"]["memory_events"]["oom"] = 1
+                elif fault == "sample_limit": completed["worker_terminal_memory"]["memory_peak_bytes"] = isolation.MEMORY_MAX + 1
+                elif fault == "failed_readback_permission": report["resource_observation_failure"]["observation"]["error_type"] = "PermissionError"
+                elif fault == "missing_readback_with_oom":
+                    report["resource_observation_failure"]["observation"].update(error_type="FileNotFoundError")
+                    report["resource_observation_failure"]["observation"]["memory_events"]["oom"] = 1
+                elif fault == "rss_permission":
+                    report["resource_observation_failure"].update(stage="rss", error_type="PermissionError")
+                elif fault == "manager_invocation": finished["InvocationID"] = "b" * 32
+                elif fault == "manager_pid": finished["ExecMainPID"] = "12"
+                elif fault == "manager_limit": finished["MemoryMax"] = "infinity"
+                elif fault == "nonzero_exit": finished["ExecMainStatus"] = "1"
+                elif fault == "receipt_changed": refreshed["worker_terminal_memory"]["memory_peak_bytes"] += 1
+                elif fault == "failed_manager": report["resource_observation_failure"]["observation"]["manager_limits_verified"] = False
+                elif fault == "failed_containment": report["resource_observation_failure"]["observation"]["process_containment"]["verified"] = False
+                elif fault == "failed_oom_group": report["resource_observation_failure"]["observation"]["memory_oom_group"] = 0
+                elif fault == "failed_namespace_parent": report["resource_observation_failure"]["observation"]["network_namespace"] = "net:[1]"
+                elif fault == "failed_namespace_changed": report["resource_observation_failure"]["observation"]["network_namespace"] = "net:[9]"
+                elif fault == "failed_accounting": report["resource_observation_failure"]["observation"]["cgroup"]["accounting_complete"] = False
+                elif fault == "failed_effective_memory": report["resource_observation_failure"]["observation"]["effective_available_memory_bytes"] = None
+                elif fault == "failed_max_event_missing": report["resource_observation_failure"]["observation"]["memory_events"].pop("max")
+                elif fault == "failed_max_event_invalid": report["resource_observation_failure"]["observation"]["memory_events"]["max"] = "0"
+                elif fault == "failed_cgroup_namespace":
+                    report["resource_observation_failure"]["observation"]["cgroup"] = {
+                        "accounting_complete": False, "observations": [],
+                        "hierarchy_root": {"namespace": "cgroup:[999]", "mountinfo_readable": False,
+                                           "matching_mount_count": 0, "filesystem": None,
+                                           "mount_root": None, "nested_mounts": []},
+                    }
+                with self.vanished_worker(), \
+                        patch.object(isolation.time, "monotonic", clock.monotonic), \
+                        patch.object(isolation.time, "sleep", clock.sleep), \
+                        patch.object(isolation.os, "getuid", return_value=1001), \
+                        patch.object(isolation, "_show", return_value=finished), \
+                        patch.object(isolation, "_read_receipt", return_value=refreshed), \
+                        patch.object(isolation, "_empty_group", return_value=fault != "nonempty_group"):
+                    with self.assertRaises((OSError, ValueError)):
+                        isolation._terminal_transition(UNIT, work, completed, properties(work), 100, {}, prior, report)
+                self.assertEqual(report["terminal_transition"]["status"], "failed")
+                self.assertTrue(report["terminal_transition"]["stop_reason"])
+
+    def test_disappearance_readback_keeps_nonzero_memory_max_counter_semantics(self):
+        with tempfile.TemporaryDirectory() as directory:
+            prior, _, report, _ = self.transition_fixture(Path(directory))
+            failed = report["resource_observation_failure"]["observation"]
+            failed["memory_events"]["max"] = 2
+            self.assertTrue(isolation._disappearance_readback(failed, prior))
+
+    def test_terminal_transition_rejects_live_or_permission_denied_pid(self):
+        for inaccessible in (False, True):
+            with self.subTest(inaccessible=inaccessible), tempfile.TemporaryDirectory() as directory:
+                work = Path(directory)
+                prior, completed, report, finished = self.transition_fixture(work)
+                original = Path.stat
+
+                def stat(path, *args, **kwargs):
+                    if str(path) != "/proc/11": return original(path, *args, **kwargs)
+                    if inaccessible: raise PermissionError(str(path))
+                    return object()
+
+                with patch.object(Path, "stat", stat), \
+                        patch.object(isolation.os, "getuid", return_value=1001), \
+                        patch.object(isolation.time, "monotonic", return_value=101.5), \
+                        patch.object(isolation, "_show", return_value=finished) as show:
+                    with self.assertRaises((PermissionError, ValueError)):
+                        isolation._terminal_transition(UNIT, work, completed, properties(work), 100, {}, prior, report)
+                show.assert_not_called()
+
+    def test_terminal_transition_is_bounded_by_two_seconds_and_original_deadline(self):
+        for start in (101.25, 739.75):
+            with self.subTest(start=start), tempfile.TemporaryDirectory() as directory:
+                work = Path(directory)
+                prior, completed, report, _ = self.transition_fixture(work, now=start)
+                clock = Clock(now=start)
+                with self.vanished_worker(), \
+                        patch.object(isolation.time, "monotonic", clock.monotonic), \
+                        patch.object(isolation.time, "sleep", clock.sleep), \
+                        patch.object(isolation.os, "getuid", return_value=1001), \
+                        patch.object(isolation, "_show", return_value=properties(work)) as show, \
+                        patch.object(isolation, "_read_receipt", return_value=completed), \
+                        patch.object(isolation, "_empty_group", return_value=True):
+                    with self.assertRaises(ValueError):
+                        isolation._terminal_transition(UNIT, work, completed, properties(work), 100, {}, prior, report)
+                self.assertLessEqual(clock.now, min(start + 2, 740))
+                self.assertLessEqual(show.call_count, 9)
+                self.assertEqual(report["terminal_transition"]["status"], "failed")
+
+    def test_terminal_transition_rechecks_deadline_after_manager_read(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            prior, completed, report, finished = self.transition_fixture(work)
+            clock = Clock(now=101.5)
+
+            def slow_show(unit, timeout):
+                self.assertLessEqual(timeout, 1)
+                clock.now += 3
+                return finished
+
+            with self.vanished_worker(), \
+                    patch.object(isolation.time, "monotonic", clock.monotonic), \
+                    patch.object(isolation.time, "sleep", clock.sleep), \
+                    patch.object(isolation.os, "getuid", return_value=1001), \
+                    patch.object(isolation, "_show", side_effect=slow_show), \
+                    patch.object(isolation, "_read_receipt", return_value=completed), \
+                    patch.object(isolation, "_empty_group", return_value=True):
+                with self.assertRaises(ValueError):
+                    isolation._terminal_transition(UNIT, work, completed, properties(work), 100, {}, prior, report)
+            self.assertEqual(report["terminal_transition"]["status"], "failed")
+
+    def test_terminal_memory_read_cannot_overrun_original_deadline(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            clock = Clock(now=739.5)
+            prior, completed, _, finished = self.transition_fixture(work)
+
+            def final_memory(*args):
+                clock.now = 740.0
+                return {"verified": True, "memory_peak_bytes": 456}
+
+            with patch.object(isolation.time, "monotonic", clock.monotonic), \
+                    patch.object(isolation.time, "sleep", clock.sleep), \
+                    patch.object(isolation.os, "getuid", return_value=1001), \
+                    patch.object(isolation, "_show", side_effect=[properties(work), properties(work), finished]), \
+                    patch.object(isolation, "_read_receipt", return_value=completed), \
+                    patch.object(isolation, "service_memory", return_value=prior), \
+                    patch.object(isolation, "_process_tree_rss", return_value=321), \
+                    patch.object(isolation, "_terminal_memory", side_effect=final_memory), \
+                    patch.object(isolation, "_cleanup", return_value={"confirmed": True}):
+                result = isolation.monitor_service(UNIT, work)
+            self.assertEqual(result["status"], "failed")
+            self.assertEqual(result["stop_reason"], "worker_cleanup_reserve_exhausted")
 
     def test_cleanup_does_not_outlive_the_absolute_worker_budget(self):
         clock = Clock()
