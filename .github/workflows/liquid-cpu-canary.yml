@@ -1,0 +1,108 @@
+name: Liquid reviewed CPU canary
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute_cpu_canary:
+        description: Run one admitted synthetic canary after the separate condition is enabled
+        type: boolean
+        required: true
+        default: false
+  pull_request:
+    paths:
+      - '.github/workflows/liquid-cpu-canary.yml'
+      - 'src/models_lang_decisions/**'
+      - 'tests/test_liquid_admission.py'
+      - 'training/decision_models/liquid_*'
+      - 'training/decision_models/liquid_issue_canary/**'
+      - 'training/tests/test_liquid_*'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/liquid-cpu-canary.yml'
+      - 'src/models_lang_decisions/**'
+      - 'tests/test_liquid_admission.py'
+      - 'training/decision_models/liquid_*'
+      - 'training/decision_models/liquid_issue_canary/**'
+      - 'training/tests/test_liquid_*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: liquid-cpu-canary-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline-guards:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      execution_enabled: ${{ steps.condition.outputs.enabled }}
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate complete workload, admission, prompt and supervision contracts offline
+        run: >-
+          python3 -B -m unittest
+          tests.test_liquid_admission
+          training.tests.test_liquid_issue_canary
+          training.tests.test_liquid_prompt_tokens
+          training.tests.test_liquid_cpu_isolation
+          training.tests.test_liquid_cpu_canary -v
+      - name: Read the separate received execution condition
+        id: condition
+        run: |
+          python3 -B -m training.decision_models.liquid_cpu_canary plan
+          python3 -B - <<'PY'
+          import os
+          from training.decision_models.liquid_cpu_canary import condition_and_bundle
+          condition, _ = condition_and_bundle()
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write('enabled=' + str(condition['execution_enabled']).lower() + '\n')
+          PY
+
+  bounded-native-canary:
+    needs: offline-guards
+    if: >-
+      needs.offline-guards.outputs.execution_enabled == 'true' &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.execute_cpu_canary == true &&
+      github.event.repository.visibility == 'public' &&
+      github.repository == 'edithatogo/models_lang' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+      DECISION_RUNNER_LABEL: ubuntu-24.04
+      LIQUID_CANARY_EXECUTE: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Execute one frozen canary with independent controller supervision
+        run: |
+          python3 -B -m training.decision_models.liquid_cpu_canary run \
+            --work "$RUNNER_TEMP/liquid-cpu-${GITHUB_RUN_ID}"
+      - name: Preserve complete, partial and failed execution evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: liquid-cpu-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/liquid-cpu-${{ github.run_id }}/*.json
+            ${{ runner.temp }}/liquid-cpu-${{ github.run_id }}/*.log
+            ${{ runner.temp }}/liquid-cpu-${{ github.run_id }}/.*.partial
+            ${{ runner.temp }}/liquid-cpu-${{ github.run_id }}/*.tmp
+            ${{ runner.temp }}/liquid-cpu-${{ github.run_id }}/.*.tmp
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7

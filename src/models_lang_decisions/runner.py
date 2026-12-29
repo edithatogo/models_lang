@@ -17,6 +17,9 @@ from urllib.parse import urlsplit
 
 from . import __version__
 from .cpu_admission import validate_cpu_ready
+from .liquid_admission import (
+    CONDITION as LIQUID_CONDITION, ENDPOINT as LIQUID_ENDPOINT, validate_liquid_cpu_ready,
+)
 from .contract import (
     IDENTITY_FIELDS, OPTIONAL_IDENTITY_FIELDS, MAX_RESPONSE_BYTES, ContractError, as_object,
     decode_object, normalize_response, request_bytes, require,
@@ -30,11 +33,14 @@ def validate_admission(
     bundle: Mapping[str, object], admission: Mapping[str, object],
 ) -> dict[str, object]:
     """Bind reviewed evidence declarations; this does not verify their substance."""
-    # New response/alias profiles support preflight and replay only. Their
-    # evidence must not inherit a legacy CUDA or Nemotron live admission.
+    result = dict(admission)
+    if (type(result.get("schema_version")) is int and result["schema_version"] == 3
+            and result.get("execution_condition") == LIQUID_CONDITION):
+        return validate_liquid_cpu_ready(bundle, result)
+    # Other response/alias profiles remain preflight/replay only. They must
+    # not inherit a legacy CUDA or Nemotron live admission.
     require(not any(key in bundle for key in OPTIONAL_IDENTITY_FIELDS),
             "response_profile_not_admitted")
-    result = dict(admission)
     if type(result.get("schema_version")) is int and result["schema_version"] == 2:
         return validate_cpu_ready(bundle, result)
     require(type(result.get("schema_version")) is int and result["schema_version"] == 1, "admission_schema")
@@ -70,7 +76,9 @@ def run_bundle(
     if execution_mode != "preflight":
         require(invoke is not None, "invoker_required")
     if execution_mode == "live":
-        validate_admission(frozen, admission or {})
+        admitted = validate_admission(frozen, admission or {})
+        if admitted.get("schema_version") == 3:
+            require(max_elapsed_seconds <= 480, "liquid_elapsed_budget")
     records: list[object] = []
     attempted = 0
     valid = 0
@@ -210,6 +218,10 @@ def main(argv: list[str] | None = None) -> int:
             require(args.endpoint is not None and args.admission is not None, "live_configuration_required")
             admission = decode_object(args.admission.read_bytes())
             validate_admission(bundle, admission)
+            if admission.get("schema_version") == 3:
+                require(args.max_elapsed_seconds <= 480, "liquid_elapsed_budget")
+                require(args.timeout_seconds <= 60, "liquid_request_timeout_budget")
+                require(args.endpoint == LIQUID_ENDPOINT, "liquid_endpoint_binding")
             invoke = local_transport(args.endpoint, args.timeout_seconds)
         runtime = as_object(admission.get("runtime", {}))
         require(0 < args.max_elapsed_seconds <= 3600, "elapsed_budget")

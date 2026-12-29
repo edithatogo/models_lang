@@ -46,10 +46,13 @@ version-1 bundles and runs retain their existing shape and accept neither new
 profile field. Older readers reject version 2 rather than ignoring its profile.
 The recorder carries the same version and bindings into interrupted reservations.
 
-Version-2 profiles support preflight and replay only. Generic live admission
-rejects them before invocation; they do not inherit CUDA or Nemotron CPU
-admission. See the [held Liquid issue canary](liquid-issue-triage-canary.md) for
-the first source-bound mixed-question workload and its open runtime prerequisites.
+Version-2 profiles initially supported preflight and replay only. Package 0.3.0
+adds one explicit [Liquid CPU admission](liquid-cpu-canary.md), schema 3, for the
+exact frozen eight-request issue workload. Other optional profiles remain held;
+they do not inherit CUDA or Nemotron CPU admission. The separate Liquid condition
+is disabled pending use-specific rights, and its native workflow defaults off.
+See the [held preparation](liquid-issue-triage-canary.md) for the unchanged
+source-bound mixed-question workload and its remaining runtime prerequisites.
 
 Provider confidence is retained independently of the selected probability; it is
 not established probability of correctness. Absent usage counters stay absent.

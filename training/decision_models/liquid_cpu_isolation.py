@@ -1,0 +1,584 @@
+"""Bounded supervision of one caller-owned Liquid CPU systemd service.
+
+No launch occurs in this module. The caller attempts creation of the unique
+service returned by ``service_command`` and then calls ``monitor_service``.
+Kernel limits complement sampled observations; an incomplete observation fails
+closed. Model loading, requests and decision qualification belong to the worker.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+from pathlib import Path
+import platform
+import re
+import subprocess
+import time
+
+from . import probe_public_cpu as capacity
+
+GIB = 1024 ** 3
+MEMORY_MAX = 6 * GIB
+WORKER_SECONDS = 660
+LOAD_SECONDS = 120
+REQUEST_SECONDS = 60
+INFERENCE_SECONDS = 480
+CLEANUP_SECONDS = 20
+ACTIVE_SECONDS = WORKER_SECONDS - CLEANUP_SECONDS
+POLL_SECONDS = 0.25
+MAX_RECEIPT_BYTES = 28 * 1024 ** 2
+PROPERTIES = (
+    "Id", "Description", "Transient", "LoadState", "ActiveState", "SubState",
+    "MainPID", "ControlPID", "ExecMainPID", "ExecMainCode", "ExecMainStatus",
+    "ExecMainStartTimestampMonotonic", "ExecMainExitTimestampMonotonic", "Result",
+    "ControlGroup", "User", "Type", "MemoryAccounting", "MemoryMax", "MemorySwapMax",
+    "RuntimeMaxUSec", "TimeoutStopUSec", "KillMode", "SendSIGKILL", "Restart", "OOMPolicy",
+    "RemainAfterExit", "PrivateNetwork", "PrivateDevices", "NoNewPrivileges",
+    "ProtectSystem", "ReadWritePaths", "WorkingDirectory", "ExecStart", "InvocationID",
+)
+
+
+def _unit(unit: str) -> str:
+    if not isinstance(unit, str) or not re.fullmatch(r"liquid-[A-Za-z0-9][A-Za-z0-9_-]{0,120}\.service", unit):
+        raise ValueError("expected a unique liquid-*.service name without patterns")
+    return unit
+
+
+def _path(value: Path | str) -> Path:
+    path = Path(value)
+    # These are internal runner paths, never shell input or systemd specifiers.
+    if (not path.is_absolute() or ".." in path.parts
+            or not re.fullmatch(r"/[A-Za-z0-9_./-]+", str(path))):
+        raise ValueError("expected a plain absolute runner path")
+    return path
+
+
+def _description(work: Path) -> str:
+    return "models_lang Liquid CPU canary " + str(work)
+
+
+def service_command(unit: str, work: Path, repo: Path, python: Path, uid: int) -> list[str]:
+    """Return the fixed transient-service command; do not run or download it."""
+    unit, work, repo, python = _unit(unit), _path(work), _path(repo), _path(python)
+    if type(uid) is not int or uid <= 0:
+        raise ValueError("the worker must use the non-root runner uid")
+    environment = {
+        "PATH": "/usr/bin:/bin", "PYTHONPATH": str(repo / "src") + ":" + str(repo),
+        "PYTHONDONTWRITEBYTECODE": "1", "HF_HUB_OFFLINE": "1",
+        "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1", "TRANSFORMERS_OFFLINE": "1",
+        "TOKENIZERS_PARALLELISM": "false", "OMP_NUM_THREADS": "3", "MKL_NUM_THREADS": "3",
+    }
+    properties = {
+        "Type": "exec", "User": str(uid), "WorkingDirectory": str(repo),
+        "Environment": "PYTHONPATH=" + environment["PYTHONPATH"],
+        "Slice": "system.slice", "MemoryAccounting": "yes",
+        "MemoryMax": str(MEMORY_MAX), "MemorySwapMax": "0",
+        "RuntimeMaxSec": str(ACTIVE_SECONDS), "TimeoutStopSec": str(CLEANUP_SECONDS),
+        "KillMode": "control-group", "SendSIGKILL": "yes", "Restart": "no",
+        "OOMPolicy": "kill",
+        "RemainAfterExit": "yes", "PrivateNetwork": "yes", "PrivateDevices": "yes",
+        "NoNewPrivileges": "yes", "ProtectSystem": "strict", "ReadWritePaths": str(work),
+        "StandardOutput": "append:" + str(work / "worker.log"),
+        "StandardError": "append:" + str(work / "worker.log"),
+    }
+    return [
+        "sudo", "-n", "/usr/bin/systemd-run", "--system", "--no-ask-password",
+        "--unit=" + unit, "--description=" + _description(work), "--expand-environment=no",
+        *("--property=" + key + "=" + value for key, value in properties.items()),
+        "/usr/bin/env", "-i", *(key + "=" + value for key, value in environment.items()),
+        str(python), "-B", "-m", "training.decision_models.liquid_cpu_canary", "worker",
+        "--work", str(work),
+    ]
+
+
+def hardware_preflight(work: Path) -> dict:
+    """Read the outer runner's complete memory hierarchy before service launch."""
+    work = _path(work)
+    memory = capacity.memory_info(capacity.read_text(Path("/proc/meminfo")) or "")
+    cgroup = capacity.cgroup_memory(
+        capacity.read_text(Path("/proc/self/cgroup")), Path("/sys/fs/cgroup"),
+        mountinfo_text=capacity.read_text(Path("/proc/self/mountinfo")),
+        cgroup_namespace=capacity.read_namespace(Path("/proc/self/ns/cgroup")),
+    )
+    available = capacity.effective_available(memory, cgroup)
+    disk = capacity.disk_info(work)
+    parent_netns = capacity.read_namespace(Path("/proc/self/ns/net"))
+    architecture = platform.machine()
+    passed = (type(available) is int and available >= 8 * GIB
+              and type(disk.get("free_bytes")) is int and disk["free_bytes"] >= 4 * GIB
+              and architecture == "x86_64"
+              and isinstance(parent_netns, str) and re.fullmatch(r"net:\[\d+\]", parent_netns) is not None)
+    return {
+        "passed": passed, "architecture": architecture,
+        "effective_available_memory_bytes": available, "disk_free_bytes": disk.get("free_bytes"),
+        "required_available_memory_bytes": 8 * GIB, "required_disk_free_bytes": 4 * GIB,
+        "parent_netns": parent_netns, "memory": memory, "cgroup": cgroup, "disk": disk,
+    }
+
+
+def _run(argv: list[str], timeout: float = 2) -> subprocess.CompletedProcess:
+    return subprocess.run(argv, capture_output=True, text=True, check=False,
+                          timeout=timeout, env={"PATH": "/usr/bin:/bin", "LANG": "C"})
+
+
+def _show(unit: str, timeout: float = 2) -> dict[str, str]:
+    result = _run(["/usr/bin/systemctl", "show", _unit(unit), "--no-pager", "--all",
+                   *("--property=" + key for key in PROPERTIES)], timeout)
+    values = {}
+    for line in result.stdout.splitlines():
+        key, separator, value = line.partition("=")
+        if not separator or key in values:
+            raise ValueError("invalid systemd property response")
+        values[key] = value
+    if result.returncode != 0 and not (result.returncode == 1 and values.get("LoadState") == "not-found"):
+        raise RuntimeError("systemd property observation failed")
+    if values.get("Id") != unit or not values.get("ActiveState"):
+        raise ValueError("systemd unit identity or state unavailable")
+    return values
+
+
+def _integer(value: object) -> int:
+    if not isinstance(value, str) or not value.strip().isdigit():
+        raise ValueError("integer observation unavailable")
+    return int(value.strip())
+
+
+def _seconds(value: str) -> float:
+    """systemctl renders USec properties as e.g. '11min' and '20s'."""
+    if value.isdigit():
+        return int(value) / 1_000_000
+    factors = {"us": 1e-6, "ms": 1e-3, "s": 1, "min": 60, "h": 3600, "d": 86400}
+    matches = list(re.finditer(r"(\d+(?:\.\d+)?)(us|ms|min|s|h|d)", value))
+    if not matches or "".join(match.group(0) for match in matches) != value.replace(" ", ""):
+        raise ValueError("systemd time observation unavailable")
+    return sum(float(match.group(1)) * factors[match.group(2)] for match in matches)
+
+
+def _counters(path: Path) -> dict[str, int]:
+    result = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        parts = line.split()
+        if len(parts) != 2 or parts[0] in result:
+            raise ValueError("invalid cgroup counter observation")
+        result[parts[0]] = _integer(parts[1])
+    return result
+
+
+def _owned(values: dict, unit: str, work: Path) -> bool:
+    command = values.get("ExecStart", "")
+    return (values.get("Id") == unit and values.get("Transient") == "yes"
+            and values.get("Description") == _description(work)
+            and values.get("ReadWritePaths") == str(work)
+            and values.get("User") == str(os.getuid()) and os.getuid() > 0
+            and values.get("Type") == "exec"
+            and values.get("WorkingDirectory") == str(Path(__file__).resolve().parents[2])
+            and values.get("ControlGroup") in ("", "/system.slice/" + unit)
+            and "path=/usr/bin/env ;" in command
+            and " -B -m training.decision_models.liquid_cpu_canary worker --work " + str(work) + " ;" in command
+            and re.fullmatch(r"[0-9a-f]{32}", values.get("InvocationID", "")) is not None)
+
+
+def _contained_processes(pid: int, group: str) -> dict:
+    """Observe current descendants, including threads that spawn children."""
+    seen, pending = set(), [pid]
+    while pending:
+        current = pending.pop()
+        if current in seen:
+            continue
+        if len(seen) >= 512:
+            raise ValueError("process containment observation exceeded its bound")
+        seen.add(current)
+        proc = Path("/proc") / str(current)
+        membership = (proc / "cgroup").read_text(encoding="utf-8").strip()
+        if membership != "0::" + group and not membership.startswith("0::" + group + "/"):
+            return {"verified": False, "observed_pids": sorted(seen)}
+        tasks = list((proc / "task").iterdir())
+        if len(tasks) > 512:
+            raise ValueError("thread containment observation exceeded its bound")
+        for task in tasks:
+            pending.extend(_integer(value) for value in (task / "children").read_text().split())
+    return {"verified": True, "observed_pids": sorted(seen)}
+
+
+def _service_memory_observation(unit: str, *, expected_parent_netns: str | None = None,
+                                work: Path | None = None, properties: dict | None = None) -> dict:
+    """Read manager settings, actual child membership and kernel ancestor caps."""
+    unit = _unit(unit)
+    values = _show(unit) if properties is None else properties
+    pid = _integer(values.get("MainPID"))
+    if pid == 0:
+        raise ValueError("running worker pid unavailable")
+    proc = Path("/proc") / str(pid)
+    expected_group = "/system.slice/" + unit
+    membership = capacity.read_text(proc / "cgroup")
+    cgroup = capacity.cgroup_memory(
+        membership, Path("/sys/fs/cgroup"),
+        mountinfo_text=capacity.read_text(proc / "mountinfo"),
+        cgroup_namespace=capacity.read_namespace(proc / "ns/cgroup"),
+    )
+    if values.get("ControlGroup") != expected_group or membership != "0::" + expected_group + "\n":
+        raise ValueError("worker service cgroup membership mismatch")
+    leaf = Path("/sys/fs/cgroup") / expected_group.lstrip("/")
+    maximum = _integer((leaf / "memory.max").read_text())
+    swap_maximum = _integer((leaf / "memory.swap.max").read_text())
+    current = _integer((leaf / "memory.current").read_text())
+    peak = _integer((leaf / "memory.peak").read_text())
+    oom_group = _integer((leaf / "memory.oom.group").read_text())
+    events, cgroup_events = _counters(leaf / "memory.events"), _counters(leaf / "cgroup.events")
+    namespace = capacity.read_namespace(proc / "ns/net")
+    network_ok = (isinstance(expected_parent_netns, str)
+                  and re.fullmatch(r"net:\[\d+\]", expected_parent_netns) is not None
+                  and isinstance(namespace, str) and re.fullmatch(r"net:\[\d+\]", namespace) is not None
+                  and namespace != expected_parent_netns)
+    expected = {
+        "Id": unit, "Transient": "yes", "Type": "exec", "User": str(os.getuid()),
+        "ActiveState": "active", "SubState": "running",
+        "MemoryAccounting": "yes", "MemoryMax": str(MEMORY_MAX), "MemorySwapMax": "0",
+        "KillMode": "control-group", "SendSIGKILL": "yes", "Restart": "no",
+        "OOMPolicy": "kill",
+        "RemainAfterExit": "yes", "PrivateNetwork": "yes", "PrivateDevices": "yes",
+        "NoNewPrivileges": "yes", "ProtectSystem": "strict",
+    }
+    if work is not None:
+        expected.update(Description=_description(_path(work)), ReadWritePaths=str(_path(work)))
+    declared_work = _path(values.get("ReadWritePaths", "")) if work is None else _path(work)
+    manager_ok = (os.getuid() > 0 and all(values.get(key) == value for key, value in expected.items())
+                  and _owned(values, unit, declared_work)
+                  and _seconds(values.get("RuntimeMaxUSec", "")) == ACTIVE_SECONDS
+                  and _seconds(values.get("TimeoutStopUSec", "")) == CLEANUP_SECONDS)
+    memory = capacity.memory_info(capacity.read_text(Path("/proc/meminfo")) or "")
+    available = capacity.effective_available(memory, cgroup)
+    containment = _contained_processes(pid, expected_group)
+    verified = (manager_ok and network_ok and maximum == MEMORY_MAX and swap_maximum == 0
+                and cgroup.get("accounting_complete") is True
+                and type(available) is int and containment["verified"]
+                and cgroup_events.get("populated") == 1
+                and oom_group == 1
+                and all(key in events for key in ("oom", "oom_kill", "max"))
+                and events.get("oom") == events.get("oom_kill") == 0
+                and current <= maximum and peak <= maximum)
+    return {
+        "verified": verified, "controller": "cgroup_v2",
+        "accounting": "cgroup_v2_memory_current_including_cache",
+        "active": verified, "limits_read_back_verified": verified,
+        "all_processes_contained": verified, "process_containment": containment,
+        "main_pid": pid, "control_group": expected_group, "properties": values,
+        "manager_limits_verified": manager_ok, "private_network_verified": network_ok,
+        "parent_netns": expected_parent_netns, "network_namespace": namespace,
+        "memory_max_bytes": maximum, "memory_swap_max_bytes": swap_maximum,
+        "memory_current_bytes": current, "memory_peak_bytes": peak,
+        "memory_oom_group": oom_group, "observed_monotonic": time.monotonic(),
+        "memory_events": events, "cgroup_events": cgroup_events,
+        "effective_available_memory_bytes": available, "memory": memory, "cgroup": cgroup,
+    }
+
+
+def service_memory(unit: str, *, expected_parent_netns: str | None = None,
+                   work: Path | None = None, properties: dict | None = None) -> dict:
+    """Return explicit false admission fields when any required proof is absent."""
+    try:
+        return _service_memory_observation(unit, expected_parent_netns=expected_parent_netns,
+                                           work=work, properties=properties)
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError) as error:
+        return {
+            "verified": False, "controller": "cgroup_v2",
+            "accounting": "cgroup_v2_memory_current_including_cache", "active": False,
+            "limits_read_back_verified": False, "all_processes_contained": False,
+            "memory_max_bytes": None, "memory_swap_max_bytes": None,
+            "error_type": type(error).__name__, "properties": properties,
+        }
+
+
+def _read_receipt(work: Path) -> dict:
+    with (work / "receipt.json").open("rb") as handle:
+        raw = handle.read(MAX_RECEIPT_BYTES + 1)
+    if len(raw) > MAX_RECEIPT_BYTES:
+        raise ValueError("worker receipt exceeds the observation bound")
+    value = json.loads(raw)
+    if not isinstance(value, dict) or not isinstance(value.get("runtime"), dict):
+        raise ValueError("worker receipt or runtime observation unavailable")
+    return value
+
+
+def _clock(value: object, now: float) -> float:
+    if type(value) not in (int, float) or not math.isfinite(value) or not 0 < value <= now:
+        raise ValueError("invalid worker monotonic timestamp")
+    return float(value)
+
+
+def _deadline_reason(receipt: dict, now: float, started: float, anchors: dict) -> str | None:
+    if now - started >= ACTIVE_SECONDS:
+        return "worker_cleanup_reserve_exhausted"
+    runtime = receipt["runtime"]
+    worker = runtime.get("worker_started_monotonic")
+    if worker is None:
+        return None if receipt.get("phase") in ("reserved", "preparing") and now - started < 10 else "worker_start_receipt_unavailable"
+    worker = _clock(worker, now)
+    if worker < started - 0.1:
+        raise ValueError("worker timestamp precedes the owned service")
+    for field, limit, reason in (
+        ("worker_started_monotonic", WORKER_SECONDS, "worker_deadline_exhausted"),
+        ("load_started_monotonic", LOAD_SECONDS, "load_deadline_exhausted"),
+    ):
+        value = runtime.get(field)
+        if value is None:
+            continue
+        value = _clock(value, now)
+        if value < worker or (field in anchors and anchors[field] != value):
+            raise ValueError("worker phase clock changed or predates the worker")
+        anchors[field] = value
+        if now - value >= limit:
+            return reason
+    first, completed = runtime.get("inference_started_monotonic"), runtime.get("inference_completed_monotonic")
+    if first is None:
+        if "inference_started_monotonic" in anchors or completed is not None:
+            raise ValueError("aggregate inference clock was cleared or never started")
+    else:
+        first = _clock(first, now)
+        if first < worker or anchors.get("inference_started_monotonic", first) != first:
+            raise ValueError("aggregate inference start changed or predates the worker")
+        anchors["inference_started_monotonic"] = first
+        if completed is None:
+            if "inference_completed_monotonic" in anchors:
+                raise ValueError("aggregate inference completion was cleared")
+            if now - first >= INFERENCE_SECONDS:
+                return "aggregate_request_deadline_exhausted"
+        else:
+            completed = _clock(completed, now)
+            if (completed < first or anchors.get("inference_completed_monotonic", completed) != completed
+                    or runtime.get("active_request_started_monotonic") is not None):
+                raise ValueError("invalid or changed aggregate inference completion")
+            anchors["inference_completed_monotonic"] = completed
+            if completed - first > INFERENCE_SECONDS:
+                return "aggregate_request_deadline_exhausted"
+    active = runtime.get("active_request_started_monotonic")
+    if active is not None:
+        active = _clock(active, now)
+        if active < worker or active < anchors.get("inference_started_monotonic", float("inf")):
+            raise ValueError("active request has no valid aggregate inference clock")
+        if now - active >= REQUEST_SECONDS:
+            return "request_deadline_exhausted"
+    return None
+
+
+def _terminal(values: dict) -> bool:
+    return (values.get("MainPID") == "0" and
+            (values.get("ActiveState") in ("failed", "inactive")
+             or values.get("SubState") == "exited"))
+
+
+def _empty_group(path: Path) -> bool:
+    try:
+        return _counters(path / "cgroup.events").get("populated") == 0
+    except FileNotFoundError:
+        # An inaccessible mount or manager is not evidence that a group is gone.
+        return path.parent.is_dir() and not path.exists()
+
+
+def _terminal_memory(unit: str, work: Path, receipt: dict, initial: dict, values: dict) -> dict:
+    """Bind the worker's final sample before systemd prunes its exited cgroup.
+
+    systemd 255 service_set_state(SERVICE_EXITED) calls unit_prune_cgroup even with
+    RemainAfterExit=yes. Missing final kernel files therefore must not become zero
+    counters or an assumed peak. Keep the worker's explicit pre-exit measurement.
+    """
+    sample = receipt.get("worker_terminal_memory")
+    if not isinstance(sample, dict) or sample.get("verified") is not True:
+        raise ValueError("terminal worker memory proof unavailable")
+    properties = sample.get("properties")
+    if (not isinstance(properties, dict) or not _owned(properties, unit, work)
+            or properties.get("InvocationID") != initial.get("InvocationID")
+            or str(sample.get("main_pid")) != values.get("ExecMainPID")
+            or sample.get("control_group") != "/system.slice/" + unit
+            or sample.get("parent_netns") != receipt.get("parent_netns")):
+        raise ValueError("terminal memory snapshot belongs to another service")
+    exited = _integer(values.get("ExecMainExitTimestampMonotonic")) / 1_000_000
+    observed = _clock(sample.get("observed_monotonic"), exited)
+    if observed < _clock(receipt["runtime"].get("worker_started_monotonic"), exited):
+        raise ValueError("terminal memory snapshot predates the worker")
+    completed = receipt["runtime"].get("inference_completed_monotonic")
+    if completed is not None and observed < _clock(completed, exited):
+        raise ValueError("terminal memory snapshot predates inference completion")
+    leaf = Path("/sys/fs/cgroup") / ("system.slice/" + unit)
+    result = {"source": "worker_pre_exit_snapshot", "worker_snapshot": sample, "kernel_cgroup_pruned": False}
+    try:
+        events = _counters(leaf / "memory.events")
+        peak = _integer((leaf / "memory.peak").read_text())
+        result.update(source="live_terminal_cgroup", memory_events=events, memory_peak_bytes=peak)
+    except FileNotFoundError:
+        if not _empty_group(leaf):
+            raise ValueError("terminal cgroup accounting is incomplete") from None
+        result.update(kernel_cgroup_pruned=True, memory_events=sample.get("memory_events"),
+                      memory_peak_bytes=sample.get("memory_peak_bytes"))
+    events, peak = result["memory_events"], result["memory_peak_bytes"]
+    result["verified"] = (isinstance(events, dict)
+                          and all(type(events.get(key)) is int and events[key] == 0 for key in ("oom", "oom_kill"))
+                          and type(peak) is int and 0 <= peak <= MEMORY_MAX)
+    return result
+
+
+def _cleanup(unit: str, group: str | None, *, owned: bool, initial: dict | None,
+             worker_deadline: float | None = None) -> dict:
+    """Stop the owned unit even after its main process exits; bound all waits."""
+    start = time.monotonic()
+    deadline = min(start + CLEANUP_SECONDS, worker_deadline) if worker_deadline is not None else start + CLEANUP_SECONDS
+    evidence = {"confirmed": False, "forced_kill": False, "errors": []}
+    expected_group = "/system.slice/" + unit
+    path = Path("/sys/fs/cgroup") / expected_group.lstrip("/")
+    if not owned:
+        try:
+            absent = (initial is not None and initial.get("LoadState") == "not-found"
+                      and initial.get("ActiveState") == "inactive" and _empty_group(path))
+        except (OSError, ValueError):
+            absent = False
+        evidence.update(confirmed=absent, unit_absent=absent, elapsed_seconds=time.monotonic() - start)
+        if not absent:
+            evidence["errors"].append("unit_ownership_not_confirmed")
+        return evidence
+    if group not in ("", expected_group):
+        evidence.update(elapsed_seconds=time.monotonic() - start)
+        evidence["errors"].append("owned_cgroup_path_changed")
+        return evidence
+    try:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            evidence["errors"].append("cleanup_budget_already_exhausted")
+            return evidence
+        result = _run(["sudo", "-n", "/usr/bin/systemctl", "stop", "--no-block", unit], min(2, remaining))
+        if result.returncode != 0:
+            evidence["errors"].append("stop_request_nonzero")
+    except (OSError, subprocess.SubprocessError, KeyboardInterrupt) as error:
+        evidence["errors"].append("stop_request_" + type(error).__name__)
+    reset = False
+    while time.monotonic() < deadline:
+        if time.monotonic() >= deadline - 5 and not evidence["forced_kill"]:
+            try:
+                _run(["sudo", "-n", "/usr/bin/systemctl", "kill", "--kill-whom=all", "--signal=SIGKILL", unit],
+                     min(1, max(0.001, deadline - time.monotonic())))
+                evidence["forced_kill"] = True
+            except (OSError, subprocess.SubprocessError, KeyboardInterrupt) as error:
+                evidence["errors"].append("forced_kill_" + type(error).__name__)
+                evidence["forced_kill"] = True
+        try:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            values = _show(unit, min(1, remaining))
+            evidence["after_stop"] = values
+            empty = _empty_group(path)
+            evidence["cgroup_empty"] = empty
+            inactive = values.get("ActiveState") == "inactive" and values.get("SubState") == "dead"
+            no_pids = all(values.get(key, "0") == "0" for key in ("MainPID", "ControlPID"))
+            if inactive and no_pids and empty:
+                evidence["confirmed"] = True
+                break
+            if values.get("ActiveState") == "failed" and no_pids and empty and not reset:
+                _run(["sudo", "-n", "/usr/bin/systemctl", "reset-failed", unit], min(1, max(0.01, deadline - time.monotonic())))
+                reset = True
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, KeyboardInterrupt) as error:
+            if len(evidence["errors"]) < 8:
+                evidence["errors"].append(type(error).__name__)
+        remaining = deadline - time.monotonic()
+        if remaining > 0:
+            time.sleep(min(POLL_SECONDS, remaining))
+    evidence["elapsed_seconds"] = time.monotonic() - start
+    return evidence
+
+
+def _process_tree_rss(pid: int) -> int:
+    from .nemotron_cpu_canary import process_tree_rss
+    return process_tree_rss(pid)
+
+
+def monitor_service(unit: str, work: Path) -> dict:
+    """Observe attempted service creation; only stop a positively owned unit."""
+    unit, work = _unit(unit), _path(work)
+    report = {
+        "schema_version": 1, "evidence_kind": "liquid_cpu_systemd_supervision",
+        "unit": unit, "status": "failed", "stop_reason": None,
+        "cleanup_confirmed": False, "observed_peak_rss_bytes": None,
+        "observed_cgroup_peak_bytes": None, "sampling_interval_seconds": POLL_SECONDS,
+        "rss_semantics": "Sampled process-tree RSS; shared pages may be counted twice and between-sample peaks may be missed.",
+    }
+    group, initial, started = None, None, None
+    owned = False
+    anchors = {}
+    observation_start = time.monotonic()
+    verified = False
+    try:
+        initial = _show(unit)
+        report["initial_properties"] = initial
+        group = initial.get("ControlGroup")
+        owned = _owned(initial, unit, work)
+        if not owned:
+            raise ValueError("unit was absent or ownership was not established")
+        started = _integer(initial.get("ExecMainStartTimestampMonotonic")) / 1_000_000
+        _clock(started, time.monotonic())
+        while True:
+            values = _show(unit)
+            report["before_stop_properties"] = values
+            if (not _owned(values, unit, work)
+                    or values.get("InvocationID") != initial.get("InvocationID")):
+                owned = False
+                raise ValueError("owned service identity changed")
+            receipt = _read_receipt(work)
+            report["last_phase"] = receipt.get("phase")
+            now = time.monotonic()
+            reason = _deadline_reason(receipt, now, started, anchors)
+            if reason is not None:
+                report["stop_reason"] = reason
+                break
+            if _terminal(values):
+                terminal_memory = _terminal_memory(unit, work, receipt, initial, values)
+                report["terminal_memory"] = terminal_memory
+                terminal_peak = terminal_memory["memory_peak_bytes"]
+                report["observed_cgroup_peak_bytes"] = max(report["observed_cgroup_peak_bytes"] or 0, terminal_peak)
+                succeeded = (verified and values.get("Result") == "success"
+                             and values.get("ExecMainCode") == "1" and values.get("ExecMainStatus") == "0"
+                             and _integer(values.get("ExecMainExitTimestampMonotonic")) > 0
+                             and terminal_memory["verified"]
+                             and receipt.get("phase") == "worker_complete")
+                report["status"] = "passed" if succeeded else "failed"
+                report["stop_reason"] = None if succeeded else "worker_exit_or_evidence_failed"
+                break
+            observation = service_memory(unit, expected_parent_netns=receipt.get("parent_netns"),
+                                         work=work, properties=values)
+            report["last_resource_observation"] = observation
+            if not observation["verified"]:
+                if _terminal(_show(unit)):
+                    continue  # Re-read the final receipt and bind terminal identity.
+                report["stop_reason"] = "isolation_or_memory_readback_failed"
+                break
+            verified = True
+            try:
+                rss = _process_tree_rss(observation["main_pid"])
+            except (OSError, ValueError):
+                if _terminal(_show(unit)):
+                    continue
+                raise
+            if type(rss) is not int or rss <= 0:
+                raise ValueError("process-tree RSS observation unavailable")
+            report["observed_peak_rss_bytes"] = max(report["observed_peak_rss_bytes"] or 0, rss)
+            report["observed_cgroup_peak_bytes"] = max(report["observed_cgroup_peak_bytes"] or 0, observation["memory_peak_bytes"])
+            if rss > MEMORY_MAX or observation["memory_current_bytes"] > MEMORY_MAX:
+                report["stop_reason"] = "observed_memory_limit_exceeded"
+                break
+            if any(observation["memory_events"][key] > 0 for key in ("oom", "oom_kill")):
+                report["stop_reason"] = "kernel_oom_observed"
+                break
+            time.sleep(POLL_SECONDS)
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, ImportError, subprocess.SubprocessError, KeyboardInterrupt) as error:
+        report["stop_reason"] = "supervision_observation_failed:" + type(error).__name__
+    finally:
+        report["cleanup"] = _cleanup(unit, group, owned=owned, initial=initial,
+                                     worker_deadline=started + WORKER_SECONDS if started else None)
+        report["cleanup_confirmed"] = report["cleanup"]["confirmed"]
+        if not report["cleanup_confirmed"]:
+            report["status"] = "failed"
+            report["stop_reason"] = "cleanup_not_confirmed"
+        report["elapsed_seconds"] = time.monotonic() - observation_start
+        staging = work / "supervision.json.tmp"
+        staging.write_text(json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        staging.replace(work / "supervision.json")
+    return report

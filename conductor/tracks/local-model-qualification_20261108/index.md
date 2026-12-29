@@ -410,3 +410,42 @@ external supervision and cleanup receipts; downstream use also needs a reviewed
 immutable package pin and explicit response-profile support. Independent issue
 labels, grouped holdout/calibration, reranker benefit, routine inference and F03
 writer authority remain open. C4/C5/C7 are not completed by source reception.
+
+### 29 December — Liquid CPU execution controls and natural cadence receipt
+
+Continue the existing C4 producer boundary after received [producer #54](https://github.com/edithatogo/models_lang/pull/54)
+at `195c374eb6cdc585dcfae538a4bd41f3bc308fe8` and [consumer #740](https://github.com/edithatogo/repository-standards/pull/740).
+The [separate Liquid execution condition](../../../docs/liquid-cpu-canary.md)
+adds a schema-3 admission for the exact eight-request, 100-answer frozen bundle,
+preserving historical protocols, package profiles and Nemotron conditions.
+Package 0.3.0 retains native median, full distributions, raw usage and alias
+bindings; no consumer pin is silently moved.
+
+Implementation covers pinned asset/archive verification, actual executable and
+process identity, a source-bound named decision-template renderer, actual
+pre-inference tokenizer counts and an isolated standard public CPU service.
+Kernel cgroup memory limits and zero swap accompany separately labelled sampled
+RSS. Absolute preparation/request/aggregate deadlines and a 640-second active
+limit reserve 20 seconds inside the unchanged 660-second total. Durable
+reservations, complete interrupted ledgers, final receipt binding, no-overwrite
+publication, partial evidence and owned-service cleanup retain failed attempts.
+
+The workflow defaults to offline checks. Its native job needs a first-attempt
+manual dispatch from received public `main`, an explicit input and the enabled
+condition. **The condition remains disabled:** use-specific eligibility under
+the pinned LFM Open License v1.0 is unresolved. Personal-only use, employer
+eligibility, actual token counts, runtime fit and native answers are not assumed.
+Source tests and receiving checks do not close that factual gate. Rights can be
+recorded while execution stays held; the next admitted measurement is one bounded
+canary under the original limits. C4/C5/C7 and consumer task-quality and writer
+authority remain open.
+
+The consumer's existing Local agent maintenance workflow separately has a
+successful natural [`schedule` receipt, run 52404089585](https://github.com/edithatogo/repository-standards/actions/runs/52404089585)
+on `aad7b397f8d818305917c0655f37400a0b8b79ac`, created
+`2026-12-28T22:59:54Z` (29 December 08:59:54 Brisbane). Its deterministic checks
+passed and model startup/agent loop were skipped. Active cron remains
+`43 0,12 * * *`, configured for 10:43 am and 10:43 pm Brisbane. One receipt does
+not establish sustained twice-daily execution, which slot produced it or a
+provider cause. Cadence receiving remains with Repository Standards F03/F06;
+this record adds no scheduler and dispatches no replacement run.
