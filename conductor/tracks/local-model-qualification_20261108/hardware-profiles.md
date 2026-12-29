@@ -168,3 +168,15 @@ source are prepared for receiving. Both sampled switches remain false and the
 activation reference is null; real activation remains separate. Vision,
 full-condition repetition and independent task qualification remain open.
 Personal-device testing remains the user's local follow-up.
+
+## Sampled source and separate activation — 29 December 2026
+
+[PR #84](https://github.com/edithatogo/models_lang/pull/84) subsequently received
+the diagnostic correction, disabled sampled collector, full ledger, exact
+export and strict receiver/workflow at `26c4a6df3feaadc7ccd5bdd2e6b7445e8feb875e`.
+Nine applicable PR checks and eleven receiving checks passed; three native
+jobs were skipped on each event. The
+[separate activation](../qualification-system_20261229/evidence/native-sampled-activation-20261229/activation.json)
+binds that source for one bounded manual diagnostic after its own receiving.
+No native sampled result is asserted. The denominator and failed greedy result
+remain intact; personal-device testing remains the user's local follow-up.

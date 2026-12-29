@@ -275,3 +275,8 @@ The [QS-04 plan](../conductor/tracks/qualification-system_20261229/qs04-devices-
 records actual review, receiving and execution results. Personal-device testing
 remains the user's local follow-up under the
 [device inventory instructions](device-inventory.md).
+
+The separate [sampled text guide](paired-decoder-native-sampled.md) documents
+source received in #84 and its explicit manual activation. Its exact diagnostic
+transport and separate prospective budgets do not change this greedy condition,
+its default excerpt export or its historical results.
