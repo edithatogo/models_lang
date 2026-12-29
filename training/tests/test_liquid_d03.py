@@ -97,7 +97,7 @@ class D03BoundTests(unittest.TestCase):
                 request = row['request']
                 rendered = prompts.render_d03_request(request, fixture.meta, label_tokens=fixture.labels)
                 self.assertEqual([p['question_id'] for p in rendered],
-                                 [q['id'] for q in request['questions'].values()])
+                                 list(request['questions']))
                 count += len(rendered)
                 with self.assertRaises(prompts.PromptError):
                     prompts.render_request(request, fixture.meta, label_tokens=fixture.labels)
