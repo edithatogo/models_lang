@@ -26,7 +26,8 @@ Then run the complete active offline check with one command:
 ```
 
 On Windows, use `.venv\Scripts\python.exe` instead. The check runs source merge-marker
-guards, qualification registry and generated status validation, every test in
+guards, qualification registry and generated status validation, the pinned
+[consumer evaluation intake](docs/consumer-evaluation-intake.md), every test in
 `tests/` and `training/tests/`, and strict package typing. The version-pinned
 development requirements include transitive dependencies for the tested
 CPython 3.12 environment used in CI.

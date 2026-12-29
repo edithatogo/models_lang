@@ -14,7 +14,7 @@ not device support or task fitness evidence.
 | Priority | Work | Owner / acceptance |
 | --- | --- | --- |
 | P0 | Consolidated evidence and comprehensive offline CI | `models_lang`, QS-01 |
-| P0 | Useful decision/reranker evaluation | Consumer-owned scorer and D03 observations, QS-03 |
+| P0 | D03 evidence intake and useful decision/reranker evaluation | Phase 2 review-only intake; consumer-owned scorer, observations and labels, QS-03 |
 | P1 | Versioned evidence registry and deterministic constrained selection | `models_lang`, QS-02 |
 | P1 | Actual-device and paired-decoder qualification | Exact native evidence, QS-04 |
 | P2 | Reproducible retrieval/training and measured-gap optimisation | `models_lang` plus task owners, QS-05 |
@@ -29,3 +29,12 @@ or product-admission claim from this consolidation.
 The first source tranche is received in [PR #64](https://github.com/edithatogo/models_lang/pull/64).
 The [current track receipt](tracks/qualification-system_20261229/index.md#received-source-and-hosted-evidence)
 records its exact source, hosted checks and still-open qualification work.
+
+## Current source increment
+
+[Phase 2](tracks/qualification-system_20261229/index.md#phase-2--consumer-evaluation-intake)
+adds [consumer evaluation intake](../docs/consumer-evaluation-intake.md) for the
+exact Repository Standards D03 report. It preserves the existing evaluator,
+case populations and metrics, and returns a review-only result. Source receiving
+is pending; independent labels, actual paired model observations and utility
+qualification remain open. No task qualification is created by the intake.

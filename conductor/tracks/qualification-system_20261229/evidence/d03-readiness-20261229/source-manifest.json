@@ -1,0 +1,225 @@
+{
+  "consumer": {
+    "commit": "3008994c03eb57472baa63f842b61853dad8ae0f",
+    "evaluator": "scripts/systemone_issue_benchmark.py",
+    "files": [
+      {
+        "bytes": 2291,
+        "git_blob": "920ce8ee81d9bd5c15dbb5fa73e95926884c48eb",
+        "path": "scripts/bounded_process.py",
+        "sha256": "912cbdbd8e8e44cbdada6f2a0d6a8b9fde52f02edf80f92c640e296db56113d5"
+      },
+      {
+        "bytes": 9081,
+        "git_blob": "080f62ee022898932e0b26bc1595ddf866bfcd91",
+        "path": "scripts/decision_asset_preflight.py",
+        "sha256": "e0e272952896a3e073d7ad861ca2c1fd876c685d9f5f27251e73832d515dd8d1"
+      },
+      {
+        "bytes": 7267,
+        "git_blob": "638b818c6148082bdcc04cb26e7dce9f47900416",
+        "path": "scripts/decision_candidate_trial.py",
+        "sha256": "4ba3a001bf32ae97ec270ebe2f2146b477562a5f4dee0cebac389b876ff2029b"
+      },
+      {
+        "bytes": 9739,
+        "git_blob": "7ef7af719fbd1af8405f4e07990fc30ca8a9e0e0",
+        "path": "scripts/decision_conflict_cohort.py",
+        "sha256": "5b32efa6d6268405dd87e5c25a5b699927e4cff4d038d78f41ee851f5088006f"
+      },
+      {
+        "bytes": 13007,
+        "git_blob": "15c5e1a3a9b3a5910cc656cabd691df2910cb400",
+        "path": "scripts/decision_cpu_probe.py",
+        "sha256": "4723147c1c108e3e2bc2e4e49c243e7163abaf3e2fe42d9d285d74ce50817fb2"
+      },
+      {
+        "bytes": 1690,
+        "git_blob": "d959c76589816ea951ba2fe5528c04003a33d45f",
+        "path": "scripts/decision_maintenance_cohort.py",
+        "sha256": "f8c1e2358f9f8df52bf086959bebd8cf7f6e0cae891121770d71282915c5fed4"
+      },
+      {
+        "bytes": 4621,
+        "git_blob": "21011b8a0f842a44ccd68705715528737c87fc53",
+        "path": "scripts/decision_native_batch.py",
+        "sha256": "8244021de410265f4030d9d4df9ec6f58d8fc37005b1566b65bb945dbf55534d"
+      },
+      {
+        "bytes": 6537,
+        "git_blob": "e24f50f21d97457a55f5922a0a405b100a4d5ab0",
+        "path": "scripts/decision_native_choice.py",
+        "sha256": "33684c3eb2648bee635e89e2bc81fea0c17d4ff68c5b7bc74c26ed122f0fa21e"
+      },
+      {
+        "bytes": 6254,
+        "git_blob": "053ebdc14eb7400716ec2eb26cd8f9c3efd0b67c",
+        "path": "scripts/decision_probability_evaluation.py",
+        "sha256": "fa4a729d982d6d22ae0e758341c621cfe27bbaf52d5c6115a3e39509b1c9129b"
+      },
+      {
+        "bytes": 11348,
+        "git_blob": "335f6b6472e157d2f8bc4e5ce32c15e84bf72425",
+        "path": "scripts/decision_reference_cohort.py",
+        "sha256": "e285db7fe7435284a3ac04043f16e310bf25c401100ebe5c6783ab54afec2a23"
+      },
+      {
+        "bytes": 7031,
+        "git_blob": "51e6ced32aeca977987347677436700fce67c690",
+        "path": "scripts/decision_systemone.py",
+        "sha256": "4637a7cffda2a7c263227dbc0250eeab8969e172f11b1946fac488c89c02b5ed"
+      },
+      {
+        "bytes": 4094,
+        "git_blob": "125d8a65b105e2cac86c3b6c22161ea6f4da8bb0",
+        "path": "scripts/integration_baseline.py",
+        "sha256": "d6be8bc139582b7145933113103a0f322e13701f3069c876b71286ebe0166373"
+      },
+      {
+        "bytes": 8776,
+        "git_blob": "212c303fb52065f3575b7f034a00d11e164c20f0",
+        "path": "scripts/integration_model_benchmark.py",
+        "sha256": "98310da10242111bd26ea999b41d47ca39002f1af4bae11643f6b4bd5922eaaa"
+      },
+      {
+        "bytes": 15457,
+        "git_blob": "59e684a459cb81cb7eef7a33595f42ec503686c2",
+        "path": "scripts/issue_reranker_assets.py",
+        "sha256": "01cb4dc36d16a9614dfd2f01af0910ca41d2e328665b187d79aed91511470f4e"
+      },
+      {
+        "bytes": 12400,
+        "git_blob": "626ee85b0797ef5e82498d899d19d0a8d1e5206e",
+        "path": "scripts/issue_triage.py",
+        "sha256": "338d59f69ac131b52adb799b927ad887678640cfb19943268192eb7657fddb6a"
+      },
+      {
+        "bytes": 11346,
+        "git_blob": "f2175c5419d673f884025748223ba646ed4fb034",
+        "path": "scripts/issue_triage_native.py",
+        "sha256": "a8a48d555785f08044ff514f7d6a70c880da6563e752ec63d9dd4ea5ab14d779"
+      },
+      {
+        "bytes": 14057,
+        "git_blob": "8170f4820893cffd3e25affe31394ea4d8e47356",
+        "path": "scripts/issue_triage_rerank.py",
+        "sha256": "0feec0986ae25f9bee990a1731e706f9f4cb5bf5726297bcf0decc9cea7f078d"
+      },
+      {
+        "bytes": 26059,
+        "git_blob": "e4daf167a7c0648cfbaa0327422a1e340e042509",
+        "path": "scripts/merge_conflict_models.py",
+        "sha256": "ba7c91779f667be3d71f6c380593f9b6fdd0d0eb0b241b7786038244342890c7"
+      },
+      {
+        "bytes": 12083,
+        "git_blob": "66082072776ac62ac4a5eb0d6fef9437ddfa7991",
+        "path": "scripts/merge_conflict_repair.py",
+        "sha256": "3dd76867b74112683d77efe3436ba406a57a30c23a460e2187f88417b01e330f"
+      },
+      {
+        "bytes": 7963,
+        "git_blob": "dc2efee50d958fc2dc1ea76168bb9e6ac20fb114",
+        "path": "scripts/model_candidate_review.py",
+        "sha256": "70a8c1e4e1d855ae539bc21c8763eac08e352361b783263e2a088dd664ab4305"
+      },
+      {
+        "bytes": 14773,
+        "git_blob": "b2dbd23985a8d87799541941c6208ef3173b020e",
+        "path": "scripts/model_catalogue_watch.py",
+        "sha256": "5c277dc6a72ca5f24adfad0046e23129f1a981dfa0c811a7b7b12378ea5c700a"
+      },
+      {
+        "bytes": 8947,
+        "git_blob": "3e164c3a4d6d1b33f7945fcd696c91ebe0bdc748",
+        "path": "scripts/nli_asset_preflight.py",
+        "sha256": "90b01154a99b868ce7a52b83f979c175e26fb413c019e2ec49f953c86a754be3"
+      },
+      {
+        "bytes": 4937,
+        "git_blob": "439044bfb1be025ecc52f6c8178a07388385ecfa",
+        "path": "scripts/paired_maintenance_evaluation.py",
+        "sha256": "21cde2c8aa824392c94be15a93cc3e28cdb7e330ba66431ec59efbb7b67f298a"
+      },
+      {
+        "bytes": 19226,
+        "git_blob": "59472d0930afb3e940db8cb8f4c64a907bdc7196",
+        "path": "scripts/systemone_issue_benchmark.py",
+        "sha256": "69bde1ab1f31c53dbc3137f5925a890da5887dbfff7b8158a6268b03720ec13a"
+      },
+      {
+        "bytes": 1903,
+        "git_blob": "7a49e2ef2efa3b5e6d62a4bd1d0376d879a25f83",
+        "path": "scripts/validation_scope.py",
+        "sha256": "95534e1b825abb47b476214fe4eae79060bc259712eeb2e38f4f947be3bebf56"
+      }
+    ],
+    "license": {
+      "bytes": 11358,
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "spdx_identifier": "Apache-2.0"
+    },
+    "profiles": [
+      {
+        "bytes": 25462,
+        "git_blob": "4e407fd639276ef2b5415afcdb83600485cb15ad",
+        "path": "profiles/merge-conflict-models.json",
+        "sha256": "a2cc6280f105e176f7c033d1b662c3b153a6a10cc97fd9d6ff2e1a52890ba819"
+      }
+    ],
+    "repository": "edithatogo/repository-standards",
+    "tree": "d596b19911802e506ec32a65fbb20826d4fc09a9"
+  },
+  "declared_native_identity": {
+    "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+    "model_alias": "liquid-d1-q4-research",
+    "model_id": "LiquidAI/d1-2B-GGUF",
+    "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+    "score_semantics": "liquid_lfm3_median"
+  },
+  "description": "Read-only static full local import closure including function-local imports; this is not a runtime execution trace.",
+  "execution_performed": false,
+  "native_contract": {
+    "commit": "195c374eb6cdc585dcfae538a4bd41f3bc308fe8",
+    "files": [
+      {
+        "bytes": 93,
+        "git_blob": "3225cf74c2bbadbe3b55887c026e588f499de517",
+        "path": "src/models_lang_decisions/__init__.py",
+        "sha256": "b68e447f4ae850306a3741aac6a164945e0becbac6af3d04fe0cda461725531c"
+      },
+      {
+        "bytes": 15452,
+        "git_blob": "5406a8b7bd08b3a6797dc39bd10b251a5ef94da7",
+        "path": "src/models_lang_decisions/contract.py",
+        "sha256": "6c609bbb03a8cd9c11990f2f3f495d6c84760a7b428a0c5c1326f7d01502ca89"
+      },
+      {
+        "bytes": 6648,
+        "git_blob": "a0d7b879aee38f6fd4f090966096405abe6f7663",
+        "path": "src/models_lang_decisions/cpu_admission.py",
+        "sha256": "ebfb2291064f4d41e288c549e1004f1e43ce85740b5c4b0065ab118e5984c398"
+      },
+      {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "src/models_lang_decisions/py.typed",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 11459,
+        "git_blob": "5223271085337ad45809a69b35d8d2d1733d18ef",
+        "path": "src/models_lang_decisions/runner.py",
+        "sha256": "960f5061878525a7237483c2d4914df9d068c6531420920011fa3703ef8d7cf2"
+      }
+    ],
+    "pin_source": ".github/workflows/policy-gate.yml at consumer commit above",
+    "received_package_sha256": "e330ed4b9a75084535cdc317c3ce2389402475df15eb2f65376fd563f206bcea",
+    "repository": "edithatogo/models_lang",
+    "tree": "409d6754d6d7b9431671f04d5b8a5fe2bc8ffa62",
+    "version": "0.2.0"
+  },
+  "schema_version": 1
+}

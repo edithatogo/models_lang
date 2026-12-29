@@ -1,0 +1,14 @@
+{
+  "consumer": {
+    "evaluator_path": "scripts/systemone_issue_benchmark.py",
+    "evaluator_sha256": "69bde1ab1f31c53dbc3137f5925a890da5887dbfff7b8158a6268b03720ec13a",
+    "repository": "edithatogo/repository-standards",
+    "revision": "3008994c03eb57472baa63f842b61853dad8ae0f"
+  },
+  "profile": "repository-standards-d03-native-v1",
+  "report": {
+    "path": "conductor/tracks/qualification-system_20261229/evidence/d03-readiness-20261229/consumer-report.json",
+    "sha256": "adcd8daa13ca224f0801c322a8298eb4ebdc400891c011e86b2ca6cdef181423"
+  },
+  "schema_version": 1
+}

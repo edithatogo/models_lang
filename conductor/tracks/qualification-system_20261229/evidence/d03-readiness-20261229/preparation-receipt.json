@@ -1,0 +1,74 @@
+{
+  "consumer_revision": "3008994c03eb57472baa63f842b61853dad8ae0f",
+  "decision_records_supplied": 0,
+  "execution_authorised": false,
+  "files": [
+    {
+      "bytes": 11358,
+      "path": "LICENSE.repository-standards",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "bytes": 53092,
+      "path": "consumer-report.json",
+      "sha256": "adcd8daa13ca224f0801c322a8298eb4ebdc400891c011e86b2ca6cdef181423"
+    },
+    {
+      "bytes": 9698,
+      "path": "request-inventory.json",
+      "sha256": "424db1b090d33445b943f26d9771c4d73646ef9f9e3eaa520293d5f3968147ed"
+    },
+    {
+      "bytes": 8995,
+      "path": "source-manifest.json",
+      "sha256": "96bcdb293bb2cc9fc8e07155eccb4c3c6fa56d13b7b7bd30b6b85296158921cb"
+    }
+  ],
+  "held_out_evaluation": false,
+  "imported_consumer_modules": [
+    "scripts/bounded_process.py",
+    "scripts/decision_asset_preflight.py",
+    "scripts/decision_candidate_trial.py",
+    "scripts/decision_conflict_cohort.py",
+    "scripts/decision_cpu_probe.py",
+    "scripts/decision_maintenance_cohort.py",
+    "scripts/decision_native_batch.py",
+    "scripts/decision_native_choice.py",
+    "scripts/decision_probability_evaluation.py",
+    "scripts/decision_reference_cohort.py",
+    "scripts/decision_systemone.py",
+    "scripts/integration_baseline.py",
+    "scripts/issue_triage.py",
+    "scripts/issue_triage_native.py",
+    "scripts/issue_triage_rerank.py",
+    "scripts/merge_conflict_models.py",
+    "scripts/merge_conflict_repair.py",
+    "scripts/model_candidate_review.py",
+    "scripts/model_catalogue_watch.py",
+    "scripts/nli_asset_preflight.py",
+    "scripts/paired_maintenance_evaluation.py",
+    "scripts/systemone_issue_benchmark.py",
+    "scripts/validation_scope.py"
+  ],
+  "independent_labels_verified": false,
+  "input_provenance_verified": false,
+  "invocation": "systemone_issue_benchmark.evaluate_native({}, {}, identity=declared_native_identity)",
+  "kind": "empty_evidence_readiness",
+  "limitations": [
+    "The declared target identity is not evidence of execution.",
+    "The report was generated with empty saved-response mappings.",
+    "This D03 workload is distinct from the earlier eight-request Liquid functional canary.",
+    "Authored development and diagnostic cases are not independent held-out evaluation."
+  ],
+  "model_calls": 0,
+  "model_executed": false,
+  "native_contract_revision": "195c374eb6cdc585dcfae538a4bd41f3bc308fe8",
+  "native_contract_version": "0.2.0",
+  "network_and_subprocess_guard_active": true,
+  "prepared_on": "2026-12-29",
+  "python": "3.12.16",
+  "qualification_admitted": false,
+  "report_status": "review_only_all_ten_decisions_missing",
+  "reranker_records_supplied": 0,
+  "schema_version": 1
+}
