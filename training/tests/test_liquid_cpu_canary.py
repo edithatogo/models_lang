@@ -244,6 +244,42 @@ class LiquidCpuCanaryTests(unittest.TestCase):
         self.assertEqual(run['attempted_requests'], 0)
         self.assertEqual(run['valid_responses'], 0)
 
+    def test_metadata_failure_persists_reason_and_observation_before_any_process_or_request(self):
+        from training.decision_models import liquid_cpu_isolation as isolation
+        from training.decision_models import liquid_prompt_tokens as prompts
+        from training.tests.test_liquid_prompt_tokens import fields, metadata
+
+        report = self.reserve()
+        report['service_unit'] = 'liquid-canary-12345.service'
+        cpu.checkpoint(self.work / 'receipt.json', report)
+        assets = self.work / 'assets'
+        assets.mkdir()
+        entries = [(key, kind, 'fictional mismatch' if key == prompts.TEMPLATE_KEY else item)
+                   for key, kind, item in fields()]
+        (assets / frozen.RUNTIME_REFERENCE['model_asset']['filename']).write_bytes(metadata(entries))
+        cpu.checkpoint(self.work / 'assets.json', {})
+        memory = {**self.ready['memory_enforcement'], 'verified': True}
+        with patch.object(isolation, 'service_memory', return_value=memory), \
+             patch.object(cpu, 'verify_asset'), patch.object(cpu, 'verify_extracted_files'), \
+             patch.object(cpu.subprocess, 'run') as version, patch.object(cpu.subprocess, 'Popen') as process, \
+             patch.object(cpu, 'local_json') as transport:
+            self.assertEqual(cpu.worker(self.work), 1)
+        version.assert_not_called()
+        process.assert_not_called()
+        transport.assert_not_called()
+        report = cpu.read_json(self.work / 'receipt.json')
+        self.assertEqual(report['failure_kind'], 'systemone_template_mismatch')
+        self.assertEqual(report['failure_phase'], 'metadata_validation')
+        self.assertEqual(report['native_request_attempts'], 0)
+        self.assertEqual({row['status'] for row in report['records']}, {'not_attempted'})
+        self.assertEqual(report['server_cleanup']['status'], 'not_started')
+        diagnostic = cpu.read_json(self.work / 'metadata.json')
+        self.assertFalse(diagnostic['metadata_admitted'])
+        self.assertTrue(diagnostic['metadata_read_complete'])
+        self.assertEqual(cpu.finish(self.work, {'status': 'failed'}), 1)
+        manifest = cpu.read_json(self.work / 'manifest.json')
+        self.assertEqual(manifest['files']['metadata.json']['sha256'], cpu.sha256(self.work / 'metadata.json'))
+
     def test_final_failure_preserves_complete_denominator_and_hashes_only_evidence(self):
         self.reserve()
         (self.work / 'assets').mkdir()

@@ -238,31 +238,61 @@ def _controls(tokens, token_types, tokenizer_pre):
     return tuple(sorted(spellings, key=lambda s: len(s.encode('utf-8')), reverse=True))
 
 
-def read_metadata(path):
+def read_metadata(path, *, diagnostic=None):
     """Read a bounded GGUFv3 metadata prefix, never tensor descriptors/weights.
 
     The returned digest covers the header and all metadata bytes only. It is
     not the model-asset digest and grants no loaded-model identity or admission.
     Only the named decision template is accepted; the default chat template is
     not a fallback. Unknown scalar metadata is consumed without retaining it.
+    Optional diagnostics retain bounded metadata observations on failure; they
+    never substitute for a successful return or confer runtime admission.
     """
     captured, seen = {}, set()
-    with Path(path).open('rb') as stream:
-        reader = _Reader(stream)
-        _require(reader.read(4) == b'GGUF' and reader.number('I') == 3, 'gguf_version_required')
-        tensor_count, metadata_count = reader.number('Q'), reader.number('Q')
-        _require(0 < tensor_count <= 100000 and 0 < metadata_count <= MAX_METADATA_KEYS, 'gguf_header_limits')
-        for _ in range(metadata_count):
-            key = reader.string()
-            _require(bool(key) and len(key.encode('utf-8')) <= 1024 and key not in seen,
-                     'gguf_metadata_key')
-            seen.add(key)
-            kind = reader.number('I')
-            retain = key in _CAPTURE_TYPES
-            value = reader.value(kind, retain=retain, expected=_CAPTURE_TYPES.get(key))
-            if retain:
-                captured[key] = value
-        metadata_sha256, metadata_bytes = reader.digest.hexdigest(), reader.count
+    complete, current_key, reader = False, None, None
+    try:
+        with Path(path).open('rb') as stream:
+            reader = _Reader(stream)
+            _require(reader.read(4) == b'GGUF' and reader.number('I') == 3, 'gguf_version_required')
+            tensor_count, metadata_count = reader.number('Q'), reader.number('Q')
+            _require(0 < tensor_count <= 100000 and 0 < metadata_count <= MAX_METADATA_KEYS, 'gguf_header_limits')
+            for _ in range(metadata_count):
+                key = reader.string()
+                _require(bool(key) and len(key.encode('utf-8')) <= 1024 and key not in seen,
+                         'gguf_metadata_key')
+                current_key = key
+                seen.add(key)
+                kind = reader.number('I')
+                retain = key in _CAPTURE_TYPES
+                value = reader.value(kind, retain=retain, expected=_CAPTURE_TYPES.get(key))
+                if retain:
+                    captured[key] = value
+            metadata_sha256, metadata_bytes = reader.digest.hexdigest(), reader.count
+            complete = True
+    finally:
+        if diagnostic is not None:
+            # No vocabulary, tensor descriptors or weights are copied. Exact
+            # short scalar/template values help distinguish a pin mismatch from
+            # a parser assumption without weakening the subsequent checks.
+            fields = {}
+            for key, value in captured.items():
+                if isinstance(value, list):
+                    fields[key] = {'items': len(value)}
+                elif isinstance(value, str):
+                    raw = value.encode('utf-8')
+                    fields[key] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+                    if len(raw) <= 8192:
+                        fields[key]['value'] = value
+                else:
+                    fields[key] = {'value': value}
+            diagnostic.update(
+                metadata_read_complete=complete, last_metadata_key=current_key,
+                observed_key_count=len(seen), observed_keys=sorted(seen)[:128],
+                observed_keys_truncated=len(seen) > 128,
+                uncaptured_required_keys=sorted(set(_CAPTURE_TYPES) - set(captured)),
+                captured_fields=fields, metadata_prefix_bytes=reader.count if reader else 0,
+                metadata_prefix_sha256=reader.digest.hexdigest() if reader else None,
+            )
     _require(set(_CAPTURE_TYPES) <= set(captured), 'gguf_required_metadata_missing')
     _require(captured['general.architecture'] == 'lfm3'
              and captured['lfm3.decision.type'] == 'lfm3-d1'

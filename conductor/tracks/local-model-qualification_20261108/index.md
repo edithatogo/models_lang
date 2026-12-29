@@ -473,3 +473,28 @@ native canary, preserving full and partial evidence and owned-service cleanup.
 No runtime fit, native response, task accuracy, calibration or reranker benefit
 is claimed by owner confirmation or source enablement. C4/C5/C7 and consumer
 qualification and writer authority remain open pending their actual evidence.
+
+### 29 December — first Liquid execution receipt and diagnostic correction
+
+Owner-confirmed enablement [#56](https://github.com/edithatogo/models_lang/pull/56)
+was received at `03e24ebfa47ded786a1fa8dfe860045ebe72a397` after 79 hosted
+offline tests and independent review. Reviewed, published, hosted and received
+trees matched `c5e4ade56635009ff2761f7fbdf5a53133ce9672`.
+
+The authorized [manual run 52428451765](https://github.com/edithatogo/models_lang/actions/runs/52428451765),
+created at 11:51:35 am Brisbane, verified the frozen model/runtime bytes and
+actual service controls but stopped in GGUF metadata validation before server
+startup. It attempted zero of eight requests and received zero of 100 planned
+answers. Cleanup was confirmed; qualification remains unqualified. The
+[original eight-file evidence](evidence/liquid-cpu-52428451765/README.md) is
+preserved unchanged, with every manifest entry verified against the original
+artifact. The receipt's generic `PromptError` does not identify the failed
+metadata check; no cause is invented and no model fit is claimed.
+
+The next ordinary correction preserves the fixed rejection code, failure
+phase and bounded metadata observations. It changes no admission check,
+template identity, asset, frozen workload, budget or workflow default. Offline
+tests require rejection before any version command, server process or request.
+After independent review and receiving, a distinct manual run can expose the
+actual metadata discrepancy under the same condition. There is no automatic
+retry, replacement of this failed evidence or consumer promotion.
