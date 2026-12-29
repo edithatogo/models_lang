@@ -552,9 +552,8 @@ class PairedDecoderAdapterTests(unittest.TestCase):
         self.adapter = adapter
         self.inputs = read_inputs()
 
-    def metadata(self, changed=False):
+    def metadata(self, changed=False, template="fictional chat template"):
         from types import SimpleNamespace
-        template = "fictional chat template"
         fields = {
             "tokenizer.ggml.tokens": SimpleNamespace(
                 parts=[memoryview(b"raw-key-type"), memoryview(b"changed" if changed else b"token-values")]),
@@ -926,6 +925,25 @@ class PairedDecoderLocalSessionTests(unittest.TestCase):
         self.assertEqual(result["record"]["raw_response"], tx[-1]["response"])
         self.assertGreater(result["record"]["whole_task_ms"], 0)
         self.assertEqual(result["admission"], "none")
+        self.assertFalse(result["native_qualification"])
+        self.assertEqual(result["evidence_kind"], "synthetic_contract_fixture")
+
+    def test_projected_template_identity_survives_transport_and_offline_replay(self):
+        import time
+        tx = self.fixture.transaction(0)
+        metadata = self.fixture.metadata(template="fictional chat template\n")
+        port, calls = self.serve(tx)
+        retained = []
+        result = self.session.collect_transaction(
+            self.inputs, 0, metadata, port=port,
+            deadline=time.monotonic() + 5, retained=retained)
+        self.assertEqual(calls, [(x["path"], x["request"]) for x in tx])
+        self.assertEqual(retained, tx)
+        self.assertEqual(result["witness"]["chat_template_sha256"],
+                         hashlib.sha256(b"fictional chat template\n").hexdigest())
+        self.assertEqual(result["witness"]["runtime_chat_template"], metadata["runtime_chat_template"])
+        self.assertEqual(result["witness"]["runtime_chat_template"]["effective_sha256"],
+                         hashlib.sha256(b"fictional chat template").hexdigest())
         self.assertFalse(result["native_qualification"])
         self.assertEqual(result["evidence_kind"], "synthetic_contract_fixture")
 

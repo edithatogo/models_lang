@@ -1,0 +1,269 @@
+{
+  "admission": "none",
+  "evidence_kind": "hosted_device_inventory_receiving",
+  "expected_labels": [
+    "ubuntu-24.04",
+    "ubuntu-24.04-arm",
+    "windows-2025",
+    "windows-11-arm",
+    "macos-15",
+    "macos-15-intel"
+  ],
+  "extraction": {
+    "binding_and_rejection_bytes": "Exact UTF-8 JSON log payload; timestamp, marker and line terminator excluded.",
+    "inventory_bytes": "Exact base64 decode of DEVICE_INVENTORY_BASE64.",
+    "source": "GitHub connector decoded job logs"
+  },
+  "jobs": [
+    {
+      "binding": null,
+      "checkout_log_line": "2026-12-29T06:19:57.5081545Z 550cd4167e17e73a53d089277672b4869cc44377",
+      "checkout_revision": "550cd4167e17e73a53d089277672b4869cc44377",
+      "collection_state": "rejected_before_collection",
+      "conclusion": "failure",
+      "inventory": null,
+      "job_id": 162297617294,
+      "job_url": "https://github.com/edithatogo/models_lang/actions/runs/52463434807/job/162297617294",
+      "reason": "inventory_device_id",
+      "rejection": {
+        "bytes": 76,
+        "path": "ubuntu-24.04.rejection.json",
+        "sha256": "6b8ea1921f99925a4a477cfc2a4953979bcc844f4231b8edbf0df8a92096cf2a"
+      },
+      "rejection_logged_at_utc": "2026-12-29T06:19:59.5779802Z",
+      "runner_label": "ubuntu-24.04"
+    },
+    {
+      "binding": null,
+      "checkout_log_line": "2026-12-29T06:19:59.7911129Z 550cd4167e17e73a53d089277672b4869cc44377",
+      "checkout_revision": "550cd4167e17e73a53d089277672b4869cc44377",
+      "collection_state": "rejected_before_collection",
+      "conclusion": "failure",
+      "inventory": null,
+      "job_id": 162297617261,
+      "job_url": "https://github.com/edithatogo/models_lang/actions/runs/52463434807/job/162297617261",
+      "reason": "inventory_device_id",
+      "rejection": {
+        "bytes": 76,
+        "path": "ubuntu-24.04-arm.rejection.json",
+        "sha256": "6b8ea1921f99925a4a477cfc2a4953979bcc844f4231b8edbf0df8a92096cf2a"
+      },
+      "rejection_logged_at_utc": "2026-12-29T06:20:02.1056178Z",
+      "runner_label": "ubuntu-24.04-arm"
+    },
+    {
+      "binding": {
+        "bytes": 471,
+        "path": "windows-2025.binding.json",
+        "sha256": "2a6c1ba5666e09e6ebabfa71d949a5c8969acdea35f48eaf2620fd43c21cbd05"
+      },
+      "checkout_log_line": "2026-12-29T06:20:02.6315863Z 550cd4167e17e73a53d089277672b4869cc44377",
+      "checkout_revision": "550cd4167e17e73a53d089277672b4869cc44377",
+      "collection_state": "collected_and_validated",
+      "conclusion": "success",
+      "inventory": {
+        "bytes": 7691,
+        "path": "windows-2025.inventory.json",
+        "sha256": "59974c2cff4856cfb812182608e447e8086935bcfcfd58456e7f27a52a299774"
+      },
+      "job_id": 162297617390,
+      "job_url": "https://github.com/edithatogo/models_lang/actions/runs/52463434807/job/162297617390",
+      "reason": null,
+      "rejection": null,
+      "runner_label": "windows-2025",
+      "validation": {
+        "byte_hash_matches_binding": true,
+        "source_byte_comparison": {
+          "src/models_lang_decisions/contract.py": {
+            "local_lf_sha256": "6c609bbb03a8cd9c11990f2f3f495d6c84760a7b428a0c5c1326f7d01502ca89",
+            "local_lf_to_crlf_sha256": "af94d8a724d63cdc2a821bd25f1a3b793b0dab9b1d6b5141667e3a7b9b85add0",
+            "receipt_sha256": "af94d8a724d63cdc2a821bd25f1a3b793b0dab9b1d6b5141667e3a7b9b85add0",
+            "relation": "matches_lf_to_crlf_projection"
+          },
+          "training/decision_models/device_inventory.py": {
+            "local_lf_sha256": "7f0758efd7b80ba287503107b281c5ae52198d20d6866b2244b17a5d0fd70c15",
+            "local_lf_to_crlf_sha256": "85a0f3ba6b532b24d081c935e7aaf831c7ee9039206b2bdd431de1b94224d525",
+            "receipt_sha256": "85a0f3ba6b532b24d081c935e7aaf831c7ee9039206b2bdd431de1b94224d525",
+            "relation": "matches_lf_to_crlf_projection"
+          },
+          "training/decision_models/probe_public_cpu.py": {
+            "local_lf_sha256": "a1e8bfd5c82f695613ec3ad7aec7ab91b946d55ee99acb1157983d2bd790e8b0",
+            "local_lf_to_crlf_sha256": "b4f0376b6c6ccd064bf40dad3e0bec14be4c81729ac6ff1e83812337f0366875",
+            "receipt_sha256": "b4f0376b6c6ccd064bf40dad3e0bec14be4c81729ac6ff1e83812337f0366875",
+            "relation": "matches_lf_to_crlf_projection"
+          }
+        },
+        "strict_json_and_collector_validation": "passed"
+      }
+    },
+    {
+      "binding": {
+        "bytes": 473,
+        "path": "windows-11-arm.binding.json",
+        "sha256": "7fc073dd35da3633dac1f92d9c0e8c2d873dd6e981ddc97348b58d5ff8fda6cf"
+      },
+      "checkout_log_line": "2026-12-29T06:20:03.1670196Z 550cd4167e17e73a53d089277672b4869cc44377",
+      "checkout_revision": "550cd4167e17e73a53d089277672b4869cc44377",
+      "collection_state": "collected_and_validated",
+      "conclusion": "success",
+      "inventory": {
+        "bytes": 7685,
+        "path": "windows-11-arm.inventory.json",
+        "sha256": "d3ba0310bd80924d897ae4217d0786c35b6a633561376f68636744f7b4109978"
+      },
+      "job_id": 162297617350,
+      "job_url": "https://github.com/edithatogo/models_lang/actions/runs/52463434807/job/162297617350",
+      "reason": null,
+      "rejection": null,
+      "runner_label": "windows-11-arm",
+      "validation": {
+        "byte_hash_matches_binding": true,
+        "source_byte_comparison": {
+          "src/models_lang_decisions/contract.py": {
+            "local_lf_sha256": "6c609bbb03a8cd9c11990f2f3f495d6c84760a7b428a0c5c1326f7d01502ca89",
+            "local_lf_to_crlf_sha256": "af94d8a724d63cdc2a821bd25f1a3b793b0dab9b1d6b5141667e3a7b9b85add0",
+            "receipt_sha256": "af94d8a724d63cdc2a821bd25f1a3b793b0dab9b1d6b5141667e3a7b9b85add0",
+            "relation": "matches_lf_to_crlf_projection"
+          },
+          "training/decision_models/device_inventory.py": {
+            "local_lf_sha256": "7f0758efd7b80ba287503107b281c5ae52198d20d6866b2244b17a5d0fd70c15",
+            "local_lf_to_crlf_sha256": "85a0f3ba6b532b24d081c935e7aaf831c7ee9039206b2bdd431de1b94224d525",
+            "receipt_sha256": "85a0f3ba6b532b24d081c935e7aaf831c7ee9039206b2bdd431de1b94224d525",
+            "relation": "matches_lf_to_crlf_projection"
+          },
+          "training/decision_models/probe_public_cpu.py": {
+            "local_lf_sha256": "a1e8bfd5c82f695613ec3ad7aec7ab91b946d55ee99acb1157983d2bd790e8b0",
+            "local_lf_to_crlf_sha256": "b4f0376b6c6ccd064bf40dad3e0bec14be4c81729ac6ff1e83812337f0366875",
+            "receipt_sha256": "b4f0376b6c6ccd064bf40dad3e0bec14be4c81729ac6ff1e83812337f0366875",
+            "relation": "matches_lf_to_crlf_projection"
+          }
+        },
+        "strict_json_and_collector_validation": "passed"
+      }
+    },
+    {
+      "binding": {
+        "bytes": 467,
+        "path": "macos-15.binding.json",
+        "sha256": "3f20a053eec2f4c6d71147dda35ca61d794efc90c4585fb9cda62e1a166d9cac"
+      },
+      "checkout_log_line": "2026-12-29T06:19:57.8081050Z 550cd4167e17e73a53d089277672b4869cc44377",
+      "checkout_revision": "550cd4167e17e73a53d089277672b4869cc44377",
+      "collection_state": "collected_and_validated",
+      "conclusion": "success",
+      "inventory": {
+        "bytes": 7631,
+        "path": "macos-15.inventory.json",
+        "sha256": "bd6a90539b914700ab4a0d50198250098698aa925e27a0fe6ff3ba2f5748f5e3"
+      },
+      "job_id": 162297617868,
+      "job_url": "https://github.com/edithatogo/models_lang/actions/runs/52463434807/job/162297617868",
+      "reason": null,
+      "rejection": null,
+      "runner_label": "macos-15",
+      "validation": {
+        "byte_hash_matches_binding": true,
+        "source_byte_comparison": {
+          "src/models_lang_decisions/contract.py": {
+            "local_lf_sha256": "6c609bbb03a8cd9c11990f2f3f495d6c84760a7b428a0c5c1326f7d01502ca89",
+            "local_lf_to_crlf_sha256": "af94d8a724d63cdc2a821bd25f1a3b793b0dab9b1d6b5141667e3a7b9b85add0",
+            "receipt_sha256": "6c609bbb03a8cd9c11990f2f3f495d6c84760a7b428a0c5c1326f7d01502ca89",
+            "relation": "matches_lf"
+          },
+          "training/decision_models/device_inventory.py": {
+            "local_lf_sha256": "7f0758efd7b80ba287503107b281c5ae52198d20d6866b2244b17a5d0fd70c15",
+            "local_lf_to_crlf_sha256": "85a0f3ba6b532b24d081c935e7aaf831c7ee9039206b2bdd431de1b94224d525",
+            "receipt_sha256": "7f0758efd7b80ba287503107b281c5ae52198d20d6866b2244b17a5d0fd70c15",
+            "relation": "matches_lf"
+          },
+          "training/decision_models/probe_public_cpu.py": {
+            "local_lf_sha256": "a1e8bfd5c82f695613ec3ad7aec7ab91b946d55ee99acb1157983d2bd790e8b0",
+            "local_lf_to_crlf_sha256": "b4f0376b6c6ccd064bf40dad3e0bec14be4c81729ac6ff1e83812337f0366875",
+            "receipt_sha256": "a1e8bfd5c82f695613ec3ad7aec7ab91b946d55ee99acb1157983d2bd790e8b0",
+            "relation": "matches_lf"
+          }
+        },
+        "strict_json_and_collector_validation": "passed"
+      }
+    },
+    {
+      "binding": {
+        "bytes": 473,
+        "path": "macos-15-intel.binding.json",
+        "sha256": "14f2b855c8306435e10a3fec064b2d0c28e1f17024bda8f052e593bf76af5ec7"
+      },
+      "checkout_log_line": "2026-12-29T06:20:01.2514670Z 550cd4167e17e73a53d089277672b4869cc44377",
+      "checkout_revision": "550cd4167e17e73a53d089277672b4869cc44377",
+      "collection_state": "collected_and_validated",
+      "conclusion": "success",
+      "inventory": {
+        "bytes": 7662,
+        "path": "macos-15-intel.inventory.json",
+        "sha256": "43498026c2fbd8ff7c1f290a332c83ca2309d526960db9f7bd0f0b7428481878"
+      },
+      "job_id": 162297616903,
+      "job_url": "https://github.com/edithatogo/models_lang/actions/runs/52463434807/job/162297616903",
+      "reason": null,
+      "rejection": null,
+      "runner_label": "macos-15-intel",
+      "validation": {
+        "byte_hash_matches_binding": true,
+        "source_byte_comparison": {
+          "src/models_lang_decisions/contract.py": {
+            "local_lf_sha256": "6c609bbb03a8cd9c11990f2f3f495d6c84760a7b428a0c5c1326f7d01502ca89",
+            "local_lf_to_crlf_sha256": "af94d8a724d63cdc2a821bd25f1a3b793b0dab9b1d6b5141667e3a7b9b85add0",
+            "receipt_sha256": "6c609bbb03a8cd9c11990f2f3f495d6c84760a7b428a0c5c1326f7d01502ca89",
+            "relation": "matches_lf"
+          },
+          "training/decision_models/device_inventory.py": {
+            "local_lf_sha256": "7f0758efd7b80ba287503107b281c5ae52198d20d6866b2244b17a5d0fd70c15",
+            "local_lf_to_crlf_sha256": "85a0f3ba6b532b24d081c935e7aaf831c7ee9039206b2bdd431de1b94224d525",
+            "receipt_sha256": "7f0758efd7b80ba287503107b281c5ae52198d20d6866b2244b17a5d0fd70c15",
+            "relation": "matches_lf"
+          },
+          "training/decision_models/probe_public_cpu.py": {
+            "local_lf_sha256": "a1e8bfd5c82f695613ec3ad7aec7ab91b946d55ee99acb1157983d2bd790e8b0",
+            "local_lf_to_crlf_sha256": "b4f0376b6c6ccd064bf40dad3e0bec14be4c81729ac6ff1e83812337f0366875",
+            "receipt_sha256": "a1e8bfd5c82f695613ec3ad7aec7ab91b946d55ee99acb1157983d2bd790e8b0",
+            "relation": "matches_lf"
+          }
+        },
+        "strict_json_and_collector_validation": "passed"
+      }
+    }
+  ],
+  "limitations": [
+    "Hosted snapshots are not personal-device support or runtime/model qualification.",
+    "Windows source hashes match CRLF projections; original receipt bytes are unchanged. This comparison does not observe Git configuration.",
+    "Unknown capacity and incomplete accelerator coverage remain unknown.",
+    "Maximum spend is a workflow bound, not an independent billing attestation."
+  ],
+  "personal_device_qualified": false,
+  "repository": "edithatogo/models_lang",
+  "run": {
+    "attempt": 1,
+    "candidate_head": "6c789da671321b26fc72817812a99e7ff4b6025b",
+    "conclusion": "failure",
+    "created_at": "2026-12-29T06:19:52Z",
+    "event": "pull_request",
+    "id": 52463434807,
+    "status": "completed",
+    "updated_at": "2026-12-29T06:20:14Z",
+    "url": "https://github.com/edithatogo/models_lang/actions/runs/52463434807",
+    "workflow_path": ".github/workflows/device-inventory.yml"
+  },
+  "runtime_qualified": false,
+  "schema_version": 1,
+  "scope": "github_hosted_snapshots_only",
+  "summary": {
+    "failed_jobs": 2,
+    "planned_jobs": 6,
+    "rejected_before_collection": 2,
+    "successful_jobs": 4,
+    "validated_inventories": 4
+  },
+  "validator": {
+    "module": "training.decision_models.device_inventory",
+    "source_sha256": "7f0758efd7b80ba287503107b281c5ae52198d20d6866b2244b17a5d0fd70c15"
+  }
+}

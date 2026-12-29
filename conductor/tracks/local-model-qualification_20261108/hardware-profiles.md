@@ -63,3 +63,10 @@ standard hosted workflow were received in [PR #69](https://github.com/edithatogo
 with all six hosted collections passing. Personal-device measurements require an
 accessible connection or a receipt collected on that device; neither a hosted
 runner result nor the local executor substitutes for that evidence.
+
+**Ownership update — 29 December 2026:** the user subsequently confirmed,
+"I'll test my own devices locally." Personal-device inventory and runtime
+testing are now the user's local follow-up using the collection instructions.
+No connection provisioning is requested. Hosted runtime work continues
+separately, and returned local receipts will require validation before any
+device or model support claim.

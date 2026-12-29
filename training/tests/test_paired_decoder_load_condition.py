@@ -339,5 +339,136 @@ class LoadConditionTests(unittest.TestCase):
         self.assertFalse(rows[-1]["all_json_exported"])
 
 
+class RuntimeTemplateProjectionTests(unittest.TestCase):
+    """Pinned source projection and offline replay of the retained failed props."""
+
+    def saved_failure(self):
+        root = condition.ROOT / (
+            "conductor/tracks/qualification-system_20261229/evidence/"
+            "native-load-20261229/run-52465040043")
+        step = json.loads((root / "standard/step-001.json").read_bytes())
+        props = json.loads(base64.b64decode(step["raw_response_base64"]))
+        metadata = json.loads((root / "metadata-target.json").read_bytes())["tokenizer_witness"]
+        launch = json.loads((root / "standard-launch.json").read_bytes())
+        # One hash-confirmed raw-template candidate, in memory only. This is
+        # saved-response replay, not another GGUF read or native observation.
+        projection = condition.adapter.runtime_chat_template_witness(props["chat_template"] + "\n")
+        self.assertEqual(projection["raw_sha256"], metadata["chat_template_sha256"])
+        metadata["runtime_chat_template"] = projection
+        return props, metadata, launch
+
+    def test_exact_lexer_rules_preserve_original_final_byte_quirk(self):
+        cases = [
+            ("", ""), ("x", "x"), ("x\n", "x"), ("x\n\n", "x\n"),
+            ("x\r\n", "x"), ("x\r", "x\n"), ("x\r\r\n", "x\n"),
+            ("\r\nx\r\n", "\nx"), (" x \t\n", " x \t"), ("x\n ", "x\n "),
+            ("\r\n", ""), ("\r", "\n"), ("α\r\nβ\rγ\n", "α\nβ\nγ"),
+            ("x\u0085\u2028", "x\u0085\u2028"),
+        ]
+        for raw, effective in cases:
+            with self.subTest(raw=repr(raw)):
+                witness = condition.adapter.runtime_chat_template_witness(raw)
+                self.assertEqual(witness["raw_sha256"], hashlib.sha256(raw.encode()).hexdigest())
+                self.assertEqual(witness["raw_utf8_bytes"], len(raw.encode()))
+                self.assertEqual(witness["effective_sha256"], hashlib.sha256(effective.encode()).hexdigest())
+                self.assertEqual(witness["effective_utf8_bytes"], len(effective.encode()))
+                for key, value in condition.adapter.TEMPLATE_PROJECTION.items():
+                    self.assertEqual(witness[key], value)
+
+    def test_saved_failure_matches_only_the_source_bound_projection(self):
+        props, metadata, launch = self.saved_failure()
+        result = condition.load.load_properties_witness(props, metadata, launch)
+        projection = result["runtime_chat_template"]
+        self.assertEqual(projection["raw_utf8_bytes"], 12129)
+        self.assertEqual(projection["effective_utf8_bytes"], 12128)
+        self.assertEqual(projection["raw_sha256"],
+                         "f45005c50cd2a97329722bf3a2dee9f16c04cdf825a589b280fb7e99e6827818")
+        self.assertEqual(projection["effective_sha256"],
+                         "48ab0f7e16b7e5bf7751c5c1f9a011ff4b36bf1bbed0790a1cea2aec89295d3b")
+        self.assertEqual(result["configured_decoder_mode"], "none")
+        self.assertEqual(result["reported_default_task_speculative_types"], "none")
+        self.assertFalse(result["draft_activity_verified"])
+        self.assertFalse(result["decoder_compatibility_verified"])
+
+    def test_legacy_fictional_metadata_keeps_exact_raw_matching(self):
+        raw = "authored fixture template\n"
+        metadata = {"chat_template_sha256": hashlib.sha256(raw.encode()).hexdigest()}
+        self.assertIsNone(condition.adapter.validate_runtime_chat_template(raw, metadata))
+        with self.assertRaisesRegex(ValueError, "exact pinned projection"):
+            condition.adapter.validate_runtime_chat_template(raw[:-1], metadata)
+        with self.assertRaisesRegex(ValueError, "requires the pinned runtime projection"):
+            condition.adapter.validate_runtime_chat_template(raw, metadata, required=True)
+
+    def test_supplied_projection_cannot_change_its_source_or_raw_identity(self):
+        props, metadata, launch = self.saved_failure()
+        changes = [
+            ("runtime_revision", "0" * 40), ("source_blobs", {}),
+            ("raw_sha256", "0" * 64), ("effective_sha256", "0" * 64),
+            ("raw_utf8_bytes", True), ("effective_utf8_bytes", 12127),
+            ("effective_utf8_bytes", 12130),
+        ]
+        for key, value in changes:
+            with self.subTest(field=key, value=value):
+                changed = copy.deepcopy(metadata)
+                changed["runtime_chat_template"][key] = value
+                with self.assertRaises(ValueError):
+                    condition.load.load_properties_witness(props, changed, launch)
+
+    def test_projection_never_accepts_other_whitespace_or_content_changes(self):
+        props, metadata, launch = self.saved_failure()
+        template = props["chat_template"]
+        for changed_template in (template + "\n", template + " ", " " + template,
+                                 template[:12] + "x" + template[12:]):
+            with self.subTest(template_end=repr(changed_template[-5:])):
+                changed = {**props, "chat_template": changed_template}
+                with self.assertRaisesRegex(ValueError, "exact pinned projection"):
+                    condition.load.load_properties_witness(changed, metadata, launch)
+
+    def test_default_task_metadata_does_not_establish_accelerated_activity(self):
+        props, metadata, launch = self.saved_failure()
+        for mode in ("draft-dflash2", "draft-dspark"):
+            with self.subTest(authored_launch_mode=mode):
+                # An authored launch descriptor exercises reporting semantics;
+                # the saved server response is from the standard run only.
+                changed = copy.deepcopy(launch)
+                changed["argv"][changed["argv"].index("--spec-type") + 1] = mode
+                changed["assets"]["drafter"] = {"fixture": "no model loaded"}
+                result = condition.load.load_properties_witness(props, metadata, changed)
+                self.assertEqual(result["configured_decoder_mode"], mode)
+                self.assertEqual(result["reported_default_task_speculative_types"], "none")
+                self.assertFalse(result["draft_activity_verified"])
+                self.assertFalse(result["decoder_compatibility_verified"])
+
+    def test_native_props_reject_other_reported_shapes_or_identities(self):
+        props, metadata, launch = self.saved_failure()
+        changes = [
+            ("total_slots", True), ("total_slots", 2),
+            ("model_path", "other-model.gguf"), ("build_info", "other-build"),
+            ("default_generation_settings", {"n_ctx": 2048, "speculative": False}),
+            ("default_generation_settings", {"n_ctx": 2048, "params": {}}),
+            ("default_generation_settings", {"n_ctx": 2048, "params": []}),
+            ("default_generation_settings", {"n_ctx": True, "params": {"speculative.types": "none"}}),
+            ("default_generation_settings", {"n_ctx": 1024, "params": {"speculative.types": "none"}}),
+            ("default_generation_settings", {"n_ctx": 2048, "params": {"speculative.types": "draft-dflash2"}}),
+        ]
+        for key, value in changes:
+            with self.subTest(field=key, value=value):
+                with self.assertRaises(ValueError):
+                    condition.load.load_properties_witness({**props, key: value}, metadata, launch)
+
+    def test_native_projection_is_required_before_owned_child_creation(self):
+        _, metadata, launch = self.saved_failure()
+        del metadata["runtime_chat_template"]
+        with TemporaryDirectory() as temporary:
+            work = Path(temporary) / "uncreated"
+            with patch.object(condition.load.subprocess, "Popen") as spawn:
+                with self.assertRaisesRegex(ValueError, "requires the pinned runtime projection"):
+                    condition.load._observe({}, metadata, work, spawn=spawn, port=18080,
+                                            budget_end=100, sample=None, limits=None,
+                                            native_launch=launch)
+                spawn.assert_not_called()
+            self.assertFalse(work.exists())
+
+
 if __name__ == "__main__":
     unittest.main()

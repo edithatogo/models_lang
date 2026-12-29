@@ -1,0 +1,122 @@
+{
+  "admission": "none",
+  "diagnostics": {
+    "exact_for_untruncated_excerpts": true,
+    "path": "diagnostic-excerpts.json",
+    "truncated_excerpts_are_not_complete_logs": true
+  },
+  "evidence_kind": "native_load_log_receiving",
+  "export": {
+    "all_json_exported": true,
+    "artifact_uploads": 0,
+    "evidence_kind": "paired_load_log_export",
+    "json_bytes": 50786,
+    "weight_bytes_exported": 0
+  },
+  "job_url": "https://github.com/edithatogo/models_lang/actions/runs/52465040043/job/162302962886",
+  "json_files": [
+    {
+      "exact_reconstructed_json": true,
+      "path": "capacity.json",
+      "sha256": "6d3140e076733933ec56c7a79af1943f75f99b31fa155d1312d60e3d8b7c2aea",
+      "size_bytes": 273
+    },
+    {
+      "exact_reconstructed_json": true,
+      "path": "device-inventory.json",
+      "sha256": "2e4c962a6f1eb96d42eabc16935ab1db31ed65c6eb1bddb4c048e6c79e665d0b",
+      "size_bytes": 6938
+    },
+    {
+      "exact_reconstructed_json": true,
+      "path": "metadata-dflash2.json",
+      "sha256": "4aef8ebe2ed67beebb1feb88a8e54779fba2992ae0dcad743f5269f3bee52ebb",
+      "size_bytes": 2395
+    },
+    {
+      "exact_reconstructed_json": true,
+      "path": "metadata-dspark.json",
+      "sha256": "3255a774cd967805fac5e9b7a455b5eb4c683ae1a13a747dc90164e0882257ff",
+      "size_bytes": 2393
+    },
+    {
+      "exact_reconstructed_json": true,
+      "path": "metadata-target.json",
+      "sha256": "98e5a0aad13ddf011e20512c53b4fe72d8ce6fd18706ed7410ba55fc2acc311b",
+      "size_bytes": 2252
+    },
+    {
+      "exact_reconstructed_json": true,
+      "path": "plan.json",
+      "sha256": "c3862ceccd97632eafabf078eb6793918b43c4504bf38173431108c0ddffbe5c",
+      "size_bytes": 1742
+    },
+    {
+      "exact_reconstructed_json": true,
+      "path": "reader-source.json",
+      "sha256": "5c6912218df5851ebc78610bf9b98e8ab39bb8083a256cc3b9440f5fb5b15b13",
+      "size_bytes": 2382
+    },
+    {
+      "exact_reconstructed_json": true,
+      "path": "reader-wheels.json",
+      "sha256": "c6a8cf72238bef931eaf68ccce0e490255648681b615472bccbd4c8f6242d493",
+      "size_bytes": 713
+    },
+    {
+      "exact_reconstructed_json": true,
+      "path": "receipt.json",
+      "sha256": "009624ca0567dcf84b58b783badb9f70bd005ef95ea5733af343dbd0fb608210",
+      "size_bytes": 5264
+    },
+    {
+      "exact_reconstructed_json": true,
+      "path": "runtime.json",
+      "sha256": "ec4da8429e82c1fc3e026070f3267eb47b50780c00afa421509790cc5a6029f5",
+      "size_bytes": 605
+    },
+    {
+      "exact_reconstructed_json": true,
+      "path": "standard/result.json",
+      "sha256": "f3f7b9b664f882f24b255762f391ef24cbce9c8abb5c163324e85b80cb0b9883",
+      "size_bytes": 3732
+    },
+    {
+      "exact_reconstructed_json": true,
+      "path": "standard/start.json",
+      "sha256": "bb6453436d54568cdb24f8065ae993c01e6d5a3219fbcb8543c5b660d3985a11",
+      "size_bytes": 272
+    },
+    {
+      "exact_reconstructed_json": true,
+      "path": "standard/step-000.json",
+      "sha256": "09bbebc8dd995dddae9acb3d02e8a975f2e5aef6f6b766d5c25a3e39e5502887",
+      "size_bytes": 183
+    },
+    {
+      "exact_reconstructed_json": true,
+      "path": "standard/step-001.json",
+      "sha256": "f7b2b662668e759f468fee1420332166d8af87aaeb3ff96a7a532c50fe622c9b",
+      "size_bytes": 19797
+    },
+    {
+      "exact_reconstructed_json": true,
+      "path": "standard-launch.json",
+      "sha256": "07738a8d4f7d38525251f37b9bdd58560d40d635f8e03359f395b5e79ee330ad",
+      "size_bytes": 1714
+    },
+    {
+      "exact_reconstructed_json": true,
+      "path": "standard-start.json",
+      "sha256": "36fa61d4c7d7a4e7903f80c4db662cde61fe8be004f3a40ae0125ac400a2a716",
+      "size_bytes": 131
+    }
+  ],
+  "model_generation_attempts": 0,
+  "native_qualification": false,
+  "run_attempt": 1,
+  "run_url": "https://github.com/edithatogo/models_lang/actions/runs/52465040043",
+  "schema_version": 1,
+  "source_revision": "8e97cce632df875a66a83bbdc16c18b534252f5f",
+  "workflow_conclusion": "failure"
+}

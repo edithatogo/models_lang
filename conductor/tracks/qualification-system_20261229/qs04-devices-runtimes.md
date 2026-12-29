@@ -1,6 +1,6 @@
 # QS-04: devices and runtimes
 
-**Status: inventory received in #69 with six hosted profiles observed; native load readiness prepared for separate receiving and execution. Decoder and task qualification remain open.**
+**Status: inventory received in #69; native condition received in #70. The first actual load run exposed two pinned-runtime API assumptions; its failed result is preserved with an independently reviewed correction prepared for receiving. Decoder and task qualification remain open.**
 This is the current C2/C4/C5 work plan within the
 [qualification-system track](index.md#qs-04--device-runtime-and-optimisation).
 Initial source reconciliation used `9a44504074cf29beeb7e979b310648ec3e623882`.
@@ -26,6 +26,13 @@ resolve that access limitation; it is not an additional approval requirement.
 GitHub source and CI access is available, and the current local executor is a
 separate inventory target. Its observations must not be attributed to the
 user's devices or to a fresh GitHub runner.
+
+**User ownership update — 29 December 2026:** the user confirmed, "I'll test my
+own devices locally." Personal-device collection and runtime testing are now
+the user's local follow-up using [the collection instructions](../../../docs/device-inventory.md).
+Continue the hosted implementation here; no personal-device connection or
+additional access setup is requested. Future local receipts remain separate
+actual-device observations and must be validated before any support claim.
 
 ### Hosted inventory matrix
 
@@ -64,16 +71,16 @@ these snapshots do not establish model runtime support.
 
 | Profile or lane | Evidence-supported state | Remaining requirement |
 | --- | --- | --- |
-| Portable inventory collector | Received in #69; focused independent review and all six hosted collection/validation jobs passed | Retain exact hosted receipts; personal-device and model/runtime evidence remain separate |
-| Current local executor | Available for read-only inventory; retained current receipt pending | Actual bounded receipt, including unknown capacity where host/controller accounting is incomplete; no model support inferred |
-| Personal Windows x64/ARM64, Linux/NAS, Mac and mobile devices | No connection available in the current session | Actual device access or a locally collected inventory and exact runtime receipt |
+| Portable inventory collector | Received in #69; focused independent review and all six hosted collection/validation jobs passed; ten exact historical/receiving snapshots retained | Personal-device and model/runtime evidence remain separate |
+| Current local executor | Actual validated inventory retained; all three collector source hashes match #69 | Effective memory remains unknown with incomplete cgroup ancestry; no model support inferred |
+| Personal Windows x64/ARM64, Linux/NAS, Mac and mobile devices | User confirmed they will test their own devices locally | User-owned local inventory and exact runtime receipts; validate returned evidence before support claims |
 | Historical public CPU resource probe | Run `49922492259` records AMD EPYC 9V74, four logical CPUs, memory/disk and complete cgroup accounting | Fresh capacity and exact device/software observations for each new run |
 | Liquid d1 public CPU condition | Run `52437603316` passed the bounded eight-request/100-answer functional canary with terminal-memory and cleanup proof | Task quality, other devices and routine service admission remain unqualified |
 | Nemotron public CPU/offload condition | Run `50566021716` completed three of four responses; the fourth reached the native deadline; further trained execution disabled | A complete condition is absent; retain the original incomplete result and separate execution state |
 | Windows OpenVINO experiment | Actual tiny synthetic-network conversion, quantisation and timing observations; INT8 mean latency exceeded floating-point mean latency | Exact CPU/device identity and real-checkpoint quality/fidelity are absent from that result |
 | LFM3 text/vision assets | Seven of seven historical file-byte checks matched; temporary weights were deleted | Verify current local assets before a run; metadata and earlier checks do not establish current possession |
-| LFM3 runtime/reader preflight | b13358 executable invocation, text GGUF metadata and software-library observations received | Actual model-load libraries, native tokenizer/template behavior and decoder operation |
-| Paired runtime implementation | Inert integration #45, fixed session #46 and held load-only controller #50 received | Load-only enablement and actual condition-bound evidence; paired inference is a separate path |
+| LFM3 runtime/reader preflight | Fresh exact runtime/assets/reader preparation completed in run `52465040043`; standard target loaded and mapped libraries were recorded | Complete native tokenizer/template observations and decoder operation |
+| Paired runtime implementation | #70 received the manual load condition; first run failed after standard health readiness, with cleanup confirmed and later modes unattempted | Correct pinned template projection and `/props` interpretation, independently review and observe the corrected condition; paired inference is separate |
 | Paired greedy, sampled and vision results | Frozen schedules and offline validation exist; no native paired results recorded here | Complete observed condition-specific outcomes, including failures and unsupported behavior |
 
 Sources: [public CPU resource receipt](../local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/public-cpu-resource-preflight.json),
@@ -89,7 +96,7 @@ installed package or available executable does not establish exact-model support
 
 | Phase | Concrete work and acceptance | What remains separate |
 | --- | --- | --- |
-| 1. Actual inventory | Collect and validate OS/ISA, explicit device identity, physical RAM, host-available memory, controller-effective capacity, accelerator/unified memory, driver/kernel/runtime observations and methods. Unknown or unavailable fields remain explicit. Bind the receipt to the exact host and time. | Inventory does not authorise inference or qualify a model. Personal-device collection awaits the observed missing connection. |
+| 1. Actual inventory | Collect and validate OS/ISA, explicit device identity, physical RAM, host-available memory, controller-effective capacity, accelerator/unified memory, driver/kernel/runtime observations and methods. Unknown or unavailable fields remain explicit. Bind the receipt to the exact host and time. | Inventory does not authorise inference or qualify a model. Personal-device collection and testing are the user's local follow-up. |
 | 2. Native load readiness | Continue the received bounded load-only controller with exact verified assets, runtime, CPU affinity and template/tokenizer witnesses. Retain standard, DFlash2 and DSpark readiness, libraries, resource observations and cleanup separately. | Readiness and CLI option presence do not prove draft use, inference fidelity or task quality. |
 | 3. Greedy text | Reuse the frozen 32-pair/64-arm schedule. Each method needs all 16 planned pairs complete with exact returned-token agreement for its functional fidelity endpoint; record actual positive draft activity, shared configuration, correctness, latency and every failed/unattempted slot. | Eight authored cases and repetitions are not independent task qualification; timing is descriptive for this condition. |
 | 4. Sampled and vision | Reuse the existing 288-pair/576-arm extensions only for exact supported native paths. Bind the sampler, image/projector, preprocessing, raw observations and full planned denominators. Preserve unsupported conditions explicitly. | The initial sampled canaries are descriptive. Seed equality, small repeated fixtures and aggregate correctness do not establish distributional equivalence. |
@@ -167,6 +174,16 @@ decision does not block inventory or native-readiness work.
 
 ## Receiving and completion record
 
+The [hosted inventory archive](evidence/device-inventory-20261229/README.md)
+retains ten exact inventories and bindings, two original collection rejections,
+and the corrected PR run's status-only summary. Receiving-main run
+`52464365369` collected all six profiles at source
+`93f09c241f881ee5226733136966b2cc3de833d4`; its actual observations and hashes
+passed independent review. The separate
+[session executor receipt](evidence/executor-inventory-20261229/README.md) also
+passed independent byte/source/accounting review. Neither archive establishes
+model support or personal-device equivalence.
+
 The [collector](../../../training/decision_models/device_inventory.py),
 [focused tests](../../../training/tests/test_device_inventory.py), inventory
 workflow and user instructions have completed independent source review. All
@@ -204,9 +221,62 @@ source checks; no model-load result is inferred.
 The condition reserves three outcomes before acquisition, binds actual device
 inventory and current verified assets/runtime, and retains partial results in
 job logs with exact-file hashes. It permits no completion request, warmup or
-paired inference. Actual load readiness and source receiving are recorded
-separately after the bounded manual run; all later greedy, sampled, vision and
-task-utility acceptance remains evidence dependent.
+paired inference. [PR #70](https://github.com/edithatogo/models_lang/pull/70)
+was received at `8e97cce632df875a66a83bbdc16c18b534252f5f`, with seven applicable
+PR checks passing and the native job correctly skipped on PR/push events.
+Candidate, test-merge and receiving trees matched
+`ca3d1da760181b8c89c0f3059034881e4c91ccf1`.
+
+The [first native run](evidence/native-load-20261229/run-52465040043/README.md)
+retains 16 exact reconstructed JSON files and labelled diagnostic excerpts.
+Preparation passed; the standard target loaded, answered health and supplied
+mapped-library and resource observations. The properties check failed before
+prompt/tokenizer collection: **0/3 completed profiles**, DFlash2 and DSpark
+unattempted, zero inference, process cleanup and temporary-asset removal
+confirmed. Independent review verified the retained file and cross-file hashes.
+
+The observed template is exactly the raw GGUF template minus one trailing LF,
+matching the pinned runtime's documented-in-source lexer transformation. A
+second unreached collector assumption expected a speculative boolean that this
+runtime's properties response does not supply. The correction preserves
+raw and effective template identities, reproduces only the exact pinned lexer
+projection, and distinguishes default task settings from configured/active
+drafting. Independent review passed; its complete offline gate passed 575
+tests, 809 subtests and strict typing. After preserving the separate D03 changes
+received in #71 (`5283a57a15b4ccd49cf71257a57f9d15f67b8011`), the integrated
+gate passed 577 tests and 809 subtests with strict typing; five D03 tests
+requiring that workstream's exact frozen export were explicitly skipped.
+These software checks do not replace the
+failed native observation. The failed run remains unchanged; any corrected manual observation
+has a new run/source binding. Greedy, sampled, vision and task-utility acceptance
+remains dependent on actual evidence.
+
+### Exact metadata review and privacy receiving
+
+The corrective [PR #72](https://github.com/edithatogo/models_lang/pull/72)
+retains its original failed privacy job `162310741236`. It detected three
+`tokenizer_witness.tokenizer_sha256` values in the native metadata receipts.
+Independent reconstruction from the immutable Git blobs reproduced the
+canonical metadata digests and established their noncredential role. The raw
+receipts have not been redacted, renamed or changed to avoid detection.
+
+[Repository Standards #762](https://github.com/edithatogo/repository-standards/pull/762)
+received three exact original identities and three complete-blob merge-copy
+bindings at `b25997a3d728f0c239ca9394573cd34502fc7046`. The seven focused
+producer tests passed with the exact consumer source and verified scanner.
+All required producer checks passed. A separate hosted historical fixture
+failed because it combined an older finding registry with newer copy records;
+that failure remains recorded and its bounded fixture repair is pending.
+The producer's full local suite ran 4,621 tests with 97 capability skips and
+three failures caused by unavailable Unix-socket creation in this executor;
+it is not recorded as a clean local pass.
+
+The consumer now pins that received action revision and its isolated
+CPython 3.15.1 tooling. Application runtime requirements are unchanged. Fresh
+consumer CI is required. Squash integration will create actual new commit
+identities; reconcile those exact findings through the producer's existing
+review process and repin normally before claiming complete receiving. No
+detector rule, review limit, exclusion or required gate has been relaxed.
 
 Record the implemented interface, actual new receipts and exact source/test
 receiving here as they become available. Keep engineering checks, actual-device

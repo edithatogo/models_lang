@@ -1,0 +1,270 @@
+{
+  "accelerators": {
+    "all_accelerators_enumerated": false,
+    "coverage": "nvidia_only",
+    "devices": [],
+    "method": "nvidia_smi_selected_csv_fields",
+    "reason": "executable_not_found",
+    "status": "unavailable"
+  },
+  "admission": "none",
+  "collection_status": "collected",
+  "collector_source_sha256": {
+    "src/models_lang_decisions/contract.py": "af94d8a724d63cdc2a821bd25f1a3b793b0dab9b1d6b5141667e3a7b9b85add0",
+    "training/decision_models/device_inventory.py": "85a0f3ba6b532b24d081c935e7aaf831c7ee9039206b2bdd431de1b94224d525",
+    "training/decision_models/probe_public_cpu.py": "b4f0376b6c6ccd064bf40dad3e0bec14be4c81729ac6ff1e83812337f0366875"
+  },
+  "cpu": {
+    "affinity_count": {
+      "method": "os.sched_getaffinity",
+      "reason": "measurement_unavailable",
+      "status": "unknown",
+      "value": null
+    },
+    "architecture": {
+      "method": "platform.machine",
+      "reason": null,
+      "status": "observed",
+      "value": "arm64"
+    },
+    "architecture_scope": "platform_reported_translation_not_verified",
+    "isa_features": {
+      "method": "os_cpu_features",
+      "reason": "features_unmeasured",
+      "status": "unknown",
+      "value": null
+    },
+    "logical_count": {
+      "method": "os.cpu_count",
+      "reason": null,
+      "status": "observed",
+      "value": 4
+    },
+    "model": {
+      "method": "windows.registry.ProcessorNameString",
+      "reason": "model_unavailable_or_unrecognized",
+      "status": "unknown",
+      "value": null
+    }
+  },
+  "device_id": "github-windows-11-arm",
+  "disk": {
+    "free_bytes": {
+      "method": "shutil.disk_usage.current_workspace",
+      "reason": null,
+      "status": "observed",
+      "value": 236084035584
+    },
+    "total_bytes": {
+      "method": "shutil.disk_usage.current_workspace",
+      "reason": null,
+      "status": "observed",
+      "value": 236205371392
+    }
+  },
+  "interpreter": {
+    "implementation": "CPython",
+    "pointer_bits": 64,
+    "version": "3.13.17"
+  },
+  "limitations": [
+    "OS-visible resources are a snapshot, not an authenticated physical-device identity.",
+    "Installed versions and GPU management queries do not establish backend or model support.",
+    "Effective memory stays unknown when process or ancestor limits are not completely observed.",
+    "Accelerator memory is never added to system RAM; sharing and non-NVIDIA devices are unmeasured.",
+    "No model assets, inference, throughput, bandwidth, energy or task quality are measured."
+  ],
+  "memory": {
+    "accelerator_memory_added_to_ram": false,
+    "cgroup": {
+      "accounting_complete": false,
+      "all_limits_unbounded": null,
+      "method": "linux_complete_cgroup_v2_ancestry",
+      "minimum_headroom_bytes": null,
+      "observed_levels": 0,
+      "reason": "not_linux",
+      "status": "not_applicable",
+      "tightest_limit_bytes": null,
+      "version": null
+    },
+    "effective_available_bytes": {
+      "method": "process_memory_budget",
+      "reason": "process_limits_unmeasured",
+      "status": "unknown",
+      "value": null
+    },
+    "host_available_bytes": {
+      "method": "windows.GlobalMemoryStatusEx.ullAvailPhys",
+      "reason": null,
+      "status": "observed",
+      "value": 13868630016
+    },
+    "os_visible_total_bytes": {
+      "method": "windows.GlobalMemoryStatusEx.ullTotalPhys",
+      "reason": null,
+      "status": "observed",
+      "value": 17169387520
+    },
+    "swap_counted_as_ram": false,
+    "system_pool_id": "system_ram"
+  },
+  "model_execution_attempted": false,
+  "model_fit_verified": false,
+  "observed_at_utc": "2026-12-29T06:26:53.391576+00:00",
+  "os": {
+    "distribution_id": {
+      "method": "platform.freedesktop_os_release.ID",
+      "reason": "not_linux",
+      "status": "not_applicable",
+      "value": null
+    },
+    "kernel_release": {
+      "method": "platform.release",
+      "reason": null,
+      "status": "observed",
+      "value": "11"
+    },
+    "name": "windows",
+    "version": {
+      "method": "platform.os_version",
+      "reason": null,
+      "status": "observed",
+      "value": "10.0.26200"
+    }
+  },
+  "profile": "device-inventory-v1",
+  "runtime_capability_verified": false,
+  "runtimes": [
+    {
+      "binary_sha256": null,
+      "capability": "untested",
+      "kind": "python_distribution",
+      "name": "llama-cpp-python",
+      "reported_revision": null,
+      "version": {
+        "method": "importlib.metadata.version",
+        "reason": "distribution_not_installed",
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    {
+      "binary_sha256": null,
+      "capability": "untested",
+      "kind": "python_distribution",
+      "name": "mlx",
+      "reported_revision": null,
+      "version": {
+        "method": "importlib.metadata.version",
+        "reason": "distribution_not_installed",
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    {
+      "binary_sha256": null,
+      "capability": "untested",
+      "kind": "python_distribution",
+      "name": "mlx-lm",
+      "reported_revision": null,
+      "version": {
+        "method": "importlib.metadata.version",
+        "reason": "distribution_not_installed",
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    {
+      "binary_sha256": null,
+      "capability": "untested",
+      "kind": "python_distribution",
+      "name": "torch",
+      "reported_revision": null,
+      "version": {
+        "method": "importlib.metadata.version",
+        "reason": "distribution_not_installed",
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    {
+      "binary_sha256": null,
+      "capability": "untested",
+      "kind": "python_distribution",
+      "name": "transformers",
+      "reported_revision": null,
+      "version": {
+        "method": "importlib.metadata.version",
+        "reason": "distribution_not_installed",
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    {
+      "binary_sha256": null,
+      "capability": "untested",
+      "kind": "python_distribution",
+      "name": "vllm",
+      "reported_revision": null,
+      "version": {
+        "method": "importlib.metadata.version",
+        "reason": "distribution_not_installed",
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    {
+      "binary_sha256": null,
+      "capability": "untested",
+      "kind": "python_distribution",
+      "name": "openvino",
+      "reported_revision": null,
+      "version": {
+        "method": "importlib.metadata.version",
+        "reason": "distribution_not_installed",
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    {
+      "binary_sha256": null,
+      "capability": "untested",
+      "kind": "python_distribution",
+      "name": "nncf",
+      "reported_revision": null,
+      "version": {
+        "method": "importlib.metadata.version",
+        "reason": "distribution_not_installed",
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    {
+      "binary_sha256": null,
+      "capability": "untested",
+      "kind": "executable",
+      "name": "llama-server",
+      "reported_revision": null,
+      "version": {
+        "method": "llama-server_version_query",
+        "reason": "executable_not_found",
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    {
+      "binary_sha256": null,
+      "capability": "untested",
+      "kind": "executable",
+      "name": "llama-cli",
+      "reported_revision": null,
+      "version": {
+        "method": "llama-cli_version_query",
+        "reason": "executable_not_found",
+        "status": "unavailable",
+        "value": null
+      }
+    }
+  ],
+  "schema_version": 1
+}

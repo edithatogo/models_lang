@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "hosted_inventory_workflow_status",
+  "scope": "github_hosted_status_only",
+  "repository": "edithatogo/models_lang",
+  "pull_request": 69,
+  "run": {
+    "id": 52463910476,
+    "url": "https://github.com/edithatogo/models_lang/actions/runs/52463910476",
+    "event": "pull_request",
+    "attempt": 1,
+    "candidate_head": "187e616c33a9cbf88d07d27a3c5f360cae58aa14",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-29T06:23:14Z",
+    "updated_at": "2026-12-29T06:25:38Z",
+    "workflow_path": ".github/workflows/device-inventory.yml"
+  },
+  "checkout_observation": {
+    "revision": "e8de1923bdc8b27f8d48652b175ebb7d3ec44af0",
+    "job_id": 162299141988,
+    "job_url": "https://github.com/edithatogo/models_lang/actions/runs/52463910476/job/162299141988",
+    "checkout_log_line": "2026-12-29T06:23:26.2837131Z e8de1923bdc8b27f8d48652b175ebb7d3ec44af0",
+    "scope": "Observed in this job; other job checkouts were not separately extracted for this status-only summary."
+  },
+  "jobs": [
+    {
+      "job_id": 162299141569,
+      "name": "Inventory (macos-15-intel)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52463910476/job/162299141569"
+    },
+    {
+      "job_id": 162299141867,
+      "name": "Inventory (windows-2025)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52463910476/job/162299141867"
+    },
+    {
+      "job_id": 162299141937,
+      "name": "Inventory (ubuntu-24.04-arm)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52463910476/job/162299141937"
+    },
+    {
+      "job_id": 162299141972,
+      "name": "Inventory (windows-11-arm)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52463910476/job/162299141972"
+    },
+    {
+      "job_id": 162299141979,
+      "name": "Inventory (macos-15)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52463910476/job/162299141979"
+    },
+    {
+      "job_id": 162299141988,
+      "name": "Inventory (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52463910476/job/162299141988"
+    }
+  ],
+  "summary": {
+    "planned_jobs": 6,
+    "successful_jobs": 6,
+    "failed_jobs": 0,
+    "archived_inventory_receipts": 0
+  },
+  "limitations": [
+    "This status summary does not archive the PR run inventory bytes; full original-run and receiving-main receipts are separate.",
+    "Successful hosted inventory jobs do not qualify personal devices, model compatibility or model fit."
+  ],
+  "runtime_qualified": false,
+  "personal_device_qualified": false,
+  "admission": "none"
+}

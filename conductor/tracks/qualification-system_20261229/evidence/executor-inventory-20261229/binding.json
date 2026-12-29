@@ -1,0 +1,22 @@
+{
+  "admission": "none",
+  "collection_checkout_has_uncommitted_next_phase_files": true,
+  "collector_source_sha256": {
+    "src/models_lang_decisions/contract.py": "6c609bbb03a8cd9c11990f2f3f495d6c84760a7b428a0c5c1326f7d01502ca89",
+    "training/decision_models/device_inventory.py": "7f0758efd7b80ba287503107b281c5ae52198d20d6866b2244b17a5d0fd70c15",
+    "training/decision_models/probe_public_cpu.py": "a1e8bfd5c82f695613ec3ad7aec7ab91b946d55ee99acb1157983d2bd790e8b0"
+  },
+  "collector_sources_match_received_revision": "93f09c241f881ee5226733136966b2cc3de833d4",
+  "evidence_kind": "session_executor_inventory_binding",
+  "hosting_identity_authenticated": false,
+  "inventory": {
+    "path": "inventory.json",
+    "sha256": "7faa80e982ee8f96c1d4129d827948aa1410512df4246197c41fabcec1ad534e"
+  },
+  "model_execution_attempted": false,
+  "observed_at_utc": "2026-12-29T06:28:33.685160+00:00",
+  "personal_device": false,
+  "runtime_qualified": false,
+  "schema_version": 1,
+  "scope": "current_session_executor_only"
+}
