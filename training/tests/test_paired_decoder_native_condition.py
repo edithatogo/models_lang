@@ -1,4 +1,4 @@
-"""Disabled native condition checks using authored data and owned inert workers."""
+"""Native condition checks using received evidence and owned inert workers."""
 import base64
 import copy
 import hashlib
@@ -71,23 +71,54 @@ class NativeConditionTests(unittest.TestCase):
         self.inputs = self.fixture.inputs
         self.metadata = self.fixture.metadata(template="fictional chat template\n")
 
-    def test_frozen_native_condition_is_held_and_preserves_all_slots(self):
+    def test_enabled_native_condition_preserves_frozen_scope_and_held_gate(self):
         plan = native.plan()
-        self.assertFalse(plan["execution_enabled"])
-        self.assertFalse(plan["load_readiness_received"])
+        self.assertTrue(plan["execution_enabled"])
+        self.assertTrue(plan["load_readiness_received"])
         self.assertEqual(plan["condition"]["planned_pairs"], 32)
         self.assertEqual(plan["condition"]["planned_arm_slots"], 64)
         self.assertEqual(plan["condition"]["bounds"], native.acquisition.read_condition()["bounds"])
+        self.assertFalse(plan["condition"]["original_frozen_protocol_execution_enabled"])
         self.assertFalse(plan["native_qualification"])
         self.assertFalse(self.inputs["protocol"]["execution_enabled"])
-        with patch.object(native.acquisition, "_prepare") as prepare:
+        with patch.object(native, "NATIVE_GREEDY_ENABLED", False), \
+                patch.object(native.acquisition, "_prepare") as prepare:
             with self.assertRaisesRegex(ValueError, "execution is held"):
                 native.execute(self.root / "uncreated")
             prepare.assert_not_called()
         self.assertFalse((self.root / "uncreated").exists())
 
+    def test_received_three_profile_load_readiness_binds_actual_receipt_bytes(self):
+        condition = native.read_condition()
+        reference = condition["received_load_readiness"]
+        self.assertEqual(reference, {
+            "path": "conductor/tracks/qualification-system_20261229/evidence/"
+                    "native-load-20261229/run-52479507213/receipt.json",
+            "sha256": "cc60e28d491e5664aa5d96420d703aa394c24aa9890a9061c27200c6062784c7",
+        })
+        with patch.object(native.acquisition, "_prepare") as prepare:
+            readiness = native.load_readiness(condition)
+            prepare.assert_not_called()
+        self.assertEqual(readiness["receipt"], reference)
+        self.assertEqual(set(readiness["prompt_witnesses"]),
+                         {case["id"] for case in self.inputs["fixtures"]["cases"]})
+        for witness in readiness["prompt_witnesses"].values():
+            self.assertEqual(set(witness), {"rendered_prompt_sha256", "prompt_ids_sha256", "prompt_token_count"})
+            self.assertIs(type(witness["prompt_token_count"]), int)
+            self.assertGreater(witness["prompt_token_count"], 0)
+            self.assertLessEqual(witness["prompt_token_count"], 1920)
+            for key in ("rendered_prompt_sha256", "prompt_ids_sha256"):
+                self.assertRegex(witness[key], r"^[0-9a-f]{64}$")
+        changed = copy.deepcopy(condition)
+        changed["received_load_readiness"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "receipt bytes differ"):
+            native.load_readiness(changed)
+
     def test_enabling_code_alone_does_not_supply_received_load_readiness(self):
+        condition = native.read_condition()
+        condition["received_load_readiness"] = None
         with patch.object(native, "NATIVE_GREEDY_ENABLED", True), \
+                patch.object(native, "read_condition", return_value=condition), \
                 patch.object(native.acquisition, "_prepare") as prepare:
             with self.assertRaisesRegex(ValueError, "three-profile load readiness"):
                 native.execute(self.root / "uncreated")

@@ -9,18 +9,32 @@ support on another device.
 The [controller](../training/decision_models/paired_decoder_native_condition.py),
 [condition](../training/decision_models/paired_decoder_native_condition.json) and
 [workflow](../.github/workflows/paired-decoder-native-greedy.yml) are separate
-from the historical held protocol. **Execution remains disabled.** The source
-flag is false and the received load-readiness reference is absent. Offline
-tests, a passing workflow plan or an available command do not enable inference.
+from the historical held protocol. **Activation candidate; native greedy
+execution has not occurred.** The source received in #76 was disabled. The
+current candidate binds the successful three-profile load observation and
+enables only this fixed condition; independent review and ordinary receiving
+remain pending before manual execution. Offline tests or load readiness alone
+do not establish inference or decoder fidelity.
 
 ## Prerequisites and execution boundary
 
-Activation needs a separately received successful
-[three-profile load observation](paired-decoder-load-only.md), bound by exact
-receipt bytes, with all eight prompt witnesses matching across standard,
-DFlash2 and DSpark. It also needs independent source/scientific review, a
-separate reviewed source change binding that receipt and enabling execution,
-and ordinary receiving checks. Preserve each failed earlier attempt.
+The corrected [three-profile load job](https://github.com/edithatogo/models_lang/actions/runs/52479507213/job/162350421953)
+completed 3/3 profiles on received source
+`b48681cc317f4ddca27d4e9f962b1ed31d82066d`, manual attempt 1. All eight
+prompt-ID and rendered-prompt witnesses matched across standard, DFlash2 and
+DSpark. Cleanup and temporary-asset removal were confirmed, with zero inference
+attempts. Independent review verified the 76 exported JSON files and their
+identities. The [readiness archive](../conductor/tracks/qualification-system_20261229/evidence/native-load-20261229/run-52479507213/)
+retains the exact receipt and each profile's launch/result files for the
+activation binding. Receipt SHA-256:
+`cc60e28d491e5664aa5d96420d703aa394c24aa9890a9061c27200c6062784c7`.
+
+The separate source change binding these seven files and enabling this fixed
+condition remains a candidate pending independent source/scientific review and
+ordinary receiving checks. Its load evidence supplies readiness only. Actual
+draft activity, returned-token fidelity and paired timing remain unobserved.
+Preserve the first failed load attempt and the corrected run's diagnostic
+warnings and excerpt limits, as recorded in the [QS-04 evidence record](../conductor/tracks/qualification-system_20261229/qs04-devices-runtimes.md#corrected-load-readiness-observed).
 
 Once those gates are complete, the workflow accepts only an explicit manual
 first-attempt dispatch on received `edithatogo/models_lang` main. It selects

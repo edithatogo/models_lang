@@ -1,7 +1,7 @@
-"""Disabled, source-bound native greedy condition for the frozen 64 arm slots.
+"""Source-bound native greedy condition for the frozen 64 arm slots.
 
-The public entrypoint requires separately received load readiness and an
-explicit source gate. Offline helpers/tests use only owned inert processes.
+The public entrypoint binds received load readiness and requires an explicit
+first-attempt main-branch dispatch. Offline tests use only owned inert processes.
 No fixture header is promoted to an observed model receipt.
 """
 from __future__ import annotations
@@ -37,8 +37,8 @@ from .score_paired_decoder_native import _ids, _strict_json, summarize_evidence
 
 ROOT = acquisition.ROOT
 CONDITION_FILE = Path(__file__).with_suffix(".json")
-CONDITION_SHA256 = "81ed4e5579d5fe4ceec74aa1f7baa6c724b58cbb320e3ad924457a4a31633f62"
-NATIVE_GREEDY_ENABLED = False
+CONDITION_SHA256 = "25cedcee77c622b842b7fa0d0cedef446d21615944f48d668323b50921762dd1"
+NATIVE_GREEDY_ENABLED = True
 NATIVE_PORT = 9931
 MAX_JSON_BYTES = 1024 * 1024
 MAX_EVIDENCE_BYTES = 4 * MAX_JSON_BYTES
