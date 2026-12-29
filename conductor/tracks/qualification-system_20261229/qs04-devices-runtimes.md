@@ -1,6 +1,6 @@
 # QS-04: devices and runtimes
 
-**Status: inventory received in #69; native condition received in #70. The first actual load run exposed two pinned-runtime API assumptions; its failed result is preserved with an independently reviewed correction prepared for receiving. Decoder and task qualification remain open.**
+**Status: inventory #69, native load condition #70 and source-backed correction/evidence #72 received. Receiving privacy reconciliation and a corrected three-profile observation remain open. The frozen greedy controller is implemented with execution disabled. Native decoder and task qualification remain open.**
 This is the current C2/C4/C5 work plan within the
 [qualification-system track](index.md#qs-04--device-runtime-and-optimisation).
 Initial source reconciliation used `9a44504074cf29beeb7e979b310648ec3e623882`.
@@ -80,8 +80,8 @@ these snapshots do not establish model runtime support.
 | Windows OpenVINO experiment | Actual tiny synthetic-network conversion, quantisation and timing observations; INT8 mean latency exceeded floating-point mean latency | Exact CPU/device identity and real-checkpoint quality/fidelity are absent from that result |
 | LFM3 text/vision assets | Seven of seven historical file-byte checks matched; temporary weights were deleted | Verify current local assets before a run; metadata and earlier checks do not establish current possession |
 | LFM3 runtime/reader preflight | Fresh exact runtime/assets/reader preparation completed in run `52465040043`; standard target loaded and mapped libraries were recorded | Complete native tokenizer/template observations and decoder operation |
-| Paired runtime implementation | #70 received the manual load condition; first run failed after standard health readiness, with cleanup confirmed and later modes unattempted | Correct pinned template projection and `/props` interpretation, independently review and observe the corrected condition; paired inference is separate |
-| Paired greedy, sampled and vision results | Frozen schedules and offline validation exist; no native paired results recorded here | Complete observed condition-specific outcomes, including failures and unsupported behavior |
+| Paired runtime implementation | #70 received the manual load condition; #72 received the exact template/properties correction and unchanged first failed run | Finish receiving privacy reconciliation and observe the corrected three-profile condition; paired inference is separate |
+| Paired greedy, sampled and vision results | Frozen greedy controller and offline verification implemented with its execution flag false; no native paired results recorded here | Receive three-profile load readiness and independently reviewed source before separately enabling the fixed greedy condition; sampled and vision retain their own requirements |
 
 Sources: [public CPU resource receipt](../local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/public-cpu-resource-preflight.json),
 [Liquid functional receipt](../local-model-qualification_20261108/liquid-cpu-functional-receipt-20261229.md),
@@ -271,12 +271,76 @@ The producer's full local suite ran 4,621 tests with 97 capability skips and
 three failures caused by unavailable Unix-socket creation in this executor;
 it is not recorded as a clean local pass.
 
-The consumer now pins that received action revision and its isolated
-CPython 3.15.1 tooling. Application runtime requirements are unchanged. Fresh
-consumer CI is required. Squash integration will create actual new commit
-identities; reconcile those exact findings through the producer's existing
-review process and repin normally before claiming complete receiving. No
-detector rule, review limit, exclusion or required gate has been relaxed.
+The consumer received that action pin and its isolated CPython 3.15.1 tooling
+in #72 at `c58832d5e77fe39bb196272fde285c0f97eb4e6f`. All seven applicable PR
+checks passed; the native job was skipped. Application runtime requirements
+are unchanged. The squash preserved tree
+`79b3be1b85afbff834cd63c95898a86f5a06e85f` and all original receipt bytes.
+Its [push privacy job](https://github.com/edithatogo/models_lang/actions/runs/52471214147/job/162323076143)
+correctly found three new single-parent commit identities. Exact replay
+reproduced three detected, zero reviewed and three blocking findings.
+[Producer follow-up #764](https://github.com/edithatogo/repository-standards/pull/764)
+combines those actual-commit reviews with the historical fixture repair.
+Independent review and nine focused source/native tests passed. Producer
+receiving, the consumer's immutable repin and fresh hosted receiving remain
+required. No detector rule, review limit, exclusion or required gate has been
+relaxed, and neither earlier failed privacy job is rewritten.
+
+### Frozen greedy controller, still disabled
+
+The [native greedy condition](../../../docs/paired-decoder-native-greedy.md)
+implements the existing 32-pair/64-arm schedule using the current acquisition,
+capacity, ledger, transaction and evaluator components. It preserves the
+original frozen protocol and the separate Liquid/Nemotron lifecycle contracts.
+Its source flag is false and its received load-readiness reference is absent.
+Every planned slot survives interruption. Actual positive draft activity,
+matching returned tokens and stop types, and complete process/resource proof
+remain necessary for its functional fidelity endpoint.
+
+The full active offline gate on received #72 plus this slice passed **594 tests
+and 819 subtests**, with five explicit D03-export-dependent skips. Strict typing
+passed for all seven package files; source/archive guards, registry/dashboard
+and consumer validation also passed. The 17 focused inert tests passed without
+model execution. Independent engineering/scientific review passed after
+checking the pinned ReaderField and speculative-startup source interfaces;
+its separate focused run passed all 17 tests and ten subtests. Normal receiving
+and the prerequisite load evidence are still required. No load result, drafting
+activity, task score or speed gain is inferred from these checks.
+
+### Sampled and vision readiness
+
+Independent source reconciliation preserves the existing
+[extension protocol](../../../training/decision_models/paired_decoder_extensions/protocol.json)
+and its full **288-pair / 576-arm** denominator. The new controller implements
+only the greedy text parent; it does not execute these extensions.
+
+| Frozen extension | Pairs / arms | Concrete remaining implementation |
+| --- | ---: | --- |
+| Sampled text | 128 / 256 | Exact sampler order/defaults and RNG conventions, frozen pair seeds, extension-specific native receipt binding, and observed probabilistic verification for each exact drafter |
+| Greedy image-text | 32 / 64 | Fresh verification of the four vision files, projector loading, multimodal rendering/encoding witnesses, vision-aware native collection and contrast-group scoring |
+| Sampled image-text | 128 / 256 | Both sets of prerequisites, independently established for the exact vision heads |
+
+At the pinned runtime revision, the
+[DFlash2 implementation](https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/common/speculative.cpp#L1759-L1824)
+has a probabilistic draft path. The
+[DSpark branch](https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/common/speculative.cpp#L1529-L1543)
+also depends on the exact head's `dflash.has_markov_context` value. That value
+is absent from the retained tokenizer manifests and remains unverified for the
+selected heads. The
+[server selects a fallback](https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/server/server-context.cpp#L4939-L4958)
+when draft probabilities are absent; accepting that fallback would not establish
+the frozen probabilistic method. Keep these combinations held until the actual
+asset and verification path are established; do not label them unsupported
+solely because the witness is missing.
+
+The [native multimodal input route](https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/server/server-common.cpp#L1214-L1253)
+accepts a structured prompt and image bytes when a compatible projector is
+loaded. The current text-token transaction and three-file allowlist supply no
+image-encoding evidence. Vision therefore needs its own preparation, image-byte,
+preprocessing/context and native observation bindings. Historical byte checks
+are not current possession or native vision acceptance. Each extension still
+needs a bounded independently reviewed execution condition; the sampled
+canaries remain descriptive and the confirmatory design remains unscheduled.
 
 Record the implemented interface, actual new receipts and exact source/test
 receiving here as they become available. Keep engineering checks, actual-device
