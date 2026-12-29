@@ -63,6 +63,25 @@ Bandwidth, energy, temperature, throughput, model memory fit and task quality
 remain unmeasured. A capacity comparison can reject an insufficient declared
 bound; it cannot certify that a model loads or performs usefully.
 
+## Personal-device handoff
+
+Use the collection and validation commands above on each device. Validation
+should report `"status": "valid"` and the same `receipt_sha256` as collection.
+Return the unedited JSON file and its printed SHA-256 together. State the
+intended model, runtime and task separately from the receipt; keep unavailable
+measurements unknown.
+
+The repository does not yet implement a local runtime condition or collector
+for the paired model runs. The existing paired [load-only](paired-decoder-load-only.md)
+and [greedy](paired-decoder-native-greedy.md) execution interfaces run only
+within their received hosted workflows. Do not recreate GitHub environment
+variables to run those controllers locally.
+
+Runtime qualification on a personal device requires a separately reviewed
+local condition and collector, with actual load, tokenizer/template, resource,
+outcome and cleanup evidence. The inventory and installed runtime versions
+remain inventory observations until that evidence is collected and reviewed.
+
 ## Hosted portability checks
 
 The [inventory workflow](../.github/workflows/device-inventory.yml) runs focused
