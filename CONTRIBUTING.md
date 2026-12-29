@@ -12,11 +12,42 @@ For bug reports, include the affected version or commit, environment, minimal re
 
 ## Development and validation
 
-The README lists focused verification commands. For example, the Intel configuration test is:
+Create an isolated, lightweight development environment once:
 
-```powershell
-python -m pytest training\tests\test_intel_lora_config.py
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
 ```
+
+Then run the complete active offline check with one command:
+
+```sh
+.venv/bin/python tools/check.py
+```
+
+On Windows, use `.venv\Scripts\python.exe` instead. The check runs source merge-marker
+guards, qualification registry and generated status validation, every test in
+`tests/` and `training/tests/`, and strict package typing. The version-pinned
+development requirements include transitive dependencies for the tested
+CPython 3.12 environment used in CI.
+The tests use synthetic inputs, mocks and inert local process/HTTP fixtures;
+they do not load model weights or call external inference services. Dependencies
+are installed during setup, not by the check itself. Existing focused workflow
+checks and independently admitted native workflows remain separate.
+
+For a change based on an existing commit, add `--base-ref <full-40-character-SHA>`
+to reject modifications/deletions of archived evidence. CI supplies the PR base
+automatically. `--source-only` runs just these source guards. Add a new evidence
+directory and an explicit superseding receipt when correcting an experiment;
+never rewrite the historical input, result or dependency files. The base comparison
+also preserves existing registry records and invalidations and rejects a snapshot
+date moving backwards; append new records or invalidations for new evidence.
+Renovate updates
+active dependency files but leaves `conductor/tracks/**/evidence/**` unchanged;
+this does not exempt those files from security or privacy scanning.
+
+The README also lists focused verification and experiment commands. Keep their
+runtime environments separate from this lightweight test environment.
 
 Use the documented environment for the affected lane and run the corresponding tests, recording exact versions and results. Keep synthetic smoke-training evidence separate from held-out performance measurements and live runtime acceptance.
 

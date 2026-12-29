@@ -1,0 +1,159 @@
+# Qualification registry and constrained selection
+
+The registry indexes exact model/task/runtime/hardware evidence. It adds an
+offline inspection and selection interface to `models-lang-decisions` 0.4.0;
+the package still has no runtime dependencies. It never downloads a model,
+starts inference, changes a native admission condition, or approves a consumer
+deployment. The original v1 result schema and native decision APIs remain
+unchanged.
+
+## Current evidence
+
+[`catalog/qualifications.json`](../catalog/qualifications.json) indexes three
+existing observations: the fourth failed Liquid canary, the fifth passing
+Liquid functional canary, and the incomplete Nemotron CPU experiment. Their
+local source receipts are bound by SHA-256. Loading the registry verifies those
+local bytes; it does not re-download original model weights or remote artifacts.
+The original receipts retain the full asset/runtime and execution evidence.
+The successful Liquid record uses byte-identical, versioned snapshots of the
+dated functional receipt and its execution condition, with their original
+source paths and commit in an archive manifest. Later edits to the active
+condition therefore do not rewrite this historical record.
+
+All three records have **functional** scope. The passing Liquid run returned
+eight valid responses and 100 structurally valid answers. Its consumer replay
+produced zero reranker observations. Four authored cases repeated twice do not
+constitute an independent labelled holdout. There are currently **no passing
+task qualifications** in this registry, so a task selector returns `no_match`.
+
+The [generated status page](qualification-status.md) is derived from the
+registry. Existing failed observations remain visible alongside later results.
+This initial index is not a census of every historical experiment.
+
+## Validate and inspect
+
+From a checkout, without installing the package:
+
+```sh
+PYTHONPATH=src python -m models_lang_decisions.qualification validate --root .
+PYTHONPATH=src python -m models_lang_decisions.qualification dashboard \
+  --root . --output docs/qualification-status.md --check
+```
+
+After installing the package, replace `python -m
+models_lang_decisions.qualification` with `model-qualification`. A source
+checkout or export containing the registry and referenced evidence is still
+required; evidence files are not bundled into the package wheel.
+
+The one-command development gate, `python tools/check.py`, also validates the
+registry, detects stale generated status, runs all active offline tests and
+checks package typing. Install the isolated development environment described
+in [CONTRIBUTING](../CONTRIBUTING.md) first. The checker never installs packages.
+
+## Select only within a declared scope
+
+```sh
+PYTHONPATH=src python -m models_lang_decisions.qualification select \
+  --root . \
+  --task-id authored-issue-triage-canary \
+  --hardware-id github-public-ubuntu24.04-x86_64-cpu-3threads \
+  --data-class synthetic \
+  --rights-scope authored_synthetic_issue_triage_functional_canary \
+  --as-of 2026-12-29
+```
+
+The current result is `no_match`, with reasons for every excluded record.
+Selecting a functional canary cannot promote it to a task qualification.
+Malformed or changed evidence causes exit status 2. A valid no-match is an
+ordinary JSON result with exit status 0; callers must check its `status`.
+
+Selection requires an exact task, hardware profile, data class and rights scope.
+`--runtime-id` optionally narrows the runtime identity. Local inference is
+required by default; `--allow-hosted` only relaxes that filter and grants no
+provider access, data transfer, expenditure or execution authority.
+
+Optional `--minimum NAME=VALUE` and `--maximum NAME=VALUE` constraints refer to
+explicitly measured metrics. An absent or null measurement excludes the record.
+For example, a future accepted profile could be required to meet
+`--minimum accuracy=0.95 --maximum latency_p95_seconds=2`. These names and
+values are example constraints, not measurements of the current candidates.
+Metrics with the same name must have the same units across a registry.
+Bounds compare reported point estimates; confidence intervals remain visible
+and must be handled by the task's prespecified acceptance review. Selection does
+not recalculate confidence intervals or create a universal quality score.
+
+All eligible profiles are returned in deterministic `record_id` order. That
+order is a stable listing, not a performance ranking or a claim that different
+evaluation cohorts are comparable. No winner is silently chosen. A Pareto
+comparison is deferred until multiple profiles have comparable accepted task
+evidence. Every result retains `execution_authorised: false`.
+
+## Result v2 and evidence admission
+
+The new [v2 evidence envelope](../contracts/qualification-result-v2.schema.json)
+is separate from the historical [v1 contract](../contracts/qualification-result.schema.json).
+The [registry schema](../contracts/qualification-registry.schema.json) contains
+v2 records and append-only invalidation entries. Runtime validation additionally
+checks local evidence bytes, unique IDs, actual dates, unit consistency and
+cross-field denominator rules that JSON Schema alone does not express.
+
+Each record binds a full checkpoint commit, source commit, runtime and hardware
+identities, task, fixture digest, data/rights scope, observed/planned case counts,
+source-group counts, measurements, limitations and evidence references. The
+identity strings identify exact profiles; they do not establish support on
+another machine. Mobile platforms can use explicit hardware profile IDs without
+mislabeling them as a v1-supported desktop OS.
+
+A `task` / `passed` record requires all of the following:
+
+- A held-out evaluation, at least one observed outcome and identified independent
+  groups. Missing responses remain in the planned denominator.
+- A named measured quality metric whose sample and group counts match that
+  evaluation. Unknown quality is not replaced with structural validity.
+- Locally hash-bound run, task-review and use-rights evidence, an explicit
+  approval scope, and a finite validity date.
+- A task owner's review of labels, grouping, prespecified acceptance criteria,
+  missingness, uncertainty, rights and limitations. The validator verifies
+  representation and evidence identity; it cannot establish the scientific
+  truth of an asserted review or confer clinical approval.
+
+Functional records may contain useful resource or response-validity metrics
+without satisfying those requirements. A reported sampled RSS value is kept
+separate from a verified terminal cgroup peak. Aggregate time is not fabricated
+into per-request p95. None of the initial records contains an accuracy estimate.
+
+## Invalidation and maintenance
+
+Keep original experimental records and evidence files unchanged. Append a new
+record for a fresh run. If a prior qualification no longer applies, append an
+entry to `invalidations` with its `record_id`, effective date and reason. Do not
+rewrite a historical passing run as a failure or remove a failed run after a
+repair. An invalidation excludes the old record without altering its result.
+
+Selection requires `--as-of` to match the registry's `as_of` date, and refuses
+expired records. This makes snapshot use explicit; it is not an online
+revocation service. A consumer must obtain and review a current registry
+revision, verify that no newer invalidation applies, and retain the exact
+revision it used. Changing a date by itself does not revalidate a model.
+
+After a reviewed registry change, regenerate the status page without `--check`.
+The PR archive guard rejects modification or deletion of already committed
+files under `conductor/tracks/**/evidence/**`; new evidence must use a new path.
+Routine dependency maintenance operates on current environments rather than
+rewriting historical requirements or receipts.
+
+## Compatibility and remaining work
+
+Version 0.4.0 adds the registry CLI and leaves `native-decision-trial`, bundle
+versions, median/expectation semantics and prior admission routes unchanged.
+Consumers can continue pinning 0.2.0 or 0.3.0 until they deliberately adopt the
+new interface. This source change is not a package-index release or a consumer
+rollout.
+
+The remaining programme is tracked in the
+[Conductor implementation queue](../conductor/tracks/qualification-system_20261229/index.md):
+independent task labels and native consumer comparisons, actual-device evidence,
+paired decoder qualification, held-out adaptation/export comparisons, durable
+rights-cleared remote archives and release receiving. Existing native runtime
+validators remain authoritative for model bytes, process identity, budgets,
+cleanup and admission.

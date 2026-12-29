@@ -7,8 +7,11 @@ upsert searchable memory text and run MaxSim late-interaction searches.
 
 import argparse
 import json
+import os
+import tempfile
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
+from threading import RLock
 from typing import Any, Protocol
 
 from lfm2_colbert_config import COLBERT_MODEL_ID
@@ -67,6 +70,8 @@ class ColbertAdapter(Protocol):
 
 
 class JsonlDocumentStore:
+    """Single-writer metadata with atomic replacement, not a PLAID transaction."""
+
     def __init__(self, path: Path) -> None:
         self.path = path
         self._records: dict[str, DocumentRecord] = {}
@@ -86,11 +91,27 @@ class JsonlDocumentStore:
             )
 
     def upsert(self, documents: list[DocumentRecord]) -> None:
-        for document in documents:
-            self._records[document.id] = document
+        records = self._records | {document.id: document for document in documents}
+        lines = [json.dumps(asdict(record), sort_keys=True) for record in records.values()]
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        lines = [json.dumps(asdict(record), sort_keys=True) for record in self._records.values()]
-        self.path.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+        temporary_path = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=self.path.parent,
+                prefix=f".{self.path.name}.", suffix=".tmp", delete=False,
+            ) as stream:
+                temporary_path = Path(stream.name)
+                stream.write("\n".join(lines) + ("\n" if lines else ""))
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temporary_path, self.path)
+        finally:
+            if temporary_path is not None:
+                temporary_path.unlink(missing_ok=True)
+        self._records = records
+
+    def all(self) -> list[DocumentRecord]:
+        return list(self._records.values())
 
     def get(self, document_id: str) -> DocumentRecord | None:
         return self._records.get(document_id)
@@ -106,54 +127,104 @@ class PylateColbertAdapter:
         self.model = None
         self.index = None
         self.retriever = None
+        self._requires_rebuild = False
+        self._lock = RLock()
         if not config.lazy_load:
             self._load_pylate(override=config.override_index)
 
-    def _load_pylate(self, override: bool) -> None:
-        if self.ready():
+    def _load_pylate(
+        self, override: bool, rebuild_documents: list[DocumentRecord] | None = None,
+    ) -> None:
+        if self._requires_rebuild and not override:
+            raise RuntimeError("Index update failed; an explicit rebuild is required")
+        if self.ready() and not override:
             return
         from pylate import indexes, models, retrieve
 
-        self.model = models.ColBERT(model_name_or_path=self.config.model_id)
-        if getattr(self.model.tokenizer, "pad_token", None) is None:
-            self.model.tokenizer.pad_token = self.model.tokenizer.eos_token
-        self.index = indexes.PLAID(
+        if self.model is None:
+            self.model = models.ColBERT(model_name_or_path=self.config.model_id)
+            if getattr(self.model.tokenizer, "pad_token", None) is None:
+                self.model.tokenizer.pad_token = self.model.tokenizer.eos_token
+        documents = (self.store.all() if rebuild_documents is None else rebuild_documents) if override else []
+        embeddings = self._encode_documents(documents) if documents else None
+        # Encoding can fail without resetting the index. PLAID replacement and
+        # metadata commit are still separate operations, not a crash-safe transaction.
+        self.index = None
+        self.retriever = None
+        self._requires_rebuild = True
+        index = indexes.PLAID(
             index_folder=str(self.config.index_folder),
             index_name=self.config.index_name,
             override=override,
         )
-        self.retriever = retrieve.ColBERT(index=self.index)
+        if documents:
+            index.add_documents(
+                documents_ids=[document.id for document in documents],
+                documents_embeddings=embeddings,
+            )
+        retriever = retrieve.ColBERT(index=index)
+        self.index = index
+        self.retriever = retriever
+        self._requires_rebuild = False
 
-    def upsert(self, documents: list[DocumentRecord], rebuild: bool = False) -> int:
-        clean_documents = [validate_document(document) for document in documents]
-        self._load_pylate(override=rebuild or self.config.override_index)
-        embeddings = self.model.encode(
-            [document.text for document in clean_documents],
+    def _encode_documents(self, documents: list[DocumentRecord]):
+        return self.model.encode(
+            [document.text for document in documents],
             batch_size=self.config.batch_size,
             is_query=False,
             show_progress_bar=False,
         )
-        self.index.add_documents(
-            documents_ids=[document.id for document in clean_documents],
-            documents_embeddings=embeddings,
-        )
-        self.store.upsert(clean_documents)
-        return self.store.count()
+
+    def upsert(self, documents: list[DocumentRecord], rebuild: bool = False) -> int:
+        # One adapter serializes FastAPI's synchronous requests. Separate processes
+        # or adapters still need separate storage; this is not a cross-store transaction.
+        with self._lock:
+            clean_documents = [validate_document(document) for document in documents]
+            rebuild = rebuild or (
+                self.config.override_index and not self.ready() and not self._requires_rebuild
+            )
+            if rebuild:
+                merged = {document.id: document for document in self.store.all()}
+                merged.update({document.id: document for document in clean_documents})
+                self._load_pylate(override=True, rebuild_documents=list(merged.values()))
+            else:
+                self._load_pylate(override=False)
+                if clean_documents:
+                    embeddings = self._encode_documents(clean_documents)
+                    try:
+                        self.index.add_documents(
+                            documents_ids=[document.id for document in clean_documents],
+                            documents_embeddings=embeddings,
+                        )
+                    except Exception:
+                        self._requires_rebuild = True
+                        raise
+            if clean_documents:
+                try:
+                    self.store.upsert(clean_documents)
+                except Exception:
+                    # The index may now be ahead of metadata. Do not serve that state.
+                    self._requires_rebuild = True
+                    raise
+            return self.store.count()
 
     def search(self, query: str, k: int = 10, subset: list[str] | None = None) -> list[SearchResult]:
-        query_text = validate_query(query)
-        self._load_pylate(override=self.config.override_index)
-        embeddings = self.model.encode(
-            [query_text],
-            batch_size=self.config.batch_size,
-            is_query=True,
-            show_progress_bar=False,
-        )
-        kwargs: dict[str, Any] = {"queries_embeddings": embeddings, "k": k}
-        if subset:
-            kwargs["subset"] = subset
-        raw_results = self.retriever.retrieve(**kwargs)
-        return [self._hydrate_result(item) for item in raw_results[0]]
+        with self._lock:
+            query_text = validate_query(query)
+            self._load_pylate(override=(
+                self.config.override_index and not self.ready() and not self._requires_rebuild
+            ))
+            embeddings = self.model.encode(
+                [query_text],
+                batch_size=self.config.batch_size,
+                is_query=True,
+                show_progress_bar=False,
+            )
+            kwargs: dict[str, Any] = {"queries_embeddings": embeddings, "k": k}
+            if subset:
+                kwargs["subset"] = subset
+            raw_results = self.retriever.retrieve(**kwargs)
+            return [self._hydrate_result(item) for item in raw_results[0]]
 
     def _hydrate_result(self, item: dict[str, Any]) -> SearchResult:
         document_id = str(item["id"])
@@ -172,7 +243,10 @@ class PylateColbertAdapter:
         return self.store.count()
 
     def ready(self) -> bool:
-        return self.model is not None and self.index is not None and self.retriever is not None
+        return (
+            not self._requires_rebuild
+            and self.model is not None and self.index is not None and self.retriever is not None
+        )
 
 
 def validate_document(document: DocumentRecord) -> DocumentRecord:

@@ -92,4 +92,5 @@ jobs:
           "$RUNNER_TEMP/native-contract-venv/bin/python" -m pip install . mypy==1.19.1
           "$RUNNER_TEMP/native-contract-venv/bin/python" -m mypy --strict src/models_lang_decisions
           "$RUNNER_TEMP/native-contract-venv/bin/native-decision-trial" --help
+          "$RUNNER_TEMP/native-contract-venv/bin/model-qualification" validate --root .
           "$RUNNER_TEMP/native-contract-venv/bin/python" -c 'from importlib.resources import files; assert files("models_lang_decisions").joinpath("py.typed").is_file()'

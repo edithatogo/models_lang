@@ -6,6 +6,13 @@ Task-specific local model qualification, reproducible evaluation, fine-tuning an
 
 The [Conductor programme](conductor/index.md) coordinates the discovery-only [model candidate catalogue](catalog/candidates.json), [versioned result schema](contracts/qualification-result.schema.json), native execution evidence and consumer-owned evaluation. The [current implementation track](conductor/tracks/qualification-system_20261229/index.md) records the C1–C7 work queue and acceptance criteria. A catalogue entry, passing contract check or synthetic canary does not certify task quality. Existing Intel/OpenVINO and retrieval experiments remain part of the programme.
 
+The [qualification registry and selection interface](docs/qualification-registry.md)
+provides offline validation of exact evidence records and deterministic filtering
+by task, hardware, rights and measured constraints. Its [generated status page](docs/qualification-status.md)
+keeps passing and failed functional observations visible. The initial registry
+contains no passing task qualification, so task selection returns an explicit
+`no_match`; selecting evidence never authorises model execution.
+
 The [decision trial queue](catalog/decision-trials.json) includes Base Labs Mammoth 27B and Elephant 9B, plus NVIDIA Nemotron 3.5 Decision 8B BF16. Run `python3 training/decision_models/plan_trials.py` to resolve the pinned models, baselines and consumer task owners without downloads or inference. See the [trial plan](conductor/tracks/local-model-qualification_20261108/decision-trials-20261216.md) for native protocols and qualification steps.
 
 The [native trial package](docs/native-decision-trials.md) supplies typed response validation, order-preserving request bundles, explicit replay and a bounded loopback recorder. Its prospective synthetic canary is separate from consumer benchmarks. Offline CI and replay do not establish model quality.
@@ -51,6 +58,18 @@ Existing experimental artifacts include:
 - OpenVINO IR conversion for the exported ONNX model
 
 ## Verification Commands
+
+After the lightweight [development environment setup](CONTRIBUTING.md#development-and-validation),
+run the complete active offline gate:
+
+```sh
+.venv/bin/python tools/check.py
+```
+
+The [checker](tools/check.py) validates source guards, the registry and generated
+status, both active test directories and strict package typing. On Windows use
+`.venv\Scripts\python.exe`. The following focused tests and lane-specific
+experiment commands use their documented runtime environments:
 
 ```powershell
 python -m pytest training\tests\test_intel_lora_config.py

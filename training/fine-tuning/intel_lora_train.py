@@ -24,8 +24,13 @@ class IpexResolution:
 @dataclass(frozen=True)
 class TrainingConfig:
     model_id: str = "LiquidAI/lfm2.5-1.2b-instruct"
+    model_revision: str | None = None
     dataset_id: str | None = None
+    dataset_revision: str | None = None
     dataset_split: str = "train"
+    eval_split: str | None = None
+    eval_max_samples: int = 128
+    seed: int = 42
     max_length: int = 1024
     output_dir: Path = Path("training/fine-tuning/lfm2.5-1.2b-intel-lora")
     max_steps: int = 5
@@ -125,10 +130,10 @@ def tokenize_training_example(example: dict[str, Any], tokenizer, max_length: in
     return tokenized
 
 
-def load_streaming_dataset(dataset_id: str, split: str):
+def load_streaming_dataset(dataset_id: str, split: str, revision: str | None = None):
     from datasets import load_dataset
 
-    return load_dataset(dataset_id, split=split, streaming=True)
+    return load_dataset(dataset_id, split=split, revision=revision, streaming=True)
 
 
 def load_model_metadata(metadata_dir: Path, local_files_only: bool = True):
@@ -168,19 +173,32 @@ def preflight_model_metadata(
 def run_training(config: TrainingConfig) -> None:
     if config.dataset_id is None:
         raise ValueError("--dataset-id is required for training")
+    if type(config.eval_max_samples) is not int or config.eval_max_samples <= 0:
+        raise ValueError("--eval-max-samples must be a positive integer")
+    if config.eval_split is not None:
+        if not config.eval_split.strip():
+            raise ValueError("--eval-split must be non-empty")
+        if config.eval_split.strip() == config.dataset_split.strip():
+            raise ValueError("--eval-split must differ from --dataset-split")
 
     import torch
     from peft import LoraConfig, get_peft_model
-    from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments
+    from transformers import (
+        AutoModelForCausalLM, AutoTokenizer, DataCollatorForSeq2Seq,
+        Trainer, TrainingArguments, set_seed,
+    )
 
+    set_seed(config.seed)
     ipex_resolution = resolve_ipex(config.use_ipex, config.require_ipex)
     dtype = torch_dtype(config.dtype)
 
-    tokenizer = AutoTokenizer.from_pretrained(config.model_id)
+    tokenizer = AutoTokenizer.from_pretrained(config.model_id, revision=config.model_revision)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    model = AutoModelForCausalLM.from_pretrained(config.model_id, torch_dtype=dtype)
+    model = AutoModelForCausalLM.from_pretrained(
+        config.model_id, revision=config.model_revision, torch_dtype=dtype
+    )
     model = optimize_model_with_ipex(model, ipex_resolution, config.dtype)
 
     lora_config = LoraConfig(
@@ -193,9 +211,24 @@ def run_training(config: TrainingConfig) -> None:
     )
     model = get_peft_model(model, lora_config)
 
-    dataset = load_streaming_dataset(config.dataset_id, config.dataset_split)
+    dataset = load_streaming_dataset(
+        config.dataset_id, config.dataset_split, revision=config.dataset_revision
+    )
     tokenized_dataset = dataset.map(
         lambda example: tokenize_training_example(example, tokenizer, config.max_length)
+    )
+    eval_dataset = None
+    if config.eval_split is not None:
+        eval_dataset = load_streaming_dataset(
+            config.dataset_id, config.eval_split, revision=config.dataset_revision
+        ).take(config.eval_max_samples).map(
+            lambda example: tokenize_training_example(example, tokenizer, config.max_length)
+        )
+
+    # Preserve supplied causal labels, including real EOS tokens; mask only padding.
+    collator = DataCollatorForSeq2Seq(
+        tokenizer=tokenizer, model=None, padding=True,
+        label_pad_token_id=-100, return_tensors="pt",
     )
 
     args = TrainingArguments(
@@ -203,18 +236,27 @@ def run_training(config: TrainingConfig) -> None:
         max_steps=config.max_steps,
         learning_rate=config.learning_rate,
         per_device_train_batch_size=config.per_device_train_batch_size,
+        per_device_eval_batch_size=config.per_device_train_batch_size,
         gradient_accumulation_steps=config.gradient_accumulation_steps,
         bf16=config.dtype == "bf16",
         fp16=False,
         logging_steps=1,
         save_steps=max(1, config.max_steps),
         report_to=[],
+        seed=config.seed,
+        data_seed=config.seed,
+        prediction_loss_only=True,
     )
 
-    trainer = Trainer(model=model, args=args, train_dataset=tokenized_dataset)
+    trainer = Trainer(
+        model=model, args=args, train_dataset=tokenized_dataset,
+        eval_dataset=eval_dataset, data_collator=collator,
+    )
     trainer.train()
     model.save_pretrained(config.output_dir)
     tokenizer.save_pretrained(config.output_dir)
+    if eval_dataset is not None:
+        trainer.save_metrics("eval", trainer.evaluate())
 
 
 def parse_args() -> tuple[TrainingConfig, Path, bool]:
@@ -226,8 +268,13 @@ def parse_args() -> tuple[TrainingConfig, Path, bool]:
         default=Path("training/fine-tuning/lfm2.5-1.2b-instruct-meta"),
     )
     parser.add_argument("--model-id", default=TrainingConfig.model_id)
+    parser.add_argument("--model-revision", help="Exact model commit for reproducible training")
     parser.add_argument("--dataset-id")
+    parser.add_argument("--dataset-revision", help="Exact dataset commit for reproducible training")
     parser.add_argument("--dataset-split", default=TrainingConfig.dataset_split)
+    parser.add_argument("--eval-split", help="Separate evaluation split from the same dataset revision")
+    parser.add_argument("--eval-max-samples", type=int, default=TrainingConfig.eval_max_samples)
+    parser.add_argument("--seed", type=int, default=TrainingConfig.seed)
     parser.add_argument("--max-length", type=int, default=TrainingConfig.max_length)
     parser.add_argument("--output-dir", type=Path, default=TrainingConfig.output_dir)
     parser.add_argument("--max-steps", type=int, default=TrainingConfig.max_steps)
@@ -241,8 +288,13 @@ def parse_args() -> tuple[TrainingConfig, Path, bool]:
 
     config = TrainingConfig(
         model_id=args.model_id,
+        model_revision=args.model_revision,
         dataset_id=args.dataset_id,
+        dataset_revision=args.dataset_revision,
         dataset_split=args.dataset_split,
+        eval_split=args.eval_split,
+        eval_max_samples=args.eval_max_samples,
+        seed=args.seed,
         max_length=args.max_length,
         output_dir=args.output_dir,
         max_steps=args.max_steps,
