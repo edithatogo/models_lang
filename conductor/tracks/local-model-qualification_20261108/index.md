@@ -550,7 +550,7 @@ tree `d6922fe9134623930466ea56bca781920515ebd8`, with all 85 hosted Liquid
 tests and seven applicable checks passing. The separate consumer
 [benchmark #744](https://github.com/edithatogo/repository-standards/pull/744)
 was received at `d351a76c1964af2f12f6fb899951c5ebd890611e`, after protected
-receiving and 4,452 passing hosted tests with 125 explicit skips. It uses the
+receiving and 4,452 hosted tests with 125 explicit skips and no failures. It uses the
 unchanged D03 authored cohort and native 0.2.0 dependency; it supplies no model
 observations or ranking-quality qualification itself.
 
@@ -591,3 +591,27 @@ ordinary receiving independently. No scanner rules, pins, admission registry,
 workflow, model condition or workload budget change. A passing fresh canary
 will establish functional execution only; evidence receiving and task-quality
 qualification remain separate recorded work.
+
+### 29 December — bounded Liquid execution and exact consumer replay passed
+
+[Repair #61](https://github.com/edithatogo/models_lang/pull/61) was received at
+`960c5b3d8d21398532200169c6c5bc6f0944687e`, matching independently reviewed
+and hosted test-merge tree `9dac947dc014662563e94ed53e61848535c94cce`.
+All 92 hosted Liquid tests, six applicable PR checks and four post-merge push
+workflows passed. The separate raw-evidence #60 remains unreceived.
+
+[Manual run 52437603316](https://github.com/edithatogo/models_lang/actions/runs/52437603316)
+then passed all eight native requests and 100 answers, including successful
+worker exit, verified terminal-memory proof and confirmed owned cleanup. Native
+work took 156.946 seconds, with the longest request 27.875 seconds and verified
+kernel memory peak 1,202,970,624 bytes. Every frozen limit remains unchanged.
+The original artifact ZIP and all ten manifest entries were verified and the
+unchanged archive was checkpointed in the owner's saved files.
+
+The exact consumer 0.2.0 replay also passed for all eight rows and 100 answers.
+All actual advice was maintainer review; no row was eligible for reranking and
+no reranker observation was created. The native canary remains unqualified for
+task accuracy, calibration, ranking benefit and routine service admission.
+The [complete functional receipt and remaining work](liquid-cpu-functional-receipt-20261229.md)
+records the artifact identity, actual measurements, source/consumer bindings,
+unchanged earlier failures and separate evidence-receiving boundary.
