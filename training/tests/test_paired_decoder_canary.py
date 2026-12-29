@@ -1083,12 +1083,14 @@ HTTPServer(("127.0.0.1",int(port)),Handler).serve_forever()
         return result, calls
 
     def test_load_conditions_are_exact_and_native_entrypoint_is_held(self):
+        from unittest.mock import patch
         ordinals = self.load.load_ordinals(self.inputs)
         self.assertEqual(list(ordinals), ["standard", "dflash2", "dspark"])
         for method, ordinal in ordinals.items():
             plan = self.fixture.adapter.arm_plan(self.inputs, ordinal)
             self.assertEqual(plan["decoder_mode"], "none" if method == "standard" else "draft-" + method)
-        with self.assertRaisesRegex(ValueError, "held"):
+        with patch.object(self.load, "NATIVE_LOAD_ONLY_ENABLED", False), \
+                self.assertRaisesRegex(ValueError, "held"):
             self.load.run_native_load_only(self.inputs, "standard", self.root, self.root,
                                            self.root, self.root / "native", self.fixture.metadata(),
                                            event={}, environment={}, budget_end=0)

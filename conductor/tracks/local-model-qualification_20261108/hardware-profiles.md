@@ -59,7 +59,7 @@ absent from the current record.
 
 The current session has no configured connection to the user's personal
 Windows, Mac, NAS or mobile devices. The inventory collector and six-label
-standard hosted workflow are implemented in a source candidate, with actual
-hosted receipts and receiving pending. Personal-device measurements require an
+standard hosted workflow were received in [PR #69](https://github.com/edithatogo/models_lang/pull/69),
+with all six hosted collections passing. Personal-device measurements require an
 accessible connection or a receipt collected on that device; neither a hosted
 runner result nor the local executor substitutes for that evidence.

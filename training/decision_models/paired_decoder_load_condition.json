@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "condition_id": "lfm3-text-load-only-public-cpu-20261229",
+  "purpose": "personal_noncommercial_synthetic_load_readiness",
+  "methods": [
+    "standard",
+    "dflash2",
+    "dspark"
+  ],
+  "inference_attempts": 0,
+  "qualification_admission": "none",
+  "original_paired_inference_enabled": false,
+  "prior_source": "https://github.com/edithatogo/models_lang/pull/50",
+  "prior_reader_observation": "https://github.com/edithatogo/models_lang/actions/runs/51467162600",
+  "intended_use_confirmation": "https://github.com/edithatogo/models_lang/pull/33#issuecomment-7997970112",
+  "runtime": {
+    "repository": "ggml-org/llama.cpp",
+    "revision": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0",
+    "release": "b13358",
+    "filename": "llama-b13358-bin-ubuntu-x64.tar.gz",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13358/llama-b13358-bin-ubuntu-x64.tar.gz",
+    "bytes": 24399188,
+    "sha256": "ac97406113e0873a4d74eca2281ec3915c3055c3de03502e292db72653173821",
+    "server_sha256": "742960b859e995b141a47d3f6e41112aaad3077f3ed9f7708a99741e16e56f0f",
+    "observed_version": "1.1.1-dev",
+    "signer_workflow": "ggml-org/llama.cpp/.github/workflows/release-publish.yml"
+  },
+  "reader": {
+    "revision": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0",
+    "tree": "52aa7d622f95d6779209d0ca20d766b99898e6d6",
+    "source_observation": "https://github.com/edithatogo/models_lang/blob/211ae3e8bb1020abda22236b452ffa3cc2d23223/.github/workflows/cpu-native-feasibility.yml",
+    "files": [
+      {
+        "path": "LICENSE",
+        "bytes": 1078,
+        "git_blob": "e7dca554bcb802f98408383a864404e3aa4eacca"
+      },
+      {
+        "path": "gguf-py/gguf/__init__.py",
+        "bytes": 219,
+        "git_blob": "243defc4c1ca42d3713017d8902592f54ac849cd"
+      },
+      {
+        "path": "gguf-py/gguf/constants.py",
+        "bytes": 323956,
+        "git_blob": "e84fedfad5749a263625fa6ad87c9416a2a24371"
+      },
+      {
+        "path": "gguf-py/gguf/gguf.py",
+        "bytes": 478,
+        "git_blob": "651a81eb828248728f854c85c1a437b52892f275"
+      },
+      {
+        "path": "gguf-py/gguf/gguf_reader.py",
+        "bytes": 17100,
+        "git_blob": "e81268c12eafd1da3e99df6900d04526d928c53b"
+      },
+      {
+        "path": "gguf-py/gguf/gguf_writer.py",
+        "bytes": 86786,
+        "git_blob": "e8e28195f5af088310fdfc95ae2d4738d81875f2"
+      },
+      {
+        "path": "gguf-py/gguf/lazy.py",
+        "bytes": 11989,
+        "git_blob": "3aa10ec5e3d58a0576e6732e821bd1b2dd438e7e"
+      },
+      {
+        "path": "gguf-py/gguf/metadata.py",
+        "bytes": 39318,
+        "git_blob": "d5836cc68d7a96cd267e70800994bb3cc7bfcad0"
+      },
+      {
+        "path": "gguf-py/gguf/quants.py",
+        "bytes": 73179,
+        "git_blob": "4d0159af46d68f2f9e083156b51e4c1f9a42a1ba"
+      },
+      {
+        "path": "gguf-py/gguf/tensor_mapping.py",
+        "bytes": 172376,
+        "git_blob": "707797fec008caf92d097ebf3c5d2611bf662f2c"
+      },
+      {
+        "path": "gguf-py/gguf/utility.py",
+        "bytes": 13534,
+        "git_blob": "154351d8ed63c50f8a66cc0bb9152ec020414077"
+      },
+      {
+        "path": "gguf-py/gguf/vocab.py",
+        "bytes": 44624,
+        "git_blob": "9b8b87cf6be72c83cd945c8adf89eeeb0fd82a25"
+      },
+      {
+        "path": "gguf-py/pyproject.toml",
+        "bytes": 1406,
+        "git_blob": "3059e3716f9160dcdcf6a7232e70e5ebf54fe2cf"
+      }
+    ],
+    "wheel_lock_path": "conductor/tracks/local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/nemotron-cpu-runtime-wheel-lock.json",
+    "wheel_lock_sha256": "1af6b68c25efb3e4919a4bc73b01523ca9cd11a415045166de1780884fd3c9d2",
+    "versions": {
+      "numpy": "2.5.5",
+      "pyyaml": "6.0.5"
+    },
+    "python_version": [
+      3,
+      12
+    ]
+  },
+  "licence": {
+    "bytes": 10574,
+    "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+    "git_blob": "25e731c697c4fe4c52ee654cedf7106a827748d2"
+  },
+  "bounds": {
+    "maximum_spend_usd": 0,
+    "logical_cpus": 4,
+    "minimum_effective_available_memory_bytes": 12884901888,
+    "minimum_disk_free_bytes": 4294967296,
+    "overall_seconds": 3300,
+    "ready_seconds": 45,
+    "task_seconds": 90,
+    "cleanup_seconds": 10,
+    "rest_seconds": 2,
+    "poll_seconds": 0.25,
+    "maximum_observed_rss_bytes": 8589934592,
+    "minimum_observed_available_bytes": 2147483648,
+    "asset_transfer_seconds": 100,
+    "runtime_transfer_seconds": 90,
+    "source_transfer_seconds": 25,
+    "reader_seconds": 55
+  }
+}
