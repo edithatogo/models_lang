@@ -1,6 +1,6 @@
 # QS-04: devices and runtimes
 
-**Status: inventory #69, native load condition #70 and source-backed correction/evidence #72 received. Receiving privacy reconciliation and a corrected three-profile observation remain open. The frozen greedy controller is implemented with execution disabled. Native decoder and task qualification remain open.**
+**Status: inventory #69, native load condition #70, correction/evidence #72 and disabled greedy controller #76 received. The explicit full-history audit found three historical metadata checksums requiring exact reviews; producer #767 is received and a fresh consumer audit remains open. Corrected three-profile load, native decoder and task qualification remain open.**
 This is the current C2/C4/C5 work plan within the
 [qualification-system track](index.md#qs-04--device-runtime-and-optimisation).
 Initial source reconciliation used `9a44504074cf29beeb7e979b310648ec3e623882`.
@@ -286,11 +286,39 @@ received those actual-commit reviews and the historical fixture repair at
 Actions/Python checks, the privacy check and all six exact-source canaries
 passed on head `8520db2655905cd38a706df7c48117a75999d232`, including the
 repaired historical canary. Independent review and nine focused source/native
-tests also passed. The consumer now adopts that exact action revision in
-[PR #76](https://github.com/edithatogo/models_lang/pull/76); fresh receiving and
-a manual full-history scan are required before the corrected native observation.
+tests also passed. [PR #76](https://github.com/edithatogo/models_lang/pull/76) received that exact
+action revision and the disabled greedy controller at
+`6e12697f63e663822db5fb1ed1d46d2974b7966b`, preserving tree
+`7076d33fab61ef687208993066d774ede6d5f1d9`. Eight applicable PR checks and all
+six receiving push workflows passed; both native execution jobs were skipped.
 No detector rule, review limit, exclusion or required gate has been relaxed,
 and neither earlier failed privacy job is rewritten.
+
+### Explicit full-history audit
+
+The manual [full-history job](https://github.com/edithatogo/models_lang/actions/runs/52476581220/job/162340692390)
+at received `6e12697f63e663822db5fb1ed1d46d2974b7966b`, attempt 1, failed with
+six detections, three reviewed non-secrets and three blocking matches. The
+remaining matches are at lines 183, 265 and 347 of the original reader metadata
+receipt on retained branch commit `04cbc7b54fa040915b73a12a01d933a3662caf95`.
+That commit is outside main ancestry, and the file is absent from current main.
+Independent review reproduced each canonical tokenizer-manifest digest and
+matched the three asset objects to their original successful reader job.
+
+[Producer #767](https://github.com/edithatogo/repository-standards/pull/767)
+received only those three exact historical identities at
+`3ec16363f2d9fccf4c8ebdddb31100bb449429a7`, preserving reviewed tree
+`e3ea83990a698bec5520fd334aa731e52531defc`. Required policy, Actions/Python,
+privacy and all six source-replay checks passed. Twelve focused source/native
+tests and independent review passed, including a two-ref full-history replay
+that retains the failure without those reviews. The consumer adopts that exact
+producer pin here; receiving and a new full-history scan remain required. No original receipt,
+scanner rule or limit is changed, and the failed audit remains failure evidence.
+
+The same audit's Presidio text scan reported 193 advisory matches and zero
+blocking matches across 386 of 390 selected files. Four binary model artifacts
+were outside its text coverage. This is not exhaustive binary-content privacy
+clearance; details remain in the producer review record.
 
 ### Frozen greedy controller, still disabled
 
@@ -312,8 +340,8 @@ preserving the separate functional-registry work received at
 test duration 9.55 seconds). The 17 focused inert tests passed without
 model execution. Independent engineering/scientific review passed after
 checking the pinned ReaderField and speculative-startup source interfaces;
-its separate focused run passed all 17 tests and ten subtests. Normal receiving
-and the prerequisite load evidence are still required. No load result, drafting
+its separate focused run passed all 17 tests and ten subtests. Source receiving completed in #76; the prerequisite load evidence is still
+required. No load result, drafting
 activity, task score or speed gain is inferred from these checks.
 
 ### Sampled and vision readiness
