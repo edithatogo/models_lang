@@ -541,3 +541,53 @@ runtime, condition, workload, time/memory/token, isolation and spending bounds
 remain unchanged. A distinct manual run follows independent review and source
 receiving. Metadata admission is observed; model loading, tokenization, runtime
 fit, native answers, task quality and consumer promotion remain open.
+
+### 29 December — all native answers observed; final supervision failed
+
+The runtime argument repair [#59](https://github.com/edithatogo/models_lang/pull/59)
+was received at `2948ed0e419630b1cd05543ea04f6069af948fe3`, matching reviewed
+tree `d6922fe9134623930466ea56bca781920515ebd8`, with all 85 hosted Liquid
+tests and seven applicable checks passing. The separate consumer
+[benchmark #744](https://github.com/edithatogo/repository-standards/pull/744)
+was received at `d351a76c1964af2f12f6fb899951c5ebd890611e`, after protected
+receiving and 4,452 passing hosted tests with 125 explicit skips. It uses the
+unchanged D03 authored cohort and native 0.2.0 dependency; it supplies no model
+observations or ranking-quality qualification itself.
+
+[Manual run 52434072150](https://github.com/edithatogo/models_lang/actions/runs/52434072150)
+then loaded the model, measured actual complete prompt tokens, entered native
+admission and returned all eight valid responses/100 answers. Native work took
+270.751 seconds; every request was below 60 seconds and every complete input
+below 8,192 tokens, with exact native usage agreement. The
+[eleven original artifact members](https://github.com/edithatogo/models_lang/tree/05e4f9382c290cd8c6fe8132c99f0dae8bdbe03b/conductor/tracks/local-model-qualification_20261108/evidence/liquid-cpu-52434072150)
+are preserved at the immutable, unreceived #60 candidate and in the original
+Actions artifact, with independently verified ZIP and manifest identities.
+
+The overall result remains failed and unqualified: a supervision `ValueError`
+occurred during cleanup, after the last verified resource observation and
+before final worker cleanup/terminal-memory proof. External cleanup succeeded.
+The highest retained cgroup peak is 1,202,147,328 bytes, higher than the report's
+top-level peak; no complete terminal peak is inferred. Successful native
+responses are retained without changing the failed supervision status.
+
+The runtime source increment addresses ordinary exited-descendant RSS sampling
+while preserving strict live/unknown-process observations and every controller,
+deadline and terminal-evidence requirement. It requires independent review,
+receiving and a distinct bounded manual run. Actual task accuracy, calibration,
+grouped holdout, multi-candidate reranker benefit and operational admission
+remain open. The owner-confirmed use basis and all frozen limits are unchanged.
+
+### 29 December — runtime repair separated from evidence receiving
+
+The independently reviewed runtime repair passes all 92 offline and hosted
+Liquid tests. The original combined [#60](https://github.com/edithatogo/models_lang/pull/60)
+remains unreceived because its shared privacy job reports 304
+`generic-api-key` findings in the newly preserved evidence. The log is truncated;
+not all matches have been classified. The original bytes and failed check are
+retained. They are not copied into this runtime-only source increment.
+
+The unchanged two-file runtime repair and its documentation proceed through
+ordinary receiving independently. No scanner rules, pins, admission registry,
+workflow, model condition or workload budget change. A passing fresh canary
+will establish functional execution only; evidence receiving and task-quality
+qualification remain separate recorded work.

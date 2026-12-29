@@ -487,8 +487,45 @@ def _cleanup(unit: str, group: str | None, *, owned: bool, initial: dict | None,
 
 
 def _process_tree_rss(pid: int) -> int:
-    from .nemotron_cpu_canary import process_tree_rss
-    return process_tree_rss(pid)
+    """Sum live RSS, allowing only explicit retired descendants without an mm.
+
+    Linux retains a zombie/dead child's status after releasing its address
+    space, so that status has no VmRSS. Retirement also requires a singleton
+    task with no children. The worker itself must remain live; missing,
+    unreadable or ambiguous observations still fail closed.
+    """
+    if type(pid) is not int or pid <= 0:
+        raise ValueError("worker PID observation is unavailable")
+    states = {
+        "R (running)", "S (sleeping)", "D (disk sleep)", "T (stopped)",
+        "t (tracing stop)", "X (dead)", "Z (zombie)", "P (parked)", "I (idle)",
+    }
+    seen, pending, total = set(), [pid], 0
+    while pending:
+        current = pending.pop()
+        if current in seen:
+            continue
+        seen.add(current)
+        proc = Path("/proc") / str(current)
+        lines = (proc / "status").read_text().splitlines()
+        state = [line.partition(":")[2].strip() for line in lines if line.startswith("State:")]
+        rss = [line.split() for line in lines if line.startswith("VmRSS:")]
+        if len(state) != 1 or state[0] not in states:
+            raise ValueError("process state observation is unavailable")
+        if state[0] in ("Z (zombie)", "X (dead)"):
+            if current == pid or rss:
+                raise ValueError("retired process RSS observation is ambiguous")
+            tasks = list((proc / "task").iterdir())
+            if (tasks != [proc / "task" / str(current)]
+                    or (tasks[0] / "children").read_text().split()):
+                raise ValueError("retired descendant task or child observation is ambiguous")
+            continue
+        if len(rss) != 1 or len(rss[0]) != 3 or rss[0][2] != "kB":
+            raise ValueError("process RSS observation is unavailable")
+        total += _integer(rss[0][1]) * 1024
+        for task in (proc / "task").iterdir():
+            pending.extend(_integer(child) for child in (task / "children").read_text().split())
+    return total
 
 
 def monitor_service(unit: str, work: Path) -> dict:
@@ -499,6 +536,7 @@ def monitor_service(unit: str, work: Path) -> dict:
         "unit": unit, "status": "failed", "stop_reason": None,
         "cleanup_confirmed": False, "observed_peak_rss_bytes": None,
         "observed_cgroup_peak_bytes": None, "sampling_interval_seconds": POLL_SECONDS,
+        "observation_stage": "initial_properties",
         "rss_semantics": "Sampled process-tree RSS; shared pages may be counted twice and between-sample peaks may be missed.",
     }
     group, initial, started = None, None, None
@@ -516,20 +554,24 @@ def monitor_service(unit: str, work: Path) -> dict:
         started = _integer(initial.get("ExecMainStartTimestampMonotonic")) / 1_000_000
         _clock(started, time.monotonic())
         while True:
+            report["observation_stage"] = "service_properties"
             values = _show(unit)
             report["before_stop_properties"] = values
             if (not _owned(values, unit, work)
                     or values.get("InvocationID") != initial.get("InvocationID")):
                 owned = False
                 raise ValueError("owned service identity changed")
+            report["observation_stage"] = "receipt"
             receipt = _read_receipt(work)
             report["last_phase"] = receipt.get("phase")
             now = time.monotonic()
+            report["observation_stage"] = "deadlines"
             reason = _deadline_reason(receipt, now, started, anchors)
             if reason is not None:
                 report["stop_reason"] = reason
                 break
             if _terminal(values):
+                report["observation_stage"] = "terminal_memory"
                 terminal_memory = _terminal_memory(unit, work, receipt, initial, values)
                 report["terminal_memory"] = terminal_memory
                 terminal_peak = terminal_memory["memory_peak_bytes"]
@@ -542,6 +584,7 @@ def monitor_service(unit: str, work: Path) -> dict:
                 report["status"] = "passed" if succeeded else "failed"
                 report["stop_reason"] = None if succeeded else "worker_exit_or_evidence_failed"
                 break
+            report["observation_stage"] = "resource_readback"
             observation = service_memory(unit, expected_parent_netns=receipt.get("parent_netns"),
                                          work=work, properties=values)
             report["last_resource_observation"] = observation
@@ -551,6 +594,8 @@ def monitor_service(unit: str, work: Path) -> dict:
                 report["stop_reason"] = "isolation_or_memory_readback_failed"
                 break
             verified = True
+            report["observed_cgroup_peak_bytes"] = max(report["observed_cgroup_peak_bytes"] or 0, observation["memory_peak_bytes"])
+            report["observation_stage"] = "rss"
             try:
                 rss = _process_tree_rss(observation["main_pid"])
             except (OSError, ValueError):
@@ -560,13 +605,14 @@ def monitor_service(unit: str, work: Path) -> dict:
             if type(rss) is not int or rss <= 0:
                 raise ValueError("process-tree RSS observation unavailable")
             report["observed_peak_rss_bytes"] = max(report["observed_peak_rss_bytes"] or 0, rss)
-            report["observed_cgroup_peak_bytes"] = max(report["observed_cgroup_peak_bytes"] or 0, observation["memory_peak_bytes"])
+            report["observation_stage"] = "resource_limits"
             if rss > MEMORY_MAX or observation["memory_current_bytes"] > MEMORY_MAX:
                 report["stop_reason"] = "observed_memory_limit_exceeded"
                 break
             if any(observation["memory_events"][key] > 0 for key in ("oom", "oom_kill")):
                 report["stop_reason"] = "kernel_oom_observed"
                 break
+            report["observation_stage"] = "sampling_wait"
             time.sleep(POLL_SECONDS)
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, ImportError, subprocess.SubprocessError, KeyboardInterrupt) as error:
         report["stop_reason"] = "supervision_observation_failed:" + type(error).__name__
