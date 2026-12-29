@@ -125,3 +125,31 @@ does not establish personal-device support, sampled/vision behavior or
 independent task quality. Personal-device testing remains the user's local
 follow-up. Detailed counts and remaining receiving work are in the
 [current QS-04 note](../qualification-system_20261229/qs04-devices-runtimes.md#third-native-greedy-observation-independently-verified).
+
+## Fourth greedy repeat and two actual hosts — 29 December 2026
+
+The preceding checkpoints remain unchanged. The
+[fourth-run record](../qualification-system_20261229/evidence/native-greedy-20261229/run-52505309411/README.md)
+on source `a821010dd77dd107ccb457929ac8157a6c85b5dc` preserves a failed
+result: 38 completed, one failed and 25 unattempted arms. DFlash2 completed
+16/16 matching pairs; DSpark completed 3/16 before a missing live cleanup RSS
+observation. All attempted cleanup/rest and zero-exit proofs remain valid;
+they do not repair that failure. The underlying reader exception is unknown.
+
+| Actual run | Observed CPU | Selected CPU library |
+| --- | --- | --- |
+| `52502286928` | Xeon Platinum 8573C | `libggml-cpu-sapphirerapids.so` |
+| `52505309411` | Xeon Platinum 8370C | `libggml-cpu-icelake.so` |
+
+Both hosts were standard public Ubuntu 24.04 x86_64 allocations with four
+CPUs. The independent comparison matches all 32 corresponding DFlash2 output
+token arrays, contents, stops, prompt identities and scoring records. This
+supports repeated output under the declared public host class, not identical
+device/backend replication. DSpark and the full condition have only one
+complete run. No personal-device support or general performance claim follows.
+
+The evidence and thirteen-record functional registry are prepared for receiving.
+Diagnostic-only and disabled sampled source are not yet received; sampled
+activation, vision and task qualification remain open. Personal-device inventory
+and runtime testing remain the user's local follow-up, with no connection
+provisioning requested.

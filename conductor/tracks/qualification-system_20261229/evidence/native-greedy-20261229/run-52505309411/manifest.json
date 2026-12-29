@@ -1,0 +1,88 @@
+{
+  "archive": {
+    "filename": "models-lang-qs04-greedy-52505309411.zip",
+    "members": 663,
+    "original_json_bytes": 1846193,
+    "original_json_files": 563,
+    "scope": "complete_bounded_export",
+    "sha256": "7ba3407c5e8583bcd353a75a419033fe01756a4ed73bd3d29e05228c3cbba322",
+    "size_bytes": 2807956
+  },
+  "archive_validation_scope": "All ZIP members matched their retained bytes and CRC checks; all original JSON matched the full reconstruction manifest. External archive retrieval is not performed by the registry.",
+  "diagnostics": {
+    "complete": 88,
+    "complete_file_byte_proofs": 646,
+    "identity_links_verified": 647,
+    "missing_declared_exports": [],
+    "partial": [
+      {
+        "declared_full_bytes": 64511,
+        "full_file_verified": false,
+        "path": "runtime-help.log",
+        "retained_bytes": 8192
+      }
+    ]
+  },
+  "evidence_kind": "derived_receiving_manifest",
+  "export_summary": {
+    "all_json_exported": true,
+    "artifact_uploads": 0,
+    "evidence_kind": "paired_load_log_export",
+    "json_bytes": 1846193,
+    "weight_bytes_exported": 0
+  },
+  "json_bytes": 1846193,
+  "json_count": 563,
+  "native_job_id": 162437474216,
+  "native_summary": {
+    "archive_member": "native-summary.json",
+    "sha256": "6baf941dca26436b0d28a2857b430f119749bf7e147fbc277a0cf36809547e02",
+    "size_bytes": 49012
+  },
+  "portable_receipts": [
+    {
+      "archive_member": "dflash2-receipt.json",
+      "sha256": "21f7160dd1cc287050e8d83831990ab645f224daa429221e62445525b45e4e62",
+      "size_bytes": 22380
+    },
+    {
+      "archive_member": "dspark-receipt.json",
+      "sha256": "3a699102a5b7e8447e96588b38a24601297d0337b4fefb3189b37c69e178fbef",
+      "size_bytes": 19145
+    }
+  ],
+  "producer_evidence_manifest": {
+    "archive_member": "evidence-manifest.json",
+    "sha256": "a6e96ef4ba4de94251f2f08b139d58ec76fcb453392405c169698ca76cefc86c",
+    "size_bytes": 94744
+  },
+  "receipt": {
+    "archive_member": "receipt.json",
+    "sha256": "8e28588052b8a754e8d3ea66fa5e5379af63000cf328ab4c30c1b99896209c20",
+    "size_bytes": 3295
+  },
+  "reconstruction_manifest": {
+    "archive_member": "manifest.json",
+    "sha256": "0ae27fe9fd361cec2800d8f37c62d36a13776b45e9d133179ae9aafc7aac402e",
+    "size_bytes": 125628
+  },
+  "repository": "edithatogo/models_lang",
+  "repository_import": {
+    "complete_git_archive": false,
+    "members": [
+      "receipt.json",
+      "manifest.json",
+      "receiving-review.json",
+      "rights-review.json",
+      "README.md"
+    ],
+    "scope": "receiving_subset"
+  },
+  "run_attempt": 1,
+  "run_id": 52505309411,
+  "run_url": "https://github.com/edithatogo/models_lang/actions/runs/52505309411",
+  "schema_version": 1,
+  "source_sha": "a821010dd77dd107ccb457929ac8157a6c85b5dc",
+  "source_tree": "7fb4156cf0eb83aefd57731f028fcf3a65263b16",
+  "source_url": "https://github.com/edithatogo/models_lang/actions/runs/52505309411/job/162437474216"
+}

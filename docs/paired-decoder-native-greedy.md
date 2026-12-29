@@ -9,11 +9,12 @@ support on another device.
 The [controller](../training/decision_models/paired_decoder_native_condition.py),
 [condition](../training/decision_models/paired_decoder_native_condition.json) and
 [workflow](../.github/workflows/paired-decoder-native-greedy.yml) are separate
-from the historical held protocol. **The third native run completed all 64
-arms, with token/stop agreement and draft activity for both methods; independent
-evidence verification passed.** Archive and registry receiving remain pending.
-Both earlier native failures are preserved. C4 run-twice reproducibility,
-native sampled/vision execution and independent task qualification remain open.
+from the historical held protocol. **One full 64-arm run completed; the fourth
+repeat failed at 38 completed / 1 failed / 25 unattempted.** DFlash2 output
+repeats across two observed CPU/backends, while DSpark/full-condition repetition
+remains incomplete. Evidence/registry, diagnostic-only source and disabled
+sampled-source receiving remain pending. All failures are preserved; native
+sampled/vision execution and independent task qualification remain open.
 
 ## Prerequisites and execution boundary
 
@@ -108,13 +109,34 @@ The [QS-04 receiving note](../conductor/tracks/qualification-system_20261229/qs0
 records the export counts and diagnostic excerpt limit. Archive and registry
 receiving remain pending.
 
-This is the first complete fresh greedy run. C4's separate run-twice criterion
-remains open; a separately reviewed fourth fresh attempt-1 run may follow.
-Within-run repetitions and earlier partial failures do not establish
-reproducibility. The held sampled plan/echo contract and offline replay remain
-separate from native sampled execution. Both prior failures and their original
-counts remain unchanged; the completed canary supplies no independent task
-qualification or native sampled/vision result.
+The [fourth fresh attempt](https://github.com/edithatogo/models_lang/actions/runs/52505309411/job/162437474216)
+ran source `a821010dd77dd107ccb457929ac8157a6c85b5dc`, attempt 1, and
+failed with **38 completed / 1 failed / 25 unattempted arms**. DFlash2 completed
+16/16 matching pairs with draft activity; DSpark completed 3/16 before arm
+`038` failed a live cleanup RSS observation despite known available headroom.
+All 39 attempted arms retain cleanup/rest and zero exits. The failed response
+is retained and unscored; its terminal acknowledgement and later exits do not
+repair the missing live observation. The underlying reader exception and
+process/thread transition were not retained.
+
+The [fourth-run bundle](../conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52505309411/README.md)
+preserves this failure and the independent comparison: all 32 corresponding
+DFlash2 token arrays, contents, stops, prompt identities and scoring records
+match the complete third run. The actual host/backend changed from Xeon
+8573C with `libggml-cpu-sapphirerapids.so` to Xeon 8370C with
+`libggml-cpu-icelake.so`. Both are four-CPU public Ubuntu 24.04 allocations.
+This is repeated output under that declared class, not identical-device/backend
+replication. **DSpark and the complete 64-arm condition still have one complete
+run.** The prepared registry preserves all observations in thirteen functional
+records; archive and registry receiving remain pending.
+
+The diagnostic-only source update is not yet received and changes no lifecycle
+limit or failure decision. The reviewed disabled sampled native candidate and
+its separate strict activation/manual workflow are also not received or enabled.
+One bounded diagnostic sampled observation can follow those receiving steps
+and the reviewed failure disposition; full-condition C4 repetition remains a
+separate acceptance question. The completed greedy canary supplies no independent
+task qualification or native sampled/vision result.
 
 The workflow accepts only an explicit manual
 first-attempt dispatch on received `edithatogo/models_lang` main. It selects
