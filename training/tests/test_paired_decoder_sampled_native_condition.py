@@ -145,32 +145,36 @@ class SampledNativeConditionTests(unittest.TestCase):
         sampled.ledger._put(directory / "supervision.json", proof)
         return directory
 
-    def test_condition_is_held_with_full_frozen_scope_and_explicit_budget_arithmetic(self):
-        value = sampled.plan()
-        self.assertFalse(value["execution_enabled"])
-        self.assertFalse(sampled.NATIVE_SAMPLED_ENABLED)
-        self.assertIsNone(value["condition"]["received_sampled_activation"])
-        self.assertEqual((self.source["planned_pairs"], self.source["planned_arm_slots"]), (128, 256))
-        self.assertEqual(self.source["all_extensions"]["planned_pairs"], 288)
-        arithmetic = value["budget_derivation"]
-        self.assertEqual(arithmetic["all_dflash2_arm_phase_seconds"], 128 * 147)
-        self.assertEqual(arithmetic["bounded_preparation_subprocess_and_transfer_seconds"], 1350)
-        self.assertEqual(arithmetic["remaining_overhead_allowance_seconds"], 384)
-        self.assertEqual(arithmetic["next_arm_json_file_reservations"], 14)
-        self.assertEqual(arithmetic["next_arm_diagnostic_file_reservations"], 2)
-        self.assertEqual(arithmetic["maximum_diagnostic_file_bytes"], 4 * 1024 ** 2)
-        self.assertEqual(arithmetic["maximum_exported_diagnostic_bytes"], 16 * 1024 ** 2)
-        self.assertEqual(arithmetic["maximum_existing_diagnostic_bytes_before_another_arm"], 8 * 1024 ** 2)
-        self.assertFalse(arithmetic["completion_guaranteed"])
-        self.assertEqual(sampled.native.read_condition()["bounds"]["overall_seconds"], 3300)
-        self.assertEqual(sampled.native.MAX_EVIDENCE_BYTES, 4 * 1024 ** 2)
-        with patch.object(sampled, "_bound_context", side_effect=AssertionError("no context probe")), \
-                patch.object(sampled.acquisition, "_prepare", side_effect=AssertionError("no acquisition")):
-            with self.assertRaisesRegex(ValueError, "held"):
-                sampled.execute(self.root / "not-created")
-            with self.assertRaisesRegex(ValueError, "held"):
-                sampled.worker(self.root / "not-created", 0, time.monotonic() + 10)
-        self.assertFalse((self.root / "not-created").exists())
+    def test_held_condition_keeps_full_scope_budget_and_no_execution(self):
+        held = copy.deepcopy(self.condition)
+        held.update(execution_enabled=False, received_sampled_activation=None)
+        with patch.object(sampled, "NATIVE_SAMPLED_ENABLED", False), \
+                patch.object(sampled, "read_condition", return_value=held):
+            value = sampled.plan()
+            self.assertFalse(value["execution_enabled"])
+            self.assertFalse(sampled.NATIVE_SAMPLED_ENABLED)
+            self.assertIsNone(value["condition"]["received_sampled_activation"])
+            self.assertEqual((self.source["planned_pairs"], self.source["planned_arm_slots"]), (128, 256))
+            self.assertEqual(self.source["all_extensions"]["planned_pairs"], 288)
+            arithmetic = value["budget_derivation"]
+            self.assertEqual(arithmetic["all_dflash2_arm_phase_seconds"], 128 * 147)
+            self.assertEqual(arithmetic["bounded_preparation_subprocess_and_transfer_seconds"], 1350)
+            self.assertEqual(arithmetic["remaining_overhead_allowance_seconds"], 384)
+            self.assertEqual(arithmetic["next_arm_json_file_reservations"], 14)
+            self.assertEqual(arithmetic["next_arm_diagnostic_file_reservations"], 2)
+            self.assertEqual(arithmetic["maximum_diagnostic_file_bytes"], 4 * 1024 ** 2)
+            self.assertEqual(arithmetic["maximum_exported_diagnostic_bytes"], 16 * 1024 ** 2)
+            self.assertEqual(arithmetic["maximum_existing_diagnostic_bytes_before_another_arm"], 8 * 1024 ** 2)
+            self.assertFalse(arithmetic["completion_guaranteed"])
+            self.assertEqual(sampled.native.read_condition()["bounds"]["overall_seconds"], 3300)
+            self.assertEqual(sampled.native.MAX_EVIDENCE_BYTES, 4 * 1024 ** 2)
+            with patch.object(sampled, "_bound_context", side_effect=AssertionError("no context probe")), \
+                    patch.object(sampled.acquisition, "_prepare", side_effect=AssertionError("no acquisition")):
+                with self.assertRaisesRegex(ValueError, "held"):
+                    sampled.execute(self.root / "not-created")
+                with self.assertRaisesRegex(ValueError, "held"):
+                    sampled.worker(self.root / "not-created", 0, time.monotonic() + 10)
+            self.assertFalse((self.root / "not-created").exists())
 
     def test_sampled_context_is_separate_and_activation_placeholders_remain_held(self):
         fixture = load_fixtures.LoadConditionTests()

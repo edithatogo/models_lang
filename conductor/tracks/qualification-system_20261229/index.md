@@ -53,7 +53,7 @@ Work-package IDs are local to this track and do not renumber C1–C7 or consumer
 | QS-01 / P0 | C1, C4, C7 | Consolidate current documentation and historical ledger; provide one deterministic command covering all active offline tests, catalogue/contract checks and conflict markers; run it in ordinary PR CI. Preserve existing specialised CI and CodeQL. Keep historical evidence outside automatic dependency updates. | Received in #64 for the common harness and provenance guards; hosted checks passed and quality issues were reconciled |
 | QS-02 / P1 | C1, C4, C5, C7 | Add a versioned qualification registry with exact identities, evidence links, statuses, units, denominators and invalidation; validate offline. Add deterministic constraint selection that returns qualifying exact profiles or an explicit no-match. Preserve v1 historical result compatibility. | Initial registry, selector and generated report received in #64; no task-qualified entry inferred |
 | QS-03 / P0 | C3, C5, C7 | Complete useful consumer decision/reranker comparisons with independent labels and grouped holdout; compare deterministic, classical, native-decision, structured-generative and conditional-rerank routes on matched inputs and budgets. | Review-only intake received in #67; compatible collector profile implemented. Qwen acquisition repair, paired native observations and independent labels remain open |
-| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Six hosted inventories and 3/3 text load profiles observed. One complete 64-arm greedy run; fourth repeat failed at 38/1/25 completed/failed/unattempted. DFlash2 repeated all 16 pairs across two observed CPU/backends; DSpark/full-condition repetition remains incomplete. Evidence and thirteen functional records received in #83. Diagnostic-only and disabled sampled collector/receiver/workflow source are prepared for receiving; real activation, vision and task qualification remain open. Personal testing is user-owned |
+| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Six hosted inventories and 3/3 text load profiles observed. One complete 64-arm greedy run; fourth repeat failed at 38/1/25 completed/failed/unattempted. DFlash2 repeated all 16 pairs across two observed CPU/backends; DSpark/full-condition repetition remains incomplete. Evidence and thirteen functional records received in #83. Diagnostic-only and sampled source are received in #84. Separate manual activation binds that source; native sampled observations, vision and task qualification remain open. Personal testing is user-owned |
 | QS-05 / P2 | C3, C4, C5, C6 | Make training/retrieval preparation reproducible; pin source/data revisions, seeds and splits; validate all dataset rows; improve retrieval persistence where evidenced. Compare prompt/retrieval/calibration before adaptation and compare exports on a held-out set. | Bounded revision/seed, Intel evaluation/padding, grouped ColBERT validation and sidecar corrections received in #64; scientific and runtime validation remain |
 | QS-06 / P1–P2 | C1, C7 | Version releases and compatibility; preserve large permitted evidence at immutable archive revisions; generate reports from the registry; verify effective repository protection and settle root code licensing. | Package source and generated report received in #64; publication, archive and owner/admin decisions remain open |
 
@@ -197,7 +197,7 @@ All 32 corresponding DFlash2 outputs match the preceding run, but the observed
 8573C/Sapphire Rapids and 8370C/Ice Lake CPU/backend profiles differ. This is
 repeated output under the declared host class, not identical-backend replication
 or a second complete full run. DSpark/full-condition C4 repetition remains open;
-the diagnostic-only correction is not yet received.
+the diagnostic-only correction is received in #84 without changing that failed result.
 Preserve separate records for the accessible executor, each hosted runner and
 any personal device. Load readiness is not decoder fidelity or task qualification.
 
@@ -227,12 +227,12 @@ The additional [saved-transaction replay](../../../training/decision_models/pair
 was independently checked and received in #81; it validates supplied
 journals while leaving runtime provenance, clocks and native execution unverified.
 The [disabled native sampled increment](qs04-devices-runtimes.md#disabled-native-sampled-increment)
-is a source candidate prepared for receiving, not received or enabled. It includes
-the disabled collector and a strict receiver/manual-workflow delta; the real
-activation receipt and switch changes remain separate. One bounded diagnostic DFlash2
-sampled observation can follow those receiving steps and the reviewed fourth-run
-failure disposition without changing the frozen limits or claiming full C4
-reproducibility. The
+was received in #84 at `26c4a6df3feaadc7ccd5bdd2e6b7445e8feb875e`, with nine
+applicable PR checks and eleven receiving checks passing. Its exact log export
+closes the independent full-byte replay gap. The
+[separate activation receipt](evidence/native-sampled-activation-20261229/activation.json)
+binds that source for one bounded diagnostic observation after activation
+receiving. No native sampled result or full C4 reproducibility is claimed. The
 [sampled compatibility review](evidence/native-compatibility-20261229/), received
 in #79, binds the observed text DSpark flag and pinned source: its exact probabilistic-
 draft/rejection condition is unsupported, with all 64 pairs / 128 arm slots
@@ -484,7 +484,7 @@ qualification is claimed by this ledger.
 | QS-02 registry and selection | [Qualification module](../../../src/models_lang_decisions/qualification.py), complementary [v2 result schema](../../../contracts/qualification-result-v2.schema.json) and [registry schema](../../../contracts/qualification-registry.schema.json); constrained selection and generated status report | Received in #64; schema, three-record registry, selector and report checks passed; functional evidence remains ineligible for task selection |
 | QS-05 training preparation | [Intel revision/seed controls, optional bounded evaluation and dynamic padding](../../../training/fine-tuning/intel_lora_train.py) and [ColBERT complete-row normalisation, seeded grouping and final validation evaluation](../../../training/mem0/lfm2_colbert_finetune.py) | Received in #64; independent source review and the complete hosted suite passed; real training remains unqualified |
 | QS-05 sidecar correctness | [Atomic metadata replacement and real rebuild behavior](../../../training/mem0/lfm2_colbert_sidecar.py); ten focused tests cover failure preservation/reopen, rebuild after initialisation and explicit recovery after a failed index rebuild | Bounded source received in #64; native engine compatibility and durable index/metadata coordination remain open |
-| QS-03 / QS-04 native, utility and device qualification | Existing immutable experimental receipts, corrected three-profile load evidence and consumer dependencies above | One complete full greedy run and a preserved failed fourth repeat. DFlash2 output repeats across two observed CPU/backends; DSpark/full-condition repetition remains incomplete. Both receiving bundles and thirteen functional records received in #83, with all prior results retained. Diagnostic-only and disabled sampled collector/receiver/workflow source are prepared for receiving. Native sampled activation/execution, vision, personal-device testing and independent task qualification remain open |
+| QS-03 / QS-04 native, utility and device qualification | Existing immutable experimental receipts, corrected three-profile load evidence and consumer dependencies above | One complete full greedy run and a preserved failed fourth repeat. DFlash2 output repeats across two observed CPU/backends; DSpark/full-condition repetition remains incomplete. Both receiving bundles and thirteen functional records received in #83, with all prior results retained. Diagnostic-only and sampled source are received in #84; separate manual activation binds that source. Native sampled observations, vision, personal-device testing and independent task qualification remain open |
 | QS-06 archive, releases and administration | Generated registry report is included in QS-02; permitted archive route, release receipt, root licence choice and effective protection read remain separate | Open; no publication or administration change inferred |
 
 Training controls preserve optional revision arguments for compatibility. An

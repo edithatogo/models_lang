@@ -1,0 +1,127 @@
+{
+  "accounting": {
+    "held_dspark_baselines": 64,
+    "independent_task_groups": 0,
+    "planned_arm_slots": 256,
+    "planned_pairs": 128,
+    "prospective_dflash2_arm_slots": 128,
+    "prospective_dflash2_pairs": 64,
+    "unsupported_dspark_accelerated": 64
+  },
+  "current_plan": {
+    "activation_received": true,
+    "admission": "none",
+    "direct_verifier_branch_observed": false,
+    "execution_enabled": true,
+    "load_readiness_received": true,
+    "native_qualification": false,
+    "observations": []
+  },
+  "decision": "source_activation_candidate_cleared_for_normal_receiving",
+  "diff_whitespace_check_passed": true,
+  "evidence_kind": "independent_read_only_sampled_activation_source_review",
+  "findings": [],
+  "github_receiving_verification": {
+    "basis": "live GitHub pull-request metadata and matching local received Git object",
+    "merged": true,
+    "merged_at": "2026-12-29T11:46:22Z",
+    "pull_request": 84,
+    "received_revision": "26c4a6df3feaadc7ccd5bdd2e6b7445e8feb875e",
+    "received_tree": "08aba82599c72287ed1af7f3616b103f70fc3b5d",
+    "repository": "edithatogo/models_lang",
+    "reviewed_head": "7d137758e2556db5c93e2ffb12284867c771cba5",
+    "sole_parent": "e999a63112bcd97352d3da0a175bf075d310fc2c",
+    "url": "https://github.com/edithatogo/models_lang/pull/84"
+  },
+  "historical_parent_receipts": [
+    {
+      "completed_arm_slots": 64,
+      "planned_arm_slots": 64,
+      "receipt_sha256": "9a69998b9acce0e15ae5cb7a9d5b3e16cab6dacc1ac494827a8b86bd05bbadfd",
+      "role": "prior_complete_run",
+      "run_id": "52502286928",
+      "source_revision": "0c6921281761e7c4829e18a3548d3aaa5ddd3b8c",
+      "status": "completed",
+      "unchanged_received_bytes": true
+    },
+    {
+      "completed_arm_slots": 38,
+      "planned_arm_slots": 64,
+      "receipt_sha256": "8e28588052b8a754e8d3ea66fa5e5379af63000cf328ab4c30c1b99896209c20",
+      "role": "failed_run",
+      "run_id": "52505309411",
+      "source_revision": "a821010dd77dd107ccb457929ac8157a6c85b5dc",
+      "status": "failed",
+      "unchanged_received_bytes": true
+    }
+  ],
+  "independent_focused_tests": {
+    "scope": [
+      "actual received activation bytes without execute, worker or hosted context",
+      "strict Boolean gate matrix including integer-1 rejection",
+      "explicitly authored held plan and received-but-disabled plan",
+      "held execute and worker stop before context, acquisition or work directory creation"
+    ],
+    "seconds": 0.653,
+    "tests_passed": 4
+  },
+  "limitations": [
+    "This reviews activation source and receiving byte bindings; it records no sampled model observation or qualification.",
+    "The receiver validates byte-bound assertions, not reviewer independence or physical-device authenticity.",
+    "The activation change must itself complete normal receiving checks before the separately requested manual native dispatch.",
+    "Any later helper change requires an explicit matching activation decision or gate retirement; the existing activation history must remain immutable."
+  ],
+  "module_executable_ast_unchanged_except_gate_and_condition_hash": true,
+  "native_execution_performed": false,
+  "observed_root_workflow_guard_tests": {
+    "counts_overlap_independent_tests": true,
+    "log_sha256": "efbd98eb2273fb78b087080c3a9d48a469a24c081540734593c2c992f8a39f11",
+    "seconds": 30.048,
+    "tests_passed": 29
+  },
+  "only_condition_changes": [
+    "execution_enabled",
+    "received_sampled_activation"
+  ],
+  "preserved_condition_sha256": "3e63bbe420b8e74b3e8d8962b74d3019e62645ecab25a58d1a5accb235b873fc",
+  "received_reviewed_source_files": 11,
+  "repository_files_modified_by_reviewer": false,
+  "reviewed_preserved_guards": [
+    "exact sampled workflow ref and workflow SHA equals checked source",
+    "public main and first manual attempt only",
+    "fixed Ubuntu runner and unchanged acquisition/resource/deadline bounds",
+    "default-false workflow input; no automatic native execution or retry",
+    "complete JSON and diagnostic export requirements",
+    "held DSpark outcomes and original frozen protocol execution flag remain unchanged"
+  ],
+  "schema_version": 1,
+  "source_files": [
+    {
+      "path": "training/decision_models/paired_decoder_sampled_native_condition.py",
+      "sha256": "11e5b1dc7011975c50a83c8d51ed91960916cc99009a5b9b9b5ed1c9b86e73a5",
+      "size_bytes": 52176
+    },
+    {
+      "path": "training/decision_models/paired_decoder_sampled_native_condition.json",
+      "sha256": "2745a31daf868da618b7151a0eddd6eb6725a41f8c7b2e0eaaf659fde3899068",
+      "size_bytes": 2578
+    },
+    {
+      "path": "training/tests/test_paired_decoder_sampled_admission.py",
+      "sha256": "368e77cbb5eff38ba44f83d6b82de5ac4e140e8eefa8c7af437fd2ddd02d8525",
+      "size_bytes": 14291
+    },
+    {
+      "path": "training/tests/test_paired_decoder_sampled_native_condition.py",
+      "sha256": "6c64eae7953c65569d49c754be0bc074244244094491272ebf46925193f12d4f",
+      "size_bytes": 42661
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-activation-20261229/activation.json",
+      "sha256": "c10821706c109204f1fd1ff0b2dbfd983e0305761d751f4233f76147bd9c8184",
+      "size_bytes": 4681
+    }
+  ],
+  "source_review_sha256": "070a0a292ebc1556e9afc59999c83ca64075c3718ce187a11cd0f2803ee77b24",
+  "unchanged_helper_and_workflow_bindings": 19
+}

@@ -1,4 +1,4 @@
-"""Authored temporary admission vectors only; no receiving or native execution."""
+"""Authored gate vectors and received byte bindings; no native execution."""
 from contextlib import contextmanager
 import copy
 import hashlib
@@ -73,9 +73,6 @@ class SampledAdmissionTests(unittest.TestCase):
             received = sampled.load_activation(self.condition)
         self.assertEqual(received["receipt"], self.condition["received_sampled_activation"])
         self.assertIn("not authenticated", received["review_identity_semantics"])
-        self.assertFalse(sampled.NATIVE_SAMPLED_ENABLED)
-        self.assertIsNone(sampled.read_condition()["received_sampled_activation"])
-        self.assertFalse(sampled.read_condition()["execution_enabled"])
 
     def test_both_exact_switches_are_required_before_existing_execution_context(self):
         for source_flag, condition_flag, allowed in ((False, False, False), (False, True, False),
@@ -176,15 +173,38 @@ class SampledAdmissionTests(unittest.TestCase):
                 sampled.load_activation(self.condition)
 
     def test_plan_separates_received_admission_from_actual_switches_and_keeps_all_slots(self):
-        held = sampled.plan()
+        condition = copy.deepcopy(sampled.read_condition())
+        condition.update(execution_enabled=False, received_sampled_activation=None)
+        with patch.object(sampled, "NATIVE_SAMPLED_ENABLED", False), \
+                patch.object(sampled, "read_condition", return_value=condition):
+            held = sampled.plan()
         self.assertFalse(held["execution_enabled"] or held["activation_received"])
         self.assertTrue(held["load_readiness_received"])
-        with self.authored(), patch.object(sampled, "read_condition", return_value=self.condition):
+        with self.authored(), patch.object(sampled, "NATIVE_SAMPLED_ENABLED", False), \
+                patch.object(sampled, "read_condition", return_value=self.condition):
             value = sampled.plan()
         self.assertTrue(value["activation_received"] and value["load_readiness_received"])
         self.assertFalse(value["execution_enabled"] or value["native_qualification"])
         self.assertEqual(value["source_contract"]["planned_arm_slots"], 256)
         self.assertEqual(value["source_contract"]["planned_pairs"], 128)
+
+    def test_current_received_activation_binds_actual_disabled_source_without_execution(self):
+        condition = sampled.read_condition()
+        with patch.object(sampled, "execute", side_effect=AssertionError("no native execution")), \
+                patch.object(sampled, "worker", side_effect=AssertionError("no native worker")), \
+                patch.object(sampled, "_bound_context", side_effect=AssertionError("no hosted context")):
+            value = sampled.plan()
+            received = sampled.load_activation(condition)
+        self.assertIs(sampled.NATIVE_SAMPLED_ENABLED, True)
+        self.assertIs(condition["execution_enabled"], True)
+        self.assertTrue(value["execution_enabled"] and value["activation_received"] and value["load_readiness_received"])
+        self.assertEqual(received["reviewed_disabled_source"]["revision"], '26c4a6df3feaadc7ccd5bdd2e6b7445e8feb875e')
+        self.assertEqual(received["reviewed_disabled_source"]["tree"], '08aba82599c72287ed1af7f3616b103f70fc3b5d')
+        self.assertEqual(received["receipt"], condition["received_sampled_activation"])
+        self.assertEqual(value["source_contract"]["planned_arm_slots"], 256)
+        self.assertFalse(value["native_qualification"] or value["direct_verifier_branch_observed"])
+        self.assertEqual(value["admission"], "none")
+        self.assertEqual(value["observations"], [])
 
     def test_workflow_native_job_requires_manual_received_gate_and_bounded_public_route(self):
         text = (sampled.ROOT / sampled.WORKFLOW_PATH).read_text()
