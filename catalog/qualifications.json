@@ -202,6 +202,144 @@
         "RSS is sampled and can double-count shared pages; it is not a kernel cgroup peak.",
         "Further trained execution remains disabled; no task accuracy or qualification is established."
       ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "liquid-d03-cpu-52467004338",
+      "candidate_id": "LiquidAI/d1-2B-GGUF",
+      "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+      "source_revision": "5283a57a15b4ccd49cf71257a57f9d15f67b8011",
+      "task_id": "authored-synthetic-d03-diagnostic",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-cpu-3threads",
+      "runtime_id": "llama.cpp@8642541b255bfb5dc39cd351a178be09013a55d6:Q4_0",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "authored_synthetic_d03_diagnostic",
+      "qualification_scope": "functional",
+      "status": "passed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "8c8f94a797e88daa6e5442ea26b88ff1cca1c4744c30b34449a5dde94af7c1c2",
+        "planned_cases": 10,
+        "observed_cases": 10,
+        "independent_groups": 0,
+        "grouping": "Ten authored residual requests; four deterministic controls excluded. No independently adjudicated groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "valid_response_fraction": {
+          "value": 1,
+          "unit": "ratio",
+          "sample_count": 10,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "native_interval_seconds": {
+          "value": 92.44712237599998,
+          "unit": "seconds",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "terminal_cgroup_peak_bytes": {
+          "value": 1413427200,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "validated_answer_records": {
+          "value": 111,
+          "unit": "count",
+          "sample_count": 10,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "reranker_observations": {
+          "value": 0,
+          "unit": "count",
+          "sample_count": 10,
+          "independent_groups": 0,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/d03-qwen-functional-20261229/liquid-d03-functional.json",
+          "sha256": "d87a180034cdbbe31b6e473d63ac7eb05fc33ea6c1435499fbecd503ae0d0e17"
+        }
+      ],
+      "limitations": [
+        "Original archive and all 15 manifest-listed member digests verified; exact native-run and collection bytes and ten replay envelopes matched.",
+        "Zero reranker-eligible cases; replay completed without a second model call. No ranking benefit evaluated.",
+        "Authored synthetic cases, not independent task labels. No calibrated quality metric or routine execution approval."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "qwen-reranker-cpu-52462073969",
+      "candidate_id": "Qwen/Qwen3-Reranker-0.6B",
+      "checkpoint_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "source_revision": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
+      "task_id": "authored-reranker-functional-canary",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-cpu-3threads",
+      "runtime_id": "torch-2.13.0+cpu:transformers-5.25.0:sdpa:float32:python-3.12.16:3threads",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "authored_reranker_functional_canary",
+      "qualification_scope": "functional",
+      "status": "passed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "canary",
+        "fixture_sha256": "3e2387c7193d2eb8eb1d9bdf30392218bd03d8d0f598df24e5fae84f8fff6e5b",
+        "planned_cases": 3,
+        "observed_cases": 3,
+        "independent_groups": 0,
+        "grouping": "Three candidate forwards from one authored query, not three independent labelled issue families.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "valid_response_fraction": {
+          "value": 1,
+          "unit": "ratio",
+          "sample_count": 3,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "native_interval_seconds": {
+          "value": 2.557457035,
+          "unit": "seconds",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        },
+        "terminal_cgroup_peak_bytes": {
+          "value": 2762989568,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/d03-qwen-functional-20261229/qwen-functional.json",
+          "sha256": "fb6bb1c53967b8386af06c4af5ebfca68dfb38ff1c0e5f23bc502596304aa1fb"
+        }
+      ],
+      "limitations": [
+        "Source revision belongs to repository-standards; source repository and exact runtime lock are bound in evidence.",
+        "Original archive and all 14 manifest-listed member digests verified; natural exit and terminal memory proof passed.",
+        "The decision input was an authored test fixture, not a Liquid observation. No paired ranking benefit, independent accuracy, licence expansion or service approval."
+      ]
     }
   ],
   "invalidations": []

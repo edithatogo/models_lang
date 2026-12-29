@@ -8,7 +8,9 @@ Registry snapshot: **2026-12-29**. Selection never authorises execution.
 | --- | --- | --- | --- | ---: | ---: |
 | liquid-cpu-52434072150 | LiquidAI/d1-2B-GGUF | functional | failed | 8 / 8 | 4 |
 | liquid-cpu-52437603316 | LiquidAI/d1-2B-GGUF | functional | passed | 8 / 8 | 4 |
+| liquid-d03-cpu-52467004338 | LiquidAI/d1-2B-GGUF | functional | passed | 10 / 10 | 0 |
 | nemotron-cpu-50566021716 | nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16 | functional | failed | 3 / 4 | 2 |
+| qwen-reranker-cpu-52462073969 | Qwen/Qwen3-Reranker-0.6B | functional | passed | 3 / 3 | 0 |
 
 A functional pass checks the recorded workload's execution. It does not establish task accuracy,
 calibration, ranking benefit or permission for routine service. Historical failures remain visible.
