@@ -7,6 +7,7 @@ closed. Model loading, requests and decision qualification belong to the worker.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
@@ -27,6 +28,8 @@ INFERENCE_SECONDS = 480
 CLEANUP_SECONDS = 20
 ACTIVE_SECONDS = WORKER_SECONDS - CLEANUP_SECONDS
 POLL_SECONDS = 0.25
+TERMINAL_TRANSITION_SECONDS = 2
+TERMINAL_TRANSITION_OBSERVATIONS = 9
 MAX_RECEIPT_BYTES = 28 * 1024 ** 2
 D03_MAX_RECEIPT_BYTES = 34 * 1024 ** 2
 PROPERTIES = (
@@ -438,6 +441,171 @@ def _terminal_memory(unit: str, work: Path, receipt: dict, initial: dict, values
     return result
 
 
+def _memory_within_limits(sample: dict) -> bool:
+    fields = ("memory_max_bytes", "memory_swap_max_bytes", "memory_current_bytes", "memory_peak_bytes")
+    events = sample.get("memory_events")
+    return (all(type(sample.get(key)) is int for key in fields)
+            and sample["memory_max_bytes"] == MEMORY_MAX and sample["memory_swap_max_bytes"] == 0
+            and 0 <= sample["memory_current_bytes"] <= sample["memory_peak_bytes"] <= MEMORY_MAX
+            and sample["memory_peak_bytes"] > 0 and isinstance(events, dict)
+            and all(type(events.get(key)) is int and events[key] == 0 for key in ("oom", "oom_kill")))
+
+
+def _require_vanished_pid(pid: int) -> None:
+    try:
+        (Path("/proc") / str(pid)).stat()
+    except FileNotFoundError:
+        return
+    raise ValueError("terminal_transition_worker_still_present")
+
+
+def _disappearance_readback(failed: dict, prior: dict) -> bool:
+    """Distinguish unavailable process metadata from observed isolation faults."""
+    if failed.get("error_type") == "FileNotFoundError":
+        return (set(failed) == {"verified", "controller", "accounting", "active", "limits_read_back_verified",
+                               "all_processes_contained", "memory_max_bytes", "memory_swap_max_bytes",
+                               "error_type", "properties"}
+                and failed.get("memory_max_bytes") is None and failed.get("memory_swap_max_bytes") is None)
+    if failed.get("error_type") is not None:
+        return False
+    containment = failed.get("process_containment", {})
+    namespace = failed.get("network_namespace")
+    network_ok = ((namespace is None and failed.get("private_network_verified") is False)
+                  or (namespace == prior.get("network_namespace")
+                      and failed.get("private_network_verified") is True))
+    cgroup = failed.get("cgroup", {})
+    hierarchy = cgroup.get("hierarchy_root", {})
+    missing = {"namespace": None, "mountinfo_readable": False, "matching_mount_count": 0,
+               "filesystem": None, "mount_root": None, "nested_mounts": []}
+    absent_proc_metadata = (cgroup.get("accounting_complete") is False and cgroup.get("observations") == []
+                            and all(key in hierarchy and hierarchy[key] == value for key, value in missing.items())
+                            and all(hierarchy.get(key, True) is True
+                                    for key in ("controllers_readable", "memory_controller_available"))
+                            and failed.get("effective_available_memory_bytes") is None)
+    accounting_complete = (cgroup.get("accounting_complete") is True
+                           and type(failed.get("effective_available_memory_bytes")) is int)
+    events = failed.get("cgroup_events", {})
+    max_events = failed.get("memory_events", {}).get("max")
+    return (failed.get("verified") is False and failed.get("manager_limits_verified") is True
+            and containment.get("verified") is True
+            and prior.get("main_pid") in containment.get("observed_pids", [])
+            and failed.get("main_pid") == prior.get("main_pid")
+            and failed.get("control_group") == prior.get("control_group")
+            and failed.get("parent_netns") == prior.get("parent_netns")
+            and type(failed.get("memory_oom_group")) is int and failed["memory_oom_group"] == 1
+            and type(events.get("populated")) is int and events["populated"] in (0, 1)
+            and type(max_events) is int and max_events >= 0
+            and network_ok and (accounting_complete or absent_proc_metadata)
+            and _memory_within_limits(failed))
+
+
+def _terminal_transition(unit: str, work: Path, receipt: dict, initial: dict, started: float,
+                         anchors: dict, prior: dict | None, report: dict) -> tuple[dict, dict]:
+    """Observe a vanished completed worker; never retry a failed live check."""
+    transition = {"status": "failed", "eligible": False, "stop_reason": None,
+                  "limit_seconds": TERMINAL_TRANSITION_SECONDS,
+                  "maximum_observations": TERMINAL_TRANSITION_OBSERVATIONS, "observations": []}
+    report["terminal_transition"] = transition
+
+    def need(value: bool, reason: str) -> None:
+        if not value:
+            raise ValueError(reason)
+
+    def fingerprint(value: dict) -> str:
+        return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"),
+                                         allow_nan=False).encode()).hexdigest()
+
+    try:
+        failure = report["resource_observation_failure"]
+        began = _clock(failure["failed_monotonic"], time.monotonic())
+        deadline = min(began + TERMINAL_TRANSITION_SECONDS, started + ACTIVE_SECONDS)
+        transition.update(started_monotonic=began, deadline_monotonic=deadline)
+        need(isinstance(prior, dict) and prior.get("verified") is True, "terminal_transition_requires_running")
+        sample = receipt.get("worker_terminal_memory")
+        need(isinstance(sample, dict) and sample.get("verified") is True, "terminal_memory_missing")
+        need(receipt.get("phase") == "worker_complete" and receipt.get("status") == "completed"
+             and receipt["runtime"].get("load_started_monotonic") is None
+             and receipt["runtime"].get("active_request_started_monotonic") is None
+             and receipt["runtime"].get("inference_completed_monotonic") is not None,
+             "terminal_transition_worker_incomplete")
+        if failure["stage"] == "resource_readback":
+            failed = failure["observation"]
+            need(_disappearance_readback(failed, prior), "terminal_transition_resource_fault")
+        else:
+            need(failure["stage"] == "rss" and failure.get("error_type") == "FileNotFoundError",
+                 "terminal_transition_rss_error")
+        pid = sample.get("main_pid")
+        need(type(pid) is int and pid > 0 and pid == prior.get("main_pid"), "terminal_memory_pid")
+        fixed = ("InvocationID", "ExecMainPID", "ExecMainStartTimestampMonotonic", "MemoryAccounting",
+                 "MemoryMax", "MemorySwapMax", "RuntimeMaxUSec", "TimeoutStopUSec", "KillMode",
+                 "SendSIGKILL", "Restart", "OOMPolicy", "RemainAfterExit", "PrivateNetwork",
+                 "PrivateDevices", "NoNewPrivileges", "ProtectSystem", "ReadOnlyPaths",
+                 "CPUQuotaPerSecUSec", "TasksMax")
+        if failure["stage"] == "resource_readback":
+            values = failure["observation"].get("properties")
+            need(isinstance(values, dict) and _owned(values, unit, work)
+                 and values.get("MainPID") == str(pid)
+                 and all(values.get(key) == initial.get(key) for key in fixed), "failed_readback_identity")
+        for row in (prior, sample):
+            values = row.get("properties")
+            need(isinstance(values, dict) and _owned(values, unit, work)
+                 and values.get("MainPID") == values.get("ExecMainPID") == str(pid)
+                 and all(values.get(key) == initial.get(key) for key in fixed)
+                 and row.get("control_group") == "/system.slice/" + unit
+                 and row.get("parent_netns") == receipt.get("parent_netns")
+                 and row.get("manager_limits_verified") is True and _memory_within_limits(row),
+                 "terminal_memory_identity_or_limits")
+        namespace = sample.get("network_namespace")
+        need(isinstance(namespace, str) and re.fullmatch(r"net:\[\d+\]", namespace) is not None
+             and namespace == prior.get("network_namespace") and namespace != receipt.get("parent_netns"),
+             "terminal_memory_namespace")
+        now = time.monotonic()
+        need(_clock(sample.get("observed_monotonic"), now)
+             >= _clock(receipt["runtime"]["inference_completed_monotonic"], now)
+             and _clock(prior.get("observed_monotonic"), now)
+             >= _clock(receipt["runtime"]["worker_started_monotonic"], now), "terminal_memory_order")
+        digest = fingerprint(receipt)
+        transition.update(worker_receipt_object_sha256=digest, prior_live_observation=prior)
+        _require_vanished_pid(pid)
+        need(_empty_group(Path("/sys/fs/cgroup/system.slice") / unit), "terminal_transition_group_not_empty")
+        transition["eligible"] = True
+        for _ in range(TERMINAL_TRANSITION_OBSERVATIONS):
+            now = time.monotonic()
+            reason = _deadline_reason(receipt, now, started, anchors)
+            need(reason is None, reason or "worker_deadline")
+            need(now < deadline, "terminal_transition_deadline")
+            observation = {"observed_monotonic": now}
+            transition["observations"].append(observation)
+            values = _show(unit, min(1, deadline - now))
+            observation.update(manager_properties=values, observed_monotonic=time.monotonic())
+            report["before_stop_properties"] = values
+            same = (_owned(values, unit, work) and values.get("MainPID") in ("0", str(pid))
+                    and all(values.get(key) == initial.get(key) for key in fixed))
+            if not same:
+                transition["identity_changed"] = True
+            need(same, "owned_service_identity_changed")
+            refreshed = _read_receipt(work)
+            need(fingerprint(refreshed) == digest, "terminal_worker_receipt_changed")
+            _require_vanished_pid(pid)
+            need(_empty_group(Path("/sys/fs/cgroup/system.slice") / unit), "terminal_transition_group_not_empty")
+            now = time.monotonic()
+            reason = _deadline_reason(refreshed, now, started, anchors)
+            need(reason is None, reason or "worker_deadline")
+            need(now < deadline, "terminal_transition_deadline")
+            if _terminal(values):
+                _clock(_integer(values.get("ExecMainExitTimestampMonotonic")) / 1_000_000, now)
+                need(values.get("ControlPID") == "0" and values.get("Result") == "success"
+                     and values.get("ExecMainCode") == "1" and values.get("ExecMainStatus") == "0",
+                     "worker_exit_or_evidence_failed")
+                transition["status"] = "terminal_observed"
+                return values, refreshed
+            time.sleep(min(POLL_SECONDS, deadline - now))
+        raise ValueError("terminal_transition_observation_limit")
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, subprocess.SubprocessError, KeyboardInterrupt) as error:
+        transition["stop_reason"] = str(error) or type(error).__name__
+        raise
+
+
 def _cleanup(unit: str, group: str | None, *, owned: bool, initial: dict | None,
              worker_deadline: float | None = None) -> dict:
     """Stop the owned unit even after its main process exits; bound all waits."""
@@ -564,6 +732,7 @@ def monitor_service(unit: str, work: Path) -> dict:
     anchors = {}
     observation_start = time.monotonic()
     verified = False
+    last_verified = None
     try:
         initial = _show(unit)
         report["initial_properties"] = initial
@@ -590,51 +759,65 @@ def monitor_service(unit: str, work: Path) -> dict:
             if reason is not None:
                 report["stop_reason"] = reason
                 break
-            if _terminal(values):
-                report["observation_stage"] = "terminal_memory"
-                terminal_memory = _terminal_memory(unit, work, receipt, initial, values)
-                report["terminal_memory"] = terminal_memory
-                terminal_peak = terminal_memory["memory_peak_bytes"]
-                report["observed_cgroup_peak_bytes"] = max(report["observed_cgroup_peak_bytes"] or 0, terminal_peak)
-                succeeded = (verified and values.get("Result") == "success"
-                             and values.get("ExecMainCode") == "1" and values.get("ExecMainStatus") == "0"
-                             and _integer(values.get("ExecMainExitTimestampMonotonic")) > 0
-                             and terminal_memory["verified"]
-                             and receipt.get("phase") == "worker_complete")
-                report["status"] = "passed" if succeeded else "failed"
-                report["stop_reason"] = None if succeeded else "worker_exit_or_evidence_failed"
+            if not _terminal(values):
+                report["observation_stage"] = "resource_readback"
+                observation = service_memory(unit, expected_parent_netns=receipt.get("parent_netns"),
+                                             work=work, properties=values)
+                report["last_resource_observation"] = observation
+                if not observation["verified"]:
+                    report["resource_observation_failure"] = {
+                        "stage": "resource_readback", "failed_monotonic": time.monotonic(),
+                        "observation": observation,
+                    }
+                    values, receipt = _terminal_transition(unit, work, receipt, initial, started,
+                                                           anchors, last_verified, report)
+                else:
+                    verified = True
+                    last_verified = observation
+                    report["observed_cgroup_peak_bytes"] = max(report["observed_cgroup_peak_bytes"] or 0, observation["memory_peak_bytes"])
+                    report["observation_stage"] = "rss"
+                    try:
+                        rss = _process_tree_rss(observation["main_pid"])
+                    except (OSError, ValueError) as error:
+                        report["resource_observation_failure"] = {
+                            "stage": "rss", "failed_monotonic": time.monotonic(),
+                            "error_type": type(error).__name__,
+                        }
+                        values, receipt = _terminal_transition(unit, work, receipt, initial, started,
+                                                               anchors, last_verified, report)
+                    else:
+                        if type(rss) is not int or rss <= 0:
+                            raise ValueError("process-tree RSS observation unavailable")
+                        report["observed_peak_rss_bytes"] = max(report["observed_peak_rss_bytes"] or 0, rss)
+                        report["observation_stage"] = "resource_limits"
+                        if rss > MEMORY_MAX or observation["memory_current_bytes"] > MEMORY_MAX:
+                            report["stop_reason"] = "observed_memory_limit_exceeded"
+                            break
+                        if any(observation["memory_events"][key] > 0 for key in ("oom", "oom_kill")):
+                            report["stop_reason"] = "kernel_oom_observed"
+                            break
+                        report["observation_stage"] = "sampling_wait"
+                        time.sleep(POLL_SECONDS)
+                        continue
+            report["observation_stage"] = "terminal_memory"
+            terminal_memory = _terminal_memory(unit, work, receipt, initial, values)
+            report["terminal_memory"] = terminal_memory
+            terminal_peak = terminal_memory["memory_peak_bytes"]
+            report["observed_cgroup_peak_bytes"] = max(report["observed_cgroup_peak_bytes"] or 0, terminal_peak)
+            reason = _deadline_reason(receipt, time.monotonic(), started, anchors)
+            if reason is not None:
+                report["stop_reason"] = reason
                 break
-            report["observation_stage"] = "resource_readback"
-            observation = service_memory(unit, expected_parent_netns=receipt.get("parent_netns"),
-                                         work=work, properties=values)
-            report["last_resource_observation"] = observation
-            if not observation["verified"]:
-                if _terminal(_show(unit)):
-                    continue  # Re-read the final receipt and bind terminal identity.
-                report["stop_reason"] = "isolation_or_memory_readback_failed"
-                break
-            verified = True
-            report["observed_cgroup_peak_bytes"] = max(report["observed_cgroup_peak_bytes"] or 0, observation["memory_peak_bytes"])
-            report["observation_stage"] = "rss"
-            try:
-                rss = _process_tree_rss(observation["main_pid"])
-            except (OSError, ValueError):
-                if _terminal(_show(unit)):
-                    continue
-                raise
-            if type(rss) is not int or rss <= 0:
-                raise ValueError("process-tree RSS observation unavailable")
-            report["observed_peak_rss_bytes"] = max(report["observed_peak_rss_bytes"] or 0, rss)
-            report["observation_stage"] = "resource_limits"
-            if rss > MEMORY_MAX or observation["memory_current_bytes"] > MEMORY_MAX:
-                report["stop_reason"] = "observed_memory_limit_exceeded"
-                break
-            if any(observation["memory_events"][key] > 0 for key in ("oom", "oom_kill")):
-                report["stop_reason"] = "kernel_oom_observed"
-                break
-            report["observation_stage"] = "sampling_wait"
-            time.sleep(POLL_SECONDS)
+            succeeded = (verified and values.get("Result") == "success"
+                         and values.get("ExecMainCode") == "1" and values.get("ExecMainStatus") == "0"
+                         and _integer(values.get("ExecMainExitTimestampMonotonic")) > 0
+                         and terminal_memory["verified"] and receipt.get("phase") == "worker_complete")
+            report["status"] = "passed" if succeeded else "failed"
+            report["stop_reason"] = None if succeeded else "worker_exit_or_evidence_failed"
+            break
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, ImportError, subprocess.SubprocessError, KeyboardInterrupt) as error:
+        if report.get("terminal_transition", {}).get("identity_changed"):
+            owned = False
         report["stop_reason"] = "supervision_observation_failed:" + type(error).__name__
     finally:
         report["cleanup"] = _cleanup(unit, group, owned=owned, initial=initial,
