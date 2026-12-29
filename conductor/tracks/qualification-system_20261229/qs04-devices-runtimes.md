@@ -280,11 +280,17 @@ Its [push privacy job](https://github.com/edithatogo/models_lang/actions/runs/52
 correctly found three new single-parent commit identities. Exact replay
 reproduced three detected, zero reviewed and three blocking findings.
 [Producer follow-up #764](https://github.com/edithatogo/repository-standards/pull/764)
-combines those actual-commit reviews with the historical fixture repair.
-Independent review and nine focused source/native tests passed. Producer
-receiving, the consumer's immutable repin and fresh hosted receiving remain
-required. No detector rule, review limit, exclusion or required gate has been
-relaxed, and neither earlier failed privacy job is rewritten.
+received those actual-commit reviews and the historical fixture repair at
+`30e8c925627599704f5cf5e1d6d84baceb12ee4c`. The receiving tree matches
+`7d45e449fbe3ddec7c3215f46018b0d886c47110`. The required policy and
+Actions/Python checks, the privacy check and all six exact-source canaries
+passed on head `8520db2655905cd38a706df7c48117a75999d232`, including the
+repaired historical canary. Independent review and nine focused source/native
+tests also passed. The consumer now adopts that exact action revision in
+[PR #76](https://github.com/edithatogo/models_lang/pull/76); fresh receiving and
+a manual full-history scan are required before the corrected native observation.
+No detector rule, review limit, exclusion or required gate has been relaxed,
+and neither earlier failed privacy job is rewritten.
 
 ### Frozen greedy controller, still disabled
 
@@ -300,7 +306,10 @@ remain necessary for its functional fidelity endpoint.
 The full active offline gate on received #72 plus this slice passed **594 tests
 and 819 subtests**, with five explicit D03-export-dependent skips. Strict typing
 passed for all seven package files; source/archive guards, registry/dashboard
-and consumer validation also passed. The 17 focused inert tests passed without
+and consumer validation also passed. The same complete gate passed again after
+preserving the separate functional-registry work received at
+`a1c611b0b377f81f3007f09fa63d16f339f550da` (594 tests, 819 subtests, five skips;
+test duration 9.55 seconds). The 17 focused inert tests passed without
 model execution. Independent engineering/scientific review passed after
 checking the pinned ReaderField and speculative-startup source interfaces;
 its separate focused run passed all 17 tests and ten subtests. Normal receiving

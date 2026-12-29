@@ -81,7 +81,9 @@ completion. It checks the prompt against the received load witness.
 
 Successful HTTP response bytes are journaled before parsing. The completion
 record keeps exact returned token IDs and stop type. The reported task latency
-uses the existing transaction boundary; cold startup is recorded separately.
+uses the existing transaction boundary; server startup is recorded separately.
+The operating system's file cache is not cleared, so this is not a cold-storage
+startup measurement.
 The worker leaves its server alive after the transaction until the parent has
 recorded final process-tree RSS and available memory, then shuts down and reaps
 the server. A completed arm requires matching terminal evidence, readiness,
