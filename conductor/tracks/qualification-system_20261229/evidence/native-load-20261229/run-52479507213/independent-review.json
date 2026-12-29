@@ -1,0 +1,101 @@
+{
+  "admission": "none",
+  "all_eight_prompt_witnesses_match": true,
+  "capacity": {
+    "affinity_count": 4,
+    "architecture": "x86_64",
+    "effective_available_memory_bytes": 15853625344,
+    "energy_joules": null,
+    "measurement": "existing Linux host/cgroup capacity and process-tree RSS sampler",
+    "passed": true,
+    "temperature_celsius": null,
+    "working_disk_free_bytes": 91095851008
+  },
+  "complete_diagnostic_files_verified": 12,
+  "conditions": [
+    {
+      "child_exit_code": 0,
+      "cleanup_confirmed": true,
+      "configured_decoder_mode": "none",
+      "elapsed_seconds": 4.818733328999997,
+      "mapped_library_count": 16,
+      "method": "standard",
+      "minimum_observed_available_bytes": 14326239232,
+      "minimum_observed_available_gib": 13.342,
+      "observed_peak_rss_bytes": 1985503232,
+      "observed_peak_rss_gib": 1.849,
+      "prompt_count": 8,
+      "ready_observed": true,
+      "reported_default_task_speculative_types": "none",
+      "response_count": 18,
+      "startup_seconds": 1.1411081820000106,
+      "status": "completed"
+    },
+    {
+      "child_exit_code": 0,
+      "cleanup_confirmed": true,
+      "configured_decoder_mode": "draft-dflash2",
+      "elapsed_seconds": 3.2973097050000035,
+      "mapped_library_count": 16,
+      "method": "dflash2",
+      "minimum_observed_available_bytes": 14355537920,
+      "minimum_observed_available_gib": 13.37,
+      "observed_peak_rss_bytes": 2463010816,
+      "observed_peak_rss_gib": 2.294,
+      "prompt_count": 8,
+      "ready_observed": true,
+      "reported_default_task_speculative_types": "none",
+      "response_count": 18,
+      "startup_seconds": 1.0140200400000055,
+      "status": "completed"
+    },
+    {
+      "child_exit_code": 0,
+      "cleanup_confirmed": true,
+      "configured_decoder_mode": "draft-dspark",
+      "elapsed_seconds": 3.2998035060000035,
+      "mapped_library_count": 16,
+      "method": "dspark",
+      "minimum_observed_available_bytes": 14564245504,
+      "minimum_observed_available_gib": 13.564,
+      "observed_peak_rss_bytes": 2433568768,
+      "observed_peak_rss_gib": 2.266,
+      "prompt_count": 8,
+      "ready_observed": true,
+      "reported_default_task_speculative_types": "none",
+      "response_count": 18,
+      "startup_seconds": 1.0148025520000061,
+      "status": "completed"
+    }
+  ],
+  "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+  "incomplete_diagnostics": [
+    {
+      "complete_file_verified": false,
+      "path": "runtime-help.log",
+      "retained_bytes": 8192,
+      "retained_sha256": "57a1dfdefb734419dde640266e7b40b72a7242af4c367947922e56ceb919c0ad",
+      "sha256": "a04e5e2da8e076512aa4ee57783906721d977527a80fce8388cb4915f13a53ac",
+      "size_bytes": 64511
+    }
+  ],
+  "inference_attempts": 0,
+  "json_bytes": 166541,
+  "json_file_count": 76,
+  "native_qualification": false,
+  "prompt_token_counts": {
+    "bounded_classification": 37,
+    "chronology": 52,
+    "conflicting_record": 47,
+    "literal_fields": 47,
+    "missing_value": 39,
+    "negation": 32,
+    "numeric_table": 52,
+    "versioned_metadata": 49
+  },
+  "receipt_bytes": 5253,
+  "receipt_sha256": "cc60e28d491e5664aa5d96420d703aa394c24aa9890a9061c27200c6062784c7",
+  "run_id": "52479507213",
+  "source_sha": "b48681cc317f4ddca27d4e9f962b1ed31d82066d",
+  "temporary_assets_removed": true
+}

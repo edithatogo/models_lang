@@ -1,0 +1,612 @@
+{
+  "complete_bounded_export_checkpoint": {
+    "all_exported_json_preserved": true,
+    "bytes": 188157,
+    "entries": 95,
+    "filename": "models-lang-qs04-load-52479507213.zip",
+    "model_weight_bytes": 0,
+    "public_source": "https://github.com/edithatogo/models_lang/actions/runs/52479507213/job/162350421953",
+    "sha256": "eca4f9734ee4c7333d68e60e839a451cc9e990708d7388aedf552f4e0c7285b2",
+    "storage": "User ChatGPT Library"
+  },
+  "diagnostic_excerpts_are_not_complete_truncated_logs": true,
+  "diagnostics": [
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 1843,
+      "path": "dflash2/server.log",
+      "producer_full_file_sha256": "c9af6a203c563dd0983be12d4e61642bb89bef2edfc9273808f8016c413dead9",
+      "retained_bytes": 1843,
+      "retained_sha256": "c9af6a203c563dd0983be12d4e61642bb89bef2edfc9273808f8016c413dead9"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 1944,
+      "path": "dspark/server.log",
+      "producer_full_file_sha256": "08ae1fda188a06a3ae62b82e162f953c6e78f92174c4a59afdf39b64d3503f78",
+      "retained_bytes": 1944,
+      "retained_sha256": "08ae1fda188a06a3ae62b82e162f953c6e78f92174c4a59afdf39b64d3503f78"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 0,
+      "path": "metadata-dflash2.log",
+      "producer_full_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 0,
+      "path": "metadata-dspark.log",
+      "producer_full_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 0,
+      "path": "metadata-target.log",
+      "producer_full_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 30,
+      "path": "reader-check.log",
+      "producer_full_file_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "retained_bytes": 30,
+      "retained_sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 1223,
+      "path": "reader-install.log",
+      "producer_full_file_sha256": "0457597d49ed346e2c6f67b08f62a47d1c40f24eb4271016a6fe5ebef14bcd82",
+      "retained_bytes": 1223,
+      "retained_sha256": "0457597d49ed346e2c6f67b08f62a47d1c40f24eb4271016a6fe5ebef14bcd82"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 0,
+      "path": "reader-venv.log",
+      "producer_full_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 0,
+      "path": "runtime-attestation.log",
+      "producer_full_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 0,
+      "path": "runtime-extraction.log",
+      "producer_full_file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "retained_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "complete_file_independently_verified": false,
+      "excerpt_truncated": true,
+      "full_file_bytes": 64511,
+      "path": "runtime-help.log",
+      "producer_full_file_sha256": "a04e5e2da8e076512aa4ee57783906721d977527a80fce8388cb4915f13a53ac",
+      "retained_bytes": 8192,
+      "retained_sha256": "57a1dfdefb734419dde640266e7b40b72a7242af4c367947922e56ceb919c0ad"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 90,
+      "path": "runtime-version.log",
+      "producer_full_file_sha256": "0d3144376e4ca6d2a0540fb1628c21ba99313e66613530b9dd90a32bea60a575",
+      "retained_bytes": 90,
+      "retained_sha256": "0d3144376e4ca6d2a0540fb1628c21ba99313e66613530b9dd90a32bea60a575"
+    },
+    {
+      "complete_file_independently_verified": true,
+      "excerpt_truncated": false,
+      "full_file_bytes": 1207,
+      "path": "standard/server.log",
+      "producer_full_file_sha256": "b368a73b1a283500cd8c95dfb987a148c256bafc9b8423aeb6908954a5e0edc5",
+      "retained_bytes": 1207,
+      "retained_sha256": "b368a73b1a283500cd8c95dfb987a148c256bafc9b8423aeb6908954a5e0edc5"
+    }
+  ],
+  "export": {
+    "all_json_exported": true,
+    "artifact_uploads": 0,
+    "evidence_kind": "paired_load_log_export",
+    "json_bytes": 166541,
+    "weight_bytes_exported": 0
+  },
+  "job_id": 162350421953,
+  "job_url": "https://github.com/edithatogo/models_lang/actions/runs/52479507213/job/162350421953",
+  "json_files": [
+    {
+      "bytes": 273,
+      "included_in_repository": false,
+      "path": "capacity.json",
+      "sha256": "c178c3757e7d73a28660705a083bb36ab6bffbe91682ea83ebed7ffa01a75292"
+    },
+    {
+      "bytes": 6875,
+      "included_in_repository": false,
+      "path": "device-inventory.json",
+      "sha256": "f9e67ef02c73873addf4f2b690827f2b8780b4871d4b127ad94bf6a241667ee2"
+    },
+    {
+      "bytes": 2458,
+      "included_in_repository": true,
+      "path": "dflash2-launch.json",
+      "sha256": "0e41c4bd60938416f79383d4bcdc97a04b368a43e9c4f466e65d02d85bd4b2de"
+    },
+    {
+      "bytes": 130,
+      "included_in_repository": false,
+      "path": "dflash2-start.json",
+      "sha256": "40de9b4a4d01f829b15978e9f452af556eba4e270e02e11ce36919bfc65c668c"
+    },
+    {
+      "bytes": 12540,
+      "included_in_repository": true,
+      "path": "dflash2/result.json",
+      "sha256": "50da5990a93e0268eda6da73fcce6952668a0d5eaa26f39b829dee76bc755fef"
+    },
+    {
+      "bytes": 272,
+      "included_in_repository": false,
+      "path": "dflash2/start.json",
+      "sha256": "c950aa5fb45800d1e1f252ea3b0d93084e51db184198f50953f55df4fbddd6b6"
+    },
+    {
+      "bytes": 183,
+      "included_in_repository": false,
+      "path": "dflash2/step-000.json",
+      "sha256": "09bbebc8dd995dddae9acb3d02e8a975f2e5aef6f6b766d5c25a3e39e5502887"
+    },
+    {
+      "bytes": 19797,
+      "included_in_repository": false,
+      "path": "dflash2/step-001.json",
+      "sha256": "1942dadb03cceb289fa551598b46d0734bfafa379425a33c3ee31c65265a2da6"
+    },
+    {
+      "bytes": 682,
+      "included_in_repository": false,
+      "path": "dflash2/step-002.json",
+      "sha256": "bed9d77f5111b398daad3afd74ad233f3b20381cbc7721c8d613d66d3611de6a"
+    },
+    {
+      "bytes": 790,
+      "included_in_repository": false,
+      "path": "dflash2/step-003.json",
+      "sha256": "546116374bed05048ed3f88985463e3824d4b8bd428f2d83e4ae89f6e75ad372"
+    },
+    {
+      "bytes": 591,
+      "included_in_repository": false,
+      "path": "dflash2/step-004.json",
+      "sha256": "73c8c1283d05af10185074c29d1bbf78c673fd2c38852f7bf6f6b2ce060c0bfd"
+    },
+    {
+      "bytes": 663,
+      "included_in_repository": false,
+      "path": "dflash2/step-005.json",
+      "sha256": "4d75a523c5ca685aa3763338b79056090d5c03af3f71ae9d11033917f1f20ec9"
+    },
+    {
+      "bytes": 633,
+      "included_in_repository": false,
+      "path": "dflash2/step-006.json",
+      "sha256": "d286d39643ae0f403404cff739a6339f4d1651ee79cf085f53cf7c5b4147aacc"
+    },
+    {
+      "bytes": 785,
+      "included_in_repository": false,
+      "path": "dflash2/step-007.json",
+      "sha256": "b79279221cc19526006167f371484a5910dbf8b4376bf8021b8df50df8cdbc3e"
+    },
+    {
+      "bytes": 673,
+      "included_in_repository": false,
+      "path": "dflash2/step-008.json",
+      "sha256": "2fdb234efb19edbff70a5a58bf7fdf1e6f482fea4f59f68030025bdf804d1a1b"
+    },
+    {
+      "bytes": 737,
+      "included_in_repository": false,
+      "path": "dflash2/step-009.json",
+      "sha256": "4f96967e3a147052b371fb405c411fe3882236d565cdee92db98479d95619215"
+    },
+    {
+      "bytes": 626,
+      "included_in_repository": false,
+      "path": "dflash2/step-010.json",
+      "sha256": "f052b9b4fff27068e35ced9e2235b78387acf58d0472cd9f2adf1e0b2a1e8bbb"
+    },
+    {
+      "bytes": 794,
+      "included_in_repository": false,
+      "path": "dflash2/step-011.json",
+      "sha256": "db578f41ccdb435377dc4f7a75d179a610867e69ed5b5cdfff644a3b59e29f54"
+    },
+    {
+      "bytes": 723,
+      "included_in_repository": false,
+      "path": "dflash2/step-012.json",
+      "sha256": "c1a9fe7db291606664afe9909706ec36f3ea9b3e3ae952a405a06a290ee63b7d"
+    },
+    {
+      "bytes": 819,
+      "included_in_repository": false,
+      "path": "dflash2/step-013.json",
+      "sha256": "c228c17469e6eebf8adbf3201b1f92322446e6a8e8c3daa6a84a78bbad6ff64a"
+    },
+    {
+      "bytes": 759,
+      "included_in_repository": false,
+      "path": "dflash2/step-014.json",
+      "sha256": "76a2fbe1a80b8082c5d44347c80b5846224c70508d381d39c58804f1f840d1a9"
+    },
+    {
+      "bytes": 831,
+      "included_in_repository": false,
+      "path": "dflash2/step-015.json",
+      "sha256": "5af754243998edbfee1064f9b5af9b81e81224b11bbd8b499b34250cc2205075"
+    },
+    {
+      "bytes": 674,
+      "included_in_repository": false,
+      "path": "dflash2/step-016.json",
+      "sha256": "105c071733db6da86a53e260ee3a8e76deba1ddf1173c04550d160c83adc459d"
+    },
+    {
+      "bytes": 738,
+      "included_in_repository": false,
+      "path": "dflash2/step-017.json",
+      "sha256": "92c1acc7d1a421a257f0e1e3063e14e65d5252553b606aec3009a8add8f8ee9e"
+    },
+    {
+      "bytes": 2452,
+      "included_in_repository": true,
+      "path": "dspark-launch.json",
+      "sha256": "aec009dde2ec19b380627c4797e8bbd5603e02ea32d9e517c2ba789be1a38d4b"
+    },
+    {
+      "bytes": 129,
+      "included_in_repository": false,
+      "path": "dspark-start.json",
+      "sha256": "aae402686a1920ea30537adeafaaffee0a906393e8736cebd64a9026b4fb7222"
+    },
+    {
+      "bytes": 12539,
+      "included_in_repository": true,
+      "path": "dspark/result.json",
+      "sha256": "c112d68ec51dd05b1a2f8dad1142f47a24224e347e284f38a4448acf39ac08c2"
+    },
+    {
+      "bytes": 272,
+      "included_in_repository": false,
+      "path": "dspark/start.json",
+      "sha256": "6899a10ba668b196d407060b155886882bd506d923ea8783801caf0989b2728a"
+    },
+    {
+      "bytes": 183,
+      "included_in_repository": false,
+      "path": "dspark/step-000.json",
+      "sha256": "09bbebc8dd995dddae9acb3d02e8a975f2e5aef6f6b766d5c25a3e39e5502887"
+    },
+    {
+      "bytes": 19797,
+      "included_in_repository": false,
+      "path": "dspark/step-001.json",
+      "sha256": "82306140c5cfb349d1655d43035a02fbc8dae3608e25fdf0a64d4404f0373b5e"
+    },
+    {
+      "bytes": 682,
+      "included_in_repository": false,
+      "path": "dspark/step-002.json",
+      "sha256": "bed9d77f5111b398daad3afd74ad233f3b20381cbc7721c8d613d66d3611de6a"
+    },
+    {
+      "bytes": 790,
+      "included_in_repository": false,
+      "path": "dspark/step-003.json",
+      "sha256": "546116374bed05048ed3f88985463e3824d4b8bd428f2d83e4ae89f6e75ad372"
+    },
+    {
+      "bytes": 591,
+      "included_in_repository": false,
+      "path": "dspark/step-004.json",
+      "sha256": "73c8c1283d05af10185074c29d1bbf78c673fd2c38852f7bf6f6b2ce060c0bfd"
+    },
+    {
+      "bytes": 663,
+      "included_in_repository": false,
+      "path": "dspark/step-005.json",
+      "sha256": "4d75a523c5ca685aa3763338b79056090d5c03af3f71ae9d11033917f1f20ec9"
+    },
+    {
+      "bytes": 633,
+      "included_in_repository": false,
+      "path": "dspark/step-006.json",
+      "sha256": "d286d39643ae0f403404cff739a6339f4d1651ee79cf085f53cf7c5b4147aacc"
+    },
+    {
+      "bytes": 785,
+      "included_in_repository": false,
+      "path": "dspark/step-007.json",
+      "sha256": "b79279221cc19526006167f371484a5910dbf8b4376bf8021b8df50df8cdbc3e"
+    },
+    {
+      "bytes": 673,
+      "included_in_repository": false,
+      "path": "dspark/step-008.json",
+      "sha256": "2fdb234efb19edbff70a5a58bf7fdf1e6f482fea4f59f68030025bdf804d1a1b"
+    },
+    {
+      "bytes": 737,
+      "included_in_repository": false,
+      "path": "dspark/step-009.json",
+      "sha256": "4f96967e3a147052b371fb405c411fe3882236d565cdee92db98479d95619215"
+    },
+    {
+      "bytes": 626,
+      "included_in_repository": false,
+      "path": "dspark/step-010.json",
+      "sha256": "f052b9b4fff27068e35ced9e2235b78387acf58d0472cd9f2adf1e0b2a1e8bbb"
+    },
+    {
+      "bytes": 794,
+      "included_in_repository": false,
+      "path": "dspark/step-011.json",
+      "sha256": "db578f41ccdb435377dc4f7a75d179a610867e69ed5b5cdfff644a3b59e29f54"
+    },
+    {
+      "bytes": 723,
+      "included_in_repository": false,
+      "path": "dspark/step-012.json",
+      "sha256": "c1a9fe7db291606664afe9909706ec36f3ea9b3e3ae952a405a06a290ee63b7d"
+    },
+    {
+      "bytes": 819,
+      "included_in_repository": false,
+      "path": "dspark/step-013.json",
+      "sha256": "c228c17469e6eebf8adbf3201b1f92322446e6a8e8c3daa6a84a78bbad6ff64a"
+    },
+    {
+      "bytes": 759,
+      "included_in_repository": false,
+      "path": "dspark/step-014.json",
+      "sha256": "76a2fbe1a80b8082c5d44347c80b5846224c70508d381d39c58804f1f840d1a9"
+    },
+    {
+      "bytes": 831,
+      "included_in_repository": false,
+      "path": "dspark/step-015.json",
+      "sha256": "5af754243998edbfee1064f9b5af9b81e81224b11bbd8b499b34250cc2205075"
+    },
+    {
+      "bytes": 674,
+      "included_in_repository": false,
+      "path": "dspark/step-016.json",
+      "sha256": "105c071733db6da86a53e260ee3a8e76deba1ddf1173c04550d160c83adc459d"
+    },
+    {
+      "bytes": 738,
+      "included_in_repository": false,
+      "path": "dspark/step-017.json",
+      "sha256": "92c1acc7d1a421a257f0e1e3063e14e65d5252553b606aec3009a8add8f8ee9e"
+    },
+    {
+      "bytes": 2970,
+      "included_in_repository": false,
+      "path": "metadata-dflash2.json",
+      "sha256": "ceb41d88337d84fb8f7fffc33b4604ff7bb38bb8d00619012c476bce09e2bb40"
+    },
+    {
+      "bytes": 2968,
+      "included_in_repository": false,
+      "path": "metadata-dspark.json",
+      "sha256": "095cea2a71e98e524181e69ef86f72e759b2ebfbae26b98423e7921c06f5617d"
+    },
+    {
+      "bytes": 2827,
+      "included_in_repository": false,
+      "path": "metadata-target.json",
+      "sha256": "af8825a2686e52b4b4be61b0ee57ebbd186eaa5934a9ca1b67db82f908dd0256"
+    },
+    {
+      "bytes": 1742,
+      "included_in_repository": false,
+      "path": "plan.json",
+      "sha256": "c3862ceccd97632eafabf078eb6793918b43c4504bf38173431108c0ddffbe5c"
+    },
+    {
+      "bytes": 2382,
+      "included_in_repository": false,
+      "path": "reader-source.json",
+      "sha256": "5c6912218df5851ebc78610bf9b98e8ab39bb8083a256cc3b9440f5fb5b15b13"
+    },
+    {
+      "bytes": 713,
+      "included_in_repository": false,
+      "path": "reader-wheels.json",
+      "sha256": "c6a8cf72238bef931eaf68ccce0e490255648681b615472bccbd4c8f6242d493"
+    },
+    {
+      "bytes": 5253,
+      "included_in_repository": true,
+      "path": "receipt.json",
+      "sha256": "cc60e28d491e5664aa5d96420d703aa394c24aa9890a9061c27200c6062784c7"
+    },
+    {
+      "bytes": 605,
+      "included_in_repository": false,
+      "path": "runtime.json",
+      "sha256": "ec4da8429e82c1fc3e026070f3267eb47b50780c00afa421509790cc5a6029f5"
+    },
+    {
+      "bytes": 1714,
+      "included_in_repository": true,
+      "path": "standard-launch.json",
+      "sha256": "1ca83379d8cc5b1564d6296f5b95836ea6358c0e419a35aaf365c0827b68f5cb"
+    },
+    {
+      "bytes": 131,
+      "included_in_repository": false,
+      "path": "standard-start.json",
+      "sha256": "f20976be011559a09fcbaa328c65960d0953768b368a1444623c63f178419b81"
+    },
+    {
+      "bytes": 12530,
+      "included_in_repository": true,
+      "path": "standard/result.json",
+      "sha256": "9cc886fe84e08214f81cf6419f76f6051e57c7cec0120f2ebedd02fe94dcc050"
+    },
+    {
+      "bytes": 272,
+      "included_in_repository": false,
+      "path": "standard/start.json",
+      "sha256": "b4cc48b340eaf1c08b520049093ba0ce2e69864aa8d3687fa25aa11f0456d2cc"
+    },
+    {
+      "bytes": 183,
+      "included_in_repository": false,
+      "path": "standard/step-000.json",
+      "sha256": "09bbebc8dd995dddae9acb3d02e8a975f2e5aef6f6b766d5c25a3e39e5502887"
+    },
+    {
+      "bytes": 19797,
+      "included_in_repository": false,
+      "path": "standard/step-001.json",
+      "sha256": "d51f19333c124789131e964d8102f164c0b84c44469fbdb5558fc19ae5a2e695"
+    },
+    {
+      "bytes": 682,
+      "included_in_repository": false,
+      "path": "standard/step-002.json",
+      "sha256": "bed9d77f5111b398daad3afd74ad233f3b20381cbc7721c8d613d66d3611de6a"
+    },
+    {
+      "bytes": 790,
+      "included_in_repository": false,
+      "path": "standard/step-003.json",
+      "sha256": "546116374bed05048ed3f88985463e3824d4b8bd428f2d83e4ae89f6e75ad372"
+    },
+    {
+      "bytes": 591,
+      "included_in_repository": false,
+      "path": "standard/step-004.json",
+      "sha256": "73c8c1283d05af10185074c29d1bbf78c673fd2c38852f7bf6f6b2ce060c0bfd"
+    },
+    {
+      "bytes": 663,
+      "included_in_repository": false,
+      "path": "standard/step-005.json",
+      "sha256": "4d75a523c5ca685aa3763338b79056090d5c03af3f71ae9d11033917f1f20ec9"
+    },
+    {
+      "bytes": 633,
+      "included_in_repository": false,
+      "path": "standard/step-006.json",
+      "sha256": "d286d39643ae0f403404cff739a6339f4d1651ee79cf085f53cf7c5b4147aacc"
+    },
+    {
+      "bytes": 785,
+      "included_in_repository": false,
+      "path": "standard/step-007.json",
+      "sha256": "b79279221cc19526006167f371484a5910dbf8b4376bf8021b8df50df8cdbc3e"
+    },
+    {
+      "bytes": 673,
+      "included_in_repository": false,
+      "path": "standard/step-008.json",
+      "sha256": "2fdb234efb19edbff70a5a58bf7fdf1e6f482fea4f59f68030025bdf804d1a1b"
+    },
+    {
+      "bytes": 737,
+      "included_in_repository": false,
+      "path": "standard/step-009.json",
+      "sha256": "4f96967e3a147052b371fb405c411fe3882236d565cdee92db98479d95619215"
+    },
+    {
+      "bytes": 626,
+      "included_in_repository": false,
+      "path": "standard/step-010.json",
+      "sha256": "f052b9b4fff27068e35ced9e2235b78387acf58d0472cd9f2adf1e0b2a1e8bbb"
+    },
+    {
+      "bytes": 794,
+      "included_in_repository": false,
+      "path": "standard/step-011.json",
+      "sha256": "db578f41ccdb435377dc4f7a75d179a610867e69ed5b5cdfff644a3b59e29f54"
+    },
+    {
+      "bytes": 723,
+      "included_in_repository": false,
+      "path": "standard/step-012.json",
+      "sha256": "c1a9fe7db291606664afe9909706ec36f3ea9b3e3ae952a405a06a290ee63b7d"
+    },
+    {
+      "bytes": 819,
+      "included_in_repository": false,
+      "path": "standard/step-013.json",
+      "sha256": "c228c17469e6eebf8adbf3201b1f92322446e6a8e8c3daa6a84a78bbad6ff64a"
+    },
+    {
+      "bytes": 759,
+      "included_in_repository": false,
+      "path": "standard/step-014.json",
+      "sha256": "76a2fbe1a80b8082c5d44347c80b5846224c70508d381d39c58804f1f840d1a9"
+    },
+    {
+      "bytes": 831,
+      "included_in_repository": false,
+      "path": "standard/step-015.json",
+      "sha256": "5af754243998edbfee1064f9b5af9b81e81224b11bbd8b499b34250cc2205075"
+    },
+    {
+      "bytes": 674,
+      "included_in_repository": false,
+      "path": "standard/step-016.json",
+      "sha256": "105c071733db6da86a53e260ee3a8e76deba1ddf1173c04550d160c83adc459d"
+    },
+    {
+      "bytes": 738,
+      "included_in_repository": false,
+      "path": "standard/step-017.json",
+      "sha256": "92c1acc7d1a421a257f0e1e3063e14e65d5252553b606aec3009a8add8f8ee9e"
+    }
+  ],
+  "repository_import_scope": "Seven exact JSON files consumed by the separately received native load-readiness gate; the complete bounded export is preserved in the public job log and the named Library checkpoint.",
+  "repository_readiness_files": [
+    "receipt.json",
+    "standard/result.json",
+    "dflash2/result.json",
+    "dspark/result.json",
+    "standard-launch.json",
+    "dflash2-launch.json",
+    "dspark-launch.json"
+  ],
+  "run_attempt": 1,
+  "run_id": 52479507213,
+  "source_commit": "b48681cc317f4ddca27d4e9f962b1ed31d82066d"
+}

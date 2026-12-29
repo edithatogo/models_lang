@@ -53,7 +53,7 @@ Work-package IDs are local to this track and do not renumber C1–C7 or consumer
 | QS-01 / P0 | C1, C4, C7 | Consolidate current documentation and historical ledger; provide one deterministic command covering all active offline tests, catalogue/contract checks and conflict markers; run it in ordinary PR CI. Preserve existing specialised CI and CodeQL. Keep historical evidence outside automatic dependency updates. | Received in #64 for the common harness and provenance guards; hosted checks passed and quality issues were reconciled |
 | QS-02 / P1 | C1, C4, C5, C7 | Add a versioned qualification registry with exact identities, evidence links, statuses, units, denominators and invalidation; validate offline. Add deterministic constraint selection that returns qualifying exact profiles or an explicit no-match. Preserve v1 historical result compatibility. | Initial registry, selector and generated report received in #64; no task-qualified entry inferred |
 | QS-03 / P0 | C3, C5, C7 | Complete useful consumer decision/reranker comparisons with independent labels and grouped holdout; compare deterministic, classical, native-decision, structured-generative and conditional-rerank routes on matched inputs and budgets. | Review-only intake received in #67; compatible collector profile implemented. Qwen acquisition repair, paired native observations and independent labels remain open |
-| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Inventory #69, load condition #70, correction/evidence #72 and disabled greedy source #76 received. Six hosted profiles observed; fresh full-history consumer audit and corrected native observation remain open. Personal testing is user-owned |
+| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Inventory #69, load condition #70, correction/evidence #72 and disabled greedy source #76 received. Six hosted profiles observed; full-history consumer audit passed after #77; corrected load readiness observed for 3/3 profiles. Greedy activation candidate awaits review/receiving; inference and task qualification remain open. Personal testing is user-owned |
 | QS-05 / P2 | C3, C4, C5, C6 | Make training/retrieval preparation reproducible; pin source/data revisions, seeds and splits; validate all dataset rows; improve retrieval persistence where evidenced. Compare prompt/retrieval/calibration before adaptation and compare exports on a held-out set. | Bounded revision/seed, Intel evaluation/padding, grouped ColBERT validation and sidecar corrections received in #64; scientific and runtime validation remain |
 | QS-06 / P1–P2 | C1, C7 | Version releases and compatibility; preserve large permitted evidence at immutable archive revisions; generate reports from the registry; verify effective repository protection and settle root code licensing. | Package source and generated report received in #64; publication, archive and owner/admin decisions remain open |
 
@@ -147,14 +147,17 @@ with all six actual collection/validation jobs passing. The separate
 in #70. Its first actual run loaded the standard target but failed the
 properties check; later modes were unattempted and cleanup was confirmed.
 The exact failure and source-backed API corrections are recorded in the plan;
-the corrections and original evidence were received in #72. Its squash-created
-privacy identities are being reconciled through the shared exact-review process.
-The [frozen greedy controller](../../../docs/paired-decoder-native-greedy.md)
-is implemented with execution disabled pending received load readiness and its
-separate source/review gates.
-Preserve separate records
-for the accessible executor, each hosted runner and any personal device.
-An inventory is not a runtime or task qualification.
+the corrections and original evidence were received in #72. Exact privacy
+reconciliation and the fresh full-history audit passed after #77. The corrected
+[load-readiness observation](evidence/native-load-20261229/run-52479507213/)
+at received source `b48681cc317f4ddca27d4e9f962b1ed31d82066d` completed all
+three profiles: standard, DFlash2 and DSpark. Eight prompt witnesses matched
+across them; cleanup was confirmed and no inference was attempted. The
+[frozen greedy controller](../../../docs/paired-decoder-native-greedy.md) now
+has a separate activation candidate binding this evidence; independent review
+and receiving remain open, and native greedy execution has not occurred.
+Preserve separate records for the accessible executor, each hosted runner and
+any personal device. Load readiness is not decoder fidelity or task qualification.
 
 The session access check found no Tailscale CLI/socket, configured SSH target or
 agent, or installed remote executor for the user's personal devices. The SSH
@@ -168,8 +171,9 @@ The user subsequently confirmed they will test their own devices locally.
 That local testing is user-owned follow-up under the collection instructions;
 hosted runtime implementation continues here without requesting another connection.
 
-Continue the received paired load-only lane before the frozen greedy comparison;
-sampled and vision conditions retain their own support and evidence requirements.
+Receive the exact readiness binding and reviewed activation change before the
+frozen greedy comparison. Sampled and vision conditions retain their own
+support and evidence requirements.
 Keep the common capacity helpers and distinct Liquid, Nemotron and paired
 terminal guarantees. The work is in progress; QS-04 and C2/C4/C5 are not declared
 complete by a source implementation, historical hosted result or synthetic test.
@@ -413,7 +417,7 @@ qualification is claimed by this ledger.
 | QS-02 registry and selection | [Qualification module](../../../src/models_lang_decisions/qualification.py), complementary [v2 result schema](../../../contracts/qualification-result-v2.schema.json) and [registry schema](../../../contracts/qualification-registry.schema.json); constrained selection and generated status report | Received in #64; schema, three-record registry, selector and report checks passed; functional evidence remains ineligible for task selection |
 | QS-05 training preparation | [Intel revision/seed controls, optional bounded evaluation and dynamic padding](../../../training/fine-tuning/intel_lora_train.py) and [ColBERT complete-row normalisation, seeded grouping and final validation evaluation](../../../training/mem0/lfm2_colbert_finetune.py) | Received in #64; independent source review and the complete hosted suite passed; real training remains unqualified |
 | QS-05 sidecar correctness | [Atomic metadata replacement and real rebuild behavior](../../../training/mem0/lfm2_colbert_sidecar.py); ten focused tests cover failure preservation/reopen, rebuild after initialisation and explicit recovery after a failed index rebuild | Bounded source received in #64; native engine compatibility and durable index/metadata coordination remain open |
-| QS-03 / QS-04 native, utility and device qualification | Existing immutable experimental receipts and consumer dependencies above | Open; no new result inferred |
+| QS-03 / QS-04 native, utility and device qualification | Existing immutable experimental receipts, corrected three-profile load evidence and consumer dependencies above | Three hosted load profiles observed ready; greedy execution, personal-device testing and independent task qualification remain open |
 | QS-06 archive, releases and administration | Generated registry report is included in QS-02; permitted archive route, release receipt, root licence choice and effective protection read remain separate | Open; no publication or administration change inferred |
 
 Training controls preserve optional revision arguments for compatibility. An

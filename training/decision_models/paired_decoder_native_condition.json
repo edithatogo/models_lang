@@ -7,7 +7,10 @@
   "frozen_plan_sha256": "8b4fa57ba915c33a38573e24de362a4e5304b37c0fce9d8a2f5ae6f49be71409",
   "planned_pairs": 32,
   "planned_arm_slots": 64,
-  "received_load_readiness": null,
+  "received_load_readiness": {
+    "path": "conductor/tracks/qualification-system_20261229/evidence/native-load-20261229/run-52479507213/receipt.json",
+    "sha256": "cc60e28d491e5664aa5d96420d703aa394c24aa9890a9061c27200c6062784c7"
+  },
   "intended_use_confirmation": "https://github.com/edithatogo/models_lang/pull/33#issuecomment-7997970112",
   "requires_separate_received_source_gate": true,
   "qualification_admission": "none",

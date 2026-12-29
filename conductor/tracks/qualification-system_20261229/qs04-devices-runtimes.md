@@ -1,6 +1,6 @@
 # QS-04: devices and runtimes
 
-**Status: inventory #69, native load condition #70, correction/evidence #72 and disabled greedy controller #76 received. The explicit full-history audit found three historical metadata checksums requiring exact reviews; producer #767 is received and a fresh consumer audit remains open. Corrected three-profile load, native decoder and task qualification remain open.**
+**Status: inventory #69, native load condition #70, correction/evidence #72 and disabled greedy controller #76 received. The explicit full-history audit found three historical metadata checksums requiring exact reviews; producer #767 and consumer #77 are received, and the fresh full-history audit passed. Corrected load readiness is observed for 3/3 profiles. The greedy activation candidate awaits review/receiving; native decoder and task qualification remain open.**
 This is the current C2/C4/C5 work plan within the
 [qualification-system track](index.md#qs-04--device-runtime-and-optimisation).
 Initial source reconciliation used `9a44504074cf29beeb7e979b310648ec3e623882`.
@@ -79,9 +79,9 @@ these snapshots do not establish model runtime support.
 | Nemotron public CPU/offload condition | Run `50566021716` completed three of four responses; the fourth reached the native deadline; further trained execution disabled | A complete condition is absent; retain the original incomplete result and separate execution state |
 | Windows OpenVINO experiment | Actual tiny synthetic-network conversion, quantisation and timing observations; INT8 mean latency exceeded floating-point mean latency | Exact CPU/device identity and real-checkpoint quality/fidelity are absent from that result |
 | LFM3 text/vision assets | Seven of seven historical file-byte checks matched; temporary weights were deleted | Verify current local assets before a run; metadata and earlier checks do not establish current possession |
-| LFM3 runtime/reader preflight | Fresh exact runtime/assets/reader preparation completed in run `52465040043`; standard target loaded and mapped libraries were recorded | Complete native tokenizer/template observations and decoder operation |
-| Paired runtime implementation | #70 received the manual load condition; #72 received the exact template/properties correction and unchanged first failed run | Finish receiving privacy reconciliation and observe the corrected three-profile condition; paired inference is separate |
-| Paired greedy, sampled and vision results | Frozen greedy controller and offline verification implemented with its execution flag false; no native paired results recorded here | Receive three-profile load readiness and independently reviewed source before separately enabling the fixed greedy condition; sampled and vision retain their own requirements |
+| LFM3 runtime/reader preflight | Corrected run `52479507213` completed exact preparation and all three load profiles; eight prompt IDs and rendered-prompt witnesses match across profiles | Actual completions, draft activity and decoder fidelity remain unobserved |
+| Paired runtime implementation | #70 received the manual load condition; #72 preserved the initial failure and corrected API checks; after #77 the fresh audit passed and all three load profiles completed with cleanup | Receive the exact evidence binding and reviewed greedy activation candidate; load readiness does not establish inference |
+| Paired greedy, sampled and vision results | Disabled greedy source received in #76; a separate activation candidate binds observed load readiness, with review and receiving pending. No native paired inference results recorded here | Execute and assess the frozen 32-pair/64-arm condition only after candidate receiving; sampled and vision retain their own requirements |
 
 Sources: [public CPU resource receipt](../local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/public-cpu-resource-preflight.json),
 [Liquid functional receipt](../local-model-qualification_20261108/liquid-cpu-functional-receipt-20261229.md),
@@ -320,16 +320,63 @@ blocking matches across 386 of 390 selected files. Four binary model artifacts
 were outside its text coverage. This is not exhaustive binary-content privacy
 clearance; details remain in the producer review record.
 
-### Frozen greedy controller, still disabled
+[Consumer #77](https://github.com/edithatogo/models_lang/pull/77) received the
+producer pin at `b48681cc317f4ddca27d4e9f962b1ed31d82066d`, preserving reviewed
+tree `84aa2e651d3fdbcf4df2b4fa6fae7e42a1ecb2ad`. All five applicable PR checks
+passed. The complete local gate passed 594 tests and 819 subtests with five
+explicit D03-export-dependent skips, plus strict typing of seven source files.
+The [new manual full-history audit](https://github.com/edithatogo/models_lang/actions/runs/52479269380/job/162349527662)
+on that exact receiving source, attempt 1, passed with six detected, six reviewed
+and zero blocking secret findings. Presidio again reported 193 advisories,
+zero blockers and the same four binary coverage gaps. The earlier audit is
+unchanged. These checks establish their declared scan coverage, not model or
+binary-content qualification.
+
+### Corrected load readiness observed
+
+The corrected [load-only job](https://github.com/edithatogo/models_lang/actions/runs/52479507213/job/162350421953)
+succeeded on received source `b48681cc317f4ddca27d4e9f962b1ed31d82066d`,
+manual attempt 1. Its offline guard passed. Preparation and **3/3 planned load
+profiles** completed: standard, DFlash2 and DSpark. Each profile retained the
+same eight prompt-ID and rendered-prompt witnesses; the export contains 54
+HTTP responses and **zero inference attempts**. All profile cleanups were
+confirmed and temporary assets were removed. The first failed run remains
+unchanged.
+
+Independent evidence review verified all 76 exported JSON files, totalling
+166,541 bytes, and their exact identities. The
+[readiness archive](evidence/native-load-20261229/run-52479507213/) retains
+the receipt and six launch/result files used by the activation candidate.
+The exact receipt SHA-256 is
+`cc60e28d491e5664aa5d96420d703aa394c24aa9890a9061c27200c6062784c7`.
+
+| Profile | Maximum sampled RSS (bytes) | Minimum observed available memory (bytes) | Startup to readiness (seconds) |
+| --- | ---: | ---: | ---: |
+| Standard | 1,985,503,232 | 14,326,239,232 | 1.141108182 |
+| DFlash2 | 2,463,010,816 | 14,355,537,920 | 1.014020040 |
+| DSpark | 2,433,568,768 | 14,564,245,504 | 1.014802552 |
+
+These are single load-only observations with sampled resource measurements.
+They establish neither inference performance nor kernel-measured true peaks.
+Both drafter shutdown logs retain nonfatal CPU compute-buffer mismatch
+warnings; confirmed cleanup does not erase those diagnostics. Runtime help is
+an 8,192-byte excerpt of a 64,511-byte source log; the other 12 diagnostic
+exports are complete. The evidence remains `admission: none` and does not
+establish decoder compatibility, positive draft activity or task qualification.
+
+### Frozen greedy controller and activation candidate
 
 The [native greedy condition](../../../docs/paired-decoder-native-greedy.md)
 implements the existing 32-pair/64-arm schedule using the current acquisition,
 capacity, ledger, transaction and evaluator components. It preserves the
 original frozen protocol and the separate Liquid/Nemotron lifecycle contracts.
-Its source flag is false and its received load-readiness reference is absent.
-Every planned slot survives interruption. Actual positive draft activity,
-matching returned tokens and stop types, and complete process/resource proof
-remain necessary for its functional fidelity endpoint.
+The source received in #76 was disabled. A separate activation candidate now
+binds the successful load receipt and exact launch/result bytes, and enables
+only the fixed greedy condition. Independent review and ordinary receiving of
+that change remain pending. None of its 32 pairs / 64 arm slots has been
+executed natively. Every planned slot survives interruption. Actual positive
+draft activity, matching returned tokens and stop types, and complete
+process/resource proof remain necessary for its functional fidelity endpoint.
 
 The full active offline gate on received #72 plus this slice passed **594 tests
 and 819 subtests**, with five explicit D03-export-dependent skips. Strict typing
@@ -340,9 +387,11 @@ preserving the separate functional-registry work received at
 test duration 9.55 seconds). The 17 focused inert tests passed without
 model execution. Independent engineering/scientific review passed after
 checking the pinned ReaderField and speculative-startup source interfaces;
-its separate focused run passed all 17 tests and ten subtests. Source receiving completed in #76; the prerequisite load evidence is still
-required. No load result, drafting
-activity, task score or speed gain is inferred from these checks.
+its separate focused run passed all 17 tests and ten subtests. Source receiving
+completed in #76 in disabled form. The later 3/3 native load observation above
+supplies readiness evidence; the new binding and activation candidate still
+need review and receiving. No drafting activity, task score or speed gain is
+inferred from these software checks or load observations.
 
 ### Sampled and vision readiness
 
