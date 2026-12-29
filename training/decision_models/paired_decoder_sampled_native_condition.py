@@ -1,4 +1,4 @@
-"""Sampled-text native supplement with separate received manual admission.
+"""Sampled-text native supplement with explicit source-bound manual admission.
 
 The exact sampled contract, pure replay, durable ledger, native worker and
 resource lifecycle are reused. Only DFlash2's 128 prospective arms can start;
@@ -37,8 +37,8 @@ from .runner_policy import verify_github_context
 ledger, session, acquisition, adapter = native.ledger, native.session, native.acquisition, native.adapter
 ROOT = native.ROOT
 CONDITION_FILE = Path(__file__).with_suffix(".json")
-CONDITION_SHA256 = "2745a31daf868da618b7151a0eddd6eb6725a41f8c7b2e0eaaf659fde3899068"
-NATIVE_SAMPLED_ENABLED = True
+CONDITION_SHA256 = "d67213cdd8d807d2b8c0aad13f10afadffb44e98818da4ed3db84045077f7ee8"
+NATIVE_SAMPLED_ENABLED = False
 SOURCE_MODULE = "training.decision_models.paired_decoder_sampled_native_condition"
 OBSERVATION_KIND = "native_sampled_arm_observation"
 SUPERVISION_KIND = "native_sampled_process_supervision"

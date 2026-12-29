@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "condition_id": "lfm3-vision-load-only-public-cpu-held-20261229",
+  "purpose": "personal_noncommercial_synthetic_load_readiness",
+  "execution_enabled": false,
+  "received_activation": null,
+  "methods": [
+    "standard",
+    "dflash2",
+    "dspark"
+  ],
+  "scope": "load_only_no_image_encoding_or_completion",
+  "inference_attempts": 0,
+  "image_encoding_attempts": 0,
+  "qualification_admission": "none",
+  "acquisition_condition_sha256": "71dc9978ba80e33bb6b320540fd43f38998fc1c1abed96652c860e3a112ab087",
+  "frozen_protocol_path": "training/decision_models/paired_decoder_extensions/protocol.json",
+  "frozen_protocol_sha256": "a798a909ab6d7cc53d7c1aa22777b9a64912e7d026cb529597ea97728f253bbc",
+  "historical_asset_receipt": "conductor/tracks/local-model-qualification_20261108/evidence/lfm3-gguf-preflight-20261224/README.md",
+  "historical_asset_receipt_sha256": "d1bb0d489fff4663e9466881fbb634bd7b7de3379a57e46bcdf8be8e2e4d7476",
+  "intended_use_confirmation": "https://github.com/edithatogo/models_lang/pull/33#issuecomment-7997970112",
+  "assets": {
+    "target": {
+      "id": "LiquidAI/LFM3-VL-2B-GGUF",
+      "revision": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+      "path": "LFM3-VL-2B-QAD-Q4_0.gguf",
+      "size_bytes": 1049615648,
+      "sha256": "621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6",
+      "licence": {
+        "bytes": 10574,
+        "sha256": "30adf9d6478191fb87f2424f63ba0728598335aaf99cd2848ef17e8e545fe94b",
+        "git_blob": "2a513f17eb4b8008fb100349fd2b7551d009fed0"
+      }
+    },
+    "projector": {
+      "id": "LiquidAI/LFM3-VL-2B-GGUF",
+      "revision": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+      "path": "mmproj-LFM3-VL-2B-F16.gguf",
+      "size_bytes": 378996032,
+      "sha256": "1d8e6e58eefc093e09d6332f081516e1ddbd5b35cfca7f35463fb270db230b1e",
+      "licence": {
+        "bytes": 10574,
+        "sha256": "30adf9d6478191fb87f2424f63ba0728598335aaf99cd2848ef17e8e545fe94b",
+        "git_blob": "2a513f17eb4b8008fb100349fd2b7551d009fed0"
+      }
+    },
+    "dflash2": {
+      "id": "LiquidAI/LFM3-VL-2B-DFlash2-GGUF",
+      "revision": "029d22bdaef815fd6ec44e9a6b01521b947a1729",
+      "path": "LFM3-VL-2B-DFlash2-Q4_0.gguf",
+      "size_bytes": 231948064,
+      "sha256": "f6df837d96a28440f252450cabc8ba9555300eb86f68231c75ffeac9c596feeb",
+      "licence": {
+        "bytes": 10574,
+        "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "git_blob": "25e731c697c4fe4c52ee654cedf7106a827748d2"
+      }
+    },
+    "dspark": {
+      "id": "LiquidAI/LFM3-VL-2B-DSpark-GGUF",
+      "revision": "72de8b7c68c5d25a7e08ec09ffaf38033d5f8575",
+      "path": "LFM3-VL-2B-DSpark-Q4_0.gguf",
+      "size_bytes": 192662336,
+      "sha256": "191b6f39f08c90dbc8e016cbcf155c2338ba7fe6444968fb1ae7e2d024ab96fc",
+      "licence": {
+        "bytes": 10574,
+        "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+        "git_blob": "25e731c697c4fe4c52ee654cedf7106a827748d2"
+      }
+    }
+  },
+  "bounds": {
+    "maximum_spend_usd": 0,
+    "logical_cpus": 4,
+    "minimum_effective_available_memory_bytes": 12884901888,
+    "minimum_disk_free_bytes": 4294967296,
+    "overall_seconds": 3300,
+    "ready_seconds": 45,
+    "task_seconds": 90,
+    "cleanup_seconds": 10,
+    "rest_seconds": 2,
+    "poll_seconds": 0.25,
+    "maximum_observed_rss_bytes": 8589934592,
+    "minimum_observed_available_bytes": 2147483648,
+    "asset_transfer_seconds": 100,
+    "runtime_transfer_seconds": 90,
+    "source_transfer_seconds": 25,
+    "reader_seconds": 55
+  },
+  "evidence_bounds": {
+    "maximum_json_file_bytes": 1048576,
+    "maximum_exported_json_bytes": 4194304,
+    "maximum_diagnostic_file_bytes": 4194304,
+    "maximum_exported_diagnostic_bytes": 16777216
+  },
+  "requires_before_activation": [
+    "independent_source_and_licence_binding_review",
+    "received_disabled_source_and_exact_activation_receipt",
+    "source_bound_manual_public_main_workflow",
+    "fresh_actual_host_capacity_and_verified_assets"
+  ],
+  "terminal_reserve_seconds": 60
+}

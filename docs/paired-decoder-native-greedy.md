@@ -277,6 +277,11 @@ remains the user's local follow-up under the
 [device inventory instructions](device-inventory.md).
 
 The separate [sampled text guide](paired-decoder-native-sampled.md) documents
-source received in #84 and its explicit manual activation. Its exact diagnostic
+source received in #84, activation #85, the pinned manual dispatch and subsequent
+gate retirement for changed shared helpers. Its exact diagnostic
 transport and separate prospective budgets do not change this greedy condition,
 its default excerpt export or its historical results.
+
+The separate [vision load guide](paired-decoder-vision-load-only.md) describes
+the disabled three-profile readiness source. Actual vision loading, image
+encoding and completion remain distinct observations.

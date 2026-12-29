@@ -6,8 +6,14 @@ at `26c4a6df3feaadc7ccd5bdd2e6b7445e8feb875e`. The
 [activation receipt](../conductor/tracks/qualification-system_20261229/evidence/native-sampled-activation-20261229/activation.json)
 binds that actual revision and tree, the source review, unchanged helpers,
 three-profile text load readiness and the original complete and failed greedy
-receipts. Activation enables one bounded diagnostic observation; it does not
-qualify a model or turn the failed greedy repeat into a pass.
+receipts. [PR #85](https://github.com/edithatogo/models_lang/pull/85) received that
+activation at `a519efb1c4577c150fe97a4e292cdf81faae2f89`. One manual first-attempt
+observation was dispatched as [run 52515117129](https://github.com/edithatogo/models_lang/actions/runs/52515117129).
+The vision load source increment now retires the current sampled gate because
+its shared helper bytes change: both switches are false and the current
+activation reference is null. The original activation and dispatched source
+are preserved in the [retirement record](../conductor/tracks/qualification-system_20261229/evidence/native-sampled-retirement-20261229/retirement.json).
+This source disposition does not qualify a model or change any run outcome.
 
 ## Inspect the plan
 
@@ -28,10 +34,11 @@ outputs need not match token for token between arms.
 
 ## Hosted execution and limits
 
-After the activation change is received and its checks pass, use the
-[Paired decoder native sampled workflow](../.github/workflows/paired-decoder-native-sampled.yml)
-on received `main`, with the explicit execution input enabled. Only a fresh
-manual first attempt on the standard public `ubuntu-24.04` runner is accepted.
+The [Paired decoder native sampled workflow](../.github/workflows/paired-decoder-native-sampled.yml)
+remains available, with its current source gate retired. Any future observation
+needs a separate reviewed activation binding its actual received source and
+unchanged helpers. Only a fresh manual first attempt on the standard public
+`ubuntu-24.04` runner is accepted by the original condition.
 PR and push events perform offline checks. The controller verifies the actual
 workflow ref, workflow revision, checked-out source and owned temporary path.
 Personal-device testing is a separate local follow-up.
@@ -62,7 +69,7 @@ verify the original bytes and full manifest, reconstruct the source-bound
 ledger and replay the existing binder without finalizing or rewriting the
 original result.
 
-No native sampled observation is recorded by this activation increment.
+The dispatched observation requires separate exact-evidence receiving; this source retirement adds no native result.
 Direct probabilistic verifier tracing, distributional equivalence, general
 speedup and independently assessed task utility remain separate questions.
 The [QS-04 matrix](../conductor/tracks/qualification-system_20261229/qs04-devices-runtimes.md)

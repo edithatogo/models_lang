@@ -188,19 +188,24 @@ class SampledAdmissionTests(unittest.TestCase):
         self.assertEqual(value["source_contract"]["planned_arm_slots"], 256)
         self.assertEqual(value["source_contract"]["planned_pairs"], 128)
 
-    def test_current_received_activation_binds_actual_disabled_source_without_execution(self):
+    def test_current_gate_is_retired_and_original_activation_is_retained(self):
         condition = sampled.read_condition()
         with patch.object(sampled, "execute", side_effect=AssertionError("no native execution")), \
                 patch.object(sampled, "worker", side_effect=AssertionError("no native worker")), \
                 patch.object(sampled, "_bound_context", side_effect=AssertionError("no hosted context")):
             value = sampled.plan()
-            received = sampled.load_activation(condition)
-        self.assertIs(sampled.NATIVE_SAMPLED_ENABLED, True)
-        self.assertIs(condition["execution_enabled"], True)
-        self.assertTrue(value["execution_enabled"] and value["activation_received"] and value["load_readiness_received"])
-        self.assertEqual(received["reviewed_disabled_source"]["revision"], '26c4a6df3feaadc7ccd5bdd2e6b7445e8feb875e')
-        self.assertEqual(received["reviewed_disabled_source"]["tree"], '08aba82599c72287ed1af7f3616b103f70fc3b5d')
-        self.assertEqual(received["receipt"], condition["received_sampled_activation"])
+        self.assertIs(sampled.NATIVE_SAMPLED_ENABLED, False)
+        self.assertIs(condition["execution_enabled"], False)
+        self.assertIsNone(condition["received_sampled_activation"])
+        self.assertFalse(value["execution_enabled"] or value["activation_received"])
+        self.assertTrue(value["load_readiness_received"])
+        path = sampled.ROOT / "conductor/tracks/qualification-system_20261229/evidence/native-sampled-activation-20261229/activation.json"
+        raw = path.read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), "c10821706c109204f1fd1ff0b2dbfd983e0305761d751f4233f76147bd9c8184")
+        historical = json.loads(raw)
+        self.assertEqual(historical["reviewed_disabled_source"]["revision"], "26c4a6df3feaadc7ccd5bdd2e6b7445e8feb875e")
+        self.assertEqual(historical["reviewed_disabled_source"]["tree"], "08aba82599c72287ed1af7f3616b103f70fc3b5d")
+        self.assertEqual(sampled.preserved_condition_sha256(condition), historical["preserved_condition_sha256"])
         self.assertEqual(value["source_contract"]["planned_arm_slots"], 256)
         self.assertFalse(value["native_qualification"] or value["direct_verifier_branch_observed"])
         self.assertEqual(value["admission"], "none")

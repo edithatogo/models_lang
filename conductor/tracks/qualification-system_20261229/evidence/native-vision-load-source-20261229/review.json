@@ -1,0 +1,231 @@
+{
+  "admission": "none",
+  "collector_source_bindings": {
+    ".github/workflows/paired-decoder-vision-load-only.yml": "66663d96d02a448c88d4f17c1f4f6c06ccf8a67db020bb3f4c518a710e4ac191",
+    "src/models_lang_decisions/contract.py": "6c609bbb03a8cd9c11990f2f3f495d6c84760a7b428a0c5c1326f7d01502ca89",
+    "training/decision_models/device_inventory.py": "7f0758efd7b80ba287503107b281c5ae52198d20d6866b2244b17a5d0fd70c15",
+    "training/decision_models/freeze_paired_decoder_canary.py": "aae98abe0e2d5ccc1d9a28f53a6927aa476ef8881115b97e97f6b68ae158418d",
+    "training/decision_models/freeze_paired_decoder_extensions.py": "977167b550826a668d8be5317c5646cba0532c59f7ade48f4cd597b64884a15c",
+    "training/decision_models/liquid_cpu_canary.py": "6442ba0da5681f5f9b06769cffbf145165eade929ea57e094e6cafc09fb4c942",
+    "training/decision_models/nemotron_cpu_canary.py": "7deeeff39ad9bccf145308d4a86e7a1e99c5dedd891a4d7175fa0bbf01d2ed7b",
+    "training/decision_models/paired_decoder_ledger.py": "b0e6c5267b21f8acda8541b0a20a993f3fddc86e6bd52da11558efdb9fa7e7ab",
+    "training/decision_models/paired_decoder_llama_adapter.py": "d4c0ac7a057499082397e163dce7d93ebf79e3fa0f7f9d1650cf5f03d9a5b76a",
+    "training/decision_models/paired_decoder_llama_session.py": "ac94cabf6585e22cd0b6f8b8576cc5d00ae546ce3db0118810551be14d365990",
+    "training/decision_models/paired_decoder_load_condition.json": "71dc9978ba80e33bb6b320540fd43f38998fc1c1abed96652c860e3a112ab087",
+    "training/decision_models/paired_decoder_load_condition.py": "7696b0f627c9eb2c8e88ab96096ac6fc6c0b38cc487ac24fd65b550f7f298c49",
+    "training/decision_models/paired_decoder_load_only.py": "3556e667fc0eb4f0d2df516c72a36653ca843a8b518a00a8d1fa3cb701542604",
+    "training/decision_models/paired_decoder_native_condition.py": "63c917c3f0fffbe9f210445b059eaf12974f975264e7bdbb6a84d41209493aa7",
+    "training/decision_models/paired_decoder_receipt.py": "4962a345786f4f626be6d7dc853e223ef9247732bd063ef4fb42cb23badb3519",
+    "training/decision_models/paired_decoder_supervisor.py": "2ed33496831b1a05819ed997670faf143a6802f03842cd6c9b816c2326c7318f",
+    "training/decision_models/paired_decoder_vision_admission.py": "37318194da0ff2ae4132c0eaf7b82ef5f7fb80df98cb2fdcc124b9330a91c1cf",
+    "training/decision_models/paired_decoder_vision_load_condition.json": "983c9a1b3e61b033755ea2a787eb28825b08d50c3d011985bc989bc67b0e9f79",
+    "training/decision_models/paired_decoder_vision_load_condition.py": "3780542dfff05a284b2e8100109eab4e4754e5640a04a68334f705237a108f36",
+    "training/decision_models/probe_public_cpu.py": "a1e8bfd5c82f695613ec3ad7aec7ab91b946d55ee99acb1157983d2bd790e8b0",
+    "training/decision_models/runner_policy.py": "a2f8c4272ca7e7d0e2d7aec85ca49d8502c028d6247e955756e8ae388f7bff21",
+    "training/decision_models/score_paired_decoder_native.py": "0036c5c10a6d0a29db4c940ae8e6c4aad62ad68f6017097c10b4417b3e6e70ea"
+  },
+  "condition_execution_enabled": false,
+  "condition_sha256": "983c9a1b3e61b033755ea2a787eb28825b08d50c3d011985bc989bc67b0e9f79",
+  "core_review": {
+    "path": "conductor/tracks/qualification-system_20261229/evidence/native-vision-load-source-20261229/core-review.json",
+    "sha256": "75591c02823e9a3dcc36aa33869025efcd02a2ca442646b54787141b422768ab",
+    "size_bytes": 6786
+  },
+  "decision": "disabled_vision_load_source_cleared_for_receiving",
+  "exact_export": {
+    "combined_acquisition_sha256": "7696b0f627c9eb2c8e88ab96096ac6fc6c0b38cc487ac24fd65b550f7f298c49",
+    "diagnostic_file_maximum_bytes": 4194304,
+    "diagnostic_total_maximum_bytes": 16777216,
+    "emit_evidence_function_sha256": "211c58888cedc2654752f22e360127c26402a9bcf5129572fefb70b67b31a10a",
+    "json_file_maximum_bytes": 1048576,
+    "json_total_maximum_bytes": 4194304,
+    "raw_diagnostic_byte_chunks": true,
+    "received_function_bytes_unchanged": true
+  },
+  "image_encoding_performed": false,
+  "independent_review_scope": "Separate CI agent source/byte/contract review and authored local tests; no native observation or independent task labels.",
+  "limitations": [
+    "This is disabled source clearance, not actual vision loading, image encoding, decoder activity, preprocessing verification or scientific qualification.",
+    "Sampled resource observations and finite stop rules do not establish continuous or peak resource usage.",
+    "Original failed, unknown and unattempted outcomes remain authoritative; successful final cleanup does not repair an earlier required observation failure.",
+    "Personal-device testing remains the user's local follow-up.",
+    "A future activation must retain the condition assets object order and alter only the two permitted controller literals.",
+    "This prepared source review does not invent its future receiving revision/tree; the actual merge and its checks must be verified separately.",
+    "The earlier sampled native job requires its own original-evidence receiving; its outcome is not inferred by this source review."
+  ],
+  "native_execution_performed_for_source_review": false,
+  "native_qualification": false,
+  "prepared_against_received_revision": "a3b566d6fdee81608ce3e84c6808260c37abaa3b",
+  "prepared_against_received_tree": "37daf67db1df912541b61b7643ac0cd2076694cf",
+  "preserved_condition_sha256": "27a76d9bcbc87652a63f3b70e786dc0cecff4c2a7a5478ed71121f1bbc5ea344",
+  "profile": "qs04-disabled-vision-load-source-review-v1",
+  "received_activation": null,
+  "repository": "edithatogo/models_lang",
+  "retained_condition": {
+    "exact_asset_count": 4,
+    "image_encoding_attempts": 0,
+    "inference_attempts": 0,
+    "logical_cpus": 4,
+    "maximum_observed_rss_bytes": 8589934592,
+    "maximum_spend_usd": 0,
+    "minimum_observed_available_bytes": 2147483648,
+    "overall_seconds": 3300,
+    "planned_load_profiles": [
+      "standard",
+      "dflash2",
+      "dspark"
+    ],
+    "terminal_reserve_seconds": 60,
+    "total_asset_bytes": 1853222080
+  },
+  "sampled_retirement": {
+    "current_activation": null,
+    "current_condition_sha256": "d67213cdd8d807d2b8c0aad13f10afadffb44e98818da4ed3db84045077f7ee8",
+    "current_source_and_condition_enabled": false,
+    "native_result_review_included": false,
+    "original_activation_bytes_identical_to_received_source": true,
+    "original_activation_sha256": "c10821706c109204f1fd1ff0b2dbfd983e0305761d751f4233f76147bd9c8184",
+    "original_job_id": "162470708808",
+    "original_run_id": "52515117129",
+    "original_source_revision": "a519efb1c4577c150fe97a4e292cdf81faae2f89",
+    "original_source_tree": "e556132bd28fa9d1c7610ffdde68aa67556061db",
+    "planned_slots_preserved": 256,
+    "preserved_condition_sha256": "3e63bbe420b8e74b3e8d8962b74d3019e62645ecab25a58d1a5accb235b873fc",
+    "receipt_path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-retirement-20261229/retirement.json",
+    "receipt_sha256": "536fcabbef8b42670fe27f38d0fdb2d6cad8b26c22ac5a7d0b91fc8c8a1e5a1e"
+  },
+  "schema_version": 1,
+  "source_binding_correction": {
+    "finding": "The exact transitive resource sampler was absent from admission bindings and workflow path filters.",
+    "manifest_sha256": "dd14e1ee96a6aa0761719263898d1468f11f6b367cd774412a352ca227292daf",
+    "patch_sha256": "3fafa8a948b27feb8e82b8accf0ad61dfc0da7b0843760ddf72e53d5a63a4215",
+    "resolution": "Bound the unchanged Nemotron sampler, added both offline path filters, and retained a source-drift rejection vector even when claimed digests are updated.",
+    "sampler_behavior_changed": false
+  },
+  "source_execution_enabled": false,
+  "source_files": [
+    {
+      "path": ".github/workflows/paired-decoder-vision-load-only.yml",
+      "sha256": "66663d96d02a448c88d4f17c1f4f6c06ccf8a67db020bb3f4c518a710e4ac191",
+      "size_bytes": 4824
+    },
+    {
+      "path": "training/decision_models/paired_decoder_load_condition.py",
+      "sha256": "7696b0f627c9eb2c8e88ab96096ac6fc6c0b38cc487ac24fd65b550f7f298c49",
+      "size_bytes": 28767
+    },
+    {
+      "path": "training/decision_models/paired_decoder_load_only.py",
+      "sha256": "3556e667fc0eb4f0d2df516c72a36653ca843a8b518a00a8d1fa3cb701542604",
+      "size_bytes": 19996
+    },
+    {
+      "path": "training/decision_models/paired_decoder_sampled_native_condition.json",
+      "sha256": "d67213cdd8d807d2b8c0aad13f10afadffb44e98818da4ed3db84045077f7ee8",
+      "size_bytes": 2375
+    },
+    {
+      "path": "training/decision_models/paired_decoder_sampled_native_condition.py",
+      "sha256": "e599711d8838bfb4a0066f80b3c7bf63c8f9539e29284bc2ec09bb428fd4a11c",
+      "size_bytes": 52181
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_admission.py",
+      "sha256": "37318194da0ff2ae4132c0eaf7b82ef5f7fb80df98cb2fdcc124b9330a91c1cf",
+      "size_bytes": 11940
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_load_condition.json",
+      "sha256": "983c9a1b3e61b033755ea2a787eb28825b08d50c3d011985bc989bc67b0e9f79",
+      "size_bytes": 4101
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_load_condition.py",
+      "sha256": "3780542dfff05a284b2e8100109eab4e4754e5640a04a68334f705237a108f36",
+      "size_bytes": 31888
+    },
+    {
+      "path": "training/tests/test_paired_decoder_sampled_admission.py",
+      "sha256": "64870ed9a8a9f2cf2e1745ff8a83c95e86e20efadeb8640811290c96136cc2e7",
+      "size_bytes": 14673
+    },
+    {
+      "path": "training/tests/test_paired_decoder_vision_admission.py",
+      "sha256": "6562321f807de7069ccdb5d903119f6ccb25359f62d1b589e389aee2f731aefc",
+      "size_bytes": 27213
+    },
+    {
+      "path": "training/tests/test_paired_decoder_vision_load_condition.py",
+      "sha256": "5b3cde301683b4cbba8e4a1a76f89cbb72ddd43a859a7b0130996b800875a200",
+      "size_bytes": 26767
+    }
+  ],
+  "unchanged_history": {
+    "frozen_protocols_and_inputs": true,
+    "original_evidence": true,
+    "original_sampled_activation": true,
+    "original_sampled_dispatched_source": true,
+    "registry": true
+  },
+  "verification": {
+    "counts_overlap": true,
+    "final_vision_workflow_guard": {
+      "command": "PYTHONPATH=src .venv/bin/python -B -m unittest training.tests.test_paired_decoder_vision_load_condition training.tests.test_paired_decoder_vision_admission -v",
+      "log": {
+        "filename": "qs04-vision-load-source-final-guard.log",
+        "sha256": "b46d1dd69110a21d18f8767b49862ef068e3fa79e1c964e90302e2e24ffbdf78",
+        "size_bytes": 7609
+      },
+      "seconds": 1.837,
+      "skipped": 0,
+      "tests_passed": 34
+    },
+    "independent_final_admission": {
+      "existing_peer_base_bytes_unchanged": true,
+      "final_integrated_admission_log_sha256": "856439c24ca607548090a4a44eaec64067ec5513eb8e4b19dc778085005f4f33",
+      "final_integrated_admission_seconds": 1.65,
+      "final_integrated_admission_subtests": 45,
+      "final_integrated_admission_tests": 17,
+      "historical_evidence_and_registry_unchanged": true,
+      "peer_change_is_four_additions_only": true,
+      "public_docs_and_retirement_private_location_markers_absent": true,
+      "retired_gate_log_sha256": "c9bcb144c21494e85f380ae0032b056c0b060b27bbfcfada9bc048d41195af09",
+      "retired_gate_seconds": 0.3,
+      "retired_gate_tests": 1,
+      "root_full_harness_before_additive_binding_reviewed": {
+        "existing_warnings": 1,
+        "seconds": 74.4,
+        "skips": 6,
+        "strict_mypy_source_files": 7,
+        "subtests_passed": 1189,
+        "tests_passed": 696
+      }
+    },
+    "peer_qs03_addition_check": {
+      "artifact_dependent_skips": 1,
+      "received_files_modified": false,
+      "tests_passed": 1
+    },
+    "pre_correction_full_harness": {
+      "base_revision": "a519efb1c4577c150fe97a4e292cdf81faae2f89",
+      "command": "PYTHONPATH=src .venv/bin/python tools/check.py --base-ref a519efb1c4577c150fe97a4e292cdf81faae2f89",
+      "existing_warnings": 1,
+      "log": {
+        "filename": "qs04-vision-load-source-full-check.log",
+        "sha256": "de97e8df52d6d5955451574e7b4022fb6bc015e169a6e66b43321d83add3f620",
+        "size_bytes": 3587
+      },
+      "scope": "Integrated original core/wrapper and sampled retirement before the additive three-file sampler binding correction and four-file peer QS-03 addition.",
+      "seconds": 74.4,
+      "skipped": 6,
+      "strict_mypy_files": 7,
+      "subtests_passed": 1189,
+      "tests_passed": 696
+    }
+  },
+  "wrapper_and_retirement_review": {
+    "path": "conductor/tracks/qualification-system_20261229/evidence/native-vision-load-source-20261229/wrapper-review.json",
+    "sha256": "128be2bcc1ec45281dbcb6ca717b10aa266ee5031a6c1e6b880d35dda197c3b0",
+    "size_bytes": 12879
+  }
+}

@@ -30,7 +30,7 @@
     "terminal_json_reserve_bytes": 4194304,
     "uploads": false
   },
-  "execution_enabled": true,
+  "execution_enabled": false,
   "frozen_sampled_text_plan_sha256": "a415ee947b39375a9bb8a28083c55bbded37ecb5c8415d48c124ad572a388c18",
   "held_dspark_baselines": 64,
   "intended_use_confirmation": "https://github.com/edithatogo/models_lang/pull/33#issuecomment-7997970112",
@@ -45,10 +45,7 @@
     "path": "conductor/tracks/qualification-system_20261229/evidence/native-load-20261229/run-52479507213/receipt.json",
     "sha256": "cc60e28d491e5664aa5d96420d703aa394c24aa9890a9061c27200c6062784c7"
   },
-  "received_sampled_activation": {
-    "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-activation-20261229/activation.json",
-    "sha256": "c10821706c109204f1fd1ff0b2dbfd983e0305761d751f4233f76147bd9c8184"
-  },
+  "received_sampled_activation": null,
   "sampled_source_plan_sha256": "c9919dd917e4af016fbc9bbbbed03b605825f99072c908765f1d453990387336",
   "schema_version": 1,
   "unsupported_dspark_accelerated": 64,

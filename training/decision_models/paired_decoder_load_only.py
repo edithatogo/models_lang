@@ -139,6 +139,17 @@ def load_properties_witness(props: dict, metadata: dict, native_launch: dict | N
 def _observe(inputs: dict, metadata: dict, work: Path, *, spawn, port: int,
              budget_end: float, sample, limits: supervisor.Limits,
              native_launch: dict | None) -> dict:
+    _validate_observation_inputs(metadata, port, budget_end, native_launch)
+    ordinals = load_ordinals(inputs)
+    adapter.arm_plan(inputs, ordinals["standard"])
+    return observe_validated_load(
+        metadata, work, frozen_plan_sha256=_digest(adapter.build_plan(inputs)),
+        template_fixtures=inputs["fixtures"]["cases"], spawn=spawn, port=port,
+        budget_end=budget_end, sample=sample, limits=limits, native_launch=native_launch)
+
+
+def _validate_observation_inputs(metadata: dict, port: int, budget_end: float,
+                                 native_launch: dict | None) -> None:
     if type(port) is not int or not 1024 <= port <= 65535:
         raise ValueError("invalid owned local port")
     if type(budget_end) not in (int, float) or not math.isfinite(budget_end):
@@ -149,8 +160,23 @@ def _observe(inputs: dict, metadata: dict, work: Path, *, spawn, port: int,
         raise ValueError("missing target metadata witness")
     if native_launch is not None:
         adapter.template_projection(metadata, required=True)
-    ordinals = load_ordinals(inputs)
-    plan = adapter.arm_plan(inputs, ordinals["standard"])
+
+
+def observe_validated_load(metadata: dict, work: Path, *, frozen_plan_sha256: str,
+                           template_fixtures: list, spawn, port: int, budget_end: float,
+                           sample, limits: supervisor.Limits, native_launch: dict | None,
+                           properties_witness=load_properties_witness) -> dict:
+    """Reuse bounded owned-process readiness for a caller-validated condition.
+
+    The caller supplies trusted local properties validation and optional text
+    probes. An empty probe list makes no rendering/tokenization claim. This
+    helper never selects a condition or grants native execution admission.
+    """
+    if (not isinstance(frozen_plan_sha256, str)
+            or re.fullmatch(r"[0-9a-f]{64}", frozen_plan_sha256) is None
+            or not isinstance(template_fixtures, list)):
+        raise ValueError("validated load plan and explicit probes required")
+    _validate_observation_inputs(metadata, port, budget_end, native_launch)
     work.mkdir(exist_ok=False)
     directory = os.open(work.parent, os.O_RDONLY | os.O_DIRECTORY)
     try:
@@ -195,7 +221,7 @@ def _observe(inputs: dict, metadata: dict, work: Path, *, spawn, port: int,
     report["minimum_observed_available_bytes"] = available
     ledger._put(work / "start.json", {
         "evidence_kind": report["evidence_kind"], "admission": "none",
-        "frozen_plan_sha256": _digest(adapter.build_plan(inputs)),
+        "frozen_plan_sha256": frozen_plan_sha256,
         "launch_descriptor_sha256": report["launch_descriptor_sha256"],
         "inference_attempts": 0,
     })
@@ -286,8 +312,8 @@ def _observe(inputs: dict, metadata: dict, work: Path, *, spawn, port: int,
         template = props.get("chat_template")
         if isinstance(template, str):
             report["reported_runtime_chat_template_sha256"] = hashlib.sha256(template.encode("utf-8")).hexdigest()
-        report.update(load_properties_witness(props, metadata, native_launch))
-        for fixture in inputs["fixtures"]["cases"]:
+        report.update(properties_witness(props, metadata, native_launch))
+        for fixture in template_fixtures:
             rendered = read("/apply-template", fixture["request"], task_end).get("prompt")
             if not isinstance(rendered, str) or not rendered.strip():
                 raise ValueError("invalid rendered prompt")

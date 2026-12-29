@@ -1,0 +1,122 @@
+name: Paired decoder vision load readiness
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute_vision_load_only:
+        description: Request one separately admitted vision load check without image encoding or inference
+        type: boolean
+        required: true
+        default: false
+  pull_request:
+    paths:
+      - '.github/workflows/paired-decoder-vision-load-only.yml'
+      - 'training/decision_models/paired_decoder_*'
+      - 'training/decision_models/paired_decoder_extensions/**'
+      - 'training/decision_models/freeze_paired_decoder_*'
+      - 'training/decision_models/liquid_cpu_*.py'
+      - 'training/decision_models/nemotron_cpu_canary.py'
+      - 'training/decision_models/probe_public_cpu.py'
+      - 'training/decision_models/device_inventory.py'
+      - 'training/decision_models/runner_policy.py'
+      - 'src/models_lang_decisions/contract.py'
+      - 'training/tests/test_paired_decoder_*.py'
+      - 'catalog/candidates.json'
+      - 'conductor/tracks/qualification-system_20261229/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/paired-decoder-vision-load-only.yml'
+      - 'training/decision_models/paired_decoder_*'
+      - 'training/decision_models/paired_decoder_extensions/**'
+      - 'training/decision_models/freeze_paired_decoder_*'
+      - 'training/decision_models/liquid_cpu_*.py'
+      - 'training/decision_models/nemotron_cpu_canary.py'
+      - 'training/decision_models/probe_public_cpu.py'
+      - 'training/decision_models/device_inventory.py'
+      - 'training/decision_models/runner_policy.py'
+      - 'src/models_lang_decisions/contract.py'
+      - 'training/tests/test_paired_decoder_*.py'
+      - 'catalog/candidates.json'
+      - 'conductor/tracks/qualification-system_20261229/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paired-decoder-vision-load-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline-guards:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      execution_enabled: ${{ steps.condition.outputs.enabled }}
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check held vision accounting and source admission offline
+        run: >-
+          python3 -B -m unittest
+          training.tests.test_paired_decoder_vision_load_condition
+          training.tests.test_paired_decoder_vision_admission -v
+      - name: Read the separately received vision gate
+        id: condition
+        run: |
+          python3 -B - <<'PY'
+          import json
+          import os
+          from training.decision_models.paired_decoder_vision_load_condition import plan
+          value = plan()
+          names = ('execution_enabled', 'activation_received')
+          print(json.dumps({name: value[name] for name in names}, sort_keys=True))
+          enabled = all(value[name] is True for name in names)
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write('enabled=' + str(enabled).lower() + '\n')
+          PY
+
+  bounded-vision-load-only:
+    needs: offline-guards
+    if: >-
+      needs.offline-guards.outputs.execution_enabled == 'true' &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.execute_vision_load_only == true &&
+      github.event.repository.visibility == 'public' &&
+      github.repository == 'edithatogo/models_lang' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+      DECISION_RUNNER_LABEL: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        timeout-minutes: 2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Observe three admitted vision load profiles without image or completion requests
+        timeout-minutes: 55
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3.12 -B -m training.decision_models.paired_decoder_vision_load_condition run
+          --work "$RUNNER_TEMP/paired-vision-load-${GITHUB_RUN_ID}"
+      - name: Preserve bounded exact complete and partial evidence in job logs
+        if: always()
+        timeout-minutes: 5
+        run: >-
+          python3.12 -B -m training.decision_models.paired_decoder_vision_load_condition report
+          --work "$RUNNER_TEMP/paired-vision-load-${GITHUB_RUN_ID}"
+      # No retry, artifact upload, cache, persistent assets or paid fallback.
