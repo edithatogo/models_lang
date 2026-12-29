@@ -153,9 +153,8 @@ An inventory is not a runtime or task qualification.
 
 The session access check found no Tailscale CLI/socket, configured SSH target or
 agent, or installed remote executor for the user's personal devices. The SSH
-binary alone supplies no connection. Personal-device measurements therefore
-await an accessible connection or a locally collected receipt; this does not
-block inventory tooling, source review or the existing public GitHub route.
+binary alone supplies no connection. That access observation does not block
+inventory tooling, source review or the existing public GitHub route.
 GitHub source/CI and manual workflow access are available. Existing permissions and received source
 are reconciled against their exact conditions rather than reopened as new
 generic approval requirements.
