@@ -72,9 +72,10 @@ jobs:
           if source != os.environ['GITHUB_SHA']:
               raise SystemExit('checkout identity differs from workflow source')
           label = os.environ['INVENTORY_RUNNER_LABEL']
+          device_id = 'github-' + label.replace('.', '-')
           output = Path(os.environ['RUNNER_TEMP']) / 'device-inventory.json'
           subprocess.run([sys.executable, '-B', '-m', 'training.decision_models.device_inventory',
-                          'collect', '--device-id', 'github-' + label, '--output', str(output)], check=True)
+                          'collect', '--device-id', device_id, '--output', str(output)], check=True)
           subprocess.run([sys.executable, '-B', '-m', 'training.decision_models.device_inventory',
                           'validate', str(output)], check=True)
           raw = output.read_bytes()
