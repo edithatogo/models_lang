@@ -1,0 +1,17 @@
+test_received_successful_wave_profile_binds_original_archives_and_manifests (training.tests.test_d03_wave_replay.Archives.test_received_successful_wave_profile_binds_original_archives_and_manifests)
+Check transport identities against retained receipts without task scoring. ... ERROR
+
+======================================================================
+ERROR: test_received_successful_wave_profile_binds_original_archives_and_manifests (training.tests.test_d03_wave_replay.Archives.test_received_successful_wave_profile_binds_original_archives_and_manifests)
+Check transport identities against retained receipts without task scoring.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d0fb80ffd22f/native-receiving-candidate/training/tests/test_d03_wave_replay.py", line 31, in test_received_successful_wave_profile_binds_original_archives_and_manifests
+    profile = replay.PROFILES['d03-wave-52557266059-v1']
+              ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'd03-wave-52557266059-v1'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)

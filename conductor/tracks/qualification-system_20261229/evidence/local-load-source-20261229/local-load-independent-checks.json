@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "scope": "Independent source and authored fixture review only",
+  "base_revision": "f07555443d26459ffb6412c210e59b44034e4f63",
+  "integration_target": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+  "files": {
+    "training/decision_models/paired_decoder_local_load.py": {
+      "bytes": 34349,
+      "sha256": "a11f758573aa76ce918acfdda4eb03052a153c53363a29aa570d74adb3f0ae9b",
+      "git_blob": "618a6aa787dba8a4e7dc4c3f69d977e6a98a0834"
+    },
+    "training/decision_models/paired_decoder_local_load.json": {
+      "bytes": 1558,
+      "sha256": "4177c72ff6bbffea461d2c80a0807d1c813c90b2ce22a9049952823b832512bf",
+      "git_blob": "e393d980502acca2ea859d6645a72ab5337c0118"
+    },
+    "training/tests/test_paired_decoder_local_load.py": {
+      "bytes": 33653,
+      "sha256": "7b40691582c0ccdc4c784da3b58d1c0efdc202c2d8d8a5018fa1b9dcf8772305",
+      "git_blob": "17624b6db9a833cbca8f1d7f5092a3db3c1a1d33"
+    },
+    "training/decision_models/device_evidence_intake.py": {
+      "bytes": 13603,
+      "sha256": "f2d49ff155ef906aa59a95aac152aec0c79dfcd7ebea6aa2c733d7b4bc379c1c",
+      "git_blob": "cae079fdf8389e2781f87b9f846faf4e4b8eda7e"
+    },
+    "training/tests/test_device_evidence_intake.py": {
+      "bytes": 18907,
+      "sha256": "d374d0bdab8447e5bd6b12f59a881751e0ee1123e27e0b5e2ba53f83855534dc",
+      "git_blob": "8a004eccc1d0a80363960fd36336348d4a1568b4"
+    },
+    "docs/paired-decoder-local-load.md": {
+      "bytes": 12651,
+      "sha256": "81d16e6a9b9df717277bd4eb00c6d665f0f654a7c36016f4027ac523ef2502db",
+      "git_blob": "94ec5f1c7fcb872f483c185e4333eaf0d66a9b33"
+    }
+  },
+  "source_findings": [
+    {
+      "id": "R1",
+      "status": "resolved",
+      "finding": "Original declared checkout commit/tree only shape-checked",
+      "resolution": "Require equality to actual local HEAD/tree using one shared source identity helper",
+      "affected_old_sha256": "2a9bee614936662f6a0282e9b9c86cb897186e774c3c8f5d5c8d3e4e4b8ae9c2",
+      "accepted_sha256": "a11f758573aa76ce918acfdda4eb03052a153c53363a29aa570d74adb3f0ae9b"
+    }
+  ],
+  "focused_validation": {
+    "passed": 59,
+    "subtests_passed": 132,
+    "seconds": 1.31,
+    "log": "local-load-independent-focused-final.log"
+  },
+  "additional_fixture_validation": {
+    "passed": 6,
+    "seconds": 0.975,
+    "subcases": {
+      "failed_status_at_each_slot": 18,
+      "step_faults": 4,
+      "wrong_source_identity": 2
+    },
+    "log": "local-load-independent-fixtures.log"
+  },
+  "new_native_execution": false,
+  "actual_native_saved_response_scoring": false,
+  "model_or_runtime_acquisition": false,
+  "source_edited_by_reviewer": false,
+  "upstream_source_verification": [
+    {
+      "source_receipt": "local-load-upstream-build-fetch.json",
+      "release": "b13358",
+      "target_commitish": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0",
+      "asset": {
+        "id": 887644439,
+        "name": "llama-b13358-bin-ubuntu-x64.tar.gz",
+        "size": 24399188,
+        "digest": "sha256:ac97406113e0873a4d74eca2281ec3915c3055c3de03502e292db72653173821",
+        "state": "uploaded"
+      },
+      "archive_downloaded_by_reviewer": false
+    },
+    {
+      "display_url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/.github/workflows/build-cpu.yml",
+      "source_receipt": "local-load-upstream-build-fetch.json",
+      "bytes": 11191,
+      "sha256": "f09d99b2c5ec1927544bfe8e7bc40bb6dec01210594681ed2b52b7ff3ae1cdcf",
+      "git_blob": "6ebc62d6d9a8c6f9a25d0e883844490740a68948",
+      "remote_git_blob_matches": true
+    },
+    {
+      "display_url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/.github/workflows/release.yml",
+      "source_receipt": "local-load-upstream-release-fetch.json",
+      "bytes": 68087,
+      "sha256": "d952771dbc141a4c2cdd8dcbca4d9c8f99320b1766fa528aa242ecaa87a7f52b",
+      "git_blob": "ad0aa6aaaac3c33510585043a3b8701a635a5ed9",
+      "remote_git_blob_matches": true
+    },
+    {
+      "display_url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/.github/workflows/release-publish.yml",
+      "source_receipt": "local-load-upstream-release-fetch.json",
+      "bytes": 14195,
+      "sha256": "8836f21480049710ed84c763a7942f8ca60eb99b2665f58a9783b6b1f3e08ba6",
+      "git_blob": "87b4d1f895fd68cb5b80b211a2ed3c10e10fa86c",
+      "remote_git_blob_matches": true
+    }
+  ],
+  "six_path_integration": [
+    {
+      "path": "training/decision_models/paired_decoder_local_load.py",
+      "base_exists": false,
+      "current_exists": false,
+      "same_base_bytes": null
+    },
+    {
+      "path": "training/decision_models/paired_decoder_local_load.json",
+      "base_exists": false,
+      "current_exists": false,
+      "same_base_bytes": null
+    },
+    {
+      "path": "training/tests/test_paired_decoder_local_load.py",
+      "base_exists": false,
+      "current_exists": false,
+      "same_base_bytes": null
+    },
+    {
+      "path": "training/decision_models/device_evidence_intake.py",
+      "base_exists": true,
+      "current_exists": true,
+      "same_base_bytes": true
+    },
+    {
+      "path": "training/tests/test_device_evidence_intake.py",
+      "base_exists": true,
+      "current_exists": true,
+      "same_base_bytes": true
+    },
+    {
+      "path": "docs/paired-decoder-local-load.md",
+      "base_exists": false,
+      "current_exists": false,
+      "same_base_bytes": null
+    }
+  ],
+  "existing_helper_integrity": [
+    {
+      "path": "training/decision_models/paired_decoder_load_condition.py",
+      "candidate_matches_f075": true,
+      "same_at_35af": true,
+      "sha256_f075": "7696b0f627c9eb2c8e88ab96096ac6fc6c0b38cc487ac24fd65b550f7f298c49",
+      "sha256_35af": "7696b0f627c9eb2c8e88ab96096ac6fc6c0b38cc487ac24fd65b550f7f298c49"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_load_condition.json",
+      "candidate_matches_f075": true,
+      "same_at_35af": true,
+      "sha256_f075": "71dc9978ba80e33bb6b320540fd43f38998fc1c1abed96652c860e3a112ab087",
+      "sha256_35af": "71dc9978ba80e33bb6b320540fd43f38998fc1c1abed96652c860e3a112ab087"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_load_only.py",
+      "candidate_matches_f075": true,
+      "same_at_35af": true,
+      "sha256_f075": "3556e667fc0eb4f0d2df516c72a36653ca843a8b518a00a8d1fa3cb701542604",
+      "sha256_35af": "3556e667fc0eb4f0d2df516c72a36653ca843a8b518a00a8d1fa3cb701542604"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_llama_adapter.py",
+      "candidate_matches_f075": true,
+      "same_at_35af": true,
+      "sha256_f075": "d4c0ac7a057499082397e163dce7d93ebf79e3fa0f7f9d1650cf5f03d9a5b76a",
+      "sha256_35af": "d4c0ac7a057499082397e163dce7d93ebf79e3fa0f7f9d1650cf5f03d9a5b76a"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_llama_session.py",
+      "candidate_matches_f075": true,
+      "same_at_35af": true,
+      "sha256_f075": "ac94cabf6585e22cd0b6f8b8576cc5d00ae546ce3db0118810551be14d365990",
+      "sha256_35af": "ac94cabf6585e22cd0b6f8b8576cc5d00ae546ce3db0118810551be14d365990"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_supervisor.py",
+      "candidate_matches_f075": true,
+      "same_at_35af": true,
+      "sha256_f075": "2ed33496831b1a05819ed997670faf143a6802f03842cd6c9b816c2326c7318f",
+      "sha256_35af": "2ed33496831b1a05819ed997670faf143a6802f03842cd6c9b816c2326c7318f"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_native_condition.py",
+      "candidate_matches_f075": true,
+      "same_at_35af": true,
+      "sha256_f075": "63c917c3f0fffbe9f210445b059eaf12974f975264e7bdbb6a84d41209493aa7",
+      "sha256_35af": "63c917c3f0fffbe9f210445b059eaf12974f975264e7bdbb6a84d41209493aa7"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_native_condition.json",
+      "candidate_matches_f075": true,
+      "same_at_35af": true,
+      "sha256_f075": "25cedcee77c622b842b7fa0d0cedef446d21615944f48d668323b50921762dd1",
+      "sha256_35af": "25cedcee77c622b842b7fa0d0cedef446d21615944f48d668323b50921762dd1"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_sampled_native_condition.py",
+      "candidate_matches_f075": true,
+      "same_at_35af": true,
+      "sha256_f075": "e599711d8838bfb4a0066f80b3c7bf63c8f9539e29284bc2ec09bb428fd4a11c",
+      "sha256_35af": "e599711d8838bfb4a0066f80b3c7bf63c8f9539e29284bc2ec09bb428fd4a11c"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_sampled_native_condition.json",
+      "candidate_matches_f075": true,
+      "same_at_35af": true,
+      "sha256_f075": "d67213cdd8d807d2b8c0aad13f10afadffb44e98818da4ed3db84045077f7ee8",
+      "sha256_35af": "d67213cdd8d807d2b8c0aad13f10afadffb44e98818da4ed3db84045077f7ee8"
+    },
+    {
+      "path": "training/decision_models/liquid_cpu_isolation.py",
+      "candidate_matches_f075": true,
+      "same_at_35af": false,
+      "sha256_f075": "256fafcbf7b5023da877f6b89f6b93e6a69825540a017c92aaaa82f3c35fb59f",
+      "sha256_35af": "faf502410e331545bd8ee4936085bf6b88674047047351c939bbab1bcc0f7bb1"
+    },
+    {
+      "path": "training/decision_models/device_inventory.py",
+      "candidate_matches_f075": true,
+      "same_at_35af": true,
+      "sha256_f075": "7f0758efd7b80ba287503107b281c5ae52198d20d6866b2244b17a5d0fd70c15",
+      "sha256_35af": "7f0758efd7b80ba287503107b281c5ae52198d20d6866b2244b17a5d0fd70c15"
+    }
+  ],
+  "git_diff_check_exit": 0,
+  "relative_doc_links": [
+    {
+      "target": "device-evidence-return.md",
+      "resolves": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "actual_saved_native_scoring": false,
+  "authored_cases": 72,
+  "base_commit": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+  "base_source_sha256": "63c917c3f0fffbe9f210445b059eaf12974f975264e7bdbb6a84d41209493aa7",
+  "candidate_source_sha256": "8a9d584d60afc3c75a867ca3fa6c0b6971597c3ad61160b66bc75d72865a7b77",
+  "comparisons_including_diagnostic_modes": 144,
+  "evidence_kind": "authored_cleanup_sampler_differential",
+  "identical_legacy_diagnostics_after_new_context_removed": true,
+  "identical_proc_read_order_and_capacity_calls": true,
+  "identical_return_values_or_exception_types_and_args": true,
+  "new_native_execution": false,
+  "outcome_counts": {
+    "raise": 6,
+    "return": 138
+  },
+  "python": "3.12.16",
+  "qualification_admission": "none",
+  "source_path": "training/decision_models/paired_decoder_native_condition.py"
+}

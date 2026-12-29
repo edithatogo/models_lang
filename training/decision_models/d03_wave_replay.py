@@ -100,6 +100,64 @@ PROFILES = {
             }
         }
     },
+    "d03-wave-52557266059-v1": {
+        "run_id": "52557266059",
+        "source": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+        "attempt": 1,
+        "archives": {
+            "base": {
+                "artifact_id": 18161565296,
+                "bytes": 40550,
+                "sha256": "19d82ded86301f09c009179b9200cd3839dcb5589ee18ed18c609e6987c50996",
+                "members": [
+                    "d03-wave-base-52557266059/assets.json",
+                    "d03-wave-base-52557266059/manifest.json",
+                    "d03-wave-base-52557266059/metadata.json",
+                    "d03-wave-base-52557266059/receipt.json",
+                    "d03-wave-base-52557266059/server.log",
+                    "d03-wave-base-52557266059/supervision.json",
+                    "d03-wave-base-52557266059/tokenization.json",
+                    "d03-wave-base-52557266059/worker.log"
+                ]
+            },
+            "rubric": {
+                "artifact_id": 18158479251,
+                "bytes": 45998,
+                "sha256": "58f1a3e7ec396c1c10a08eafac5e450a7200b189283a3640ec336fe91f648d6d",
+                "members": [
+                    "d03-wave-rubric-52557266059/assets.json",
+                    "d03-wave-rubric-52557266059/manifest.json",
+                    "d03-wave-rubric-52557266059/metadata.json",
+                    "d03-wave-rubric-52557266059/receipt.json",
+                    "d03-wave-rubric-52557266059/server.log",
+                    "d03-wave-rubric-52557266059/supervision.json",
+                    "d03-wave-rubric-52557266059/tokenization.json",
+                    "d03-wave-rubric-52557266059/worker.log"
+                ]
+            },
+            "pairs": {
+                "artifact_id": 18159423644,
+                "bytes": 86338,
+                "sha256": "bdd83b8b66384fa73f969e6c320accefbe4b458e25dcf3b08d47525d3abd7201",
+                "members": [
+                    "d03-wave-pairs-52557266059/assets.json",
+                    "d03-wave-pairs-52557266059/manifest.json",
+                    "d03-wave-pairs-52557266059/metadata.json",
+                    "d03-wave-pairs-52557266059/receipt.json",
+                    "d03-wave-pairs-52557266059/server.log",
+                    "d03-wave-pairs-52557266059/supervision.json",
+                    "d03-wave-pairs-52557266059/tokenization.json",
+                    "d03-wave-pairs-52557266059/worker.log",
+                    "d03-wave-rank-52557266059/assets.json",
+                    "d03-wave-rank-52557266059/manifest.json",
+                    "d03-wave-rank-52557266059/receipt.json",
+                    "d03-wave-rank-52557266059/supervision.json",
+                    "d03-wave-rank-52557266059/tokenization.json",
+                    "d03-wave-rank-52557266059/worker.log"
+                ]
+            }
+        }
+    },
 }
 # Protected receiving observed in RS PR785; the compiler pin stays separate.
 # Required keys: revision, tree, script_sha256. An empty pin disables analysis.

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "actual_independent_agent_panel_receiving_index",
+  "base_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+  "reviews": [
+    {
+      "perspectives": [
+        "implementation",
+        "reliability"
+      ],
+      "path": "conductor/tracks/qualification-system_20261229/evidence/receiving-35af-20261229/all-intakes-gate-independent-review.md",
+      "sha256": "6534df5af6e6805839540a3f80ebed4991299e6c7d226d4a0f3cfdba3b831464",
+      "outcome": "no unresolved substantive finding in the reviewed scope"
+    },
+    {
+      "perspectives": [
+        "implementation",
+        "reliability"
+      ],
+      "path": "conductor/tracks/qualification-system_20261229/evidence/local-load-source-20261229/local-load-independent-review.md",
+      "sha256": "403bdeb43e4e851fb4438f9ee11144015d48642b364ecda7ad13f665fff770dd",
+      "outcome": "no unresolved substantive finding in the reviewed scope"
+    },
+    {
+      "perspectives": [
+        "scientific",
+        "original-evidence"
+      ],
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-d03-52557266059/d03-native-52557266059-independent-review.md",
+      "sha256": "014e6c88a0c2e11ec727618da545c1240f8c4345b3ff79c85322f09480ae5bad",
+      "outcome": "no unresolved substantive finding in the reviewed scope"
+    },
+    {
+      "perspectives": [
+        "scientific",
+        "reliability"
+      ],
+      "path": "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261229/hosted-wave-independent-evidence-review.md",
+      "sha256": "740f2abb118fdf383dc2704db18a6c4fb37800c43a74fa3aab02366b3aed979f",
+      "outcome": "no unresolved substantive finding in the reviewed scope"
+    },
+    {
+      "perspectives": [
+        "scientific",
+        "reliability",
+        "registry"
+      ],
+      "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-52557-independent-evidence-review.md",
+      "sha256": "495357cfd26b15596f01d40f3fb3811b31a1b928da8a040b1eac1835cbf3ceb6",
+      "outcome": "no unresolved substantive finding in the reviewed scope"
+    },
+    {
+      "perspectives": [
+        "implementation",
+        "reliability",
+        "activation"
+      ],
+      "path": "conductor/tracks/qualification-system_20261229/evidence/paired-rss-diagnostic-20261229/paired-rss-diagnostic-independent-review.md",
+      "sha256": "40f6c5e6b8ed2e49d4ef81d7f65abf726faa51be171af4501d7b9d90cc61cd82",
+      "outcome": "no unresolved substantive finding in the reviewed scope"
+    },
+    {
+      "perspectives": [
+        "documentation",
+        "conductor",
+        "integration"
+      ],
+      "path": "conductor/tracks/qualification-system_20261229/evidence/current-native-source-20261229/native-receiving-documentation-independent-review.md",
+      "sha256": "989af145dea21f6d4ff1d91b3056337dfe82ace5300e7906f5e2e41c91252d1a",
+      "outcome": "no unresolved substantive finding in the reviewed scope"
+    }
+  ],
+  "integrated_offline": {
+    "passed": 887,
+    "subtests_passed": 1406,
+    "skipped": 7,
+    "strict_modules": 8,
+    "exit_code": 0,
+    "log_sha256": "e1a199e86d0b5369cec4e5625c36e5ee3fedcb5557aaad6e5a480d57ba3ecdfd"
+  },
+  "current_hosted_receiving": "pending",
+  "human_ground_truth_adjudication": false,
+  "task_qualification_admitted": false,
+  "deployment_authorized": false,
+  "administrative_protection_claimed": false,
+  "notes": [
+    "Review assignments were actually performed by distinct collaboration agents from the authors for each reviewed scope.",
+    "This index links original review bytes; it does not manufacture a human approval or independent reference labels.",
+    "Resolved source and documentation findings remain in original reviews; preserved native failures remain failed."
+  ]
+}

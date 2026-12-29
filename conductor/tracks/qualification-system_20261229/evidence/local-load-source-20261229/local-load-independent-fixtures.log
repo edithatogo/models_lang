@@ -1,0 +1,11 @@
+test_authored_complete_roundtrip_preserves_every_original_and_no_authority (__main__.IndependentLocalLoadChecks.test_authored_complete_roundtrip_preserves_every_original_and_no_authority) ... ok
+test_declared_original_member_mutation_is_rejected_before_output (__main__.IndependentLocalLoadChecks.test_declared_original_member_mutation_is_rejected_before_output) ... ok
+test_disabled_source_and_return_are_held (__main__.IndependentLocalLoadChecks.test_disabled_source_and_return_are_held) ... ok
+test_each_failed_profile_keeps_original_status_and_three_slot_denominator (__main__.IndependentLocalLoadChecks.test_each_failed_profile_keeps_original_status_and_three_slot_denominator) ... ok
+test_original_checkout_commit_and_tree_must_match_receiving_checkout (__main__.IndependentLocalLoadChecks.test_original_checkout_commit_and_tree_must_match_receiving_checkout) ... ok
+test_successful_raw_step_cannot_be_missing_or_replaced_after_manifest_rebuild (__main__.IndependentLocalLoadChecks.test_successful_raw_step_cannot_be_missing_or_replaced_after_manifest_rebuild) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.975s
+
+OK

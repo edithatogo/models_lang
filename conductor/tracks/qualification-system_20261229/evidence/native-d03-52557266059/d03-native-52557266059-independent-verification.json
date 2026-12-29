@@ -1,0 +1,897 @@
+{
+  "evidence_kind": "independent_original_receipt_identity_and_resource_review",
+  "run_id": "52557266059",
+  "source": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+  "hosted_success_verified": true,
+  "api_artifact_identities_independently_read": true,
+  "archives": [
+    {
+      "name": "d03-wave-base-52557266059-1",
+      "artifact_id": 18161565296,
+      "bytes": 40550,
+      "sha256": "19d82ded86301f09c009179b9200cd3839dcb5589ee18ed18c609e6987c50996",
+      "members": [
+        "d03-wave-base-52557266059/assets.json",
+        "d03-wave-base-52557266059/metadata.json",
+        "d03-wave-base-52557266059/receipt.json",
+        "d03-wave-base-52557266059/manifest.json",
+        "d03-wave-base-52557266059/server.log",
+        "d03-wave-base-52557266059/supervision.json",
+        "d03-wave-base-52557266059/tokenization.json",
+        "d03-wave-base-52557266059/worker.log"
+      ]
+    },
+    {
+      "name": "d03-wave-pairs-52557266059-1",
+      "artifact_id": 18159423644,
+      "bytes": 86338,
+      "sha256": "bdd83b8b66384fa73f969e6c320accefbe4b458e25dcf3b08d47525d3abd7201",
+      "members": [
+        "d03-wave-pairs-52557266059/assets.json",
+        "d03-wave-pairs-52557266059/manifest.json",
+        "d03-wave-pairs-52557266059/metadata.json",
+        "d03-wave-pairs-52557266059/receipt.json",
+        "d03-wave-pairs-52557266059/server.log",
+        "d03-wave-pairs-52557266059/supervision.json",
+        "d03-wave-pairs-52557266059/tokenization.json",
+        "d03-wave-pairs-52557266059/worker.log",
+        "d03-wave-rank-52557266059/assets.json",
+        "d03-wave-rank-52557266059/manifest.json",
+        "d03-wave-rank-52557266059/receipt.json",
+        "d03-wave-rank-52557266059/supervision.json",
+        "d03-wave-rank-52557266059/tokenization.json",
+        "d03-wave-rank-52557266059/worker.log"
+      ]
+    },
+    {
+      "name": "d03-wave-rubric-52557266059-1",
+      "artifact_id": 18158479251,
+      "bytes": 45998,
+      "sha256": "58f1a3e7ec396c1c10a08eafac5e450a7200b189283a3640ec336fe91f648d6d",
+      "members": [
+        "d03-wave-rubric-52557266059/assets.json",
+        "d03-wave-rubric-52557266059/metadata.json",
+        "d03-wave-rubric-52557266059/manifest.json",
+        "d03-wave-rubric-52557266059/receipt.json",
+        "d03-wave-rubric-52557266059/server.log",
+        "d03-wave-rubric-52557266059/supervision.json",
+        "d03-wave-rubric-52557266059/tokenization.json",
+        "d03-wave-rubric-52557266059/worker.log"
+      ]
+    }
+  ],
+  "original_members": [
+    {
+      "path": "d03-wave-base-52557266059/assets.json",
+      "bytes": 8275,
+      "sha256": "e67342bf96a245833d2c726e45c66f5178d1918b84205584950864d3836838ad"
+    },
+    {
+      "path": "d03-wave-base-52557266059/metadata.json",
+      "bytes": 3923,
+      "sha256": "d6cd6ace95b21ea47cce6bad800a0f4274f5173f14bf5ab4e1225af13cb896ee"
+    },
+    {
+      "path": "d03-wave-base-52557266059/receipt.json",
+      "bytes": 59491,
+      "sha256": "c2ce7de244647df52e6f1bb6ff277b7ac4a08751bcb0d6b062f01ae88eda61a5"
+    },
+    {
+      "path": "d03-wave-base-52557266059/manifest.json",
+      "bytes": 431,
+      "sha256": "6c9d4dfe098e4895c83e4c997ace730f8ca53ea066385ca35ffa891c073132aa"
+    },
+    {
+      "path": "d03-wave-base-52557266059/server.log",
+      "bytes": 71369,
+      "sha256": "93efadbe66bb229ae9d3fab1b9d50115ab6fa3df65c4ef4c530f11fcfdbdd707"
+    },
+    {
+      "path": "d03-wave-base-52557266059/supervision.json",
+      "bytes": 17471,
+      "sha256": "ee14bdfdb16c45144000045d6fb5588c1832aa9a54bc9fac122748fe7ff01f77"
+    },
+    {
+      "path": "d03-wave-base-52557266059/tokenization.json",
+      "bytes": 52007,
+      "sha256": "4ee45e6ccf709b565c7fca166e7f9e1d154a98af1a431acf8a25f0c1d2d25fe4"
+    },
+    {
+      "path": "d03-wave-base-52557266059/worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "d03-wave-pairs-52557266059/assets.json",
+      "bytes": 8277,
+      "sha256": "229a7046dd9968e2f9a3889161c8a93294c8dca9f1d836ecc2b615d8e044dd83"
+    },
+    {
+      "path": "d03-wave-pairs-52557266059/manifest.json",
+      "bytes": 431,
+      "sha256": "ca5e5fbf0dd474fcd5f5d385208eaaf69d2b7a487607eaaba9bb6c57b301ff29"
+    },
+    {
+      "path": "d03-wave-pairs-52557266059/metadata.json",
+      "bytes": 3923,
+      "sha256": "d6cd6ace95b21ea47cce6bad800a0f4274f5173f14bf5ab4e1225af13cb896ee"
+    },
+    {
+      "path": "d03-wave-pairs-52557266059/receipt.json",
+      "bytes": 49056,
+      "sha256": "4fba4186db9c66322a3a1415691da3cebb2b415eff6293f99383b9fe55fb8cbd"
+    },
+    {
+      "path": "d03-wave-pairs-52557266059/server.log",
+      "bytes": 41532,
+      "sha256": "ed1b392ae24ed10ff7e04ba58b597b821f016aa96622487fdb3ea936a71dca6c"
+    },
+    {
+      "path": "d03-wave-pairs-52557266059/supervision.json",
+      "bytes": 17476,
+      "sha256": "8f5336b804782efd01f5b39678f35f32ea0d3165d3cfdfc3909b0112d0c71189"
+    },
+    {
+      "path": "d03-wave-pairs-52557266059/tokenization.json",
+      "bytes": 36465,
+      "sha256": "caf5e7129f3d80361909f321e97e0dde7adb190b86cf35bdcb56426aa0b6b40e"
+    },
+    {
+      "path": "d03-wave-pairs-52557266059/worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "d03-wave-rank-52557266059/assets.json",
+      "bytes": 4133,
+      "sha256": "c701401afae0486e6481ea4bce94f20b7a3479779774075318df4480fbb28042"
+    },
+    {
+      "path": "d03-wave-rank-52557266059/manifest.json",
+      "bytes": 348,
+      "sha256": "23929aea135bb712a9465014265848613dea2b63d99114f4d6870f82654bfb83"
+    },
+    {
+      "path": "d03-wave-rank-52557266059/receipt.json",
+      "bytes": 89319,
+      "sha256": "09f3c79baf2090c14ac8bdc2c67913bda7ecbf25eca6900186956f1e77cf39f0"
+    },
+    {
+      "path": "d03-wave-rank-52557266059/supervision.json",
+      "bytes": 17441,
+      "sha256": "cb4d5b764875aecabb4d670b87a0aeec70cd7c507d0ad6392542ffbc20bcfac9"
+    },
+    {
+      "path": "d03-wave-rank-52557266059/tokenization.json",
+      "bytes": 65457,
+      "sha256": "d8c0ebc67209b0327b131a892b883da4039a7a5dc14be4d6a3b1f832852cfcf3"
+    },
+    {
+      "path": "d03-wave-rank-52557266059/worker.log",
+      "bytes": 308,
+      "sha256": "50b93c1d86838cf5657b11aa5e652a5fd1f40264bd942e5f9bde14bd0009e2f4"
+    },
+    {
+      "path": "d03-wave-rubric-52557266059/assets.json",
+      "bytes": 8279,
+      "sha256": "975742c669d479ec3d154a944c2ae6edbb8c21eaa4ca5c6f53db3eeafa541ccd"
+    },
+    {
+      "path": "d03-wave-rubric-52557266059/metadata.json",
+      "bytes": 3923,
+      "sha256": "d6cd6ace95b21ea47cce6bad800a0f4274f5173f14bf5ab4e1225af13cb896ee"
+    },
+    {
+      "path": "d03-wave-rubric-52557266059/manifest.json",
+      "bytes": 431,
+      "sha256": "8b56872bc620bda82857ae2ee2bf95415d9e1a393e58c8da9ad73068a4146bc8"
+    },
+    {
+      "path": "d03-wave-rubric-52557266059/receipt.json",
+      "bytes": 59591,
+      "sha256": "845195bea31e5313807f5a660e562aa57428cd06cc8b45cd93bdecfc6874c185"
+    },
+    {
+      "path": "d03-wave-rubric-52557266059/server.log",
+      "bytes": 71349,
+      "sha256": "c1cc8c8500da55a149fa260e5285510a7852a5a9f91a8ffc867fe57b79e2f462"
+    },
+    {
+      "path": "d03-wave-rubric-52557266059/supervision.json",
+      "bytes": 17543,
+      "sha256": "df986cd0dc8b750d222c1c1cbc7bbc1d9dc438899e8fa7e6a164bb918604252c"
+    },
+    {
+      "path": "d03-wave-rubric-52557266059/tokenization.json",
+      "bytes": 52006,
+      "sha256": "8d1c473020a5051f18a75609cbdcc0eb975eff68b58fef757579c4053ae8fecf"
+    },
+    {
+      "path": "d03-wave-rubric-52557266059/worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "retained_archive_copies_byte_identical": true,
+  "parts": {
+    "base": {
+      "planned_slots": 20,
+      "original_status_counts": {
+        "validated": 20
+      },
+      "receipt_sha256": "c2ce7de244647df52e6f1bb6ff277b7ac4a08751bcb0d6b062f01ae88eda61a5",
+      "manifest_sha256": "6c9d4dfe098e4895c83e4c997ace730f8ca53ea066385ca35ffa891c073132aa",
+      "original_manifest_all_members_verified": true,
+      "exact_plan_record_token_bindings": true,
+      "identity": {
+        "model": {
+          "model_id": "LiquidAI/d1-2B-GGUF",
+          "model_alias": "liquid-d1-q4-research",
+          "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+          "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+          "score_semantics": "liquid_lfm3_median"
+        },
+        "assets": {
+          "model": {
+            "filename": "d1-2B-Q4_0.gguf",
+            "bytes": 1049617728,
+            "sha256": "ba3f4f437746636dfd51e3b68d5a7858b56de44b54299a189f91c246db0a08ea",
+            "verified": true
+          },
+          "runtime_archive": {
+            "filename": "llama-b11960-bin-ubuntu-x64.tar.gz",
+            "bytes": 22686210,
+            "sha256": "31cc3a6bc638ac6c48dc4b1b74888f1eaadf3d14227c1e5f67daf9a49541d97a",
+            "verified": true
+          }
+        },
+        "executable": {
+          "bytes": 17864,
+          "sha256": "005c789a278eff50500a864ee4736e7f4a7edf657acfba13e7a5cf19992927fa",
+          "archive_member_verified": true,
+          "process_executable_verified": true
+        },
+        "runtime_version_output": "version: 0.8.0-dev (build 11960, commit 8642541b2)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+        "dependencies": {
+          "files": [
+            {
+              "path": "/home/runner/work/_temp/d03-wave-base-52557266059/assets/runtime/llama-b11960/libggml-base.so.0.28.0",
+              "bytes": 906072,
+              "sha256": "50d78f64f3242d5f5618686f3239ceea0bb5e49310cd7eef8789830d3cb853de"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-base-52557266059/assets/runtime/llama-b11960/libggml-cpu-sapphirerapids.so",
+              "bytes": 1848464,
+              "sha256": "c1749be8eee6bd1e472e37a6b0d2ec150e32599219e822af6ad4f5311a4fdb4f"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-base-52557266059/assets/runtime/llama-b11960/libggml-rpc.so",
+              "bytes": 319896,
+              "sha256": "7e26494b63a389f019da35748822dbc8eb63348cd0ee7cc205641e5513d2da54"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-base-52557266059/assets/runtime/llama-b11960/libggml.so.0.28.0",
+              "bytes": 51040,
+              "sha256": "8643a58bb37af6fb153e2ea98b48efa227855725ee51c05f4ca76b9867956463"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-base-52557266059/assets/runtime/llama-b11960/libllama-common.so.0.8.0",
+              "bytes": 6738720,
+              "sha256": "f3b71066461fda584f09bb6591f3e2b110cae12f8b44190784a345b8d9083386"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-base-52557266059/assets/runtime/llama-b11960/libllama-server-impl.so",
+              "bytes": 8265432,
+              "sha256": "35c2ab8edf842afa010c0e6433cff5666e79cfa010028f30703fd2f46d950935"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-base-52557266059/assets/runtime/llama-b11960/libllama.so.0.8.0",
+              "bytes": 5294512,
+              "sha256": "c463a568b57eb46d73f32eac911ac2562a3f15a59e09603ccc442e52c9690b2a"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-base-52557266059/assets/runtime/llama-b11960/libmtmd.so.0.8.0",
+              "bytes": 2211264,
+              "sha256": "0bbf8f803ad7b72da0eef2f188443ca73a5fae709a3629e4849f7a27d38311a8"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+              "bytes": 236616,
+              "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+              "bytes": 2129424,
+              "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+              "bytes": 5309400,
+              "sha256": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+              "bytes": 183024,
+              "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+              "bytes": 352304,
+              "sha256": "135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+              "bytes": 952616,
+              "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+              "bytes": 696512,
+              "sha256": "a40e7b67489bbd257e432c700ff8f6a1ad796425b5eccecdc2930127fdd86624"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+              "bytes": 2592224,
+              "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+            }
+          ],
+          "manifest_sha256": "e0a399c744766e7606ae8a001bcaafa90bb000927823d3ddfe601fbf0a6270d3",
+          "archive_members_verified": true
+        },
+        "rights": {
+          "licence": "LicenseRef-LFM-Open-1.0",
+          "source_url": "https://huggingface.co/LiquidAI/d1-2B-GGUF/resolve/4a181094d1b6addfaa3a0956f78e7ab2aa406a0c/LICENSE",
+          "bytes": 10574,
+          "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+          "disposition": "synthetic_research_permitted",
+          "use_basis": "The owner confirmed use-specific approval for Liquid in this synthetic issue-triage context and explicitly requested D03 producer execution on 29 December 2026. No personal, commercial, entity or revenue status is inferred.",
+          "scope": "authored_synthetic_d03_diagnostic"
+        },
+        "renderer_sha256": "38b7f941db6cd0760209e6738c54dfdd5f85a49a377a142b1893d511d6a8765c"
+      },
+      "supervision_status": "passed",
+      "resource_observations": {
+        "supervisor_elapsed_seconds": 193.12788243299997,
+        "inference_elapsed_seconds": 185.8229349610001,
+        "load_elapsed_seconds": 1.1670158199999605,
+        "max_call_elapsed_seconds": 14.327954725999916,
+        "observed_peak_rss_bytes": 1455083520,
+        "observed_cgroup_peak_bytes": 1427025920,
+        "rss_semantics": "Sampled process-tree RSS; shared pages may be counted twice and between-sample peaks may be missed.",
+        "sampling_interval_seconds": 0.25,
+        "cleanup_elapsed_seconds": 0.011585898000021189
+      },
+      "terminal_snapshot_sha256": "b0b4233b5f490b038f10ac51a0900f3f7f3622ed09617e482e54801e453fe445",
+      "terminal_manager_identity": {
+        "InvocationID": "de09c596ef1f4f6baf59390e491ddf44",
+        "ExecMainPID": "2541",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "0",
+        "ExecMainStartTimestampMonotonic": "1541796104",
+        "ExecMainExitTimestampMonotonic": "1734754945"
+      },
+      "source_qualification_status": "unqualified",
+      "write_authorized": false
+    },
+    "rubric": {
+      "planned_slots": 20,
+      "original_status_counts": {
+        "validated": 20
+      },
+      "receipt_sha256": "845195bea31e5313807f5a660e562aa57428cd06cc8b45cd93bdecfc6874c185",
+      "manifest_sha256": "8b56872bc620bda82857ae2ee2bf95415d9e1a393e58c8da9ad73068a4146bc8",
+      "original_manifest_all_members_verified": true,
+      "exact_plan_record_token_bindings": true,
+      "identity": {
+        "model": {
+          "model_id": "LiquidAI/d1-2B-GGUF",
+          "model_alias": "liquid-d1-q4-research",
+          "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+          "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+          "score_semantics": "liquid_lfm3_median"
+        },
+        "assets": {
+          "model": {
+            "filename": "d1-2B-Q4_0.gguf",
+            "bytes": 1049617728,
+            "sha256": "ba3f4f437746636dfd51e3b68d5a7858b56de44b54299a189f91c246db0a08ea",
+            "verified": true
+          },
+          "runtime_archive": {
+            "filename": "llama-b11960-bin-ubuntu-x64.tar.gz",
+            "bytes": 22686210,
+            "sha256": "31cc3a6bc638ac6c48dc4b1b74888f1eaadf3d14227c1e5f67daf9a49541d97a",
+            "verified": true
+          }
+        },
+        "executable": {
+          "bytes": 17864,
+          "sha256": "005c789a278eff50500a864ee4736e7f4a7edf657acfba13e7a5cf19992927fa",
+          "archive_member_verified": true,
+          "process_executable_verified": true
+        },
+        "runtime_version_output": "version: 0.8.0-dev (build 11960, commit 8642541b2)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+        "dependencies": {
+          "files": [
+            {
+              "path": "/home/runner/work/_temp/d03-wave-rubric-52557266059/assets/runtime/llama-b11960/libggml-base.so.0.28.0",
+              "bytes": 906072,
+              "sha256": "50d78f64f3242d5f5618686f3239ceea0bb5e49310cd7eef8789830d3cb853de"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-rubric-52557266059/assets/runtime/llama-b11960/libggml-cpu-sapphirerapids.so",
+              "bytes": 1848464,
+              "sha256": "c1749be8eee6bd1e472e37a6b0d2ec150e32599219e822af6ad4f5311a4fdb4f"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-rubric-52557266059/assets/runtime/llama-b11960/libggml-rpc.so",
+              "bytes": 319896,
+              "sha256": "7e26494b63a389f019da35748822dbc8eb63348cd0ee7cc205641e5513d2da54"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-rubric-52557266059/assets/runtime/llama-b11960/libggml.so.0.28.0",
+              "bytes": 51040,
+              "sha256": "8643a58bb37af6fb153e2ea98b48efa227855725ee51c05f4ca76b9867956463"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-rubric-52557266059/assets/runtime/llama-b11960/libllama-common.so.0.8.0",
+              "bytes": 6738720,
+              "sha256": "f3b71066461fda584f09bb6591f3e2b110cae12f8b44190784a345b8d9083386"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-rubric-52557266059/assets/runtime/llama-b11960/libllama-server-impl.so",
+              "bytes": 8265432,
+              "sha256": "35c2ab8edf842afa010c0e6433cff5666e79cfa010028f30703fd2f46d950935"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-rubric-52557266059/assets/runtime/llama-b11960/libllama.so.0.8.0",
+              "bytes": 5294512,
+              "sha256": "c463a568b57eb46d73f32eac911ac2562a3f15a59e09603ccc442e52c9690b2a"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-rubric-52557266059/assets/runtime/llama-b11960/libmtmd.so.0.8.0",
+              "bytes": 2211264,
+              "sha256": "0bbf8f803ad7b72da0eef2f188443ca73a5fae709a3629e4849f7a27d38311a8"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+              "bytes": 236616,
+              "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+              "bytes": 2129424,
+              "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+              "bytes": 5309400,
+              "sha256": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+              "bytes": 183024,
+              "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+              "bytes": 352304,
+              "sha256": "135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+              "bytes": 952616,
+              "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+              "bytes": 696512,
+              "sha256": "a40e7b67489bbd257e432c700ff8f6a1ad796425b5eccecdc2930127fdd86624"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+              "bytes": 2592224,
+              "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+            }
+          ],
+          "manifest_sha256": "afa418d359149ecf0f500b0d6c2bc0d0bba461ed99ab5f588b8dcf74d4f29b6c",
+          "archive_members_verified": true
+        },
+        "rights": {
+          "licence": "LicenseRef-LFM-Open-1.0",
+          "source_url": "https://huggingface.co/LiquidAI/d1-2B-GGUF/resolve/4a181094d1b6addfaa3a0956f78e7ab2aa406a0c/LICENSE",
+          "bytes": 10574,
+          "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+          "disposition": "synthetic_research_permitted",
+          "use_basis": "The owner confirmed use-specific approval for Liquid in this synthetic issue-triage context and explicitly requested D03 producer execution on 29 December 2026. No personal, commercial, entity or revenue status is inferred.",
+          "scope": "authored_synthetic_d03_diagnostic"
+        },
+        "renderer_sha256": "38b7f941db6cd0760209e6738c54dfdd5f85a49a377a142b1893d511d6a8765c"
+      },
+      "supervision_status": "passed",
+      "resource_observations": {
+        "supervisor_elapsed_seconds": 195.96496286499996,
+        "inference_elapsed_seconds": 188.56742817600002,
+        "load_elapsed_seconds": 1.231902558999991,
+        "max_call_elapsed_seconds": 14.822991437000042,
+        "observed_peak_rss_bytes": 1461874688,
+        "observed_cgroup_peak_bytes": 1434259456,
+        "rss_semantics": "Sampled process-tree RSS; shared pages may be counted twice and between-sample peaks may be missed.",
+        "sampling_interval_seconds": 0.25,
+        "cleanup_elapsed_seconds": 0.012540474000047652
+      },
+      "terminal_snapshot_sha256": "c3d1d4869ad02001ae5af0d1cc688ddde2b4d34be580aa3c7e7a82274ae7497e",
+      "terminal_manager_identity": {
+        "InvocationID": "e6fce33e91a44b8abda97cfdfe06bb92",
+        "ExecMainPID": "2447",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "0",
+        "ExecMainStartTimestampMonotonic": "622703063",
+        "ExecMainExitTimestampMonotonic": "818637083"
+      },
+      "source_qualification_status": "unqualified",
+      "write_authorized": false
+    },
+    "pairs": {
+      "planned_slots": 64,
+      "original_status_counts": {
+        "validated": 64
+      },
+      "receipt_sha256": "4fba4186db9c66322a3a1415691da3cebb2b415eff6293f99383b9fe55fb8cbd",
+      "manifest_sha256": "ca5e5fbf0dd474fcd5f5d385208eaaf69d2b7a487607eaaba9bb6c57b301ff29",
+      "original_manifest_all_members_verified": true,
+      "exact_plan_record_token_bindings": true,
+      "identity": {
+        "model": {
+          "model_id": "LiquidAI/d1-2B-GGUF",
+          "model_alias": "liquid-d1-q4-research",
+          "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+          "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+          "score_semantics": "liquid_lfm3_median"
+        },
+        "assets": {
+          "model": {
+            "filename": "d1-2B-Q4_0.gguf",
+            "bytes": 1049617728,
+            "sha256": "ba3f4f437746636dfd51e3b68d5a7858b56de44b54299a189f91c246db0a08ea",
+            "verified": true
+          },
+          "runtime_archive": {
+            "filename": "llama-b11960-bin-ubuntu-x64.tar.gz",
+            "bytes": 22686210,
+            "sha256": "31cc3a6bc638ac6c48dc4b1b74888f1eaadf3d14227c1e5f67daf9a49541d97a",
+            "verified": true
+          }
+        },
+        "executable": {
+          "bytes": 17864,
+          "sha256": "005c789a278eff50500a864ee4736e7f4a7edf657acfba13e7a5cf19992927fa",
+          "archive_member_verified": true,
+          "process_executable_verified": true
+        },
+        "runtime_version_output": "version: 0.8.0-dev (build 11960, commit 8642541b2)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+        "dependencies": {
+          "files": [
+            {
+              "path": "/home/runner/work/_temp/d03-wave-pairs-52557266059/assets/runtime/llama-b11960/libggml-base.so.0.28.0",
+              "bytes": 906072,
+              "sha256": "50d78f64f3242d5f5618686f3239ceea0bb5e49310cd7eef8789830d3cb853de"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-pairs-52557266059/assets/runtime/llama-b11960/libggml-cpu-haswell.so",
+              "bytes": 1420688,
+              "sha256": "5bd145bd299d66c80a766252659b20d25b5300090089aa542862388a3c219aa6"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-pairs-52557266059/assets/runtime/llama-b11960/libggml-rpc.so",
+              "bytes": 319896,
+              "sha256": "7e26494b63a389f019da35748822dbc8eb63348cd0ee7cc205641e5513d2da54"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-pairs-52557266059/assets/runtime/llama-b11960/libggml.so.0.28.0",
+              "bytes": 51040,
+              "sha256": "8643a58bb37af6fb153e2ea98b48efa227855725ee51c05f4ca76b9867956463"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-pairs-52557266059/assets/runtime/llama-b11960/libllama-common.so.0.8.0",
+              "bytes": 6738720,
+              "sha256": "f3b71066461fda584f09bb6591f3e2b110cae12f8b44190784a345b8d9083386"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-pairs-52557266059/assets/runtime/llama-b11960/libllama-server-impl.so",
+              "bytes": 8265432,
+              "sha256": "35c2ab8edf842afa010c0e6433cff5666e79cfa010028f30703fd2f46d950935"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-pairs-52557266059/assets/runtime/llama-b11960/libllama.so.0.8.0",
+              "bytes": 5294512,
+              "sha256": "c463a568b57eb46d73f32eac911ac2562a3f15a59e09603ccc442e52c9690b2a"
+            },
+            {
+              "path": "/home/runner/work/_temp/d03-wave-pairs-52557266059/assets/runtime/llama-b11960/libmtmd.so.0.8.0",
+              "bytes": 2211264,
+              "sha256": "0bbf8f803ad7b72da0eef2f188443ca73a5fae709a3629e4849f7a27d38311a8"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+              "bytes": 236616,
+              "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+              "bytes": 2129424,
+              "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+              "bytes": 5309400,
+              "sha256": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+              "bytes": 183024,
+              "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+              "bytes": 352304,
+              "sha256": "135f3c8f006d2fe5e68e51281c7974cb991a03de3bfb3593d68d174dfcf854d1"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+              "bytes": 952616,
+              "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+              "bytes": 696512,
+              "sha256": "a40e7b67489bbd257e432c700ff8f6a1ad796425b5eccecdc2930127fdd86624"
+            },
+            {
+              "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+              "bytes": 2592224,
+              "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+            }
+          ],
+          "manifest_sha256": "bd496d10791dc48fc83a028e6b6e729b5bd416510f31160825e47c995d8c25c2",
+          "archive_members_verified": true
+        },
+        "rights": {
+          "licence": "LicenseRef-LFM-Open-1.0",
+          "source_url": "https://huggingface.co/LiquidAI/d1-2B-GGUF/resolve/4a181094d1b6addfaa3a0956f78e7ab2aa406a0c/LICENSE",
+          "bytes": 10574,
+          "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c",
+          "disposition": "synthetic_research_permitted",
+          "use_basis": "The owner confirmed use-specific approval for Liquid in this synthetic issue-triage context and explicitly requested D03 producer execution on 29 December 2026. No personal, commercial, entity or revenue status is inferred.",
+          "scope": "authored_synthetic_d03_diagnostic"
+        },
+        "renderer_sha256": "38b7f941db6cd0760209e6738c54dfdd5f85a49a377a142b1893d511d6a8765c"
+      },
+      "supervision_status": "passed",
+      "resource_observations": {
+        "supervisor_elapsed_seconds": 257.508857048,
+        "inference_elapsed_seconds": 249.44705764100001,
+        "load_elapsed_seconds": 1.6064820850000032,
+        "max_call_elapsed_seconds": 4.434859468000013,
+        "observed_peak_rss_bytes": 1226186752,
+        "observed_cgroup_peak_bytes": 1194668032,
+        "rss_semantics": "Sampled process-tree RSS; shared pages may be counted twice and between-sample peaks may be missed.",
+        "sampling_interval_seconds": 0.25,
+        "cleanup_elapsed_seconds": 0.015852659999950447
+      },
+      "terminal_snapshot_sha256": "738d2cd7ce8b97437b83fe57dc3a21bb20f89af9822385b5f6fcb8d6ffca2823",
+      "terminal_manager_identity": {
+        "InvocationID": "524ad375c3564fd6a00aba1da9137f69",
+        "ExecMainPID": "2614",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "0",
+        "ExecMainStartTimestampMonotonic": "52618086",
+        "ExecMainExitTimestampMonotonic": "309880751"
+      },
+      "source_qualification_status": "unqualified",
+      "write_authorized": false
+    },
+    "rank": {
+      "planned_slots": 256,
+      "original_status_counts": {
+        "validated": 256
+      },
+      "receipt_sha256": "09f3c79baf2090c14ac8bdc2c67913bda7ecbf25eca6900186956f1e77cf39f0",
+      "manifest_sha256": "23929aea135bb712a9465014265848613dea2b63d99114f4d6870f82654bfb83",
+      "original_manifest_all_members_verified": true,
+      "exact_plan_record_token_bindings": true,
+      "identity": {
+        "model": {
+          "model_id": "Qwen/Qwen3-Reranker-0.6B",
+          "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473"
+        },
+        "assets": {
+          "config.json": {
+            "bytes": 727,
+            "sha256": "d479c427a9ca5295218063d4f9aca4f297ab4ac27487cca7af42c84643d51ef0"
+          },
+          "generation_config.json": {
+            "bytes": 214,
+            "sha256": "81051cd3f6e77013827148d0b8a6ead93f8ac390d5ab805f849199f0af6a08db"
+          },
+          "tokenizer_config.json": {
+            "bytes": 9706,
+            "sha256": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0"
+          },
+          "chat_template.jinja": {
+            "bytes": 741,
+            "sha256": "6f682162495ec5b39fd9005c01b6aa2a74669379fe967039f1e2cbbe8752369d"
+          },
+          "tokenizer.json": {
+            "bytes": 11422654,
+            "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+          },
+          "model.safetensors": {
+            "bytes": 1191588280,
+            "sha256": "27cd75a405b9c1b46b59abfd88aaa209e6fed2a1972cde9b70e7659537c5e65b"
+          }
+        },
+        "runtime": {
+          "attention_backend": "sdpa",
+          "compute_dtype": "float32",
+          "lock_sha256": "1af6b68c25efb3e4919a4bc73b01523ca9cd11a415045166de1780884fd3c9d2",
+          "packages": {
+            "accelerate": "1.15.0",
+            "annotated-doc": "0.0.7",
+            "annotated-types": "0.8.0",
+            "anyio": "4.16.0",
+            "click": "8.5.1",
+            "filelock": "4.6.1",
+            "fsspec": "2026.9.0",
+            "h11": "0.16.0",
+            "hf-xet": "1.8.2",
+            "httpcore2": "2.18.1",
+            "httpx2": "2.18.1",
+            "huggingface-hub": "2.7.0",
+            "idna": "3.22",
+            "jinja2": "3.1.6",
+            "kernels": "0.19.3",
+            "markdown-it-py": "4.4.0",
+            "markupsafe": "3.0.3",
+            "mdurl": "0.1.2",
+            "mpmath": "1.3.0",
+            "networkx": "3.7",
+            "numpy": "2.5.5",
+            "packaging": "26.4",
+            "psutil": "7.2.2",
+            "pydantic": "2.14.4",
+            "pydantic-core": "2.50.5",
+            "pygments": "2.21.0",
+            "pyyaml": "6.0.5",
+            "regex": "2026.12.10",
+            "rich": "15.0.0",
+            "safetensors": "0.8.0",
+            "setuptools": "78.1.0",
+            "shellingham": "1.5.4",
+            "sympy": "1.14.0",
+            "tokenizers": "0.23.3",
+            "tomlkit": "0.15.3",
+            "torch": "2.13.0+cpu",
+            "tqdm": "4.70.2",
+            "transformers": "5.25.0",
+            "truststore": "0.10.5",
+            "typer": "0.29.4",
+            "typing-extensions": "4.16.0",
+            "typing-inspection": "0.4.5"
+          },
+          "python_version": "3.12.16",
+          "threads": 3,
+          "observed_packages": {
+            "accelerate": "1.15.0",
+            "annotated-doc": "0.0.7",
+            "annotated-types": "0.8.0",
+            "anyio": "4.16.0",
+            "click": "8.5.1",
+            "filelock": "4.6.1",
+            "fsspec": "2026.9.0",
+            "h11": "0.16.0",
+            "hf-xet": "1.8.2",
+            "httpcore2": "2.18.1",
+            "httpx2": "2.18.1",
+            "huggingface-hub": "2.7.0",
+            "idna": "3.22",
+            "jinja2": "3.1.6",
+            "kernels": "0.19.3",
+            "markdown-it-py": "4.4.0",
+            "markupsafe": "3.0.3",
+            "mdurl": "0.1.2",
+            "mpmath": "1.3.0",
+            "networkx": "3.7",
+            "numpy": "2.5.5",
+            "packaging": "26.4",
+            "psutil": "7.2.2",
+            "pydantic": "2.14.4",
+            "pydantic-core": "2.50.5",
+            "pygments": "2.21.0",
+            "pyyaml": "6.0.5",
+            "regex": "2026.12.10",
+            "rich": "15.0.0",
+            "safetensors": "0.8.0",
+            "setuptools": "78.1.0",
+            "shellingham": "1.5.4",
+            "sympy": "1.14.0",
+            "tokenizers": "0.23.3",
+            "tomlkit": "0.15.3",
+            "torch": "2.13.0+cpu",
+            "tqdm": "4.70.2",
+            "transformers": "5.25.0",
+            "truststore": "0.10.5",
+            "typer": "0.29.4",
+            "typing-extensions": "4.16.0",
+            "typing-inspection": "0.4.5"
+          },
+          "condition_digest": "33a2119e0663c9f2fc471542ee49f9e21c93c9f99d0277ae2d473298000f8986",
+          "lock_bytes_verified_here": false
+        },
+        "declared_license": "apache-2.0",
+        "metadata_hold_reasons": [
+          "runtime_identity_unknown",
+          "model_not_admitted",
+          "native_task_qualification_missing"
+        ]
+      },
+      "supervision_status": "passed",
+      "resource_observations": {
+        "supervisor_elapsed_seconds": 257.347396062,
+        "inference_elapsed_seconds": 250.21768563799998,
+        "load_elapsed_seconds": null,
+        "max_call_elapsed_seconds": 1.4428558909999083,
+        "observed_peak_rss_bytes": 2982776832,
+        "observed_cgroup_peak_bytes": 2774614016,
+        "rss_semantics": "Sampled process-tree RSS; shared pages may be counted twice and between-sample peaks may be missed.",
+        "sampling_interval_seconds": 0.25,
+        "cleanup_elapsed_seconds": 0.015805737000050613
+      },
+      "terminal_snapshot_sha256": "82366eb17c4cf3a85a1ff48dba5e6b0302eecc4475ce039a671680e203d0ff05",
+      "terminal_manager_identity": {
+        "InvocationID": "6b7f41cf0bc347d6850b01b00d5e0cb0",
+        "ExecMainPID": "3803",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "0",
+        "ExecMainStartTimestampMonotonic": "356329104",
+        "ExecMainExitTimestampMonotonic": "613610342"
+      },
+      "source_qualification_status": "unqualified",
+      "write_authorized": false
+    }
+  },
+  "planned_total": 360,
+  "native_collection_complete": true,
+  "prior_hosted_export_used_only_for_frozen_plan_fields": {
+    "path": "/workspace/scratch/d0fb80ffd22f/evidence/d03-hosted-replays-20261229/52557143264/d03-wave-replay/saved-wave.json",
+    "sha256": "b6821edd47e18e59ce643e794ff0e1ae01ca6138cd76d198ca268d926a8cdbbe",
+    "all_ordered_plan_hashes_match_received_source": true
+  },
+  "pilot_sha256": "a19ea31ecf8e5569cefbe341c5fc819030db4e23f75cc6b26c0db24c8b0d4eb2",
+  "pilot_families": 16,
+  "candidate_pairs": 64,
+  "profile_files": {
+    "training/decision_models/d03_wave_replay.py": "801e4660b86de6265fa8fb8160bf0609157cc75d9f8bb5de66b971e902897d0c",
+    "training/tests/test_d03_wave_replay.py": "b4e46335b635dca933be1caf5bd772492d19751380b62b7b41df94743c39fcfd",
+    ".github/workflows/d03-wave-replay.yml": "33ee63c6ee426540de719e7173ca8675dac45c717dbb050caf65e403cc6b6658",
+    "docs/d03-wave-replay.md": "49e5d445d27adf1b93164ca3c9109a5c0dedf45fee8c4190ced386e790b7c68a"
+  },
+  "replay_ast_unchanged_after_removing_only_new_profile": true,
+  "producer_source_files": {
+    "training/decision_models/d03_wave.py": "2ea4ac657d373309a3e94ce1425be32bd09a171b175712717775784a729bf35b",
+    "training/decision_models/liquid_cpu_canary.py": "6442ba0da5681f5f9b06769cffbf145165eade929ea57e094e6cafc09fb4c942",
+    "training/decision_models/liquid_issue_canary.py": "6bbeda352d68604bd4a85c4163ed8cf46e130da0b32c184dcbe0545f8b1cdcae",
+    "training/decision_models/liquid_prompt_tokens.py": "38b7f941db6cd0760209e6738c54dfdd5f85a49a377a142b1893d511d6a8765c"
+  },
+  "no_model_execution": true,
+  "no_saved_response_scoring": true,
+  "no_response_normalization": true,
+  "qualification_decision": "none; synthetic development observations only",
+  "comparative_analysis": "requires separately received profile and hosted consumer evaluation",
+  "limitations": [
+    "Authored development labels are not independent holdout labels.",
+    "No accuracy, calibration, ranking difference or uncertainty interval is computed in this review.",
+    "Hosted measurements attest the original run; the reviewer did not reacquire or execute weights.",
+    "Per-part runner/platform evidence does not establish identical physical CPU hardware across parts."
+  ]
+}

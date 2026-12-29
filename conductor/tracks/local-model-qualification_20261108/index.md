@@ -10,8 +10,11 @@ QS-01–QS-06 in the [programme status](../qualification-system_20261229/program
 and [receiving record](../qualification-system_20261229/qualification-receiving-20261229.md).
 C1 catalogue/source infrastructure is source-complete for the received uses.
 C2–C7 retain outstanding device, independent-data, native, comparative,
-adaptation or delivery criteria. Fifteen registry records have functional
-scope; none is task-qualified. This increment concerns benign maintenance and
+adaptation or delivery criteria. The current receiving candidate preserves the
+original fifteen records and adds five functional observations: twenty total,
+nine passed, seven failed and four blocked; none is task-qualified.
+[Actual native and consumer observations](../qualification-system_20261229/native-development-receiving-20261229.md)
+remain distinct from source completion and independent task acceptance. This increment concerns benign maintenance and
 its reusable evidence interfaces; historical consequential-use aspirations do
 not confer deployment approval.
 

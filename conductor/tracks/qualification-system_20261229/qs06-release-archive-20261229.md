@@ -1,5 +1,28 @@
 # QS-06 release and archive reconciliation
 
+## Current receiving and owner actions
+
+Package0.7.0 is received in PR90 at35af, with eight hosted installed-package
+configurations and complete applicable source/privacy checks. The previous
+0.6.0 observations below remain historical. The [current native receiving record](native-development-receiving-20261229.md)
+adds original Bronze receipts/archives, byte-validated Silver projections and
+actual exploratory development reports suitable for Gold. Gold does not mean
+task qualification; no Platinum deployment profile is created. Library packet
+versions preserve prior bytes. No new Hugging Face payload or package release
+has been published by this receiving tranche.
+
+| Owner action | Concrete next step | Acceptance |
+|---|---|---|
+| Enforce main protection | In models_lang repository Rulesets, create/activate the main-branch rule using ordinary PR receiving, resolved conversations, no force pushes/deletions and strict up-to-date required checks. Current always-on contexts are `Offline validation`, `privacy-and-secrets`, `Analyze (python)` and `Analyze (actions)`, from GitHub Actions app15368. Confirm these contexts at the final received commit; avoid making path-filtered native jobs unconditional requirements. | API shows active applicable protection and an ordinary compliant PR passes. Owner retains the administrative decision; no bypass is used here. |
+| Root code licence and release target | Choose the intended root-code licence and authorised package/release destination; the repository currently supplies no root-code licence decision for us to adopt. | Reviewed licence/provenance and existing authorised release mechanism support the exact package bytes; compatibility alone does not authorise publication. |
+| Raw evidence archive scope | Reconcile the existing hermes-training-artifacts card/rights discrepancy for this precise original public packet; identify allowed prefix, immutable parent and permitted publisher. The existing RS metadata OIDC grant covers three metadata files, not raw QS ZIPs. | A reviewed allowed-files/prefix/publisher scope accepts the exact manifest; uploaded original bytes are verified at an immutable Hub revision. Otherwise keep the private Library packet. |
+
+These actions do not block ordinary source implementation or the received
+benign hosted conditions. They remain separate prerequisites for the broader
+protected/public-delivery completion claim. No repository visibility, root
+licence, administrative rule or archive grant has been changed here.
+
+
 Read-only snapshot, 29 December 2026. No repository, workflow, Hub dataset, token,
 visibility, licence, publication setting or remote payload was changed.
 

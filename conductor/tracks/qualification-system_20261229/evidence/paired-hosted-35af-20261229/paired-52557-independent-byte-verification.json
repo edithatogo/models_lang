@@ -1,0 +1,185 @@
+{
+  "evidence_kind": "independent_paired_receiving_byte_and_field_copy_review",
+  "frozen_package": [
+    {
+      "bytes": 152463,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/greedy-receipt-verification.json",
+      "sha256": "f710cb919b654c6af6cc52a7bc89a855cc6ccb40c075d72ac524b59bd16e341d"
+    },
+    {
+      "bytes": 3297,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/greedy-receipt.json",
+      "sha256": "bbb8477e0c35ea6d1daf511e9557cbf201894e936ddeb7ff76145da14d7be1da"
+    },
+    {
+      "bytes": 502,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/greedy-rights-review.json",
+      "sha256": "abd3b67d57a92df421e20a6b4758b4f1afd1694ca26c1205492bfb5456a464d8"
+    },
+    {
+      "bytes": 1728812,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-greedy-52557531045-original-receiving.zip",
+      "sha256": "3bcc6b7154fedf343872d07c6ae77845732774c5d587642926b403768f05bd28"
+    },
+    {
+      "bytes": 5506,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-job-log-independent-review.md",
+      "sha256": "1b1ebeb54ae6a1339614f601a0e75f7c19ba206e93757fe749ee4d34440d72a8"
+    },
+    {
+      "bytes": 12220,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-native-52557-receiving-handoff.md",
+      "sha256": "4137e925fbb74b87b42b7c5221b6bb589bf652975ddc4c09e923a92006b1fd30"
+    },
+    {
+      "bytes": 327520,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-vision-52557389537-original-receiving.zip",
+      "sha256": "f5cfc9154269d9ac95983987cc946c1254e0d9746275b7db73cc8b642fa5e1cb"
+    },
+    {
+      "bytes": 14174,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired_job_log_receive.py",
+      "sha256": "99eaacc42266ac961fd64d9fbe9cf36333f28d6e3bea3e0c87a1f48b04dcebd6"
+    },
+    {
+      "bytes": 74635,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/transport-manifest.json",
+      "sha256": "bd11773b1021e15a9b01e01860a4e454899532820fbadef20760ce251d5cadb6"
+    },
+    {
+      "bytes": 32699,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-receipt-verification.json",
+      "sha256": "8909a48a2ed804ecc1344774c316c780320f45eba4b26d606810d3980dda4196"
+    },
+    {
+      "bytes": 9700,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-receipt.json",
+      "sha256": "8398cbd36f74b29801e0aed0666b254851f23846d7c6eaf4346702330b1428cf"
+    },
+    {
+      "bytes": 1488,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-rights-review.json",
+      "sha256": "73f6f2e73bdaec8e5937faf186c43469fef22c64d7d86867ea07daf9fb0865b2"
+    }
+  ],
+  "handoff_sha256": "4137e925fbb74b87b42b7c5221b6bb589bf652975ddc4c09e923a92006b1fd30",
+  "limitations": [
+    "Independent connector UTF-8 log bytes, not compressed HTTP body bytes, were compared.",
+    "Model weight bytes were deleted by the producer; this review binds original observed asset/licence receipts and does not reacquire weights.",
+    "Greedy diagnostics retain original digest declarations and excerpts, not complete file bytes.",
+    "Original hosted score/equivalence counters are field-copy compared, never recomputed locally.",
+    "Functional load readiness does not establish image execution, decoding fidelity, task benefit, holdout qualification or deployment authority."
+  ],
+  "metric_recalculation": false,
+  "native_execution": false,
+  "new_qualification_or_deployment_authority": false,
+  "registry": {
+    "appended_functional_only_records": 5,
+    "dashboard": {
+      "bytes": 2484,
+      "path": "native-receiving-candidate/docs/qualification-status.md",
+      "sha256": "fc0a53074a546015eb3dcad0002b4b33a47c18c973b70edfc4120fc259c163ac"
+    },
+    "original_records_preserved": 15,
+    "path": {
+      "bytes": 95477,
+      "path": "native-receiving-candidate/catalog/qualifications.json",
+      "sha256": "fd08defe1c33864ba1942425552fae8a2951601f77b4b7a46819e3951b985773"
+    },
+    "record_values_copied_from_hosted_originals": true,
+    "status_counts": {
+      "blocked": 4,
+      "failed": 7,
+      "passed": 9
+    },
+    "task_records": 0,
+    "total_records": 20
+  },
+  "reviewed_transport_helper_sha256": "99eaacc42266ac961fd64d9fbe9cf36333f28d6e3bea3e0c87a1f48b04dcebd6",
+  "runs": [
+    {
+      "all_exported_declarations": 45,
+      "exact_collector_source_files": 22,
+      "exact_exported_files": 45,
+      "full_original_diagnostics_received": true,
+      "independent_connector_log_matches": true,
+      "job_id": "162615511288",
+      "kind": "vision",
+      "log_bytes": 346208,
+      "log_sha256": "5d7e32a5ed7064693ddf43baa581d2810b348e23457d30000cf8c77282ffe9be",
+      "original_manifest_entries": 43,
+      "original_receipt": {
+        "bytes": 9700,
+        "path": "evidence/paired-vision-52557389537/reconstructed/evidence/receipt.json",
+        "sha256": "8398cbd36f74b29801e0aed0666b254851f23846d7c6eaf4346702330b1428cf"
+      },
+      "original_response_byte_witnesses": 6,
+      "reconstruction": {
+        "bytes": 22687,
+        "path": "evidence/paired-vision-52557389537/reconstructed/reconstruction.json",
+        "sha256": "f4de679c9790f1036443d4e39779766627f3f99c47a1715d5368e7b3bd12ef48"
+      },
+      "run_id": "52557389537",
+      "source_commit": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "source_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "unchanged_resource_observations": 3,
+      "verification": {
+        "bytes": 32699,
+        "path": "evidence/paired-vision-52557389537/receipt-verification.json",
+        "sha256": "8909a48a2ed804ecc1344774c316c780320f45eba4b26d606810d3980dda4196"
+      }
+    },
+    {
+      "all_exported_declarations": 396,
+      "exact_collector_source_files": 8,
+      "exact_exported_files": 339,
+      "full_original_diagnostics_received": false,
+      "independent_connector_log_matches": true,
+      "job_id": "162616049314",
+      "kind": "greedy",
+      "log_bytes": 1713028,
+      "log_sha256": "3d2aec117664a5dfbcf7fa6501499f88e1b60c657cf71389847d010eadea76e3",
+      "original_manifest_entries": 391,
+      "original_receipt": {
+        "bytes": 3297,
+        "path": "evidence/paired-greedy-52557531045/reconstructed/evidence/receipt.json",
+        "sha256": "bbb8477e0c35ea6d1daf511e9557cbf201894e936ddeb7ff76145da14d7be1da"
+      },
+      "original_response_byte_witnesses": 184,
+      "reconstruction": {
+        "bytes": 254340,
+        "path": "evidence/paired-greedy-52557531045/reconstructed/reconstruction.json",
+        "sha256": "d19ace676e802d5bb1fb32f4f673019031431e073e94063c8682349b3cfd1ef4"
+      },
+      "run_id": "52557531045",
+      "source_commit": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "source_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "unchanged_resource_observations": 23,
+      "verification": {
+        "bytes": 152463,
+        "path": "evidence/paired-greedy-52557531045/receipt-verification.json",
+        "sha256": "f710cb919b654c6af6cc52a7bc89a855cc6ccb40c075d72ac524b59bd16e341d"
+      }
+    }
+  ],
+  "saved_response_scoring": false,
+  "schema_version": 1,
+  "source_commit": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+  "source_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+  "transport_archives": [
+    {
+      "all_member_bytes_match": true,
+      "bytes": 327520,
+      "files": 55,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-vision-52557389537-original-receiving.zip",
+      "sha256": "f5cfc9154269d9ac95983987cc946c1254e0d9746275b7db73cc8b642fa5e1cb"
+    },
+    {
+      "all_member_bytes_match": true,
+      "bytes": 1728812,
+      "files": 349,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-greedy-52557531045-original-receiving.zip",
+      "sha256": "3bcc6b7154fedf343872d07c6ae77845732774c5d587642926b403768f05bd28"
+    }
+  ]
+}

@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/models_lang",
+  "pull_request": 90,
+  "pull_request_url": "https://github.com/edithatogo/models_lang/pull/90",
+  "scope": "Independent receiving/source and hosted offline/package/privacy verification; new manual native runs excluded.",
+  "identities": {
+    "candidate_revision": "a97e99f0fe1405c9ac799ccbf70c95be613761c8",
+    "received_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+    "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+    "received_parent": "f07555443d26459ffb6412c210e59b44034e4f63",
+    "received_signature_verified": true,
+    "observed_main": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c"
+  },
+  "receiving_method": "Ordinary checked squash merge; administrative main protection was absent.",
+  "administrative_main_protection": false,
+  "protection_configuration_changed_by_reviewer": false,
+  "administrative_bypass_used": false,
+  "remote_source_verification": {
+    "expected_paths": 55,
+    "remote_bodies_independently_rehashed": 55,
+    "all_file_size_sha256_git_blob_mode_type_match": true,
+    "exact_changed_file_set": true,
+    "total_bytes": 752564,
+    "tree_truncated": false,
+    "evidence": "ml-pr90-independent-source-verification.json"
+  },
+  "package": {
+    "name": "models-lang-decisions",
+    "version": "0.7.0",
+    "requires-python": ">=3.11",
+    "dependencies": []
+  },
+  "receiving_checks": {
+    "total": 29,
+    "success": 23,
+    "skipped": 6,
+    "pending": 0,
+    "failure": 0,
+    "skipped_jobs": [
+      {
+        "id": 162608633493,
+        "name": "bounded-native-sampled"
+      },
+      {
+        "id": 162608364115,
+        "name": "reviewed-native-cpu-canary"
+      },
+      {
+        "id": 162608363751,
+        "name": "bounded-native-d03"
+      },
+      {
+        "id": 162608333624,
+        "name": "bounded-native-canary"
+      },
+      {
+        "id": 162608329256,
+        "name": "bounded-vision-load-only"
+      },
+      {
+        "id": 162608327887,
+        "name": "native"
+      }
+    ],
+    "skip_scope": "The six native execution jobs are intentionally excluded on push. Their skipped status is not native execution evidence."
+  },
+  "receiving_workflows": [
+    {
+      "id": 52555466298,
+      "name": "Merge conflict reconciliation",
+      "event": "workflow_run",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52555466298"
+    },
+    {
+      "id": 52555442399,
+      "name": "Merge conflict reconciliation",
+      "event": "workflow_run",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52555442399"
+    },
+    {
+      "id": 52555362541,
+      "name": "Graph Update: pip in /. #1834065956",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52555362541"
+    },
+    {
+      "id": 52555354740,
+      "name": "Merge conflict reconciliation",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52555354740"
+    },
+    {
+      "id": 52555353448,
+      "name": "Liquid reviewed CPU canary",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52555353448"
+    },
+    {
+      "id": 52555353550,
+      "name": "Paired decoder vision load readiness",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52555353550"
+    },
+    {
+      "id": 52555353466,
+      "name": "D03 paired development",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52555353466"
+    },
+    {
+      "id": 52555353394,
+      "name": "Nemotron reviewed CPU canary",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52555353394"
+    },
+    {
+      "id": 52555353597,
+      "name": "Liquid D03 reviewed CPU canary",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52555353597"
+    },
+    {
+      "id": 52555353477,
+      "name": "Decision trial plan",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52555353477"
+    },
+    {
+      "id": 52555353397,
+      "name": "Package compatibility",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52555353397"
+    },
+    {
+      "id": 52555353362,
+      "name": "Privacy and secrets",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52555353362"
+    },
+    {
+      "id": 52555353446,
+      "name": "Paired decoder native sampled",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52555353446"
+    },
+    {
+      "id": 52555353487,
+      "name": "Offline validation",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52555353487"
+    },
+    {
+      "id": 52555351045,
+      "name": "Push on main",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52555351045"
+    }
+  ],
+  "offline_validation": {
+    "run_id": 52555353487,
+    "job_id": 162608216349,
+    "passed": 861,
+    "skipped": 7,
+    "warnings": 2,
+    "subtests_passed": 1347,
+    "seconds": 86.82,
+    "strict_mypy_source_files": 8,
+    "mypy_result": "success",
+    "skip_limitation": "Seven skips are preserved in the actual console total; this receipt does not infer their individual reasons."
+  },
+  "package_compatibility": {
+    "run_id": 52555353397,
+    "configurations": [
+      {
+        "job_id": 162608215061,
+        "configuration": "Package (ubuntu-24.04-arm, Python 3.13)",
+        "conclusion": "success",
+        "test_native_decisions": {
+          "passed": 46,
+          "seconds": 0.044
+        },
+        "test_device_evidence_intake": {
+          "passed": 15,
+          "seconds": 0.243
+        }
+      },
+      {
+        "job_id": 162608215028,
+        "configuration": "Package (windows-11-arm, Python 3.13)",
+        "conclusion": "success",
+        "test_native_decisions": {
+          "passed": 46,
+          "seconds": 0.093
+        },
+        "test_device_evidence_intake": {
+          "passed": 15,
+          "seconds": 1.336
+        }
+      },
+      {
+        "job_id": 162608214985,
+        "configuration": "Package (windows-2025, Python 3.13)",
+        "conclusion": "success",
+        "test_native_decisions": {
+          "passed": 46,
+          "seconds": 0.111
+        },
+        "test_device_evidence_intake": {
+          "passed": 15,
+          "seconds": 1.499
+        }
+      },
+      {
+        "job_id": 162608214969,
+        "configuration": "Package (ubuntu-24.04, Python 3.11)",
+        "conclusion": "success",
+        "test_native_decisions": {
+          "passed": 46,
+          "seconds": 0.034
+        },
+        "test_device_evidence_intake": {
+          "passed": 15,
+          "seconds": 0.194
+        }
+      },
+      {
+        "job_id": 162608214968,
+        "configuration": "Package (macos-15-intel, Python 3.13)",
+        "conclusion": "success",
+        "test_native_decisions": {
+          "passed": 46,
+          "seconds": 0.088
+        },
+        "test_device_evidence_intake": {
+          "passed": 15,
+          "seconds": 0.529
+        }
+      },
+      {
+        "job_id": 162608214956,
+        "configuration": "Package (ubuntu-24.04, Python 3.15.1)",
+        "conclusion": "success",
+        "test_native_decisions": {
+          "passed": 46,
+          "seconds": 0.043
+        },
+        "test_device_evidence_intake": {
+          "passed": 15,
+          "seconds": 0.23
+        }
+      },
+      {
+        "job_id": 162608214895,
+        "configuration": "Package (macos-15, Python 3.13)",
+        "conclusion": "success",
+        "test_native_decisions": {
+          "passed": 46,
+          "seconds": 0.147
+        },
+        "test_device_evidence_intake": {
+          "passed": 15,
+          "seconds": 0.317
+        }
+      },
+      {
+        "job_id": 162608214279,
+        "configuration": "Package (ubuntu-24.04, Python 3.13)",
+        "conclusion": "success",
+        "test_native_decisions": {
+          "passed": 46,
+          "seconds": 0.062
+        },
+        "test_device_evidence_intake": {
+          "passed": 15,
+          "seconds": 0.234
+        }
+      }
+    ],
+    "scope": "Built and installed package 0.7.0 with authored package/receipt tests; not hardware/model runtime qualification."
+  },
+  "privacy": {
+    "run_id": 52555353362,
+    "job_id": 162608215200,
+    "conclusion": "success",
+    "shared_source_revision": "b521d4c0e593a80c8f4cc02fe7a41d58d7c86033",
+    "scanner_results": [
+      {
+        "counts_by_rule": {},
+        "detected_finding_count": 0,
+        "finding_count": 0,
+        "findings": [],
+        "mode": "commit_range",
+        "reviewed_nonsecret_count": 0,
+        "scanner": "gitleaks",
+        "status": "clean",
+        "summary_truncated": false
+      },
+      {
+        "advisory_findings": 3,
+        "blocking_findings": 0,
+        "coverage_complete": true,
+        "engine": "presidio",
+        "files_scanned": 55,
+        "files_selected": 55,
+        "findings": [
+          {
+            "count": 1,
+            "entity": "PHONE_NUMBER",
+            "line": 22,
+            "path": "conductor/tracks/qualification-system_20261229/evidence/saved-wave-source-20261229/d03-wave-52534037656-verification.md",
+            "severity": "advisory"
+          },
+          {
+            "count": 1,
+            "entity": "PHONE_NUMBER",
+            "line": 36,
+            "path": "conductor/tracks/qualification-system_20261229/evidence/saved-wave-source-20261229/d03-wave-52534037656-verification.md",
+            "severity": "advisory"
+          },
+          {
+            "count": 1,
+            "entity": "PHONE_NUMBER",
+            "line": 42,
+            "path": "conductor/tracks/qualification-system_20261229/evidence/saved-wave-source-20261229/d03-wave-52534037656-verification.md",
+            "severity": "advisory"
+          }
+        ],
+        "findings_omitted": 0,
+        "limitations": [
+          "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+          "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+          "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+          "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+        ],
+        "profile": "repository",
+        "reviewed_nonidentifier_count": 0,
+        "schema_version": 1,
+        "scope": "changed",
+        "skipped": [],
+        "skipped_count": 0,
+        "skipped_counts_by_reason": {},
+        "skipped_omitted": 0,
+        "status": "advisory_findings"
+      }
+    ],
+    "advisory_review": "The three PHONE_NUMBER advisories point to retained numeric resource/timing diagnostics at lines 22, 36 and 42 of the saved-wave verification note. They remain advisory; no source suppression or scanner change was made.",
+    "historical_limitation": "This fresh commit-range scan covers the 55-file receiving change. It does not retroactively pass the earlier c422 receiving range or automatically close Repository Standards issue 780. Original failed run 52535228163 remains failed."
+  },
+  "source_branch": {
+    "name": "codex/qualification-wave-receiving-20261229",
+    "remote_ref_absent": true,
+    "observation": "404 from exact heads ref after merge",
+    "deleted_by_reviewer": false
+  },
+  "qualification": {
+    "source_received": true,
+    "offline_and_package_compatibility_passed": true,
+    "native_execution_by_reviewer": false,
+    "actual_saved_native_responses_scored_by_reviewer": false,
+    "new_functional_qualification_admitted": false,
+    "task_qualification_admitted": false,
+    "deployment_authorized": false,
+    "note": "Actual native qualification, task evidence, independent labels and consumer deployment decisions remain separately gated."
+  },
+  "original_evidence": [
+    {
+      "path": "ml-wave-publication-manifest.json",
+      "bytes": 19272,
+      "sha256": "b4156b7608627c044628fe5b72ee0e2c4538bb097ca16f7abef8145d543b7f5c"
+    },
+    {
+      "path": "ml-pr90-independent-source-verification.json",
+      "bytes": 18000,
+      "sha256": "bd388d1cba4f7c2ed4cd1baa2914ec18e2b523ee271a5a09eb4176375475b73c"
+    },
+    {
+      "path": "ml-pr90-received-initial.json",
+      "bytes": 495046,
+      "sha256": "77657819b5a1b59c4fc70acb05103fbdf56055d3a429842ce48b6307dec3de30"
+    },
+    {
+      "path": "ml-pr90-tree-branch.json",
+      "bytes": 280541,
+      "sha256": "4f9f6ce8dced27002e15d7599f6a2641de245505de7010e1471cfa728c4d62e4"
+    },
+    {
+      "path": "ml-pr90-received-observation-second.json",
+      "bytes": 467506,
+      "sha256": "f0ab1e2ebd10a30f4fa5f44d5d0922dd573df4c5a200314d0c49b5cacbf88d04"
+    },
+    {
+      "path": "ml-pr90-received-source-fetches.json",
+      "bytes": 1063939,
+      "sha256": "455f6f043857132d3dc9bf9cc5ad78fff6025e09f25c236d1e95f9835f2a4658"
+    },
+    {
+      "path": "ml-pr90-receiving-decoded-logs.json",
+      "bytes": 473703,
+      "sha256": "792c01473ea61659110fdbc19e77a0fd533438f35fa3ffd160bce0962cdf2f2e"
+    }
+  ]
+}

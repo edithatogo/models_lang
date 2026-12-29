@@ -1,0 +1,125 @@
+Source guards passed.
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.qualification validate --root .
+{"status": "valid", "records": 15}
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.qualification dashboard --root . --output docs/qualification-status.md --check
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.consumer_evaluation --root . --intake catalog/evaluations/repository-standards-d03-20261229.json --summary
+{
+  "consumer": {
+    "evaluator_path": "scripts/systemone_issue_benchmark.py",
+    "evaluator_sha256": "69bde1ab1f31c53dbc3137f5925a890da5887dbfff7b8158a6268b03720ec13a",
+    "repository": "edithatogo/repository-standards",
+    "revision": "3008994c03eb57472baa63f842b61853dad8ae0f"
+  },
+  "execution_authorised": false,
+  "prerequisites": [
+    "independently_adjudicated_labels",
+    "frozen_group_disjoint_holdout",
+    "prespecified_acceptance_and_uncertainty",
+    "verified_paired_native_collection",
+    "labelled_multicandidate_ranking_and_retrieval_recall",
+    "task_rights_runtime_and_consumer_receiving_review"
+  ],
+  "profile": "repository-standards-d03-native-v1",
+  "provenance_verified": false,
+  "qualification_admitted": false,
+  "report_sha256": "adcd8daa13ca224f0801c322a8298eb4ebdc400891c011e86b2ca6cdef181423",
+  "schema_version": 1,
+  "status": "review_only",
+  "summary": {
+    "cases": 14,
+    "decision_status_counts": {
+      "invalid": 0,
+      "missing": 10,
+      "refused": 0,
+      "unavailable": 0,
+      "valid": 0
+    },
+    "deterministic_controls": 4,
+    "eligible_reranker_cases": 0,
+    "rank_diagnostics": {},
+    "reranker_status_counts": {
+      "blocked": 0,
+      "invalid": 0,
+      "missing": 0,
+      "refused": 0,
+      "unavailable": 0,
+      "valid": 0
+    },
+    "residual_cases": 10,
+    "valid_saved_decisions": 0
+  }
+}
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.consumer_evaluation --root . --intake catalog/evaluations/repository-standards-d03-received-20261229.json --summary
+{
+  "consumer": {
+    "evaluator_path": "scripts/systemone_issue_benchmark.py",
+    "evaluator_sha256": "69bde1ab1f31c53dbc3137f5925a890da5887dbfff7b8158a6268b03720ec13a",
+    "repository": "edithatogo/repository-standards",
+    "revision": "f295b29315cc1763f73ed2d7b05212f6ed9cc52d"
+  },
+  "execution_authorised": false,
+  "prerequisites": [
+    "independently_adjudicated_labels",
+    "frozen_group_disjoint_holdout",
+    "prespecified_acceptance_and_uncertainty",
+    "verified_paired_native_collection",
+    "labelled_multicandidate_ranking_and_retrieval_recall",
+    "task_rights_runtime_and_consumer_receiving_review"
+  ],
+  "profile": "repository-standards-d03-bundle-v1",
+  "provenance_verified": false,
+  "qualification_admitted": false,
+  "report_sha256": "8a06d16c3113d8ba6b8402f132e61437d6af6eb8bea097fa405e3ae7e67a0452",
+  "schema_version": 1,
+  "status": "review_only",
+  "summary": {
+    "cases": 14,
+    "decision_status_counts": {
+      "invalid": 0,
+      "missing": 0,
+      "refused": 0,
+      "unavailable": 0,
+      "valid": 10
+    },
+    "deterministic_controls": 4,
+    "eligible_reranker_cases": 0,
+    "rank_diagnostics": {},
+    "reranker_status_counts": {
+      "blocked": 0,
+      "invalid": 0,
+      "missing": 0,
+      "refused": 0,
+      "unavailable": 0,
+      "valid": 0
+    },
+    "residual_cases": 10,
+    "valid_saved_decisions": 10
+  }
+}
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.dataset validate --root . --manifest catalog/datasets/d03-development-20261229/manifest.json
+{"blockers": ["labels_not_independently_adjudicated", "calibration_partition_missing", "holdout_partition_missing", "primary_tolerances_incomplete", "resource_budgets_incomplete", "independent_sample_size_not_established", "configuration_not_frozen"], "dataset_id": "repository-standards-d03-development", "deployment_authorized": false, "execution_authorized": false, "independent_labels_authenticated": false, "manifest_sha256": "383286caa554e6486120ec6f1048eb5e8a8e37e5390e480b4bbe0589af95b408", "meaningful_retrieval_cases": 0, "no_relevant_controls": 0, "partitions": {"calibration": 0, "development": 14, "holdout": 0}, "rights_authenticated": false, "status": "blocked", "task_qualified": false, "within_partition_duplicate_pairs": 0}
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.dataset validate --root . --manifest catalog/datasets/d03-multicandidate-development-20261229/manifest.json
+{"blockers": ["labels_not_independently_adjudicated", "calibration_partition_missing", "holdout_partition_missing", "primary_tolerances_incomplete", "resource_budgets_incomplete", "independent_sample_size_not_established", "configuration_not_frozen"], "dataset_id": "repository-standards-d03-multicandidate-development", "deployment_authorized": false, "execution_authorized": false, "independent_labels_authenticated": false, "manifest_sha256": "6628f43970552d3bd858f59b5cdc3e6ffa47f0fb0cf7816b6b9aae3436b65e41", "meaningful_retrieval_cases": 12, "no_relevant_controls": 4, "partitions": {"calibration": 0, "development": 16, "holdout": 0}, "rights_authenticated": false, "status": "blocked", "task_qualified": false, "within_partition_duplicate_pairs": 6}
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m pytest -q tests training/tests
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........... [ 18%]
+.............................. [ 22%]
+..........................................................................s.s........................ [ 34%]
+........................................................ [ 41%]
+................................................................... [ 49%]
+......................... [ 52%]
+......................sssss.................................... [ 60%]
+.................................................................................................................................................................................... [ 82%]
+........................ [ 85%]
+............................................................. [ 92%]
+............................................................                      [100%]
+=============================== warnings summary ===============================
+../models_lang/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /workspace/scratch/d0fb80ffd22f/models_lang/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+815 passed, 7 skipped, 1 warning, 1317 subtests passed in 66.43s (0:01:06)
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m mypy --strict src/models_lang_decisions
+Success: no issues found in 8 source files

@@ -351,6 +351,102 @@ class NativeConditionTests(unittest.TestCase):
             self.assertEqual(native.sample_cleanup_resources(None), (None, None))
             rss.assert_not_called()
 
+    def test_cleanup_failure_retains_existing_bounded_rss_reader_context(self):
+        from training.tests.test_liquid_cpu_isolation import proc_tree
+        headroom = 13 * native.supervisor.GIB
+        live = "State:\tS (sleeping)\nVmRSS:\t100 kB\n"
+        cases = (
+            ({11: "State:\tS (sleeping)\n"}, {}, "worker", "rss_validation", "S", 0),
+            ({11: live, 12: "State:\tS (sleeping)\n"}, {11: [12]},
+             "descendant", "rss_validation", "S", 0),
+            ({11: "State:\tprivate-authored-state\nVmRSS:\t100 kB\n"}, {},
+             "worker", "state_validation", None, 1),
+            ({11: live, 12: "State:\tZ (zombie)\nVmRSS:\t20 kB\n"}, {11: [12]},
+             "descendant", "retired_rss_validation", "Z", 1),
+        )
+        for statuses, children, role, stage, state, fields in cases:
+            detail = {}
+            with self.subTest(stage=stage, role=role), proc_tree(statuses, children), \
+                    patch.object(native.supervisor, "sample_resources", return_value=(None, headroom)):
+                self.assertEqual(native.sample_cleanup_resources(11, diagnostic=detail), (None, headroom))
+            observed = detail["process_tree"]
+            self.assertIs(observed["diagnostic_only"], True)
+            self.assertEqual(observed["pid_role"], role)
+            self.assertEqual(observed["reader_stage"], stage)
+            self.assertEqual(observed["state"], state)
+            self.assertEqual(observed["rss_fields"], fields)
+            self.assertEqual(detail["reader_stage"], "process_tree_rss")
+            self.assertEqual(detail["exception_kind"], "ValueError")
+            encoded = json.dumps(detail)
+            self.assertLess(len(encoded), 900)
+            self.assertNotIn("/proc/", encoded)
+            self.assertNotIn("private-authored", encoded)
+
+    def test_cleanup_context_preserves_values_errors_reads_and_legacy_diagnostics(self):
+        from training.tests.test_liquid_cpu_isolation import proc_tree
+        headroom = 13 * native.supervisor.GIB
+        live = "State:\tS (sleeping)\nVmRSS:\t100 kB\n"
+        cases = (
+            ({11: live}, {}, {}),
+            ({11: "State:\tS (sleeping)\n"}, {}, {}),
+            ({11: live, 12: "State:\tZ (zombie)\n"}, {11: [12]}, {}),
+            ({11: live, 12: "State:\tS (sleeping)\n"}, {11: [12]}, {}),
+            ({11: live}, {}, {"/proc/11/status": PermissionError(13, "private", "/proc/11/status")}),
+            ({11: live}, {}, {"/proc/11/task": FileNotFoundError(2, "private", "/proc/11/task")}),
+        )
+        for statuses, children, errors in cases:
+            outcomes, accesses = [], []
+            for enabled in (False, True):
+                detail = {} if enabled else None
+                with self.subTest(enabled=enabled, errors=bool(errors)), \
+                        proc_tree(statuses, children, errors=errors) as reads, \
+                        patch.object(native.supervisor, "sample_resources", return_value=(None, headroom)) as capacity:
+                    outcomes.append(native.sample_cleanup_resources(11, diagnostic=detail))
+                    accesses.append((list(reads), capacity.call_args_list))
+            self.assertEqual(outcomes[0], outcomes[1])
+            self.assertEqual(accesses[0], accesses[1])
+            if outcomes[1][0] is None:
+                observed = detail.pop("process_tree")
+                self.assertTrue(observed["diagnostic_only"])
+                self.assertEqual(set(detail), {"reader_stage", "exception_kind", "errno", "proc_entry"})
+            else:
+                self.assertEqual(detail, {})
+
+    @unittest.skipUnless(sys.platform == "linux", "owned inert worker is Linux only")
+    def test_cleanup_reader_context_reaches_failure_without_admitting_response(self):
+        """Authored missing-field fixture, not a reproduction of the native failure."""
+        from training.tests.test_liquid_cpu_isolation import proc_tree
+        work, directory, spawn, config = self.make_arm(hold_retired_server=True)
+        reader, cleanup = native.isolation._process_tree_rss, native.supervisor._cleanup
+
+        def missing_rss(pid, *, diagnostic=None):
+            self.assertTrue((directory / "resource-ack.json").exists())
+            with proc_tree({pid: "State:\tS (sleeping)\n"}, {}):
+                return reader(pid, diagnostic=diagnostic)
+
+        def release_cleanup(child, owned, seconds):
+            (directory / "fixture-release-cleanup").touch()
+            return cleanup(child, owned, seconds)
+
+        with patch.object(native.shutil, "disk_usage", return_value=SimpleNamespace(free=8 * native.supervisor.GIB)), \
+                patch.object(native.supervisor, "sample_resources", return_value=(None, 13 * native.supervisor.GIB)), \
+                patch.object(native.isolation, "_process_tree_rss", side_effect=missing_rss), \
+                patch.object(native.supervisor, "_cleanup", side_effect=release_cleanup):
+            report = native.supervise_native_arm(work, self.inputs, 0, directory, spawn=spawn,
+                budget_end=config["budget_end"], sample=lambda pid: (1024, 13 * native.supervisor.GIB),
+                limits=native.supervisor.Limits(**config["limits"]))
+        self.assertEqual(report["status"], "failed")
+        self.assertEqual(report["reason"], "ValueError: native resource observation unavailable")
+        detail = report["resource_observation_error"]["reader_diagnostic"]["process_tree"]
+        self.assertEqual((detail["pid_role"], detail["reader_stage"], detail["state"], detail["rss_fields"]),
+                         ("worker", "rss_validation", "S", 0))
+        self.assertTrue(report["cleanup_confirmed"] and report["rest_completed"])
+        self.assertIsNotNone(report["terminal_resource_observation"])
+        rows = native.ledger.recover(work, self.inputs)
+        self.assertEqual(rows[0]["status"], "failed")
+        self.assertIsNotNone(rows[0]["raw_response"])
+        self.assertEqual(sum(row["status"] == "not_attempted" for row in rows), 63)
+
     def test_cleanup_reader_diagnostics_project_authored_proc_failures_without_changing_tuples(self):
         from training.tests.test_liquid_cpu_isolation import proc_tree
         headroom = 13 * native.supervisor.GIB
@@ -366,18 +462,24 @@ class NativeConditionTests(unittest.TestCase):
                     patch.object(native.supervisor, "sample_resources", return_value=(None, headroom)):
                 self.assertEqual(native.sample_cleanup_resources(11), (None, headroom))
                 self.assertEqual(native.sample_cleanup_resources(11, diagnostic=diagnostic), (None, headroom))
+            context = diagnostic.pop("process_tree")
+            self.assertIs(context["diagnostic_only"], True)
             self.assertEqual(diagnostic, {"reader_stage": "process_tree_rss", "exception_kind": kind.__name__,
-                                          "errno": number, "proc_entry": entry})
+                                         "errno": number, "proc_entry": entry})
+            diagnostic["process_tree"] = context
             encoded = json.dumps(diagnostic)
-            self.assertLess(len(encoded), 200)
+            self.assertLess(len(encoded), 900)
             self.assertNotIn(path, encoded)
             self.assertNotIn("authored detail", encoded)
         diagnostic = {}
         with proc_tree({11: "State:\tS (sleeping)\n"}, {}), \
                 patch.object(native.supervisor, "sample_resources", return_value=(None, headroom)):
             self.assertEqual(native.sample_cleanup_resources(11, diagnostic=diagnostic), (None, headroom))
+        context = diagnostic.pop("process_tree")
+        self.assertEqual((context["pid_role"], context["reader_stage"], context["rss_fields"]),
+                         ("worker", "rss_validation", 0))
         self.assertEqual(diagnostic, {"reader_stage": "process_tree_rss", "exception_kind": "ValueError",
-                                      "errno": None, "proc_entry": "unknown"})
+                                     "errno": None, "proc_entry": "unknown"})
 
     def test_cleanup_diagnostics_bound_categories_and_preserve_headroom_errors_and_known_values(self):
         class AuthoredValueError(ValueError):
@@ -436,7 +538,7 @@ class NativeConditionTests(unittest.TestCase):
                         host_samples.append(True)
                     return (64 * 1024 * 1024 if pid is not None else None), 13 * native.supervisor.GIB
 
-                def reader_error(pid):
+                def reader_error(pid, *, diagnostic=None):
                     self.assertTrue((directory / "resource-ack.json").exists())
                     if departed:
                         (directory / "fixture-release-cleanup").touch()

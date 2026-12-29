@@ -6,6 +6,7 @@ import subprocess
 import pytest
 
 from tools.check import source_errors
+from tools import check
 
 
 def test_source_guards_preserve_archives_and_find_orphan_diff3_markers(tmp_path: Path):
@@ -80,3 +81,54 @@ def test_registry_history_can_grow_but_cannot_be_rewritten(tmp_path: Path, chang
     if changed == "removed_file":
         path.unlink()
     assert source_errors(tmp_path, base)
+
+
+def _intake_gate_fixture(tmp_path, monkeypatch):
+    catalogue = tmp_path / "catalog/evaluations"
+    catalogue.mkdir(parents=True)
+    names = ["repository-standards-d03-20261229.json",
+             "repository-standards-d03-received-20261229.json",
+             "repository-standards-d03-wave-new.json"]
+    for name in names:
+        (catalogue / name).write_text("{}\n", encoding="utf-8")
+    monkeypatch.setattr(check, "ROOT", tmp_path)
+    monkeypatch.setattr(check, "source_errors", lambda *_: [])
+    monkeypatch.setattr(check.sys, "argv", ["check.py"])
+    return catalogue, names
+
+
+def test_offline_gate_validates_new_catalogued_intake(tmp_path, monkeypatch):
+    _, names = _intake_gate_fixture(tmp_path, monkeypatch)
+    commands = []
+    def run(command, **_):
+        commands.append(command)
+        return subprocess.CompletedProcess(command, 0)
+    monkeypatch.setattr(check.subprocess, "run", run)
+    assert check.main() == 0
+    actual = [command[command.index("--intake") + 1]
+              for command in commands if "--intake" in command]
+    assert actual == ["catalog/evaluations/" + name for name in sorted(names)]
+    assert all("--summary" in command for command in commands if "--intake" in command)
+
+
+@pytest.mark.parametrize("missing", ["repository-standards-d03-20261229.json",
+                                     "repository-standards-d03-received-20261229.json"])
+def test_offline_gate_cannot_drop_preexisting_intake(tmp_path, monkeypatch, missing):
+    catalogue, _ = _intake_gate_fixture(tmp_path, monkeypatch)
+    (catalogue / missing).unlink()
+    def unexpected_run(*_, **__):
+        pytest.fail("missing required intake must stop before validation subprocesses")
+    monkeypatch.setattr(check.subprocess, "run", unexpected_run)
+    assert check.main() == 1
+
+
+def test_offline_gate_stops_on_invalid_new_intake(tmp_path, monkeypatch):
+    _, names = _intake_gate_fixture(tmp_path, monkeypatch)
+    commands = []
+    def run(command, **_):
+        commands.append(command)
+        status = 2 if "catalog/evaluations/" + names[-1] in command else 0
+        return subprocess.CompletedProcess(command, status)
+    monkeypatch.setattr(check.subprocess, "run", run)
+    assert check.main() == 2
+    assert not any("pytest" in command or "mypy" in command for command in commands)

@@ -576,6 +576,7 @@ def sample_cleanup_resources(pid: int | None, *, diagnostic: dict | None = None)
     existing reader still rejects missing or ambiguous process data; absent
     VmRSS is allowed only for a proved retired descendant, never the worker.
     Optional diagnostics describe a failed read without changing its values.
+    The existing RSS reader supplies bounded context from those same reads.
     """
     try:
         _, available = supervisor.sample_resources(None)
@@ -585,8 +586,10 @@ def sample_cleanup_resources(pid: int | None, *, diagnostic: dict | None = None)
         raise
     if type(available) is not int or available < 2 * supervisor.GIB or pid is None:
         return None, available
+    rss_diagnostic = {} if diagnostic is not None else None
     try:
-        rss = isolation._process_tree_rss(pid)
+        rss = (isolation._process_tree_rss(pid) if rss_diagnostic is None else
+               isolation._process_tree_rss(pid, diagnostic=rss_diagnostic))
     except (OSError, ValueError, RuntimeError, ImportError) as error:
         # Preserve the headroom already observed, including when the worker
         # exits during this read. The controller must prove that exit before
@@ -594,6 +597,8 @@ def sample_cleanup_resources(pid: int | None, *, diagnostic: dict | None = None)
         rss = None
         if diagnostic is not None:
             diagnostic.update(_cleanup_reader_diagnostic(error, "process_tree_rss"))
+            if rss_diagnostic:
+                diagnostic["process_tree"] = rss_diagnostic
     return rss, available
 
 

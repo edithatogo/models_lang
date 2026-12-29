@@ -1,5 +1,22 @@
 # QS-03 — cross-model prompt panels, 29 December 2026
 
+## Current actual execution and receiving
+
+The [native development receiving record](native-development-receiving-20261229.md)
+adds actual Actions consumer reports52556989322 and52557143264 using the
+received evaluator. Their 360-slot populations retain104 and84 accepted
+terminal observations respectively; failed rank/rubric parts remain failed.
+Conditional proposal eligibility is zero. Brier stays0–2, and reported
+uncertainty is exploratory and specified after collection. No ranking or
+independent task qualification is admitted.
+
+New native run52557266059 completed all360 planned observations at received35af.
+The appended exact profile `d03-wave-52557266059-v1` requires source receiving
+before its own hosted consumer evaluation. Earlier cohorts and failures are
+retained separately. Independent labels and frozen calibration/holdout remain
+outstanding; later sections preserve the original development design.
+
+
 **Status: offline experimental design and inventory reconciliation candidate.**
 No model execution, acquisition, policy change, calibration or promotion.
 

@@ -265,15 +265,40 @@ class VisionAdmissionTests(unittest.TestCase):
 
 
 class ReceivedVisionActivationTests(unittest.TestCase):
-    def test_current_activation_is_source_bound_and_authorises_only_loads(self):
+    def test_current_stage_is_held_or_exactly_source_bound_for_loads_only(self):
         # Reading Git objects establishes local source identity only. It does
         # not authenticate review or authorize execution on this local host.
+        condition = vision.read_condition()
+        reference = condition["received_activation"]
+        assertion = None if reference is None else json.loads(
+            admission.reference_bytes(reference, "vision activation"))
+        held = assertion is None or assertion["reviewed_unchanged_helper_sha256"] != admission.helper_bindings()
         with patch.object(vision, "prepare", side_effect=AssertionError("no acquisition")), \
                 patch.object(admission, "bound_context", side_effect=AssertionError("no execution context")):
-            condition = vision._require_enabled()
+            if held:
+                self.assertIs(vision.NATIVE_VISION_LOAD_ENABLED, False)
+                self.assertIs(condition["execution_enabled"], False)
+                self.assertIsNone(reference)
+                with self.assertRaisesRegex(ValueError, "held"):
+                    vision._require_enabled()
+            else:
+                self.assertIs(vision.NATIVE_VISION_LOAD_ENABLED, True)
+                self.assertEqual(vision._require_enabled(), condition)
+                self.assertIs(condition["execution_enabled"], True)
             plan = vision.plan()
-        self.assertIs(condition["execution_enabled"], True)
-        self.assertIs(plan["activation_received"], True)
+        self.assertIs(plan["execution_enabled"], not held)
+        self.assertIs(plan["activation_received"], not held)
+        if held:
+            self.assertIsNone(plan["activation"])
+        else:
+            activation = admission.load_activation(condition)
+            self.assertIs(activation["local_source_ancestry_verified"], True)
+            self.assertEqual(activation["reviewed_disabled_source"]["revision"],
+                             assertion["reviewed_disabled_source"]["revision"])
+            self.assertEqual(activation["reviewed_disabled_source"]["tree"],
+                             assertion["reviewed_disabled_source"]["tree"])
+            self.assertIs(assertion["image_encoding_authorised"], False)
+            self.assertIs(assertion["inference_authorised"], False)
         self.assertEqual(plan["planned_load_conditions"], ["standard", "dflash2", "dspark"])
         self.assertEqual(plan["planned_vision_arm_slots"], {"greedy": 64, "sampled": 256})
         self.assertEqual(plan["observations"], [])
@@ -282,14 +307,6 @@ class ReceivedVisionActivationTests(unittest.TestCase):
         self.assertIs(plan["native_qualification"], False)
         self.assertIs(plan["preprocessing_verified"], False)
         self.assertEqual(plan["admission"], "none")
-        activation = admission.load_activation(condition)
-        self.assertEqual(activation["reviewed_disabled_source"]["revision"],
-                         "8d3661f98bd821644538a2691ce97b222ee51e01")
-        self.assertEqual(activation["reviewed_disabled_source"]["tree"],
-                         "8627ed07b462c9d9b9887df1752af7569f8430bd")
-        assertion = json.loads(admission.reference_bytes(condition["received_activation"], "vision activation"))
-        self.assertIs(assertion["image_encoding_authorised"], False)
-        self.assertIs(assertion["inference_authorised"], False)
 
 
 class VisionWrapperTests(unittest.TestCase):

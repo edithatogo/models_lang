@@ -1,0 +1,830 @@
+{
+  "denominator": {
+    "image_encoding_attempts": 0,
+    "inference_attempts": 0,
+    "original_receipt_conditions": [
+      {
+        "cleanup_confirmed": true,
+        "method": "standard",
+        "observation_sha256": "0efb1b7de0a8e6904e3b3d539ed8e86be913868fe7510ced1f52f7f55a4c5a44",
+        "ready_observed": true,
+        "reason": null,
+        "status": "completed"
+      },
+      {
+        "cleanup_confirmed": true,
+        "method": "dflash2",
+        "observation_sha256": "f442a7d7f6b14ee1efc0987fe3e1a2ab7fc14b91046f46923a7fe14fe1691377",
+        "ready_observed": true,
+        "reason": null,
+        "status": "completed"
+      },
+      {
+        "cleanup_confirmed": true,
+        "method": "dspark",
+        "observation_sha256": "b35465242f01d085e99be52eb09e284906fe43597d3076088d9797c078902dc5",
+        "ready_observed": true,
+        "reason": null,
+        "status": "completed"
+      }
+    ],
+    "planned_conditions": 3
+  },
+  "evidence_kind": "independent_paired_receipt_byte_verification",
+  "file_binding": [
+    {
+      "path": "capacity.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "17d84687f080c4f39b92b14a8e8eae62a770da6d32465e08ede151bd43f63f43",
+      "size_bytes": 273
+    },
+    {
+      "path": "device-inventory.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "bba9952c60ec316070cb14df9a7fe13d520c8e02f35b8f931d33fec647be9daa",
+      "size_bytes": 6940
+    },
+    {
+      "path": "dflash2/result.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "f442a7d7f6b14ee1efc0987fe3e1a2ab7fc14b91046f46923a7fe14fe1691377",
+      "size_bytes": 5308
+    },
+    {
+      "path": "dflash2/server.log",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "2f7dc793613ccc6c0f381e3ca819d2c41c3fb77ef210efd5d444a8395ae043d2",
+      "size_bytes": 2211
+    },
+    {
+      "path": "dflash2/start.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "79ef4504135a860d1d1684fff6f2948a5e4361c41c89153d0f4b244ce823cefc",
+      "size_bytes": 272
+    },
+    {
+      "path": "dflash2/step-000.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "09bbebc8dd995dddae9acb3d02e8a975f2e5aef6f6b766d5c25a3e39e5502887",
+      "size_bytes": 183
+    },
+    {
+      "path": "dflash2/step-001.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "31708a579376b86f90520bb1e6d19213a660505123bfc952bba4d803b559fb86",
+      "size_bytes": 19813
+    },
+    {
+      "path": "dflash2-launch.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "3e383050beae4cdc938a55c2008956cdb2cefda5556c4a9fc4ee80753c62670a",
+      "size_bytes": 3469
+    },
+    {
+      "path": "dflash2-start.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "eb09964d7dd14e4de5f8cf9b3127b83413ddccaa1740296211c9d961b9a71652",
+      "size_bytes": 130
+    },
+    {
+      "path": "dspark/result.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "b35465242f01d085e99be52eb09e284906fe43597d3076088d9797c078902dc5",
+      "size_bytes": 5301
+    },
+    {
+      "path": "dspark/server.log",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "6770ad128d947aa14afd58586217745f9a83eb01da535e6be9bb02cce2b633d9",
+      "size_bytes": 2312
+    },
+    {
+      "path": "dspark/start.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "7e09d480fec5b7cc732f3892be62ed6b12b14b57c2c3d496a3484aef6598edc0",
+      "size_bytes": 272
+    },
+    {
+      "path": "dspark/step-000.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "09bbebc8dd995dddae9acb3d02e8a975f2e5aef6f6b766d5c25a3e39e5502887",
+      "size_bytes": 183
+    },
+    {
+      "path": "dspark/step-001.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "160d6b81b194f9943a1ab0f49f543ec91b8b67e50b4926b57ba778c3893676a2",
+      "size_bytes": 19813
+    },
+    {
+      "path": "dspark-launch.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "9fd76afddc3ff615428fc58fffd2ae2d27ca71ee17e53df60931f805bac2b017",
+      "size_bytes": 3463
+    },
+    {
+      "path": "dspark-start.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "3d635e63ad10173eb236c0c7b72c3dd4e1a39450a5d8e2e22a3c2489cf233352",
+      "size_bytes": 129
+    },
+    {
+      "path": "metadata-dflash2.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "c085aa277dce42ef2846cea9524aba1ce834ecbac641722ce91491713bc53d3e",
+      "size_bytes": 9084
+    },
+    {
+      "path": "metadata-dflash2.log",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "metadata-dspark.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "59eb56174e546afdf315e5c59d60e616305a1a2a63a45ed0dfd444352882b667",
+      "size_bytes": 9289
+    },
+    {
+      "path": "metadata-dspark.log",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "metadata-projector.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "a01d086b1f82845bcaf66b7bd4a45e712864b8d3b2fdba89c04d74d23db5dbb5",
+      "size_bytes": 8423
+    },
+    {
+      "path": "metadata-projector.log",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "metadata-target.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "e71eed80307e466e25bf0d80d432fa27fac875c94ba26d8ad3f20cd9a911e5f7",
+      "size_bytes": 10029
+    },
+    {
+      "path": "metadata-target.log",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "plan.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "fdb2580403c992ceadb09c334f7414c79b0bf2189042c32065bf0f83cd5f1dbd",
+      "size_bytes": 8634
+    },
+    {
+      "path": "reader-check.log",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "size_bytes": 30
+    },
+    {
+      "path": "reader-install.log",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "b94e49e789bef33865cd0a37469297938a6b34a7b7df1f59391b37cd541eff96",
+      "size_bytes": 1239
+    },
+    {
+      "path": "reader-source.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "5c6912218df5851ebc78610bf9b98e8ab39bb8083a256cc3b9440f5fb5b15b13",
+      "size_bytes": 2382
+    },
+    {
+      "path": "reader-venv.log",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "reader-wheels.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "c6a8cf72238bef931eaf68ccce0e490255648681b615472bccbd4c8f6242d493",
+      "size_bytes": 713
+    },
+    {
+      "path": "rights-review.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "73f6f2e73bdaec8e5937faf186c43469fef22c64d7d86867ea07daf9fb0865b2",
+      "size_bytes": 1488
+    },
+    {
+      "path": "runtime-attestation.log",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "runtime-extraction.log",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "runtime-help.log",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "a04e5e2da8e076512aa4ee57783906721d977527a80fce8388cb4915f13a53ac",
+      "size_bytes": 64511
+    },
+    {
+      "path": "runtime-version.log",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "0d3144376e4ca6d2a0540fb1628c21ba99313e66613530b9dd90a32bea60a575",
+      "size_bytes": 90
+    },
+    {
+      "path": "runtime.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "ec4da8429e82c1fc3e026070f3267eb47b50780c00afa421509790cc5a6029f5",
+      "size_bytes": 605
+    },
+    {
+      "path": "standard/result.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "0efb1b7de0a8e6904e3b3d539ed8e86be913868fe7510ced1f52f7f55a4c5a44",
+      "size_bytes": 5298
+    },
+    {
+      "path": "standard/server.log",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "f88093020aae7db3222ee725c8c1aeb11ba0d41deae1238b25a4622474e4c5aa",
+      "size_bytes": 1567
+    },
+    {
+      "path": "standard/start.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "85c7c6f31febd1173e3f3beb84559a532c2f0a779caa7ec119e66c02bb4e7734",
+      "size_bytes": 272
+    },
+    {
+      "path": "standard/step-000.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "09bbebc8dd995dddae9acb3d02e8a975f2e5aef6f6b766d5c25a3e39e5502887",
+      "size_bytes": 183
+    },
+    {
+      "path": "standard/step-001.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "0c7c87f4d831f4baa85a1a785ac020384c60f007e842bb8b2cfc76dc61946756",
+      "size_bytes": 19813
+    },
+    {
+      "path": "standard-launch.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "c5433fcdd129ed9b9416103ef61a703bcb6f2f61d22af240c8d21098eda31b75",
+      "size_bytes": 2551
+    },
+    {
+      "path": "standard-start.json",
+      "receiving_state": "original_byte_identity_verified",
+      "sha256": "ba094e3e8266ef5e78032290b84bd34e60ed7eca17ae5227634080871f28d8d3",
+      "size_bytes": 131
+    }
+  ],
+  "http_response_byte_checks": [
+    {
+      "path": "dflash2/step-001.json",
+      "response_sha256": "0dbd766c8e5b623b0a964c82acb55347e36a0740cbc2215e01c35090b473438c",
+      "response_size_bytes": 14736
+    },
+    {
+      "path": "dflash2/step-000.json",
+      "response_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+      "response_size_bytes": 15
+    },
+    {
+      "path": "standard/step-001.json",
+      "response_sha256": "40340ed5913a645b18659ab1c29b22cfb303c5a8ca9663c21e5f2dc18a659ea7",
+      "response_size_bytes": 14736
+    },
+    {
+      "path": "standard/step-000.json",
+      "response_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+      "response_size_bytes": 15
+    },
+    {
+      "path": "dspark/step-001.json",
+      "response_sha256": "dfa7058496bcde8d8e126b726bfed76f464fdc0eed79bedf4d1b13b6711b1611",
+      "response_size_bytes": 14736
+    },
+    {
+      "path": "dspark/step-000.json",
+      "response_sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+      "response_size_bytes": 15
+    }
+  ],
+  "limitations": [
+    "Original GitHub connector-decoded complete logs are preserved as UTF-8; no original compressed HTTP-body claim.",
+    "Full source/blob, manifest, transport and response-byte identities checked without importing native execution, finalization or scoring functions.",
+    "Resources are original sampled process-tree observations, not a measured true peak or authenticated physical device.",
+    "Task benefit, uncertainty intervals, independent holdout qualification and deployment remain unestablished.",
+    "Vision loading is not image encoding, preprocessing verification, decoder activity or inference."
+  ],
+  "local_native_execution": false,
+  "local_task_scoring": false,
+  "original_assets": {
+    "dflash2": {
+      "metadata_file_sha256": "c085aa277dce42ef2846cea9524aba1ce834ecbac641722ce91491713bc53d3e",
+      "observed_asset": {
+        "id": "LiquidAI/LFM3-VL-2B-DFlash2-GGUF",
+        "licence": {
+          "bytes": 10574,
+          "git_blob": "25e731c697c4fe4c52ee654cedf7106a827748d2",
+          "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c"
+        },
+        "path": "LFM3-VL-2B-DFlash2-Q4_0.gguf",
+        "revision": "029d22bdaef815fd6ec44e9a6b01521b947a1729",
+        "sha256": "f6df837d96a28440f252450cabc8ba9555300eb86f68231c75ffeac9c596feeb",
+        "size_bytes": 231948064
+      },
+      "observed_licence_sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c"
+    },
+    "dspark": {
+      "metadata_file_sha256": "59eb56174e546afdf315e5c59d60e616305a1a2a63a45ed0dfd444352882b667",
+      "observed_asset": {
+        "id": "LiquidAI/LFM3-VL-2B-DSpark-GGUF",
+        "licence": {
+          "bytes": 10574,
+          "git_blob": "25e731c697c4fe4c52ee654cedf7106a827748d2",
+          "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c"
+        },
+        "path": "LFM3-VL-2B-DSpark-Q4_0.gguf",
+        "revision": "72de8b7c68c5d25a7e08ec09ffaf38033d5f8575",
+        "sha256": "191b6f39f08c90dbc8e016cbcf155c2338ba7fe6444968fb1ae7e2d024ab96fc",
+        "size_bytes": 192662336
+      },
+      "observed_licence_sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c"
+    },
+    "projector": {
+      "metadata_file_sha256": "a01d086b1f82845bcaf66b7bd4a45e712864b8d3b2fdba89c04d74d23db5dbb5",
+      "observed_asset": {
+        "id": "LiquidAI/LFM3-VL-2B-GGUF",
+        "licence": {
+          "bytes": 10574,
+          "git_blob": "2a513f17eb4b8008fb100349fd2b7551d009fed0",
+          "sha256": "30adf9d6478191fb87f2424f63ba0728598335aaf99cd2848ef17e8e545fe94b"
+        },
+        "path": "mmproj-LFM3-VL-2B-F16.gguf",
+        "revision": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+        "sha256": "1d8e6e58eefc093e09d6332f081516e1ddbd5b35cfca7f35463fb270db230b1e",
+        "size_bytes": 378996032
+      },
+      "observed_licence_sha256": "30adf9d6478191fb87f2424f63ba0728598335aaf99cd2848ef17e8e545fe94b"
+    },
+    "target": {
+      "metadata_file_sha256": "e71eed80307e466e25bf0d80d432fa27fac875c94ba26d8ad3f20cd9a911e5f7",
+      "observed_asset": {
+        "id": "LiquidAI/LFM3-VL-2B-GGUF",
+        "licence": {
+          "bytes": 10574,
+          "git_blob": "2a513f17eb4b8008fb100349fd2b7551d009fed0",
+          "sha256": "30adf9d6478191fb87f2424f63ba0728598335aaf99cd2848ef17e8e545fe94b"
+        },
+        "path": "LFM3-VL-2B-QAD-Q4_0.gguf",
+        "revision": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+        "sha256": "621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6",
+        "size_bytes": 1049615648
+      },
+      "observed_licence_sha256": "30adf9d6478191fb87f2424f63ba0728598335aaf99cd2848ef17e8e545fe94b"
+    }
+  },
+  "original_capacity": {
+    "affinity_count": 4,
+    "architecture": "x86_64",
+    "effective_available_memory_bytes": 15575719936,
+    "energy_joules": null,
+    "measurement": "existing Linux host/cgroup capacity and process-tree RSS sampler",
+    "passed": true,
+    "temperature_celsius": null,
+    "working_disk_free_bytes": 94530486272
+  },
+  "original_hardware": {
+    "affinity_count": {
+      "method": "os.sched_getaffinity",
+      "reason": null,
+      "status": "observed",
+      "value": 4
+    },
+    "architecture": {
+      "method": "platform.machine",
+      "reason": null,
+      "status": "observed",
+      "value": "x86_64"
+    },
+    "cpu": {
+      "method": "linux.first_visible_allowed_cpu_model",
+      "reason": null,
+      "status": "observed",
+      "value": "Intel(R) Xeon(R) 6975P-C"
+    },
+    "disk": {
+      "free_bytes": {
+        "method": "shutil.disk_usage.current_workspace",
+        "reason": null,
+        "status": "observed",
+        "value": 94530494464
+      },
+      "total_bytes": {
+        "method": "shutil.disk_usage.current_workspace",
+        "reason": null,
+        "status": "observed",
+        "value": 154894188544
+      }
+    },
+    "interpreter": {
+      "implementation": "CPython",
+      "pointer_bits": 64,
+      "version": "3.12.3"
+    },
+    "logical_count": {
+      "method": "os.cpu_count",
+      "reason": null,
+      "status": "observed",
+      "value": 4
+    },
+    "memory": {
+      "accelerator_memory_added_to_ram": false,
+      "cgroup": {
+        "accounting_complete": true,
+        "all_limits_unbounded": true,
+        "method": "linux_complete_cgroup_v2_ancestry",
+        "minimum_headroom_bytes": null,
+        "observed_levels": 3,
+        "reason": null,
+        "status": "observed",
+        "tightest_limit_bytes": null,
+        "version": 2
+      },
+      "effective_available_bytes": {
+        "method": "linux.host_and_complete_cgroup_headroom",
+        "reason": null,
+        "status": "observed",
+        "value": 15575789568
+      },
+      "host_available_bytes": {
+        "method": "linux.proc_meminfo.MemAvailable",
+        "reason": null,
+        "status": "observed",
+        "value": 15575789568
+      },
+      "os_visible_total_bytes": {
+        "method": "linux.proc_meminfo.MemTotal",
+        "reason": null,
+        "status": "observed",
+        "value": 16464277504
+      },
+      "swap_counted_as_ram": false,
+      "system_pool_id": "system_ram"
+    },
+    "os": {
+      "distribution_id": {
+        "method": "platform.freedesktop_os_release.ID",
+        "reason": null,
+        "status": "observed",
+        "value": "ubuntu"
+      },
+      "kernel_release": {
+        "method": "platform.release",
+        "reason": null,
+        "status": "observed",
+        "value": "7.0.0-1018-aws"
+      },
+      "name": "linux",
+      "version": {
+        "method": "platform.freedesktop_os_release.VERSION_ID",
+        "reason": null,
+        "status": "observed",
+        "value": "24.04"
+      }
+    }
+  },
+  "original_log_sha256": "5d7e32a5ed7064693ddf43baa581d2810b348e23457d30000cf8c77282ffe9be",
+  "original_manifest_sha256": "4f7f6242602bbebdd93c1ed0dce0d822ab092c9e5182459348b9b793a8a74fd5",
+  "original_receipt": {
+    "failure": null,
+    "path": "reconstructed/evidence/receipt.json",
+    "sha256": "8398cbd36f74b29801e0aed0666b254851f23846d7c6eaf4346702330b1428cf",
+    "status": "completed",
+    "temporary_assets_removed": true
+  },
+  "original_resource_observations": [
+    {
+      "child_exit_code": 0,
+      "cleanup_confirmed": true,
+      "configured_decoder_mode": "none",
+      "decoder_compatibility_verified": false,
+      "decoder_runtime_witness": {
+        "diagnostic_sha256": "f88093020aae7db3222ee725c8c1aeb11ba0d41deae1238b25a4622474e4c5aa",
+        "draft_activity_verified": false,
+        "effective_has_markov_context": null,
+        "status": "not_applicable",
+        "vision_dspark_sampled_support": "unknown"
+      },
+      "draft_activity_verified": false,
+      "elapsed_seconds": 2.9237296609999817,
+      "method": "standard",
+      "minimum_observed_available_bytes": 13862801408,
+      "observed_peak_rss_bytes": 2593685504,
+      "ready_observed": true,
+      "reason": null,
+      "result_file_sha256": "0efb1b7de0a8e6904e3b3d539ed8e86be913868fe7510ced1f52f7f55a4c5a44",
+      "startup_seconds": 0.770586403999971,
+      "status": "completed",
+      "vision_load_witness": {
+        "image_encoding_observed": false,
+        "preprocessing_verified": false,
+        "projector_sha256": "1d8e6e58eefc093e09d6332f081516e1ddbd5b35cfca7f35463fb270db230b1e",
+        "reported_media_marker": "<__media_5lMNrABwGLbd3XZd5RS9X2aPVNL67j2H__>",
+        "reported_modalities": {
+          "audio": false,
+          "video": true,
+          "vision": true
+        },
+        "vision_dspark_sampled_support": "unknown"
+      }
+    },
+    {
+      "child_exit_code": 0,
+      "cleanup_confirmed": true,
+      "configured_decoder_mode": "draft-dflash2",
+      "decoder_compatibility_verified": false,
+      "decoder_runtime_witness": {
+        "diagnostic_sha256": "2f7dc793613ccc6c0f381e3ca819d2c41c3fb77ef210efd5d444a8395ae043d2",
+        "draft_activity_verified": false,
+        "effective_has_markov_context": null,
+        "status": "not_applicable",
+        "vision_dspark_sampled_support": "unknown"
+      },
+      "draft_activity_verified": false,
+      "elapsed_seconds": 3.2690772830000014,
+      "method": "dflash2",
+      "minimum_observed_available_bytes": 13690740736,
+      "observed_peak_rss_bytes": 3068932096,
+      "ready_observed": true,
+      "reason": null,
+      "result_file_sha256": "f442a7d7f6b14ee1efc0987fe3e1a2ab7fc14b91046f46923a7fe14fe1691377",
+      "startup_seconds": 1.0217256239999983,
+      "status": "completed",
+      "vision_load_witness": {
+        "image_encoding_observed": false,
+        "preprocessing_verified": false,
+        "projector_sha256": "1d8e6e58eefc093e09d6332f081516e1ddbd5b35cfca7f35463fb270db230b1e",
+        "reported_media_marker": "<__media_JAxdkbFMzsmOBpqq131YMQvB32nWTkZC__>",
+        "reported_modalities": {
+          "audio": false,
+          "video": true,
+          "vision": true
+        },
+        "vision_dspark_sampled_support": "unknown"
+      }
+    },
+    {
+      "child_exit_code": 0,
+      "cleanup_confirmed": true,
+      "configured_decoder_mode": "draft-dspark",
+      "decoder_compatibility_verified": false,
+      "decoder_runtime_witness": {
+        "diagnostic_sha256": "6770ad128d947aa14afd58586217745f9a83eb01da535e6be9bb02cce2b633d9",
+        "draft_activity_verified": false,
+        "effective_has_markov_context": false,
+        "status": "observed",
+        "vision_dspark_sampled_support": "unknown"
+      },
+      "draft_activity_verified": false,
+      "elapsed_seconds": 3.482069175999982,
+      "method": "dspark",
+      "minimum_observed_available_bytes": 13680898048,
+      "observed_peak_rss_bytes": 3033305088,
+      "ready_observed": true,
+      "reason": null,
+      "result_file_sha256": "b35465242f01d085e99be52eb09e284906fe43597d3076088d9797c078902dc5",
+      "startup_seconds": 1.1132482219999815,
+      "status": "completed",
+      "vision_load_witness": {
+        "image_encoding_observed": false,
+        "preprocessing_verified": false,
+        "projector_sha256": "1d8e6e58eefc093e09d6332f081516e1ddbd5b35cfca7f35463fb270db230b1e",
+        "reported_media_marker": "<__media_NYkV0LwbwQcvrzhpzUR0HcJjW0HrqBsN__>",
+        "reported_modalities": {
+          "audio": false,
+          "video": true,
+          "vision": true
+        },
+        "vision_dspark_sampled_support": "unknown"
+      }
+    }
+  ],
+  "original_rights": {
+    "admission": "none",
+    "assets": {
+      "dflash2": {
+        "asset_sha256": "f6df837d96a28440f252450cabc8ba9555300eb86f68231c75ffeac9c596feeb",
+        "licence": {
+          "bytes": 10574,
+          "git_blob": "25e731c697c4fe4c52ee654cedf7106a827748d2",
+          "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c"
+        }
+      },
+      "dspark": {
+        "asset_sha256": "191b6f39f08c90dbc8e016cbcf155c2338ba7fe6444968fb1ae7e2d024ab96fc",
+        "licence": {
+          "bytes": 10574,
+          "git_blob": "25e731c697c4fe4c52ee654cedf7106a827748d2",
+          "sha256": "4d28ca14dedc0b3d0fcc2b3339f0e79931faa33874f3d24f522183a8fc70068c"
+        }
+      },
+      "projector": {
+        "asset_sha256": "1d8e6e58eefc093e09d6332f081516e1ddbd5b35cfca7f35463fb270db230b1e",
+        "licence": {
+          "bytes": 10574,
+          "git_blob": "2a513f17eb4b8008fb100349fd2b7551d009fed0",
+          "sha256": "30adf9d6478191fb87f2424f63ba0728598335aaf99cd2848ef17e8e545fe94b"
+        }
+      },
+      "target": {
+        "asset_sha256": "621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6",
+        "licence": {
+          "bytes": 10574,
+          "git_blob": "2a513f17eb4b8008fb100349fd2b7551d009fed0",
+          "sha256": "30adf9d6478191fb87f2424f63ba0728598335aaf99cd2848ef17e8e545fe94b"
+        }
+      }
+    },
+    "basis": "received intended-use declaration and exact per-role licence verification",
+    "condition_sha256": "e1c00941e154c2f02d9a2af3df813d243b2aeba3b9525c98326dcebb53610fab",
+    "image_encoding_authorised": false,
+    "inference_authorised": false,
+    "intended_use_confirmation": "https://github.com/edithatogo/models_lang/pull/33#issuecomment-7997970112",
+    "scope": "personal_noncommercial_synthetic_load_readiness",
+    "source_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c"
+  },
+  "original_runtime": {
+    "archive_verified": true,
+    "attestation_command_passed": true,
+    "bytes": 24399188,
+    "filename": "llama-b13358-bin-ubuntu-x64.tar.gz",
+    "observed_version": "1.1.1-dev",
+    "release": "b13358",
+    "repository": "ggml-org/llama.cpp",
+    "revision": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0",
+    "server_sha256": "742960b859e995b141a47d3f6e41112aaad3077f3ed9f7708a99741e16e56f0f",
+    "sha256": "ac97406113e0873a4d74eca2281ec3915c3055c3de03502e292db72653173821",
+    "signer_workflow": "ggml-org/llama.cpp/.github/workflows/release-publish.yml",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13358/llama-b13358-bin-ubuntu-x64.tar.gz"
+  },
+  "portable_receipts": [],
+  "qualification_admission": "none",
+  "receiver_independent_review_sha256": "1b1ebeb54ae6a1339614f601a0e75f7c19ba206e93757fe749ee4d34440d72a8",
+  "receiver_source_sha256": "99eaacc42266ac961fd64d9fbe9cf36333f28d6e3bea3e0c87a1f48b04dcebd6",
+  "reconstruction_receipt_sha256": "f4de679c9790f1036443d4e39779766627f3f99c47a1715d5368e7b3bd12ef48",
+  "repository_receiving_status": "pending_independent_review_and_ordinary_PR",
+  "run_id": 52557389537,
+  "run_url": "https://github.com/edithatogo/models_lang/actions/runs/52557389537",
+  "schema_version": 1,
+  "source_binding": [
+    {
+      "git_blob": "da37fbf913a2fb04f55627f1af65f360fbba9bac",
+      "path": "training/decision_models/paired_decoder_vision_load_condition.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "070e116cbdca5fd5641a4c8f2dd40e99625d6753cbf95673d4cb3259dab96de0"
+    },
+    {
+      "git_blob": "9a1a72af5305459065d6f9ff0fce6f045ad779a1",
+      "path": "training/decision_models/paired_decoder_vision_load_condition.json",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "e1c00941e154c2f02d9a2af3df813d243b2aeba3b9525c98326dcebb53610fab"
+    },
+    {
+      "git_blob": "768774d9a80f7e0646c63d860a9a225d0b0f0307",
+      "path": "training/decision_models/paired_decoder_vision_admission.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "37318194da0ff2ae4132c0eaf7b82ef5f7fb80df98cb2fdcc124b9330a91c1cf"
+    },
+    {
+      "git_blob": "b4688e393e596d146ab542d702b98061cec39f80",
+      "path": "training/decision_models/paired_decoder_load_condition.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "7696b0f627c9eb2c8e88ab96096ac6fc6c0b38cc487ac24fd65b550f7f298c49"
+    },
+    {
+      "git_blob": "a4d493adb852eecae0a3e6f5d6fd4ff3313a2cd3",
+      "path": "training/decision_models/paired_decoder_load_condition.json",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "71dc9978ba80e33bb6b320540fd43f38998fc1c1abed96652c860e3a112ab087"
+    },
+    {
+      "git_blob": "c27e879d3a79e6e1d350d2216ad09d11a136d797",
+      "path": "training/decision_models/paired_decoder_load_only.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "3556e667fc0eb4f0d2df516c72a36653ca843a8b518a00a8d1fa3cb701542604"
+    },
+    {
+      "git_blob": "9d220f8b194b23178fdbff50ff2ae71d37dc579f",
+      "path": "training/decision_models/paired_decoder_llama_adapter.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "d4c0ac7a057499082397e163dce7d93ebf79e3fa0f7f9d1650cf5f03d9a5b76a"
+    },
+    {
+      "git_blob": "9e9b3826bffd9c2ccdccf483d00f4d9b7c468f64",
+      "path": "training/decision_models/paired_decoder_llama_session.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "ac94cabf6585e22cd0b6f8b8576cc5d00ae546ce3db0118810551be14d365990"
+    },
+    {
+      "git_blob": "fa0561cd064b1e7f5a667d740d1280506108ec45",
+      "path": "training/decision_models/paired_decoder_supervisor.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "2ed33496831b1a05819ed997670faf143a6802f03842cd6c9b816c2326c7318f"
+    },
+    {
+      "git_blob": "2f6d40092288a7e49306c8e3855923cf3bad8f70",
+      "path": "training/decision_models/paired_decoder_ledger.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "b0e6c5267b21f8acda8541b0a20a993f3fddc86e6bd52da11558efdb9fa7e7ab"
+    },
+    {
+      "git_blob": "b4dff300011a6e4258fc9d20f745b79fc8cee43b",
+      "path": "training/decision_models/paired_decoder_receipt.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "4962a345786f4f626be6d7dc853e223ef9247732bd063ef4fb42cb23badb3519"
+    },
+    {
+      "git_blob": "d58dce45ff46b97c7cddeed87b4550bed4fcd44c",
+      "path": "training/decision_models/paired_decoder_native_condition.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "63c917c3f0fffbe9f210445b059eaf12974f975264e7bdbb6a84d41209493aa7"
+    },
+    {
+      "git_blob": "c61d127432b18d9a63abe8f02d5cf89d77cf932c",
+      "path": "training/decision_models/score_paired_decoder_native.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "0036c5c10a6d0a29db4c940ae8e6c4aad62ad68f6017097c10b4417b3e6e70ea"
+    },
+    {
+      "git_blob": "a270ba169c9549cf0bfdbc7b409e2b0bf618eeae",
+      "path": "training/decision_models/freeze_paired_decoder_canary.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "aae98abe0e2d5ccc1d9a28f53a6927aa476ef8881115b97e97f6b68ae158418d"
+    },
+    {
+      "git_blob": "7c41bfbb1269fc33110ab4cccf329bafbdbb2607",
+      "path": "training/decision_models/freeze_paired_decoder_extensions.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "977167b550826a668d8be5317c5646cba0532c59f7ade48f4cd597b64884a15c"
+    },
+    {
+      "git_blob": "9badf3043ceeb28fd761fabe19d4410c0ae9c64a",
+      "path": "training/decision_models/liquid_cpu_canary.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "6442ba0da5681f5f9b06769cffbf145165eade929ea57e094e6cafc09fb4c942"
+    },
+    {
+      "git_blob": "dbefb1071550153adf3cdb58e774fe60ce38faac",
+      "path": "training/decision_models/nemotron_cpu_canary.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "7deeeff39ad9bccf145308d4a86e7a1e99c5dedd891a4d7175fa0bbf01d2ed7b"
+    },
+    {
+      "git_blob": "1d17521e658a89df31a9c343d6689bcc179172e7",
+      "path": "training/decision_models/probe_public_cpu.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "a1e8bfd5c82f695613ec3ad7aec7ab91b946d55ee99acb1157983d2bd790e8b0"
+    },
+    {
+      "git_blob": "9e8b6bed61bcb7b75da4ce0328f350f99a4e21db",
+      "path": "training/decision_models/device_inventory.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "7f0758efd7b80ba287503107b281c5ae52198d20d6866b2244b17a5d0fd70c15"
+    },
+    {
+      "git_blob": "bd5301035afcc557909fe8725e19ef61e3f3eb2a",
+      "path": "training/decision_models/runner_policy.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "a2f8c4272ca7e7d0e2d7aec85ca49d8502c028d6247e955756e8ae388f7bff21"
+    },
+    {
+      "git_blob": "5406a8b7bd08b3a6797dc39bd10b251a5ef94da7",
+      "path": "src/models_lang_decisions/contract.py",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "6c609bbb03a8cd9c11990f2f3f495d6c84760a7b428a0c5c1326f7d01502ca89"
+    },
+    {
+      "git_blob": "a7618985a60888ddf37005b19ab94ca8584f4144",
+      "path": ".github/workflows/paired-decoder-vision-load-only.yml",
+      "received_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "sha256": "66663d96d02a448c88d4f17c1f4f6c06ccf8a67db020bb3f4c518a710e4ac191"
+    }
+  ],
+  "source_commit": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+  "source_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f"
+}

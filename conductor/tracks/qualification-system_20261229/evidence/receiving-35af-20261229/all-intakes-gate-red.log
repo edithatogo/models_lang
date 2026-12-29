@@ -1,0 +1,139 @@
+......FFFF                                                               [100%]
+=================================== FAILURES ===================================
+______________ test_offline_gate_validates_new_catalogued_intake _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-122/test_offline_gate_validates_ne0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2b2960df40>
+
+    def test_offline_gate_validates_new_catalogued_intake(tmp_path, monkeypatch):
+        _, names = _intake_gate_fixture(tmp_path, monkeypatch)
+        commands = []
+        def run(command, **_):
+            commands.append(command)
+            return subprocess.CompletedProcess(command, 0)
+        monkeypatch.setattr(check.subprocess, "run", run)
+        assert check.main() == 0
+        actual = [command[command.index("--intake") + 1]
+                  for command in commands if "--intake" in command]
+>       assert actual == ["catalog/evaluations/" + name for name in sorted(names)]
+E       AssertionError: assert ['catalog/eva...0261229.json'] == ['catalog/eva...ave-new.json']
+E         
+E         Right contains one more item: 'catalog/evaluations/repository-standards-d03-wave-new.json'
+E         Use -v to get more diff
+
+tests/test_offline_checks.py:110: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Source guards passed.
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.qualification validate --root .
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.qualification dashboard --root . --output docs/qualification-status.md --check
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.consumer_evaluation --root . --intake catalog/evaluations/repository-standards-d03-20261229.json --summary
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.consumer_evaluation --root . --intake catalog/evaluations/repository-standards-d03-received-20261229.json --summary
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.dataset validate --root . --manifest catalog/datasets/d03-development-20261229/manifest.json
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.dataset validate --root . --manifest catalog/datasets/d03-multicandidate-development-20261229/manifest.json
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m pytest -q tests training/tests
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m mypy --strict src/models_lang_decisions
+_ test_offline_gate_cannot_drop_preexisting_intake[repository-standards-d03-20261229.json] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-122/test_offline_gate_cannot_drop_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2b29624ad0>
+missing = 'repository-standards-d03-20261229.json'
+
+    @pytest.mark.parametrize("missing", ["repository-standards-d03-20261229.json",
+                                         "repository-standards-d03-received-20261229.json"])
+    def test_offline_gate_cannot_drop_preexisting_intake(tmp_path, monkeypatch, missing):
+        catalogue, _ = _intake_gate_fixture(tmp_path, monkeypatch)
+        (catalogue / missing).unlink()
+        def unexpected_run(*_, **__):
+            pytest.fail("missing required intake must stop before validation subprocesses")
+        monkeypatch.setattr(check.subprocess, "run", unexpected_run)
+>       assert check.main() == 1
+               ^^^^^^^^^^^^
+
+tests/test_offline_checks.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/check.py:123: in main
+    result = subprocess.run([sys.executable, *command], cwd=ROOT, env=environment)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+_ = (['/workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python', '-m', 'models_lang_decisions.qualification', 'validate', '--root', '.'],)
+__ = {'cwd': PosixPath('/tmp/pytest-of-agent/pytest-122/test_offline_gate_cannot_drop_0'), 'env': {'ALL_PROXY': 'socks5h://...er-management/socket', 'BROWSER_USE_AUTOMATIC_OTP_ENABLED': '1', 'BROWSER_USE_CHATGPT_ENVIRONMENT': 'production', ...}}
+
+    def unexpected_run(*_, **__):
+>       pytest.fail("missing required intake must stop before validation subprocesses")
+E       Failed: missing required intake must stop before validation subprocesses
+
+tests/test_offline_checks.py:120: Failed
+----------------------------- Captured stdout call -----------------------------
+Source guards passed.
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.qualification validate --root .
+_ test_offline_gate_cannot_drop_preexisting_intake[repository-standards-d03-received-20261229.json] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-122/test_offline_gate_cannot_drop_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2b29624770>
+missing = 'repository-standards-d03-received-20261229.json'
+
+    @pytest.mark.parametrize("missing", ["repository-standards-d03-20261229.json",
+                                         "repository-standards-d03-received-20261229.json"])
+    def test_offline_gate_cannot_drop_preexisting_intake(tmp_path, monkeypatch, missing):
+        catalogue, _ = _intake_gate_fixture(tmp_path, monkeypatch)
+        (catalogue / missing).unlink()
+        def unexpected_run(*_, **__):
+            pytest.fail("missing required intake must stop before validation subprocesses")
+        monkeypatch.setattr(check.subprocess, "run", unexpected_run)
+>       assert check.main() == 1
+               ^^^^^^^^^^^^
+
+tests/test_offline_checks.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tools/check.py:123: in main
+    result = subprocess.run([sys.executable, *command], cwd=ROOT, env=environment)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+_ = (['/workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python', '-m', 'models_lang_decisions.qualification', 'validate', '--root', '.'],)
+__ = {'cwd': PosixPath('/tmp/pytest-of-agent/pytest-122/test_offline_gate_cannot_drop_1'), 'env': {'ALL_PROXY': 'socks5h://...er-management/socket', 'BROWSER_USE_AUTOMATIC_OTP_ENABLED': '1', 'BROWSER_USE_CHATGPT_ENVIRONMENT': 'production', ...}}
+
+    def unexpected_run(*_, **__):
+>       pytest.fail("missing required intake must stop before validation subprocesses")
+E       Failed: missing required intake must stop before validation subprocesses
+
+tests/test_offline_checks.py:120: Failed
+----------------------------- Captured stdout call -----------------------------
+Source guards passed.
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.qualification validate --root .
+________________ test_offline_gate_stops_on_invalid_new_intake _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-122/test_offline_gate_stops_on_inv0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2b29627050>
+
+    def test_offline_gate_stops_on_invalid_new_intake(tmp_path, monkeypatch):
+        _, names = _intake_gate_fixture(tmp_path, monkeypatch)
+        commands = []
+        def run(command, **_):
+            commands.append(command)
+            status = 2 if "catalog/evaluations/" + names[-1] in command else 0
+            return subprocess.CompletedProcess(command, status)
+        monkeypatch.setattr(check.subprocess, "run", run)
+>       assert check.main() == 2
+E       assert 0 == 2
+E        +  where 0 = <function main at 0x7f2b296cb6a0>()
+E        +    where <function main at 0x7f2b296cb6a0> = check.main
+
+tests/test_offline_checks.py:133: AssertionError
+----------------------------- Captured stdout call -----------------------------
+Source guards passed.
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.qualification validate --root .
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.qualification dashboard --root . --output docs/qualification-status.md --check
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.consumer_evaluation --root . --intake catalog/evaluations/repository-standards-d03-20261229.json --summary
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.consumer_evaluation --root . --intake catalog/evaluations/repository-standards-d03-received-20261229.json --summary
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.dataset validate --root . --manifest catalog/datasets/d03-development-20261229/manifest.json
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m models_lang_decisions.dataset validate --root . --manifest catalog/datasets/d03-multicandidate-development-20261229/manifest.json
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m pytest -q tests training/tests
++ /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -m mypy --strict src/models_lang_decisions
+=========================== short test summary info ============================
+FAILED tests/test_offline_checks.py::test_offline_gate_validates_new_catalogued_intake
+FAILED tests/test_offline_checks.py::test_offline_gate_cannot_drop_preexisting_intake[repository-standards-d03-20261229.json]
+FAILED tests/test_offline_checks.py::test_offline_gate_cannot_drop_preexisting_intake[repository-standards-d03-received-20261229.json]
+FAILED tests/test_offline_checks.py::test_offline_gate_stops_on_invalid_new_intake
+4 failed, 6 passed in 0.27s

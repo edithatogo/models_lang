@@ -1,0 +1,274 @@
+diff --git a/training/decision_models/paired_decoder_native_condition.py b/training/decision_models/paired_decoder_native_condition.py
+index d58dce4..34bfcd9 100644
+--- a/training/decision_models/paired_decoder_native_condition.py
++++ b/training/decision_models/paired_decoder_native_condition.py
+@@ -576,6 +576,7 @@ def sample_cleanup_resources(pid: int | None, *, diagnostic: dict | None = None)
+     existing reader still rejects missing or ambiguous process data; absent
+     VmRSS is allowed only for a proved retired descendant, never the worker.
+     Optional diagnostics describe a failed read without changing its values.
++    The existing RSS reader supplies bounded context from those same reads.
+     """
+     try:
+         _, available = supervisor.sample_resources(None)
+@@ -585,8 +586,10 @@ def sample_cleanup_resources(pid: int | None, *, diagnostic: dict | None = None)
+         raise
+     if type(available) is not int or available < 2 * supervisor.GIB or pid is None:
+         return None, available
++    rss_diagnostic = {} if diagnostic is not None else None
+     try:
+-        rss = isolation._process_tree_rss(pid)
++        rss = (isolation._process_tree_rss(pid) if rss_diagnostic is None else
++               isolation._process_tree_rss(pid, diagnostic=rss_diagnostic))
+     except (OSError, ValueError, RuntimeError, ImportError) as error:
+         # Preserve the headroom already observed, including when the worker
+         # exits during this read. The controller must prove that exit before
+@@ -594,6 +597,8 @@ def sample_cleanup_resources(pid: int | None, *, diagnostic: dict | None = None)
+         rss = None
+         if diagnostic is not None:
+             diagnostic.update(_cleanup_reader_diagnostic(error, "process_tree_rss"))
++            if rss_diagnostic:
++                diagnostic["process_tree"] = rss_diagnostic
+     return rss, available
+ 
+ 
+diff --git a/training/decision_models/paired_decoder_vision_load_condition.json b/training/decision_models/paired_decoder_vision_load_condition.json
+index 9a1a72a..70ec843 100644
+--- a/training/decision_models/paired_decoder_vision_load_condition.json
++++ b/training/decision_models/paired_decoder_vision_load_condition.json
+@@ -2,11 +2,8 @@
+   "schema_version": 1,
+   "condition_id": "lfm3-vision-load-only-public-cpu-held-20261229",
+   "purpose": "personal_noncommercial_synthetic_load_readiness",
+-  "execution_enabled": true,
+-  "received_activation": {
+-    "path": "conductor/tracks/qualification-system_20261229/evidence/native-vision-load-activation-20261229/activation.json",
+-    "sha256": "928531f02b7c84f43eb8e750e9bd0f973ba9acc93e2a4143dcb78f43656f4b01"
+-  },
++  "execution_enabled": false,
++  "received_activation": null,
+   "methods": [
+     "standard",
+     "dflash2",
+diff --git a/training/decision_models/paired_decoder_vision_load_condition.py b/training/decision_models/paired_decoder_vision_load_condition.py
+index da37fbf..f49d7bf 100644
+--- a/training/decision_models/paired_decoder_vision_load_condition.py
++++ b/training/decision_models/paired_decoder_vision_load_condition.py
+@@ -36,8 +36,8 @@ from .score_paired_decoder_native import _strict_json
+ ROOT = acquisition.ROOT
+ MODULE = __package__ + ".paired_decoder_vision_load_condition"
+ CONDITION_FILE = Path(__file__).with_suffix(".json")
+-CONDITION_SHA256 = "e1c00941e154c2f02d9a2af3df813d243b2aeba3b9525c98326dcebb53610fab"
+-NATIVE_VISION_LOAD_ENABLED = True
++CONDITION_SHA256 = "983c9a1b3e61b033755ea2a787eb28825b08d50c3d011985bc989bc67b0e9f79"
++NATIVE_VISION_LOAD_ENABLED = False
+ METHODS = ("standard", "dflash2", "dspark")
+ ROLES = ("target", "projector", "dflash2", "dspark")
+ 
+diff --git a/training/tests/test_paired_decoder_native_condition.py b/training/tests/test_paired_decoder_native_condition.py
+index 3f69742..4d2e64e 100644
+--- a/training/tests/test_paired_decoder_native_condition.py
++++ b/training/tests/test_paired_decoder_native_condition.py
+@@ -351,6 +351,102 @@ class NativeConditionTests(unittest.TestCase):
+             self.assertEqual(native.sample_cleanup_resources(None), (None, None))
+             rss.assert_not_called()
+ 
++    def test_cleanup_failure_retains_existing_bounded_rss_reader_context(self):
++        from training.tests.test_liquid_cpu_isolation import proc_tree
++        headroom = 13 * native.supervisor.GIB
++        live = "State:\tS (sleeping)\nVmRSS:\t100 kB\n"
++        cases = (
++            ({11: "State:\tS (sleeping)\n"}, {}, "worker", "rss_validation", "S", 0),
++            ({11: live, 12: "State:\tS (sleeping)\n"}, {11: [12]},
++             "descendant", "rss_validation", "S", 0),
++            ({11: "State:\tprivate-authored-state\nVmRSS:\t100 kB\n"}, {},
++             "worker", "state_validation", None, 1),
++            ({11: live, 12: "State:\tZ (zombie)\nVmRSS:\t20 kB\n"}, {11: [12]},
++             "descendant", "retired_rss_validation", "Z", 1),
++        )
++        for statuses, children, role, stage, state, fields in cases:
++            detail = {}
++            with self.subTest(stage=stage, role=role), proc_tree(statuses, children), \
++                    patch.object(native.supervisor, "sample_resources", return_value=(None, headroom)):
++                self.assertEqual(native.sample_cleanup_resources(11, diagnostic=detail), (None, headroom))
++            observed = detail["process_tree"]
++            self.assertIs(observed["diagnostic_only"], True)
++            self.assertEqual(observed["pid_role"], role)
++            self.assertEqual(observed["reader_stage"], stage)
++            self.assertEqual(observed["state"], state)
++            self.assertEqual(observed["rss_fields"], fields)
++            self.assertEqual(detail["reader_stage"], "process_tree_rss")
++            self.assertEqual(detail["exception_kind"], "ValueError")
++            encoded = json.dumps(detail)
++            self.assertLess(len(encoded), 900)
++            self.assertNotIn("/proc/", encoded)
++            self.assertNotIn("private-authored", encoded)
++
++    def test_cleanup_context_preserves_values_errors_reads_and_legacy_diagnostics(self):
++        from training.tests.test_liquid_cpu_isolation import proc_tree
++        headroom = 13 * native.supervisor.GIB
++        live = "State:\tS (sleeping)\nVmRSS:\t100 kB\n"
++        cases = (
++            ({11: live}, {}, {}),
++            ({11: "State:\tS (sleeping)\n"}, {}, {}),
++            ({11: live, 12: "State:\tZ (zombie)\n"}, {11: [12]}, {}),
++            ({11: live, 12: "State:\tS (sleeping)\n"}, {11: [12]}, {}),
++            ({11: live}, {}, {"/proc/11/status": PermissionError(13, "private", "/proc/11/status")}),
++            ({11: live}, {}, {"/proc/11/task": FileNotFoundError(2, "private", "/proc/11/task")}),
++        )
++        for statuses, children, errors in cases:
++            outcomes, accesses = [], []
++            for enabled in (False, True):
++                detail = {} if enabled else None
++                with self.subTest(enabled=enabled, errors=bool(errors)), \
++                        proc_tree(statuses, children, errors=errors) as reads, \
++                        patch.object(native.supervisor, "sample_resources", return_value=(None, headroom)) as capacity:
++                    outcomes.append(native.sample_cleanup_resources(11, diagnostic=detail))
++                    accesses.append((list(reads), capacity.call_args_list))
++            self.assertEqual(outcomes[0], outcomes[1])
++            self.assertEqual(accesses[0], accesses[1])
++            if outcomes[1][0] is None:
++                observed = detail.pop("process_tree")
++                self.assertTrue(observed["diagnostic_only"])
++                self.assertEqual(set(detail), {"reader_stage", "exception_kind", "errno", "proc_entry"})
++            else:
++                self.assertEqual(detail, {})
++
++    @unittest.skipUnless(sys.platform == "linux", "owned inert worker is Linux only")
++    def test_cleanup_reader_context_reaches_failure_without_admitting_response(self):
++        """Authored missing-field fixture, not a reproduction of the native failure."""
++        from training.tests.test_liquid_cpu_isolation import proc_tree
++        work, directory, spawn, config = self.make_arm(hold_retired_server=True)
++        reader, cleanup = native.isolation._process_tree_rss, native.supervisor._cleanup
++
++        def missing_rss(pid, *, diagnostic=None):
++            self.assertTrue((directory / "resource-ack.json").exists())
++            with proc_tree({pid: "State:\tS (sleeping)\n"}, {}):
++                return reader(pid, diagnostic=diagnostic)
++
++        def release_cleanup(child, owned, seconds):
++            (directory / "fixture-release-cleanup").touch()
++            return cleanup(child, owned, seconds)
++
++        with patch.object(native.shutil, "disk_usage", return_value=SimpleNamespace(free=8 * native.supervisor.GIB)), \
++                patch.object(native.supervisor, "sample_resources", return_value=(None, 13 * native.supervisor.GIB)), \
++                patch.object(native.isolation, "_process_tree_rss", side_effect=missing_rss), \
++                patch.object(native.supervisor, "_cleanup", side_effect=release_cleanup):
++            report = native.supervise_native_arm(work, self.inputs, 0, directory, spawn=spawn,
++                budget_end=config["budget_end"], sample=lambda pid: (1024, 13 * native.supervisor.GIB),
++                limits=native.supervisor.Limits(**config["limits"]))
++        self.assertEqual(report["status"], "failed")
++        self.assertEqual(report["reason"], "ValueError: native resource observation unavailable")
++        detail = report["resource_observation_error"]["reader_diagnostic"]["process_tree"]
++        self.assertEqual((detail["pid_role"], detail["reader_stage"], detail["state"], detail["rss_fields"]),
++                         ("worker", "rss_validation", "S", 0))
++        self.assertTrue(report["cleanup_confirmed"] and report["rest_completed"])
++        self.assertIsNotNone(report["terminal_resource_observation"])
++        rows = native.ledger.recover(work, self.inputs)
++        self.assertEqual(rows[0]["status"], "failed")
++        self.assertIsNotNone(rows[0]["raw_response"])
++        self.assertEqual(sum(row["status"] == "not_attempted" for row in rows), 63)
++
+     def test_cleanup_reader_diagnostics_project_authored_proc_failures_without_changing_tuples(self):
+         from training.tests.test_liquid_cpu_isolation import proc_tree
+         headroom = 13 * native.supervisor.GIB
+@@ -366,18 +462,24 @@ class NativeConditionTests(unittest.TestCase):
+                     patch.object(native.supervisor, "sample_resources", return_value=(None, headroom)):
+                 self.assertEqual(native.sample_cleanup_resources(11), (None, headroom))
+                 self.assertEqual(native.sample_cleanup_resources(11, diagnostic=diagnostic), (None, headroom))
++            context = diagnostic.pop("process_tree")
++            self.assertIs(context["diagnostic_only"], True)
+             self.assertEqual(diagnostic, {"reader_stage": "process_tree_rss", "exception_kind": kind.__name__,
+-                                          "errno": number, "proc_entry": entry})
++                                         "errno": number, "proc_entry": entry})
++            diagnostic["process_tree"] = context
+             encoded = json.dumps(diagnostic)
+-            self.assertLess(len(encoded), 200)
++            self.assertLess(len(encoded), 900)
+             self.assertNotIn(path, encoded)
+             self.assertNotIn("authored detail", encoded)
+         diagnostic = {}
+         with proc_tree({11: "State:\tS (sleeping)\n"}, {}), \
+                 patch.object(native.supervisor, "sample_resources", return_value=(None, headroom)):
+             self.assertEqual(native.sample_cleanup_resources(11, diagnostic=diagnostic), (None, headroom))
++        context = diagnostic.pop("process_tree")
++        self.assertEqual((context["pid_role"], context["reader_stage"], context["rss_fields"]),
++                         ("worker", "rss_validation", 0))
+         self.assertEqual(diagnostic, {"reader_stage": "process_tree_rss", "exception_kind": "ValueError",
+-                                      "errno": None, "proc_entry": "unknown"})
++                                     "errno": None, "proc_entry": "unknown"})
+ 
+     def test_cleanup_diagnostics_bound_categories_and_preserve_headroom_errors_and_known_values(self):
+         class AuthoredValueError(ValueError):
+@@ -436,7 +538,7 @@ class NativeConditionTests(unittest.TestCase):
+                         host_samples.append(True)
+                     return (64 * 1024 * 1024 if pid is not None else None), 13 * native.supervisor.GIB
+ 
+-                def reader_error(pid):
++                def reader_error(pid, *, diagnostic=None):
+                     self.assertTrue((directory / "resource-ack.json").exists())
+                     if departed:
+                         (directory / "fixture-release-cleanup").touch()
+diff --git a/training/tests/test_paired_decoder_vision_admission.py b/training/tests/test_paired_decoder_vision_admission.py
+index c32a79a..3f268e8 100644
+--- a/training/tests/test_paired_decoder_vision_admission.py
++++ b/training/tests/test_paired_decoder_vision_admission.py
+@@ -265,15 +265,40 @@ class VisionAdmissionTests(unittest.TestCase):
+ 
+ 
+ class ReceivedVisionActivationTests(unittest.TestCase):
+-    def test_current_activation_is_source_bound_and_authorises_only_loads(self):
++    def test_current_stage_is_held_or_exactly_source_bound_for_loads_only(self):
+         # Reading Git objects establishes local source identity only. It does
+         # not authenticate review or authorize execution on this local host.
++        condition = vision.read_condition()
++        reference = condition["received_activation"]
++        assertion = None if reference is None else json.loads(
++            admission.reference_bytes(reference, "vision activation"))
++        held = assertion is None or assertion["reviewed_unchanged_helper_sha256"] != admission.helper_bindings()
+         with patch.object(vision, "prepare", side_effect=AssertionError("no acquisition")), \
+                 patch.object(admission, "bound_context", side_effect=AssertionError("no execution context")):
+-            condition = vision._require_enabled()
++            if held:
++                self.assertIs(vision.NATIVE_VISION_LOAD_ENABLED, False)
++                self.assertIs(condition["execution_enabled"], False)
++                self.assertIsNone(reference)
++                with self.assertRaisesRegex(ValueError, "held"):
++                    vision._require_enabled()
++            else:
++                self.assertIs(vision.NATIVE_VISION_LOAD_ENABLED, True)
++                self.assertEqual(vision._require_enabled(), condition)
++                self.assertIs(condition["execution_enabled"], True)
+             plan = vision.plan()
+-        self.assertIs(condition["execution_enabled"], True)
+-        self.assertIs(plan["activation_received"], True)
++        self.assertIs(plan["execution_enabled"], not held)
++        self.assertIs(plan["activation_received"], not held)
++        if held:
++            self.assertIsNone(plan["activation"])
++        else:
++            activation = admission.load_activation(condition)
++            self.assertIs(activation["local_source_ancestry_verified"], True)
++            self.assertEqual(activation["reviewed_disabled_source"]["revision"],
++                             assertion["reviewed_disabled_source"]["revision"])
++            self.assertEqual(activation["reviewed_disabled_source"]["tree"],
++                             assertion["reviewed_disabled_source"]["tree"])
++            self.assertIs(assertion["image_encoding_authorised"], False)
++            self.assertIs(assertion["inference_authorised"], False)
+         self.assertEqual(plan["planned_load_conditions"], ["standard", "dflash2", "dspark"])
+         self.assertEqual(plan["planned_vision_arm_slots"], {"greedy": 64, "sampled": 256})
+         self.assertEqual(plan["observations"], [])
+@@ -282,14 +307,6 @@ class ReceivedVisionActivationTests(unittest.TestCase):
+         self.assertIs(plan["native_qualification"], False)
+         self.assertIs(plan["preprocessing_verified"], False)
+         self.assertEqual(plan["admission"], "none")
+-        activation = admission.load_activation(condition)
+-        self.assertEqual(activation["reviewed_disabled_source"]["revision"],
+-                         "8d3661f98bd821644538a2691ce97b222ee51e01")
+-        self.assertEqual(activation["reviewed_disabled_source"]["tree"],
+-                         "8627ed07b462c9d9b9887df1752af7569f8430bd")
+-        assertion = json.loads(admission.reference_bytes(condition["received_activation"], "vision activation"))
+-        self.assertIs(assertion["image_encoding_authorised"], False)
+-        self.assertIs(assertion["inference_authorised"], False)
+ 
+ 
+ class VisionWrapperTests(unittest.TestCase):

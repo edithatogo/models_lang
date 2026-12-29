@@ -1,0 +1,128 @@
+{
+  "disposition": "no_unresolved_substantive_findings_in_receiving_scope",
+  "native_execution": false,
+  "new_qualification_or_deployment_authority": false,
+  "reviewed_files": [
+    {
+      "bytes": 13877,
+      "path": "agent-reports/paired-52557-independent-evidence-review.md",
+      "sha256": "495357cfd26b15596f01d40f3fb3811b31a1b928da8a040b1eac1835cbf3ceb6"
+    },
+    {
+      "bytes": 25551,
+      "path": "agent-reports/verify_paired_52557_receiving_bytes.py",
+      "sha256": "669f86210a82d9319217779c13422cf716f09d4e93902267d12a69fa2944c9d2"
+    },
+    {
+      "bytes": 8757,
+      "path": "agent-reports/paired-52557-independent-byte-verification.json",
+      "sha256": "3cea960eb1870b4fdc78879ec8b99bf80a293c5d3d2826dce736ac7f2c927ef4"
+    },
+    {
+      "bytes": 1541,
+      "path": "agent-reports/paired-52557-registry-selector-validation.json",
+      "sha256": "a31eb680c859bbd2f7628ce98eba6b7aff11fa40008d43995cd568e46ffb70da"
+    },
+    {
+      "bytes": 5631,
+      "path": "agent-reports/paired-52557-independent-jobs-artifacts.json",
+      "sha256": "219c87e16b544d2c1be1654dbe57033fd1b2846c59f3335f7f68062277e3caa2"
+    },
+    {
+      "bytes": 40564,
+      "path": "agent-reports/paired-independent-run-metadata.json",
+      "sha256": "edf9876e5eef18346bbf88b319050433f1e7b8878371c526a89776c3ec96a9b5"
+    },
+    {
+      "bytes": 347737,
+      "path": "agent-reports/paired-independent-job-162615511288-connector.json",
+      "sha256": "0f0cd702b0444ef67fe8ba300e294cdeafaa34085f7fa24e32f6d121903db2bb"
+    },
+    {
+      "bytes": 1723280,
+      "path": "agent-reports/paired-independent-job-162616049314-connector.json",
+      "sha256": "8bca9794367c079b5b52ddca5752c27f8c7bec1421e826b2dab8089738edfa31"
+    },
+    {
+      "bytes": 12220,
+      "path": "agent-reports/paired-native-52557-receiving-handoff.md",
+      "sha256": "4137e925fbb74b87b42b7c5221b6bb589bf652975ddc4c09e923a92006b1fd30"
+    },
+    {
+      "bytes": 152463,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/greedy-receipt-verification.json",
+      "sha256": "f710cb919b654c6af6cc52a7bc89a855cc6ccb40c075d72ac524b59bd16e341d"
+    },
+    {
+      "bytes": 3297,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/greedy-receipt.json",
+      "sha256": "bbb8477e0c35ea6d1daf511e9557cbf201894e936ddeb7ff76145da14d7be1da"
+    },
+    {
+      "bytes": 502,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/greedy-rights-review.json",
+      "sha256": "abd3b67d57a92df421e20a6b4758b4f1afd1694ca26c1205492bfb5456a464d8"
+    },
+    {
+      "bytes": 1728812,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-greedy-52557531045-original-receiving.zip",
+      "sha256": "3bcc6b7154fedf343872d07c6ae77845732774c5d587642926b403768f05bd28"
+    },
+    {
+      "bytes": 5506,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-job-log-independent-review.md",
+      "sha256": "1b1ebeb54ae6a1339614f601a0e75f7c19ba206e93757fe749ee4d34440d72a8"
+    },
+    {
+      "bytes": 12220,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-native-52557-receiving-handoff.md",
+      "sha256": "4137e925fbb74b87b42b7c5221b6bb589bf652975ddc4c09e923a92006b1fd30"
+    },
+    {
+      "bytes": 327520,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired-vision-52557389537-original-receiving.zip",
+      "sha256": "f5cfc9154269d9ac95983987cc946c1254e0d9746275b7db73cc8b642fa5e1cb"
+    },
+    {
+      "bytes": 14174,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/paired_job_log_receive.py",
+      "sha256": "99eaacc42266ac961fd64d9fbe9cf36333f28d6e3bea3e0c87a1f48b04dcebd6"
+    },
+    {
+      "bytes": 74635,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/transport-manifest.json",
+      "sha256": "bd11773b1021e15a9b01e01860a4e454899532820fbadef20760ce251d5cadb6"
+    },
+    {
+      "bytes": 32699,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-receipt-verification.json",
+      "sha256": "8909a48a2ed804ecc1344774c316c780320f45eba4b26d606810d3980dda4196"
+    },
+    {
+      "bytes": 9700,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-receipt.json",
+      "sha256": "8398cbd36f74b29801e0aed0666b254851f23846d7c6eaf4346702330b1428cf"
+    },
+    {
+      "bytes": 1488,
+      "path": "native-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-rights-review.json",
+      "sha256": "73f6f2e73bdaec8e5937faf186c43469fef22c64d7d86867ea07daf9fb0865b2"
+    },
+    {
+      "bytes": 95477,
+      "path": "native-receiving-candidate/catalog/qualifications.json",
+      "sha256": "fd08defe1c33864ba1942425552fae8a2951601f77b4b7a46819e3951b985773"
+    },
+    {
+      "bytes": 2484,
+      "path": "native-receiving-candidate/docs/qualification-status.md",
+      "sha256": "fc0a53074a546015eb3dcad0002b4b33a47c18c973b70edfc4120fc259c163ac"
+    }
+  ],
+  "reviewer": "/root/consumer_d03",
+  "saved_response_scoring": false,
+  "schema_version": 1,
+  "scope": "Byte identity, original field-copy consistency, complete failed/unattempted denominators and functional-only registry/dashboard boundaries; independent of subsequent RSS diagnostic source review.",
+  "source_commit": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+  "source_tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f"
+}

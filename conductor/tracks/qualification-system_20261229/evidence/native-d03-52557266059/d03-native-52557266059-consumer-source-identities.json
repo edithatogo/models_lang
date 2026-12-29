@@ -1,0 +1,32 @@
+[
+  {
+    "path": "profiles/qwen-reranker-cpu-condition.json",
+    "git_blob": "121e5e4f81e323435223d8ba8d8be6b9d5bd4682",
+    "bytes": 2705,
+    "sha256": "b4817436c9bd5f39f8d6071113614780e72748ba634be7c7cc0debeda16b8942"
+  },
+  {
+    "path": "profiles/qwen-reranker-06b-manifest.json",
+    "git_blob": "4e04a2de240d88dea6aee957660af9e0ede65450",
+    "bytes": 5007,
+    "sha256": "1d5be2db8220ae1f0877c168b918cce122c0871c20f3dbfa2a7f52f043a558f9"
+  },
+  {
+    "path": "profiles/qwen-reranker-runtime-wheel-lock.json",
+    "git_blob": "0bac073f8af24d724fc3ac3418c95436bef4b859",
+    "bytes": 13458,
+    "sha256": "1af6b68c25efb3e4919a4bc73b01523ca9cd11a415045166de1780884fd3c9d2"
+  },
+  {
+    "path": "scripts/issue_prompt_panels.py",
+    "git_blob": "9928b0867cf3b574f79780efdbd2b1f44a06ccef",
+    "bytes": 17161,
+    "sha256": "9cf90d8c24bfa2496d9d4054221eff25b8faded6ad7eac615086f4cd0c410015"
+  },
+  {
+    "path": "scripts/issue_reranker_native.py",
+    "git_blob": "91c0cd105c2c758f980fb8d849fd3c333dc23d45",
+    "bytes": 19171,
+    "sha256": "3df2f81ca720c8327fdba8d7c1e179f679e648c1834b620e40d500e59988d1f4"
+  }
+]

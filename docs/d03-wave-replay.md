@@ -34,6 +34,24 @@ retained 256 responses but failed its process-exit readback. All 360 planned
 slots remain. Their raw `validated` row labels do not override the failed
 supervision. The absent rubric producer manifest is not reconstructed.
 
+The additional `d03-wave-52557266059-v1` profile binds the first complete
+360-slot native wave at received producer
+`35af8227bc62824fd2170e3965dbfaaa98e7fe7c`, attempt 1:
+
+| Archive | Artifact ID | SHA256 | Bytes |
+|---|---|---|---:|
+| base | 18161565296 | `19d82ded86301f09c009179b9200cd3839dcb5589ee18ed18c609e6987c50996` | 40,550 |
+| rubric | 18158479251 | `58f1a3e7ec396c1c10a08eafac5e450a7200b189283a3640ec336fe91f648d6d` | 45,998 |
+| pairs and rank | 18159423644 | `bdd83b8b66384fa73f969e6c320accefbe4b458e25dcf3b08d47525d3abd7201` | 86,338 |
+
+All four original producer manifests, terminal-memory records and cleanup
+receipts are present. The pairs archive includes the original rank manifest;
+the earlier failed profiles keep their original inventories. The retained
+[artifact identities and original ZIPs](../conductor/tracks/qualification-system_20261229/evidence/native-d03-52557266059/)
+allow independent byte verification. This native success does not itself
+establish any category, ranking or task benefit. Its actual consumer evaluation
+must run in Actions after this exact profile is received.
+
 The frozen collection compiler remains Repository Standards
 `6df7e32428b66b90773524cce719e18b259fc566`, tree
 `9bf588fd22b11fb0c480c93a3a52dee3ea57f8b4`. Its four ordered plan hashes are
@@ -42,7 +60,7 @@ to protected receiving commit `a9eed3f1590bfe5a2cfa764921a13e310c1ba869`, tree
 `1ad40762b231f25a52ed107e6358770a4d950918`, and evaluator script SHA256
 `7d3846430ab3050c64ce6bce7e937b8a94d6f5d4932714ef601eb5a44deca040`.
 `EVALUATOR`, the existing intake's `WAVE_CONSUMER` and its schema bind that
-same identity. Actual evaluation still requires the hosted run. A missing
+same identity. Each new profile's evaluation requires its own hosted run. A missing
 future evaluator pin preserves an `analysis-held.json` receipt; the workflow
 never uses a floating branch. A missing or different intake pin stops receiving
 without writing an intake success receipt.

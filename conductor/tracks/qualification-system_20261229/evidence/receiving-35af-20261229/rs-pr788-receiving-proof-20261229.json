@@ -1,0 +1,557 @@
+{
+  "schema_version": 1,
+  "kind": "independent_rs_pr788_receiving_verification",
+  "observer": "/root/runtime_reconciliation",
+  "repository": "edithatogo/repository-standards",
+  "pr_number": 788,
+  "candidate": {
+    "revision": "2e87a69bb86f4267429b741b1619c8f76e32487d",
+    "tree": "ec7c2f01b221082a774ad88959e3943f453c863f",
+    "base": "ed5f3c1f7e612459cc15657830ff67771b065320",
+    "observed_utc": "2026-12-29T15:31:44Z",
+    "check_count": 37,
+    "successes": 32,
+    "skips": 5,
+    "unfinished": 0,
+    "failures": 0,
+    "review_threads": [],
+    "submitted_github_reviews": [],
+    "independent_agent_review_preserved_as_blob": true,
+    "checks": [
+      {
+        "id": 162596515278,
+        "name": "policy-coverage",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320344/job/162596515278"
+      },
+      {
+        "id": 162595828925,
+        "name": "Publish validated maintenance branch",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320384/job/162595828925"
+      },
+      {
+        "id": 162595826878,
+        "name": "Create maintenance pull request",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320384/job/162595826878"
+      },
+      {
+        "id": 162594529220,
+        "name": "Publish qualified Python report",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320354/job/162594529220"
+      },
+      {
+        "id": 162594419752,
+        "name": "CodeQL",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/runs/162594419752"
+      },
+      {
+        "id": 162594278460,
+        "name": "Local agentic maintenance (fast)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320384/job/162594278460"
+      },
+      {
+        "id": 162594143168,
+        "name": "privacy-and-secrets",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320356/job/162594143168"
+      },
+      {
+        "id": 162594133733,
+        "name": "Verify PR-writer GitHub App configuration",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320384/job/162594133733"
+      },
+      {
+        "id": 162594132706,
+        "name": "python / dependency-audit",
+        "status": "completed",
+        "conclusion": "skipped",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320325/job/162594132706"
+      },
+      {
+        "id": 162594132072,
+        "name": "dapane-image-controls",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320817/job/162594132072"
+      },
+      {
+        "id": 162594131464,
+        "name": "image-controls",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320817/job/162594131464"
+      },
+      {
+        "id": 162594131438,
+        "name": "canary-scan",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320433/job/162594131438"
+      },
+      {
+        "id": 162594130880,
+        "name": "behavioral-tests",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320433/job/162594130880"
+      },
+      {
+        "id": 162594130562,
+        "name": "python / quality",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320325/job/162594130562"
+      },
+      {
+        "id": 162594130259,
+        "name": "conductor",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320343/job/162594130259"
+      },
+      {
+        "id": 162594130042,
+        "name": "Workflow syntax lint (actionlint)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320325/job/162594130042"
+      },
+      {
+        "id": 162594130020,
+        "name": "Shell script warnings",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320325/job/162594130020"
+      },
+      {
+        "id": 162594129991,
+        "name": "Python formatting check (advisory)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320325/job/162594129991"
+      },
+      {
+        "id": 162594129962,
+        "name": "exact-source-canary",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320514/job/162594129962"
+      },
+      {
+        "id": 162594129920,
+        "name": "Enrolled Python security",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320354/job/162594129920"
+      },
+      {
+        "id": 162594129701,
+        "name": "exact-source-canary",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320352/job/162594129701"
+      },
+      {
+        "id": 162594129692,
+        "name": "exact-source-canary",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320362/job/162594129692"
+      },
+      {
+        "id": 162594129555,
+        "name": "exact-source-canary",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320359/job/162594129555"
+      },
+      {
+        "id": 162594129524,
+        "name": "exact-source-canary",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320541/job/162594129524"
+      },
+      {
+        "id": 162594129514,
+        "name": "policy-gate",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320344/job/162594129514"
+      },
+      {
+        "id": 162594129499,
+        "name": "skill-updates",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320343/job/162594129499"
+      },
+      {
+        "id": 162594129449,
+        "name": "dependency-review",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320325/job/162594129449"
+      },
+      {
+        "id": 162594129431,
+        "name": "Route model tier",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320384/job/162594129431"
+      },
+      {
+        "id": 162594129429,
+        "name": "Offline Python security",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320354/job/162594129429"
+      },
+      {
+        "id": 162594129379,
+        "name": "exact-source-canary",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320403/job/162594129379"
+      },
+      {
+        "id": 162594129248,
+        "name": "label",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320370/job/162594129248"
+      },
+      {
+        "id": 162594129061,
+        "name": "community-standards",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551320344/job/162594129061"
+      },
+      {
+        "id": 162594104451,
+        "name": "Analyze (javascript-typescript)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551310639/job/162594104451"
+      },
+      {
+        "id": 162594104393,
+        "name": "Analyze (actions)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551310639/job/162594104393"
+      },
+      {
+        "id": 162594104285,
+        "name": "Analyze (rust)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551310639/job/162594104285"
+      },
+      {
+        "id": 162594103716,
+        "name": "Analyze (python)",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551310639/job/162594103716"
+      },
+      {
+        "id": 162594096266,
+        "name": "reconcile / reconcile",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52551310860/job/162594096266"
+      }
+    ]
+  },
+  "received": {
+    "revision": "b521d4c0e593a80c8f4cc02fe7a41d58d7c86033",
+    "tree": "ec7c2f01b221082a774ad88959e3943f453c863f",
+    "parent": "ed5f3c1f7e612459cc15657830ff67771b065320",
+    "signature_verified": true,
+    "signature_reason": "valid",
+    "candidate_tree_identical": true,
+    "observed_utc": "2026-12-29T15:33:39Z"
+  },
+  "blob_verification": {
+    "method": "Recomputed reviewed publication blob IDs locally; compared every path,100644 mode,size and Git blob against immutable candidate tree privacy/tests/evidence subtrees. Received commit has identical tree.",
+    "subtrees_truncated": false,
+    "all_seven_match": true,
+    "files": [
+      {
+        "path": "privacy/models-lang-sampled-receiving-review-20261229.md",
+        "mode": "100644",
+        "git_blob": "64b961a9472c101b0e2fe4ca0ab075efc21fef98",
+        "sha256": "a53437f7ed39d07b634ee6e3ed21d6d1c040da8564380a3b94d48edf099aa4bf",
+        "bytes": 9007
+      },
+      {
+        "path": "privacy/models-lang-sampled-receiving-review-20261229.json",
+        "mode": "100644",
+        "git_blob": "2b3f9abadf41437a51df973ee8b5662d4c4918a2",
+        "sha256": "c3479ad46ee18a835adb11b48f2452eb3979c38a4e61ffb113a6f9116755c17a",
+        "bytes": 11869
+      },
+      {
+        "path": "privacy/reviewed-findings.json",
+        "mode": "100644",
+        "git_blob": "d0742972c0cc65fce4589334845e3d568ed40f6a",
+        "sha256": "854dcd73a872c06fb666f1aa2cee6509dd16c1af47c34a2f98cf9e9ba7692182",
+        "bytes": 310473
+      },
+      {
+        "path": "privacy/reviewed-merge-copies.json",
+        "mode": "100644",
+        "git_blob": "43cf76ab52bca39d43e1f327667cc757f794acbd",
+        "sha256": "27438092d026422fce424fd3215c5111608503415f7f41e37dca281c5da53333",
+        "bytes": 15720
+      },
+      {
+        "path": "privacy/reviewed-findings.md",
+        "mode": "100644",
+        "git_blob": "9065c4914554705f59c1e2efb13aa40e168bf592",
+        "sha256": "19746f16d3e081977d1aa9a7c65bfedf0b7f76f98e24aa4185dd59a902b8983e",
+        "bytes": 30745
+      },
+      {
+        "path": "tests/test_secrets_models_lang_sampled_review.py",
+        "mode": "100644",
+        "git_blob": "dd9c002d03c804e4b0d1b328183c4b12fbf5a9e4",
+        "sha256": "c229edd592be6ffd7551d22c5b6811b87b5f250735cf2699f547eebd9b4fbef0",
+        "bytes": 14403
+      },
+      {
+        "path": "evidence/models-lang-sampled-privacy-independent-review-20261229.md",
+        "mode": "100644",
+        "git_blob": "8866205f1c148c3f69f84ae455915588fb67804e",
+        "sha256": "604d20298bde83be85c75754b4651b977d96ca916021a6418cfe5f048d5ddab7",
+        "bytes": 3470
+      }
+    ]
+  },
+  "candidate_policy": {
+    "run_id": 52551320344,
+    "job_id": 162594129514,
+    "python": "3.15.1",
+    "modules_passed": 373,
+    "modules_total": 373,
+    "tests": 4859,
+    "skipped": 145,
+    "failures": 0,
+    "errors": 0,
+    "crashes": 0,
+    "timeouts": 0,
+    "test_wall_seconds": 168.27,
+    "total_seconds": 171.28
+  },
+  "postmerge": {
+    "observed_utc": "2026-12-29T15:37:02Z",
+    "push_workflows": [
+      {
+        "id": 52553369405,
+        "name": "Privacy guard tests",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369504,
+        "name": "Align privacy review qualification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369368,
+        "name": "Offline Python security",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369363,
+        "name": "CTW privacy review qualification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369420,
+        "name": "Pull request integration plan",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369623,
+        "name": "Privacy and secrets",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369419,
+        "name": "OSF privacy review qualification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369409,
+        "name": "GitHub Actions security lint",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369407,
+        "name": "Source quality",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369441,
+        "name": "Merge conflict reconciliation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369383,
+        "name": "Digital Equity privacy review qualification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369578,
+        "name": "Rare Venomics routing privacy qualification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369458,
+        "name": "Scorecard supply-chain security",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369651,
+        "name": "SearchRight Workbench privacy qualification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369480,
+        "name": "Conductor runtime",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369402,
+        "name": "Starter catalogue",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553369379,
+        "name": "Policy gate",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "dynamic": [
+      {
+        "id": 52553367142,
+        "name": "Push on main",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "workflow_run_followups": [
+      {
+        "id": 52554015517,
+        "name": "Merge conflict reconciliation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553446857,
+        "name": "Merge conflict reconciliation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553441370,
+        "name": "Inventory snapshot canary",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 52553441381,
+        "name": "Maintenance CI recovery",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 52553441500,
+        "name": "Merge conflict reconciliation",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "policy": {
+      "run_id": 52553369379,
+      "job_id": 162601253847,
+      "summary": [
+        "2026-12-29T15:32:42.5434098Z Create Python 3.15.1 folder",
+        "2026-12-29T15:35:07.0230834Z Summary: status=PASS modules=373/373 tests=4859 failures=0 errors=0 skipped=145 crashes=0 timeouts=0 test_wall=131.11s total=133.54s"
+      ],
+      "python": "3.15.1",
+      "modules_passed": 373,
+      "modules_total": 373,
+      "tests": 4859,
+      "skipped": 145,
+      "failures": 0,
+      "errors": 0,
+      "crashes": 0,
+      "timeouts": 0,
+      "test_wall_seconds": 131.11,
+      "total_seconds": 133.54
+    }
+  },
+  "branches": {
+    "observed_utc": "2026-12-29T15:33:39Z",
+    "exact_refs_absent": [
+      "refs/heads/codex/models-lang-sampled-privacy-20261229",
+      "refs/heads/codex/d03-saved-wave-evaluation-20261229"
+    ],
+    "deletion_performed_by_observer": false
+  },
+  "separate_conflict_lane": {
+    "issue": 778,
+    "pull_request_target_startup_failures": [
+      {
+        "run_id": 52551418990,
+        "jobs": 0
+      },
+      {
+        "run_id": 52551315623,
+        "jobs": 0
+      }
+    ],
+    "classification": "Preserved separately; no check/job was bypassed, rerun or cancelled by observer."
+  },
+  "scope": {
+    "remote_writes_performed": false,
+    "native_execution_performed": false,
+    "model_or_task_qualification_inferred": false,
+    "privacy_receiving_does_not_rewrite_historical_native_failures": true
+  }
+}
+
