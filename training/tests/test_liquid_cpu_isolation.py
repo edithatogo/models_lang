@@ -100,7 +100,7 @@ class LiquidIsolationTests(unittest.TestCase):
     def test_command_has_fixed_kernel_limits_and_an_empty_worker_environment(self):
         args = isolation.service_command(UNIT, Path("/tmp/work"), REPO, Path("/usr/bin/python3"), 1001)
         self.assertEqual(args[:5], ["sudo", "-n", "/usr/bin/systemd-run", "--system", "--no-ask-password"])
-        for setting in ("MemoryMax=6442450944", "MemorySwapMax=0", "RuntimeMaxSec=640",
+        for setting in (f"MemoryMax={6 * 1024**3}", "MemorySwapMax=0", "RuntimeMaxSec=640",
                         "TimeoutStopSec=20", "KillMode=control-group", "RemainAfterExit=yes",
                         "PrivateNetwork=yes", "PrivateDevices=yes", "NoNewPrivileges=yes",
                         "ProtectSystem=strict", "ReadWritePaths=/tmp/work", "User=1001", "OOMPolicy=kill"):
