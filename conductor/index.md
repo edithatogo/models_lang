@@ -25,3 +25,7 @@ acceptance criteria and remaining dependencies. The November ledger retains
 historical observations. The successful Liquid CPU canary and exact replay
 establish functional execution only; no candidate has acquired a task-quality
 or product-admission claim from this consolidation.
+
+The first source tranche is received in [PR #64](https://github.com/edithatogo/models_lang/pull/64).
+The [current track receipt](tracks/qualification-system_20261229/index.md#received-source-and-hosted-evidence)
+records its exact source, hosted checks and still-open qualification work.

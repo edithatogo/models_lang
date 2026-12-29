@@ -1,6 +1,6 @@
 # Qualification system implementation — 29 December 2026
 
-**Status: initial source implementation pending independent review and receiving.**
+**Status: active programme; the first source tranche is received in [PR #64](https://github.com/edithatogo/models_lang/pull/64).**
 Owner: `models_lang`. This track implements the repository review requested on
 29 December 2026 under the existing [C1–C7 programme](../local-model-qualification_20261108/index.md).
 It is the maintained work queue; the earlier track retains its chronological
@@ -50,12 +50,12 @@ Work-package IDs are local to this track and do not renumber C1–C7 or consumer
 
 | ID / priority | C1–C7 | Work and acceptance | Current state / remaining dependency |
 | --- | --- | --- | --- |
-| QS-01 / P0 | C1, C4, C7 | Consolidate current documentation and historical ledger; provide one deterministic command covering all active offline tests, catalogue/contract checks and conflict markers; run it in ordinary PR CI. Preserve existing specialised CI and CodeQL. Keep historical evidence outside automatic dependency updates. | Implemented-pending-receiving for the common harness and provenance guards; hosted checks and quality-issue reconciliation remain |
-| QS-02 / P1 | C1, C4, C5, C7 | Add a versioned qualification registry with exact identities, evidence links, statuses, units, denominators and invalidation; validate offline. Add deterministic constraint selection that returns qualifying exact profiles or an explicit no-match. Preserve v1 historical result compatibility. | Implemented-pending-receiving for the initial registry, selector and generated report; final validation pending, no task-qualified entry inferred |
+| QS-01 / P0 | C1, C4, C7 | Consolidate current documentation and historical ledger; provide one deterministic command covering all active offline tests, catalogue/contract checks and conflict markers; run it in ordinary PR CI. Preserve existing specialised CI and CodeQL. Keep historical evidence outside automatic dependency updates. | Received in #64 for the common harness and provenance guards; hosted checks passed and quality issues were reconciled |
+| QS-02 / P1 | C1, C4, C5, C7 | Add a versioned qualification registry with exact identities, evidence links, statuses, units, denominators and invalidation; validate offline. Add deterministic constraint selection that returns qualifying exact profiles or an explicit no-match. Preserve v1 historical result compatibility. | Initial registry, selector and generated report received in #64; no task-qualified entry inferred |
 | QS-03 / P0 | C3, C5, C7 | Complete useful consumer decision/reranker comparisons with independent labels and grouped holdout; compare deterministic, classical, native-decision, structured-generative and conditional-rerank routes on matched inputs and budgets. | Blocked on consumer-owned native scorer, paired observations and labels |
 | QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Planned; device access and exact native receipts needed for qualification |
-| QS-05 / P2 | C3, C4, C5, C6 | Make training/retrieval preparation reproducible; pin source/data revisions, seeds and splits; validate all dataset rows; improve retrieval persistence where evidenced. Compare prompt/retrieval/calibration before adaptation and compare exports on a held-out set. | Implemented-pending-receiving for revision/seed controls, optional bounded Intel evaluation with dynamic padding, grouped ColBERT validation and bounded sidecar corrections; scientific and runtime validation remain |
-| QS-06 / P1–P2 | C1, C7 | Version releases and compatibility; preserve large permitted evidence at immutable archive revisions; generate reports from the registry; verify effective repository protection and settle root code licensing. | Planned; archive rights/access and owner/admin decisions remain separate |
+| QS-05 / P2 | C3, C4, C5, C6 | Make training/retrieval preparation reproducible; pin source/data revisions, seeds and splits; validate all dataset rows; improve retrieval persistence where evidenced. Compare prompt/retrieval/calibration before adaptation and compare exports on a held-out set. | Bounded revision/seed, Intel evaluation/padding, grouped ColBERT validation and sidecar corrections received in #64; scientific and runtime validation remain |
+| QS-06 / P1–P2 | C1, C7 | Version releases and compatibility; preserve large permitted evidence at immutable archive revisions; generate reports from the registry; verify effective repository protection and settle root code licensing. | Package source and generated report received in #64; publication, archive and owner/admin decisions remain open |
 
 ### QS-01 — foundation and immutable provenance
 
@@ -182,17 +182,17 @@ administration merely to complete this implementation.
 
 The plan was checkpointed before code implementation at
 [`dc70ddd`](https://github.com/edithatogo/models_lang/commit/dc70dddff0e78c13a4c53b82438369704edaad8f).
-The source increments below have passed integrated local checks and independent
-agent review; ordinary hosted receiving remains separate. No new native model
-execution or task qualification is claimed by this ledger.
+The source increments below passed integrated local checks, independent agent
+review and ordinary hosted receiving. No new native model execution or task
+qualification is claimed by this ledger.
 
 | Work | Implemented source / bounded evidence | State and remaining acceptance |
 | --- | --- | --- |
-| Recommendations and current state | This track, programme index and README; removed stale merge marker/duplicate history; corrected obsolete `conductor/` ignore | Plan checkpointed; updated implementation status pending receiving |
-| QS-01 common offline gate | [One-command harness](../../../tools/check.py), [PR/push workflow](../../../.github/workflows/offline-tests.yml), pinned lightweight development requirements, conflict-marker check, archived-evidence and registry-history guards, Renovate archive exclusion | Implemented-pending-receiving; integrated local gate passed; hosted result and issue #1–#3 reconciliation remain |
-| QS-02 registry and selection | [Qualification module](../../../src/models_lang_decisions/qualification.py), complementary [v2 result schema](../../../contracts/qualification-result-v2.schema.json) and [registry schema](../../../contracts/qualification-registry.schema.json); constrained selection and generated status report | Implemented-pending-receiving; schema, three-record registry, selector and report checks passed; no task-qualified profile is inferred from functional evidence |
-| QS-05 training preparation | [Intel revision/seed controls, optional bounded evaluation and dynamic padding](../../../training/fine-tuning/intel_lora_train.py) and [ColBERT complete-row normalisation, seeded grouping and final validation evaluation](../../../training/mem0/lfm2_colbert_finetune.py) | Implemented-pending-receiving; independent source review and 22 focused mocked/configuration tests passed locally on Python 3.12.16 |
-| QS-05 sidecar correctness | [Atomic metadata replacement and real rebuild behavior](../../../training/mem0/lfm2_colbert_sidecar.py); ten focused tests cover failure preservation/reopen, rebuild after initialisation and explicit recovery after a failed index rebuild | Implemented-pending-receiving; native engine compatibility and durable index/metadata coordination remain open |
+| Recommendations and current state | This track, programme index and README; removed stale merge marker/duplicate history; corrected obsolete `conductor/` ignore | Received in #64; historical plan checkpoint retained |
+| QS-01 common offline gate | [One-command harness](../../../tools/check.py), [PR/push workflow](../../../.github/workflows/offline-tests.yml), pinned lightweight development requirements, conflict-marker check, archived-evidence and registry-history guards, Renovate archive exclusion | Received in #64; hosted gate passed; issues #1–#3 reconciled with remaining broader criteria open |
+| QS-02 registry and selection | [Qualification module](../../../src/models_lang_decisions/qualification.py), complementary [v2 result schema](../../../contracts/qualification-result-v2.schema.json) and [registry schema](../../../contracts/qualification-registry.schema.json); constrained selection and generated status report | Received in #64; schema, three-record registry, selector and report checks passed; functional evidence remains ineligible for task selection |
+| QS-05 training preparation | [Intel revision/seed controls, optional bounded evaluation and dynamic padding](../../../training/fine-tuning/intel_lora_train.py) and [ColBERT complete-row normalisation, seeded grouping and final validation evaluation](../../../training/mem0/lfm2_colbert_finetune.py) | Received in #64; independent source review and the complete hosted suite passed; real training remains unqualified |
+| QS-05 sidecar correctness | [Atomic metadata replacement and real rebuild behavior](../../../training/mem0/lfm2_colbert_sidecar.py); ten focused tests cover failure preservation/reopen, rebuild after initialisation and explicit recovery after a failed index rebuild | Bounded source received in #64; native engine compatibility and durable index/metadata coordination remain open |
 | QS-03 / QS-04 native, utility and device qualification | Existing immutable experimental receipts and consumer dependencies above | Open; no new result inferred |
 | QS-06 archive, releases and administration | Generated registry report is included in QS-02; permitted archive route, release receipt, root licence choice and effective protection read remain separate | Open; no publication or administration change inferred |
 
@@ -237,9 +237,37 @@ wheel is a packaging check, not a published release or consumer rollout.
 Independent agent reviews covered registry/selector boundaries, evidence
 preservation, training/grouped-validation behavior and sidecar failure recovery.
 Review findings were resolved in source and regression checks before submission.
-The full candidate and applicable hosted checks must still pass ordinary PR
-receiving. Their authoritative result is the linked GitHub PR/run receipt;
-these local checks do not assert a remote merge or model qualification.
+The full candidate also passed ordinary hosted receiving, recorded below.
+Local and hosted software checks do not establish model qualification.
+
+## Received source and hosted evidence
+
+[PR #64](https://github.com/edithatogo/models_lang/pull/64) was squash-merged using
+GitHub's ordinary merge operation, with an expected-head condition and every
+observed applicable check passing. Repository policy permits squash merges.
+No required check, native execution condition or review rule was bypassed.
+
+| Binding | Receipt |
+| --- | --- |
+| Reviewed candidate | `35789ca0574e38a477963085ef63047b5b341f1f` |
+| Received source | `49c0bd150315bac6b3bf26a7f3d331583b01c2f8` |
+| Candidate, test-merge and received tree | `f11501df6fc9c6caf603b440d9b314936dbdbd85` |
+| GitHub test merge | `30bccabd52d18268d162ba668bb49dfa360b87bc` |
+| Hosted complete gate | [52445043002](https://github.com/edithatogo/models_lang/actions/runs/52445043002): 428 tests, 734 subtests, strict typing and registry/history checks passed |
+| Native decision plan/package | [52445042988](https://github.com/edithatogo/models_lang/actions/runs/52445042988): passed |
+| Privacy and secrets | [52445042986](https://github.com/edithatogo/models_lang/actions/runs/52445042986): passed |
+| CodeQL Python and Actions | [52445038894](https://github.com/edithatogo/models_lang/actions/runs/52445038894): both passed |
+| Existing native workflow guards | Liquid [52445042984](https://github.com/edithatogo/models_lang/actions/runs/52445042984) and Nemotron [52445043001](https://github.com/edithatogo/models_lang/actions/runs/52445043001): guards passed; native execution jobs skipped under their existing conditions |
+| Post-merge push | All six workflows passed, including complete offline validation [52445234505](https://github.com/edithatogo/models_lang/actions/runs/52445234505) |
+
+The exact remote candidate matched all 307 local source blobs before merge.
+The received tree matched the independently reviewed and hosted test-merge
+candidate. The three older quality issues [#1](https://github.com/edithatogo/models_lang/issues/1),
+[#2](https://github.com/edithatogo/models_lang/issues/2) and
+[#3](https://github.com/edithatogo/models_lang/issues/3) now retain their historical
+inventories beneath a source-linked reconciliation. They remain open for their
+unresolved applicability, settings and coverage criteria. There is no new task,
+model, hardware, training-quality or consumer-deployment admission.
 
 ## Receiving and next-owner handoff
 
