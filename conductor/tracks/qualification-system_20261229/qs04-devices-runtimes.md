@@ -1,6 +1,6 @@
 # QS-04: devices and runtimes
 
-**Status: inventory #69, native load condition #70, correction/evidence #72 and disabled greedy controller #76 received. The explicit full-history audit found three historical metadata checksums requiring exact reviews; producer #767 and consumer #77 are received, and the fresh full-history audit passed. Corrected load readiness is observed for 3/3 profiles. Greedy activation #78 is received; its first run retained one generation response but failed collector validation (0/64 completed arms). Correction and compatibility evidence #79 are received; corrected native greedy run 52484516541 failed with 5 completed, 1 failed and 58 unattempted arms. Two of 16 DFlash2 pairs completed with token/stop agreement and draft activity; the reviewed lifecycle correction awaits receiving. Exact text DSpark probabilistic sampling is source-bound unsupported; decoder fidelity and task qualification remain open.**
+**Status: inventory #69, native load condition #70, correction/evidence #72 and disabled greedy controller #76 received. The explicit full-history audit found three historical metadata checksums requiring exact reviews; producer #767 and consumer #77 are received, and the fresh full-history audit passed. Corrected load readiness is observed for 3/3 profiles. Greedy activation #78 is received; its first run retained one generation response but failed collector validation (0/64 completed arms). Correction and compatibility evidence #79 are received; corrected native greedy run 52484516541 failed with 5 completed, 1 failed and 58 unattempted arms. Two of 16 DFlash2 pairs completed with token/stop agreement and draft activity; the lifecycle and terminal-accounting corrections and held sampled source contract are received in #80. The exact checksum producer review is received in Repository Standards #772; consumer pin receiving and a fresh full-history audit remain required before another manual observation. Exact text DSpark probabilistic sampling is source-bound unsupported; decoder fidelity and task qualification remain open.**
 This is the current C2/C4/C5 work plan within the
 [qualification-system track](index.md#qs-04--device-runtime-and-optimisation).
 Initial source reconciliation used `9a44504074cf29beeb7e979b310648ec3e623882`.
@@ -80,8 +80,8 @@ these snapshots do not establish model runtime support.
 | Windows OpenVINO experiment | Actual tiny synthetic-network conversion, quantisation and timing observations; INT8 mean latency exceeded floating-point mean latency | Exact CPU/device identity and real-checkpoint quality/fidelity are absent from that result |
 | LFM3 text/vision assets | Seven of seven historical file-byte checks matched; temporary weights were deleted | Verify current local assets before a run; metadata and earlier checks do not establish current possession |
 | LFM3 runtime/reader preflight | Corrected run `52479507213` completed exact preparation and all three load profiles; eight prompt IDs and rendered-prompt witnesses match across profiles | Load readiness establishes no decoder fidelity. The later greedy run records partial completion and draft activity separately below |
-| Paired runtime implementation | #70 received the manual load condition; #72 preserved the initial failure and corrected API checks; after #77 the fresh audit passed and all three load profiles completed with cleanup | Greedy activation #78 and echo correction #79 are received. The corrected greedy run failed during post-terminal parent resource observation. Reviewed lifecycle correction awaits receiving; load readiness does not establish decoder fidelity |
-| Paired greedy, sampled and vision results | Both greedy failures preserved: initial 0/1/63 and corrected 5/1/58 completed/failed/unattempted arms. Corrected run has two complete matching DFlash2 pairs with draft activity; DSpark was not reached. Exact text DSpark sampled condition is source-bound unsupported | Receive the narrow lifecycle correction before another manual run. The held sampled plan/echo contract is prepared; native sampled and vision execution remains unverified |
+| Paired runtime implementation | #70 received the manual load condition; #72 preserved the initial failure and corrected API checks; after #77 the fresh audit passed and all three load profiles completed with cleanup | Greedy activation #78 and echo correction #79 are received. The corrected greedy run failed during post-terminal parent resource observation. Lifecycle and terminal-accounting corrections received in #80; the exact checksum producer review is received in Repository Standards #772; consumer pin receiving and a fresh full-history audit remain open. Load readiness does not establish decoder fidelity |
+| Paired greedy, sampled and vision results | Both greedy failures preserved: initial 0/1/63 and corrected 5/1/58 completed/failed/unattempted arms. Corrected run has two complete matching DFlash2 pairs with draft activity; DSpark was not reached. Exact text DSpark sampled condition is source-bound unsupported | The narrow lifecycle correction and held sampled plan/echo contract are received in #80. Receive the reviewed producer pin and complete a fresh full-history audit before another manual run; native sampled and vision execution remains unverified |
 
 Sources: [public CPU resource receipt](../local-model-qualification_20261108/evidence/nemotron-cpu-preparation-20261217/public-cpu-resource-preflight.json),
 [Liquid functional receipt](../local-model-qualification_20261108/liquid-cpu-functional-receipt-20261229.md),
@@ -451,12 +451,14 @@ does not replace the supervisor's outcome.
 
 All six attempted arms confirmed cleanup and the required rest; temporary
 assets were removed. The original failed load and first greedy attempts remain
-unchanged. The narrow lifecycle correction has passed independent source review;
-ordinary receiving remains pending before another manual run. The pending
-catalogue update adds a failed DFlash2 comparison and DSpark blocked before
-execution, bringing the candidate to nine functional records while preserving
-all prior entries. The separate held sampled contract described below is now
-prepared; no new sampled or vision result is inferred.
+unchanged. The narrow lifecycle correction and subsequent terminal-accounting correction
+were independently reviewed and received in #80. Its catalogue update adds a
+failed DFlash2 comparison and DSpark blocked before execution, bringing the
+received registry to nine functional records while preserving all prior entries.
+The held sampled contract described below is also received; no new sampled or
+vision result is inferred. The exact squash checksum producer review is now
+received in Repository Standards #772; consumer pin receiving and a fresh
+full-history audit remain required before another manual observation.
 
 The correction continues resource sampling during cleanup and reuses the
 unchanged Liquid reader only after the bound terminal acknowledgement.
@@ -490,12 +492,64 @@ counts remain unknown. Without a prior parent failure, missing terminal data
 still means unknown; unconfirmed cleanup/rest still forces unknown.
 
 Author and independent native checks passed **24 tests / 30 subtests** after
-the deterministic correction. The final integrated offline gate passed
+the deterministic correction. The final integrated local offline gate passed
 **616 tests / 956 subtests**, with five explicit D03-export-dependent skips
 and strict typing of seven package files. The earlier two-subtest failure is
 retained in `qs04-greedy-cleanup-sampled-full-check.log`; the passing final
 result is `qs04-greedy-final-integrated-check.log`. No resource threshold,
 deadline, fixture timing, execution condition or frozen denominator changed.
+
+### Lifecycle source received; exact squash review
+
+[PR #80](https://github.com/edithatogo/models_lang/pull/80) received the original
+second-run evidence, two functional registry entries, lifecycle and
+terminal-accounting corrections, and held sampled source contract at
+`6ac688654892db42626e9d4326c457c02ff1794a`. The receiving tree
+`53477cdd9f30b01bbb745b1515b4b4ec416bc3d9` matches tested merge
+`3487c48ccfb7251a78badc69fc823ca65c35c9df`. Independent union review confirmed
+all concurrent QS-03 #74 files and its exact Conductor append were preserved.
+The parent is `bd9799aa64b67fa271e9960a1ec30635b7ecc25c`.
+
+All eight applicable PR checks succeeded; two automatic native jobs were
+skipped. Hosted validation passed **618 tests / 956 subtests**, with five
+explicit D03-export-dependent skips and strict typing of seven files.
+The PR privacy check accounted for 24 detections, 24 reviewed nonsecrets and
+zero blocking findings. Its received producer was Repository Standards #770
+at `e4d77d7a74b97d436025d1cc63810e46efb19f50`.
+
+The actual squash has a different commit identity. Its
+[receiving privacy job](https://github.com/edithatogo/models_lang/actions/runs/52494629761/job/162401115337)
+retained **12 detections / zero reviewed / 12 blocking findings**, corresponding
+to eight distinct exact checksum identities in three unchanged evidence files.
+Presidio covered all 81 selected files, with eleven advisory observations and
+zero blocking findings. The failed check is preserved. Receive the exact reviewed
+producer pin, then run a fresh manual full-history privacy audit on received
+main before another native observation. Ordinary
+PR/push commit-range scans do not recheck the ancestor squash after a later pin
+update. No scan rule, historical outcome or runtime condition is relaxed by
+that receiving work.
+
+### Exact squash checksum producer received
+
+[Repository Standards #772](https://github.com/edithatogo/repository-standards/pull/772)
+received the eight exact findings for the actual #80 squash at
+`8df686d5d608f2345173b0b3fd90e0db842f7f6b`. Its received tree
+`b435a978b07d9753c34c5f5726fa79dc75f583e6` matches the independently verified
+current-base test merge; the separate peer documentation from #771 is preserved.
+All 31 applicable PR checks passed, with five explicit skips. Its
+[hosted policy gate](https://github.com/edithatogo/repository-standards/actions/runs/52499182974/job/162416400239)
+passed 364 modules and 4,718 tests, with 140 explicit skips, zero failures and
+zero errors. The earlier local AF_UNIX capability failures remain recorded in
+the producer PR; they are not relabelled as a local pass.
+
+The reviews classify the supplied metadata and returned-token checksums using
+their complete original blobs. All 437 prior review objects, thirteen existing
+copy bindings, scanner rules and capacities remain unchanged. The reviewed
+registry contains 445 records; no future source identity is pre-authorized.
+The consumer workflow now proposes the exact received pin above. This source
+update still requires its own review, PR checks and receiving, followed by the
+fresh manual full-history audit. The original failed job and failed native arm
+remain unchanged; checksum classification establishes no decoder fidelity.
 
 ### Sampled and vision readiness
 
@@ -506,7 +560,7 @@ only the greedy text parent; it does not execute these extensions.
 
 | Frozen extension | Pairs / arms | Concrete remaining implementation |
 | --- | ---: | --- |
-| Sampled text | 128 / 256 | Text DSpark probabilistic-draft/rejection condition is source-bound unsupported (64 pairs / 128 arms retained, no sampled observations). The held DFlash2 sampler/RNG contract is prepared; receiving, extension receipt binding and native probabilistic verification remain required |
+| Sampled text | 128 / 256 | Text DSpark probabilistic-draft/rejection condition is source-bound unsupported (64 pairs / 128 arms retained, no sampled observations). The held DFlash2 sampler/RNG contract is received in #80; extension receipt binding, a separate execution condition and native probabilistic verification remain required |
 | Greedy image-text | 32 / 64 | Fresh verification of the four vision files, projector loading, multimodal rendering/encoding witnesses, vision-aware native collection and contrast-group scoring |
 | Sampled image-text | 128 / 256 | Both sets of prerequisites, independently established for the exact vision heads |
 
@@ -541,7 +595,7 @@ canaries remain descriptive and the confirmatory design remains unscheduled.
 The [prospective source contract](sampled-text-native-contract-draft.md),
 [offline plan and echo validator](../../../training/decision_models/paired_decoder_sampled_contract.py)
 and [focused regressions](../../../training/tests/test_paired_decoder_sampled_contract.py)
-are prepared for receiving. They reuse the frozen extension planner and greedy
+were received in #80. They reuse the frozen extension planner and greedy
 request builder. The complete 288-pair / 576-slot extension bindings and
 128-pair / 256-slot sampled-text schedule remain intact. DFlash2 retains 64
 pairs / 128 held slots; DSpark retains all 64 pairs / 128 slots, with its exact
@@ -559,10 +613,27 @@ actual outcome is changed by this supplement.
 Author and independent focused runs each passed 12 tests and 94 subtests.
 The author also passed 73 tests and 178 subtests across the sampled contract,
 frozen extensions and existing greedy canary group. Independent source review
-checked the pinned serializer and sampler wiring. Current receiving and the
-larger workload's separate execution condition remain required. The proposed
-settings are additions requiring receiving, not retrospective claims about
+checked the pinned serializer and sampler wiring. The larger workload's separate execution condition remains required. These supplemental settings were received in #80 as explicit additions to
 the four sampling values already frozen in the extension protocol.
+
+### Offline sampled transaction replay
+
+The additional [offline sampled-transaction replay](../../../training/decision_models/paired_decoder_sampled_replay.py)
+is prepared for receiving. It validates a saved four-step journal against the
+held settings contract and reuses the existing completion scoring helpers.
+Its results retain `synthetic_contract_fixture`, `admission: none` and disabled
+execution. It does not authenticate runtime provenance or clocks, create an
+observed receipt, or establish native sampled behavior.
+
+The [focused tests](../../../training/tests/test_paired_decoder_sampled_replay.py)
+passed **10 tests / 71 subtests** in both author and independent runs, without
+skips. The author's combined replay, contract and extension run passed
+**29 tests / 174 subtests**. Review verified exact arm/seed/request bindings,
+raw/effective template distinctions, differing sampled outputs, and separate
+positive/zero/missing draft activity. Positive proposals with zero accepted
+tokens remain activity; malformed counters are rejected. Direct verifier-branch
+observation remains false. Native collection, source/resource/terminal binding
+and portable observed-receipt assembly remain separate requirements.
 
 ## Bounded remaining acceptance
 
@@ -573,8 +644,8 @@ personal-device testing back into this hosted session.
 | Slice | Current state and remaining acceptance | Owner / boundary |
 | --- | --- | --- |
 | Hosted inventory and load readiness | Received: six hosted inventory profiles and 3/3 exact text load profiles with retained witnesses and cleanup. Preserve the original failures and unknown measurements. | Completed hosted snapshots; no personal-device equivalence or decoder-fidelity inference. |
-| Corrected greedy text | Run `52484516541` failed with 5 completed / 1 failed / 58 unattempted arms; only 2/16 DFlash2 pairs completed and DSpark was not reached. Receive the preserved evidence and reviewed lifecycle correction, then assess a new manual observation against every planned pair and terminal guarantee. | Current hosted implementation and independent evidence review. Preserve the failed slot; partial agreement does not satisfy the full fidelity endpoint. |
-| DFlash2 sampled text | The disabled plan/echo contract is prepared and independently checked. Receive it, then implement a separately reviewed execution condition, native collection and receipt binding for the frozen 64 pairs / 128 arms, reusing the existing descriptive projections and exact seeds/order. | Hosted source follow-up; no sampled outcome or equivalence claim currently exists. |
+| Corrected greedy text | Run `52484516541` failed with 5 completed / 1 failed / 58 unattempted arms; only 2/16 DFlash2 pairs completed and DSpark was not reached. The preserved evidence and reviewed lifecycle correction are received in #80; receive the reviewed producer pin and pass a fresh full-history audit, then assess a new manual observation against every planned pair and terminal guarantee. | Current hosted implementation and independent evidence review. Preserve the failed slot; partial agreement does not satisfy the full fidelity endpoint. |
+| DFlash2 sampled text | The disabled plan/echo contract was independently checked and received in #80. Implement a separately reviewed execution condition, native collection and receipt binding for the frozen 64 pairs / 128 arms, reusing the existing descriptive projections and exact seeds/order. | Hosted source follow-up; no sampled outcome or equivalence claim currently exists. |
 | Exact text DSpark sampled condition | Received source-bound unsupported classification for the probabilistic-draft/rejection condition; keep all 64 pairs / 128 slots and zero sampled observations. No fallback substitution. | Compatibility conclusion is resolved for these exact identities; it is not an executed sampled canary or a claim about another head/runtime. |
 | Greedy and sampled vision | Verify the four exact vision files, projector/preprocessing and actual image inputs; add vision-aware collection and contrast-group scoring. Preserve the frozen 32 greedy and 128 sampled pairs and verify each sampled head's actual path independently. | Separate bounded hosted conditions; vision heads remain unverified. |
 | Personal-device evidence | Await the user's local inventory and runtime-test receipts. The current paired native interfaces are hosted-only; personal runtime qualification still needs a device-specific local condition/collector and actual outcome/cleanup evidence. | User-owned local follow-up under the [handoff instructions](../../../docs/device-inventory.md#personal-device-handoff); no remote connection or access setup is requested. Inventory remains distinct from runtime qualification. |

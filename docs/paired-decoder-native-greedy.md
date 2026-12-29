@@ -13,8 +13,11 @@ from the historical held protocol. **The corrected native run failed a later
 parent resource observation after five completed arms.** Disabled source #76,
 activation #78 and the bounded echo correction #79 are received. The corrected
 run has 5 completed, 1 failed and 58 unattempted arms; both native failures are
-preserved. The independently reviewed lifecycle correction awaits receiving. Partial
-completed pairs do not establish the full decoder-fidelity endpoint.
+preserved. The independently reviewed lifecycle and terminal-accounting
+corrections are received in #80; the exact checksum producer review is received
+in Repository Standards #772. Consumer pin receiving and a fresh full-history
+audit remain required before another manual observation. Partial completed pairs do not establish
+the full decoder-fidelity endpoint.
 
 ## Prerequisites and execution boundary
 
@@ -73,10 +76,17 @@ identities. This run's receipt records `inference_executed: true` and
 `canary_fidelity_complete: false`; neither its failed slot nor the first run's
 original null is rewritten.
 
-The narrow lifecycle correction passed independent review and awaits receiving
-before another manual run. Sampled implementation is paused for that primary
-fix. The two complete DFlash2 pairs are partial native observations, not a
-complete method-level fidelity or task-qualification result.
+The lifecycle and terminal-accounting corrections passed independent review
+and were received in [PR #80](https://github.com/edithatogo/models_lang/pull/80)
+at `6ac688654892db42626e9d4326c457c02ff1794a`. Repository Standards
+[#772](https://github.com/edithatogo/repository-standards/pull/772) received the
+exact checksum review at `8df686d5d608f2345173b0b3fd90e0db842f7f6b`.
+Consumer pin receiving and a fresh full-history audit remain open before
+another manual run.
+The held sampled plan/echo
+contract is received separately from native sampled execution. The two complete
+DFlash2 pairs remain partial native observations; full method-level fidelity
+and task qualification are still open.
 
 The workflow accepts only an explicit manual
 first-attempt dispatch on received `edithatogo/models_lang` main. It selects
