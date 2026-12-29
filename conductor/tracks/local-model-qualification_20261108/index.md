@@ -575,3 +575,70 @@ deadline and terminal-evidence requirement. It requires independent review,
 receiving and a distinct bounded manual run. Actual task accuracy, calibration,
 grouped holdout, multi-candidate reranker benefit and operational admission
 remain open. The owner-confirmed use basis and all frozen limits are unchanged.
+||||||| 2948ed0
+
+receiving and 4,452 hosted tests with 125 explicit skips and no failures. It uses the
+unchanged D03 authored cohort and native 0.2.0 dependency; it supplies no model
+observations or ranking-quality qualification itself.
+
+[Manual run 52434072150](https://github.com/edithatogo/models_lang/actions/runs/52434072150)
+then loaded the model, measured actual complete prompt tokens, entered native
+admission and returned all eight valid responses/100 answers. Native work took
+270.751 seconds; every request was below 60 seconds and every complete input
+below 8,192 tokens, with exact native usage agreement. The
+[eleven original artifact members](https://github.com/edithatogo/models_lang/tree/05e4f9382c290cd8c6fe8132c99f0dae8bdbe03b/conductor/tracks/local-model-qualification_20261108/evidence/liquid-cpu-52434072150)
+are preserved at the immutable, unreceived #60 candidate and in the original
+Actions artifact, with independently verified ZIP and manifest identities.
+
+The overall result remains failed and unqualified: a supervision `ValueError`
+occurred during cleanup, after the last verified resource observation and
+before final worker cleanup/terminal-memory proof. External cleanup succeeded.
+The highest retained cgroup peak is 1,202,147,328 bytes, higher than the report's
+top-level peak; no complete terminal peak is inferred. Successful native
+responses are retained without changing the failed supervision status.
+
+The runtime source increment addresses ordinary exited-descendant RSS sampling
+while preserving strict live/unknown-process observations and every controller,
+deadline and terminal-evidence requirement. It requires independent review,
+receiving and a distinct bounded manual run. Actual task accuracy, calibration,
+grouped holdout, multi-candidate reranker benefit and operational admission
+remain open. The owner-confirmed use basis and all frozen limits are unchanged.
+
+### 29 December — runtime repair separated from evidence receiving
+
+The independently reviewed runtime repair passes all 92 offline and hosted
+Liquid tests. The original combined [#60](https://github.com/edithatogo/models_lang/pull/60)
+remains unreceived because its shared privacy job reports 304
+`generic-api-key` findings in the newly preserved evidence. The log is truncated;
+not all matches have been classified. The original bytes and failed check are
+retained. They are not copied into this runtime-only source increment.
+
+The unchanged two-file runtime repair and its documentation proceed through
+ordinary receiving independently. No scanner rules, pins, admission registry,
+workflow, model condition or workload budget change. A passing fresh canary
+will establish functional execution only; evidence receiving and task-quality
+qualification remain separate recorded work.
+
+### 29 December — bounded Liquid execution and exact consumer replay passed
+
+[Repair #61](https://github.com/edithatogo/models_lang/pull/61) was received at
+`960c5b3d8d21398532200169c6c5bc6f0944687e`, matching independently reviewed
+and hosted test-merge tree `9dac947dc014662563e94ed53e61848535c94cce`.
+All 92 hosted Liquid tests, six applicable PR checks and four post-merge push
+workflows passed. The separate raw-evidence #60 remains unreceived.
+
+[Manual run 52437603316](https://github.com/edithatogo/models_lang/actions/runs/52437603316)
+then passed all eight native requests and 100 answers, including successful
+worker exit, verified terminal-memory proof and confirmed owned cleanup. Native
+work took 156.946 seconds, with the longest request 27.875 seconds and verified
+kernel memory peak 1,202,970,624 bytes. Every frozen limit remains unchanged.
+The original artifact ZIP and all ten manifest entries were verified and the
+unchanged archive was checkpointed in the owner's saved files.
+
+The exact consumer 0.2.0 replay also passed for all eight rows and 100 answers.
+All actual advice was maintainer review; no row was eligible for reranking and
+no reranker observation was created. The native canary remains unqualified for
+task accuracy, calibration, ranking benefit and routine service admission.
+The [complete functional receipt and remaining work](liquid-cpu-functional-receipt-20261229.md)
+records the artifact identity, actual measurements, source/consumer bindings,
+unchanged earlier failures and separate evidence-receiving boundary.

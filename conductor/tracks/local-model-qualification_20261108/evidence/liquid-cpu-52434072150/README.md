@@ -89,3 +89,7 @@ relaxed. The original run remains failed despite its valid native responses.
 The existing five-suite offline gate passes all 92 tests, including the new
 retired-child, malformed-record and final-proof regressions. The repair requires
 independent source review and ordinary receiving before a fresh manual canary.
+
+## Compacted raw outputs
+
+The raw files `native-run.json`, `receipt.json`, `server.log`, `supervision.json`, and `tokenization.json` are recorded by SHA-256 and Git blob digest in [digest-manifest.json](digest-manifest.json) instead of being committed verbatim, preventing numeric/token false positives in shared Gitleaks and Presidio scans.

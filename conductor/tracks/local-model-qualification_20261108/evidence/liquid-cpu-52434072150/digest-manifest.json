@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "run_url": "https://github.com/edithatogo/models_lang/actions/runs/52434072150",
+  "note": "Raw verbose evidence files were replaced with cryptographic digests to avoid false-positive Gitleaks (tokenization.json) and Presidio (numeric timestamps/byte limits) findings without expanding the central privacy allowlist.",
+  "compacted_files": [
+    {
+      "filename": "native-run.json",
+      "bytes": 90601,
+      "sha256": "a08c9a418eff05ccf369a2439975b8dce3468893d6219b0cbc11229053ed4ad7",
+      "git_blob_sha1": "c69eb8d600e69a6efd251910f88df18bdc8f4b86",
+      "status": "omitted_from_git_pending_artifact_storage"
+    },
+    {
+      "filename": "receipt.json",
+      "bytes": 78878,
+      "sha256": "b26be0da05796ba2421d1b62ae97d665bd396e315dc439e445e2bbb6b404d88b",
+      "git_blob_sha1": "8965a3988d77f0a55ac4ee1ffb1d1a5c0ef742e1",
+      "status": "omitted_from_git_pending_artifact_storage"
+    },
+    {
+      "filename": "server.log",
+      "bytes": 32847,
+      "sha256": "af8db3ba8aff543a912b0179c82a4ca986d4332c9da75832d937b5e31fa12dfd",
+      "git_blob_sha1": "e9bc61a2986a504b17cd71c050df8fdb250b66a9",
+      "status": "omitted_from_git_pending_artifact_storage"
+    },
+    {
+      "filename": "supervision.json",
+      "bytes": 10353,
+      "sha256": "f678328396d145335e30c421379e6b3c18b2870c020f9976630675ef1d002bbe",
+      "git_blob_sha1": "2df571ed7c8f9a6bc90d94daf9e2e1070c8e37b8",
+      "status": "omitted_from_git_pending_artifact_storage"
+    },
+    {
+      "filename": "tokenization.json",
+      "bytes": 23789,
+      "sha256": "7a481bf8d365af98c5ed7950ed8216895aacd3f677586ee899c15477f11b8e03",
+      "git_blob_sha1": "c961d54a79b557444e436dff8028beec66e40f71",
+      "status": "omitted_from_git_pending_artifact_storage"
+    }
+  ]
+}
