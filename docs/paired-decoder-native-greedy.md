@@ -9,15 +9,12 @@ support on another device.
 The [controller](../training/decision_models/paired_decoder_native_condition.py),
 [condition](../training/decision_models/paired_decoder_native_condition.json) and
 [workflow](../.github/workflows/paired-decoder-native-greedy.yml) are separate
-from the historical held protocol. **The corrected native run failed a later
-parent resource observation after five completed arms.** Disabled source #76,
-activation #78 and the bounded echo correction #79 are received. The corrected
-run has 5 completed, 1 failed and 58 unattempted arms; both native failures are
-preserved. The independently reviewed lifecycle and terminal-accounting
-corrections are received in #80; the exact checksum producer review is received
-in Repository Standards #772. Consumer pin receiving and a fresh full-history
-audit remain required before another manual observation. Partial completed pairs do not establish
-the full decoder-fidelity endpoint.
+from the historical held protocol. **One full 64-arm run completed; the fourth
+repeat failed at 38 completed / 1 failed / 25 unattempted.** DFlash2 output
+repeats across two observed CPU/backends, while DSpark/full-condition repetition
+remains incomplete. Evidence/registry, diagnostic-only source and disabled
+sampled-source receiving remain pending. All failures are preserved; native
+sampled/vision execution and independent task qualification remain open.
 
 ## Prerequisites and execution boundary
 
@@ -81,12 +78,65 @@ and were received in [PR #80](https://github.com/edithatogo/models_lang/pull/80)
 at `6ac688654892db42626e9d4326c457c02ff1794a`. Repository Standards
 [#772](https://github.com/edithatogo/repository-standards/pull/772) received the
 exact checksum review at `8df686d5d608f2345173b0b3fd90e0db842f7f6b`.
-Consumer pin receiving and a fresh full-history audit remain open before
-another manual run.
-The held sampled plan/echo
-contract is received separately from native sampled execution. The two complete
-DFlash2 pairs remain partial native observations; full method-level fidelity
-and task qualification are still open.
+The consumer pin and offline sampled replay were received in
+[PR #81](https://github.com/edithatogo/models_lang/pull/81) at
+`0c6921281761e7c4829e18a3548d3aaa5ddd3b8c`, tree
+`ec8a3757f930951faa14675dab84556f6078cf31`, with parent `6ac6886`.
+Eight applicable PR checks passed, two automatic native jobs were skipped and
+all six receiving push workflows passed. Local and hosted validation each
+passed 628 tests / 1,027 subtests with five explicit skips and strict typing
+of seven package files.
+
+The [fresh manual full-history audit](https://github.com/edithatogo/models_lang/actions/runs/52501907316/job/162425681522)
+on that source, attempt 1, succeeded with 18 detected / 18 reviewed / zero
+blocking Gitleaks findings. Presidio covered 497/501 files, with 208 advisories
+and zero blocking findings; the four historical binary gaps remain recorded in
+the [QS-04 audit note](../conductor/tracks/qualification-system_20261229/qs04-devices-runtimes.md#consumer-81-received-full-history-audit-completed).
+The original failed audits and both native failures remain unchanged.
+
+The [third native job](https://github.com/edithatogo/models_lang/actions/runs/52502286928/job/162427170265)
+completed on the same received source, manual attempt 1. Independent verification
+confirmed all **32 pairs / 64 arms complete**, including **16/16 matching token
+and stop-type pairs per method** and positive draft activity in all **16/16
+accelerated arms per method**. For both methods, baseline and accelerated arms
+each had 16/16 valid JSON outputs and 14/16 correct outputs.
+All 64 zero-exit cleanup and rest proofs passed, and temporary assets were
+removed. The original receipt retains `inference_executed: true`,
+`canary_fidelity_complete: true`, `native_qualification: false` and
+`admission: none`; its SHA-256 is
+`9a69998b9acce0e15ae5cb7a9d5b3e16cab6dacc1ac494827a8b86bd05bbadfd`.
+The [QS-04 receiving note](../conductor/tracks/qualification-system_20261229/qs04-devices-runtimes.md#third-native-greedy-observation-independently-verified)
+records the export counts and diagnostic excerpt limit. Archive and registry
+receiving remain pending.
+
+The [fourth fresh attempt](https://github.com/edithatogo/models_lang/actions/runs/52505309411/job/162437474216)
+ran source `a821010dd77dd107ccb457929ac8157a6c85b5dc`, attempt 1, and
+failed with **38 completed / 1 failed / 25 unattempted arms**. DFlash2 completed
+16/16 matching pairs with draft activity; DSpark completed 3/16 before arm
+`038` failed a live cleanup RSS observation despite known available headroom.
+All 39 attempted arms retain cleanup/rest and zero exits. The failed response
+is retained and unscored; its terminal acknowledgement and later exits do not
+repair the missing live observation. The underlying reader exception and
+process/thread transition were not retained.
+
+The [fourth-run bundle](../conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261229/run-52505309411/README.md)
+preserves this failure and the independent comparison: all 32 corresponding
+DFlash2 token arrays, contents, stops, prompt identities and scoring records
+match the complete third run. The actual host/backend changed from Xeon
+8573C with `libggml-cpu-sapphirerapids.so` to Xeon 8370C with
+`libggml-cpu-icelake.so`. Both are four-CPU public Ubuntu 24.04 allocations.
+This is repeated output under that declared class, not identical-device/backend
+replication. **DSpark and the complete 64-arm condition still have one complete
+run.** The prepared registry preserves all observations in thirteen functional
+records; archive and registry receiving remain pending.
+
+The diagnostic-only source update is not yet received and changes no lifecycle
+limit or failure decision. The reviewed disabled sampled native candidate and
+its separate strict activation/manual workflow are also not received or enabled.
+One bounded diagnostic sampled observation can follow those receiving steps
+and the reviewed failure disposition; full-condition C4 repetition remains a
+separate acceptance question. The completed greedy canary supplies no independent
+task qualification or native sampled/vision result.
 
 The workflow accepts only an explicit manual
 first-attempt dispatch on received `edithatogo/models_lang` main. It selects

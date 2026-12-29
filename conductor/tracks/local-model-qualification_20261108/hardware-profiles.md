@@ -87,3 +87,69 @@ contract were received in #80. The exact checksum producer review is received
 in Repository Standards #772; consumer pin receiving and a fresh full-history
 audit remain required before another manual native observation. Personal-device testing remains the
 user's local follow-up. Sampled and vision native results remain absent.
+
+## Receiving and audit update after #81 — 29 December 2026
+
+The preceding entries remain historical checkpoints. [PR #81](https://github.com/edithatogo/models_lang/pull/81)
+received the exact Repository Standards #772 pin and offline sampled replay at
+`0c6921281761e7c4829e18a3548d3aaa5ddd3b8c`. Its eight applicable PR checks
+and all six receiving push workflows passed; two automatic native jobs were
+skipped. The [fresh manual full-history audit](https://github.com/edithatogo/models_lang/actions/runs/52501907316/job/162425681522)
+on that source, attempt 1, succeeded with 18 detected / 18 reviewed / zero
+blocking Gitleaks findings. Presidio covered 497/501 files, with 208 advisories
+and zero blocking findings. Four historical binary gaps remain, as listed in
+the [current QS-04 audit note](../qualification-system_20261229/qs04-devices-runtimes.md#consumer-81-received-full-history-audit-completed).
+The original failed audit and both native failures remain unchanged.
+
+The [third native greedy job](https://github.com/edithatogo/models_lang/actions/runs/52502286928/job/162427170265)
+is in progress on that exact source, manual attempt 1; no result is known.
+Received source and an active hosted job establish no additional device
+support or decoder-fidelity result. Personal-device testing remains the user's
+local follow-up, with no connection provisioning requested. Sampled and vision
+native results remain absent.
+
+## Third greedy run independently verified — 29 December 2026
+
+The preceding in-progress entry is retained as a historical checkpoint.
+[Run 52502286928](https://github.com/edithatogo/models_lang/actions/runs/52502286928/job/162427170265)
+completed on received source `0c6921281761e7c4829e18a3548d3aaa5ddd3b8c`,
+manual attempt 1. Independent verification confirmed 64/64 arms complete,
+16/16 pairs matching returned tokens and stop types per method, positive draft
+activity in every accelerated arm, and all cleanup/rest proofs. Archive and
+registry receiving remain pending. The original receipt retains
+`native_qualification: false` and `admission: none`.
+
+This is one complete hosted greedy observation; C4 run-twice reproducibility
+remains open. Both earlier failed native runs remain unchanged. The result
+does not establish personal-device support, sampled/vision behavior or
+independent task quality. Personal-device testing remains the user's local
+follow-up. Detailed counts and remaining receiving work are in the
+[current QS-04 note](../qualification-system_20261229/qs04-devices-runtimes.md#third-native-greedy-observation-independently-verified).
+
+## Fourth greedy repeat and two actual hosts — 29 December 2026
+
+The preceding checkpoints remain unchanged. The
+[fourth-run record](../qualification-system_20261229/evidence/native-greedy-20261229/run-52505309411/README.md)
+on source `a821010dd77dd107ccb457929ac8157a6c85b5dc` preserves a failed
+result: 38 completed, one failed and 25 unattempted arms. DFlash2 completed
+16/16 matching pairs; DSpark completed 3/16 before a missing live cleanup RSS
+observation. All attempted cleanup/rest and zero-exit proofs remain valid;
+they do not repair that failure. The underlying reader exception is unknown.
+
+| Actual run | Observed CPU | Selected CPU library |
+| --- | --- | --- |
+| `52502286928` | Xeon Platinum 8573C | `libggml-cpu-sapphirerapids.so` |
+| `52505309411` | Xeon Platinum 8370C | `libggml-cpu-icelake.so` |
+
+Both hosts were standard public Ubuntu 24.04 x86_64 allocations with four
+CPUs. The independent comparison matches all 32 corresponding DFlash2 output
+token arrays, contents, stops, prompt identities and scoring records. This
+supports repeated output under the declared public host class, not identical
+device/backend replication. DSpark and the full condition have only one
+complete run. No personal-device support or general performance claim follows.
+
+The evidence and thirteen-record functional registry are prepared for receiving.
+Diagnostic-only and disabled sampled source are not yet received; sampled
+activation, vision and task qualification remain open. Personal-device inventory
+and runtime testing remain the user's local follow-up, with no connection
+provisioning requested.

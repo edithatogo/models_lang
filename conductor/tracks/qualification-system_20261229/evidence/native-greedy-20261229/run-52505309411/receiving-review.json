@@ -1,0 +1,232 @@
+{
+  "admission": "none",
+  "arm_status_counts": {
+    "completed": 38,
+    "failed": 1,
+    "not_attempted": 25
+  },
+  "conditions": [
+    {
+      "all_accelerated_completed_with_draft_activity": true,
+      "arms": {
+        "accelerated": {
+          "completed_scored": 16,
+          "correct": 14,
+          "draft_activity_observed": 16,
+          "draft_activity_unknown": 0,
+          "draft_activity_zero": 0,
+          "scheduled": 16,
+          "status_counts": {
+            "cancelled": 0,
+            "completed": 16,
+            "failed": 0,
+            "not_attempted": 0,
+            "timed_out": 0,
+            "unknown": 0,
+            "unsupported": 0
+          },
+          "valid_json": 16
+        },
+        "baseline": {
+          "completed_scored": 16,
+          "correct": 14,
+          "draft_activity_observed": null,
+          "draft_activity_unknown": null,
+          "draft_activity_zero": null,
+          "scheduled": 16,
+          "status_counts": {
+            "cancelled": 0,
+            "completed": 16,
+            "failed": 0,
+            "not_attempted": 0,
+            "timed_out": 0,
+            "unknown": 0,
+            "unsupported": 0
+          },
+          "valid_json": 16
+        }
+      },
+      "complete_pairs": 16,
+      "matching_stop_type_pairs": 16,
+      "matching_token_pairs": 16,
+      "method": "dflash2",
+      "planned_pairs": 16,
+      "token_fidelity_complete": true
+    },
+    {
+      "all_accelerated_completed_with_draft_activity": false,
+      "arms": {
+        "accelerated": {
+          "completed_scored": 3,
+          "correct": 2,
+          "draft_activity_observed": 3,
+          "draft_activity_unknown": 0,
+          "draft_activity_zero": 0,
+          "scheduled": 16,
+          "status_counts": {
+            "cancelled": 0,
+            "completed": 3,
+            "failed": 1,
+            "not_attempted": 12,
+            "timed_out": 0,
+            "unknown": 0,
+            "unsupported": 0
+          },
+          "valid_json": 3
+        },
+        "baseline": {
+          "completed_scored": 3,
+          "correct": 2,
+          "draft_activity_observed": null,
+          "draft_activity_unknown": null,
+          "draft_activity_zero": null,
+          "scheduled": 16,
+          "status_counts": {
+            "cancelled": 0,
+            "completed": 3,
+            "failed": 0,
+            "not_attempted": 13,
+            "timed_out": 0,
+            "unknown": 0,
+            "unsupported": 0
+          },
+          "valid_json": 3
+        }
+      },
+      "complete_pairs": 3,
+      "matching_stop_type_pairs": 3,
+      "matching_token_pairs": 3,
+      "method": "dspark",
+      "planned_pairs": 16,
+      "token_fidelity_complete": false
+    }
+  ],
+  "cross_run_comparison": {
+    "actual_cpu_backend_libraries_identical": false,
+    "actual_cpu_model_identical": false,
+    "archive_member": "review/dflash2-cross-run-comparison.json",
+    "cross_run_matching_contents": 32,
+    "cross_run_matching_prompt_and_scoring_records": 32,
+    "cross_run_matching_stop_types": 32,
+    "cross_run_matching_token_sequences": 32,
+    "scheduled_method_arms_per_run": 32,
+    "scheduled_method_pairs_per_run": 16,
+    "scope": "Two independently verified complete DFlash2 method schedules under the same declared four-CPU public Ubuntu condition, pinned runtime archive/assets, frozen prompts/configuration/schedule, with different actual CPU models and selected CPU backend libraries. This is not a second complete full 64-arm run or an identical-hardware/backend replication.",
+    "sha256": "3b4cdaa0400859b26af88944c251d33a9fd453046d0cbcd9e47eb54de9c87430",
+    "size_bytes": 26553
+  },
+  "declared_collector_sources_verified": 8,
+  "evidence_kind": "derived_native_receiving_review",
+  "failed_arm": {
+    "accepted_draft_tokens": null,
+    "arm": "accelerated",
+    "child_exit_code": 0,
+    "cleanup_confirmed": true,
+    "cleanup_exit_observation": null,
+    "correct": null,
+    "decode_ms": null,
+    "maximum_between_sample_gap_seconds": 0.254462847999946,
+    "method": "dspark",
+    "minimum_observed_available_bytes": 14476853248,
+    "observed_peak_rss_bytes": 2522726400,
+    "ordinal": 38,
+    "parent_failure": {
+      "reason": "ValueError: native resource observation unavailable",
+      "status": "failed"
+    },
+    "prefill_ms": null,
+    "proposed_draft_tokens": null,
+    "reason": "ValueError: native resource observation unavailable",
+    "resource_observation_error": {
+      "available_bytes": 15425052672,
+      "kind": "invalid_resource_tuple",
+      "phase": "cleanup",
+      "rss_bytes": null
+    },
+    "rest_completed": true,
+    "retained_resource_samples": 19,
+    "sample_interval_within_one_second": true,
+    "status": "failed",
+    "terminal_evidence_error": null,
+    "terminal_resource_observation": {
+      "available_bytes": 14482214912,
+      "observed_at": 388.150579893,
+      "rss_bytes": 2522726400
+    },
+    "valid_json": null,
+    "whole_task_ms": 1487.9265640000199
+  },
+  "failure_limit": "Underlying RSS reader exception was discarded by the original collector. No specific process or thread transition is established. The later successful exit does not repair the failed live cleanup observation.",
+  "functional_endpoint": "DFlash2 completed all 16 method pairs; DSpark completed only 3 of 16. The overall 64-arm condition remains failed/incomplete.",
+  "inventory_collector_sources_verified": 3,
+  "job_log_sha256": "5a337ca94b3d7a397cd80dfbde73396bf5bec3338d76cd75d8501294142c53a7",
+  "limitations": [
+    "Run/job identity relies on the explicitly supplied retrieval provenance; this tool makes no GitHub request.",
+    "Hashes establish retained-byte consistency, not new execution, physical-device authenticity, or task qualification.",
+    "Temporary weights and runtime binaries were deleted by the run; only their retained identity/verification records are checked.",
+    "Diagnostic excerpts do not verify absent full-file bytes; only complete logs enter the existing receipt binder.",
+    "Resources are sampled observations, not a proven true peak; gaps before the first and after the last sample are not reconstructed.",
+    "The original collector retains successful HTTP bodies; transport/non-200 failure bodies may be unavailable.",
+    "Failed and unknown ledger outcomes are preserved even when a worker retained a valid response.",
+    "Only DFlash2 has two complete method schedules with matching outputs; DSpark and the full 64-arm condition have one complete run.",
+    "Actual CPUs and selected backend libraries differ between the two runs; identical-hardware/backend replication is not established.",
+    "Eight authored fixtures and repeats provide zero independently adjudicated task groups. Agent review provides no independent task labels.",
+    "The registry verifies local receiving-file hashes; it does not fetch or authenticate the externally archived bytes.",
+    "No general speedup, sampled/vision, personal-device, task or service qualification is established."
+  ],
+  "model_or_runtime_execution_during_review": false,
+  "native_job_id": 162437474216,
+  "native_qualification": false,
+  "original_files_modified": false,
+  "producer_manifest_full_file_bytes_verified": 646,
+  "producer_manifest_identity_links_verified": 647,
+  "raw_http_wrappers_verified": 195,
+  "recorded_canary_fidelity_complete": false,
+  "recorded_completion_dispatches_unknown": 0,
+  "recorded_completion_requests_with_received_response": 39,
+  "recorded_failure": "ValueError: native resource observation unavailable",
+  "recorded_inference_executed": true,
+  "recorded_run_status": "failed",
+  "resources": {
+    "all_attempted_child_exits_zero": true,
+    "all_attempted_cleanup_and_rest_confirmed": true,
+    "attempted_arms": 39,
+    "energy_joules": null,
+    "maximum_between_sample_gap_seconds": 0.25534609700002875,
+    "maximum_observed_rss_bytes": 2541703168,
+    "minimum_observed_available_bytes": 14050922496,
+    "retained_samples": 703,
+    "temperature_celsius": null,
+    "true_peak_measured": false
+  },
+  "retrieval_witness": {
+    "archive_member": "review/receiving-witness.json",
+    "sha256": "198059b4c06c4159135c412e53947b36e21e70e091bfc9e95521ef8bb05e1687",
+    "size_bytes": 2195
+  },
+  "review_roles": [
+    "Primary agent: GitHub retrieval/source identity and archive byte preservation.",
+    "Separate CI agent: source-bound read-only reconstruction, scorer/binder, lifecycle and cross-run comparison.",
+    "Separate training agent: retained cleanup failure and received control-flow review."
+  ],
+  "run_attempt": 1,
+  "run_id": 52505309411,
+  "schema_version": 1,
+  "source_compatibility": {
+    "archive_member": "review/source-compatibility.json",
+    "sha256": "4ec64718dc243849df5db47eaca54d7ec3dada04718ecd0f91b32b28552c59b7",
+    "size_bytes": 22576
+  },
+  "source_sha": "a821010dd77dd107ccb457929ac8157a6c85b5dc",
+  "source_tree": "7fb4156cf0eb83aefd57731f028fcf3a65263b16",
+  "source_url": "https://github.com/edithatogo/models_lang/actions/runs/52505309411/job/162437474216",
+  "temporary_assets_removed": true,
+  "top_level_completion_and_fidelity_accounting_verified": true,
+  "verification": "consistent_saved_evidence",
+  "verification_report": {
+    "archive_member": "review/native-verification.json",
+    "sha256": "b154fa034b33b82e0ba097f418a8d09ff2212b9c993001f80328b17a9aae256e",
+    "size_bytes": 47155
+  },
+  "verifier_source_sha256": "e43675ad972b6878c62e221eedc75ce07d99a87c24e08e838b0871573d27c501"
+}
