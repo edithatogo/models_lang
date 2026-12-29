@@ -70,3 +70,20 @@ testing are now the user's local follow-up using the collection instructions.
 No connection provisioning is requested. Hosted runtime work continues
 separately, and returned local receipts will require validation before any
 device or model support claim.
+
+## Native evidence update after #80 — 29 December 2026
+
+The earlier reconciliation above is retained as a historical checkpoint.
+The [current QS-04 evidence matrix](../qualification-system_20261229/qs04-devices-runtimes.md)
+now includes corrected text load readiness for all three profiles in run
+`52479507213` and two preserved native greedy failures. The later greedy run
+`52484516541` completed five arms, failed one and left 58 unattempted; two of
+16 DFlash2 pairs matched tokens and stop types with positive draft activity.
+DSpark was not reached. These observations do not establish complete decoder
+fidelity, task quality or support on any personal device.
+
+Lifecycle and terminal-accounting corrections and the held sampled source
+contract were received in #80. The exact checksum producer review is received
+in Repository Standards #772; consumer pin receiving and a fresh full-history
+audit remain required before another manual native observation. Personal-device testing remains the
+user's local follow-up. Sampled and vision native results remain absent.
