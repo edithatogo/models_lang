@@ -232,3 +232,20 @@ python -m mypy --strict src/models_lang_decisions
 ```
 
 These commands perform no model downloads, trained execution or workflow dispatch.
+
+## Observed functional execution — 29 December 2026
+
+[Run 52437603316](https://github.com/edithatogo/models_lang/actions/runs/52437603316)
+from received source `960c5b3d8d21398532200169c6c5bc6f0944687e` passed the
+frozen eight-request, 100-answer canary. Actual native work took 156.946 seconds;
+the longest request took 27.875 seconds, and verified kernel memory peaked at
+1,202,970,624 bytes under the unchanged 6 GiB cap. Final worker exit,
+terminal-memory proof and owned cleanup were all confirmed.
+
+The exact saved-response consumer replay also passed, preserving all original
+bindings and native score semantics. All eight decisions requested maintainer
+review, so the conditional reranker prepared no request. These observations
+establish functional execution and integration for this frozen workload; they
+supply no accuracy, calibration or ranking-benefit estimate. See the
+[complete Conductor receipt](../conductor/tracks/local-model-qualification_20261108/liquid-cpu-functional-receipt-20261229.md)
+for original artifact identity, receiving status and remaining qualification.
