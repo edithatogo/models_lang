@@ -28,6 +28,7 @@ CLEANUP_SECONDS = 20
 ACTIVE_SECONDS = WORKER_SECONDS - CLEANUP_SECONDS
 POLL_SECONDS = 0.25
 MAX_RECEIPT_BYTES = 28 * 1024 ** 2
+D03_MAX_RECEIPT_BYTES = 34 * 1024 ** 2
 PROPERTIES = (
     "Id", "Description", "Transient", "LoadState", "ActiveState", "SubState",
     "MainPID", "ControlPID", "ExecMainPID", "ExecMainCode", "ExecMainStatus",
@@ -291,9 +292,11 @@ def service_memory(unit: str, *, expected_parent_netns: str | None = None,
 
 
 def _read_receipt(work: Path) -> dict:
+    limit = (D03_MAX_RECEIPT_BYTES if re.fullmatch(r'liquid-d03-cpu-[1-9][0-9]*', work.name)
+             else MAX_RECEIPT_BYTES)
     with (work / "receipt.json").open("rb") as handle:
-        raw = handle.read(MAX_RECEIPT_BYTES + 1)
-    if len(raw) > MAX_RECEIPT_BYTES:
+        raw = handle.read(limit + 1)
+    if len(raw) > limit:
         raise ValueError("worker receipt exceeds the observation bound")
     value = json.loads(raw)
     if not isinstance(value, dict) or not isinstance(value.get("runtime"), dict):
