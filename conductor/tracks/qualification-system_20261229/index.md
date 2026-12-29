@@ -477,3 +477,9 @@ The next agent should read this current ledger, then the exact linked receipts,
 and advance the first unblocked acceptance item. Do not replay resolved runtime
 repairs, overwrite historical evidence, reopen the recorded Liquid use-specific
 approval, or claim actual-device/model quality from configuration alone.
+
+
+### QS-03 D03 execution candidate (29 December)
+
+See [the frozen D03 producer condition and receiving boundary](./d03-producer-execution-20261229.md).
+The candidate implements a distinct ten-request/111-question path, not a change to the historical eight-request condition. Hosted source checks, ordinary receiving, native execution and downstream paired evaluation remain separate gates.
