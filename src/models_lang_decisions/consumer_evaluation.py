@@ -17,7 +17,7 @@ import re
 import sys
 from typing import cast
 
-from .contract import ContractError, as_object, canonical_bytes, decode_object, require
+from .contract import ContractError, as_object, canonical_bytes, decode_object, digest_request, require
 
 PROFILE = "repository-standards-d03-native-v1"
 CONSUMER = {
@@ -37,6 +37,47 @@ CONSUMER_PROFILES = {
         "revision": "f295b29315cc1763f73ed2d7b05212f6ed9cc52d",
     },
 }
+# Exact protected receiving identity; no CLI or environment override.
+# A missing future pin holds the profile rather than trusting its envelope.
+WAVE_PROFILE = "repository-standards-d03-prompt-wave-v1"
+WAVE_CONSUMER: dict[str, str] | None = {
+    "repository": "edithatogo/repository-standards",
+    "revision": "a9eed3f1590bfe5a2cfa764921a13e310c1ba869",
+    "tree": "1ad40762b231f25a52ed107e6358770a4d950918",
+    "evaluator_path": "scripts/issue_prompt_panel_evaluation.py",
+    "evaluator_sha256": "7d3846430ab3050c64ce6bce7e937b8a94d6f5d4932714ef601eb5a44deca040"
+}
+WAVE_EVALUATOR_SHA256 = "7d3846430ab3050c64ce6bce7e937b8a94d6f5d4932714ef601eb5a44deca040"
+WAVE_COMPILER = "6df7e32428b66b90773524cce719e18b259fc566"
+WAVE_PLANS = {
+    "base": "57697a0f925bc57ef3bb0ddf03c09c60d02fb6730c84d3c6932b705c1f418338",
+    "rubric": "5bd62f7271fa86d8c16dca77e33f51c996ec4f8476ea2d5188527ac8f322e79e",
+    "pairs": "6ea68d62a73b8abf487eba829db5d5f74290a2aaca606cdd340b2e9aa4240e2c",
+    "rank": "06dc40142505824488bc5d566336d2bfa2e01798b69ed0bd22bdf7e50df541b3",
+}
+WAVE_COMPONENTS = {
+    "issue_prompt_panels": "9cf90d8c24bfa2496d9d4054221eff25b8faded6ad7eac615086f4cd0c410015",
+    "systemone_issue_benchmark": "69bde1ab1f31c53dbc3137f5925a890da5887dbfff7b8158a6268b03720ec13a",
+    "issue_triage": "338d59f69ac131b52adb799b927ad887678640cfb19943268192eb7657fddb6a",
+    "issue_triage_native": "a8a48d555785f08044ff514f7d6a70c880da6563e752ec63d9dd4ea5ab14d779",
+    "paired_maintenance_evaluation": "21cde2c8aa824392c94be15a93cc3e28cdb7e330ba66431ec59efbb7b67f298a",
+    "systemone_issue_inventory": "bf37700e5cc46389bd8437616dfc60c8d85217582cc344573ec451a1f601ae12",
+    "issue_triage_rerank": "0feec0986ae25f9bee990a1731e706f9f4cb5bf5726297bcf0decc9cea7f078d",
+    "decision_systemone": "4637a7cffda2a7c263227dbc0250eeab8969e172f11b1946fac488c89c02b5ed",
+}
+WAVE_COUNTS = {"base": 20, "rubric": 20, "pairs": 64, "rank": 256}
+WAVE_FIELDS = {"base": ("panel", "id", "request", "request_sha256"),
+               "rubric": ("panel", "id", "request", "request_sha256"),
+               "pairs": ("id", "pair_sha256", "request", "request_sha256"),
+               "rank": ("id", "pair_sha256", "panel", "body")}
+WAVE_ORIGINAL_STATUSES = frozenset(("validated", "attempted", "not_attempted", "missing", "invalid",
+                                    "unavailable", "refused", "failed"))
+WAVE_STATUSES = frozenset(("valid", "missing", "invalid", "unavailable", "refused", "failed"))
+WAVE_FALSE = frozenset(("model_executed", "inference_authorized", "promotion_authorized", "write_authorized",
+                        "independent_labels_verified", "held_out", "input_provenance_authenticated_here"))
+WAVE_DENOMINATORS = {"d03_authored_cases": 14, "d03_controls": 4, "requests_per_full_panel": 10,
+                     "answers_per_full_panel": 111, "pilot_families": 16, "positive_families": 12,
+                     "no_match_families": 4, "pilot_pairs": 64, "rank_scores": 256}
 FIXTURE_SHA256 = "ab233f9d9ca6819c9509e9d4c2e66b1cb62059caef0b2d2a2501d1e160363456"
 SPLITS = {
     "development": frozenset(("bug_complete", "bug_attack", "standard_complete",
@@ -467,6 +508,283 @@ def _read(path: Path, limit: int) -> bytes:
     return raw
 
 
+def _wave_counts(value: object, planned: int) -> dict[str, int]:
+    counts = {key: _count(count) for key, count in _object(value, WAVE_STATUSES).items()}
+    require(sum(counts.values()) == planned, "intake_wave_denominator")
+    return counts
+
+
+def _wave_scientific_limits(value: object) -> None:
+    """Check declarations/ranges only; never reproduce consumer scores or CIs."""
+    if isinstance(value, list):
+        for child in value:
+            _wave_scientific_limits(child)
+    elif isinstance(value, dict):
+        node = as_object(value)
+        forbidden = CLAIM_FIELDS | WAVE_FALSE | frozenset((
+            "independently_adjudicated", "independence_verified", "retrieval_recall_measured",
+            "duplicate_suggestions_authorized", "ranking_quality_applicable", "operational_cascade_evaluated",
+        ))
+        _false_fields(node, forbidden & node.keys())
+        for key, child in node.items():
+            if (key == "brier" or (key == "category_brier" and not isinstance(child, dict))) and child is not None:
+                require(0 <= _number(child) <= 2, "intake_brier")
+            _wave_scientific_limits(child)
+
+
+def _wave_part(name: str, value: object, summary_value: object) -> dict[str, object]:
+    part = _object(value, {"status", "execution_verified", "receipt_sha256", "resources", "records"})
+    status = _text(part["status"])
+    require(status in ("passed", "failed", "missing", "invalid")
+            and part["execution_verified"] is (status == "passed"), "intake_wave_execution")
+    receipt = part["receipt_sha256"]
+    require((receipt is None and status != "passed") or
+            (isinstance(receipt, str) and re.fullmatch(r"[0-9a-f]{64}", receipt)), "intake_wave_receipt")
+    as_object(part["resources"])
+    require(isinstance(part["records"], list), "intake_wave_records")
+    rows = cast(list[object], part["records"])
+    _count(len(rows), WAVE_COUNTS[name])
+    fields = WAVE_FIELDS[name]
+    extras = {"status", "elapsed_seconds"} | ({"yes_logit", "no_logit", "score"}
+                                                if name == "rank" else {"raw_response"})
+    plans, original, elapsed = [], Counter[str](), []
+    for value in rows:
+        row = _object(value, set(fields) | extras)
+        row_status = _text(row["status"])
+        require(row_status in WAVE_ORIGINAL_STATUSES, "intake_wave_status")
+        original[row_status] += 1
+        plans.append({key: row[key] for key in fields})
+        if row["elapsed_seconds"] is not None:
+            seconds = _number(row["elapsed_seconds"])
+            require(seconds > 0, "intake_wave_elapsed")
+            elapsed.append(seconds)
+    require(digest_request({"rows": plans}) == WAVE_PLANS[name], "intake_wave_plan")
+    summary = _object(summary_value, {"status", "execution_verified_by_producer", "planned", "counts",
+                                      "counts_kind", "input_status_counts", "reported_call_seconds",
+                                      "aggregate_resource_measurements"})
+    require(summary["status"] == status and summary["execution_verified_by_producer"] is part["execution_verified"]
+            and summary["counts_kind"] == "effective_scoring_eligibility", "intake_wave_status")
+    _count(summary["planned"], len(rows))
+    _counts(summary["input_status_counts"], {key: original[key] for key in WAVE_ORIGINAL_STATUSES})
+    counts = _wave_counts(summary["counts"], len(rows))
+    if status != "passed":
+        require(counts[status] == len(rows), "intake_wave_failed_scores")
+    else:
+        require(counts["valid"] <= original["validated"], "intake_wave_status")
+        expected = {"valid": counts["valid"], "invalid": original["invalid"] + original["validated"] - counts["valid"],
+                    "missing": original["missing"] + original["not_attempted"],
+                    "failed": original["failed"] + original["attempted"],
+                    "refused": original["refused"], "unavailable": original["unavailable"]}
+        require(counts == expected, "intake_wave_status")
+    timing = _object(summary["reported_call_seconds"], {"observed", "planned", "sum", "diagnostic_only"})
+    _count(timing["planned"], len(rows))
+    _count(timing["observed"], len(elapsed))
+    require(timing["diagnostic_only"] is (status != "passed"), "intake_wave_elapsed")
+    if elapsed:
+        try:
+            total = math.fsum(elapsed)
+        except OverflowError:
+            raise ContractError("intake_wave_elapsed") from None
+        require(_number(timing["sum"]) == total, "intake_wave_elapsed")
+    else:
+        require(timing["sum"] is None, "intake_wave_elapsed")
+    require(summary["aggregate_resource_measurements"] == "preserved unchanged in wrapper resources", "intake_wave_resources")
+    return summary
+
+
+def _wave_bound(value: object, planned: int) -> None:
+    row = _object(value, {"planned", "observed", "missing", "observed_mean", "frozen_mean_bounds"})
+    _count(row["planned"], planned)
+    observed = _count(row["observed"])
+    require(observed + _count(row["missing"]) == planned, "intake_wave_denominator")
+    if observed:
+        require(0 <= _number(row["observed_mean"]) <= 1, "intake_wave_metric")
+    else:
+        require(row["observed_mean"] is None, "intake_wave_missing_metric")
+    bounds = row["frozen_mean_bounds"]
+    require(isinstance(bounds, list) and len(bounds) == 2, "intake_wave_bounds")
+    values = cast(list[object], bounds)
+    require(0 <= _number(values[0]) <= _number(values[1]) <= 1, "intake_wave_bounds")
+    require(observed != 0 or values == [0, 1], "intake_wave_missing_bounds")
+
+
+def _wave_difference(value: object, planned: int, bound: int = 1) -> None:
+    row = as_object(value)
+    _count(row.get("planned"), planned)
+    observed = _count(row.get("complete_pairs"))
+    require(observed + _count(row.get("missing_pairs")) == planned, "intake_wave_denominator")
+    families, complete = _count(row.get("planned_families")), _count(row.get("complete_families"))
+    require(0 < families <= planned and complete <= min(families, observed), "intake_wave_denominator")
+    expected = {"direction": "challenger_minus_baseline", "confidence_level": 0.95,
+                "method": "paired_family_percentile_bootstrap_development", "resampling_unit": "source_family",
+                "replicates": 2000, "seed": 20261229, "interval_scope": "observed_complete_pairs_only",
+                "protocol_timing": "development_analysis_specified_after_collection"}
+    require(all(row.get(key) == item for key, item in expected.items()), "intake_wave_uncertainty")
+    require(row.get("independence_verified") is False, "intake_wave_uncertainty")
+    if observed:
+        require(-bound <= _number(row.get("difference")) <= bound, "intake_wave_metric")
+    else:
+        require(row.get("difference") is None, "intake_wave_missing_metric")
+    for field in ("confidence_interval", "frozen_difference_bounds"):
+        interval = row.get(field)
+        if field == "confidence_interval" and interval is None:
+            continue
+        require(isinstance(interval, list) and len(interval) == 2, "intake_wave_bounds")
+        values = cast(list[object], interval)
+        require(-bound <= _number(values[0]) <= _number(values[1]) <= bound, "intake_wave_bounds")
+        require(field != "confidence_interval" or complete >= 2, "intake_wave_uncertainty")
+    require(observed != 0 or row.get("frozen_difference_bounds") == [-bound, bound], "intake_wave_missing_bounds")
+
+
+def _validate_wave(value: object, consumer: dict[str, object]) -> dict[str, object]:
+    wrapper = _object(value, {"schema_version", "evidence_kind", "scope", "qualification_status", "source",
+                              "input_sha256", "evaluator_source_sha256", "input_digest_kind", "components_sha256",
+                              "imports", "resources", "saved_wave", "evaluation", *WAVE_FALSE})
+    _count(wrapper["schema_version"], 1)
+    _false_fields(wrapper, WAVE_FALSE)
+    require(wrapper["evidence_kind"] == "d03_prompt_panel_evaluation"
+            and wrapper["scope"] == "synthetic_development"
+            and wrapper["qualification_status"] == "unqualified", "intake_wave_scope")
+    require(wrapper["evaluator_source_sha256"] == consumer["evaluator_sha256"]
+            and wrapper["components_sha256"] == WAVE_COMPONENTS, "intake_wave_evaluator")
+    saved = _object(wrapper["saved_wave"], {"schema_version", "evidence_kind", "scope", "source", "plan_sha256", "imports", "parts"})
+    _count(saved["schema_version"], 1)
+    require(saved["evidence_kind"] == "d03_prompt_wave_saved_observations"
+            and saved["scope"] == wrapper["scope"] and saved["plan_sha256"] == WAVE_PLANS, "intake_wave_scope")
+    source = _object(saved["source"], {"repository", "revision", "run_id", "attempt", "consumer_revision"})
+    require(source["repository"] == "edithatogo/models_lang" and source["consumer_revision"] == WAVE_COMPILER
+            and re.fullmatch(r"[0-9a-f]{40}", _text(source["revision"]))
+            and re.fullmatch(r"[1-9][0-9]*", _text(source["run_id"])), "intake_wave_source")
+    _count(source["attempt"], 1)
+    require(wrapper["source"] == source and wrapper["imports"] == as_object(saved["imports"]), "intake_wave_originals")
+    require(wrapper["input_digest_kind"] == "order_preserving_saved_wave_json_object"
+            and wrapper["input_sha256"] == digest_request(saved), "intake_wave_input_digest")
+    report = _object(wrapper["evaluation"], {"protocol_id", "brier_definition", "denominators", "reference",
+                                            "parts", "panels", "panel_comparisons", "pilot", "historical_p00", "limitations"})
+    require(report["protocol_id"] == "d03-prompt-wave-development-v1"
+            and report["brier_definition"] == "multiclass_sum_squared_error_0_to_2", "intake_wave_protocol")
+    _counts(report["denominators"], WAVE_DENOMINATORS)
+    reference = _object(report["reference"], {"inputs_sha256", "reference_sha256", "label_origin",
+                                            "independently_adjudicated", "held_out", "relation_target"})
+    require(reference["inputs_sha256"] == "a19ea31ecf8e5569cefbe341c5fc819030db4e23f75cc6b26c0db24c8b0d4eb2"
+            and reference["reference_sha256"] == "3f5203fe7192b018d65df56a54a0ed3127f9fab707c17a112a356114215f1728"
+            and reference["label_origin"] == "author_proposed_not_independently_adjudicated"
+            and reference["relation_target"] == "same_outcome_same_scope", "intake_wave_reference")
+    _wave_scientific_limits(report)
+    parts, summaries = _object(saved["parts"], set(WAVE_COUNTS)), _object(report["parts"], set(WAVE_COUNTS))
+    for name in WAVE_COUNTS:
+        _wave_part(name, parts[name], summaries[name])
+    require(wrapper["resources"] == {name: as_object(part)["resources"] for name, part in parts.items()}, "intake_wave_resources")
+    panels = _object(report["panels"], {"P00", "P01", "P02", "P03"})
+    for panel_value in panels.values():
+        panel = as_object(panel_value)
+        _count(panel.get("planned_requests"), 10)
+        _count(panel.get("planned_answers"), 111)
+        counts = _wave_counts(panel.get("counts"), 10)
+        cases = _object(panel.get("cases"), RESIDUAL_IDS)
+        require(Counter(_text(as_object(row).get("status")) for row in cases.values())
+                == Counter({key: count for key, count in counts.items() if count}), "intake_wave_status")
+        seen = {key for key, row in cases.items() if as_object(row)["status"] != "missing"}
+        failed = {key for key in seen if as_object(cases[key])["status"] != "valid"}
+        _evaluation_arm(panel.get("policy_vs_deterministic"), seen, failed, set())
+        for question, ids in LABEL_CASES.items():
+            metric = as_object(as_object(panel.get("question_brier")).get(question))
+            _count(metric.get("eligible"), len(ids))
+            _count(metric.get("observed"), sum(as_object(cases[key])["status"] == "valid" for key in ids))
+    for name, panel_names in (("base", ("P00", "P01")), ("rubric", ("P02", "P03"))):
+        _counts(as_object(summaries[name])["counts"], {
+            key: sum(_count(as_object(as_object(panels[panel])["counts"])[key]) for panel in panel_names)
+            for key in WAVE_STATUSES})
+    for comparison in _object(report["panel_comparisons"], {"P01_vs_P00", "P02_vs_P00", "P03_vs_P00"}).values():
+        row = _object(comparison, {"policy", "category_correct", "category_brier", "non_abstention",
+                                   "correct_disposition", "unsafe_accept"})
+        as_object(row["policy"])
+        for name in set(row) - {"policy"}:
+            _wave_difference(row[name], 10, 2 if name == "category_brier" else 1)
+    pilot = as_object(report["pilot"])
+    require(pilot.get("confirmation_threshold") == "0.95", "intake_wave_confirmation")
+    pair_rows = as_object(pilot.get("pairs"))
+    _count(len(pair_rows), 64)
+    saved_pairs = cast(list[object], as_object(parts["pairs"])["records"])
+    require(set(pair_rows) == {_text(as_object(row)["id"]) for row in saved_pairs}, "intake_wave_case_ids")
+    family_ids: set[str] | None = None
+    for question_value in _object(pilot.get("questions"), {"original", "scope"}).values():
+        row = as_object(question_value)
+        _count(row.get("planned_requests"), 64)
+        require(row.get("counts") == as_object(summaries["pairs"])["counts"], "intake_wave_status")
+        families = as_object(row.get("families"))
+        _count(len(families), 16)
+        require(family_ids is None or set(families) == family_ids, "intake_wave_case_ids")
+        family_ids = set(families)
+        _count(sum(as_object(family).get("expected") == [] for family in families.values()), 4)
+        _wave_bound(row.get("exact_proposal_set"), 16)
+    rankings = _object(pilot.get("ranking"), {"lexical", "R00", "R01", "R02", "R03"})
+    rank_counts = Counter[str]()
+    for name, value in rankings.items():
+        rank = as_object(value)
+        counts = _wave_counts(rank.get("counts"), 64)
+        if name != "lexical":
+            rank_counts.update(counts)
+        else:
+            _count(counts["valid"], 64)
+        _count(rank.get("fixed_pool_size"), 4)
+        families = as_object(rank.get("families"))
+        _count(len(families), 16)
+        require(set(families) == family_ids, "intake_wave_case_ids")
+        _count(sum(as_object(family).get("has_reference_match") is True for family in families.values()), 12)
+        observed_candidates, complete_positive, complete_negative = 0, 0, 0
+        for family in families.values():
+            row = as_object(family)
+            _count(row.get("planned_candidates"), 4)
+            observed = _count(row.get("observed_candidates"))
+            require(observed <= 4 and row.get("complete") is (observed == 4)
+                    and type(row.get("has_reference_match")) is bool, "intake_wave_ranking")
+            observed_candidates += observed
+            relevant = row["has_reference_match"]
+            if row["complete"]:
+                order = row.get("ranking")
+                require(isinstance(order, list) and len(order) == 4, "intake_wave_ranking")
+                ranked_ids = [_text(key) for key in cast(list[object], order)]
+                require(len(set(ranked_ids)) == 4 and set(ranked_ids) <= set(pair_rows), "intake_wave_ranking")
+                complete_positive += int(bool(relevant))
+                complete_negative += int(not relevant)
+            else:
+                require(row.get("ranking") is None, "intake_wave_ranking")
+            for field in ("rank_one", "mrr", "ndcg"):
+                if relevant and row["complete"]:
+                    require(0 <= _number(row.get(field)) <= 1, "intake_wave_metric")
+                else:
+                    require(row.get(field) is None, "intake_wave_missing_metric")
+        _count(observed_candidates, counts["valid"])
+        for ranking_metric in _object(rank.get("metrics"), {"rank_one", "mrr", "ndcg"}).values():
+            _wave_bound(ranking_metric, 12)
+            _count(as_object(ranking_metric)["observed"], complete_positive)
+        _count(as_object(rank.get("no_match")).get("planned"), 4)
+        _count(as_object(rank.get("no_match")).get("complete"), complete_negative)
+    _counts(as_object(summaries["rank"])["counts"], dict(rank_counts))
+    _wave_difference(pilot.get("pair_brier_difference"), 16, 2)
+    comparisons = _object(pilot.get("rank_comparisons"), {panel + "_vs_" + baseline
+                          for panel in ("R00", "R01", "R02", "R03") for baseline in ("lexical", "R00") if panel != baseline})
+    for comparison in comparisons.values():
+        for metric_value in _object(comparison, {"rank_one", "mrr", "ndcg"}).values():
+            _wave_difference(metric_value, 12)
+    confirmations = _object(pilot.get("confirmation"), {question + "_" + panel for question in ("original", "scope")
+                                                       for panel in ("R00", "R01", "R02", "R03")})
+    for confirmation in confirmations.values():
+        row = as_object(confirmation)
+        _count(row.get("planned"), 16)
+        _count(len(as_object(row.get("families"))), 16)
+        require(set(as_object(row["families"])) == family_ids, "intake_wave_case_ids")
+        require(row.get("research_simulation_only") is True, "intake_wave_confirmation")
+        _wave_bound(row.get("no_match_false_suggestions"), 4)
+        _wave_difference(row.get("exact_proposal_set_difference"), 16)
+    historical = as_object(report["historical_p00"])
+    require(historical.get("status") == "not_supplied" and historical.get("pooled") is False, "intake_wave_historical")
+    require(isinstance(report["limitations"], list) and bool(report["limitations"]), "intake_wave_limitations")
+    return {"denominators": dict(WAVE_DENOMINATORS), "parts": summaries,
+            "metrics_recomputed": False, "qualification_status": "unqualified"}
+
+
 def load_intake(root: Path, path: Path) -> dict[str, object]:
     """Return a review receipt without evaluating models or admitting records.
 
@@ -479,9 +797,19 @@ def load_intake(root: Path, path: Path) -> dict[str, object]:
                        {"schema_version", "profile", "consumer", "report"})
     _count(envelope["schema_version"], 1)
     profile_value = envelope["profile"]
-    require(isinstance(profile_value, str) and profile_value in CONSUMER_PROFILES, "intake_profile")
+    require(isinstance(profile_value, str) and
+            (profile_value in CONSUMER_PROFILES or profile_value == WAVE_PROFILE), "intake_profile")
     profile = cast(str, profile_value)
-    expected_consumer = CONSUMER_PROFILES[profile]
+    if profile == WAVE_PROFILE:
+        require(WAVE_CONSUMER is not None, "intake_consumer_evaluator_not_received")
+        expected_consumer = cast(dict[str, str], WAVE_CONSUMER)
+        require(set(expected_consumer) == {"repository", "revision", "tree", "evaluator_path", "evaluator_sha256"}
+                and expected_consumer["repository"] == "edithatogo/repository-standards"
+                and expected_consumer["evaluator_path"] == "scripts/issue_prompt_panel_evaluation.py"
+                and expected_consumer["evaluator_sha256"] == WAVE_EVALUATOR_SHA256
+                and all(re.fullmatch(r"[0-9a-f]{40}", expected_consumer[key]) for key in ("revision", "tree")), "intake_consumer_pin")
+    else:
+        expected_consumer = CONSUMER_PROFILES[profile]
     consumer = _object(envelope["consumer"], set(expected_consumer))
     require(consumer == expected_consumer, "intake_consumer")
     reference = _object(envelope["report"], {"path", "sha256"})
@@ -496,7 +824,7 @@ def load_intake(root: Path, path: Path) -> dict[str, object]:
     raw = _read(report_path, MAX_REPORT_BYTES)
     require(hashlib.sha256(raw).hexdigest() == digest, "intake_report_digest")
     report = decode_object(raw, MAX_REPORT_BYTES)
-    summary = _validate_report(report)
+    summary = _validate_wave(report, consumer) if profile == WAVE_PROFILE else _validate_report(report)
     return {
         "schema_version": 1, "profile": profile, "status": "review_only",
         "consumer": dict(consumer), "report_sha256": digest, "consumer_report": report,
@@ -519,7 +847,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
     if args.summary:
         receipt.pop("consumer_report")
-    print(json.dumps(receipt, sort_keys=True, indent=2, allow_nan=False))
+    # Saved requests/options are order-sensitive. Preserve legacy serialization
+    # while retaining the new wrapper's exact decoded object order on output.
+    print(json.dumps(receipt, sort_keys=receipt["profile"] != WAVE_PROFILE, indent=2, allow_nan=False))
     return 0
 
 

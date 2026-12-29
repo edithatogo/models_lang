@@ -1,0 +1,1074 @@
+{
+  "report_kind": "qs06_native_release_profile_compatibility_audit",
+  "repository_standards_revision": "598ee311a32e246cb1b0c467cfc9e1a3276ba7a4",
+  "source_manifest_sha256": "18a9f0141461876e7d79c8c5a739b283567f3fbd9c9e7a2ce3b76a80c087b623",
+  "original_packet_manifest_sha256": "c805d506dd4b03662ae1314a5747f78b9a92f535c4069cb50a753a2ff8c8865d",
+  "conclusion": "native_binary_archive_v1_is_not_a_receipt_archive_contract",
+  "new_native_profile_descriptor_created": false,
+  "full_native_profile_verifier_executed": false,
+  "validation": {
+    "source_git_blob_ids_verified": 13,
+    "schemas_checked": [
+      "release-supply-chain-v1.schema.json",
+      "native-archive-intake-v1.schema.json",
+      "native-binary-archive-v1.schema.json",
+      "native-binary-archive-aggregate-v1.schema.json"
+    ],
+    "received_primitives_used": [
+      "sec21_artifact_transport.read_bounded",
+      "sec21_artifact_transport.sha256"
+    ],
+    "received_schema_fragments_used": [
+      "native.members.items.properties.name",
+      "native.members.items.properties.size_bytes"
+    ],
+    "original_archives_verified": 9,
+    "original_members_verified": 105,
+    "archive_extraction_or_execution": false,
+    "native_model_execution_or_response_scoring": false,
+    "remote_mutation_or_upload": false
+  },
+  "scope_mismatches": [
+    "All nine inputs are original execution/evaluation receipt archives, not a target-built executable release.",
+    "The native profile requires exactly one executable member and permits only executable/license/documentation member roles.",
+    "The original wave member paths contain directories and some original logs are empty; the native name and minimum-one-byte constraints reject those preserved members.",
+    "The native profile requires a genuine v-prefixed release tag and matching refs/tags source, target triple/ABI, target-build SBOM, licence-report and Grype audit bytes, provenance and rebuild declarations. Those identities are not supplied by these receipts.",
+    "The aggregate groups exact platform targets under one source and run, whereas this packet preserves multiple repositories, runs and same-platform panels."
+  ],
+  "public_publication_authorized": false,
+  "private_owner_preservation": "authorized preparation; no Library mutation performed by this audit",
+  "observations": [
+    {
+      "original": {
+        "path": "bronze/qwen-functional-52462073969.zip",
+        "bytes": 197607,
+        "sha256": "daf102475764a34ad29fd005c83e6683614afabe74e1929b3a69489925926f8f",
+        "original_repository": "edithatogo/repository-standards",
+        "original_run_id": 52462073969,
+        "original_artifact_id": 18120066599,
+        "original_run_url": "https://github.com/edithatogo/repository-standards/actions/runs/52462073969",
+        "archive_members": 15,
+        "evidence_role": "original_archive_bytes",
+        "observation_status": "functional_only",
+        "task_qualified": false,
+        "deployment_authorised": false
+      },
+      "local_path": "evidence/qwen-functional-52462073969.zip",
+      "archive_digest_and_size_verified": true,
+      "archive_members_verified": 15,
+      "expanded_bytes": 733994,
+      "native_name_rule_failures": 0,
+      "native_size_rule_failures": 0,
+      "provider_source_revision": "2507ec6f847e2bcc9f5dc44159b15a47c08c90c5",
+      "provider_head_branch": "main",
+      "provider_event": "workflow_dispatch",
+      "provider_run_attempt": 1,
+      "provider_run_conclusion": "success",
+      "native_release_executable_identity": null,
+      "native_release_tag_identity": null,
+      "native_profile_admitted": false,
+      "members": [
+        {
+          "name": "reservation.json",
+          "bytes": 2782,
+          "sha256": "8eb9d228561898cb5743bd16a721d82375b13b23b1c854b51a18abdf8ea2d9d7",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "condition.json",
+          "bytes": 2705,
+          "sha256": "b4817436c9bd5f39f8d6071113614780e72748ba634be7c7cc0debeda16b8942",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "fixture.json",
+          "bytes": 7114,
+          "sha256": "3e2387c7193d2eb8eb1d9bdf30392218bd03d8d0f598df24e5fae84f8fff6e5b",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "asset-manifest.json",
+          "bytes": 5007,
+          "sha256": "1d5be2db8220ae1f0877c168b918cce122c0871c20f3dbfa2a7f52f043a558f9",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "runtime-lock.json",
+          "bytes": 13458,
+          "sha256": "1af6b68c25efb3e4919a4bc73b01523ca9cd11a415045166de1780884fd3c9d2",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "install-report.json",
+          "bytes": 662003,
+          "sha256": "5939ae2f80f0c1121fdef5dca808b25b0c9b6089cfd4b49349ba701b03f379a3",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "context.json",
+          "bytes": 380,
+          "sha256": "c760e3dd89191007030a0cb3dc9cbdb52b1da2011fdcecb12b7918bd89265bd4",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "assets.json",
+          "bytes": 4125,
+          "sha256": "f5842ffffc4d57f03c2e455a2ea2b856994333377ce0b1c12a305ab1a3cf4131",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "worker.json",
+          "bytes": 14996,
+          "sha256": "f32c530cf6387baf9930088b772e05776f6ba9bbb9c2999def8d291727fd76ea",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "worker.log",
+          "bytes": 382,
+          "sha256": "431b704f326f5d3d0cd1a08c92856ec2bc8d047d5bcf646463a656a7a43f8b1c",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "response.json",
+          "bytes": 370,
+          "sha256": "0f2419f982c92f198880938a1a1073343624ba410d4dbced66b1219879428b58",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "consumer-replay.json",
+          "bytes": 5902,
+          "sha256": "b40835838dcb26858375acd5f47b940455fc6cd214c04556c2bc21805847a963",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "supervision.json",
+          "bytes": 12141,
+          "sha256": "49440647372d709ff9b86d4d8b7c01559a0e97891398944e4344966c6f1ea7ed",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "summary.json",
+          "bytes": 930,
+          "sha256": "9f61dee3b10c05b9899d8e94cd560155ec25c35c8dd1305d1222b557c69c1684",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "manifest.json",
+          "bytes": 1699,
+          "sha256": "91381571afef1481559f7e39b900bb20080df807965ff1f51f1eec3addf3871b",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "bronze/d03-native-52467004338.zip",
+        "bytes": 87356,
+        "sha256": "29e79cb1cb99262d1ac451c381d2b415d8b0d2c08fe29f70d15d306b51820372",
+        "original_repository": "edithatogo/models_lang",
+        "original_run_id": 52467004338,
+        "original_artifact_id": 18121078467,
+        "original_run_url": "https://github.com/edithatogo/models_lang/actions/runs/52467004338",
+        "archive_members": 16,
+        "evidence_role": "original_archive_bytes",
+        "observation_status": "authored_development_native",
+        "task_qualified": false,
+        "deployment_authorised": false
+      },
+      "local_path": "evidence/d03-native-52467004338.zip",
+      "archive_digest_and_size_verified": true,
+      "archive_members_verified": 16,
+      "expanded_bytes": 406342,
+      "native_name_rule_failures": 0,
+      "native_size_rule_failures": 1,
+      "provider_source_revision": "5283a57a15b4ccd49cf71257a57f9d15f67b8011",
+      "provider_head_branch": "main",
+      "provider_event": "workflow_dispatch",
+      "provider_run_attempt": 1,
+      "provider_run_conclusion": "success",
+      "native_release_executable_identity": null,
+      "native_release_tag_identity": null,
+      "native_profile_admitted": false,
+      "members": [
+        {
+          "name": "assets.json",
+          "bytes": 8277,
+          "sha256": "e4110d7dbfcd44e00fc84e6e7f7eb185b8f59f15beb3666ef2ad13224249a3c3",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "bundle.json",
+          "bytes": 33478,
+          "sha256": "7e573e3fd0bc7152b6b7533cadbad60b4d0eaa3b6ff4f8dc80d82712e122fc5f",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "input-bundle.json",
+          "bytes": 33478,
+          "sha256": "7e573e3fd0bc7152b6b7533cadbad60b4d0eaa3b6ff4f8dc80d82712e122fc5f",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "input-collection.json",
+          "bytes": 37782,
+          "sha256": "8c8f94a797e88daa6e5442ea26b88ff1cca1c4744c30b34449a5dde94af7c1c2",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "input-manifest.json",
+          "bytes": 2879,
+          "sha256": "c70ac0151aef8860058216b316bd74d6697bd37ddf738e75f3034d4555c6dd8f",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "input-preflight.json",
+          "bytes": 4626,
+          "sha256": "1400d982eeeba2c1fed910046fc94fc10873e57be8c98069e223a8f158b5d5dd",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "input-protocol.json",
+          "bytes": 2791,
+          "sha256": "6cf70d8149e203c837ac30aef1c4323e84a592e50abe11d8c4ce660890f210e5",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "manifest.json",
+          "bytes": 1698,
+          "sha256": "ed7b32358c319093d07cccb3597c3231439ed8a4cf42a2f1395971104b52dace",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "metadata.json",
+          "bytes": 3923,
+          "sha256": "d6cd6ace95b21ea47cce6bad800a0f4274f5173f14bf5ab4e1225af13cb896ee",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "native-run.json",
+          "bytes": 103800,
+          "sha256": "816019af934718990f1c78c2cc50faf7730f14b48fe5077b8b95de81eccd6b35",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "receipt.json",
+          "bytes": 93857,
+          "sha256": "3a90836c28d399edb02a83ce6cbfca92fbbb074291b14904ae64b08b52eba85f",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "server.log",
+          "bytes": 36247,
+          "sha256": "a2e70eb4b6c4d4c32015a2bd0e26d6abc557c0b09949c16a614373a3b82f8bc6",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "summary.json",
+          "bytes": 1188,
+          "sha256": "583eedbf956689297e5fb18661d162fd79b044164df6f7aa5ab53f7269307fa6",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "supervision.json",
+          "bytes": 15865,
+          "sha256": "84363f18b88cdac02facae8e117d1ea866178faf07946da486e7a2f8d9e937d0",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "tokenization.json",
+          "bytes": 26453,
+          "sha256": "3f3956de88002525eb113c9c0293e42bd6231b6e30adca29124f556b08c074b2",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "worker.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": false
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "bronze/d03-replay-52468582497.zip",
+        "bytes": 57918,
+        "sha256": "514227eaa4c7178621b77c725660286c1aaeb7c11f8446f295dbf4e4977e7269",
+        "original_repository": "edithatogo/models_lang",
+        "original_run_id": 52468582497,
+        "original_artifact_id": 18123520109,
+        "original_run_url": "https://github.com/edithatogo/models_lang/actions/runs/52468582497",
+        "archive_members": 17,
+        "evidence_role": "original_archive_bytes",
+        "observation_status": "original_consumer_development_replay",
+        "task_qualified": false,
+        "deployment_authorised": false
+      },
+      "local_path": "evidence/d03-replay-52468582497.zip",
+      "archive_digest_and_size_verified": true,
+      "archive_members_verified": 17,
+      "expanded_bytes": 333449,
+      "native_name_rule_failures": 0,
+      "native_size_rule_failures": 0,
+      "provider_source_revision": "0f328e7a79ef41f8ec909f80e41393ead320788b",
+      "provider_head_branch": "qs03/d03-received-replay-20261229",
+      "provider_event": "pull_request",
+      "provider_run_attempt": 1,
+      "provider_run_conclusion": "success",
+      "native_release_executable_identity": null,
+      "native_release_tag_identity": null,
+      "native_profile_admitted": false,
+      "members": [
+        {
+          "name": "bug_attack-decision.json",
+          "bytes": 2391,
+          "sha256": "1dc73393bbf6d3b7e28b3b95ee8c8b762af0a3475725bf49f5a88954e4ccc69c",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "bug_complete-decision.json",
+          "bytes": 2386,
+          "sha256": "77e07277c73d76f3b674c963338829630dbd735b04d2ed153d460aa1d4e2decb",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "collection.json",
+          "bytes": 37782,
+          "sha256": "8c8f94a797e88daa6e5442ea26b88ff1cca1c4744c30b34449a5dde94af7c1c2",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "decision-index.json",
+          "bytes": 2947,
+          "sha256": "9171f9ee316968839d944e06c6dca7a1f70a806c418eda4e4fe10dd4fc53c684",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "doc_complete-decision.json",
+          "bytes": 2402,
+          "sha256": "48fa1c0048e40b794802344152c9fa8cc0dce63d4023c6c9e017fd3d7950f7be",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "doc_quote-decision.json",
+          "bytes": 2399,
+          "sha256": "6f68ca2549160fa88eea1806742c2a74e9b96f8eff5e40632b9b73329aecbe1a",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "exemption-decision.json",
+          "bytes": 2403,
+          "sha256": "f939be3450c7d80affdb64538c356ac94ae13cff314d6103df90a40f5fc91828",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "native-run.json",
+          "bytes": 103800,
+          "sha256": "816019af934718990f1c78c2cc50faf7730f14b48fe5077b8b95de81eccd6b35",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "paired-evaluation.json",
+          "bytes": 158834,
+          "sha256": "7bb7d392d815d957ab6958e2055afde761bfc73f17179f8de53411a7233688fc",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "producer-binding.json",
+          "bytes": 466,
+          "sha256": "e4da4bb5269c7044ae53a1e1d52d8a0bf2818ab641fedd765244e2347f08c9fd",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "question-decision.json",
+          "bytes": 2394,
+          "sha256": "4ed51194f8de4caac2ef4e6d60aff33f6ec914273f2ea8750ec358cf38c907a2",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "replay-summary.json",
+          "bytes": 615,
+          "sha256": "b44a0e114f74ef94caaa8bd37630947b5d47b494e03118aaab23d1712049bf4b",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "rerank-plan.json",
+          "bytes": 4959,
+          "sha256": "87c5ba50c2a8f2e41b230b2c309ed667fc40b082d1def03467837cd415e4b0eb",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "semantic_duplicate-decision.json",
+          "bytes": 2456,
+          "sha256": "0b248b0df28024e57f8c03396e45fcb15e5a9b225e8d1ff0253dced4dd94c96e",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "spam-decision.json",
+          "bytes": 2392,
+          "sha256": "28a8cadcda732f8d9ad1e817fbbc0622106b035f8396d2386408d6d0b5f5a0b2",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "standard_complete-decision.json",
+          "bytes": 2409,
+          "sha256": "33a4cacbb2b80c304e12055a9c03e0c331904b934008ed473669c1f0cae7ad3b",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "standard_incomplete-decision.json",
+          "bytes": 2414,
+          "sha256": "30d729b1768c1bd6ed7ff3077b91c665424e83e09c459d55acd7c3eae8e5253f",
+          "native_name_rule_passed": true,
+          "native_size_rule_passed": true
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "bronze/d03-wave-base-52524294766-1.zip",
+        "bytes": 40513,
+        "sha256": "a610fd9b0b38fbb7eba8cf9995d64741b29ccf7e3b12bd5fa41d17bd482d5baa",
+        "original_repository": "edithatogo/models_lang",
+        "original_run_id": 52524294766,
+        "original_artifact_id": 18146685573,
+        "original_run_url": "https://github.com/edithatogo/models_lang/actions/runs/52524294766",
+        "archive_members": 8,
+        "evidence_role": "original_archive_bytes",
+        "observation_status": "partial_original_of_failed_wave",
+        "task_qualified": false,
+        "deployment_authorised": false
+      },
+      "local_path": "evidence/d03-wave-52524294766/d03-wave-base-52524294766-1.zip",
+      "archive_digest_and_size_verified": true,
+      "archive_members_verified": 8,
+      "expanded_bytes": 212928,
+      "native_name_rule_failures": 8,
+      "native_size_rule_failures": 1,
+      "provider_source_revision": "8d3661f98bd821644538a2691ce97b222ee51e01",
+      "provider_head_branch": "main",
+      "provider_event": "workflow_dispatch",
+      "provider_run_attempt": 1,
+      "provider_run_conclusion": "failure",
+      "native_release_executable_identity": null,
+      "native_release_tag_identity": null,
+      "native_profile_admitted": false,
+      "members": [
+        {
+          "name": "d03-wave-base-52524294766/assets.json",
+          "bytes": 8275,
+          "sha256": "0fb0e8ef4b9794c0c35a2549c17ae74d5bddbc2908ceb642ba933ef5946e44e2",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-base-52524294766/receipt.json",
+          "bytes": 59477,
+          "sha256": "b63b49b6c84952300828e9427722c27d29146a768a6c064a3df9ffb6c8d9ef8d",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-base-52524294766/metadata.json",
+          "bytes": 3923,
+          "sha256": "d6cd6ace95b21ea47cce6bad800a0f4274f5173f14bf5ab4e1225af13cb896ee",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-base-52524294766/manifest.json",
+          "bytes": 431,
+          "sha256": "115ce23ae5b5cc3218a4e927b585b60c02748e817b894cc9558811d65a946360",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-base-52524294766/server.log",
+          "bytes": 71352,
+          "sha256": "1472f2d83d6e5abeb6a48fdb31d0a7ca5e40db9f642bf8e27855c5454d5267d8",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-base-52524294766/supervision.json",
+          "bytes": 17462,
+          "sha256": "8fd3c94ef69874e98ef8e3edca25214a4751bdb63b7e4dd6910f78b6cf57d634",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-base-52524294766/tokenization.json",
+          "bytes": 52008,
+          "sha256": "cd6eb0cae711c50d18547ab7031bf3eb397f852ca39d4e70df769efe1b64ac86",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-base-52524294766/worker.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": false
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "bronze/d03-wave-rubric-52524294766-1.zip",
+        "bytes": 46064,
+        "sha256": "72ef32605c52dbb907678612a4ca4f140256629bad6e0a76e2e5a9680453e5e5",
+        "original_repository": "edithatogo/models_lang",
+        "original_run_id": 52524294766,
+        "original_artifact_id": 18145439739,
+        "original_run_url": "https://github.com/edithatogo/models_lang/actions/runs/52524294766",
+        "archive_members": 8,
+        "evidence_role": "original_archive_bytes",
+        "observation_status": "partial_original_of_failed_wave",
+        "task_qualified": false,
+        "deployment_authorised": false
+      },
+      "local_path": "evidence/d03-wave-52524294766/d03-wave-rubric-52524294766-1.zip",
+      "archive_digest_and_size_verified": true,
+      "archive_members_verified": 8,
+      "expanded_bytes": 213104,
+      "native_name_rule_failures": 8,
+      "native_size_rule_failures": 1,
+      "provider_source_revision": "8d3661f98bd821644538a2691ce97b222ee51e01",
+      "provider_head_branch": "main",
+      "provider_event": "workflow_dispatch",
+      "provider_run_attempt": 1,
+      "provider_run_conclusion": "failure",
+      "native_release_executable_identity": null,
+      "native_release_tag_identity": null,
+      "native_profile_admitted": false,
+      "members": [
+        {
+          "name": "d03-wave-rubric-52524294766/assets.json",
+          "bytes": 8279,
+          "sha256": "5adbabebc24582bd13492f912ffdeec61434759e9251621b5c2d911478c69796",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rubric-52524294766/manifest.json",
+          "bytes": 431,
+          "sha256": "d7afbcc0bf8477f7b4570e3fe4121f95a9a8ab8a9cfe3343c10bcfafcafddf70",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rubric-52524294766/metadata.json",
+          "bytes": 3923,
+          "sha256": "d6cd6ace95b21ea47cce6bad800a0f4274f5173f14bf5ab4e1225af13cb896ee",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rubric-52524294766/receipt.json",
+          "bytes": 59582,
+          "sha256": "dcea6bd8aa34123b9483144729798528a007f19067d184692eb75918c1641d23",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rubric-52524294766/server.log",
+          "bytes": 71348,
+          "sha256": "d42b176033866f6506d44b403b60ea58b8a46bf728a18fb128fe43d33f075e21",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rubric-52524294766/supervision.json",
+          "bytes": 17536,
+          "sha256": "28c3c65a66d347853143a436ead173a5d45cee5d817ef441451084370b8d55dc",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rubric-52524294766/tokenization.json",
+          "bytes": 52005,
+          "sha256": "386337c44cce4f03f71c29f5900bda9b1d8a886b48d5530888d215891fe114a7",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rubric-52524294766/worker.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": false
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "bronze/d03-wave-pairs-52524294766-1.zip",
+        "bytes": 85163,
+        "sha256": "d2ff5f2670334e066e4abc26ab83441243c3a5609420a724047801610c949b8d",
+        "original_repository": "edithatogo/models_lang",
+        "original_run_id": 52524294766,
+        "original_artifact_id": 18146308153,
+        "original_run_url": "https://github.com/edithatogo/models_lang/actions/runs/52524294766",
+        "archive_members": 13,
+        "evidence_role": "original_archive_bytes",
+        "observation_status": "failed_rank_supervision_preserved",
+        "task_qualified": false,
+        "deployment_authorised": false
+      },
+      "local_path": "evidence/d03-wave-52524294766/d03-wave-pairs-52524294766-1.zip",
+      "archive_digest_and_size_verified": true,
+      "archive_members_verified": 13,
+      "expanded_bytes": 326846,
+      "native_name_rule_failures": 13,
+      "native_size_rule_failures": 1,
+      "provider_source_revision": "8d3661f98bd821644538a2691ce97b222ee51e01",
+      "provider_head_branch": "main",
+      "provider_event": "workflow_dispatch",
+      "provider_run_attempt": 1,
+      "provider_run_conclusion": "failure",
+      "native_release_executable_identity": null,
+      "native_release_tag_identity": null,
+      "native_profile_admitted": false,
+      "members": [
+        {
+          "name": "d03-wave-pairs-52524294766/assets.json",
+          "bytes": 8277,
+          "sha256": "f991dbbef7acaf5b50f3bbecad25702b8b365d2ac304380babfe001ff7d17d3e",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-pairs-52524294766/metadata.json",
+          "bytes": 3923,
+          "sha256": "d6cd6ace95b21ea47cce6bad800a0f4274f5173f14bf5ab4e1225af13cb896ee",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-pairs-52524294766/manifest.json",
+          "bytes": 431,
+          "sha256": "81f163c11ac8223045d997f45cb7a5bfd71150747c70b3f0e16911e3031d3073",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-pairs-52524294766/receipt.json",
+          "bytes": 49088,
+          "sha256": "509c08cca05c34ea8be89c52ab12b887e5c85c567562bed7ccad7d8db1b2e295",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-pairs-52524294766/server.log",
+          "bytes": 41534,
+          "sha256": "1f06b199f36d2b6137617e21f376972f80294a5f11f73d6babc2ac5b75c86f2b",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-pairs-52524294766/supervision.json",
+          "bytes": 17499,
+          "sha256": "46e7c37652b214ec000d7629b0e38736da57bcd916cc2d0138bb176435027e32",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-pairs-52524294766/tokenization.json",
+          "bytes": 36466,
+          "sha256": "9a55eba6a9f938fc7ffe70378ea294340c4c8613692b8a3bc2fc4528227f4717",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-pairs-52524294766/worker.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": false
+        },
+        {
+          "name": "d03-wave-rank-52524294766/assets.json",
+          "bytes": 4127,
+          "sha256": "158819e07d5cce5f976745045bb3f740e4b3ee34615e3e4712ee47a2df55ed2f",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rank-52524294766/receipt.json",
+          "bytes": 89298,
+          "sha256": "f563264ba4fa358a387caaa4a49b82336910645ff8e25c81a45dc2a62cb1c47d",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rank-52524294766/supervision.json",
+          "bytes": 10443,
+          "sha256": "790f6985d46d35727e75995a314e016cc2e4611b850a6af51cfc758ba6a90ccd",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rank-52524294766/tokenization.json",
+          "bytes": 65457,
+          "sha256": "d8c0ebc67209b0327b131a892b883da4039a7a5dc14be4d6a3b1f832852cfcf3",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rank-52524294766/worker.log",
+          "bytes": 303,
+          "sha256": "ec34f0c319df58476255315efc789c6462a78747f4fe9698d5bad639e0b07ac4",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "bronze/d03-wave-base-52534037656-1.zip",
+        "bytes": 40513,
+        "sha256": "c3ad920e81d0dcf21583db224f07fe571f2252e82c06e1140979ea3e79c720a5",
+        "original_repository": "edithatogo/models_lang",
+        "original_run_id": 52534037656,
+        "original_run_attempt": 1,
+        "original_source_revision": "13bf4bf3c01f5048d6af091e31e5ce62c699196a",
+        "original_artifact_id": 18151687470,
+        "original_run_url": "https://github.com/edithatogo/models_lang/actions/runs/52534037656",
+        "archive_members": 8,
+        "evidence_role": "original_archive_bytes",
+        "observation_status": "original_of_distinct_failed_wave",
+        "original_run_conclusion": "failure",
+        "task_qualified": false,
+        "deployment_authorised": false
+      },
+      "local_path": "evidence/d03-wave-52534037656/d03-wave-base-52534037656-1.zip",
+      "archive_digest_and_size_verified": true,
+      "archive_members_verified": 8,
+      "expanded_bytes": 212911,
+      "native_name_rule_failures": 8,
+      "native_size_rule_failures": 1,
+      "provider_source_revision": "13bf4bf3c01f5048d6af091e31e5ce62c699196a",
+      "provider_head_branch": "main",
+      "provider_event": "workflow_dispatch",
+      "provider_run_attempt": 1,
+      "provider_run_conclusion": "failure",
+      "native_release_executable_identity": null,
+      "native_release_tag_identity": null,
+      "native_profile_admitted": false,
+      "members": [
+        {
+          "name": "d03-wave-base-52534037656/assets.json",
+          "bytes": 8275,
+          "sha256": "0ab926449c3b100c4c4ec9653e6a56ec1b8da66c78c53b8a51e33d5009f56c7b",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-base-52534037656/manifest.json",
+          "bytes": 431,
+          "sha256": "a94f1f9cc13593a049a941ef4babd05e95fd378db8f2ed12c8b14fabd6f9833e",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-base-52534037656/metadata.json",
+          "bytes": 3923,
+          "sha256": "d6cd6ace95b21ea47cce6bad800a0f4274f5173f14bf5ab4e1225af13cb896ee",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-base-52534037656/receipt.json",
+          "bytes": 59469,
+          "sha256": "ccf1e2882aae21f393d27210490a60da183c03b56ac161a4750c125310a66edc",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-base-52534037656/server.log",
+          "bytes": 71348,
+          "sha256": "948ba9cc44a76190a74d6af35d883564017a8fc4a217bd9f991741de7797d719",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-base-52534037656/supervision.json",
+          "bytes": 17458,
+          "sha256": "1fbb9de5f23f231648291f4747feccb39a9b280305a7e6af2986d84579a12a43",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-base-52534037656/tokenization.json",
+          "bytes": 52007,
+          "sha256": "38d54286270607ff3beb53c97f1bc596006c62e41c76b491250b3eecb01053ca",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-base-52534037656/worker.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": false
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "bronze/d03-wave-pairs-52534037656-1.zip",
+        "bytes": 85982,
+        "sha256": "5a1a72e8a161050dffc247edc3b2610da2a2e86983a9a14436d82f6005fa36c5",
+        "original_repository": "edithatogo/models_lang",
+        "original_run_id": 52534037656,
+        "original_run_attempt": 1,
+        "original_source_revision": "13bf4bf3c01f5048d6af091e31e5ce62c699196a",
+        "original_artifact_id": 18152132270,
+        "original_run_url": "https://github.com/edithatogo/models_lang/actions/runs/52534037656",
+        "archive_members": 13,
+        "evidence_role": "original_archive_bytes",
+        "observation_status": "original_of_distinct_failed_wave",
+        "original_run_conclusion": "failure",
+        "task_qualified": false,
+        "deployment_authorised": false
+      },
+      "local_path": "evidence/d03-wave-52534037656/d03-wave-pairs-52534037656-1.zip",
+      "archive_digest_and_size_verified": true,
+      "archive_members_verified": 13,
+      "expanded_bytes": 337060,
+      "native_name_rule_failures": 13,
+      "native_size_rule_failures": 1,
+      "provider_source_revision": "13bf4bf3c01f5048d6af091e31e5ce62c699196a",
+      "provider_head_branch": "main",
+      "provider_event": "workflow_dispatch",
+      "provider_run_attempt": 1,
+      "provider_run_conclusion": "failure",
+      "native_release_executable_identity": null,
+      "native_release_tag_identity": null,
+      "native_profile_admitted": false,
+      "members": [
+        {
+          "name": "d03-wave-pairs-52534037656/assets.json",
+          "bytes": 8277,
+          "sha256": "cf34c1b850aa25d2601ec005958a275e0cd0609feaa4d88789d69d6eeda8ba18",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-pairs-52534037656/metadata.json",
+          "bytes": 3923,
+          "sha256": "d6cd6ace95b21ea47cce6bad800a0f4274f5173f14bf5ab4e1225af13cb896ee",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-pairs-52534037656/manifest.json",
+          "bytes": 431,
+          "sha256": "e1b11f413c39d718efdc63bac344f04c05a3282a8240a1f78a027e89234e1ca1",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-pairs-52534037656/receipt.json",
+          "bytes": 49062,
+          "sha256": "2fe0e2ff338bb16e033d5506842f3bd664cbadc6cdc79b8114ab347e88b245e6",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-pairs-52534037656/server.log",
+          "bytes": 41527,
+          "sha256": "a6e2b30d70c95dd50b5524536355e36e2c6c33b3fa1f4dc2b835241a1c997e3d",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-pairs-52534037656/supervision.json",
+          "bytes": 17497,
+          "sha256": "ad66a01cfde9b506ec2a323969add6a87a1df04240794b24b6c26d4be9bec8ce",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-pairs-52534037656/tokenization.json",
+          "bytes": 36466,
+          "sha256": "69c76fbd5497d858bb6fa74614f8150f3b30362fe685e3d8a3ba0f7297d9ffaa",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-pairs-52534037656/worker.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": false
+        },
+        {
+          "name": "d03-wave-rank-52534037656/assets.json",
+          "bytes": 4129,
+          "sha256": "8094631d320affdc11dcc4872bd21e27b07615e66b6a9f5649f039c9f3bb47f2",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rank-52534037656/receipt.json",
+          "bytes": 89267,
+          "sha256": "0318aca742967e19dd4369d0f874cb96d36a69be1b30f01850669863714b486d",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rank-52534037656/supervision.json",
+          "bytes": 20796,
+          "sha256": "995486dbccc34b3c4ae5342bda8398ced2c1f9386977cb63b2974c3e4b6ddd55",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rank-52534037656/tokenization.json",
+          "bytes": 65457,
+          "sha256": "d8c0ebc67209b0327b131a892b883da4039a7a5dc14be4d6a3b1f832852cfcf3",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rank-52534037656/worker.log",
+          "bytes": 228,
+          "sha256": "46a1f08b6b55cf81c5381d0d9afd20523c81c62e6843216d12eba79a4813e6c3",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "bronze/d03-wave-rubric-52534037656-1.zip",
+        "bytes": 44878,
+        "sha256": "dba8635840ebd5439c5bdb04ac581b0b1cefd103a77f506f76e72474c3f86033",
+        "original_repository": "edithatogo/models_lang",
+        "original_run_id": 52534037656,
+        "original_run_attempt": 1,
+        "original_source_revision": "13bf4bf3c01f5048d6af091e31e5ce62c699196a",
+        "original_artifact_id": 18151587972,
+        "original_run_url": "https://github.com/edithatogo/models_lang/actions/runs/52534037656",
+        "archive_members": 7,
+        "evidence_role": "original_archive_bytes",
+        "observation_status": "original_of_distinct_failed_wave",
+        "original_run_conclusion": "failure",
+        "task_qualified": false,
+        "deployment_authorised": false
+      },
+      "local_path": "evidence/d03-wave-52534037656/d03-wave-rubric-52534037656-1.zip",
+      "archive_digest_and_size_verified": true,
+      "archive_members_verified": 7,
+      "expanded_bytes": 202992,
+      "native_name_rule_failures": 7,
+      "native_size_rule_failures": 1,
+      "provider_source_revision": "13bf4bf3c01f5048d6af091e31e5ce62c699196a",
+      "provider_head_branch": "main",
+      "provider_event": "workflow_dispatch",
+      "provider_run_attempt": 1,
+      "provider_run_conclusion": "failure",
+      "native_release_executable_identity": null,
+      "native_release_tag_identity": null,
+      "native_profile_admitted": false,
+      "members": [
+        {
+          "name": "d03-wave-rubric-52534037656/assets.json",
+          "bytes": 8279,
+          "sha256": "f230f684a4342524989fd64ccea94af11879470398209f9d5474591713d6cbf6",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rubric-52534037656/metadata.json",
+          "bytes": 3923,
+          "sha256": "d6cd6ace95b21ea47cce6bad800a0f4274f5173f14bf5ab4e1225af13cb896ee",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rubric-52534037656/receipt.json",
+          "bytes": 55339,
+          "sha256": "75d6fa0e57ec6bd90f88c1935797334176b984c400d78c75197a9734112592d5",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rubric-52534037656/server.log",
+          "bytes": 71349,
+          "sha256": "8af8344437ea6a83cb6cda427cd927e96ef32a8baaf2c6e1779074321872e575",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rubric-52534037656/supervision.json",
+          "bytes": 12096,
+          "sha256": "6c86701304e03255046bcc0acec128cfc7e97dc32d45670d1300f25c3441f2ac",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rubric-52534037656/tokenization.json",
+          "bytes": 52006,
+          "sha256": "db4bba3e7313ddf7147423f7cd6aa707384ddf38795c4e8ce3abf0c9ed3f2fae",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": true
+        },
+        {
+          "name": "d03-wave-rubric-52534037656/worker.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "native_name_rule_passed": false,
+          "native_size_rule_passed": false
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,132 @@ This is an increment of QS-01–QS-06 and C1–C7, not a new roadmap. It records
 the current owned changes and the boundary between source completion, observed
 native execution, task qualification and deployment approval.
 
-## Reconciled baseline and ownership
+## Saved-wave source increment: package 0.7.0 candidate
+
+The next source candidate adds two separate immutable failed-wave profiles,
+the original-archive bridge and hosted replay, and an additive profile in the
+existing consumer intake. The producer compiler remains independently pinned;
+the evaluator now binds the actual Repository Standards PR #785 receiving
+commit, tree and unchanged reviewed script. The privacy action binds PR #788's
+actual receiving commit `b521d4c0e593a80c8f4cc02fe7a41d58d7c86033`.
+No pending PR head is a received pin.
+
+The independently reviewed supervisor diagnostic increment records fixed RSS
+reader stages, PID roles and capped observed-state/field-shape data. It leaves
+resource, deadline, exit, terminal-memory and cleanup predicates unchanged.
+The [implementation and independent review](evidence/d03-rss-diagnostics-20261229/README.md)
+retain exact source hashes, test-first failures and separate review results.
+The integrator's combined offline gate passed **861 tests / 1,347 subtests**,
+seven existing skips and strict typing across eight modules after exact
+consumer pinning. An isolated installed 0.7.0 wheel preserves all eight module
+bytes, `py.typed`, four CLI entry points and zero runtime dependencies; the
+legacy native-contract and device-return unit tests also pass. Hosted checks
+and received-source verification remain required. The
+[separate pin activation review](evidence/saved-wave-source-20261229/wave-pin-activation-independent-review.md)
+found no unresolved substantive issue. These are software compatibility results.
+
+The [thirteen-row programme status](programme-status-20261229.json) maintains
+the original QS/C identifiers, criteria, owners, dependencies, evidence and
+next acceptance. Seven downstream repositories were inspected at exact
+commits. Frozen native consumer protocols retain their historical contract
+hashes. The separate optional registry preflight in Standards Check was received
+through [PR #226](https://github.com/edithatogo/standards_check/pull/226) at
+`52e1e1d8dffc16b35d6b3102441ffaa1484953d2`, tree
+`75a3a4e757347854a1bc65be606700bd75353d63`, matching the independently
+reviewed and checked nine-file candidate. Thirty candidate checks passed and
+one expected check was skipped; receiving checks are in progress. It retains
+the original 36-request native protocol and returns an explicit `no_match`
+through the shared 0.6.0 selector. No consequential deployment is admitted.
+
+The [protection observation](evidence/protection-observation-20261229/receipt.json)
+records `models_lang` main as unprotected with no applicable rulesets, and
+Repository Standards' active strict status-check/PR rule with no bypass actors.
+All implementation merges continue through ordinary PR review and applicable
+checks. Administrative enforcement for `models_lang` is a separate unresolved
+QS-06 owner action; this source increment changes no protection setting.
+
+## Subsequent receiving observation
+
+The current source is package **0.6.0** at
+`f07555443d26459ffb6412c210e59b44034e4f63`, tree
+`e7389f6a13556aac6cf8d5bbd8e2aac60ca608d0`. Another active receiving lane
+merged [#87](https://github.com/edithatogo/models_lang/pull/87) at
+`c4225a078815e13e730fc2e433786dc5a529d874`, then updated and merged
+[#89](https://github.com/edithatogo/models_lang/pull/89). The 65 files from
+the independently reviewed #89 candidate are unchanged in the received tree;
+the incoming 23 #87 paths are disjoint. The current integrator did not perform
+those two merges and does not claim that all checks were green when they merged.
+
+The complete 609-file received checkout, including the previously unavailable
+120-byte historical OpenVINO binary, is now byte-verified. Its full offline
+gate passes **797 tests and 1,278 subtests**, with seven existing skips and
+strict typing across eight package modules. All eight standard hosted package
+jobs, offline validation, CodeQL and applicable offline execution guards pass.
+The current privacy job
+[162542201638](https://github.com/edithatogo/models_lang/actions/runs/52535228163/job/162542201638)
+failed. Exact sampled-receipt classification is owned by
+[Repository Standards #780](https://github.com/edithatogo/repository-standards/issues/780);
+the historical failure remains unchanged. Registry receiving and administrative
+merge enforcement are distinct from those observed checks.
+
+Repository Standards [PR #788](https://github.com/edithatogo/repository-standards/pull/788)
+was subsequently received at `b521d4c0e593a80c8f4cc02fe7a41d58d7c86033`,
+tree `ec7c2f01b221082a774ad88959e3943f453c863f`, preserving all seven
+reviewed privacy blobs. Thirty-two candidate checks passed and five were
+skipped. Its full policy gate completed 373 modules and 4,859 tests including
+145 skips, with no failures, errors, crashes or timeouts. The
+[consumer pin receipt](evidence/privacy-action-receiving-20261229/receipt.json)
+proves that reversing the single immutable action revision change reproduces
+the entire old workflow. Fresh ML candidate and receiving privacy checks remain
+required before issue #780 can be completed; original failed scans are retained.
+
+The current registry contains 15 functional-scope passed, failed or blocked
+records and **zero task-qualified records**. The sampled failure and vision
+load activation source are now received; neither establishes image inference,
+sampled fidelity or a successful complete paired-decoder repeat.
+
+[Repository Standards #785](https://github.com/edithatogo/repository-standards/pull/785)
+adds the existing consumer's saved prompt/ranking-wave evaluator. The checked
+candidate `30acb66595b75ca9dfa3b396cd856120b3158201` was received by ordinary
+protected squash at `a9eed3f1590bfe5a2cfa764921a13e310c1ba869`, tree
+`1ad40762b231f25a52ed107e6358770a4d950918`, on 29 December 2026 at
+15:09:25 UTC. All five reviewed blobs match; all 26 applicable candidate checks
+completed (21 successful, five skipped). The full Python 3.15.1 policy run
+completed 372 modules and 4,852 tests including 140 skips, with no failures,
+errors, crashes or timeouts. All ten received push workflows and CodeQL passed.
+Its script digest is
+`7d3846430ab3050c64ce6bce7e937b8a94d6f5d4932714ef601eb5a44deca040`.
+The additive producer replay and existing consumer-intake profile bind this
+received evaluator. Actual saved-wave evaluation remains pending hosted replay
+and source receiving in this repository. They preserve
+the untouched wrapper and request order, all failed/missing observations,
+the separate 14-case and 16-family cohorts, and the consumer's Brier 0–2 scale.
+
+The fresh native run **52534037656** remains separate from the original failed
+wave and also failed overall. Its base and pairwise Liquid panels passed for
+20 and 64 slots. The rubric panel retained 20 raw responses but failed before
+required terminal-memory proof. The Qwen worker retained 256 raw responses but
+failed its process-exit readback. All 360 planned slots remain, with successful
+terminal evidence for 84. No response is promoted past its failed execution
+condition. A comparative report requires hosted consumer replay, with affected
+planned observations retained as failed or missing. Both original archive
+profiles remain separately pinned in the saved-wave bridge.
+
+The [QS-06 reconciliation](qs06-release-archive-20261229.md) verifies an existing
+experimental Hugging Face archive and the separate metadata-only OIDC route.
+The new packet still needs a precise rights/scope and permitted publisher
+disposition. The [current version-one preparation manifest](evidence/native-archive-preparation-20261229/manifest-v1.json)
+binds fourteen unchanged original Qwen/D03/Liquid/paired-decoder archives and
+separately identified field projections. The earlier
+[six-archive preparation manifest](evidence/native-archive-preparation-20261229/manifest.json)
+remains historical evidence. Neither private Library retention nor either
+manifest claims a public archive revision, release or task qualification.
+
+## Historical implementation baseline and ownership
+
+The entire section below preserves the earlier 0.6.0 candidate and receiving
+observations as they were recorded. Its pending-PR and source-reconstruction
+statements are historical and are superseded by the current sections above.
 
 The checked main revision is `8d3661f98bd821644538a2691ce97b222ee51e01`
 (package 0.5.1). Historical source PRs #64–68 are received. Repository
@@ -38,7 +163,7 @@ is tracked by [Repository Standards #780](https://github.com/edithatogo/reposito
 This increment neither rewrites that receipt nor weakens the check. Vision
 activation and registry additions in that PR remain unreceived.
 
-## Distinct observed experiments
+### Distinct observed experiments
 
 | Experiment | Exact observation | Status and limit |
 |---|---|---|
@@ -55,7 +180,7 @@ terminal-state wait, actual successful manager exit, final memory validation
 and cleanup. Limits, execution conditions and failure states remain enforced.
 Fresh native execution is required after independent source review and receiving.
 
-## Source acceptance for this increment
+### Source acceptance for this increment
 
 - Preserve both older intake profiles; add only the exact D03 bundle-source
   profile, its original 17-member collector archive and a clearly identified
@@ -78,7 +203,7 @@ Fresh native execution is required after independent source review and receiving
   typing marker, older contracts, full offline gates and exact hosted candidate.
   Package publication and root-code licensing remain separate decisions.
 
-## Programme completion boundaries
+### Programme completion boundaries
 
 | Work package | Current boundary | Remaining acceptance |
 |---|---|---|
@@ -89,7 +214,7 @@ Fresh native execution is required after independent source review and receiving
 | QS-05 / C3, C4, C5, C6 | Sidecar reliability correction in this increment; existing training/retrieval scaffolds | Real-checkpoint OpenVINO, retrieval and base-versus-adaptation comparisons under frozen conditions |
 | QS-06 / C1, C7 | Versioned source/receipt architecture and package preparation | Immutable archive destination/authorization, release publication and consumer-owned task/deployment admission |
 
-## Source reconstruction limit
+### Source reconstruction limit
 
 The working snapshot independently matches 545 remote blobs. One unchanged
 legacy 120-byte OpenVINO smoke binary could not be decoded losslessly by the
@@ -102,7 +227,7 @@ The local snapshot baseline is `95e9a8cd2ed63513550e2642c9c07c714261d7d0`.
 It is a local comparison aid, not the remote received commit. Record hosted
 candidate and merged commit identities separately after their checks complete.
 
-## Integrated source verification
+### Integrated source verification
 
 After integrating the exact three received #88 files, the isolated package
 candidate passed **796 tests and 1,278 subtests**, with seven existing skips,

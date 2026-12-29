@@ -1,0 +1,70 @@
+{
+  "scope": "independent receiving-pin activation review only",
+  "pr": {
+    "number": 785,
+    "merged": true,
+    "state": "closed",
+    "merge_commit_sha": "a9eed3f1590bfe5a2cfa764921a13e310c1ba869",
+    "head_sha": "30acb66595b75ca9dfa3b396cd856120b3158201",
+    "base_branch": "main"
+  },
+  "commit": {
+    "sha": "a9eed3f1590bfe5a2cfa764921a13e310c1ba869",
+    "tree": "1ad40762b231f25a52ed107e6358770a4d950918",
+    "parents": [
+      "598ee311a32e246cb1b0c467cfc9e1a3276ba7a4"
+    ],
+    "github_signature_verified": true
+  },
+  "script": {
+    "path": "scripts/issue_prompt_panel_evaluation.py",
+    "bytes": 32854,
+    "sha256": "7d3846430ab3050c64ce6bce7e937b8a94d6f5d4932714ef601eb5a44deca040",
+    "git_blob": "5843324de82fcdb94c1e205f4cf88692c112485b",
+    "original_base64_verified": true
+  },
+  "source_delta_checks": [
+    {
+      "path": "src/models_lang_decisions/consumer_evaluation.py",
+      "before_sha256": "010a77295da4215529119bface8362d346bb260fe22a3579267be47adba624f3",
+      "after_sha256": "e20342f74f3bea34e78661fb2d1c39136b592644ffea07098b9277eddb34ec7c",
+      "only_runtime_ast_change": "WAVE_CONSUMER"
+    },
+    {
+      "path": "training/decision_models/d03_wave_replay.py",
+      "before_sha256": "6f18b4d23a4a00f49867848855b7987a97f92803a8a1b4115f75cf8781b1a677",
+      "after_sha256": "c72c1477e95984f937c9e5933b1942a9f2a7baeeb374cfaba7a7cd16b9e38b26",
+      "only_runtime_ast_change": "EVALUATOR"
+    }
+  ],
+  "schema_delta": "exact received revision/tree constants and two descriptions only",
+  "files": [
+    {
+      "path": "src/models_lang_decisions/consumer_evaluation.py",
+      "bytes": 49562,
+      "sha256": "e20342f74f3bea34e78661fb2d1c39136b592644ffea07098b9277eddb34ec7c",
+      "git_blob": "613e2c494fa8e77c0082c87148ec33232091fa6e"
+    },
+    {
+      "path": "training/decision_models/d03_wave_replay.py",
+      "bytes": 27238,
+      "sha256": "c72c1477e95984f937c9e5933b1942a9f2a7baeeb374cfaba7a7cd16b9e38b26",
+      "git_blob": "a1f0ed829ad2c07db6958ec0f288ced7392984b7"
+    },
+    {
+      "path": "contracts/consumer-evaluation-intake.schema.json",
+      "bytes": 4784,
+      "sha256": "ad5a1c9b4a312658ca814cabdb4c2b0a67b0cab2d9528eb2a61d6c33afb9b392",
+      "git_blob": "1180d57e398c2aa23f65247f419f08b08cadf642"
+    },
+    {
+      "path": "tests/test_consumer_evaluation.py",
+      "bytes": 51005,
+      "sha256": "9ba852fcba34e9604200c7181b75c2f2aebf43ca80e15992d035397e26a9b8ba",
+      "git_blob": "8ed9eecb8efa7c8ab9d4517dad72b0ae2d0c548d"
+    }
+  ],
+  "native_execution": false,
+  "saved_response_scoring": false,
+  "documentation_nit": "top-level schema description corrected; no property change"
+}

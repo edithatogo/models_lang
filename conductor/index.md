@@ -46,7 +46,10 @@ The later collector envelope preserves the original wrapper and raw report.
 Independent labels, successful new paired development comparisons and utility
 qualification remain open. No task qualification is created by intake.
 
-The earlier QS-03 status row in the main track is superseded by this current
-increment for Qwen acquisition and original D03 collection. The track index is
-also an active path of the separate QS-04 receiving PR #87; this bounded link
-avoids overwriting that owner's work while making the current state explicit.
+The existing QS-03 status now records resolved Qwen acquisition and the
+completed original D03 collection. PR #87 and #89 are received; their original
+native failures remain visible. The [programme status](tracks/qualification-system_20261229/programme-status-20261229.json)
+contains all thirteen QS/C acceptance criteria, owners, evidence and remaining
+blockers, plus seven downstream compatibility findings. The saved-wave replay
+uses the existing consumer evaluator and never promotes functional-only
+records to task qualification.

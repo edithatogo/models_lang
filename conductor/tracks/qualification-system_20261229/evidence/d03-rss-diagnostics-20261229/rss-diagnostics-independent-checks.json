@@ -1,0 +1,22 @@
+{
+  "base_commit": "f07555443d26459ffb6412c210e59b44034e4f63",
+  "source_sha256": "faf502410e331545bd8ee4936085bf6b88674047047351c939bbab1bcc0f7bb1",
+  "baseline_sha256": "256fafcbf7b5023da877f6b89f6b93e6a69825540a017c92aaaa82f3c35fb59f",
+  "authored_rss_differential_cases": 243,
+  "equal_outcomes_exception_messages_and_read_order": true,
+  "original_read_exception_instances_preserved": true,
+  "optional_read_and_presence_cases": 12,
+  "optional_read_requested_bytes": 4097,
+  "unchanged_gate_function_asts": [
+    "service_command",
+    "_memory_within_limits",
+    "_deadline_reason",
+    "_terminal_memory",
+    "_cleanup",
+    "_service_memory_observation",
+    "_disappearance_readback"
+  ],
+  "orchestration_asts_equal_after_removing_only_diagnostic_projection": true,
+  "native_execution": false,
+  "native_saved_response_scoring": false
+}

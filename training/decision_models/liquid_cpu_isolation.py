@@ -32,6 +32,11 @@ TERMINAL_TRANSITION_SECONDS = 2
 TERMINAL_TRANSITION_OBSERVATIONS = 9
 MAX_RECEIPT_BYTES = 28 * 1024 ** 2
 D03_MAX_RECEIPT_BYTES = 34 * 1024 ** 2
+PROCESS_STATUS_DIAGNOSTIC_BYTES = 4096
+PROCESS_STATES = frozenset((
+    "R (running)", "S (sleeping)", "D (disk sleep)", "T (stopped)",
+    "t (tracing stop)", "X (dead)", "Z (zombie)", "P (parked)", "I (idle)",
+))
 PROPERTIES = (
     "Id", "Description", "Transient", "LoadState", "ActiveState", "SubState",
     "MainPID", "ControlPID", "ExecMainPID", "ExecMainCode", "ExecMainStatus",
@@ -451,11 +456,57 @@ def _memory_within_limits(sample: dict) -> bool:
             and all(type(events.get(key)) is int and events[key] == 0 for key in ("oom", "oom_kill")))
 
 
-def _require_vanished_pid(pid: int) -> None:
+def _diagnostic_pid(pid: object) -> int | None:
+    return pid if type(pid) is int and 0 < pid <= 2 ** 31 - 1 else None
+
+
+def _status_diagnostic(state: list[str], rss: list[list[str]]) -> dict:
+    """Project only fixed states and capped shape counts; never raw status text."""
+    return {
+        "state": state[0].split(" ", 1)[0] if len(state) == 1 and state[0] in PROCESS_STATES else None,
+        "state_fields": min(len(state), 2), "rss_fields": min(len(rss), 2),
+        "rss_columns": min(len(rss[0]), 4) if len(rss) == 1 else None,
+        "rss_kib": rss[0][2] == "kB" if len(rss) == 1 and len(rss[0]) == 3 else None,
+    }
+
+
+def _present_worker_diagnostic(pid: int) -> dict:
+    """Observe a PID already known present, solely before its unchanged rejection."""
+    result = {
+        "diagnostic_only": True, "pid": _diagnostic_pid(pid), "pid_role": "worker",
+        "reader_stage": "status_read", "reason": "status_unavailable", "status_bytes": None,
+        "state": None, "state_fields": None, "rss_fields": None, "rss_columns": None,
+        "rss_kib": None, "error_type": None,
+    }
+    try:
+        with (Path("/proc") / str(pid) / "status").open("rb") as source:
+            raw = source.read(PROCESS_STATUS_DIAGNOSTIC_BYTES + 1)
+        result["status_bytes"] = len(raw)
+        if len(raw) > PROCESS_STATUS_DIAGNOSTIC_BYTES:
+            result["reason"] = "status_too_large"
+            return result
+        lines = raw.decode("utf-8").splitlines()
+        state = [line.partition(":")[2].strip() for line in lines if line.startswith("State:")]
+        rss = [line.split() for line in lines if line.startswith("VmRSS:")]
+        result.update(_status_diagnostic(state, rss), reader_stage="status_fields")
+        result["reason"] = "present_process_observed" if result["state"] is not None else "state_unavailable"
+    except (Exception, KeyboardInterrupt) as error:
+        # This optional read must never replace the known present-PID failure or
+        # interrupt its cleanup. Persist a fixed class, without exception text.
+        result["error_type"] = next((name for kind, name in (
+            (FileNotFoundError, "FileNotFoundError"), (PermissionError, "PermissionError"),
+            (UnicodeError, "UnicodeError"), (OSError, "OSError"), (KeyboardInterrupt, "KeyboardInterrupt"),
+        ) if isinstance(error, kind)), "unclassified")
+    return result
+
+
+def _require_vanished_pid(pid: int, *, diagnostics: dict | None = None) -> None:
     try:
         (Path("/proc") / str(pid)).stat()
     except FileNotFoundError:
         return
+    if diagnostics is not None:
+        diagnostics["present_worker"] = _present_worker_diagnostic(pid)
     raise ValueError("terminal_transition_worker_still_present")
 
 
@@ -566,7 +617,7 @@ def _terminal_transition(unit: str, work: Path, receipt: dict, initial: dict, st
              >= _clock(receipt["runtime"]["worker_started_monotonic"], now), "terminal_memory_order")
         digest = fingerprint(receipt)
         transition.update(worker_receipt_object_sha256=digest, prior_live_observation=prior)
-        _require_vanished_pid(pid)
+        _require_vanished_pid(pid, diagnostics=transition)
         need(_empty_group(Path("/sys/fs/cgroup/system.slice") / unit), "terminal_transition_group_not_empty")
         transition["eligible"] = True
         for _ in range(TERMINAL_TRANSITION_OBSERVATIONS):
@@ -586,7 +637,7 @@ def _terminal_transition(unit: str, work: Path, receipt: dict, initial: dict, st
             need(same, "owned_service_identity_changed")
             refreshed = _read_receipt(work)
             need(fingerprint(refreshed) == digest, "terminal_worker_receipt_changed")
-            _require_vanished_pid(pid)
+            _require_vanished_pid(pid, diagnostics=transition)
             need(_empty_group(Path("/sys/fs/cgroup/system.slice") / unit), "terminal_transition_group_not_empty")
             now = time.monotonic()
             reason = _deadline_reason(refreshed, now, started, anchors)
@@ -674,20 +725,21 @@ def _cleanup(unit: str, group: str | None, *, owned: bool, initial: dict | None,
     return evidence
 
 
-def _process_tree_rss(pid: int) -> int:
+def _process_tree_rss(pid: int, *, diagnostic: dict | None = None) -> int:
     """Sum live RSS, allowing only explicit retired descendants without an mm.
 
     Linux retains a zombie/dead child's status after releasing its address
     space, so that status has no VmRSS. Retirement also requires a singleton
     task with no children. The worker itself must remain live; missing,
-    unreadable or ambiguous observations still fail closed.
+    unreadable or ambiguous observations still fail closed. Optional diagnostics
+    project already observed fields; they add no reads or acceptance conditions.
     """
+    detail = diagnostic if diagnostic is not None else {}
+    detail.clear()
+    detail.update(diagnostic_only=True, pid=_diagnostic_pid(pid), pid_role="worker",
+                  reader_stage="worker_pid_validation", reason="worker_pid_unavailable")
     if type(pid) is not int or pid <= 0:
         raise ValueError("worker PID observation is unavailable")
-    states = {
-        "R (running)", "S (sleeping)", "D (disk sleep)", "T (stopped)",
-        "t (tracing stop)", "X (dead)", "Z (zombie)", "P (parked)", "I (idle)",
-    }
     seen, pending, total = set(), [pid], 0
     while pending:
         current = pending.pop()
@@ -695,24 +747,48 @@ def _process_tree_rss(pid: int) -> int:
             continue
         seen.add(current)
         proc = Path("/proc") / str(current)
+        detail.clear()
+        detail.update(diagnostic_only=True, pid=_diagnostic_pid(current),
+                      pid_role="worker" if current == pid else "descendant",
+                      reader_stage="status_read", reason="read_failed", state=None,
+                      state_fields=None, rss_fields=None, rss_columns=None, rss_kib=None,
+                      task_count=None, child_count=None)
         lines = (proc / "status").read_text().splitlines()
         state = [line.partition(":")[2].strip() for line in lines if line.startswith("State:")]
         rss = [line.split() for line in lines if line.startswith("VmRSS:")]
-        if len(state) != 1 or state[0] not in states:
+        detail.update(_status_diagnostic(state, rss), reader_stage="state_validation", reason="state_unavailable")
+        if len(state) != 1 or state[0] not in PROCESS_STATES:
             raise ValueError("process state observation is unavailable")
         if state[0] in ("Z (zombie)", "X (dead)"):
+            detail.update(reader_stage="retired_rss_validation", reason="retired_process_rss_ambiguous")
             if current == pid or rss:
                 raise ValueError("retired process RSS observation is ambiguous")
+            detail.update(reader_stage="task_list", reason="read_failed")
             tasks = list((proc / "task").iterdir())
-            if (tasks != [proc / "task" / str(current)]
-                    or (tasks[0] / "children").read_text().split()):
+            detail.update(task_count=min(len(tasks), 129), reader_stage="retired_tasks_validation",
+                          reason="retired_tasks_ambiguous")
+            if tasks != [proc / "task" / str(current)]:
+                raise ValueError("retired descendant task or child observation is ambiguous")
+            detail.update(reader_stage="children_read", reason="read_failed")
+            children = (tasks[0] / "children").read_text().split()
+            detail.update(child_count=min(len(children), 129), reader_stage="retired_children_validation",
+                          reason="retired_children_ambiguous")
+            if children:
                 raise ValueError("retired descendant task or child observation is ambiguous")
             continue
+        detail.update(reader_stage="rss_validation", reason="rss_unavailable")
         if len(rss) != 1 or len(rss[0]) != 3 or rss[0][2] != "kB":
             raise ValueError("process RSS observation is unavailable")
+        detail.update(reader_stage="rss_integer_validation", reason="integer_unavailable")
         total += _integer(rss[0][1]) * 1024
+        detail.update(reader_stage="task_list", reason="read_failed")
         for task in (proc / "task").iterdir():
-            pending.extend(_integer(child) for child in (task / "children").read_text().split())
+            detail.update(reader_stage="children_read", reason="read_failed")
+            children = (task / "children").read_text().split()
+            detail.update(child_count=min(len(children), 129), reader_stage="child_pid_validation",
+                          reason="integer_unavailable")
+            pending.extend(_integer(child) for child in children)
+            detail.update(reader_stage="task_list", reason="read_failed")
     return total
 
 
@@ -776,12 +852,14 @@ def monitor_service(unit: str, work: Path) -> dict:
                     last_verified = observation
                     report["observed_cgroup_peak_bytes"] = max(report["observed_cgroup_peak_bytes"] or 0, observation["memory_peak_bytes"])
                     report["observation_stage"] = "rss"
+                    rss_diagnostic = {}
                     try:
-                        rss = _process_tree_rss(observation["main_pid"])
+                        rss = _process_tree_rss(observation["main_pid"], diagnostic=rss_diagnostic)
                     except (OSError, ValueError) as error:
                         report["resource_observation_failure"] = {
                             "stage": "rss", "failed_monotonic": time.monotonic(),
                             "error_type": type(error).__name__,
+                            "diagnostic": dict(rss_diagnostic),
                         }
                         values, receipt = _terminal_transition(unit, work, receipt, initial, started,
                                                                anchors, last_verified, report)

@@ -1,0 +1,15 @@
+Independent receiving-pin activation fixture suite
+Command: PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=src:. /workspace/scratch/d0fb80ffd22f/models_lang/.venv/bin/python -B -m pytest -q --tb=short -p no:cacheprovider tests/test_consumer_evaluation.py training/tests/test_d03_wave_replay.py
+Working directory: /workspace/scratch/d0fb80ffd22f/wave-receiving-candidate
+Final output after initial progress chunk:
+................ [ 86%]
+......................        [100%]
+=============================== warnings summary ===============================
+training/tests/test_d03_wave_replay.py::Archives::test_duplicate_paths_and_expansion_limits_are_rejected
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/zipfile/__init__.py:1650: UserWarning: Duplicate name: 'd03-wave-base-99/receipt.json'
+    return self._open_to_write(zinfo, force_zip64=force_zip64)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+163 passed, 1 warning, 46 subtests passed in 1.35s
+
+Exit code: 0

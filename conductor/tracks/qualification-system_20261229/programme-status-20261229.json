@@ -1,0 +1,1168 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "maintained_existing_QS_C_programme_status",
+  "snapshot": {
+    "models_lang": {
+      "revision": "f07555443d26459ffb6412c210e59b44034e4f63",
+      "tree": "e7389f6a13556aac6cf8d5bbd8e2aac60ca608d0",
+      "package_version": "0.6.0",
+      "candidate_version_not_received": "0.7.0"
+    },
+    "repository_standards": {
+      "revision": "b521d4c0e593a80c8f4cc02fe7a41d58d7c86033",
+      "tree": "ec7c2f01b221082a774ad88959e3943f453c863f",
+      "observation_source": "Actual protected PR788 receiving commit/tree verified after all37 applicable candidate checks; seven reviewed privacy blobs preserved. Consumer pin/checks and post-merge verification remain separate."
+    },
+    "pending_prs_at_snapshot": [],
+    "registry_counts": {
+      "functional": 15,
+      "passed": 6,
+      "failed": 6,
+      "blocked": 3,
+      "task_qualified": 0
+    },
+    "received_offline_gate": {
+      "tests_passed": 797,
+      "subtests_passed": 1278,
+      "existing_skips": 7,
+      "strict_typed_modules": 8,
+      "source": {
+        "path": "qualification-receiving-20261229.md",
+        "section": "Subsequent receiving observation"
+      },
+      "source_status": "Root post-receiving observation of f075; receiving-ledger update is not yet published at this snapshot. The older received leaf retains the earlier796-test candidate history."
+    },
+    "current_privacy_failure": {
+      "run_url": "https://github.com/edithatogo/models_lang/actions/runs/52535228163",
+      "job_id": 162542201638,
+      "issue": "https://github.com/edithatogo/repository-standards/issues/780"
+    },
+    "fresh_native_wave": {
+      "run_url": "https://github.com/edithatogo/models_lang/actions/runs/52534037656",
+      "source_revision": "13bf4bf3c01f5048d6af091e31e5ce62c699196a",
+      "attempt": 1,
+      "planned_and_retained": 360,
+      "accepted_terminal_evidence": 84,
+      "failed_diagnostic": 276,
+      "parts": {
+        "base": {
+          "planned": 20,
+          "accepted": 20
+        },
+        "rubric": {
+          "planned": 20,
+          "accepted": 0
+        },
+        "pairs": {
+          "planned": 64,
+          "accepted": 64
+        },
+        "rank": {
+          "planned": 256,
+          "accepted": 0
+        }
+      },
+      "task_scoring_performed_by_this_audit": false,
+      "source": "evidence/saved-wave-source-20261229/d03-wave-52534037656-verification.md"
+    },
+    "current_source_candidate": {
+      "version": "0.7.0",
+      "base_revision": "f07555443d26459ffb6412c210e59b44034e4f63",
+      "status": "source-complete; actual evaluator and privacy action receiving pins bound; hosted ML receiving pending",
+      "offline_validation": {
+        "tests_passed": 861,
+        "subtests_passed": 1347,
+        "existing_skips": 7,
+        "warnings": 2,
+        "strict_typed_modules": 8,
+        "phase": "final combined gate after actual received evaluator and privacy action pins;861 tests/1347 subtests/7 skips,strict8 modules"
+      },
+      "native_execution_performed": false,
+      "task_qualified": false,
+      "deployment_authorized": false,
+      "received_pin_regression": {
+        "intake_and_bridge_tests_passed": 163,
+        "subtests_passed": 46,
+        "fixture_warning": 1,
+        "native_execution": false,
+        "actual_saved_native_scoring": false
+      },
+      "installed_wheel_validation": {
+        "package_version": "0.7.0",
+        "wheel_sha256": "1dfdec36bc1dc75a47bc82095769b6a13100a5e8716acd121136660a52c4a6f3",
+        "runtime_dependencies": 0,
+        "cli_entrypoints": 4,
+        "source_bytes_verified": true,
+        "native_contract_tests_passed": 46,
+        "device_return_tests_passed": 15,
+        "model_executed": false
+      }
+    },
+    "received_wave_evaluator": {
+      "pull_request": "https://github.com/edithatogo/repository-standards/pull/785",
+      "candidate_revision": "30acb66595b75ca9dfa3b396cd856120b3158201",
+      "received_revision": "a9eed3f1590bfe5a2cfa764921a13e310c1ba869",
+      "tree": "1ad40762b231f25a52ed107e6358770a4d950918",
+      "evaluator_sha256": "7d3846430ab3050c64ce6bce7e937b8a94d6f5d4932714ef601eb5a44deca040",
+      "candidate_checks": {
+        "success": 21,
+        "skipped": 5
+      },
+      "full_policy": {
+        "run_id": 52544983591,
+        "job_id": 162572235010,
+        "python": "3.15.1",
+        "modules": 372,
+        "tests_including_skips": 4852,
+        "skips": 140,
+        "failures": 0,
+        "errors": 0,
+        "crashes": 0,
+        "timeouts": 0
+      },
+      "received_push_workflows_success": 10,
+      "codeql_success": true,
+      "actual_saved_native_scoring_completed": false
+    },
+    "standards_check": {
+      "revision": "52e1e1d8dffc16b35d6b3102441ffaa1484953d2",
+      "tree": "75a3a4e757347854a1bc65be606700bd75353d63",
+      "pull_request": "https://github.com/edithatogo/standards_check/pull/226",
+      "candidate_revision": "20547d51afba3b5f4ba7241a196303dcb35812bc",
+      "candidate_checks": {
+        "success": 30,
+        "skipped": 1
+      },
+      "received_tree_verified": true,
+      "post_merge_checks": "in_progress",
+      "task_qualified": false,
+      "deployment_authorized": false
+    },
+    "received_privacy_action": {
+      "schema_version": 1,
+      "evidence_kind": "received_privacy_action_pin",
+      "repository": "edithatogo/repository-standards",
+      "pull_request": 788,
+      "candidate_revision": "2e87a69bb86f4267429b741b1619c8f76e32487d",
+      "received_revision": "b521d4c0e593a80c8f4cc02fe7a41d58d7c86033",
+      "received_tree": "ec7c2f01b221082a774ad88959e3943f453c863f",
+      "received_parent": "ed5f3c1f7e612459cc15657830ff67771b065320",
+      "candidate_checks": {
+        "success": 32,
+        "skipped": 5,
+        "pending": 0,
+        "failed": 0
+      },
+      "full_policy": {
+        "run_id": 52551320344,
+        "job_id": 162594129514,
+        "python": "3.15.1",
+        "modules": 373,
+        "tests_including_skips": 4859,
+        "skips": 145,
+        "failures": 0,
+        "errors": 0,
+        "crashes": 0,
+        "timeouts": 0
+      },
+      "reviewed_privacy_blobs_preserved": 7,
+      "consumer_workflow": {
+        "path": ".github/workflows/privacy-secrets.yml",
+        "before_sha256": "5ddc57329d288c8ee8b2b885a2d59833e7f4911067ef127aeb48c61cecda3d8f",
+        "after_sha256": "e945207e2198fc26f2b15628c997e3193c95e2d14569edb29be6fe01107ca0d5",
+        "reverse_single_pin_replacement_reproduces_original": true
+      },
+      "post_merge_consumer_privacy": "pending",
+      "prior_failed_run_preserved": 52535228163,
+      "issue": "https://github.com/edithatogo/repository-standards/issues/780",
+      "scanner_rules_or_limits_changed": false,
+      "qualification_admitted": false
+    }
+  },
+  "contract_versions": {
+    "qualification_result_legacy": 1,
+    "qualification_result_v2": 2,
+    "registry": 1,
+    "consumer_evaluation_intake": 1,
+    "qualification_dataset": 1,
+    "paired_decoder_receipt": 1
+  },
+  "status_semantics": "Source-complete denotes the stated received implementation, not completion of every scientific/operational criterion. Blocked means at least one required criterion remains unmet; unblocked source preparation still proceeds. No row admits task qualification or deployment.",
+  "tracks": [
+    {
+      "criterion": "Consolidate current documentation and historical ledger; provide one deterministic command covering all active offline tests, catalogue/contract checks and conflict markers; run it in ordinary PR CI. Preserve existing specialised CI and CodeQL. Keep historical evidence outside automatic dependency updates.",
+      "crosswalk": [
+        "C1",
+        "C4",
+        "C7"
+      ],
+      "source": "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/conductor/tracks/qualification-system_20261229/index.md",
+      "track": "QS-01",
+      "status": "source-complete",
+      "boundary": {
+        "source": "Common harness, provenance guards, strict typing and installed-package checks are received through PR89 at f0755544; pending candidate changes require a fresh gate.",
+        "functional": "Engineering checks only; this work package does not establish model execution or task fitness.",
+        "task_qualified": false,
+        "deployment_authorized": false
+      },
+      "owner": "models_lang integrator; RS policy owner; independent panel",
+      "dependencies": [
+        "RS PR788",
+        "exact protected source identity",
+        "ordinary offline and hosted CI"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/conductor/tracks/qualification-system_20261229/qualification-receiving-20261229.md",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/tools/check.py",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/.github/workflows/decision-trials.yml",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/.github/workflows/package-compatibility.yml",
+        "https://github.com/edithatogo/repository-standards/pull/788"
+      ],
+      "remaining_blocker": "RS PR788 is received at b521d4c. The ML candidate now pins that exact shared action; fresh consumer privacy, all applicable candidate checks and post-merge checks are still required. Existing f075 privacy failure remains historical evidence.",
+      "exact_next_action": "Receive the reviewed ML0.7 candidate with the exact b521d4c privacy action pin after all applicable checks, verify receiving-main workflows and then reconcile RS issue780. Preserve original native evidence and failed runs.",
+      "remaining_work_class": [
+        "agent_implementation_and_receiving"
+      ],
+      "next_acceptance": "Complete applicable gate passes without weakening privacy/resource/evidence checks; exact candidate and received identities and post-merge outcomes recorded."
+    },
+    {
+      "criterion": "Add a versioned qualification registry with exact identities, evidence links, statuses, units, denominators and invalidation; validate offline. Add deterministic constraint selection that returns qualifying exact profiles or an explicit no-match. Preserve v1 historical result compatibility.",
+      "crosswalk": [
+        "C1",
+        "C4",
+        "C5",
+        "C7"
+      ],
+      "source": "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/conductor/tracks/qualification-system_20261229/index.md",
+      "track": "QS-02",
+      "status": "source-complete",
+      "boundary": {
+        "source": "Dependency-minimal v2 evidence, registry v1, deterministic selector, expiry/invalidation and generated dashboard are received; legacy v1 remains readable.",
+        "functional": "15 functional records: 6 passed, 6 failed, 3 blocked. No task-qualified record; task selection returns no_match.",
+        "task_qualified": false,
+        "deployment_authorized": false
+      },
+      "owner": "models_lang registry owner; each consumer for operational approval",
+      "dependencies": [
+        "QS-03 independent data and comparison",
+        "QS-04 exact runtime/device evidence",
+        "valid rights and freshness"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/qualifications.json",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/docs/qualification-registry.md",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/contracts/qualification-result-v2.schema.json",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/src/models_lang_decisions/qualification.py"
+      ],
+      "remaining_blocker": "Comparable accepted task evidence is absent. Pareto selection and operational profiles cannot be admitted from functional-only records.",
+      "exact_next_action": "Reuse current validate/select/dashboard commands. Admit only subsequently reviewed exact task evidence; add a task-specific Pareto comparison only when multiple accepted profiles share a comparable cohort and metrics.",
+      "remaining_work_class": [
+        "independent_labels_and_scientific_evidence",
+        "agent_integration_after_evidence"
+      ],
+      "next_acceptance": "Exact task/device/runtime/data-rights constraints, immutable evidence and approved scope pass; expired or invalidated evidence remains excluded; functional evidence never satisfies task scope."
+    },
+    {
+      "criterion": "Complete useful consumer decision/reranker comparisons with independent labels and grouped holdout; compare deterministic, classical, native-decision, structured-generative and conditional-rerank routes on matched inputs and budgets.",
+      "crosswalk": [
+        "C3",
+        "C5",
+        "C7"
+      ],
+      "source": "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/conductor/tracks/qualification-system_20261229/index.md",
+      "track": "QS-03",
+      "status": "blocked",
+      "boundary": {
+        "source": "Original D03 intake and two byte-bound development dataset freezes are received. RS PR785 evaluator is received at a9eed3f; additive ML intake/bridge now bind its exact commit, tree and script but await ML receiving.",
+        "functional": "Qwen original 3-forward canary and original Liquid D03 10-request/111-answer collection are received. Fresh wave preserves all 360 slots but only 84 have accepted terminal evidence.",
+        "task_qualified": false,
+        "deployment_authorized": false
+      },
+      "owner": "RS F06/D03 consumer owner; models_lang intake/dataset owners; independent adjudicators",
+      "dependencies": [
+        "RS PR785 received at a9eed3f",
+        "protected ML0.7 candidate",
+        "source-bound saved evidence",
+        "rights-cleared independent labels"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/evaluations/repository-standards-d03-received-20261229.json",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/datasets/d03-development-20261229/manifest.json",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/datasets/d03-multicandidate-development-20261229/manifest.json",
+        "evidence/saved-wave-source-20261229/d03-wave-52534037656-verification.md",
+        "https://github.com/edithatogo/repository-standards/pull/785",
+        "evidence/saved-wave-source-20261229/consumer-wave-intake-compatibility-review.md"
+      ],
+      "remaining_blocker": "Independent labels/calibration/holdout are absent; fresh rubric 20 and ranking 256 are failed diagnostics. Actual comparative saved-wave evaluation awaits ML intake/bridge receiving and hosted replay. Conventional/classical and structured-generative comparisons remain unexecuted.",
+      "exact_next_action": "Receive the exact-pinned ML saved-wave intake and bridge after privacy action receiving and all checks; run each separate reviewed saved-evidence profile in hosted CI preserving failed slots and 0–2 Brier. Separately obtain blinded independent labels and freeze disjoint partitions/criteria before new model or threshold selection.",
+      "remaining_work_class": [
+        "agent_implementation_and_receiving",
+        "additional_hosted_evaluation",
+        "independent_labels_and_scientific_evidence"
+      ],
+      "next_acceptance": "Full original 14/10/4 cohort and distinct 16-family pilot denominators preserved, including 12 relevant and 4 no-match families; frozen group-disjoint independent holdout supports prespecified matched comparisons and uncertainty. No task admission from authored development."
+    },
+    {
+      "criterion": "Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match.",
+      "crosswalk": [
+        "C2",
+        "C4",
+        "C5"
+      ],
+      "source": "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/conductor/tracks/qualification-system_20261229/index.md",
+      "track": "QS-04",
+      "status": "blocked",
+      "boundary": {
+        "source": "Six-OS/ISA inventory and eight-job package compatibility source, portable paired contracts, hosted bounded collectors and inventory/return intake are received. Local-native collector is absent; instructions now identify exact missing OS-specific proof.",
+        "functional": "Six hosted inventories; 3/3 native text load readiness. Greedy run52502286928 fully completed; DFlash2 completed both recorded method schedules on different CPUs. Sampled run52515117129 failed, DSpark sampled unsupported. Vision load activation source received, image inference unqualified.",
+        "task_qualified": false,
+        "deployment_authorized": false
+      },
+      "owner": "models_lang runtime/paired lane; owner for physical devices; independent reliability/scientific panel",
+      "dependencies": [
+        "exact model/runtime rights and bytes",
+        "bounded resource proof",
+        "owner inventory and intended task/backend",
+        "reviewed OS-specific local condition"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/docs/device-inventory.md",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/docs/device-evidence-return.md",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/docs/paired-decoder-qualification.md",
+        "evidence/native-archive-preparation-20261229/manifest-v1.json",
+        "evidence/saved-wave-source-20261229/local-device-preparation-audit.md",
+        "https://github.com/edithatogo/models_lang/pull/87"
+      ],
+      "remaining_blocker": "Full-condition repeat, failed supervisor diagnosis, sampled fidelity, vision inference and relevant non-Linux native paths remain open. Personal physical-device receipts and a reviewed local condition are absent. Installed runtime detection is not native support.",
+      "exact_next_action": "Retain failures; receive diagnostic-only improvements without changing acceptance. Finish relevant reviewed hosted conditions and same-condition repetition. Owner returns inventory/task intent; implement the smallest OS-specific local collector with existing adapter/session/ledger/receipt contracts before the owner executes it.",
+      "remaining_work_class": [
+        "agent_implementation",
+        "additional_native_execution",
+        "owner_local_device_tests"
+      ],
+      "next_acceptance": "Every claimed combination has actual original identity/resource/cleanup receipts; planned arms and failures remain; repeated greedy equality and sampled distributional criteria are met where applicable; end-to-end benefit is measured, not inferred from isolated throughput."
+    },
+    {
+      "criterion": "Make training/retrieval preparation reproducible; pin source/data revisions, seeds and splits; validate all dataset rows; improve retrieval persistence where evidenced. Compare prompt/retrieval/calibration before adaptation and compare exports on a held-out set.",
+      "crosswalk": [
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "source": "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/conductor/tracks/qualification-system_20261229/index.md",
+      "track": "QS-05",
+      "status": "blocked",
+      "boundary": {
+        "source": "Revision/seed/split preparation, Intel padding/evaluation fixes, grouped ColBERT validation and persistent sidecar recovery are received. Sidecar 39 tests use fake engines/processes.",
+        "functional": "Historical OpenVINO evidence is a tiny synthetic FP/INT8 smoke, not real LFM2.5 checkpoint evaluation. Native PyLate durability/retrieval quality, LoRA and export benefits are unqualified.",
+        "task_qualified": false,
+        "deployment_authorized": false
+      },
+      "owner": "models_lang training/retrieval owner; relevant consumer data/evaluation owner",
+      "dependencies": [
+        "QS-03 independent data/criteria",
+        "QS-04 compatible native environment",
+        "exact checkpoint/data/environment revisions and rights"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/training/mem0/lfm2_colbert_sidecar.py",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/training/tests/test_lfm2_colbert_sidecar.py",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/training/mem0/README.md",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/training/fine-tuning/lfm2.5-1.2b-intel-lora-smoke/cpu_latency.json",
+        "evidence/native-archive-preparation-20261229/manifest-v1.json"
+      ],
+      "remaining_blocker": "No frozen independent held-out comparison or received real-checkpoint OpenVINO/PyLate run. No measured gap justifies added distillation/caching/architecture.",
+      "exact_next_action": "Choose a named benign consumer requirement and rights-cleared frozen data; run established lexical/classical baselines and real-checkpoint embedding/cross-encoder/late-interaction comparison under a reviewed native condition. Exercise native sidecar failure/restart/concurrency/deletion semantics. Evaluate prompt/retrieval before adaptation, then base-versus-adapter/export fidelity only for a measured gap.",
+      "remaining_work_class": [
+        "additional_native_execution",
+        "independent_labels_and_scientific_evidence"
+      ],
+      "next_acceptance": "Native durability and exact export fidelity are measured; matched held-out task/resource outcomes and uncertainty show a prespecified practical benefit, or negative/inconclusive results remain. Fake-engine tests never substitute for native quality."
+    },
+    {
+      "criterion": "Version releases and compatibility; preserve large permitted evidence at immutable archive revisions; generate reports from the registry; verify effective repository protection and settle root code licensing.",
+      "crosswalk": [
+        "C1",
+        "C7"
+      ],
+      "source": "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/conductor/tracks/qualification-system_20261229/index.md",
+      "track": "QS-06",
+      "status": "blocked",
+      "boundary": {
+        "source": "Version 0.6.0, installed-wheel matrix, JSON manifests/portable receipt bundles and generated dashboard are received. 0.7.0 is a pending candidate. Existing HF archive and metadata OIDC route are identified.",
+        "functional": "Package compatibility is verified software behavior; no package publication, QS evidence Hub revision or consumer deployment is established.",
+        "task_qualified": false,
+        "deployment_authorized": false
+      },
+      "owner": "models_lang release/archive integrator; RS delivery owner; repository/HF owner for rights, licence and publisher scope",
+      "dependencies": [
+        "QS-01 policy checks",
+        "exact reviewed packet bytes",
+        "archive-specific rights/scope",
+        "owner licence/release decision",
+        "effective protection evidence"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/pyproject.toml",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/.github/workflows/package-compatibility.yml",
+        "qs06-release-archive-20261229.md",
+        "https://huggingface.co/datasets/edithatogo/hermes-training-artifacts/tree/dcc70629fe06c2f594f9ecac3fcf81c28b28d418",
+        "https://huggingface.co/datasets/edithatogo/dataset-estate-registry/tree/15be17e7d05ef184cc0b2078bfae29dbdca3f8f6"
+      ],
+      "remaining_blocker": "Existing hermes-training-artifacts rights/card scope requires a current packet-specific reconciliation; metadata-only OIDC grant does not cover raw receipts. Root-code licence/release target and effective protection evidence remain owner/admin prerequisites. Current privacy failure remains open.",
+      "exact_next_action": "Prepare exact already-public original archive packet and classification manifest; resolve existing archive scope/rights without rewriting history, pin target prefix/parent/allowed files and permitted publisher, publish only through that reviewed route and verify retrieval. Obtain root-code licence/release target decision and exact protections/CI before release.",
+      "remaining_work_class": [
+        "agent_packet_preparation",
+        "owner_administrative_decision",
+        "permitted_publication"
+      ],
+      "next_acceptance": "Versioned package and complete applicable compatibility/provenance gates; exact immutable archive revision with verified original bytes; distinct original/derived/decision layers; no new visibility/licence/grant or deployment assumption."
+    },
+    {
+      "criterion": "1. **C1: Reconcile.** Inspect existing training scripts, benchmark assets, upstream evaluation libraries and licences; preserve historical checkpoint IDs and avoid refactoring working paths. Create/update a lockable HF model catalogue: model ID, source revision SHA, architecture, modality, licence/usage restrictions, expected weight residency, quantisation and eligible tasks. Mark all unverified properties `unknown`.\n   - Accept: automated catalogue schema validation, upstream URL/revision proof, no default model without matching evidence, licence gate for Liquid and gated MedGemma.",
+      "crosswalk": [
+        "QS-01",
+        "QS-02",
+        "QS-06"
+      ],
+      "source": "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/conductor/tracks/local-model-qualification_20261108/index.md",
+      "track": "C1",
+      "status": "source-complete",
+      "boundary": {
+        "source": "Catalogue and revision/rights validators, reconciliation and exact received native identities are implemented; historical checkpoints remain preserved.",
+        "functional": "Only exact observed candidates have bounded functional records. Catalogue discovery and unknown runtime/rights fields do not qualify other candidates.",
+        "task_qualified": false,
+        "deployment_authorized": false
+      },
+      "owner": "models_lang catalogue owner; owner for use-specific rights where required",
+      "dependencies": [
+        "exact upstream revisions/licences",
+        "consumer intended task"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/candidates.json",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/qualifications.json",
+        "evidence/native-archive-preparation-20261229/manifest-v1.json"
+      ],
+      "remaining_blocker": "Every new intended use or checkpoint still needs its exact rights and runtime evidence; root-code licence remains QS-06 owner decision.",
+      "exact_next_action": "Reuse catalog/candidates.json and existing source/asset manifests; add only source-bound candidate/use-specific rights dispositions and retain unknown values until verified.",
+      "remaining_work_class": [
+        "agent_metadata_work_when_needed",
+        "owner_rights_decision_when_required"
+      ],
+      "next_acceptance": "Automated catalogue validation and immutable upstream proof pass; no default candidate or model use without matching rights/evidence."
+    },
+    {
+      "criterion": "2. **C2: Hardware discovery.** Detect Windows x64 and ARM64, Linux x64 and ARM64, macOS ARM64; NVIDIA CUDA (RTX 4060/4060 Ti variants recorded by exact GPU and VRAM), Apple Metal/MLX, Intel OpenVINO and CPU. Separate OS/ISA, physical memory, GPU memory, unified-memory budget, bandwidth and driver/kernel versions. Use maintained runtime capabilities from llama.cpp/Ollama/MLX/Transformers/vLLM where available. Do not conflate MLX with a device.\n   - Accept: full hardware inventory, explicit unsupported/untested states, device-specific smoke tests, no inferred CUDA/Metal kernel support from a Hugging Face model listing.",
+      "crosswalk": [
+        "QS-04"
+      ],
+      "source": "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/conductor/tracks/local-model-qualification_20261108/index.md",
+      "track": "C2",
+      "status": "blocked",
+      "boundary": {
+        "source": "Inventory schema/collector, six hosted inventory pathways and original-byte return bundles are source-complete.",
+        "functional": "Hosted inventory observations and selected Linux CPU native observations exist; personal devices and other native backends are untested.",
+        "task_qualified": false,
+        "deployment_authorized": false
+      },
+      "owner": "owner for devices; models_lang device/runtime owner",
+      "dependencies": [
+        "device inventory",
+        "benign task/backend requirement",
+        "reviewed local collector"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/docs/device-inventory.md",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/docs/device-evidence-return.md",
+        "evidence/saved-wave-source-20261229/local-device-preparation-audit.md"
+      ],
+      "remaining_blocker": "Actual owner inventory, task/runtime selection and OS-specific native condition are absent. CUDA/Metal/MLX/OpenVINO/ONNX/mobile capability cannot be inferred from a listing or installed package.",
+      "exact_next_action": "Owner runs documented inventory/create/validate commands. Runtime agent implements only the selected relevant local condition and complete OS measurement/cleanup evidence, then owner runs it after receiving.",
+      "remaining_work_class": [
+        "agent_implementation",
+        "owner_local_device_tests"
+      ],
+      "next_acceptance": "Actual inventory and device-specific smoke, explicit unsupported/unknown states, distinct system/accelerator memory and verified runtime/kernel support."
+    },
+    {
+      "criterion": "3. **C3: Evaluation fixtures.** Implement frozen synthetic/public-rights-cleared tasks: exact tool calls and sandbox coding tests; clinical terminology/phenotype extraction; fact/observation/event timeline; source-grounded legal-policy extraction; conflicting evidence; incident contributors; long-context retrieval vs hybrid retrieval and cross-encoders. Add `unknown`/abstain cases and adversarial prompt injection. Divide development and locked holdout by source/case to prevent leakage.\n   - Accept: fixture licences/provenance, stable scoring rubric, independent human annotation protocol for consequential judgements.",
+      "crosswalk": [
+        "QS-03",
+        "QS-05"
+      ],
+      "source": "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/conductor/tracks/local-model-qualification_20261108/index.md",
+      "track": "C3",
+      "status": "blocked",
+      "boundary": {
+        "source": "Two rights-cleared authored development manifests, source byte binding, label/adjudication definitions, split/leakage validation and non-overwrite freeze are received.",
+        "functional": "Dataset validation verifies preparation, not label truth.14 D03 cases and16 pilot families all remain development; calibration/holdout are empty.",
+        "task_qualified": false,
+        "deployment_authorized": false
+      },
+      "owner": "consumer reference-label owner and independent adjudicators; models_lang dataset infrastructure owner",
+      "dependencies": [
+        "rights-cleared sources",
+        "independent adjudicators",
+        "prespecified task/metrics and grouping"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/datasets/d03-development-20261229/manifest.json",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/datasets/d03-multicandidate-development-20261229/manifest.json",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/docs/qualification-datasets.md",
+        "evidence/qualification-source-20261229/dataset-independent-review.md"
+      ],
+      "remaining_blocker": "No independently adjudicated labels or independent held-out population. Broad historical consequential task families are outside the current benign maintenance scope.",
+      "exact_next_action": "Consumer/domain owner recruits independent adjudication and applies the documented procedure to rights-cleared source groups; freeze development/calibration/holdout, primary/secondary metrics, resource/error tolerances and a claim-specific sample-size rationale before final use.",
+      "remaining_work_class": [
+        "independent_labels_and_scientific_evidence"
+      ],
+      "next_acceptance": "Independent adjudication, frozen group-disjoint partitions and duplicate/leakage checks pass; no holdout use for prompt/threshold/model selection. Authored diagnostic labels remain explicitly distinct."
+    },
+    {
+      "criterion": "4. **C4: Reproducible runs.** Implement adapters for native GGUF/llama.cpp/Ollama, CUDA-backed inference, Metal/MLX and OpenVINO only where supported. Exact checkpoint commit and weights hash, runtime/kernel commit, chat template, quantisation, max real context, KV-cache settings, prompt tokens, energy when measurable, memory peak, prefill/output throughput, latency, tool JSON validity, structured score calibration, errors and timeouts must be logged.\n   - Accept: emit a `contracts/qualification-result.schema.json`-valid result, run twice with documented nondeterminism and record failures as failures, not skipped successes. No remote inference in local-only tests.",
+      "crosswalk": [
+        "QS-01",
+        "QS-02",
+        "QS-04",
+        "QS-05"
+      ],
+      "source": "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/conductor/tracks/local-model-qualification_20261108/index.md",
+      "track": "C4",
+      "status": "blocked",
+      "boundary": {
+        "source": "Portable v1/v2 result contracts and bounded native collection/replay implementations exist; selected new intake/bridge work awaits receiving.",
+        "functional": "Liquid and Qwen functional receipts and bounded LFM3 load/greedy execution are received. Native failures and unsupported slots remain. No general all-runtime or identical-hardware repetition claim.",
+        "task_qualified": false,
+        "deployment_authorized": false
+      },
+      "owner": "models_lang native-runtime owner; consumer collection owner; owner for local device execution",
+      "dependencies": [
+        "C1 rights/identity",
+        "C2 actual environment",
+        "C3 frozen allowed inputs",
+        "protected reviewed source"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/qualifications.json",
+        "evidence/native-archive-preparation-20261229/manifest-v1.json",
+        "evidence/saved-wave-source-20261229/d03-wave-52534037656-verification.md",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/contracts/qualification-result.schema.json",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/contracts/qualification-result-v2.schema.json"
+      ],
+      "remaining_blocker": "Full repeated condition, sampled/vision/local-native and real-checkpoint export paths lack complete accepted observations. Latest D03 wave is failed overall.",
+      "exact_next_action": "Complete only reviewed relevant native conditions in hosted/explicitly approved execution; record exact bytes/runtime/kernel/templates/config/resources and full denominators, run repeat conditions and preserve nondeterminism/failures.",
+      "remaining_work_class": [
+        "additional_native_execution",
+        "agent_source_receiving"
+      ],
+      "next_acceptance": "Original schema-valid receipts and exact native identity, genuine terminal resource/cleanup proof, repeated execution and honest failure preservation; no synthetic replacement observations."
+    },
+    {
+      "criterion": "5. **C5: Comparative gates.** Compare Liquid LFM3 and MoE models, Liquid d1 decision models, small Qwen/MiMo coding, Qwen3.8-27B/Gemma 4, coding MoE and gated clinical models only after access/licence review. Measure component-level sensitivity, specificity, recall, F1, calibration/ECE/Brier, source citation accuracy, missed critical facts, chronological/counterfactual errors, abstention and expert agreement. Compare full context, retrieval and hybrid approaches at equal budgets.\n   - Accept: independent task metrics with uncertainty intervals, practical Pareto frontier on relevant hardware. No aggregate single-number 'best model' or unsupported clinical suitability claim.",
+      "crosswalk": [
+        "QS-02",
+        "QS-03",
+        "QS-04",
+        "QS-05"
+      ],
+      "source": "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/conductor/tracks/local-model-qualification_20261108/index.md",
+      "track": "C5",
+      "status": "blocked",
+      "boundary": {
+        "source": "Deterministic selection and original consumer evaluator are implemented; additive saved-wave comparator is received at a9eed3f with its exact source identity bound by the pending ML bridge/intake.",
+        "functional": "Functional and authored-development observations only; no task-qualified registry record or independent performance interval.",
+        "task_qualified": false,
+        "deployment_authorized": false
+      },
+      "owner": "consumer scientific/evaluator owner; independent adjudicators; models_lang registry receiver",
+      "dependencies": [
+        "C3 independent labels/holdout",
+        "C4 accepted runs",
+        "prespecified metrics/error/resources"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/evaluations/repository-standards-d03-received-20261229.json",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/qualifications.json",
+        "https://github.com/edithatogo/repository-standards/pull/785",
+        "https://github.com/edithatogo/repository-standards/blob/a9eed3f1590bfe5a2cfa764921a13e310c1ba869/conductor/tracks/frontier_06_agent_assurance_20261113/evidence/d03-prompt-panel-evaluation-review-20261229.md"
+      ],
+      "remaining_blocker": "Independent holdout and comprehensive matched baseline comparisons absent; current fresh reranking arm lacks accepted terminal proof. End-to-end utility/Pareto claims remain unsupported.",
+      "exact_next_action": "After receiving/evidence prerequisites, compare deterministic/classical/native/structured-generative/retrieval configurations on shared frozen benign task inputs/budgets; preserve missing/failed cases,0–2 Brier, selective review burden and paired uncertainty.",
+      "remaining_work_class": [
+        "additional_hosted_evaluation",
+        "independent_labels_and_scientific_evidence"
+      ],
+      "next_acceptance": "Independent task metrics and appropriate uncertainty, class-specific harms/review burden and practical hardware Pareto support the exact intended task; no universal best-model or consequential-use claim."
+    },
+    {
+      "criterion": "6. **C6: Adapt only if useful.** Compare base model, prompt/structured-output changes, retrieval and LoRA fine-tuning on identical holdout cases. Include training compute/data rights, cross-platform export fidelity, regression and catastrophic-forgetting checks.\n   - Accept: promote an adapter only on a prespecified meaningful improvement without breaching safety, licence, latency or cost thresholds. Preserve negative results.",
+      "crosswalk": [
+        "QS-05"
+      ],
+      "source": "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/conductor/tracks/local-model-qualification_20261108/index.md",
+      "track": "C6",
+      "status": "blocked",
+      "boundary": {
+        "source": "Training/retrieval preparation and sidecar recovery source are implemented; prompt-wave plans are frozen development work.",
+        "functional": "Tiny synthetic OpenVINO smoke is retained; no native held-out base-versus-LoRA/QLoRA or retrieval/caching/distillation superiority.",
+        "task_qualified": false,
+        "deployment_authorized": false
+      },
+      "owner": "models_lang training/retrieval owner; consumer task owner",
+      "dependencies": [
+        "C3 independent frozen data",
+        "C4 runtime qualification",
+        "C5 measured gap"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/training/mem0/README.md",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/training/fine-tuning/lfm2.5-1.2b-intel-lora-smoke/MODEL_CARD.md",
+        "evidence/native-archive-preparation-20261229/manifest-v1.json"
+      ],
+      "remaining_blocker": "No independent shared holdout, real-checkpoint baseline or measured gap justifying adaptation.",
+      "exact_next_action": "First run simplest deterministic/lexical/prompt/retrieval comparison; if a measured gap remains, preregister base/adaptation/export comparisons with compute/data rights and regression limits.",
+      "remaining_work_class": [
+        "additional_native_execution",
+        "independent_labels_and_scientific_evidence"
+      ],
+      "next_acceptance": "Prespecified practical improvement on identical holdout without rights/safety/latency/cost regression; exact export fidelity and negative/inconclusive results retained."
+    },
+    {
+      "criterion": "7. **C7: Portable qualification exports.** Publish a versioned non-sensitive manifest with replay commands, dependency/SBOM references, hashes, failure cases and run provenance. Consumer products import a pinned result, not mutable model IDs. Never publish private prompts, patient/practitioner data, confidential incidents or derived sensitive aggregates.\n   - Accept: exports validate offline, hash verification, revocation/invalidation policy, and product-specific human approval before clinical use.",
+      "crosswalk": [
+        "QS-01",
+        "QS-02",
+        "QS-03",
+        "QS-06"
+      ],
+      "source": "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/conductor/tracks/local-model-qualification_20261108/index.md",
+      "track": "C7",
+      "status": "blocked",
+      "boundary": {
+        "source": "Versioned original-byte intake, dataset/device return manifests, local receiving hashes and invalidation semantics are received; new profile source pending.",
+        "functional": "Offline/installed package contracts pass at received0.6.0; imported evidence remains review-only and no consumer deployment is approved.",
+        "task_qualified": false,
+        "deployment_authorized": false
+      },
+      "owner": "models_lang delivery/registry owner; consumers for pin/admission; repository/HF owner for publication decisions",
+      "dependencies": [
+        "QS-06 permitted immutable archive/release",
+        "consumer-specific contract compatibility",
+        "rights/privacy review"
+      ],
+      "evidence": [
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/qualifications.json",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/docs/consumer-evaluation-intake.md",
+        "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/docs/device-evidence-return.md",
+        "qs06-release-archive-20261229.md"
+      ],
+      "remaining_blocker": "Durable QS external archive revision, package release decision and compatible reviewed consumer repins remain open. Archived consumers cannot be treated as active integration targets.",
+      "exact_next_action": "Complete QS-06 exact packet rights/immutable publication and pinned export; update only consumer-owned protocols after compatibility proof. Retain deployment authority and privacy gates in each consumer.",
+      "remaining_work_class": [
+        "agent_integration_after_evidence",
+        "owner_administrative_decision",
+        "permitted_publication"
+      ],
+      "next_acceptance": "Offline hash/replay/SBOM provenance and invalidation/requalification path pass at immutable revisions; sensitive data excluded; consumer approval is separate, including human approval for consequential use."
+    }
+  ],
+  "downstream_audit": [
+    {
+      "repository": "edithatogo/rcagent",
+      "revision": "7945883bb757974425996598fc7387d38b8da7a3",
+      "tree": "43775b50086aeb6fed1787e75f0c841e406ec9f9",
+      "branch": "master",
+      "archived": false,
+      "modified_in_this_audit": false,
+      "current_dependency": "Optional test/decision-trials models-lang-decisions0.1.0 at ae72bcc2c39e2ea91319af5b11e29d69547ec987; uv.lock repeats exact pin.",
+      "current_contract": "DM03 native v1,16 invented benign software cases in8 families; installed contract file hash frozen.",
+      "policy_boundary": "Consumer owns cognitive-autopsy constructs and expert judgment; engineering agent panels do not confer clinical authority.",
+      "justified_now": "Read-only optional registry/no_match metadata preflight and a compatibility study. Existing native recording adapter is reusable.",
+      "exact_next_action": "Use tools/native_decision_trial.py and dm03-native-v1 protocol freeze to assess a pinned received package; create a separately versioned reviewed freeze if contract digest changes. Preserve original historical protocol.",
+      "blocker": "Historical accepted LF/CRLF contract hashes differ from current source; a blind dependency bump fails protocol freeze. No matching task-qualified record.",
+      "source_evidence": [
+        {
+          "repository": "edithatogo/rcagent",
+          "path": "AGENTS.md",
+          "revision": "7945883bb757974425996598fc7387d38b8da7a3",
+          "git_blob": "c74ce66f6d2327e0b87390c2834a63a7b46f84c7",
+          "sha256": "cfcb62ee87d7444ce84035acd27be0e2211d4c56584f7a34d9ac09e65125c01b",
+          "bytes": 1856,
+          "url": "https://github.com/edithatogo/rcagent/blob/7945883bb757974425996598fc7387d38b8da7a3/AGENTS.md"
+        },
+        {
+          "repository": "edithatogo/rcagent",
+          "path": "pyproject.toml",
+          "revision": "7945883bb757974425996598fc7387d38b8da7a3",
+          "git_blob": "b048f48a2f483418e53e0ff01dc679d70d94d000",
+          "sha256": "292e0f5d04c4df80c641a7b9a0151168da3805215ffdfb776db71ac4a76e6347",
+          "bytes": 4992,
+          "url": "https://github.com/edithatogo/rcagent/blob/7945883bb757974425996598fc7387d38b8da7a3/pyproject.toml"
+        },
+        {
+          "repository": "edithatogo/rcagent",
+          "path": "conductor/index.md",
+          "revision": "7945883bb757974425996598fc7387d38b8da7a3",
+          "git_blob": "a23f330f18eeee20e5992d55df9641885b8bb471",
+          "sha256": "5c15360e1ce57add3362c221d300d9b96dccc079cfcc770f11dd0350624d8cf3",
+          "bytes": 10056,
+          "url": "https://github.com/edithatogo/rcagent/blob/7945883bb757974425996598fc7387d38b8da7a3/conductor/index.md"
+        },
+        {
+          "repository": "edithatogo/rcagent",
+          "path": "conductor/tracks/decision-models_20261116/dm03-native-v1/README.md",
+          "revision": "7945883bb757974425996598fc7387d38b8da7a3",
+          "git_blob": "b12eef3185979b14d27cf0882dafef08b2a22bdf",
+          "sha256": "1e1f8970f4e0fee449de02828ba38cc1a5a6829284a7ac7dfeb89426ee0504ef",
+          "bytes": 7888,
+          "url": "https://github.com/edithatogo/rcagent/blob/7945883bb757974425996598fc7387d38b8da7a3/conductor/tracks/decision-models_20261116/dm03-native-v1/README.md"
+        },
+        {
+          "repository": "edithatogo/rcagent",
+          "path": "conductor/tracks/decision-models_20261116/dm03-native-v1/protocol.json",
+          "revision": "7945883bb757974425996598fc7387d38b8da7a3",
+          "git_blob": "c60fd09c8cd27ed6d143ec8934af6f1be58cdc78",
+          "sha256": "dae61876ad5bffe0e2eedd2f26a14a02f486f06259060f9517444df6e3068bc2",
+          "bytes": 5001,
+          "url": "https://github.com/edithatogo/rcagent/blob/7945883bb757974425996598fc7387d38b8da7a3/conductor/tracks/decision-models_20261116/dm03-native-v1/protocol.json"
+        },
+        {
+          "repository": "edithatogo/rcagent",
+          "path": "tools/native_decision_trial.py",
+          "revision": "7945883bb757974425996598fc7387d38b8da7a3",
+          "git_blob": "5a717d2e527892561d957042bf62a9c7e6b27792",
+          "sha256": "4209529c99378529c68120fdd5fa68a0397ddd8f87e539be321abc2d0fe0a90e",
+          "bytes": 13318,
+          "url": "https://github.com/edithatogo/rcagent/blob/7945883bb757974425996598fc7387d38b8da7a3/tools/native_decision_trial.py"
+        }
+      ],
+      "task_qualification_or_deployment_admitted": false
+    },
+    {
+      "repository": "edithatogo/standards_check",
+      "revision": "52e1e1d8dffc16b35d6b3102441ffaa1484953d2",
+      "tree": "75a3a4e757347854a1bc65be606700bd75353d63",
+      "branch": "main",
+      "archived": false,
+      "modified_in_this_audit": true,
+      "current_dependency": "Original native CI/parser remains pinned to ae72bcc2c39e2ea91319af5b11e29d69547ec987. A separate optional registry preflight now imports received models_lang0.6.0 at f07555443d26459ffb6412c210e59b44034e4f63 and verifies actual source/tree and five module/schema hashes.",
+      "current_contract": "Original native-decision-development-v1/36-request protocol unchanged. New standardflow-native-decision-qualification-v1 metadata-only preflight delegates matching to the shared selector and grants no inference or deployment authority.",
+      "policy_boundary": "Rust structured canonical contracts remain authoritative; exact receiving evidence, no inferred success.",
+      "justified_now": "Optional compatible preflight received through PR226 with45 authored compatibility tests/13subtests, actual no_match result, independent review and30 successful/1 expected skipped candidate checks.",
+      "exact_next_action": "Verify receiving-main workflows. Preserve original frozen native parser/protocol; obtain independent task-qualified evidence for the exact hardware/runtime/data/use scope before any consumer deployment decision. A separate consumer-specific intake is still needed if its distinct native report is to enter the registry.",
+      "blocker": "No independent task-qualified record. Existing RS-D03 intake profiles cannot receive this distinct36-case task report unchanged. Original native parser pin is intentionally frozen rather than a required upgrade.",
+      "source_evidence": [
+        {
+          "repository": "edithatogo/standards_check",
+          "path": "AGENTS.md",
+          "revision": "feb1e3aff0444ccd22a06fde1eb501cabbe59b0a",
+          "git_blob": "9c5bb7547b00db27171efa6e1d450343062a9d60",
+          "sha256": "7b96d040a63950b72b52bc0a26e95fad8d4c64467296f612995eef01ebc1d558",
+          "bytes": 5531,
+          "url": "https://github.com/edithatogo/standards_check/blob/feb1e3aff0444ccd22a06fde1eb501cabbe59b0a/AGENTS.md"
+        },
+        {
+          "repository": "edithatogo/standards_check",
+          "path": "scripts/requirements.txt",
+          "revision": "feb1e3aff0444ccd22a06fde1eb501cabbe59b0a",
+          "git_blob": "ddf439fed6a8c2e39fcc5d133ca1065e58a3ca99",
+          "sha256": "ab3a31b4f035cdf5c02fcab25e37b946f7dca000ebaf383bfc83b897674cf028",
+          "bytes": 212,
+          "url": "https://github.com/edithatogo/standards_check/blob/feb1e3aff0444ccd22a06fde1eb501cabbe59b0a/scripts/requirements.txt"
+        },
+        {
+          "repository": "edithatogo/standards_check",
+          "path": "conductor/index.md",
+          "revision": "feb1e3aff0444ccd22a06fde1eb501cabbe59b0a",
+          "git_blob": "f994802b47d5b820e4811abfdf8ec643744ad2e4",
+          "sha256": "bb35a389ec6a2b0e9c339fee1e322be4b354fcf6a2e238c77cb1cf79e377a06b",
+          "bytes": 5306,
+          "url": "https://github.com/edithatogo/standards_check/blob/feb1e3aff0444ccd22a06fde1eb501cabbe59b0a/conductor/index.md"
+        },
+        {
+          "repository": "edithatogo/standards_check",
+          "path": "scripts/native_decision_development.py",
+          "revision": "feb1e3aff0444ccd22a06fde1eb501cabbe59b0a",
+          "git_blob": "2768fc8cf81b7b6eba52c5405b5111db61570b0a",
+          "sha256": "43e949979ba5a34e23c1c6cdf2017e413b3c7f724ecacf7b2fd7d0e21fe04d27",
+          "bytes": 6962,
+          "url": "https://github.com/edithatogo/standards_check/blob/feb1e3aff0444ccd22a06fde1eb501cabbe59b0a/scripts/native_decision_development.py"
+        },
+        {
+          "repository": "edithatogo/standards_check",
+          "path": "requirements/python-tests.txt",
+          "revision": "feb1e3aff0444ccd22a06fde1eb501cabbe59b0a",
+          "git_blob": "fe27eeb79c8ab5936fede072d52f94f6359db717",
+          "sha256": "c3118f51943a9721d7e8a20625d222d8e8b0fe4b34175d2f5d4c53629fb0fe69",
+          "bytes": 785,
+          "url": "https://github.com/edithatogo/standards_check/blob/feb1e3aff0444ccd22a06fde1eb501cabbe59b0a/requirements/python-tests.txt"
+        },
+        {
+          "repository": "edithatogo/standards_check",
+          "path": ".github/workflows/ci.yml",
+          "revision": "feb1e3aff0444ccd22a06fde1eb501cabbe59b0a",
+          "git_blob": "980fc89bd728833a27e895d9c7047d6b4a417e33",
+          "sha256": "5a7402ebb2381e0c15226121d2c66161cc75fc77c8d6493e0253ee0a2ec59f9e",
+          "bytes": 27140,
+          "url": "https://github.com/edithatogo/standards_check/blob/feb1e3aff0444ccd22a06fde1eb501cabbe59b0a/.github/workflows/ci.yml"
+        },
+        {
+          "repository": "edithatogo/standards_check",
+          "path": "contracts/examples/native-decision-development-v1.protocol.json",
+          "revision": "feb1e3aff0444ccd22a06fde1eb501cabbe59b0a",
+          "git_blob": "7da4f102f160ebdab4f20d6294c84ead6b9b6558",
+          "sha256": "d56791d2c6a7b48cde0972625ab6c6247998152c3c43b439c4786b614bf5ee98",
+          "bytes": 1993,
+          "url": "https://github.com/edithatogo/standards_check/blob/feb1e3aff0444ccd22a06fde1eb501cabbe59b0a/contracts/examples/native-decision-development-v1.protocol.json"
+        }
+      ],
+      "task_qualification_or_deployment_admitted": false,
+      "original_audit_revision": "feb1e3aff0444ccd22a06fde1eb501cabbe59b0a",
+      "original_audit_tree": "f6fe61d024101b48a4eed7474a0b75706df2a16f",
+      "received_integration": {
+        "pull_request": "https://github.com/edithatogo/standards_check/pull/226",
+        "revision": "52e1e1d8dffc16b35d6b3102441ffaa1484953d2",
+        "tree": "75a3a4e757347854a1bc65be606700bd75353d63",
+        "independent_review": "https://github.com/edithatogo/standards_check/blob/52e1e1d8dffc16b35d6b3102441ffaa1484953d2/conductor/tracks/01-canonical-standard-pack/evidence/native-decision-qualification-20261229/standards-check-preflight-independent-review.md",
+        "post_merge_checks": "in_progress"
+      }
+    },
+    {
+      "repository": "edithatogo/Iatonoesis",
+      "revision": "08a50a0b8b41d5f0cdacf9a1835f82027a41c11a",
+      "tree": "d45f9436fb829f861fc91c8b68b9f0e30f63437c",
+      "branch": "main",
+      "archived": false,
+      "modified_in_this_audit": false,
+      "current_dependency": "Optional decision-trials/test pin models-lang-decisions at ae72bcc2c39e2ea91319af5b11e29d69547ec987; project Python>=3.14.",
+      "current_contract": "B07 native v1,54 synthetic factorial cases in27 families,2 renderings; strict installed-contract byte freeze.",
+      "policy_boundary": "Research only, no real patient records/recommendations or clinical deployment; clinical_fit=false and unqualified.",
+      "justified_now": "Read-only research metadata/no_match preflight and source compatibility validation; preserve the research-only boundary.",
+      "exact_next_action": "Assess src/iatonoesis/readmission_native_v1.py with a separately reviewed versioned protocol freeze before changing package pin; domain owner retains future real independent labels and deployment criteria.",
+      "blocker": "Exact old contract digest prevents blind update; generic functional records do not establish clinical/readmission validity.",
+      "source_evidence": [
+        {
+          "repository": "edithatogo/Iatonoesis",
+          "path": "AGENTS.md",
+          "revision": "08a50a0b8b41d5f0cdacf9a1835f82027a41c11a",
+          "git_blob": "dc3384946c9b6d2f4a88a1c496f752313b503e49",
+          "sha256": "8b0d54f144aa679c3cd0bf0cf3c6d0f6737e0cbdefd9a4656dc164e9fe181ad9",
+          "bytes": 2157,
+          "url": "https://github.com/edithatogo/Iatonoesis/blob/08a50a0b8b41d5f0cdacf9a1835f82027a41c11a/AGENTS.md"
+        },
+        {
+          "repository": "edithatogo/Iatonoesis",
+          "path": "pyproject.toml",
+          "revision": "08a50a0b8b41d5f0cdacf9a1835f82027a41c11a",
+          "git_blob": "5f6aafcb063fc1a504cc4358d55ceb476c4f035f",
+          "sha256": "0529cbf8718c6c659653446a343ab556d37afa8a0e0536c7fabbceb3af780fe7",
+          "bytes": 713,
+          "url": "https://github.com/edithatogo/Iatonoesis/blob/08a50a0b8b41d5f0cdacf9a1835f82027a41c11a/pyproject.toml"
+        },
+        {
+          "repository": "edithatogo/Iatonoesis",
+          "path": "conductor/index.md",
+          "revision": "08a50a0b8b41d5f0cdacf9a1835f82027a41c11a",
+          "git_blob": "35e37b36194752fe1f83cc0d8f870ba567b2f5d2",
+          "sha256": "c762d82f0925879b83c26583b9463e6d0d4317fda4d4170a757a2ad861642227",
+          "bytes": 4041,
+          "url": "https://github.com/edithatogo/Iatonoesis/blob/08a50a0b8b41d5f0cdacf9a1835f82027a41c11a/conductor/index.md"
+        },
+        {
+          "repository": "edithatogo/Iatonoesis",
+          "path": "src/iatonoesis/readmission_native_v1.py",
+          "revision": "08a50a0b8b41d5f0cdacf9a1835f82027a41c11a",
+          "git_blob": "9ffd0d2aa32d6df994e3b6308c976fbd356d2126",
+          "sha256": "e2b875dd0badb59e45c06bc6a7f2133d8b167eff12fc39c354e22dba08d4179e",
+          "bytes": 11501,
+          "url": "https://github.com/edithatogo/Iatonoesis/blob/08a50a0b8b41d5f0cdacf9a1835f82027a41c11a/src/iatonoesis/readmission_native_v1.py"
+        },
+        {
+          "repository": "edithatogo/Iatonoesis",
+          "path": "research/protocols/b07-native-v1/README.md",
+          "revision": "08a50a0b8b41d5f0cdacf9a1835f82027a41c11a",
+          "git_blob": "cd09932715532bbbf0eb0371353492310f7806c1",
+          "sha256": "12fd2a9fc3f5f9932339cfa0b0d435fc576a5a1336cb3383b3453d6124ea4dec",
+          "bytes": 5315,
+          "url": "https://github.com/edithatogo/Iatonoesis/blob/08a50a0b8b41d5f0cdacf9a1835f82027a41c11a/research/protocols/b07-native-v1/README.md"
+        }
+      ],
+      "task_qualification_or_deployment_admitted": false
+    },
+    {
+      "repository": "edithatogo/hermes-training",
+      "revision": "69f28bd1f861f2ee96a2f04ecc43173386b53fd9",
+      "tree": "56412fa911256e7903c418095ab527790e8fae09",
+      "branch": "main",
+      "archived": true,
+      "modified_in_this_audit": false,
+      "current_dependency": "requirements-decision-trials.txt pins ML ae72bcc2c39e2ea91319af5b11e29d69547ec987 for optional recording/offline scoring, no runtime.",
+      "current_contract": "Existing benchmarks/native_decisions protocol and historical training/benchmark evidence.",
+      "policy_boundary": "Repository is archived. No AGENTS.md is present in the complete observed tree.",
+      "justified_now": "Read-only historical evidence/provenance intake if original permissions and exact receipts support it.",
+      "exact_next_action": "Preserve historical source/pin; use a maintained evidence owner for any new qualification record. Do not unarchive or change source by implication.",
+      "blocker": "Archived repository; no new task-qualified record or active integration authority inferred.",
+      "source_evidence": [
+        {
+          "repository": "edithatogo/hermes-training",
+          "path": "README.md",
+          "revision": "69f28bd1f861f2ee96a2f04ecc43173386b53fd9",
+          "git_blob": "a10293baab91008419bc3ca662431bf5d9883a5a",
+          "sha256": "9f01ae40cf2110bd58b5011c03cfbe17807043753a0b59ef8ebd571b86b5bf97",
+          "bytes": 11972,
+          "url": "https://github.com/edithatogo/hermes-training/blob/69f28bd1f861f2ee96a2f04ecc43173386b53fd9/README.md"
+        },
+        {
+          "repository": "edithatogo/hermes-training",
+          "path": "requirements-decision-trials.txt",
+          "revision": "69f28bd1f861f2ee96a2f04ecc43173386b53fd9",
+          "git_blob": "21e88a6c6eacf7d82fabca7a796507eda6b7be9e",
+          "sha256": "d52b04e52d7b863c5a3b9b7a4bfae9a733ccb9fdc2d43ea9f518bfda9c5037bd",
+          "bytes": 191,
+          "url": "https://github.com/edithatogo/hermes-training/blob/69f28bd1f861f2ee96a2f04ecc43173386b53fd9/requirements-decision-trials.txt"
+        },
+        {
+          "repository": "edithatogo/hermes-training",
+          "path": "benchmarks/native_decisions/README.md",
+          "revision": "69f28bd1f861f2ee96a2f04ecc43173386b53fd9",
+          "git_blob": "61b572aaacc3eed295843feab78e2a4167976332",
+          "sha256": "21f89c4f60d7d4a0c79e78cfd0b3e6c064c9ad2fe1078496e5003b0c25d3c4be",
+          "bytes": 4796,
+          "url": "https://github.com/edithatogo/hermes-training/blob/69f28bd1f861f2ee96a2f04ecc43173386b53fd9/benchmarks/native_decisions/README.md"
+        },
+        {
+          "repository": "edithatogo/hermes-training",
+          "path": "conductor/index.md",
+          "revision": "69f28bd1f861f2ee96a2f04ecc43173386b53fd9",
+          "git_blob": "fa753a4c9b43eb03ffb83836a6154973a4bd26eb",
+          "sha256": "92aa264a6c113abcf5abd524eda403947b707bd388a6ba1d78849c69c6ca3b90",
+          "bytes": 599,
+          "url": "https://github.com/edithatogo/hermes-training/blob/69f28bd1f861f2ee96a2f04ecc43173386b53fd9/conductor/index.md"
+        }
+      ],
+      "task_qualification_or_deployment_admitted": false
+    },
+    {
+      "repository": "edithatogo/searchright",
+      "revision": "631703abf3313c4bd2608c3c67fe0c90942dfc64",
+      "tree": "e08ad4d888d4ff867be974d9f213c8f029cd6d3f",
+      "branch": "main",
+      "archived": false,
+      "modified_in_this_audit": false,
+      "current_dependency": "No models_lang runtime/package dependency; integration/ecosystem-lock.json tracks other siblings, not ML. Rust core and dependency-minimal Python SDK.",
+      "current_contract": "Existing optional local-model comparison and sibling-admission tracks; canonical query AST and evidence-search-core own provider/runtime boundaries.",
+      "policy_boundary": "Advisory drafts/fixture replay only until4 admission gates; no automatic canonical writes or study exclusion; independent blinded screening labels required.",
+      "justified_now": "Optional read-only registry JSON/passport/no_match metadata in the existing comparison lane after a measured requirement is identified.",
+      "exact_next_action": "Use docs/research/local-model-comparison-20261108.md and docs/agent-sibling-runtime-admission.md; retain existing evidence-search-core/ASReview integration, and add only evidence-backed optional export compatibility fixtures.",
+      "blocker": "No accepted search/screening task qualification, independent reader/recall comparison or admitted runtime. No new provider/runner dependency is justified.",
+      "source_evidence": [
+        {
+          "repository": "edithatogo/searchright",
+          "path": "AGENTS.md",
+          "revision": "631703abf3313c4bd2608c3c67fe0c90942dfc64",
+          "git_blob": "507d9571f7599ca0484c00a4047eaf704683aa53",
+          "sha256": "9f4d3e0842a699943c2fe3999ea21414008d843574c52f4b56b5b2c65cde7a58",
+          "bytes": 5300,
+          "url": "https://github.com/edithatogo/searchright/blob/631703abf3313c4bd2608c3c67fe0c90942dfc64/AGENTS.md"
+        },
+        {
+          "repository": "edithatogo/searchright",
+          "path": "Cargo.toml",
+          "revision": "631703abf3313c4bd2608c3c67fe0c90942dfc64",
+          "git_blob": "ed5913ae9fdbfd54189b911c9e35e4ff2d082d17",
+          "sha256": "7556f743952e7b9943f72d34bc0150c036d17bb6e0981cdd32f087898ecc6de1",
+          "bytes": 5636,
+          "url": "https://github.com/edithatogo/searchright/blob/631703abf3313c4bd2608c3c67fe0c90942dfc64/Cargo.toml"
+        },
+        {
+          "repository": "edithatogo/searchright",
+          "path": "sdk/python/pyproject.toml",
+          "revision": "631703abf3313c4bd2608c3c67fe0c90942dfc64",
+          "git_blob": "2fdbf90f72bf9e9b5a5d83b79e9149cd9ab99f0c",
+          "sha256": "8d88e52b73a64596da09ef017cc463380b6395967d6d0533dec1ab63223a6d8f",
+          "bytes": 246,
+          "url": "https://github.com/edithatogo/searchright/blob/631703abf3313c4bd2608c3c67fe0c90942dfc64/sdk/python/pyproject.toml"
+        },
+        {
+          "repository": "edithatogo/searchright",
+          "path": "CONTEXT.md",
+          "revision": "631703abf3313c4bd2608c3c67fe0c90942dfc64",
+          "git_blob": "73796aaf85e725582ca52ce2b253dd93d80f22ee",
+          "sha256": "a4c85be1e44f9b9ce9e3c9d0dec7fb8b80910779adddcd63df504d576f183867",
+          "bytes": 4271,
+          "url": "https://github.com/edithatogo/searchright/blob/631703abf3313c4bd2608c3c67fe0c90942dfc64/CONTEXT.md"
+        },
+        {
+          "repository": "edithatogo/searchright",
+          "path": "context/manifest.json",
+          "revision": "631703abf3313c4bd2608c3c67fe0c90942dfc64",
+          "git_blob": "c9a6cd8bec53fe5d07b958404410d0131fa4a1ff",
+          "sha256": "25f0e59c85ef98a7806f06a61ce83b3be0c186f995fd3eb141c81f9f24905ac4",
+          "bytes": 8948,
+          "url": "https://github.com/edithatogo/searchright/blob/631703abf3313c4bd2608c3c67fe0c90942dfc64/context/manifest.json"
+        },
+        {
+          "repository": "edithatogo/searchright",
+          "path": "context/claim-boundaries.json",
+          "revision": "631703abf3313c4bd2608c3c67fe0c90942dfc64",
+          "git_blob": "20812403445ce8d6259a235dd230b7bd60f69c33",
+          "sha256": "a7164669e64ea5568bb972db4e26fb3e311f3bebb6ce2a5c3027f55c477941be",
+          "bytes": 11281,
+          "url": "https://github.com/edithatogo/searchright/blob/631703abf3313c4bd2608c3c67fe0c90942dfc64/context/claim-boundaries.json"
+        },
+        {
+          "repository": "edithatogo/searchright",
+          "path": "docs/agent-sibling-runtime-admission.md",
+          "revision": "631703abf3313c4bd2608c3c67fe0c90942dfc64",
+          "git_blob": "946b111c01ea5c88827e34ef2ada52ba4858fbc8",
+          "sha256": "4c4a7a730b3ca90489eb5c2b3713d7dbbf1e7de778fa9e3b9eabfebb967a94e6",
+          "bytes": 3387,
+          "url": "https://github.com/edithatogo/searchright/blob/631703abf3313c4bd2608c3c67fe0c90942dfc64/docs/agent-sibling-runtime-admission.md"
+        },
+        {
+          "repository": "edithatogo/searchright",
+          "path": "docs/research/local-model-comparison-20261108.md",
+          "revision": "631703abf3313c4bd2608c3c67fe0c90942dfc64",
+          "git_blob": "a24bbcbf00edefbd0e0091ac5d36c912fef26383",
+          "sha256": "862615d3510d15dcc6c2598b3665dd75085296e1d84ccf51caf522c29950a8ba",
+          "bytes": 2350,
+          "url": "https://github.com/edithatogo/searchright/blob/631703abf3313c4bd2608c3c67fe0c90942dfc64/docs/research/local-model-comparison-20261108.md"
+        },
+        {
+          "repository": "edithatogo/searchright",
+          "path": "integration/ecosystem-lock.json",
+          "revision": "631703abf3313c4bd2608c3c67fe0c90942dfc64",
+          "git_blob": "52680bb4983f0d128bf7861a9039a898f0658de4",
+          "sha256": "1084bd79fa021abcfe0fd6afe087dfd911a1719ceae73a419a7896e0007feea9",
+          "bytes": 2915,
+          "url": "https://github.com/edithatogo/searchright/blob/631703abf3313c4bd2608c3c67fe0c90942dfc64/integration/ecosystem-lock.json"
+        }
+      ],
+      "task_qualification_or_deployment_admitted": false
+    },
+    {
+      "repository": "edithatogo/authentext",
+      "revision": "86b7edb8bfe3383975469e601db477f347c980cb",
+      "tree": "541d471d986d9f21b2ac03d8320bd2b57a15b699",
+      "branch": "main",
+      "archived": false,
+      "modified_in_this_audit": false,
+      "current_dependency": "No installed ML dependency; evaluation/ecosystem.yaml records observedRevision0f53964636f76719d6bb8fb94a59d81eb3b7ebf8 and compatibilityProven=false.",
+      "current_contract": "Optional editorial evaluation environment; base package3.3.0 supportsPython>=3.10 with no runtime dependencies.",
+      "policy_boundary": "Skill-maintenance only; no adapter bundles/install shims/legacy consumer expansion. Model experiments remain outside core contract.",
+      "justified_now": "Optional evaluation-only registry metadata/versioned JSON interchange through an isolatedPython>=3.11 environment.",
+      "exact_next_action": "Use evaluation/README.md and docs/local-model-benchmark-20261108.md to add a pinned optional metadata compatibility fixture; preserve corePython3.10 and factual/meaning/length/voice criteria.",
+      "blocker": "MLrequiresPython>=3.11; no editorial independent-reader task evidence. A base-package dependency/bump or model route is not justified.",
+      "source_evidence": [
+        {
+          "repository": "edithatogo/authentext",
+          "path": "AGENTS.md",
+          "revision": "86b7edb8bfe3383975469e601db477f347c980cb",
+          "git_blob": "a5fa6753d2e18c79c3e1550074602b15685acaa5",
+          "sha256": "696d9401f985a898ead3b9d363a47e1fa2464d551313d0b855aef44184739fba",
+          "bytes": 1177,
+          "url": "https://github.com/edithatogo/authentext/blob/86b7edb8bfe3383975469e601db477f347c980cb/AGENTS.md"
+        },
+        {
+          "repository": "edithatogo/authentext",
+          "path": "pyproject.toml",
+          "revision": "86b7edb8bfe3383975469e601db477f347c980cb",
+          "git_blob": "3c13380365c930ea496b6ba487482c65db27671f",
+          "sha256": "bdeaf7f3c0d25865595ee4da61401cc680a62ada9cb8e8bf257c38bd6f59a5b9",
+          "bytes": 2776,
+          "url": "https://github.com/edithatogo/authentext/blob/86b7edb8bfe3383975469e601db477f347c980cb/pyproject.toml"
+        },
+        {
+          "repository": "edithatogo/authentext",
+          "path": "conductor/index.md",
+          "revision": "86b7edb8bfe3383975469e601db477f347c980cb",
+          "git_blob": "a174aebcf2fee145526bbcdad7e7b2f1a238b2d5",
+          "sha256": "5a76152a879f12b91bcc647e85a357aeb9d0df8890eb015ec06bbd4286d9d91e",
+          "bytes": 2226,
+          "url": "https://github.com/edithatogo/authentext/blob/86b7edb8bfe3383975469e601db477f347c980cb/conductor/index.md"
+        },
+        {
+          "repository": "edithatogo/authentext",
+          "path": "evaluation/README.md",
+          "revision": "86b7edb8bfe3383975469e601db477f347c980cb",
+          "git_blob": "00290c0ec40ad6b519b5e2b1c2ab8e3cdc0f03f9",
+          "sha256": "99a1b4833f2407b7af63cb46f8afc2c0f2d52abd6764c5c9fc8e147355f832c6",
+          "bytes": 12526,
+          "url": "https://github.com/edithatogo/authentext/blob/86b7edb8bfe3383975469e601db477f347c980cb/evaluation/README.md"
+        },
+        {
+          "repository": "edithatogo/authentext",
+          "path": "docs/local-model-benchmark-20261108.md",
+          "revision": "86b7edb8bfe3383975469e601db477f347c980cb",
+          "git_blob": "6089986bb0f931c602d197928f1efe73362adeae",
+          "sha256": "22747db08ba77cc3133c5d13622517b9bca168dc33d97a62db32ab61cd458274",
+          "bytes": 2167,
+          "url": "https://github.com/edithatogo/authentext/blob/86b7edb8bfe3383975469e601db477f347c980cb/docs/local-model-benchmark-20261108.md"
+        },
+        {
+          "repository": "edithatogo/authentext",
+          "path": "evaluation/ecosystem.yaml",
+          "revision": "86b7edb8bfe3383975469e601db477f347c980cb",
+          "git_blob": "b359f6ac919e41af99b1c11e95adabff8fbf72e3",
+          "sha256": "c5f481a0347578e48f09b8b8afb269f6271184ba53ab1fcaeb1ff18082ddf7dc",
+          "bytes": 3360,
+          "url": "https://github.com/edithatogo/authentext/blob/86b7edb8bfe3383975469e601db477f347c980cb/evaluation/ecosystem.yaml"
+        }
+      ],
+      "task_qualification_or_deployment_admitted": false
+    },
+    {
+      "repository": "edithatogo/hermes-ollama-pack",
+      "revision": "cc5e769e7315f2bd40c70a8fd136efb6ecd5a880",
+      "tree": "d86c8ec795f58962e345bfae1b61eae8437a34a0",
+      "branch": "main",
+      "archived": true,
+      "modified_in_this_audit": false,
+      "current_dependency": "No exact installed ML package pin; historical README has a mutable main documentation link.",
+      "current_contract": "Planned model-runtime qualification track; historical Ollama/LMStudio/MLX launch/delivery material.",
+      "policy_boundary": "Repository is archived. No AGENTS.md is present in the complete observed tree.",
+      "justified_now": "Read-only historical runtime evidence review; future maintained successor can emit portable qualification records after real observations.",
+      "exact_next_action": "Preserve archival state and identify actual original receipts before any metadata intake; owner chooses a maintained successor if renewed delivery is wanted.",
+      "blocker": "Archived, no verified qualifying runtime receipts and no authority to unarchive/deploy inferred from old launchers.",
+      "source_evidence": [
+        {
+          "repository": "edithatogo/hermes-ollama-pack",
+          "path": "README.md",
+          "revision": "cc5e769e7315f2bd40c70a8fd136efb6ecd5a880",
+          "git_blob": "f9c9977431e19c4d7e78c1eaea53a0d1387353dd",
+          "sha256": "1e55f012fece7bcd388b61780b07526671bcfea5a3145f021c4ac031367a4ef4",
+          "bytes": 5486,
+          "url": "https://github.com/edithatogo/hermes-ollama-pack/blob/cc5e769e7315f2bd40c70a8fd136efb6ecd5a880/README.md"
+        },
+        {
+          "repository": "edithatogo/hermes-ollama-pack",
+          "path": "conductor/tracks/model-runtime-qualification_20261108/index.md",
+          "revision": "cc5e769e7315f2bd40c70a8fd136efb6ecd5a880",
+          "git_blob": "cafb1b823b41236c3f26a6ff29300b9889da9e9a",
+          "sha256": "beb282048ed152e91860885249cb3e94d74b5f0c44d433ca8f2a767ee37cb892",
+          "bytes": 2816,
+          "url": "https://github.com/edithatogo/hermes-ollama-pack/blob/cc5e769e7315f2bd40c70a8fd136efb6ecd5a880/conductor/tracks/model-runtime-qualification_20261108/index.md"
+        }
+      ],
+      "task_qualification_or_deployment_admitted": false
+    }
+  ],
+  "audit_limitations": [
+    "Read-only repo/downstream audit, original JSON/ZIP metadata projection and report generation only; no native or actual task scoring, CI dispatch, source edits or downstream deployment.",
+    "Public branch protection flags do not establish the full effective administrative protection policy.",
+    "Agent scientific/reliability reviews are independent implementation perspectives, not independent reference labels.",
+    "Pending PR and runtime state is intentionally tied to this snapshot; root must reconcile exact receiving identities before final publication.",
+    "This maintained status file updates the original read-only handoff; original review artifacts and native receipts are preserved separately. All pending merge and execution states must be re-observed before a later current-state claim."
+  ],
+  "criteria_reconciliation": {
+    "source_revision": "f07555443d26459ffb6412c210e59b44034e4f63",
+    "qs_table": "first Work packages and acceptance table only",
+    "c_section": "original Phases and coding-agent acceptance section; complete criterion and Accept clause",
+    "all_13_original_criteria_verified": true,
+    "crosswalk_recomputed_from_original_qs_table": true,
+    "correction": "Independent review found and corrected a later-table parser collision for QS-03 and its inverse C3/C5/C7 mappings."
+  },
+  "evidence_path_base": "conductor/tracks/qualification-system_20261229; relative evidence paths resolve from this directory"
+}

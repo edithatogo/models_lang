@@ -2,6 +2,19 @@
 
 **Status: active programme with recorded functional experiments; task qualification remains open.** Current implementation and remaining acceptance criteria are maintained in the [29 December qualification-system track](../qualification-system_20261229/index.md). This ledger preserves the original C1–C7 scope and chronological evidence. Primary ownership: `models_lang`; consumers own their decisions and deployment gates. Each dated receipt establishes only its stated result.
 
+## Current C1–C7 receiving status
+
+All seven original criteria remain unchanged below. Their current owners,
+dependencies, exact evidence and next acceptance are maintained together with
+QS-01–QS-06 in the [programme status](../qualification-system_20261229/programme-status-20261229.json)
+and [receiving record](../qualification-system_20261229/qualification-receiving-20261229.md).
+C1 catalogue/source infrastructure is source-complete for the received uses.
+C2–C7 retain outstanding device, independent-data, native, comparative,
+adaptation or delivery criteria. Fifteen registry records have functional
+scope; none is task-qualified. This increment concerns benign maintenance and
+its reusable evidence interfaces; historical consequential-use aspirations do
+not confer deployment approval.
+
 ## Intended result
 
 A reproducible *task × model × exact revision × quantisation × runtime × OS/architecture × accelerator* qualification matrix, reusable by coding agents, medicolegal analysis, clinical extraction, health-policy research and clinical safety work. Model selection must be evidence-led; fine-tuning is an experimental option, never the default.

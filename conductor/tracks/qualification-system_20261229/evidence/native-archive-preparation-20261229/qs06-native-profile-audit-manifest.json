@@ -1,0 +1,68 @@
+{
+  "report_kind": "read_only_qs06_profile_audit_manifest",
+  "repository_standards_revision": "598ee311a32e246cb1b0c467cfc9e1a3276ba7a4",
+  "inputs": [
+    {
+      "path": "agent-reports/qs06-profile-source-manifest-598ee311.json",
+      "bytes": 3310,
+      "sha256": "18a9f0141461876e7d79c8c5a739b283567f3fbd9c9e7a2ce3b76a80c087b623"
+    },
+    {
+      "path": "wave-receiving-candidate/conductor/tracks/qualification-system_20261229/qs06-release-archive-20261229.md",
+      "bytes": 12210,
+      "sha256": "e0eb49d8ee19d4645c3032b20e0f4a94b0d0877f627cc4d89716884369875d2a"
+    },
+    {
+      "path": "wave-receiving-candidate/conductor/tracks/qualification-system_20261229/evidence/native-archive-preparation-20261229/manifest.json",
+      "bytes": 4973,
+      "sha256": "c805d506dd4b03662ae1314a5747f78b9a92f535c4069cb50a753a2ff8c8865d"
+    },
+    {
+      "path": "evidence/remote-evidence-metadata.json",
+      "bytes": 64197,
+      "sha256": "21b82516a7c4dcd6dda4aeb9116d8d585c824e892bcac548c44a7153e9a62997"
+    },
+    {
+      "path": "evidence/d03-wave-52524294766/remote-metadata-final.json",
+      "bytes": 24933,
+      "sha256": "09ba37f24a8fa6ac9ceba32b3410492500b0e42654c92d33155680f3b4219721"
+    },
+    {
+      "path": "evidence/d03-wave-52534037656/remote-metadata-final.json",
+      "bytes": 36300,
+      "sha256": "3d95dc35f9e0b0d7e29927baea725d2aeb7f5e30b5f349720bf07708909f7f0c"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "agent-reports/audit_qs06_native_profile.py",
+      "bytes": 10576,
+      "sha256": "323f8888d7fe40fa321a5bb285eaf7c96b56181cbb297d587d8227c47f25b1bf"
+    },
+    {
+      "path": "agent-reports/qs06-native-profile-compatibility-598ee311.md",
+      "bytes": 11111,
+      "sha256": "6e51d79f4f369adbd63557c8277eb1bda3963f90899caf7812ba74d108c6eec7"
+    },
+    {
+      "path": "agent-reports/qs06-native-profile-compatibility-598ee311.json",
+      "bytes": 43367,
+      "sha256": "4d7bea704b843668bce30b504aa5477df8980f235228f4e5f22281bd05991aca"
+    },
+    {
+      "path": "agent-reports/qs06-private-archive-addendum-52534037656.json",
+      "bytes": 3109,
+      "sha256": "4579c31a989ce166c0fe5d0b0b34784798b322ce06723d75ff07e0a35d070830"
+    },
+    {
+      "path": "agent-reports/qs06-native-profile-validation.log",
+      "bytes": 1371,
+      "sha256": "b0cdf18d45291a5f5ee01b59ca37cbb322f0db51dc3e8cd41ca1f6ba08459e3f"
+    }
+  ],
+  "validation": "13 source blobs; 4 schema checks; 9 original archives/105 members; deterministic second execution matched first output exactly",
+  "full_profile_admitted": false,
+  "private_addendum_prepared": true,
+  "source_or_original_archive_mutations": false,
+  "remote_mutations": false
+}

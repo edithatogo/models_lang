@@ -1,0 +1,145 @@
+{
+  "base_commit": "f07555443d26459ffb6412c210e59b44034e4f63",
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "bd5816ab41edf93ac53b8db241ec36732c95cd4f6501ebfa106daabb500a562d",
+      "bytes": 3402
+    },
+    {
+      "path": "conductor/index.md",
+      "sha256": "3e3b9f5bc98777eefa7fc06e13ebde1851c552e2ba35e50686684933f8904209",
+      "bytes": 3759
+    },
+    {
+      "path": "conductor/tracks/local-model-qualification_20261108/index.md",
+      "sha256": "2a41f93018417274f14f66405519a6bf1b6dc1ed58c2c9714d95b616071a6f78",
+      "bytes": 60617
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/index.md",
+      "sha256": "5c4bc720e2f03a678e298ce114e1b45f93ed7af8bba8084d875da4ffdc8b7217",
+      "bytes": 46478
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/qualification-receiving-20261229.md",
+      "sha256": "16bb23282a1abe6ed9c3798ca188939382fe4140651a64a6eb404249fafc38d3",
+      "bytes": 15323
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/programme-status-20261229.json",
+      "sha256": "178b8e7e90e6cd63bd5ffdbb0c8ea114f2291d72d6482b6e37538e0fcc836894",
+      "bytes": 72020
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/qs06-release-archive-20261229.md",
+      "sha256": "03741bfac514d902b84832a7be0c41d20d232eb609c8bf7f0590574315329420",
+      "bytes": 13759
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/protection-observation-20261229/receipt.json",
+      "sha256": "4df799d0cde1a1960622a6679814a213f69875b18a089dc90029bb738525b8ad",
+      "bytes": 2500
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-archive-preparation-20261229/manifest.json",
+      "sha256": "c805d506dd4b03662ae1314a5747f78b9a92f535c4069cb50a753a2ff8c8865d",
+      "bytes": 4973
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/native-archive-preparation-20261229/manifest-v1.json",
+      "sha256": "4b591d74a342bdc6100415cf25e95b056ccc650348ba9cc69dc24e6a43812ce0",
+      "bytes": 12382
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/d03-rss-diagnostics-20261229/README.md",
+      "sha256": "6db3e72f5d96c12d31eb299dccc252536f0de45fa5a5282ff6c96b925226abe9",
+      "bytes": 680
+    }
+  ],
+  "programme_sha256": "178b8e7e90e6cd63bd5ffdbb0c8ea114f2291d72d6482b6e37538e0fcc836894",
+  "exact_original_criteria": [
+    "QS-01",
+    "QS-02",
+    "QS-03",
+    "QS-04",
+    "QS-05",
+    "QS-06",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7"
+  ],
+  "reciprocal_crosswalks_verified": true,
+  "relative_evidence_paths_verified": [
+    {
+      "track": "QS-03",
+      "path": "evidence/saved-wave-source-20261229/d03-wave-52534037656-verification.md"
+    },
+    {
+      "track": "QS-03",
+      "path": "evidence/saved-wave-source-20261229/consumer-wave-intake-compatibility-review.md"
+    },
+    {
+      "track": "QS-04",
+      "path": "evidence/native-archive-preparation-20261229/manifest-v1.json"
+    },
+    {
+      "track": "QS-04",
+      "path": "evidence/saved-wave-source-20261229/local-device-preparation-audit.md"
+    },
+    {
+      "track": "QS-05",
+      "path": "evidence/native-archive-preparation-20261229/manifest-v1.json"
+    },
+    {
+      "track": "QS-06",
+      "path": "qs06-release-archive-20261229.md"
+    },
+    {
+      "track": "C1",
+      "path": "evidence/native-archive-preparation-20261229/manifest-v1.json"
+    },
+    {
+      "track": "C2",
+      "path": "evidence/saved-wave-source-20261229/local-device-preparation-audit.md"
+    },
+    {
+      "track": "C3",
+      "path": "evidence/qualification-source-20261229/dataset-independent-review.md"
+    },
+    {
+      "track": "C4",
+      "path": "evidence/native-archive-preparation-20261229/manifest-v1.json"
+    },
+    {
+      "track": "C4",
+      "path": "evidence/saved-wave-source-20261229/d03-wave-52534037656-verification.md"
+    },
+    {
+      "track": "C6",
+      "path": "evidence/native-archive-preparation-20261229/manifest-v1.json"
+    },
+    {
+      "track": "C7",
+      "path": "qs06-release-archive-20261229.md"
+    }
+  ],
+  "local_markdown_links_verified": 85,
+  "all_owners_dependencies_next_acceptance_present": true,
+  "all_task_deployment_flags_false": true,
+  "seven_downstream_records": 7,
+  "downstream_original_source_files_verified": 39,
+  "historical_receiving_sections_nested": true,
+  "current_archive_manifest_v1_linked": true,
+  "findings_resolved": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "remaining_substantive_findings": []
+}
