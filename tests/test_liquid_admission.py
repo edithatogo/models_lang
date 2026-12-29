@@ -197,6 +197,19 @@ class LiquidAdmissionTests(unittest.TestCase):
             request_bytes({"argv": changed["runtime"]["argv"]})).hexdigest()
         self.reject(changed, reason="liquid_server_arguments")
 
+    def test_private_loading_uses_the_pinned_runtime_option_without_mmap_fallback(self):
+        argv = self.receipt["runtime"]["argv"]
+        index = argv.index("--load-mode")
+        self.assertEqual(argv[index + 1], "none")
+        self.assertNotIn("--no-mmap", argv)
+        for replacement in (("--no-mmap",), ("--load-mode", "auto"), ("--load-mode", "mmap")):
+            changed = copy.deepcopy(self.receipt)
+            changed["runtime"]["argv"][index:index + 2] = replacement
+            changed["runtime"]["argv_sha256"] = hashlib.sha256(
+                request_bytes({"argv": changed["runtime"]["argv"]})).hexdigest()
+            with self.subTest(replacement=replacement):
+                self.reject(changed, reason="liquid_server_arguments")
+
     def test_kernel_limit_and_external_supervision_cannot_be_replaced_by_sampled_rss(self):
         for group in ("memory_enforcement", "supervision"):
             for key, original in self.receipt[group].items():

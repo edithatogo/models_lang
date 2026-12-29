@@ -53,7 +53,8 @@ SERVER_ARGUMENTS = (
     "--host", "127.0.0.1", "--port", "8091", "--ctx-size", "8192",
     "--batch-size", "8192", "--ubatch-size", "8192", "--parallel", "1",
     "--threads", "3", "--threads-batch", "3", "--device", "none",
-    "--gpu-layers", "0", "--no-warmup", "--no-context-shift", "--no-mmap",
+    # b11960 selects ordinary allocated loading through --load-mode none.
+    "--gpu-layers", "0", "--no-warmup", "--no-context-shift", "--load-mode", "none",
     "--threads-http", "1", "--cache-ram", "0", "--no-cache-prompt",
     "--no-mmproj", "--offline", "--no-ui", "--timeout", "60",
 )

@@ -90,6 +90,14 @@ layers are zero; inference and batch threads are three. Warmup, prompt caching,
 memory mapping, multimodal-projector loading and UI are disabled. The minimal
 offline worker environment cannot download assets through its private network.
 
+The pinned b11960 [argument parser](https://github.com/ggml-org/llama.cpp/blob/8642541b255bfb5dc39cd351a178be09013a55d6/common/arg.cpp#L2702-L2720)
+uses `--load-mode none` for ordinary allocated loading. Its
+[loader](https://github.com/ggml-org/llama.cpp/blob/8642541b255bfb5dc39cd351a178be09013a55d6/src/llama-model-loader.cpp#L550-L565)
+does not enable memory mapping for that mode. The historical `--no-mmap`
+spelling was rejected in [run 52430215977](https://github.com/edithatogo/models_lang/actions/runs/52430215977);
+the original failed evidence remains preserved. Worker and admission use the
+same fixed argument tuple and digest, with no automatic option fallback.
+
 | Control | Ceiling or prerequisite |
 | --- | --- |
 | Native request / response | 64 KiB / 1 MiB |
