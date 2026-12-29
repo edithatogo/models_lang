@@ -52,7 +52,7 @@ Work-package IDs are local to this track and do not renumber C1–C7 or consumer
 | --- | --- | --- | --- |
 | QS-01 / P0 | C1, C4, C7 | Consolidate current documentation and historical ledger; provide one deterministic command covering all active offline tests, catalogue/contract checks and conflict markers; run it in ordinary PR CI. Preserve existing specialised CI and CodeQL. Keep historical evidence outside automatic dependency updates. | Received in #64 for the common harness and provenance guards; hosted checks passed and quality issues were reconciled |
 | QS-02 / P1 | C1, C4, C5, C7 | Add a versioned qualification registry with exact identities, evidence links, statuses, units, denominators and invalidation; validate offline. Add deterministic constraint selection that returns qualifying exact profiles or an explicit no-match. Preserve v1 historical result compatibility. | Initial registry, selector and generated report received in #64; no task-qualified entry inferred |
-| QS-03 / P0 | C3, C5, C7 | Complete useful consumer decision/reranker comparisons with independent labels and grouped holdout; compare deterministic, classical, native-decision, structured-generative and conditional-rerank routes on matched inputs and budgets. | Blocked on consumer-owned native scorer, paired observations and labels |
+| QS-03 / P0 | C3, C5, C7 | Complete useful consumer decision/reranker comparisons with independent labels and grouped holdout; compare deterministic, classical, native-decision, structured-generative and conditional-rerank routes on matched inputs and budgets. | Phase 2 review-only intake implementation is pending receiving; consumer-owned native scorer, paired observations and independent labels remain prerequisites |
 | QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Planned; device access and exact native receipts needed for qualification |
 | QS-05 / P2 | C3, C4, C5, C6 | Make training/retrieval preparation reproducible; pin source/data revisions, seeds and splits; validate all dataset rows; improve retrieval persistence where evidenced. Compare prompt/retrieval/calibration before adaptation and compare exports on a held-out set. | Bounded revision/seed, Intel evaluation/padding, grouped ColBERT validation and sidecar corrections received in #64; scientific and runtime validation remain |
 | QS-06 / P1–P2 | C1, C7 | Version releases and compatibility; preserve large permitted evidence at immutable archive revisions; generate reports from the registry; verify effective repository protection and settle root code licensing. | Package source and generated report received in #64; publication, archive and owner/admin decisions remain open |
@@ -177,6 +177,140 @@ weights or third-party assets. Effective branch protection requires an
 admin-capable read; the connector's previous 403 is not proof of absent policy.
 Do not weaken checks, require a new mandatory human gate, or change repository
 administration merely to complete this implementation.
+
+## Phase 2 — consumer evaluation intake
+
+**Status: implementation and independent review complete; hosted receiving pending.**
+This is the next bounded QS-03/C3/C5/C7 increment after the received foundation.
+The [consumer intake guide](../../../docs/consumer-evaluation-intake.md) describes
+the source-bound profile, command and unchanged scientific limits.
+The phase plan was checkpointed before implementation at
+[`8d2f6cf`](https://github.com/edithatogo/models_lang/commit/8d2f6cf28e0a824c26a6f7683fd42e735f5f3284).
+It prepares evidence for task-owner review while the consumer's native scorer,
+independent labels and paired observations remain separate dependencies. It
+adds no model execution, task admission or consumer deployment authority.
+
+### Frozen first consumer and scientific boundary
+
+The first intake profile is `repository-standards-d03-native-v1`, bound to
+`edithatogo/repository-standards` source
+[`3008994c03eb57472baa63f842b61853dad8ae0f`](https://github.com/edithatogo/repository-standards/commit/3008994c03eb57472baa63f842b61853dad8ae0f),
+its existing `scripts/systemone_issue_benchmark.py` evaluator and the frozen
+fixture `ab233f9d9ca6819c9509e9d4c2e66b1cb62059caef0b2d2a2501d1e160363456`.
+Keep the source evaluator and paired-maintenance metrics as the consumer's
+implementation; do not build a second evaluator here.
+
+| Cohort property | Frozen interpretation |
+| --- | --- |
+| Full cohort | 14 authored cases: seven development and seven diagnostic |
+| Native residual workload | Ten requests, five in each split, with 111 planned answers |
+| Deterministic controls | Four zero-request controls, retained separately from residual outcomes |
+| Residual family labels | Seven source-declared family strings; verified independence is unknown |
+| Label origin | `author_constructed_not_independently_adjudicated` |
+| Holdout and calibration | Neither partition exists in this diagnostic; do not relabel the existing public cases |
+| Ranking evidence | One duplicate case with one candidate; no independent relevance labels or ranking benefit |
+
+Some controls reuse development wording. Counting distinct family strings is
+not proof of source-disjoint independent cases. The eight-request/100-answer
+Liquid producer canary is a different workload; its exact replay supplied zero
+reranker observations and cannot fill the D03 response inventory.
+
+The Qwen scorer in consumer [PR #750](https://github.com/edithatogo/repository-standards/pull/750)
+is incumbent-owned. At the phase's initial reconciliation its candidate head was
+`d2e102d4897d532dcbfed62b762e332f0c3579fd`; it was not received evidence and the
+inspected workflow's native execution job was skipped. Its separate authored
+three-candidate canary and manual execution condition do not establish ranking
+quality. Recheck its receiving state before any later dependency admission;
+this intake phase neither takes over that source nor dispatches it.
+
+### Bounded source delivery and acceptance
+
+1. **Source-bound intake envelope.** Add a versioned profile that declares the
+   consumer repository, exact revision, evaluator path and evaluator SHA-256,
+   plus a local report path and report SHA-256. Validate the named profile,
+   source declaration, file identity and expected report structure offline.
+   The reviewed source descriptor supplies the real evaluator hash; no invented
+   hash, mutable default or silent alternate evaluator is accepted.
+2. **Faithful report receiving.** Preserve the full existing consumer report and
+   its original provenance, label and admission flags. Reconcile its frozen
+   14/10/4 population and per-case statuses. Missing, invalid, refused and
+   unavailable observations remain distinct. A valid empty-response diagnostic
+   is preparation evidence, not a native observation or a completed benchmark.
+3. **Explicit review-only result.** A successful intake means the supplied
+   structure and byte/source declarations match the profile. Output stays
+   `review_only`, with `execution_authorised`, `qualification_admitted` and
+   `provenance_verified` false. It does not append to the qualification registry
+   or transform authored diagnostic evidence into a passing task result.
+4. **Offline checks and review.** Cover correct empty and populated structural
+   examples, source/fixture/report mismatches, incomplete or inconsistent case
+   inventories and forbidden promotion flags using inert synthetic data. Keep
+   any constructed test observation unmistakably separate from actual evidence.
+   Use the common offline gate and ordinary independent/hosted receiving.
+
+Consumer input hashes establish the bytes inspected, not authenticated model
+execution or the truth of its labels. The native evaluator already records
+`model_executed`, `independent_labels_verified`, `input_provenance_verified`,
+`held_out_evaluation`, `reranker_benefit_evaluated`, `promotion_authorized` and
+`write_authorized` as false. Intake must preserve those limits.
+
+Keep metric definitions and populations intact. Question Brier is an unscaled
+multiclass sum of squared errors with range 0–2, not the existing registry v2
+ratio unit capped at one. Cost in USD cents also has no matching v2 unit.
+Preserve these consumer outputs outside the qualification registry; never
+silently rescale, clip or relabel them. False-acceptance/rejection denominators
+are observed non-abstaining class-conditional cases, whereas correctness and
+coverage retain their declared frozen population. Brier uses observed labelled
+questions; resource deltas use paired known measurements. A zero denominator
+stays null. Planned answers and repetitions are not independent sample counts.
+
+In the initial empty report, the consumer's frozen-denominator correctness and
+coverage are `0/10` for residuals and `4/14` for the full cohort, solely because
+of the deterministic controls. These are counts of documented outcomes, not
+model accuracy estimates. All ten model responses remain missing; unobserved
+Brier, token totals and resource measurements remain null.
+
+### Remaining requirements for actual utility qualification
+
+The intake implementation can close evidence preparation only. A future task
+qualification still needs fresh independently adjudicated cases/relevance
+labels; an audited source/family grouping and development/calibration/locked
+holdout manifest; prespecified task-owner error and resource criteria; actual
+paired observations from received native conditions; and a review of missingness,
+uncertainty, rights and applicability. Use the incumbent evaluator and record
+all planned rows. Retrieval recall must be measured before attributing an
+improvement to ranking. No numerical threshold or sample-size claim is invented
+from the current small authored cohort.
+
+### Source review and local verification
+
+The implementation adds the zero-dependency `consumer-evaluation-intake` command
+in package source version 0.5.0, the complementary envelope schema, the frozen
+[empty-response report and request/source inventory](evidence/d03-readiness-20261229/),
+and common/installed-package CI checks. Existing registry records and archived
+experiments are unchanged. The empty report's SHA-256 is
+`adcd8daa13ca224f0801c322a8298eb4ebdc400891c011e86b2ca6cdef181423`.
+
+Independent source review identified and resolved three accounting defects:
+impossible regressions against the fixed abstaining baseline, explicit failures
+being counted as correct coverage, and unequal outcome summaries for identical
+decision/cascade observation inventories. Decimal score syntax/bounds, native
+question inventories and identity digests also have focused checks.
+
+Local verification after these corrections passed **510 tests and 734 subtests**,
+including **82 intake tests**, plus strict mypy over seven package source files.
+The 0.5.0 wheel built and installed in a fresh environment with no runtime
+dependencies; all three entry points, the typing marker and actual intake were
+checked. Its packaged intake source matched the reviewed source bytes.
+An independent reviewer also accepted an unchanged nonempty report generated by
+the pinned consumer using one **authored structural test response**, with the
+other nine responses missing. That check is interoperability evidence, not a
+model observation or a utility result.
+
+The reviewed intake module SHA-256 is
+`ab0d2eb2ffb9702932b063e3a0f6d7848ec3ec17f2237a868be30f0534a0e161`;
+the focused test file SHA-256 is
+`be7edd2b8596ffbb16faa0ac7236abd3bfd65cd89c7f19006cb5df8820a76b7e`.
+Hosted receiving remains to be recorded. QS-03 utility qualification remains open.
 
 ## Implementation ledger
 

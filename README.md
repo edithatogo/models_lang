@@ -13,6 +13,12 @@ keeps passing and failed functional observations visible. The initial registry
 contains no passing task qualification, so task selection returns an explicit
 `no_match`; selecting evidence never authorises model execution.
 
+The [consumer evaluation intake](docs/consumer-evaluation-intake.md) receives the
+exact Repository Standards D03 diagnostic for review, preserving its existing
+evaluator, report and metric definitions. Its initial empty-response preparation
+records the missing native observations explicitly. Intake returns `review_only`
+and does not admit a task qualification or authorise execution.
+
 The [decision trial queue](catalog/decision-trials.json) includes Base Labs Mammoth 27B and Elephant 9B, plus NVIDIA Nemotron 3.5 Decision 8B BF16. Run `python3 training/decision_models/plan_trials.py` to resolve the pinned models, baselines and consumer task owners without downloads or inference. See the [trial plan](conductor/tracks/local-model-qualification_20261108/decision-trials-20261216.md) for native protocols and qualification steps.
 
 The [native trial package](docs/native-decision-trials.md) supplies typed response validation, order-preserving request bundles, explicit replay and a bounded loopback recorder. Its prospective synthetic canary is separate from consumer benchmarks. Offline CI and replay do not establish model quality.
@@ -40,10 +46,11 @@ The three requested decision trials use the [free public runner policy](docs/fre
 ## Current work
 
 The active [qualification-system track](conductor/tracks/qualification-system_20261229/index.md)
-prioritises a common offline verification command, immutable evidence, a
-versioned registry with constrained selection, and reproducible training and
-retrieval preparation. Consumer decision/reranker utility, actual-device tests
-and measured optimisation remain separately evidenced acceptance items.
+now advances a bounded D03 consumer-intake phase after the received offline
+verification, evidence-registry and reproducibility foundation. The intake
+source is pending review and receiving. Consumer decision/reranker utility,
+independent labels, actual-device tests and measured optimisation remain
+separately evidenced acceptance items.
 
 Existing experimental artifacts include:
 

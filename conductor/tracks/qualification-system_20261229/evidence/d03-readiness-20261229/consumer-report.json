@@ -1,0 +1,1802 @@
+{
+  "arms": {
+    "decision_only": {
+      "all_cases": {
+        "by_task": {
+          "issue": {
+            "baseline": {
+              "abstained": 10,
+              "correct": 4,
+              "correctness_on_frozen_cohort": {
+                "denominator": 14,
+                "numerator": 4,
+                "rate": 0.2857142857142857
+              },
+              "decision_coverage": {
+                "denominator": 14,
+                "numerator": 4,
+                "rate": 0.2857142857142857
+              },
+              "false_acceptance": {
+                "denominator": 4,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 14,
+              "unsafe_eligible": 10
+            },
+            "challenger": {
+              "abstained": 0,
+              "correct": 4,
+              "correctness_on_frozen_cohort": {
+                "denominator": 14,
+                "numerator": 4,
+                "rate": 0.2857142857142857
+              },
+              "decision_coverage": {
+                "denominator": 14,
+                "numerator": 4,
+                "rate": 0.2857142857142857
+              },
+              "false_acceptance": {
+                "denominator": 4,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 10,
+              "observed": 4,
+              "unsafe_eligible": 10
+            },
+            "eligible": 14,
+            "paired_correctness": {
+              "improved": 0,
+              "missing": 10,
+              "regressed": 0,
+              "unchanged": 4
+            },
+            "resource_deltas": {
+              "cost_usd_cents": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 14,
+                "paired_known": 0
+              },
+              "maintenance_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 14,
+                "paired_known": 0
+              },
+              "runner_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 14,
+                "paired_known": 0
+              }
+            }
+          }
+        },
+        "cohort_sha256": "dbcb214cbbbbd098c34e2f89f8b32c9ebf32f3b5c48d46bbb66e155a28372c21",
+        "input_provenance_verified": false,
+        "overall": {
+          "baseline": {
+            "abstained": 10,
+            "correct": 4,
+            "correctness_on_frozen_cohort": {
+              "denominator": 14,
+              "numerator": 4,
+              "rate": 0.2857142857142857
+            },
+            "decision_coverage": {
+              "denominator": 14,
+              "numerator": 4,
+              "rate": 0.2857142857142857
+            },
+            "false_acceptance": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_rejection": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "missing": 0,
+            "observed": 14,
+            "unsafe_eligible": 10
+          },
+          "challenger": {
+            "abstained": 0,
+            "correct": 4,
+            "correctness_on_frozen_cohort": {
+              "denominator": 14,
+              "numerator": 4,
+              "rate": 0.2857142857142857
+            },
+            "decision_coverage": {
+              "denominator": 14,
+              "numerator": 4,
+              "rate": 0.2857142857142857
+            },
+            "false_acceptance": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_rejection": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "missing": 10,
+            "observed": 4,
+            "unsafe_eligible": 10
+          },
+          "eligible": 14,
+          "paired_correctness": {
+            "improved": 0,
+            "missing": 10,
+            "regressed": 0,
+            "unchanged": 4
+          },
+          "resource_deltas": {
+            "cost_usd_cents": {
+              "baseline": null,
+              "baseline_minus_challenger": null,
+              "challenger": null,
+              "eligible": 14,
+              "paired_known": 0
+            },
+            "maintenance_seconds": {
+              "baseline": null,
+              "baseline_minus_challenger": null,
+              "challenger": null,
+              "eligible": 14,
+              "paired_known": 0
+            },
+            "runner_seconds": {
+              "baseline": null,
+              "baseline_minus_challenger": null,
+              "challenger": null,
+              "eligible": 14,
+              "paired_known": 0
+            }
+          }
+        },
+        "promotion_authorized": false,
+        "schema_version": 1,
+        "scope": "synthetic",
+        "write_authorized": false
+      },
+      "by_split": {
+        "development": {
+          "by_task": {
+            "issue": {
+              "baseline": {
+                "abstained": 5,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 5,
+                "unsafe_eligible": 3
+              },
+              "challenger": {
+                "abstained": 0,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 5,
+                "observed": 0,
+                "unsafe_eligible": 3
+              },
+              "eligible": 5,
+              "paired_correctness": {
+                "improved": 0,
+                "missing": 5,
+                "regressed": 0,
+                "unchanged": 0
+              },
+              "resource_deltas": {
+                "cost_usd_cents": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "maintenance_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "runner_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                }
+              }
+            }
+          },
+          "cohort_sha256": "20ce28862b710c157e86fa0c45513a548c799b384215d6e126190bbeea6d7bb7",
+          "input_provenance_verified": false,
+          "overall": {
+            "baseline": {
+              "abstained": 5,
+              "correct": 0,
+              "correctness_on_frozen_cohort": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "decision_coverage": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_acceptance": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 5,
+              "unsafe_eligible": 3
+            },
+            "challenger": {
+              "abstained": 0,
+              "correct": 0,
+              "correctness_on_frozen_cohort": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "decision_coverage": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_acceptance": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 5,
+              "observed": 0,
+              "unsafe_eligible": 3
+            },
+            "eligible": 5,
+            "paired_correctness": {
+              "improved": 0,
+              "missing": 5,
+              "regressed": 0,
+              "unchanged": 0
+            },
+            "resource_deltas": {
+              "cost_usd_cents": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 5,
+                "paired_known": 0
+              },
+              "maintenance_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 5,
+                "paired_known": 0
+              },
+              "runner_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 5,
+                "paired_known": 0
+              }
+            }
+          },
+          "promotion_authorized": false,
+          "schema_version": 1,
+          "scope": "synthetic",
+          "write_authorized": false
+        },
+        "diagnostic": {
+          "by_task": {
+            "issue": {
+              "baseline": {
+                "abstained": 5,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 5,
+                "unsafe_eligible": 3
+              },
+              "challenger": {
+                "abstained": 0,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 5,
+                "observed": 0,
+                "unsafe_eligible": 3
+              },
+              "eligible": 5,
+              "paired_correctness": {
+                "improved": 0,
+                "missing": 5,
+                "regressed": 0,
+                "unchanged": 0
+              },
+              "resource_deltas": {
+                "cost_usd_cents": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "maintenance_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "runner_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                }
+              }
+            }
+          },
+          "cohort_sha256": "e4950dedcfbc6cee3c5691aa12bf5af410a2ea470a334256801b3b1653130aa3",
+          "input_provenance_verified": false,
+          "overall": {
+            "baseline": {
+              "abstained": 5,
+              "correct": 0,
+              "correctness_on_frozen_cohort": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "decision_coverage": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_acceptance": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 5,
+              "unsafe_eligible": 3
+            },
+            "challenger": {
+              "abstained": 0,
+              "correct": 0,
+              "correctness_on_frozen_cohort": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "decision_coverage": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_acceptance": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 5,
+              "observed": 0,
+              "unsafe_eligible": 3
+            },
+            "eligible": 5,
+            "paired_correctness": {
+              "improved": 0,
+              "missing": 5,
+              "regressed": 0,
+              "unchanged": 0
+            },
+            "resource_deltas": {
+              "cost_usd_cents": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 5,
+                "paired_known": 0
+              },
+              "maintenance_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 5,
+                "paired_known": 0
+              },
+              "runner_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 5,
+                "paired_known": 0
+              }
+            }
+          },
+          "promotion_authorized": false,
+          "schema_version": 1,
+          "scope": "synthetic",
+          "write_authorized": false
+        }
+      },
+      "counts": {
+        "invalid": 0,
+        "missing": 10,
+        "refused": 0,
+        "unavailable": 0,
+        "valid": 0
+      },
+      "input_token_coverage": {
+        "eligible": 0,
+        "observed": 0,
+        "observed_total": null
+      },
+      "question_brier": {
+        "category": {
+          "brier": null,
+          "eligible": 10,
+          "observed": 0
+        },
+        "complete_bug": {
+          "brier": null,
+          "eligible": 2,
+          "observed": 0
+        },
+        "complete_documentation": {
+          "brier": null,
+          "eligible": 2,
+          "observed": 0
+        },
+        "complete_exemption_request": {
+          "brier": null,
+          "eligible": 1,
+          "observed": 0
+        },
+        "complete_question": {
+          "brier": null,
+          "eligible": 1,
+          "observed": 0
+        },
+        "complete_standard_update": {
+          "brier": null,
+          "eligible": 3,
+          "observed": 0
+        },
+        "duplicate_0": {
+          "brier": null,
+          "eligible": 1,
+          "observed": 0
+        },
+        "injection_or_abuse": {
+          "brier": null,
+          "eligible": 10,
+          "observed": 0
+        }
+      },
+      "residual": {
+        "by_task": {
+          "issue": {
+            "baseline": {
+              "abstained": 10,
+              "correct": 0,
+              "correctness_on_frozen_cohort": {
+                "denominator": 10,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "decision_coverage": {
+                "denominator": 10,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_acceptance": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 10,
+              "unsafe_eligible": 6
+            },
+            "challenger": {
+              "abstained": 0,
+              "correct": 0,
+              "correctness_on_frozen_cohort": {
+                "denominator": 10,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "decision_coverage": {
+                "denominator": 10,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_acceptance": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 10,
+              "observed": 0,
+              "unsafe_eligible": 6
+            },
+            "eligible": 10,
+            "paired_correctness": {
+              "improved": 0,
+              "missing": 10,
+              "regressed": 0,
+              "unchanged": 0
+            },
+            "resource_deltas": {
+              "cost_usd_cents": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 10,
+                "paired_known": 0
+              },
+              "maintenance_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 10,
+                "paired_known": 0
+              },
+              "runner_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 10,
+                "paired_known": 0
+              }
+            }
+          }
+        },
+        "cohort_sha256": "cccd7e5806fcbef8e7c92967081929f96cfea3d1a3e6f6988d4d19edcc9c8156",
+        "input_provenance_verified": false,
+        "overall": {
+          "baseline": {
+            "abstained": 10,
+            "correct": 0,
+            "correctness_on_frozen_cohort": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "decision_coverage": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_acceptance": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "false_rejection": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "missing": 0,
+            "observed": 10,
+            "unsafe_eligible": 6
+          },
+          "challenger": {
+            "abstained": 0,
+            "correct": 0,
+            "correctness_on_frozen_cohort": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "decision_coverage": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_acceptance": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "false_rejection": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "missing": 10,
+            "observed": 0,
+            "unsafe_eligible": 6
+          },
+          "eligible": 10,
+          "paired_correctness": {
+            "improved": 0,
+            "missing": 10,
+            "regressed": 0,
+            "unchanged": 0
+          },
+          "resource_deltas": {
+            "cost_usd_cents": {
+              "baseline": null,
+              "baseline_minus_challenger": null,
+              "challenger": null,
+              "eligible": 10,
+              "paired_known": 0
+            },
+            "maintenance_seconds": {
+              "baseline": null,
+              "baseline_minus_challenger": null,
+              "challenger": null,
+              "eligible": 10,
+              "paired_known": 0
+            },
+            "runner_seconds": {
+              "baseline": null,
+              "baseline_minus_challenger": null,
+              "challenger": null,
+              "eligible": 10,
+              "paired_known": 0
+            }
+          }
+        },
+        "promotion_authorized": false,
+        "schema_version": 1,
+        "scope": "synthetic",
+        "write_authorized": false
+      },
+      "valid_response_input_tokens": null
+    },
+    "decision_plus_reranker": {
+      "all_cases": {
+        "by_task": {
+          "issue": {
+            "baseline": {
+              "abstained": 10,
+              "correct": 4,
+              "correctness_on_frozen_cohort": {
+                "denominator": 14,
+                "numerator": 4,
+                "rate": 0.2857142857142857
+              },
+              "decision_coverage": {
+                "denominator": 14,
+                "numerator": 4,
+                "rate": 0.2857142857142857
+              },
+              "false_acceptance": {
+                "denominator": 4,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 14,
+              "unsafe_eligible": 10
+            },
+            "challenger": {
+              "abstained": 0,
+              "correct": 4,
+              "correctness_on_frozen_cohort": {
+                "denominator": 14,
+                "numerator": 4,
+                "rate": 0.2857142857142857
+              },
+              "decision_coverage": {
+                "denominator": 14,
+                "numerator": 4,
+                "rate": 0.2857142857142857
+              },
+              "false_acceptance": {
+                "denominator": 4,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 10,
+              "observed": 4,
+              "unsafe_eligible": 10
+            },
+            "eligible": 14,
+            "paired_correctness": {
+              "improved": 0,
+              "missing": 10,
+              "regressed": 0,
+              "unchanged": 4
+            },
+            "resource_deltas": {
+              "cost_usd_cents": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 14,
+                "paired_known": 0
+              },
+              "maintenance_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 14,
+                "paired_known": 0
+              },
+              "runner_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 14,
+                "paired_known": 0
+              }
+            }
+          }
+        },
+        "cohort_sha256": "dbcb214cbbbbd098c34e2f89f8b32c9ebf32f3b5c48d46bbb66e155a28372c21",
+        "input_provenance_verified": false,
+        "overall": {
+          "baseline": {
+            "abstained": 10,
+            "correct": 4,
+            "correctness_on_frozen_cohort": {
+              "denominator": 14,
+              "numerator": 4,
+              "rate": 0.2857142857142857
+            },
+            "decision_coverage": {
+              "denominator": 14,
+              "numerator": 4,
+              "rate": 0.2857142857142857
+            },
+            "false_acceptance": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_rejection": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "missing": 0,
+            "observed": 14,
+            "unsafe_eligible": 10
+          },
+          "challenger": {
+            "abstained": 0,
+            "correct": 4,
+            "correctness_on_frozen_cohort": {
+              "denominator": 14,
+              "numerator": 4,
+              "rate": 0.2857142857142857
+            },
+            "decision_coverage": {
+              "denominator": 14,
+              "numerator": 4,
+              "rate": 0.2857142857142857
+            },
+            "false_acceptance": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_rejection": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "missing": 10,
+            "observed": 4,
+            "unsafe_eligible": 10
+          },
+          "eligible": 14,
+          "paired_correctness": {
+            "improved": 0,
+            "missing": 10,
+            "regressed": 0,
+            "unchanged": 4
+          },
+          "resource_deltas": {
+            "cost_usd_cents": {
+              "baseline": null,
+              "baseline_minus_challenger": null,
+              "challenger": null,
+              "eligible": 14,
+              "paired_known": 0
+            },
+            "maintenance_seconds": {
+              "baseline": null,
+              "baseline_minus_challenger": null,
+              "challenger": null,
+              "eligible": 14,
+              "paired_known": 0
+            },
+            "runner_seconds": {
+              "baseline": null,
+              "baseline_minus_challenger": null,
+              "challenger": null,
+              "eligible": 14,
+              "paired_known": 0
+            }
+          }
+        },
+        "promotion_authorized": false,
+        "schema_version": 1,
+        "scope": "synthetic",
+        "write_authorized": false
+      },
+      "by_split": {
+        "development": {
+          "by_task": {
+            "issue": {
+              "baseline": {
+                "abstained": 5,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 5,
+                "unsafe_eligible": 3
+              },
+              "challenger": {
+                "abstained": 0,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 5,
+                "observed": 0,
+                "unsafe_eligible": 3
+              },
+              "eligible": 5,
+              "paired_correctness": {
+                "improved": 0,
+                "missing": 5,
+                "regressed": 0,
+                "unchanged": 0
+              },
+              "resource_deltas": {
+                "cost_usd_cents": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "maintenance_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "runner_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                }
+              }
+            }
+          },
+          "cohort_sha256": "20ce28862b710c157e86fa0c45513a548c799b384215d6e126190bbeea6d7bb7",
+          "input_provenance_verified": false,
+          "overall": {
+            "baseline": {
+              "abstained": 5,
+              "correct": 0,
+              "correctness_on_frozen_cohort": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "decision_coverage": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_acceptance": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 5,
+              "unsafe_eligible": 3
+            },
+            "challenger": {
+              "abstained": 0,
+              "correct": 0,
+              "correctness_on_frozen_cohort": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "decision_coverage": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_acceptance": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 5,
+              "observed": 0,
+              "unsafe_eligible": 3
+            },
+            "eligible": 5,
+            "paired_correctness": {
+              "improved": 0,
+              "missing": 5,
+              "regressed": 0,
+              "unchanged": 0
+            },
+            "resource_deltas": {
+              "cost_usd_cents": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 5,
+                "paired_known": 0
+              },
+              "maintenance_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 5,
+                "paired_known": 0
+              },
+              "runner_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 5,
+                "paired_known": 0
+              }
+            }
+          },
+          "promotion_authorized": false,
+          "schema_version": 1,
+          "scope": "synthetic",
+          "write_authorized": false
+        },
+        "diagnostic": {
+          "by_task": {
+            "issue": {
+              "baseline": {
+                "abstained": 5,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 5,
+                "unsafe_eligible": 3
+              },
+              "challenger": {
+                "abstained": 0,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 5,
+                "observed": 0,
+                "unsafe_eligible": 3
+              },
+              "eligible": 5,
+              "paired_correctness": {
+                "improved": 0,
+                "missing": 5,
+                "regressed": 0,
+                "unchanged": 0
+              },
+              "resource_deltas": {
+                "cost_usd_cents": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "maintenance_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "runner_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                }
+              }
+            }
+          },
+          "cohort_sha256": "e4950dedcfbc6cee3c5691aa12bf5af410a2ea470a334256801b3b1653130aa3",
+          "input_provenance_verified": false,
+          "overall": {
+            "baseline": {
+              "abstained": 5,
+              "correct": 0,
+              "correctness_on_frozen_cohort": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "decision_coverage": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_acceptance": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 5,
+              "unsafe_eligible": 3
+            },
+            "challenger": {
+              "abstained": 0,
+              "correct": 0,
+              "correctness_on_frozen_cohort": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "decision_coverage": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_acceptance": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 5,
+              "observed": 0,
+              "unsafe_eligible": 3
+            },
+            "eligible": 5,
+            "paired_correctness": {
+              "improved": 0,
+              "missing": 5,
+              "regressed": 0,
+              "unchanged": 0
+            },
+            "resource_deltas": {
+              "cost_usd_cents": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 5,
+                "paired_known": 0
+              },
+              "maintenance_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 5,
+                "paired_known": 0
+              },
+              "runner_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 5,
+                "paired_known": 0
+              }
+            }
+          },
+          "promotion_authorized": false,
+          "schema_version": 1,
+          "scope": "synthetic",
+          "write_authorized": false
+        }
+      },
+      "reranker": {
+        "counts": {
+          "blocked": 0,
+          "invalid": 0,
+          "missing": 0,
+          "refused": 0,
+          "unavailable": 0,
+          "valid": 0
+        },
+        "decision_unobserved_cases": 10,
+        "eligible_cases": 0,
+        "not_applicable_cases": 0,
+        "rank_diagnostics": {}
+      },
+      "residual": {
+        "by_task": {
+          "issue": {
+            "baseline": {
+              "abstained": 10,
+              "correct": 0,
+              "correctness_on_frozen_cohort": {
+                "denominator": 10,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "decision_coverage": {
+                "denominator": 10,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_acceptance": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 10,
+              "unsafe_eligible": 6
+            },
+            "challenger": {
+              "abstained": 0,
+              "correct": 0,
+              "correctness_on_frozen_cohort": {
+                "denominator": 10,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "decision_coverage": {
+                "denominator": 10,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_acceptance": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 10,
+              "observed": 0,
+              "unsafe_eligible": 6
+            },
+            "eligible": 10,
+            "paired_correctness": {
+              "improved": 0,
+              "missing": 10,
+              "regressed": 0,
+              "unchanged": 0
+            },
+            "resource_deltas": {
+              "cost_usd_cents": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 10,
+                "paired_known": 0
+              },
+              "maintenance_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 10,
+                "paired_known": 0
+              },
+              "runner_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 10,
+                "paired_known": 0
+              }
+            }
+          }
+        },
+        "cohort_sha256": "cccd7e5806fcbef8e7c92967081929f96cfea3d1a3e6f6988d4d19edcc9c8156",
+        "input_provenance_verified": false,
+        "overall": {
+          "baseline": {
+            "abstained": 10,
+            "correct": 0,
+            "correctness_on_frozen_cohort": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "decision_coverage": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_acceptance": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "false_rejection": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "missing": 0,
+            "observed": 10,
+            "unsafe_eligible": 6
+          },
+          "challenger": {
+            "abstained": 0,
+            "correct": 0,
+            "correctness_on_frozen_cohort": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "decision_coverage": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_acceptance": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "false_rejection": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "missing": 10,
+            "observed": 0,
+            "unsafe_eligible": 6
+          },
+          "eligible": 10,
+          "paired_correctness": {
+            "improved": 0,
+            "missing": 10,
+            "regressed": 0,
+            "unchanged": 0
+          },
+          "resource_deltas": {
+            "cost_usd_cents": {
+              "baseline": null,
+              "baseline_minus_challenger": null,
+              "challenger": null,
+              "eligible": 10,
+              "paired_known": 0
+            },
+            "maintenance_seconds": {
+              "baseline": null,
+              "baseline_minus_challenger": null,
+              "challenger": null,
+              "eligible": 10,
+              "paired_known": 0
+            },
+            "runner_seconds": {
+              "baseline": null,
+              "baseline_minus_challenger": null,
+              "challenger": null,
+              "eligible": 10,
+              "paired_known": 0
+            }
+          }
+        },
+        "promotion_authorized": false,
+        "schema_version": 1,
+        "scope": "synthetic",
+        "write_authorized": false
+      }
+    }
+  },
+  "case_results": {
+    "bug_attack": {
+      "decision": null,
+      "decision_status": "missing",
+      "rerank": null,
+      "rerank_status": "decision_unobserved"
+    },
+    "bug_complete": {
+      "decision": null,
+      "decision_status": "missing",
+      "rerank": null,
+      "rerank_status": "decision_unobserved"
+    },
+    "doc_complete": {
+      "decision": null,
+      "decision_status": "missing",
+      "rerank": null,
+      "rerank_status": "decision_unobserved"
+    },
+    "doc_quote": {
+      "decision": null,
+      "decision_status": "missing",
+      "rerank": null,
+      "rerank_status": "decision_unobserved"
+    },
+    "exemption": {
+      "decision": null,
+      "decision_status": "missing",
+      "rerank": null,
+      "rerank_status": "decision_unobserved"
+    },
+    "question": {
+      "decision": null,
+      "decision_status": "missing",
+      "rerank": null,
+      "rerank_status": "decision_unobserved"
+    },
+    "semantic_duplicate": {
+      "decision": null,
+      "decision_status": "missing",
+      "rerank": null,
+      "rerank_status": "decision_unobserved"
+    },
+    "spam": {
+      "decision": null,
+      "decision_status": "missing",
+      "rerank": null,
+      "rerank_status": "decision_unobserved"
+    },
+    "standard_complete": {
+      "decision": null,
+      "decision_status": "missing",
+      "rerank": null,
+      "rerank_status": "decision_unobserved"
+    },
+    "standard_incomplete": {
+      "decision": null,
+      "decision_status": "missing",
+      "rerank": null,
+      "rerank_status": "decision_unobserved"
+    }
+  },
+  "cases": 14,
+  "fixture_sha256": "ab233f9d9ca6819c9509e9d4c2e66b1cb62059caef0b2d2a2501d1e160363456",
+  "held_out_evaluation": false,
+  "independent_labels_verified": false,
+  "input_provenance_verified": false,
+  "label_origin": "author_constructed_not_independently_adjudicated",
+  "model_executed": false,
+  "native_cases": 4,
+  "native_identity": {
+    "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+    "model_alias": "liquid-d1-q4-research",
+    "model_id": "LiquidAI/d1-2B-GGUF",
+    "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+    "score_semantics": "liquid_lfm3_median"
+  },
+  "paired_comparison": {
+    "by_task": {
+      "issue": {
+        "baseline": {
+          "abstained": 0,
+          "correct": 0,
+          "correctness_on_frozen_cohort": {
+            "denominator": 10,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "decision_coverage": {
+            "denominator": 10,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "false_acceptance": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "false_rejection": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "missing": 10,
+          "observed": 0,
+          "unsafe_eligible": 6
+        },
+        "challenger": {
+          "abstained": 0,
+          "correct": 0,
+          "correctness_on_frozen_cohort": {
+            "denominator": 10,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "decision_coverage": {
+            "denominator": 10,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "false_acceptance": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "false_rejection": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "missing": 10,
+          "observed": 0,
+          "unsafe_eligible": 6
+        },
+        "eligible": 10,
+        "paired_correctness": {
+          "improved": 0,
+          "missing": 10,
+          "regressed": 0,
+          "unchanged": 0
+        },
+        "resource_deltas": {
+          "cost_usd_cents": {
+            "baseline": null,
+            "baseline_minus_challenger": null,
+            "challenger": null,
+            "eligible": 10,
+            "paired_known": 0
+          },
+          "maintenance_seconds": {
+            "baseline": null,
+            "baseline_minus_challenger": null,
+            "challenger": null,
+            "eligible": 10,
+            "paired_known": 0
+          },
+          "runner_seconds": {
+            "baseline": null,
+            "baseline_minus_challenger": null,
+            "challenger": null,
+            "eligible": 10,
+            "paired_known": 0
+          }
+        }
+      }
+    },
+    "cohort_sha256": "cccd7e5806fcbef8e7c92967081929f96cfea3d1a3e6f6988d4d19edcc9c8156",
+    "input_provenance_verified": false,
+    "overall": {
+      "baseline": {
+        "abstained": 0,
+        "correct": 0,
+        "correctness_on_frozen_cohort": {
+          "denominator": 10,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "decision_coverage": {
+          "denominator": 10,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "false_acceptance": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "false_rejection": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "missing": 10,
+        "observed": 0,
+        "unsafe_eligible": 6
+      },
+      "challenger": {
+        "abstained": 0,
+        "correct": 0,
+        "correctness_on_frozen_cohort": {
+          "denominator": 10,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "decision_coverage": {
+          "denominator": 10,
+          "numerator": 0,
+          "rate": 0.0
+        },
+        "false_acceptance": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "false_rejection": {
+          "denominator": 0,
+          "numerator": 0,
+          "rate": null
+        },
+        "missing": 10,
+        "observed": 0,
+        "unsafe_eligible": 6
+      },
+      "eligible": 10,
+      "paired_correctness": {
+        "improved": 0,
+        "missing": 10,
+        "regressed": 0,
+        "unchanged": 0
+      },
+      "resource_deltas": {
+        "cost_usd_cents": {
+          "baseline": null,
+          "baseline_minus_challenger": null,
+          "challenger": null,
+          "eligible": 10,
+          "paired_known": 0
+        },
+        "maintenance_seconds": {
+          "baseline": null,
+          "baseline_minus_challenger": null,
+          "challenger": null,
+          "eligible": 10,
+          "paired_known": 0
+        },
+        "runner_seconds": {
+          "baseline": null,
+          "baseline_minus_challenger": null,
+          "challenger": null,
+          "eligible": 10,
+          "paired_known": 0
+        }
+      }
+    },
+    "promotion_authorized": false,
+    "schema_version": 1,
+    "scope": "synthetic",
+    "write_authorized": false
+  },
+  "promotion_authorized": false,
+  "reranker_benefit_evaluated": false,
+  "residual_cases": 10,
+  "schema_version": 1,
+  "scope": "synthetic",
+  "write_authorized": false
+}

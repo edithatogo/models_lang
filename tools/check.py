@@ -107,6 +107,8 @@ def main() -> int:
         ["-m", "models_lang_decisions.qualification", "validate", "--root", "."],
         ["-m", "models_lang_decisions.qualification", "dashboard", "--root", ".",
          "--output", "docs/qualification-status.md", "--check"],
+        ["-m", "models_lang_decisions.consumer_evaluation", "--root", ".",
+         "--intake", "catalog/evaluations/repository-standards-d03-20261229.json", "--summary"],
         ["-m", "pytest", "-q", "tests", "training/tests"],
         ["-m", "mypy", "--strict", "src/models_lang_decisions"],
     ]
