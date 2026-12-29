@@ -53,7 +53,7 @@ Work-package IDs are local to this track and do not renumber C1–C7 or consumer
 | QS-01 / P0 | C1, C4, C7 | Consolidate current documentation and historical ledger; provide one deterministic command covering all active offline tests, catalogue/contract checks and conflict markers; run it in ordinary PR CI. Preserve existing specialised CI and CodeQL. Keep historical evidence outside automatic dependency updates. | Received in #64 for the common harness and provenance guards; hosted checks passed and quality issues were reconciled |
 | QS-02 / P1 | C1, C4, C5, C7 | Add a versioned qualification registry with exact identities, evidence links, statuses, units, denominators and invalidation; validate offline. Add deterministic constraint selection that returns qualifying exact profiles or an explicit no-match. Preserve v1 historical result compatibility. | Initial registry, selector and generated report received in #64; no task-qualified entry inferred |
 | QS-03 / P0 | C3, C5, C7 | Complete useful consumer decision/reranker comparisons with independent labels and grouped holdout; compare deterministic, classical, native-decision, structured-generative and conditional-rerank routes on matched inputs and budgets. | Review-only intake received in #67; compatible collector profile implemented. Qwen acquisition repair, paired native observations and independent labels remain open |
-| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Inventory #69 and manual native load condition #70 received; six hosted profiles observed. First native failure preserved with independently reviewed API correction prepared. Decoder/task acceptance remains open; personal testing is user-owned |
+| QS-04 / P1 | C2, C4, C5 | Record actual device inventories and supported runtime configurations; finish bounded paired-decoder qualification; extract shared lifecycle code only where measured semantics match. | Inventory #69, manual load condition #70 and exact API correction/evidence #72 received. Six hosted profiles observed; privacy receiving and corrected native observation remain open. Greedy source implemented with execution disabled; personal testing is user-owned |
 | QS-05 / P2 | C3, C4, C5, C6 | Make training/retrieval preparation reproducible; pin source/data revisions, seeds and splits; validate all dataset rows; improve retrieval persistence where evidenced. Compare prompt/retrieval/calibration before adaptation and compare exports on a held-out set. | Bounded revision/seed, Intel evaluation/padding, grouped ColBERT validation and sidecar corrections received in #64; scientific and runtime validation remain |
 | QS-06 / P1–P2 | C1, C7 | Version releases and compatibility; preserve large permitted evidence at immutable archive revisions; generate reports from the registry; verify effective repository protection and settle root code licensing. | Package source and generated report received in #64; publication, archive and owner/admin decisions remain open |
 
@@ -146,7 +146,12 @@ with all six actual collection/validation jobs passing. The separate
 [native load condition](../../../docs/paired-decoder-load-only.md) was received
 in #70. Its first actual run loaded the standard target but failed the
 properties check; later modes were unattempted and cleanup was confirmed.
-The exact failure and source-backed API corrections are recorded in the plan.
+The exact failure and source-backed API corrections are recorded in the plan;
+the corrections and original evidence were received in #72. Its squash-created
+privacy identities are being reconciled through the shared exact-review process.
+The [frozen greedy controller](../../../docs/paired-decoder-native-greedy.md)
+is implemented with execution disabled pending received load readiness and its
+separate source/review gates.
 Preserve separate records
 for the accessible executor, each hosted runner and any personal device.
 An inventory is not a runtime or task qualification.

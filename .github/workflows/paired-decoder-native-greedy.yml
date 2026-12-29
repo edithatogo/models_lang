@@ -1,0 +1,94 @@
+name: Paired decoder native greedy
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute_native_greedy:
+        description: Run the separately enabled frozen 32-pair development canary
+        type: boolean
+        required: true
+        default: false
+  pull_request:
+    paths:
+      - '.github/workflows/paired-decoder-native-greedy.yml'
+      - 'training/decision_models/paired_decoder_*.py'
+      - 'training/decision_models/paired_decoder_native_condition.json'
+      - 'training/tests/test_paired_decoder_*.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/paired-decoder-native-greedy.yml'
+      - 'training/decision_models/paired_decoder_*.py'
+      - 'training/decision_models/paired_decoder_native_condition.json'
+      - 'training/tests/test_paired_decoder_*.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paired-decoder-native-greedy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline-guards:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      execution_enabled: ${{ steps.condition.outputs.enabled }}
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check frozen accounting with owned inert workers
+        run: >-
+          python3 -B -m unittest
+          training.tests.test_paired_decoder_native_condition -v
+      - name: Read the separate received native gate
+        id: condition
+        run: |
+          python3 -B -m training.decision_models.paired_decoder_native_condition plan
+          python3 -B - <<'PY'
+          import os
+          from training.decision_models.paired_decoder_native_condition import plan
+          value = plan()
+          enabled = value['execution_enabled'] and value['load_readiness_received']
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write('enabled=' + str(enabled).lower() + '\n')
+          PY
+
+  bounded-native-greedy:
+    needs: offline-guards
+    if: >-
+      needs.offline-guards.outputs.execution_enabled == 'true' &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.execute_native_greedy == true &&
+      github.event.repository.visibility == 'public' &&
+      github.repository == 'edithatogo/models_lang' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+      DECISION_RUNNER_LABEL: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Observe the separately enabled frozen native condition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3.12 -B -m training.decision_models.paired_decoder_native_condition run
+          --work "$RUNNER_TEMP/paired-greedy-${GITHUB_RUN_ID}"
+      - name: Preserve bounded complete and partial evidence in job logs
+        if: always()
+        run: >-
+          python3.12 -B -m training.decision_models.paired_decoder_native_condition report
+          --work "$RUNNER_TEMP/paired-greedy-${GITHUB_RUN_ID}"
+      # No artifact upload, cache, persistent model assets or paid storage.
