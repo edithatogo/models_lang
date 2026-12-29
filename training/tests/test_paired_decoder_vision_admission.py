@@ -43,7 +43,16 @@ class VisionAdmissionTests(unittest.TestCase):
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(admission.ROOT / name, destination)
         self.condition = copy.deepcopy(vision.read_condition())
-        self.original_module = (self.root / admission.MODULE_PATH).read_text()
+        self.condition["execution_enabled"] = False
+        self.condition["received_activation"] = None
+        disabled_bytes = (json.dumps(self.condition, indent=2) + "\n").encode()
+        (self.root / admission.CONDITION_PATH).write_bytes(disabled_bytes)
+        self.original_module = re.sub(r"^NATIVE_VISION_LOAD_ENABLED = (?:True|False)$",
+            "NATIVE_VISION_LOAD_ENABLED = False", (self.root / admission.MODULE_PATH).read_text(), flags=re.M)
+        self.original_module = re.sub(r'^CONDITION_SHA256 = "[0-9a-f]{64}"$',
+            'CONDITION_SHA256 = "' + hashlib.sha256(disabled_bytes).hexdigest() + '"',
+            self.original_module, flags=re.M)
+        (self.root / admission.MODULE_PATH).write_text(self.original_module)
         self.prefix = "conductor/tracks/qualification-system_20261229/evidence/authored-vision-admission"
         self.review = self.save("review.md", b"Authored temporary source review fixture; no GitHub receiving.\n")
         self.git("init", "--quiet")
@@ -95,9 +104,10 @@ class VisionAdmissionTests(unittest.TestCase):
         self.assertIs(result["local_source_ancestry_verified"], True)
         self.assertEqual(result["reviewed_disabled_source"]["revision"], self.revision)
         self.assertIn("not authenticated", result["review_identity_semantics"])
-        self.assertFalse(vision.NATIVE_VISION_LOAD_ENABLED)
-        self.assertIs(vision.read_condition()["execution_enabled"], False)
-        self.assertIsNone(vision.read_condition()["received_activation"])
+        self.assertIn("NATIVE_VISION_LOAD_ENABLED = False\n", self.original_module)
+        disabled = json.loads(self.git("show", self.revision + ":" + admission.CONDITION_PATH))
+        self.assertIs(disabled["execution_enabled"], False)
+        self.assertIsNone(disabled["received_activation"])
 
     def test_valid_but_uncommitted_activation_bytes_are_not_received(self):
         self.publish(raw=vision.canonical_input(self.value) + b"\n")
@@ -201,7 +211,8 @@ class VisionAdmissionTests(unittest.TestCase):
                 else:
                     with self.assertRaises(ValueError):
                         vision._require_enabled()
-        with patch.object(admission, "bound_context", side_effect=AssertionError("no context")), \
+        with patch.object(vision, "NATIVE_VISION_LOAD_ENABLED", False), \
+                patch.object(admission, "bound_context", side_effect=AssertionError("no context")), \
                 patch.object(vision, "prepare", side_effect=AssertionError("no acquisition")):
             with self.assertRaisesRegex(ValueError, "held"):
                 vision.execute(self.temp / "uncreated")
@@ -251,6 +262,34 @@ class VisionAdmissionTests(unittest.TestCase):
             changed["repository"][key] = value
             with self.subTest(repository_field=key), self.assertRaises(ValueError):
                 admission.github_context(changed, environment, "a" * 40)
+
+
+class ReceivedVisionActivationTests(unittest.TestCase):
+    def test_current_activation_is_source_bound_and_authorises_only_loads(self):
+        # Reading Git objects establishes local source identity only. It does
+        # not authenticate review or authorize execution on this local host.
+        with patch.object(vision, "prepare", side_effect=AssertionError("no acquisition")), \
+                patch.object(admission, "bound_context", side_effect=AssertionError("no execution context")):
+            condition = vision._require_enabled()
+            plan = vision.plan()
+        self.assertIs(condition["execution_enabled"], True)
+        self.assertIs(plan["activation_received"], True)
+        self.assertEqual(plan["planned_load_conditions"], ["standard", "dflash2", "dspark"])
+        self.assertEqual(plan["planned_vision_arm_slots"], {"greedy": 64, "sampled": 256})
+        self.assertEqual(plan["observations"], [])
+        self.assertEqual(plan["image_encoding_attempts"], 0)
+        self.assertEqual(plan["inference_attempts"], 0)
+        self.assertIs(plan["native_qualification"], False)
+        self.assertIs(plan["preprocessing_verified"], False)
+        self.assertEqual(plan["admission"], "none")
+        activation = admission.load_activation(condition)
+        self.assertEqual(activation["reviewed_disabled_source"]["revision"],
+                         "8d3661f98bd821644538a2691ce97b222ee51e01")
+        self.assertEqual(activation["reviewed_disabled_source"]["tree"],
+                         "8627ed07b462c9d9b9887df1752af7569f8430bd")
+        assertion = json.loads(admission.reference_bytes(condition["received_activation"], "vision activation"))
+        self.assertIs(assertion["image_encoding_authorised"], False)
+        self.assertIs(assertion["inference_authorised"], False)
 
 
 class VisionWrapperTests(unittest.TestCase):
