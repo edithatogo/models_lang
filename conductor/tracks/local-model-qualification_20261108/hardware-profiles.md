@@ -87,3 +87,41 @@ contract were received in #80. The exact checksum producer review is received
 in Repository Standards #772; consumer pin receiving and a fresh full-history
 audit remain required before another manual native observation. Personal-device testing remains the
 user's local follow-up. Sampled and vision native results remain absent.
+
+## Receiving and audit update after #81 — 29 December 2026
+
+The preceding entries remain historical checkpoints. [PR #81](https://github.com/edithatogo/models_lang/pull/81)
+received the exact Repository Standards #772 pin and offline sampled replay at
+`0c6921281761e7c4829e18a3548d3aaa5ddd3b8c`. Its eight applicable PR checks
+and all six receiving push workflows passed; two automatic native jobs were
+skipped. The [fresh manual full-history audit](https://github.com/edithatogo/models_lang/actions/runs/52501907316/job/162425681522)
+on that source, attempt 1, succeeded with 18 detected / 18 reviewed / zero
+blocking Gitleaks findings. Presidio covered 497/501 files, with 208 advisories
+and zero blocking findings. Four historical binary gaps remain, as listed in
+the [current QS-04 audit note](../qualification-system_20261229/qs04-devices-runtimes.md#consumer-81-received-full-history-audit-completed).
+The original failed audit and both native failures remain unchanged.
+
+The [third native greedy job](https://github.com/edithatogo/models_lang/actions/runs/52502286928/job/162427170265)
+is in progress on that exact source, manual attempt 1; no result is known.
+Received source and an active hosted job establish no additional device
+support or decoder-fidelity result. Personal-device testing remains the user's
+local follow-up, with no connection provisioning requested. Sampled and vision
+native results remain absent.
+
+## Third greedy run independently verified — 29 December 2026
+
+The preceding in-progress entry is retained as a historical checkpoint.
+[Run 52502286928](https://github.com/edithatogo/models_lang/actions/runs/52502286928/job/162427170265)
+completed on received source `0c6921281761e7c4829e18a3548d3aaa5ddd3b8c`,
+manual attempt 1. Independent verification confirmed 64/64 arms complete,
+16/16 pairs matching returned tokens and stop types per method, positive draft
+activity in every accelerated arm, and all cleanup/rest proofs. Archive and
+registry receiving remain pending. The original receipt retains
+`native_qualification: false` and `admission: none`.
+
+This is one complete hosted greedy observation; C4 run-twice reproducibility
+remains open. Both earlier failed native runs remain unchanged. The result
+does not establish personal-device support, sampled/vision behavior or
+independent task quality. Personal-device testing remains the user's local
+follow-up. Detailed counts and remaining receiving work are in the
+[current QS-04 note](../qualification-system_20261229/qs04-devices-runtimes.md#third-native-greedy-observation-independently-verified).
