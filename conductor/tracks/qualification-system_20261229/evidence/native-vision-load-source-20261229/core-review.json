@@ -1,0 +1,141 @@
+{
+  "admission": "none",
+  "asset_review": {
+    "draft_licences": "pinned catalogue and previously received byte identities; actual preparation still verifies downloaded bytes",
+    "four_assets_match_exact_historical_receipt_rows": true,
+    "target_projector_licence": {
+      "bytes": 10574,
+      "git_blob": "2a513f17eb4b8008fb100349fd2b7551d009fed0",
+      "sha256": "30adf9d6478191fb87f2424f63ba0728598335aaf99cd2848ef17e8e545fe94b"
+    },
+    "total_asset_bytes": 1853222080
+  },
+  "condition_execution_enabled": false,
+  "decision": "frozen_core_cleared_for_separate_wrapper_integration_review",
+  "evidence_kind": "independent_read_only_disabled_vision_load_core_review",
+  "findings": [],
+  "image_encoding_performed": false,
+  "independent_snapshot_reconstruction": {
+    "all_five_final_files_hash_and_size_verified": true,
+    "patch_apply_check_passed": true,
+    "received_base_git_archive": true,
+    "three_captured_prerequisite_files_hash_verified": true
+  },
+  "independent_tests": {
+    "scope": "authored metadata, mocked preparation and owned inert loopback processes only",
+    "seconds": 2.62,
+    "selection": [
+      "training/tests/test_paired_decoder_vision_load_condition.py",
+      "training/tests/test_paired_decoder_load_condition.py",
+      "training/tests/test_paired_decoder_canary.py::PairedDecoderLoadOnlyTests",
+      "training/tests/test_paired_decoder_canary.py::PairedDecoderLocalSessionTests",
+      "training/tests/test_paired_decoder_canary.py::PairedDecoderAdapterTests"
+    ],
+    "skipped": 0,
+    "subtests_passed": 104,
+    "tests_passed": 66,
+    "vision_test_methods": 17
+  },
+  "limitations": [
+    "This review covers only the frozen five-file core patch. The separate wrapper, activation receiver, manual workflow and resulting integrated hashes require their own review.",
+    "The core acquisition file predates the independently reviewed exact diagnostic exporter; integration must preserve both the preparation extraction and the newer opt-in exporter, including unchanged default behavior.",
+    "Changing a helper bound by the active sampled activation requires explicit sampled gate retirement or another reviewed activation; preserve the existing activation artifact.",
+    "No actual vision load, image encoding, preprocessing verification, completion, draft activity, sampled support or task qualification is observed."
+  ],
+  "model_assets_downloaded_by_reviewer": false,
+  "native_execution_performed": false,
+  "native_qualification": false,
+  "original_evidence_modified": false,
+  "patch_sha256": "d20ef91135792eceb17e46914b5e5a5eeb227d5aee9f2c7b34aff582ddf0ae81",
+  "patch_size_bytes": 58704,
+  "prerequisite_status": "captured reviewed sampled-source bytes; not an assertion that the later vision integration is received",
+  "received_activation": null,
+  "received_base": "e999a63112bcd97352d3da0a175bf075d310fc2c",
+  "repository_files_modified_by_reviewer": false,
+  "reviewed_properties": [
+    "The runtime-reader extraction preserves every other existing acquisition function AST, including existing exporter, metadata, execution and finalization.",
+    "The observer extraction preserves owned-process deadlines, capacity and cleanup behavior while allowing explicit empty text-probe lists.",
+    "Both vision native entrypoints remain held before context, acquisition, directory creation or process start.",
+    "All three load profiles bind the exact target, projector, optional draft and CPU projector arguments.",
+    "Projector metadata is never represented as tokenizer or image preprocessing evidence.",
+    "Readiness uses only health and properties calls; empty prompt witnesses make no image or tokenization claim.",
+    "All three condition slots and missing outcomes survive finalization; completed overall readiness requires confirmed temporary asset cleanup.",
+    "Raw DSpark metadata absence, false, true and unavailable projection remain distinct from effective log observations and unknown sampled support."
+  ],
+  "schema_version": 1,
+  "session_prerequisite_sha256": "ac94cabf6585e22cd0b6f8b8576cc5d00ae546ce3db0118810551be14d365990",
+  "source_execution_enabled": false,
+  "source_files": [
+    {
+      "path": "training/decision_models/paired_decoder_load_condition.py",
+      "prerequisite_sha256": "b05779f4261c708a1a0cc3cf496127c7620b6f18562f71b88e9ef0e0db0c31f8",
+      "sha256": "e04dbb574980748139c831eb1356e6bfacaca8f9b12693371b0fc8e28cc7a50e",
+      "size_bytes": 26586
+    },
+    {
+      "path": "training/decision_models/paired_decoder_load_only.py",
+      "prerequisite_sha256": "f65f4e03b842a47b475e10b869dd35e6935daf2d91d3ac76ba6d74a7a4fa74fb",
+      "sha256": "3556e667fc0eb4f0d2df516c72a36653ca843a8b518a00a8d1fa3cb701542604",
+      "size_bytes": 19996
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_load_condition.py",
+      "prerequisite_sha256": null,
+      "sha256": "d0a21bd9bcf9e0c0c3fe4c9ca5bb58d1b5ca6e27eef8ed598964b068d8e1e2dd",
+      "size_bytes": 20882
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_load_condition.json",
+      "prerequisite_sha256": null,
+      "sha256": "c8f6d50833a1ce91b4efea1c26ff3d05ff0d9a4d73a7d7f086366fd17d98ce71",
+      "size_bytes": 3970
+    },
+    {
+      "path": "training/tests/test_paired_decoder_vision_load_condition.py",
+      "prerequisite_sha256": null,
+      "sha256": "5b3cde301683b4cbba8e4a1a76f89cbb72ddd43a859a7b0130996b800875a200",
+      "size_bytes": 26767
+    }
+  ],
+  "verified_source_contracts": [
+    {
+      "basis": "CPU projector option clears GPU offload",
+      "git_blob": "84c413878fa306855e5e4dcc774c18443322bb5d",
+      "line_range": [
+        2580,
+        2610
+      ],
+      "path": "common/arg.cpp",
+      "repository": "ggml-org/llama.cpp",
+      "revision": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0"
+    },
+    {
+      "basis": "props report exact vision/video/audio keys and media marker; default speculative metadata remains separate from configured mode",
+      "git_blob": "5fddbbf48eae3efc10135ff545a0d01578a783d7",
+      "line_range": [
+        5690,
+        5735
+      ],
+      "path": "tools/server/server-context.cpp",
+      "repository": "ggml-org/llama.cpp",
+      "revision": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0"
+    },
+    {
+      "basis": "raw metadata presence and effective constructor log are distinct; probabilistic execution has additional runtime conditions",
+      "git_blob": "6c3536279086c754786af717a98d83a2ce1ca1ff",
+      "line_ranges": [
+        [
+          1420,
+          1495
+        ],
+        [
+          1510,
+          1565
+        ]
+      ],
+      "path": "common/speculative.cpp",
+      "repository": "ggml-org/llama.cpp",
+      "revision": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0"
+    }
+  ]
+}

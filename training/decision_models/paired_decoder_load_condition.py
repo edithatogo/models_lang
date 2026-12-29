@@ -177,7 +177,12 @@ def metadata(source: Path, assets: Path, role: str, output: Path) -> None:
     }, exclusive=True)
 
 
-def _prepare(work: Path, condition: dict, end: float) -> tuple[Path, Path, dict]:
+def prepare_runtime_reader(work: Path, condition: dict, end: float) -> tuple[Path, Path, str, dict]:
+    """Prepare the fixed attested runtime and isolated reader, without models.
+
+    Trusted condition callers supply the already validated runtime/reader pins.
+    The original text preparation continues below with unchanged asset checks.
+    """
     private, evidence = work / "private", work / "evidence"
     private.mkdir()
     source, assets, home = private / "source", private / "assets", private / "home"
@@ -225,6 +230,12 @@ def _prepare(work: Path, condition: dict, end: float) -> tuple[Path, Path, dict]
                                           "attestation_command_passed": True}, exclusive=True)
     reader_environment = {**clean, "PYTHONPATH": str(source / "gguf-py") + os.pathsep
                           + str(ROOT) + os.pathsep + str(ROOT / "src")}
+    return runtime_path, assets, python, reader_environment
+
+
+def _prepare(work: Path, condition: dict, end: float) -> tuple[Path, Path, dict]:
+    runtime_path, assets, python, reader_environment = prepare_runtime_reader(work, condition, end)
+    source, evidence = work / "private/source", work / "evidence"
     records = {}
     for role in adapter.ASSETS:
         identity = adapter._asset(role)

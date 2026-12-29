@@ -180,3 +180,20 @@ jobs were skipped on each event. The
 binds that source for one bounded manual diagnostic after its own receiving.
 No native sampled result is asserted. The denominator and failed greedy result
 remain intact; personal-device testing remains the user's local follow-up.
+
+## Sampled dispatch and vision load source — 29 December 2026
+
+[PR #85](https://github.com/edithatogo/models_lang/pull/85) received the sampled
+activation at `a519efb1c4577c150fe97a4e292cdf81faae2f89`. All nine applicable PR
+checks and eleven receiving checks passed, with three automatic native skips
+on each event. One manual first-attempt
+[sampled observation](https://github.com/edithatogo/models_lang/actions/runs/52515117129/job/162470708808)
+was dispatched on that exact source; its final evidence requires separate
+receiving. The original complete and failed greedy results remain unchanged.
+
+The [vision load source](../../../docs/paired-decoder-vision-load-only.md) now
+implements four-asset preparation, three-profile readiness, exact source
+receiving and a manual workflow, with both switches false and activation null.
+It makes no image-encoding or completion request. The source increment retires
+the current sampled gate because shared helpers change, retaining the original
+activation and dispatched source. Personal-device tests remain user-owned.

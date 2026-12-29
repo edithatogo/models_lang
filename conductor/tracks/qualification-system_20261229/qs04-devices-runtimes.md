@@ -1,6 +1,6 @@
 # QS-04: devices and runtimes
 
-**Status: six hosted inventories, three text load profiles and one complete 64-arm greedy run are observed. The fourth repeat failed at 38/1/25 completed/failed/unattempted. DFlash2 output repeated across two actual CPU/backends; DSpark/full-condition repetition remains incomplete. Both receiving bundles and thirteen functional records are received in #83. Diagnostic-only and sampled source are received in #84. Separate manual activation binds that exact source; native sampled observations, vision, personal-device testing and independent task qualification remain open. All failed observations are preserved.**
+**Status: six hosted inventories, three text load profiles and one complete 64-arm greedy run are observed. The fourth repeat failed at 38/1/25 completed/failed/unattempted. DFlash2 output repeated across two actual CPU/backends; DSpark/full-condition repetition remains incomplete. Both receiving bundles and thirteen functional records are received in #83. Diagnostic-only and sampled source are received in #84; activation #85 dispatched sampled run 52515117129 from its pinned source. Exact receiving remains separate. The new vision load source is disabled pending receiving and activation, and retires the current sampled gate because shared helpers change. Vision execution, personal-device testing and independent task qualification remain open. All failed observations are preserved.**
 This is the current C2/C4/C5 work plan within the
 [qualification-system track](index.md#qs-04--device-runtime-and-optimisation).
 Initial source reconciliation used `9a44504074cf29beeb7e979b310648ec3e623882`.
@@ -845,6 +845,41 @@ tests use an explicit false/null fixture; the strict switch matrix remains,
 and an unmocked test checks actual activation without executing a worker or
 probing hosted context. The 29-test guard command passed in 30.048 seconds.
 
+### Sampled dispatch and disabled vision load source
+
+[PR #85](https://github.com/edithatogo/models_lang/pull/85) received activation at
+`a519efb1c4577c150fe97a4e292cdf81faae2f89`, tree
+`e556132bd28fa9d1c7610ffdde68aa67556061db`. Its nine applicable PR checks and
+eleven receiving checks passed; three automatic native jobs were skipped on
+each event. The hosted harness passed 663 tests and 1,130 subtests with six
+skips. The single manual first-attempt
+[sampled observation](https://github.com/edithatogo/models_lang/actions/runs/52515117129/job/162470708808)
+was dispatched on that exact source. Finalized raw evidence and its result
+require separate receiving; dispatch alone is not a completed canary.
+
+The separate [vision load source](../../../docs/paired-decoder-vision-load-only.md)
+reuses the acquisition, CPU-affinity, library, resource and cleanup helpers.
+It verifies all four exact vision assets and their role-specific licence
+bytes, includes the projector, and observes standard, DFlash2 and DSpark
+readiness with `/health` and `/props`. Its permitted requests perform no image
+encoding or completion. Actual modality/media-marker and head metadata are
+observations to collect, not values inferred from text-model results.
+
+The vision source and condition switches remain false, with a null activation.
+The strict receiver binds actual local Git source/tree/ancestry, unchanged
+helpers, workflow and retained review bytes. These byte checks do not
+authenticate reviewer independence or GitHub receiving; those are separately
+verified. A manual attempt-1 public-main condition retains zero spend, four
+CPUs, 3,300 seconds overall, a 60-second terminal reserve and the original
+load-resource bounds. Complete and partial evidence use the already received
+exact diagnostic exporter. PR/push checks remain offline.
+
+The current sampled gate is explicitly retired because this increment changes
+its shared acquisition helper. Both sampled switches return to false and its
+activation reference to null. The original activation, source and dispatched
+run remain unchanged; the [retirement receipt](evidence/native-sampled-retirement-20261229/retirement.json)
+records that separation. No old failed result or unsupported slot is repaired.
+
 ## Bounded remaining acceptance
 
 This checklist separates completed evidence slices from the remaining QS-04
@@ -856,9 +891,9 @@ personal-device testing back into this hosted session.
 | Hosted inventory and load readiness | Received: six hosted inventory profiles and 3/3 exact text load profiles with retained witnesses and cleanup. Preserve the original failures and unknown measurements. | Completed hosted snapshots; no personal-device equivalence or decoder-fidelity inference. |
 | Corrected greedy text | One complete full run, followed by the independently verified fourth failure at 38/1/25 arms. DFlash2 completed 16/16 pairs in both; DSpark completed 16/16 then 3/16. Both receiving bundles and the thirteen-record registry received in #83; diagnostic-only source is received in #84. | Keep all failures and full denominators. Later cleanup or a retained response does not repair a failed live resource observation. |
 | C4 run-twice reproducibility | All 32 corresponding DFlash2 outputs repeat across the two observed public CPU/backend profiles. DSpark and the full 64-arm condition have one complete run. | This is declared-host-class functional repetition, not identical-device/backend replication. Full-condition repetition and broader device qualification remain open. |
-| DFlash2 sampled text | Collector, ledger, exact-byte exporter, diagnostic detail and strict receiver/workflow are received in #84. Separate activation binds that source for one bounded diagnostic observation of the frozen 64 pairs / 128 arms; actual execution and receiving remain. | Preserve all 256 sampled-text slots, existing descriptive projections and exact seeds/order. No sampled observation or equivalence claim currently exists. |
+| DFlash2 sampled text | Collector, ledger, exact-byte exporter, diagnostic detail and strict receiver/workflow are received in #84. Activation #85 dispatched one observation of the frozen 64 pairs / 128 arms at run 52515117129; exact result receiving remains separate. The next shared-helper revision retires the current sampled gate. | Preserve all 256 sampled-text slots, existing descriptive projections and exact seeds/order. No sampled observation or equivalence claim currently exists. |
 | Exact text DSpark sampled condition | Received source-bound unsupported classification for the probabilistic-draft/rejection condition; keep all 64 pairs / 128 slots and zero sampled observations. No fallback substitution. | Compatibility conclusion is resolved for these exact identities; it is not an executed sampled canary or a claim about another head/runtime. |
-| Greedy and sampled vision | Verify the four exact vision files, projector/preprocessing and actual image inputs; add vision-aware collection and contrast-group scoring. Preserve the frozen 32 greedy and 128 sampled pairs and verify each sampled head's actual path independently. | Separate bounded hosted conditions; vision heads remain unverified. |
+| Greedy and sampled vision | Disabled three-profile load source, strict source receiver and manual workflow are implemented. Receive and activate that source, then observe exact runtime/assets/projector readiness. Image encoding, preprocessing witnesses and contrast-group scoring remain a separate subsequent increment. Preserve the frozen 32 greedy and 128 sampled pairs and verify each sampled head's actual path independently. | Separate bounded hosted conditions; vision heads remain unverified. |
 | Personal-device evidence | Await the user's local inventory and runtime-test receipts. The current paired native interfaces are hosted-only; personal runtime qualification still needs a device-specific local condition/collector and actual outcome/cleanup evidence. | User-owned local follow-up under the [handoff instructions](../../../docs/device-inventory.md#personal-device-handoff); no remote connection or access setup is requested. Inventory remains distinct from runtime qualification. |
 | Useful task qualification / C5 | Receive independent labels, source-grouped splits, prespecified criteria, task metrics and uncertainty, plus resource and review-burden evidence through QS-03. | Existing consumer task owner and evaluator; authored fixtures and repeated decoder canaries do not replace this evidence. |
 

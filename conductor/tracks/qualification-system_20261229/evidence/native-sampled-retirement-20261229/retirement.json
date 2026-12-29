@@ -1,0 +1,36 @@
+{
+  "admission": "none",
+  "automatic_retry_enabled": false,
+  "changed_shared_sources": {
+    "training/decision_models/paired_decoder_load_condition.py": "7696b0f627c9eb2c8e88ab96096ac6fc6c0b38cc487ac24fd65b550f7f298c49",
+    "training/decision_models/paired_decoder_load_only.py": "3556e667fc0eb4f0d2df516c72a36653ca843a8b518a00a8d1fa3cb701542604"
+  },
+  "current_condition_sha256": "d67213cdd8d807d2b8c0aad13f10afadffb44e98818da4ed3db84045077f7ee8",
+  "current_execution_enabled": false,
+  "current_received_sampled_activation": null,
+  "decision": "current_source_execution_disabled_after_manual_dispatch",
+  "native_qualification": false,
+  "original_activation": {
+    "path": "conductor/tracks/qualification-system_20261229/evidence/native-sampled-activation-20261229/activation.json",
+    "sha256": "c10821706c109204f1fd1ff0b2dbfd983e0305761d751f4233f76147bd9c8184"
+  },
+  "original_activation_bytes_preserved": true,
+  "original_dispatch": {
+    "attempt": 1,
+    "branch": "main",
+    "created_at": "2026-12-29T11:54:52Z",
+    "job_id": "162470708808",
+    "repository": "edithatogo/models_lang",
+    "run_id": "52515117129",
+    "source_revision": "a519efb1c4577c150fe97a4e292cdf81faae2f89",
+    "source_tree": "e556132bd28fa9d1c7610ffdde68aa67556061db",
+    "url": "https://github.com/edithatogo/models_lang/actions/runs/52515117129/job/162470708808",
+    "workflow_path": ".github/workflows/paired-decoder-native-sampled.yml"
+  },
+  "original_run_source_and_outcomes_preserved": true,
+  "outcome_basis": "This source retirement records dispatch identity only; the original run requires separate exact-evidence receiving.",
+  "preserved_condition_sha256": "3e63bbe420b8e74b3e8d8962b74d3019e62645ecab25a58d1a5accb235b873fc",
+  "profile": "paired-sampled-native-retirement-v1",
+  "reason": "shared_acquisition_helpers_changed_for_separate_vision_load_source",
+  "schema_version": 1
+}
