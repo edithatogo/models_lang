@@ -5,6 +5,8 @@ registry introduced in 0.4.0. It checks a declared consumer source, local report
 bytes and frozen cohort structure, and returns `review_only`. It preserves the
 existing consumer report and metrics without running its evaluator or a model.
 Version 0.5.1 also accepts the explicitly reviewed collection-source profile.
+Version 0.6.0 adds the exact bundle-preparation source used by the actual
+collected replay, retaining both earlier profiles and their original reports.
 The version change does not publish a package, upgrade consumers or admit a task
 qualification. This work belongs to [QS-03, phase 2](../conductor/tracks/qualification-system_20261229/index.md#phase-2--consumer-evaluation-intake).
 
@@ -14,6 +16,7 @@ qualification. This work belongs to [QS-03, phase 2](../conductor/tracks/qualifi
 | --- | --- |
 | `repository-standards-d03-native-v1` | `3008994c03eb57472baa63f842b61853dad8ae0f` |
 | `repository-standards-d03-collection-v1` | `c2295df0a283dbf154e36bab336cd1f1f6686db5` |
+| `repository-standards-d03-bundle-v1` | `f295b29315cc1763f73ed2d7b05212f6ed9cc52d` |
 
 Each profile accepts only its paired revision. The
 [compatible-source receipt](../conductor/tracks/qualification-system_20261229/evidence/d03-collector-compatibility-20261229/receipt.json)
@@ -21,6 +24,9 @@ records that the 25 frozen consumer Python modules, model-profile file and
 licence are byte-identical at these sources. The second source adds the
 [received collection interface](https://github.com/edithatogo/repository-standards/blob/c2295df0a283dbf154e36bab336cd1f1f6686db5/docs/systemone-issue-collection.md).
 Both profiles preserve the same evaluator, raw report and scientific limits.
+The third profile binds the later bundle source with the same evaluator bytes;
+its [compatibility and derivation records](../conductor/tracks/qualification-system_20261229/evidence/d03-intake-20261229/)
+retain the actual replay wrapper and all original import evidence separately.
 
 | Binding | Value |
 | --- | --- |
@@ -134,6 +140,33 @@ The extraction record binds the original wrapper and exported report for review;
 the intake does not authenticate it. A report from any other source must not be
 relabeled as either accepted revision.
 
+## Receive the actual ten-response D03 replay
+
+The separate envelope below receives the actual saved replay from producer
+[52467004338](https://github.com/edithatogo/models_lang/actions/runs/52467004338)
+and consumer replay
+[52468582497](https://github.com/edithatogo/models_lang/actions/runs/52468582497):
+
+```sh
+consumer-evaluation-intake --root . \
+  --intake catalog/evaluations/repository-standards-d03-received-20261229.json --summary
+```
+
+The new evidence directory preserves all 17 original replay-archive members
+byte for byte, including the collector wrapper, imported response files,
+indexes and execution binding. The extracted `evaluation.json` is a new derived
+file, with its original wrapper and derivation identified in `derivation.json`.
+The original empty readiness envelope remains unchanged and independently
+checkable. Both envelopes run in the common offline and installed-package checks.
+
+All ten residual responses and 111 answers were observed. The consumer reports
+nine residual abstentions and one correct rejection: correctness is 1/10 in the
+residual cohort and 5/14 including the four deterministic controls. These are
+descriptive results on authored development/diagnostic cases. No independent
+holdout uncertainty or task qualification follows. No case was eligible for
+conditional reranking, and there are no D03 reranker observations or ranking
+benefit in this report. The later prompt-panel wave is a distinct experiment.
+
 ## Meaning of a successful intake
 
 Validation establishes agreement with the supported source declaration, report
@@ -193,15 +226,18 @@ performance score.
 
 ## Remaining utility qualification
 
-The Qwen scorer in [consumer PR #750](https://github.com/edithatogo/repository-standards/pull/750)
-and collection interface in [#751](https://github.com/edithatogo/repository-standards/pull/751)
-are received. The first manual Qwen attempt,
-[52448309695](https://github.com/edithatogo/repository-standards/actions/runs/52448309695),
-failed at asset acquisition before native scoring was observed. The incumbent's
-[#752](https://github.com/edithatogo/repository-standards/pull/752) addresses acquisition
-diagnostics/compatibility. Its separate authored three-candidate canary cannot
-itself establish ranking benefit. Recheck exact source and receiving state
-before admitting later evidence; retain the original failed attempt.
+The Qwen scorer and collection interface in consumer PRs #750–#751 are received.
+The acquisition diagnostics in #752, pinned-small-file retrieval repair in #753,
+bundle preparation in #754 and terminal-transition correction in #755 were also
+received. The original failed attempts, including
+[52450747874](https://github.com/edithatogo/repository-standards/actions/runs/52450747874),
+remain historical failures. The exact three-candidate Qwen canary subsequently
+completed in [52462073969](https://github.com/edithatogo/repository-standards/actions/runs/52462073969)
+and its compact functional evidence was received through models_lang #75.
+That bounded functional result establishes neither ranking benefit nor D03
+task qualification. The original Liquid eight-request/100-answer canary,
+Qwen three-candidate canary, D03 ten-request/111-answer collection and later
+prompt-panel development wave retain separate identities.
 
 A future task qualification requires:
 

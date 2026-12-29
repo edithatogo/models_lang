@@ -1,0 +1,85 @@
+{
+  "evidence_kind": "unreceived_dataset_source_byte_correction",
+  "method": "fresh base64 fetch checked against exact Git blob SHA before copying; no normalization",
+  "archived_draft": "/workspace/scratch/d0fb80ffd22f/agent-reports/dataset-unreceived-draft-before-byte-correction",
+  "files": [
+    {
+      "source": {
+        "set": "d03-development-20261229",
+        "name": "systemone_issue_benchmark.py",
+        "path": "scripts/systemone_issue_benchmark.py",
+        "ref": "f295b29315cc1763f73ed2d7b05212f6ed9cc52d"
+      },
+      "git_blob": "59472d0930afb3e940db8cb8f4c64a907bdc7196",
+      "bytes": 19226,
+      "sha256": "69bde1ab1f31c53dbc3137f5925a890da5887dbfff7b8158a6268b03720ec13a",
+      "draft_sha256": "69bde1ab1f31c53dbc3137f5925a890da5887dbfff7b8158a6268b03720ec13a",
+      "changed": false
+    },
+    {
+      "source": {
+        "set": "d03-development-20261229",
+        "name": "paired_maintenance_evaluation.py",
+        "path": "scripts/paired_maintenance_evaluation.py",
+        "ref": "f295b29315cc1763f73ed2d7b05212f6ed9cc52d"
+      },
+      "git_blob": "439044bfb1be025ecc52f6c8178a07388385ecfa",
+      "bytes": 4937,
+      "sha256": "21cde2c8aa824392c94be15a93cc3e28cdb7e330ba66431ec59efbb7b67f298a",
+      "draft_sha256": "21cde2c8aa824392c94be15a93cc3e28cdb7e330ba66431ec59efbb7b67f298a",
+      "changed": false
+    },
+    {
+      "source": {
+        "set": "d03-development-20261229",
+        "name": "LICENSE",
+        "path": "LICENSE",
+        "ref": "f295b29315cc1763f73ed2d7b05212f6ed9cc52d"
+      },
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "draft_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "changed": false
+    },
+    {
+      "source": {
+        "set": "d03-multicandidate-development-20261229",
+        "name": "inputs.json",
+        "path": "tests/fixtures/d03-multicandidate-pilot/inputs.json",
+        "ref": "6df7e32428b66b90773524cce719e18b259fc566"
+      },
+      "git_blob": "3c05977d9b5551d81fe9b405e05d7d7248ac715c",
+      "bytes": 16873,
+      "sha256": "a19ea31ecf8e5569cefbe341c5fc819030db4e23f75cc6b26c0db24c8b0d4eb2",
+      "draft_sha256": "a8cffbf169d39f1b760c360eacdd2b9c3336938b388f366f0f42a840ba32242d",
+      "changed": true
+    },
+    {
+      "source": {
+        "set": "d03-multicandidate-development-20261229",
+        "name": "draft-reference.json",
+        "path": "tests/fixtures/d03-multicandidate-pilot/draft-reference.json",
+        "ref": "6df7e32428b66b90773524cce719e18b259fc566"
+      },
+      "git_blob": "cd8564e4d53c53dba8027c23dbd8681c19684afa",
+      "bytes": 5058,
+      "sha256": "3f5203fe7192b018d65df56a54a0ed3127f9fab707c17a112a356114215f1728",
+      "draft_sha256": "64e00f580ed8b5192cf1e9a001095f5c9677b213fb77589746de3dcef554b5fc",
+      "changed": true
+    },
+    {
+      "source": {
+        "set": "d03-multicandidate-development-20261229",
+        "name": "LICENSE",
+        "path": "LICENSE",
+        "ref": "6df7e32428b66b90773524cce719e18b259fc566"
+      },
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "draft_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "changed": false
+    }
+  ]
+}

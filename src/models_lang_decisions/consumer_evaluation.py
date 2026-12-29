@@ -32,6 +32,10 @@ CONSUMER_PROFILES = {
         **CONSUMER,
         "revision": "c2295df0a283dbf154e36bab336cd1f1f6686db5",
     },
+    "repository-standards-d03-bundle-v1": {
+        **CONSUMER,
+        "revision": "f295b29315cc1763f73ed2d7b05212f6ed9cc52d",
+    },
 }
 FIXTURE_SHA256 = "ab233f9d9ca6819c9509e9d4c2e66b1cb62059caef0b2d2a2501d1e160363456"
 SPLITS = {

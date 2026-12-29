@@ -15,22 +15,31 @@ contains no passing task qualification, so task selection returns an explicit
 
 The [consumer evaluation intake](docs/consumer-evaluation-intake.md) receives the
 exact Repository Standards D03 diagnostic for review, preserving its existing
-evaluator, report and metric definitions. Its initial empty-response preparation
-records the missing native observations explicitly. Intake returns `review_only`
-and does not admit a task qualification or authorise execution.
+evaluator, report and metric definitions. Both the original empty-response
+preparation and the later ten-response collector replay remain available.
+Intake returns `review_only` and does not admit a task qualification or
+authorise execution. [Dataset preparation](docs/qualification-datasets.md)
+adds byte-bound manifests, leakage checks and immutable export. The authored
+D03 and multi-candidate pilot remain development data; independent calibration
+and holdout qualification are still blocked.
 
 The [device inventory](docs/device-inventory.md) collects privacy-minimal OS,
 memory, driver and installed-runtime observations with explicit unknown states.
 Its hosted portability workflow covers Linux, Windows and macOS on x64 and ARM64.
 Actual model support remains a separate measured condition in
 [QS-04](conductor/tracks/qualification-system_20261229/qs04-devices-runtimes.md).
+The [device evidence return command](docs/device-evidence-return.md) packages
+unedited inventories and optional complete portable execution receipts for
+review. It supplies an intake path; the local model execution condition and
+collector remain separate work.
 
 The [paired native load condition](docs/paired-decoder-load-only.md) observes
 standard, DFlash2 and DSpark readiness without generation. The separate
 [frozen greedy controller](docs/paired-decoder-native-greedy.md) preserves all
 32 pairs and 64 arm slots, actual token and draft-activity evidence, resource
-observations and cleanup. Its execution remains disabled pending received
-load readiness and a separately reviewed activation change.
+observations and cleanup. Its received greedy execution and failed repeat are
+recorded separately in the current track; sampled and vision qualification
+retain their own execution and receiving conditions.
 
 The [decision trial queue](catalog/decision-trials.json) includes Base Labs Mammoth 27B and Elephant 9B, plus NVIDIA Nemotron 3.5 Decision 8B BF16. Run `python3 training/decision_models/plan_trials.py` to resolve the pinned models, baselines and consumer task owners without downloads or inference. See the [trial plan](conductor/tracks/local-model-qualification_20261108/decision-trials-20261216.md) for native protocols and qualification steps.
 
@@ -65,6 +74,12 @@ source is received in [PR #67](https://github.com/edithatogo/models_lang/pull/67
 with an explicit compatibility profile for the received D03 collector. Consumer decision/reranker utility,
 independent labels, actual-device tests and measured optimisation remain
 separately evidenced acceptance items.
+
+The [current owned increment](conductor/tracks/qualification-system_20261229/qualification-receiving-20261229.md)
+reconciles the actual D03 evidence, dataset preparation, bounded process-exit
+verification correction and retrieval-sidecar recovery. It records the failed
+new native prompt wave and the separate QS-04 receiving owner without claiming
+task qualification or deployment approval.
 
 Existing experimental artifacts include:
 

@@ -71,6 +71,12 @@ Return the unedited JSON file and its printed SHA-256 together. State the
 intended model, runtime and task separately from the receipt; keep unavailable
 measurements unknown.
 
+Use the [device evidence return command](device-evidence-return.md) to export a
+self-contained, non-overwriting bundle. Inventory-only returns are accepted
+without model execution. If you already have a complete original portable
+paired receipt, the same intake verifies its inventory and evidence-file
+bindings while leaving measurement authentication and qualification to review.
+
 The repository does not yet implement a local runtime condition or collector
 for the paired model runs. The existing paired [load-only](paired-decoder-load-only.md)
 and [greedy](paired-decoder-native-greedy.md) execution interfaces run only

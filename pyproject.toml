@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "models-lang-decisions"
-version = "0.5.1"
+version = "0.6.0"
 description = "Typed native decision contracts and offline qualification evidence"
 requires-python = ">=3.11"
 dependencies = []
@@ -13,6 +13,7 @@ dependencies = []
 native-decision-trial = "models_lang_decisions.runner:main"
 model-qualification = "models_lang_decisions.qualification:main"
 consumer-evaluation-intake = "models_lang_decisions.consumer_evaluation:main"
+qualification-dataset = "models_lang_decisions.dataset:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,6 +1,7 @@
 # Local-model qualification programme
 
 Current implementation: [Qualification system, 29 December 2026](tracks/qualification-system_20261229/index.md).
+Current owned increment: [D03 receiving, dataset preparation and reliability](tracks/qualification-system_20261229/qualification-receiving-20261229.md).
 Programme and experimental history: [Cross-platform qualification, C1–C7](tracks/local-model-qualification_20261108/index.md).
 
 This repository owns the **model candidate catalogue, task benchmark definitions,
@@ -30,7 +31,7 @@ The first source tranche is received in [PR #64](https://github.com/edithatogo/m
 The [current track receipt](tracks/qualification-system_20261229/index.md#received-source-and-hosted-evidence)
 records its exact source, hosted checks and still-open qualification work.
 
-## Current source increment
+## Current source and evidence increment
 
 [Phase 2](tracks/qualification-system_20261229/index.md#phase-2--consumer-evaluation-intake)
 adds [consumer evaluation intake](../docs/consumer-evaluation-intake.md) for the
@@ -38,5 +39,14 @@ exact Repository Standards D03 report. It preserves the existing evaluator,
 case populations and metrics, and returns a review-only result. Initial source
 is received in [PR #67](https://github.com/edithatogo/models_lang/pull/67); the
 compatible collection-source profile preserves its exact newer revision.
-Independent labels, actual paired model observations and utility
-qualification remain open. No task qualification is created by the intake.
+The [current receiving increment](tracks/qualification-system_20261229/qualification-receiving-20261229.md)
+records the resolved Qwen acquisition and completed original ten-response D03
+native collection, its exact replay, and the separate newly failed prompt wave.
+The later collector envelope preserves the original wrapper and raw report.
+Independent labels, successful new paired development comparisons and utility
+qualification remain open. No task qualification is created by intake.
+
+The earlier QS-03 status row in the main track is superseded by this current
+increment for Qwen acquisition and original D03 collection. The track index is
+also an active path of the separate QS-04 receiving PR #87; this bounded link
+avoids overwriting that owner's work while making the current state explicit.

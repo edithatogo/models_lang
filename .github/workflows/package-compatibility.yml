@@ -1,0 +1,93 @@
+name: Package compatibility
+
+on:
+  pull_request:
+    paths: ['.github/workflows/package-compatibility.yml', 'pyproject.toml', 'src/models_lang_decisions/**', 'contracts/**', 'catalog/**', 'training/decision_models/device_evidence_intake.py', 'training/decision_models/device_inventory.py', 'training/decision_models/probe_public_cpu.py', 'training/decision_models/runner_policy.py', 'training/decision_models/paired_decoder_receipt.py', 'training/tests/test_device_evidence_intake.py', 'training/tests/test_device_inventory.py', 'training/tests/test_paired_decoder_receipt.py', 'tests/test_native_decisions.py']
+  push:
+    branches: [main]
+    paths: ['.github/workflows/package-compatibility.yml', 'pyproject.toml', 'src/models_lang_decisions/**', 'contracts/**', 'catalog/**', 'training/decision_models/device_evidence_intake.py', 'training/decision_models/device_inventory.py', 'training/decision_models/probe_public_cpu.py', 'training/decision_models/runner_policy.py', 'training/decision_models/paired_decoder_receipt.py', 'training/tests/test_device_evidence_intake.py', 'training/tests/test_device_inventory.py', 'training/tests/test_paired_decoder_receipt.py', 'tests/test_native_decisions.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installed-package:
+    name: Package (${{ matrix.runner }}, Python ${{ matrix.python }})
+    if: github.event.repository.visibility == 'public'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, python: '3.11'}
+          - {runner: ubuntu-24.04, python: '3.13'}
+          - {runner: ubuntu-24.04, python: '3.15.1'}
+          - {runner: ubuntu-24.04-arm, python: '3.13'}
+          - {runner: windows-2025, python: '3.13'}
+          - {runner: windows-11-arm, python: '3.13'}
+          - {runner: macos-15, python: '3.13'}
+          - {runner: macos-15-intel, python: '3.13'}
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      # Preserve immutable evidence bytes on Windows checkouts too.
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify installed interfaces without model execution
+        shell: python
+        run: |
+          import hashlib, json, os, platform, subprocess, sys, tomllib
+          from pathlib import Path
+          root = Path.cwd()
+          wheel_dir = Path(os.environ['RUNNER_TEMP']) / 'qualification-wheel'
+          wheel_dir.mkdir(exist_ok=False)
+          subprocess.run([sys.executable, '-m', 'pip', 'wheel', '--no-deps', '--wheel-dir', str(wheel_dir), '.'], check=True)
+          wheels = list(wheel_dir.glob('*.whl'))
+          if len(wheels) != 1:
+              raise SystemExit('expected exactly one package wheel')
+          wheel = wheels[0]
+          subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-deps', '--no-index', str(wheel)], check=True)
+          subprocess.run([sys.executable, '-m', 'pip', 'check'], check=True)
+          import models_lang_decisions
+          from importlib.metadata import metadata
+          from importlib.resources import files
+          project = tomllib.loads((root / 'pyproject.toml').read_text())['project']
+          distribution = metadata('models-lang-decisions')
+          assert distribution['Version'] == project['version'] == models_lang_decisions.__version__
+          assert not distribution.get_all('Requires-Dist')
+          package = files('models_lang_decisions')
+          assert package.joinpath('py.typed').is_file()
+          assert not Path(models_lang_decisions.__file__).resolve().is_relative_to(root)
+          for source in (root / 'src/models_lang_decisions').glob('*.py'):
+              assert package.joinpath(source.name).read_bytes() == source.read_bytes()
+          commands = [
+              ['native-decision-trial', '--help'],
+              ['model-qualification', 'validate', '--root', '.'],
+              ['consumer-evaluation-intake', '--root', '.', '--intake', 'catalog/evaluations/repository-standards-d03-20261229.json', '--summary'],
+              ['consumer-evaluation-intake', '--root', '.', '--intake', 'catalog/evaluations/repository-standards-d03-received-20261229.json', '--summary'],
+              ['qualification-dataset', 'validate', '--root', '.', '--manifest', 'catalog/datasets/d03-development-20261229/manifest.json'],
+              ['qualification-dataset', 'validate', '--root', '.', '--manifest', 'catalog/datasets/d03-multicandidate-development-20261229/manifest.json'],
+              [sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_native_decisions.py', '-v'],
+              [sys.executable, '-m', 'unittest', 'training.tests.test_device_evidence_intake', '-v'],
+          ]
+          for command in commands:
+              subprocess.run(command, check=True)
+          source = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert source == os.environ['GITHUB_SHA']
+          print('PACKAGE_COMPATIBILITY=' + json.dumps({
+              'source_revision': source, 'package_version': project['version'],
+              'python': sys.version, 'system': platform.system(), 'machine': platform.machine(),
+              'wheel_sha256': hashlib.sha256(wheel.read_bytes()).hexdigest(),
+              'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'model_executed': False, 'task_qualified': False, 'deployment_authorized': False,
+          }, sort_keys=True))

@@ -1,0 +1,46 @@
+{
+  "consumer": {
+    "evaluator_path": "scripts/systemone_issue_benchmark.py",
+    "evaluator_sha256": "69bde1ab1f31c53dbc3137f5925a890da5887dbfff7b8158a6268b03720ec13a",
+    "repository": "edithatogo/repository-standards",
+    "revision": "f295b29315cc1763f73ed2d7b05212f6ed9cc52d"
+  },
+  "execution_authorised": false,
+  "prerequisites": [
+    "independently_adjudicated_labels",
+    "frozen_group_disjoint_holdout",
+    "prespecified_acceptance_and_uncertainty",
+    "verified_paired_native_collection",
+    "labelled_multicandidate_ranking_and_retrieval_recall",
+    "task_rights_runtime_and_consumer_receiving_review"
+  ],
+  "profile": "repository-standards-d03-bundle-v1",
+  "provenance_verified": false,
+  "qualification_admitted": false,
+  "report_sha256": "8a06d16c3113d8ba6b8402f132e61437d6af6eb8bea097fa405e3ae7e67a0452",
+  "schema_version": 1,
+  "status": "review_only",
+  "summary": {
+    "cases": 14,
+    "decision_status_counts": {
+      "invalid": 0,
+      "missing": 0,
+      "refused": 0,
+      "unavailable": 0,
+      "valid": 10
+    },
+    "deterministic_controls": 4,
+    "eligible_reranker_cases": 0,
+    "rank_diagnostics": {},
+    "reranker_status_counts": {
+      "blocked": 0,
+      "invalid": 0,
+      "missing": 0,
+      "refused": 0,
+      "unavailable": 0,
+      "valid": 0
+    },
+    "residual_cases": 10,
+    "valid_saved_decisions": 10
+  }
+}

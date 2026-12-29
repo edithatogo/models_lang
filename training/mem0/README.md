@@ -53,6 +53,7 @@ The sidecar exposes:
 - `GET /health`
 - `GET /mem0/config`
 - `POST /documents/upsert`
+- `POST /documents/delete`
 - `POST /search`
 - `GET /documents/{document_id}`
 
@@ -86,6 +87,72 @@ quantization work is running in parallel.
   "k": 10
 }
 ```
+
+### Storage ownership, interruption and recovery
+
+Run one sidecar process per **index folder and metadata file** on a local
+filesystem. The adapter holds operating-system advisory locks for its lifetime
+and serializes requests within that process. Another adapter or process using
+either resource is refused, including resolved directory aliases. Locks release
+on shutdown or process exit; the persistent lock files must not be deleted.
+Use distinct folders and metadata files for separate services. Multiple Uvicorn
+workers sharing storage, network filesystems, hard-linked metadata and a native
+index directory that is a symlink are unsupported. The metadata file must not
+sit inside the native index directory or replace a sidecar control file.
+
+Before an operation can change PLAID, the sidecar writes and flushes
+`.sidecar-dirty`. It commits JSONL metadata by atomic replacement, writes
+`.sidecar-state.json` with the model/checkpoint, index/storage locations and
+metadata digest, then clears the dirty marker. If index mutation, metadata
+replacement or state recording fails, searches and further ordinary mutations
+stop. Restart retains that condition. Metadata reads expose the last committed
+JSONL records and do not assert that the index is usable.
+
+To recover after inspecting the failure, send an explicit rebuild:
+
+```json
+POST /documents/upsert
+{"documents": [], "rebuild": true}
+```
+
+This replaces the index using the committed metadata. An update that failed
+before its metadata commit is absent; if metadata committed before a later
+state-recording failure, the committed update is retained. Rebuild errors leave
+the marker in place. Do not remove the marker to make the service appear ready.
+Unavailable/recovery-required operations return HTTP 503. The default lazy
+startup allows this recovery request; eager startup refuses an unverified store.
+
+Supply `--model-revision` with the model's exact 40-character checkpoint commit
+for a storage binding that can be checked on reopening. The value is forwarded
+to the existing PyLate model loader. A changed model/revision, changed metadata,
+missing native index directory, malformed/missing state, or a previously
+unpinned model requires an explicit rebuild. Legacy storage without state may
+also be deliberately rebuilt at first load with `--override-index`; that flag
+does not silently repair a persisted interrupted transaction. An omitted revision
+still permits exploratory first-use behavior, but cannot verify model identity
+on a later reopen.
+
+Updating an existing document ID rebuilds the retained/updated document set,
+avoiding an assumption that the engine's append operation replaces old vectors.
+Deletion uses the same rebuild boundary and is idempotent for unknown IDs:
+
+```json
+POST /documents/delete
+{"document_ids": ["mem0-memory-id"]}
+```
+
+The response reports the retained `indexed_count`. Deleting the last document
+commits an empty metadata store and index; subsequent search returns no results.
+An index result with no matching metadata invalidates serving until rebuild.
+
+These guarantees concern sidecar operation ordering and recovery on **process
+interruption with cooperating local owners**. They do not make the opaque PLAID
+files and JSONL one transactional database, verify every index byte, qualify
+model weights, prove engine flush behavior under power loss, or establish native
+retrieval quality. Directory flushes are used where Python exposes them; Windows
+does not expose the same directory-fsync operation. The offline tests use fake
+index/model objects and bounded subprocess interruption. Actual PyLate/runtime,
+Windows/macOS and retrieval-quality qualification remain separate evidence gates.
 
 Run the retrieval fine-tune stage with a Hugging Face triplet dataset:
 

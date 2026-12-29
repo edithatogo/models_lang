@@ -8,14 +8,14 @@
   "required": ["schema_version", "profile", "consumer", "report"],
   "properties": {
     "schema_version": {"type": "integer", "const": 1},
-    "profile": {"enum": ["repository-standards-d03-native-v1", "repository-standards-d03-collection-v1"]},
+    "profile": {"enum": ["repository-standards-d03-native-v1", "repository-standards-d03-collection-v1", "repository-standards-d03-bundle-v1"]},
     "consumer": {
       "type": "object",
       "additionalProperties": false,
       "required": ["repository", "revision", "evaluator_path", "evaluator_sha256"],
       "properties": {
         "repository": {"const": "edithatogo/repository-standards"},
-        "revision": {"enum": ["3008994c03eb57472baa63f842b61853dad8ae0f", "c2295df0a283dbf154e36bab336cd1f1f6686db5"]},
+        "revision": {"enum": ["3008994c03eb57472baa63f842b61853dad8ae0f", "c2295df0a283dbf154e36bab336cd1f1f6686db5", "f295b29315cc1763f73ed2d7b05212f6ed9cc52d"]},
         "evaluator_path": {"const": "scripts/systemone_issue_benchmark.py"},
         "evaluator_sha256": {"const": "69bde1ab1f31c53dbc3137f5925a890da5887dbfff7b8158a6268b03720ec13a"}
       }
@@ -45,6 +45,12 @@
       "properties": {
         "profile": {"const": "repository-standards-d03-collection-v1"},
         "consumer": {"properties": {"revision": {"const": "c2295df0a283dbf154e36bab336cd1f1f6686db5"}}}
+      }
+    },
+    {
+      "properties": {
+        "profile": {"const": "repository-standards-d03-bundle-v1"},
+        "consumer": {"properties": {"revision": {"const": "f295b29315cc1763f73ed2d7b05212f6ed9cc52d"}}}
       }
     }
   ]

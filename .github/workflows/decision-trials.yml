@@ -94,4 +94,7 @@ jobs:
           "$RUNNER_TEMP/native-contract-venv/bin/native-decision-trial" --help
           "$RUNNER_TEMP/native-contract-venv/bin/model-qualification" validate --root .
           "$RUNNER_TEMP/native-contract-venv/bin/consumer-evaluation-intake" --root . --intake catalog/evaluations/repository-standards-d03-20261229.json --summary
+          "$RUNNER_TEMP/native-contract-venv/bin/consumer-evaluation-intake" --root . --intake catalog/evaluations/repository-standards-d03-received-20261229.json --summary
+          "$RUNNER_TEMP/native-contract-venv/bin/qualification-dataset" validate --root . --manifest catalog/datasets/d03-development-20261229/manifest.json
+          "$RUNNER_TEMP/native-contract-venv/bin/qualification-dataset" validate --root . --manifest catalog/datasets/d03-multicandidate-development-20261229/manifest.json
           "$RUNNER_TEMP/native-contract-venv/bin/python" -c 'from importlib.resources import files; assert files("models_lang_decisions").joinpath("py.typed").is_file()'
