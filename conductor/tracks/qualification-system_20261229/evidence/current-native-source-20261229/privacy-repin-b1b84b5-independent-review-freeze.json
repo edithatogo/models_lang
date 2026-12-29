@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/consumer_d03",
+  "disposition": "no unresolved substantive finding in single-pin receiving change",
+  "candidate_workflow_sha256": "e9343f00ad843947808a94bd605cd7a9781679536211a0ac49f3297017fce3d7",
+  "received_rs_revision": "b1b84b5fe892f0646165605695c799158357ba30",
+  "files": {
+    "privacy-repin-b1b84b5-independent-review.md": {
+      "bytes": 5874,
+      "sha256": "eeada6c6094692902bb721d38d07accf07e92badab146d9c53558a7b4a4719f3"
+    },
+    "privacy-repin-b1b84b5-independent-verification.json": {
+      "bytes": 9619,
+      "sha256": "369b620c76feaa97b5e6f5a17250d51564840509e2663bb9b602a00aa004fc47"
+    },
+    "privacy-repin-b1b84b5-independent-api.json": {
+      "bytes": 673945,
+      "sha256": "fa2409892cdeb18121f656f75686f494b8c35969dea17ffc04071217641a9643"
+    },
+    "privacy-repin-b1b84b5-protection-checks.json": {
+      "bytes": 169321,
+      "sha256": "b5e15f6ff31444436bd5c4034684c5ab21ca497c0ab54453a8721f2422ec2f07"
+    },
+    "privacy-repin-b1b84b5-source-identities.json": {
+      "bytes": 3516,
+      "sha256": "3a75e4f3f1dade931731629bdbde6258d95fcf8bc00f31ed6a304de88e2adfd6"
+    },
+    "privacy-repin-b1b84b5-reviewed-head-api.json": {
+      "bytes": 1436,
+      "sha256": "88cefff0ac9680ed4b4b1efd49cb404fa62cace1a665888bcae68bb35ed6210e"
+    }
+  }
+}
