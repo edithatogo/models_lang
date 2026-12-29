@@ -269,6 +269,20 @@ inventories beneath a source-linked reconciliation. They remain open for their
 unresolved applicability, settings and coverage criteria. There is no new task,
 model, hardware, training-quality or consumer-deployment admission.
 
+### Separate test-environment maintenance
+
+Renovate [PR #65](https://github.com/edithatogo/models_lang/pull/65) subsequently
+updated the active development requirement from pytest 9.0.2 to 9.0.3. The
+reviewed one-line candidate `fb65f004115fbc55682e877d4cef1f223d1c3560` was received
+at `a6aeee7f2fabcbfdf843699688e8cf2544bf81dc`. Independent review confirmed the
+supported patch release and the exact one-file scope.
+[Hosted validation 52445356770](https://github.com/edithatogo/models_lang/actions/runs/52445356770)
+confirmed actual pytest 9.0.3 installation, dependency consistency, all 428 tests
+and 734 subtests, registry/history checks and strict typing. All five head checks
+passed before the ordinary expected-head merge. The original #64 environment
+and receiving receipt above remain historical facts; no archived requirements
+or experimental evidence was rewritten.
+
 ## Receiving and next-owner handoff
 
 Keep source changes reviewable and independently inspect the complete diff.
