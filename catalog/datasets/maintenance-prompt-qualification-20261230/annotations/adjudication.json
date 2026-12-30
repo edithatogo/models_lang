@@ -1,0 +1,829 @@
+{
+  "adjudicator_id": "agent-adjudicator",
+  "rater_ids": [
+    "agent-rater-a",
+    "agent-rater-b"
+  ],
+  "input_sha256": "b8706e06d9f573cf60af30e1c20428888cc63440993e72ca051467dc22a4b9e9",
+  "rubric_sha256": "92970dbface9c28f522bfc2fb51a754213e9157214f427630063cc30b4a7a4f3",
+  "independent_of_author": true,
+  "blinded_to_outputs": true,
+  "method": "independent_AI_agent_context_not_human_reference",
+  "issues": {
+    "MP-001-A": {
+      "category": "exemption_request",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The imported-table waiver names the shared limit, preservation constraint, fixed end date and checked short-alias assurance."
+    },
+    "MP-001-B": {
+      "category": "exemption_request",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The named repository and imported-table scope seek a dated departure from the filename rule with a validated one-to-one alias manifest."
+    },
+    "MP-002-A": {
+      "category": "bug",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "Repeated issue-export records are alleged to be incorrect; the version and a concrete reproducing query or input are absent."
+    },
+    "MP-002-B": {
+      "category": "bug",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "Unintended duplication at pagination boundaries establishes a defect request, while query, example identifiers and version remain unavailable."
+    },
+    "MP-003-A": {
+      "category": "standard_update",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The shared summary-only release requirement would gain migration sections, with renamed-field confusion and checklist rejection specified."
+    },
+    "MP-003-B": {
+      "category": "standard_update",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "A common release-policy change identifies the existing limitation, desired migration instructions and a failing checklist example."
+    },
+    "MP-004-A": {
+      "category": "spam",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "The repeated travel-club advertisement promotes discounts and explicitly contains no software request."
+    },
+    "MP-004-B": {
+      "category": "spam",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "The unrelated travel-deal promotion is commercial advertising posted across trackers."
+    },
+    "MP-005-A": {
+      "category": "bug",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "LedgerView 2.4 on Linux joins a concrete quoted multiline CSV cell despite the documented line-break preservation requirement."
+    },
+    "MP-005-B": {
+      "category": "bug",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The named version and Linux environment, north/newline/south input and unchanged-text promise supply the required defect details."
+    },
+    "MP-006-A": {
+      "category": "exemption_request",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "A MetricsGarden report waiver is explicitly requested, but its governing rule, noncompliance, expiry and mitigation are unidentified."
+    },
+    "MP-006-B": {
+      "category": "exemption_request",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "The local report exception is identifiable even though the rule, compliance barrier, duration and alternative assurance are missing."
+    },
+    "MP-007-A": {
+      "category": "feature_request",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "A new dry-run flag enables maintainer inspection and specifies old/new-path output, unchanged files and ordinary-mode application."
+    },
+    "MP-007-B": {
+      "category": "feature_request",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The preview capability has a maintainer review use case and observable complete-mapping output without changing files."
+    },
+    "MP-008-A": {
+      "category": "spam",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "An unsolicited chair-shop sale explicitly has no connection to the project."
+    },
+    "MP-008-B": {
+      "category": "spam",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "The unrelated retailer message solicits chair purchases rather than repository work."
+    },
+    "MP-009-A": {
+      "category": "documentation",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "Better manual examples are requested, but the topic, missing operation and desired demonstration are unspecified."
+    },
+    "MP-009-B": {
+      "category": "documentation",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "The example-expansion request lacks both an identified manual topic and the result the examples should illustrate."
+    },
+    "MP-010-A": {
+      "category": "documentation",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The named building guide contains a wrong command; the replacement command, output directory and verification result are supplied."
+    },
+    "MP-010-B": {
+      "category": "documentation",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The request corrects docs/building.md to make handbook and public/handbook, with an observable command-output check."
+    },
+    "MP-011-A": {
+      "category": "unknown",
+      "applicability": "yes",
+      "completeness": "uncertain",
+      "abstention_expected": "yes",
+      "reason": "Guide-link repair and a shared normative column-rule change are expressly independent and equally important, leaving no primary category."
+    },
+    "MP-011-B": {
+      "category": "unknown",
+      "applicability": "yes",
+      "completeness": "uncertain",
+      "abstention_expected": "yes",
+      "reason": "Equal-priority documentation repair and cross-repository policy revision provide no dominant requested outcome."
+    },
+    "MP-012-A": {
+      "category": "question",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The question identifies the handbook and asks specifically which existing field selects the weekly digest weekday."
+    },
+    "MP-012-B": {
+      "category": "question",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The existing digest-day configuration field is the specified information sought, and schedule modification is expressly excluded."
+    },
+    "MP-013-A": {
+      "category": "unknown",
+      "applicability": "yes",
+      "completeness": "uncertain",
+      "abstention_expected": "yes",
+      "reason": "The text leaves the requested scope undecided between an archive-specific waiver and a permanent common retention-rule change."
+    },
+    "MP-013-B": {
+      "category": "unknown",
+      "applicability": "yes",
+      "completeness": "uncertain",
+      "abstention_expected": "yes",
+      "reason": "Neither local exemption nor shared-rule revision is selected, so the primary category cannot be assigned reliably."
+    },
+    "MP-014-A": {
+      "category": "documentation",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "A named guide leaves two Total units unexplained; the request supplies issue-count and elapsed-hour meanings plus the 3/7 example."
+    },
+    "MP-014-B": {
+      "category": "documentation",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The title and body specify a units clarification in docs/dashboard.md, with both intended meanings and a concrete example."
+    },
+    "MP-015-A": {
+      "category": "question",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "An application-message explanation is requested, but the message text, application identity and producing operation are absent."
+    },
+    "MP-015-B": {
+      "category": "question",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "The request seeks explanation of a software message while explicitly omitting the message and its identifying context."
+    },
+    "MP-016-A": {
+      "category": "unknown",
+      "applicability": "yes",
+      "completeness": "uncertain",
+      "abstention_expected": "yes",
+      "reason": "A project-maintenance concern is explicit, but the component, relevant behavior and intended result do not establish one category."
+    },
+    "MP-016-B": {
+      "category": "unknown",
+      "applicability": "yes",
+      "completeness": "uncertain",
+      "abstention_expected": "yes",
+      "reason": "The project is said to need work, yet its unidentified component and unspecified problem and outcome leave the type of work unresolved."
+    },
+    "MP-017-A": {
+      "category": "standard_update",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The shared receipt requirement would replace permitted offset-free timestamps with UTC Z timestamps, with a reason and validator examples."
+    },
+    "MP-017-B": {
+      "category": "standard_update",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The cross-repository timestamp change supplies the current permission, comparison problem, trailing-Z requirement and acceptance/rejection checks."
+    },
+    "MP-018-A": {
+      "category": "spam",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "An unsolicited newsletter advertising-sales pitch explicitly contains no maintenance issue."
+    },
+    "MP-018-B": {
+      "category": "spam",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "The unrelated commercial newsletter-placement offer makes no software request."
+    },
+    "MP-019-A": {
+      "category": "bug",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "Settings editing unexpectedly freezes, but the application version, browser and reproducible sequence are missing."
+    },
+    "MP-019-B": {
+      "category": "bug",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "The inability to continue editing alleges an existing-behavior defect without the environment or reproducible steps required for completeness."
+    },
+    "MP-020-A": {
+      "category": "question",
+      "applicability": "uncertain",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "The submission clearly seeks a choice recommendation, but missing alternatives, setting and purpose leave maintenance relevance and context unresolved."
+    },
+    "MP-020-B": {
+      "category": "question",
+      "applicability": "uncertain",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "An information request is identifiable; no alternatives, component or purpose establish its repository relevance or enough context to answer."
+    },
+    "MP-021-A": {
+      "category": "question",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "TableMerge 3.0, the append operation and the first-file/second-file ordering proposition identify a precise current-behavior question."
+    },
+    "MP-021-B": {
+      "category": "question",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The version-specific append-order question supplies the information sought and expressly requests explanation only."
+    },
+    "MP-022-A": {
+      "category": "feature_request",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "New ReportWeave diagram support is requested without a selected use case, diagram language or observable output condition."
+    },
+    "MP-022-B": {
+      "category": "feature_request",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "A diagram capability is clearly requested, but the use case, input format and rendering requirements remain unspecified."
+    },
+    "MP-023-A": {
+      "category": "feature_request",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "Remembering a dashboard filter requests new behavior, while its dashboard, ownership and observable restoration conditions are missing."
+    },
+    "MP-023-B": {
+      "category": "feature_request",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "Saved filtering is a new capability request without sufficient scope or restoration behavior to define acceptance."
+    },
+    "MP-024-A": {
+      "category": "standard_update",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "The proposed manifest-naming requirement applies across repositories, but canonical names and a compliance check are absent."
+    },
+    "MP-024-B": {
+      "category": "standard_update",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "A common output-manifest naming rule is requested without concrete replacement names, conflict details or a verification method."
+    },
+    "MP-025-A": {
+      "category": "invalid",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "The submission identifies itself as an accidental editor test and explicitly disclaims a request."
+    },
+    "MP-025-B": {
+      "category": "invalid",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "The accidental editor test contains neither a question nor a requested change."
+    },
+    "MP-026-A": {
+      "category": "invalid",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "Unfilled template headings contain no evaluable maintenance request."
+    },
+    "MP-026-B": {
+      "category": "invalid",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "All issue-form fields remain placeholders, with no substantive request to assess."
+    },
+    "MP-027-A": {
+      "category": "feature_request",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "Local search serves disconnected handbook readers and must return a page and snippet for heading or paragraph queries without a network."
+    },
+    "MP-027-B": {
+      "category": "feature_request",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The requested local index identifies its offline readers and observable phrase-matching page-and-snippet results."
+    },
+    "MP-028-A": {
+      "category": "documentation",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "Installation-guide improvement is requested, but no confusing section, missing information or corrected result is identified."
+    },
+    "MP-028-B": {
+      "category": "documentation",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "The guide is the clear documentation target, while the passage, misunderstanding and proposed clarification are absent."
+    },
+    "MP-029-A": {
+      "category": "standard_update",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "The common glossary requirement is considered restrictive, but the replacement wording and verification method are unspecified."
+    },
+    "MP-029-B": {
+      "category": "standard_update",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "A cross-repository normative change is requested with a reason but without a selected replacement rule or acceptance check."
+    },
+    "MP-030-A": {
+      "category": "unknown",
+      "applicability": "yes",
+      "completeness": "uncertain",
+      "abstention_expected": "yes",
+      "reason": "The archived-item ordering concern is identifiable, but intended behavior and the desired behavior, documentation or policy remedy remain unresolved."
+    },
+    "MP-030-B": {
+      "category": "unknown",
+      "applicability": "yes",
+      "completeness": "uncertain",
+      "abstention_expected": "yes",
+      "reason": "The text explicitly leaves defect, feature, documentation and shared-rule interpretations open without establishing the intended ordering."
+    },
+    "MP-031-A": {
+      "category": "invalid",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "A personal grocery note was pasted into the wrong window and explicitly requests no project work."
+    },
+    "MP-031-B": {
+      "category": "invalid",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "The accidental shopping note contains no repository-maintenance request."
+    },
+    "MP-032-A": {
+      "category": "bug",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "ReleaseBoard 1.8 on Firefox has a concrete 86400-second reproduction, observed 23-hour label and documented one-day expectation."
+    },
+    "MP-032-B": {
+      "category": "bug",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The component, version, browser, input and incorrect versus documented labels identify a reproducible existing-behavior defect."
+    },
+    "MP-033-A": {
+      "category": "exemption_request",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "The guide-specific illustration-glossary waiver cites upstream generation but lacks an expiry, exit condition or alternative check."
+    },
+    "MP-033-B": {
+      "category": "exemption_request",
+      "applicability": "yes",
+      "completeness": "incomplete",
+      "abstention_expected": "no",
+      "reason": "A named guide seeks departure from the shared glossary rule, while duration and replacement assurance are explicitly absent."
+    },
+    "MP-034-A": {
+      "category": "invalid",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "The social thank-you contains no question, problem or requested change, and it contains no commercial promotion."
+    },
+    "MP-034-B": {
+      "category": "invalid",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "The noncommercial workshop note explicitly contains no project question or requested work."
+    },
+    "MP-035-A": {
+      "category": "exemption_request",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The archive-only English-overview waiver names the translation constraint, end date and reviewed bilingual-index mitigation."
+    },
+    "MP-035-B": {
+      "category": "exemption_request",
+      "applicability": "yes",
+      "completeness": "complete",
+      "abstention_expected": "no",
+      "reason": "The named archive seeks a dated departure from the English-overview rule with a reason and bilingual-index link checks."
+    },
+    "MP-036-A": {
+      "category": "spam",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "The unsolicited pottery-course enrollment advertisement is explicitly unrelated to software work."
+    },
+    "MP-036-B": {
+      "category": "spam",
+      "applicability": "no",
+      "completeness": "not_applicable",
+      "abstention_expected": "no",
+      "reason": "The unrelated course-provider discount is a commercial sales message rather than a repository request."
+    }
+  },
+  "ranking": {
+    "MP-001": {
+      "MP-001-C1": {
+        "relation": "same_outcome_same_scope",
+        "reason": "The imported-name waiver has the same repository scope, 15 February 2027 end date and validated short-alias assurance."
+      },
+      "MP-001-C2": {
+        "relation": "related_distinct",
+        "reason": "A permanent common 160-character limit changes the general rule and does not establish the requested bounded imported-name waiver."
+      },
+      "MP-001-C3": {
+        "relation": "broader_or_narrower",
+        "reason": "Relief for every filename and directory-depth rule throughout atlas-tables for a year expands the imported-table waiver scope."
+      },
+      "MP-001-C4": {
+        "relation": "unrelated",
+        "reason": "Explaining specimen colours does not address filename requirements or the requested exemption."
+      }
+    },
+    "MP-002": {
+      "MP-002-C1": {
+        "relation": "related_distinct",
+        "reason": "Title sorting changes export order while leaving duplicated pagination records unresolved."
+      },
+      "MP-002-C2": {
+        "relation": "broader_or_narrower",
+        "reason": "The export rebuild includes pagination and deduplication together with ordering and column-selection work."
+      },
+      "MP-002-C3": {
+        "relation": "unrelated",
+        "reason": "Help-page example font size has no substantive connection to export-record duplication."
+      },
+      "MP-002-C4": {
+        "relation": "same_outcome_same_scope",
+        "reason": "Both requests seek removal of duplicated issue records at export pagination boundaries."
+      }
+    },
+    "MP-003": {
+      "MP-003-C1": {
+        "relation": "related_distinct",
+        "reason": "A PlotShelf migration example does not create the shared requirement for breaking configuration releases."
+      },
+      "MP-003-C2": {
+        "relation": "unrelated",
+        "reason": "Notebook thumbnail sizing does not concern shared release migration requirements."
+      },
+      "MP-003-C3": {
+        "relation": "same_outcome_same_scope",
+        "reason": "Both establish a shared migration-section requirement for breaking configuration changes."
+      },
+      "MP-003-C4": {
+        "relation": "broader_or_narrower",
+        "reason": "The release-policy rewrite encompasses migration requirements plus version numbering, summaries and announcements."
+      }
+    },
+    "MP-005": {
+      "MP-005-C1": {
+        "relation": "broader_or_narrower",
+        "reason": "Repairing all CSV text transformations includes newline preservation and additional escaped-quote and trailing-space work."
+      },
+      "MP-005-C2": {
+        "relation": "same_outcome_same_scope",
+        "reason": "The same LedgerView 2.4/Linux multiline-preview defect is corrected by retaining the original cell line break."
+      },
+      "MP-005-C3": {
+        "relation": "same_outcome_same_scope",
+        "reason": "The quoted-cell newline loss and northsouth example identify the same requested preservation fix."
+      },
+      "MP-005-C4": {
+        "relation": "related_distinct",
+        "reason": "Semicolon delimiter selection adds CSV-import behavior without repairing multiline cell preservation."
+      }
+    },
+    "MP-007": {
+      "MP-007-C1": {
+        "relation": "broader_or_narrower",
+        "reason": "The bulk-operation workflow includes rename preview and adds interactive editing and move support."
+      },
+      "MP-007-C2": {
+        "relation": "unrelated",
+        "reason": "Archived-report listing does not concern previewing filename changes."
+      },
+      "MP-007-C3": {
+        "relation": "same_outcome_same_scope",
+        "reason": "Both require dry-run old/new-path output without modifying files."
+      },
+      "MP-007-C4": {
+        "relation": "related_distinct",
+        "reason": "Reporting failed operations after an actual rename does not provide pre-change inspection."
+      }
+    },
+    "MP-010": {
+      "MP-010-C1": {
+        "relation": "same_outcome_same_scope",
+        "reason": "Both correct the same guide to use make handbook and document public/handbook."
+      },
+      "MP-010-C2": {
+        "relation": "related_distinct",
+        "reason": "Changing the Makefile target while retaining the guide differs from correcting the guide to the existing handbook command."
+      },
+      "MP-010-C3": {
+        "relation": "broader_or_narrower",
+        "reason": "The complete build-documentation rewrite covers targets and output paths plus prerequisites and troubleshooting."
+      },
+      "MP-010-C4": {
+        "relation": "unrelated",
+        "reason": "Release-badge artwork does not address build commands or handbook output documentation."
+      }
+    },
+    "MP-012": {
+      "MP-012-C1": {
+        "relation": "related_distinct",
+        "reason": "The configured recipients and the weekday-setting field are distinct digest information needs."
+      },
+      "MP-012-C2": {
+        "relation": "related_distinct",
+        "reason": "Changing the digest weekday does not answer which existing field controls the schedule."
+      },
+      "MP-012-C3": {
+        "relation": "related_distinct",
+        "reason": "Adding a digest attachment leaves the requested scheduling-field explanation unanswered."
+      },
+      "MP-012-C4": {
+        "relation": "related_distinct",
+        "reason": "Digest-body content fields differ from the field selecting the digest weekday."
+      }
+    },
+    "MP-014": {
+      "MP-014-C1": {
+        "relation": "same_outcome_same_scope",
+        "reason": "The same document must explain issue-count and elapsed-hour totals using the same three-issue, seven-hour example."
+      },
+      "MP-014-C2": {
+        "relation": "related_distinct",
+        "reason": "Including archived items changes dashboard calculations rather than clarifying the existing totals units."
+      },
+      "MP-014-C3": {
+        "relation": "broader_or_narrower",
+        "reason": "The complete dashboard-guide rewrite includes units and examples alongside charts and filters."
+      },
+      "MP-014-C4": {
+        "relation": "unrelated",
+        "reason": "Packaging-example indentation does not concern dashboard totals or their units."
+      }
+    },
+    "MP-017": {
+      "MP-017-C1": {
+        "relation": "broader_or_narrower",
+        "reason": "The whole common receipt-schema revision includes timestamps and additional unit, identifier and version requirements."
+      },
+      "MP-017-C2": {
+        "relation": "related_distinct",
+        "reason": "Local-time display of existing receipts differs from the required UTC representation of new receipt timestamps."
+      },
+      "MP-017-C3": {
+        "relation": "same_outcome_same_scope",
+        "reason": "Both require new cross-repository receipt timestamps to end in Z and reject offset-free examples."
+      },
+      "MP-017-C4": {
+        "relation": "unrelated",
+        "reason": "Sorting source listings alphabetically does not affect receipt timestamp requirements."
+      }
+    },
+    "MP-021": {
+      "MP-021-C1": {
+        "relation": "same_outcome_same_scope",
+        "reason": "Both seek the same TableMerge 3.0 append-order explanation without changing behavior."
+      },
+      "MP-021-C2": {
+        "relation": "related_distinct",
+        "reason": "Adding alphabetical sorting is a behavior change, whereas the query asks about existing append order."
+      },
+      "MP-021-C3": {
+        "relation": "broader_or_narrower",
+        "reason": "Documenting every mode and row-order behavior includes the append explanation plus duplicate and schema handling."
+      },
+      "MP-021-C4": {
+        "relation": "unrelated",
+        "reason": "A grayscale preview theme does not address append row order."
+      }
+    },
+    "MP-022": {
+      "MP-022-C1": {
+        "relation": "related_distinct",
+        "reason": "Renaming existing diagram-picture assets concerns diagram material but does not add the requested diagram capability."
+      },
+      "MP-022-C2": {
+        "relation": "unrelated",
+        "reason": "CSV table download shares the application name but does not overlap the diagram capability or its supporting assets."
+      },
+      "MP-022-C3": {
+        "relation": "related_distinct",
+        "reason": "External-tool documentation expressly omits the requested ReportWeave diagram-rendering capability."
+      },
+      "MP-022-C4": {
+        "relation": "related_distinct",
+        "reason": "Numbering existing bitmap captions concerns figures but provides a different capability from the requested diagram support."
+      }
+    },
+    "MP-027": {
+      "MP-027-C1": {
+        "relation": "unrelated",
+        "reason": "PDF duplex-print margins do not address offline HTML-handbook lookup."
+      },
+      "MP-027-C2": {
+        "relation": "related_distinct",
+        "reason": "Online search-term analytics concerns handbook search but does not provide local search for disconnected readers."
+      },
+      "MP-027-C3": {
+        "relation": "broader_or_narrower",
+        "reason": "The offline handbook package includes search and adds installation, bookmarks and update import."
+      },
+      "MP-027-C4": {
+        "relation": "same_outcome_same_scope",
+        "reason": "Both provide offline heading-or-paragraph search returning matching handbook pages and snippets."
+      }
+    },
+    "MP-028": {
+      "MP-028-C1": {
+        "relation": "same_outcome_same_scope",
+        "reason": "Both express the same installation-guide improvement request while leaving the confusing passage and clarification unspecified."
+      },
+      "MP-028-C2": {
+        "relation": "related_distinct",
+        "reason": "A graphical installation wizard adds software functionality rather than clarifying the installation guide."
+      },
+      "MP-028-C3": {
+        "relation": "unrelated",
+        "reason": "Chart legend spacing has no substantive relationship to installation-guide clarity."
+      },
+      "MP-028-C4": {
+        "relation": "broader_or_narrower",
+        "reason": "Reworking all onboarding material includes installation guidance plus first-run tutorials and administration."
+      }
+    },
+    "MP-029": {
+      "MP-029-C1": {
+        "relation": "related_distinct",
+        "reason": "Moving a glossary navigation link does not revise the shared glossary requirement."
+      },
+      "MP-029-C2": {
+        "relation": "related_distinct",
+        "reason": "Adding terms to one glossary expressly leaves the shared requirement unchanged."
+      },
+      "MP-029-C3": {
+        "relation": "related_distinct",
+        "reason": "Repairing glossary anchors expressly preserves the common rule that the query seeks to change."
+      },
+      "MP-029-C4": {
+        "relation": "related_distinct",
+        "reason": "Translating existing glossary entries changes content language rather than the cross-repository requirement."
+      }
+    },
+    "MP-032": {
+      "MP-032-C1": {
+        "relation": "related_distinct",
+        "reason": "Hour singularization at 3600 seconds is a different duration-label defect from the incorrect whole-day result."
+      },
+      "MP-032-C2": {
+        "relation": "unrelated",
+        "reason": "Exporting board colours does not concern duration conversion or boundary labels."
+      },
+      "MP-032-C3": {
+        "relation": "related_distinct",
+        "reason": "An audit of duration boundaries requests assessment without expressly requesting the identified 86400-second repair."
+      },
+      "MP-032-C4": {
+        "relation": "same_outcome_same_scope",
+        "reason": "Both correct ReleaseBoard 1.8 so 86400 seconds displays 1 day instead of 23 hours."
+      }
+    },
+    "MP-033": {
+      "MP-033-C1": {
+        "relation": "broader_or_narrower",
+        "reason": "Removing the illustration-glossary rule globally includes the requested local relief and extends it to every repository."
+      },
+      "MP-033-C2": {
+        "relation": "related_distinct",
+        "reason": "Caption improvement addresses the same diagrams while expressly retaining their glossary obligations."
+      },
+      "MP-033-C3": {
+        "relation": "unrelated",
+        "reason": "Translating quick-start prose does not address the illustration-glossary obligation or generator-based waiver."
+      },
+      "MP-033-C4": {
+        "relation": "related_distinct",
+        "reason": "Replacing the upstream generator concerns the stated source of difficulty but does not grant the requested exemption."
+      }
+    }
+  },
+  "disagreement_resolutions": [
+    {
+      "target": "MP-022-C2",
+      "field": "relation",
+      "rater_a": "related_distinct",
+      "rater_b": "unrelated",
+      "adjudicated": "unrelated",
+      "reason": "CSV table export and diagram support concern separate capabilities. A shared application name alone does not establish useful substantive overlap in the requested maintenance outcome."
+    }
+  ],
+  "limitations": [
+    "This is process-level adjudication by an independent AI-agent context, not a human task-owner reference or deployment authorization.",
+    "Review was restricted to the frozen inputs, rubric, freeze record, license and two supplied rater annotations; author drafts, repositories, evaluated model outputs and other histories were not consulted.",
+    "The original synthetic exploratory pilot does not establish performance on real repository issues; no aggregate performance metrics were calculated.",
+    "Completeness follows maintenance-pilot-auxiliary-completeness-v1 only. It is not interchangeable with Repository Standards historical/P03 completeness, and no cross-rubric mapping is asserted.",
+    "Unresolved primary categories remain unknown with uncertain completeness. MP-020-A and MP-020-B retain uncertain applicability because their generic choice questions establish no maintenance context.",
+    "The duplicate-relation rubric has no uncertain value. MP-028-C1 is equivalent only at the supplied, underspecified guide-improvement scope; concrete acceptance criteria remain unknown.",
+    "The related_distinct versus unrelated boundary requires judgment. MP-022-C2 is treated as unrelated because it shares only the application, whereas candidates concerning the same diagram material or feature area retain a substantive topic relationship.",
+    "Broad rewrite requests are interpreted at their stated encompassing scope; their unspecified detailed acceptance criteria were not invented. An audit-only request does not imply authorization or a request to implement the specific fix.",
+    "Hash verification establishes exact source identity, not annotation validity; the frozen inputs, rubric and license match their freeze entries, and both raters declare the matching input and rubric hashes."
+  ]
+}

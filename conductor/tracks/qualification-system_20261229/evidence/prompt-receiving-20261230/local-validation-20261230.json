@@ -1,0 +1,41 @@
+{
+  "phase": "local inert software and dataset-construction checks; no inference or annotation agreement computation",
+  "full_gate": {
+    "command": ".venv/bin/python tools/check.py --base-ref 8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+    "exit_code": 0,
+    "tests_passed": 951,
+    "subtests_passed": 1406,
+    "skips": 7,
+    "warnings": 2,
+    "strict_typed_modules": 8,
+    "tests_seconds": 84.41
+  },
+  "final_reporter_wording": {
+    "subsequent_focused_tests_passed": 55,
+    "reported_seconds": 0.13,
+    "source_sha256": "2ea3fcecb8a16a510480538e898ee6ccd581c89e435920b0594f9aaebb55ee95",
+    "validation_source": "writer receipt and independent review-agreement.md; final hosted full gate pending"
+  },
+  "test_first": {
+    "benchmark_integration": "3 expected failures before builder/copies; 9 pass after implementation",
+    "agreement_reporter": "missing-module red before implementation; final 55 inert fixture tests pass"
+  },
+  "logs": {
+    "ml-full-check-20261230.log.gz": {
+      "uncompressed_sha256": "540a9ce58ed28d49cd5061f63547a9252c794fca9e71347c63682246707d7c8e",
+      "uncompressed_bytes": 25968
+    },
+    "benchmark-adjudication-red.log.gz": {
+      "uncompressed_sha256": "f7de26a0100e8c1b4939b4392cb14ddcaaf47502bd6c8843c0a2b46e319faf98",
+      "uncompressed_bytes": 3152
+    },
+    "benchmark-adjudication-green.log.gz": {
+      "uncompressed_sha256": "090fe1875ea435772ef017760098b86e38b65c9c1e7476a92baff60d0d8ddcc9",
+      "uncompressed_bytes": 98
+    }
+  },
+  "model_executed": false,
+  "annotation_agreement_scored_locally": false,
+  "task_qualified": false,
+  "deployment_authorized": false
+}

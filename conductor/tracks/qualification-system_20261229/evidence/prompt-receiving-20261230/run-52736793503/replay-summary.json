@@ -1,0 +1,29 @@
+{
+  "decision_counts": {
+    "invalid": 0,
+    "missing": 0,
+    "refused": 0,
+    "unavailable": 0,
+    "valid": 10
+  },
+  "eligible_cases": 0,
+  "independent_labels_verified": false,
+  "prepared_candidate_pairs": 0,
+  "reranker": {
+    "counts": {
+      "blocked": 0,
+      "invalid": 0,
+      "missing": 0,
+      "refused": 0,
+      "unavailable": 0,
+      "valid": 0
+    },
+    "decision_unobserved_cases": 0,
+    "eligible_cases": 0,
+    "not_applicable_cases": 10,
+    "rank_diagnostics": {}
+  },
+  "reranker_benefit_evaluated": false,
+  "reranker_model_calls": 0,
+  "status": "complete_no_rerank_required"
+}

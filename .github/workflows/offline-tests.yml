@@ -35,3 +35,20 @@ jobs:
           else
             "$RUNNER_TEMP/offline-checks/bin/python" tools/check.py
           fi
+      - name: Measure blinded agent reference agreement
+        env:
+          PROMPT_DATASET_DIR: catalog/datasets/maintenance-prompt-qualification-20261230
+        run: |
+          "$RUNNER_TEMP/offline-checks/bin/python" tools/prompt_reference_agreement.py \
+            --inputs "$PROMPT_DATASET_DIR/source/inputs.json" \
+            --rubric "$PROMPT_DATASET_DIR/source/rubric.json" \
+            --rater-a "$PROMPT_DATASET_DIR/annotations/rater-a.json" \
+            --rater-b "$PROMPT_DATASET_DIR/annotations/rater-b.json" \
+            --output "$RUNNER_TEMP/prompt-reference-agreement/report.json"
+      - name: Preserve reference agreement report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: prompt-reference-agreement-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/prompt-reference-agreement/report.json
+          if-no-files-found: error
+          retention-days: 30

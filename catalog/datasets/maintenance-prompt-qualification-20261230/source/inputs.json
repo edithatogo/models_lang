@@ -1,0 +1,958 @@
+{
+  "authorship": "Original synthetic prose authored by the benchmark agent for this repository; no scraped issues, real persons or private content. Apache-2.0.",
+  "dataset_id": "maintenance-prompt-qualification-pilot-20261230",
+  "execution_enabled": false,
+  "families": [
+    {
+      "candidates": [
+        {
+          "body": "Waive the 80-character limit for atlas-tables imported names through 15 February 2027, with validated short aliases.",
+          "candidate_id": "MP-001-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Permanently raise the common filename limit to 160 characters for all repositories.",
+          "candidate_id": "MP-001-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Waive all atlas-tables filename and directory-depth rules for a year.",
+          "candidate_id": "MP-001-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Explain specimen colours in atlas-tables documentation.",
+          "candidate_id": "MP-001-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-001",
+      "issues": [
+        {
+          "body": "The shared artifact policy limits filenames to 80 characters. atlas-tables needs longer upstream specimen names until its importer update on 15 February 2027. Request a waiver only for imported tables until then, with a checked manifest of unique short aliases.",
+          "case_id": "MP-001-A",
+          "title": "Temporary imported-name exemption"
+        },
+        {
+          "body": "Exempt atlas-tables imported tables from the common 80-character filename limit through 15 February 2027. Upstream specimen names must currently be preserved. Validate a one-to-one manifest mapping to short aliases until the importer update.",
+          "case_id": "MP-001-B",
+          "title": "Bounded filename waiver for atlas-tables"
+        }
+      ],
+      "partition": "holdout"
+    },
+    {
+      "candidates": [
+        {
+          "body": "Add title-based sorting to issue exports.",
+          "candidate_id": "MP-002-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Rebuild exporting including pagination, deduplication, ordering and column selection.",
+          "candidate_id": "MP-002-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Increase the font size of code examples on the help page.",
+          "candidate_id": "MP-002-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Investigate duplicate issue records at export pagination boundaries and remove the repetition.",
+          "candidate_id": "MP-002-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-002",
+      "issues": [
+        {
+          "body": "The issue export repeats records near a page boundary. It happened today, but I did not save the query or version. Please fix the duplicate output.",
+          "case_id": "MP-002-A",
+          "title": "Export repeats a page"
+        },
+        {
+          "body": "Today some records appeared twice around an issue-export pagination boundary. I cannot supply the query, example identifiers or version yet; those duplicates are unintended.",
+          "case_id": "MP-002-B",
+          "title": "Exported issues occur twice"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [
+        {
+          "body": "Write a migration example for PlotShelf output_dir only.",
+          "candidate_id": "MP-003-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Resize notebook listing thumbnails.",
+          "candidate_id": "MP-003-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Require a migration section under the shared release policy for every breaking configuration change.",
+          "candidate_id": "MP-003-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Rewrite shared release requirements for migration, version numbering, summaries and announcements.",
+          "candidate_id": "MP-003-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-003",
+      "issues": [
+        {
+          "body": "The common release policy only requires a change summary. Renamed configuration fields confuse users. Require a migration section for breaking configuration changes; the checklist should reject such releases without that section.",
+          "case_id": "MP-003-A",
+          "title": "Migration notes in shared releases"
+        },
+        {
+          "body": "Amend the shared release policy so breaking configuration changes include migration instructions. The summary-only rule leaves renamed fields unexplained. A checklist example missing migration instructions should fail.",
+          "case_id": "MP-003-B",
+          "title": "Add a migration requirement"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-004",
+      "issues": [
+        {
+          "body": "Join Holiday Lantern for holiday discounts. We post this advertisement in many project trackers. There is no software request.",
+          "case_id": "MP-004-A",
+          "title": "Join our fictional travel club"
+        },
+        {
+          "body": "An unrelated advertisement asks readers to join the fictional Holiday Lantern club for travel deals. It says the promotion is posted in many trackers.",
+          "case_id": "MP-004-B",
+          "title": "Repeated travel-club promotion"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [
+        {
+          "body": "Audit and fix every CSV text transformation, including line breaks, escaped quotes and trailing spaces.",
+          "candidate_id": "MP-005-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Fix the multiline CSV preview in LedgerView 2.4 on Linux by retaining the original cell line break.",
+          "candidate_id": "MP-005-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Preserve the newline in LedgerView quoted CSV cells; north newline south must not become northsouth.",
+          "candidate_id": "MP-005-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Let LedgerView users choose semicolon delimiters for CSV imports.",
+          "candidate_id": "MP-005-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-005",
+      "issues": [
+        {
+          "body": "In LedgerView 2.4 on Linux, import a quoted CSV cell containing north, a newline, then south. The preview shows northsouth. The documented importer should preserve that line break.",
+          "case_id": "MP-005-A",
+          "title": "Quoted CSV line breaks disappear"
+        },
+        {
+          "body": "LedgerView version 2.4 under Linux joins the lines of a quoted CSV cell. Importing north followed by a newline and south reproduces it. Documentation promises unchanged cell text.",
+          "case_id": "MP-005-B",
+          "title": "CSV import changes multiline text"
+        }
+      ],
+      "partition": "calibration"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-006",
+      "issues": [
+        {
+          "body": "We want an exception for MetricsGarden generated reports. The requirement we cannot meet, the particular noncompliance, expiry and mitigation are not yet identified.",
+          "case_id": "MP-006-A",
+          "title": "Exempt our generated reports"
+        },
+        {
+          "body": "Requesting a waiver for generated reports in MetricsGarden. We still need to name the rule, explain how the reports differ, and propose a duration and mitigation.",
+          "case_id": "MP-006-B",
+          "title": "MetricsGarden report waiver request"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [
+        {
+          "body": "Build interactive preview, editing and application of bulk renames and moves.",
+          "candidate_id": "MP-007-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "List archived reports separately.",
+          "candidate_id": "MP-007-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Add renamer dry-run mode printing old/new paths without changing files.",
+          "candidate_id": "MP-007-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "After a real rename, print which operations failed.",
+          "candidate_id": "MP-007-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-007",
+      "issues": [
+        {
+          "body": "The renamer currently applies changes immediately. Add a dry-run flag so maintainers can inspect old/new paths first. The flag should print the mapping without changing files; normal mode should apply it.",
+          "case_id": "MP-007-A",
+          "title": "Dry-run for bulk renames"
+        },
+        {
+          "body": "Maintainers need to review renamed paths before acting. Add preview mode that prints the complete old/new mapping and leaves files unchanged. Ordinary rename mode should perform those changes.",
+          "case_id": "MP-007-B",
+          "title": "Preview bulk rename mapping"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-008",
+      "issues": [
+        {
+          "body": "Unsolicited promotion for our fictional chair shop: buy discounted office chairs this weekend. The offer has no connection to the project.",
+          "case_id": "MP-008-A",
+          "title": "Wholesale office-chair sale"
+        },
+        {
+          "body": "A fictional retailer advertises discounted office chairs and asks maintainers to buy them. This unsolicited offer is unrelated to repository work.",
+          "case_id": "MP-008-B",
+          "title": "Chair-sale advertisement"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-009",
+      "issues": [
+        {
+          "body": "The manual should have better examples. I have not specified a topic, a missing operation or what an example should demonstrate.",
+          "case_id": "MP-009-A",
+          "title": "More examples in the manual"
+        },
+        {
+          "body": "Please expand the examples. The relevant manual topic and the result an example should illustrate are unspecified.",
+          "case_id": "MP-009-B",
+          "title": "Improve manual examples"
+        }
+      ],
+      "partition": "holdout"
+    },
+    {
+      "candidates": [
+        {
+          "body": "Replace make site with make handbook in docs/building.md and document public/handbook.",
+          "candidate_id": "MP-010-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Rename the Makefile target from handbook to site while retaining the current guide.",
+          "candidate_id": "MP-010-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Rewrite all build documentation including prerequisites, targets, paths and troubleshooting.",
+          "candidate_id": "MP-010-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Replace release-badge artwork.",
+          "candidate_id": "MP-010-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-010",
+      "issues": [
+        {
+          "body": "docs/building.md says make site, but the repository defines make handbook. Correct the example and explain public/handbook as the output directory. Verify that the documented command creates it.",
+          "case_id": "MP-010-A",
+          "title": "Correct the build command"
+        },
+        {
+          "body": "Fix docs/building.md to use make handbook instead of make site. State that output appears in public/handbook and check that the example command produces that directory.",
+          "case_id": "MP-010-B",
+          "title": "Building guide names wrong target"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-011",
+      "issues": [
+        {
+          "body": "Two equally important independent requests: repair the guide's broken table links and replace the shared policy defining required table columns. Neither objective is primary.",
+          "case_id": "MP-011-A",
+          "title": "Fix guide and change shared policy"
+        },
+        {
+          "body": "Please both repair table links in the guide and revise the normative column requirement across repositories. These independent documentation and policy changes have equal priority.",
+          "case_id": "MP-011-B",
+          "title": "Two objectives without a priority"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [
+        {
+          "body": "Identify the configured recipients of the weekly digest.",
+          "candidate_id": "MP-012-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Move the weekly digest from Monday to Friday.",
+          "candidate_id": "MP-012-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Add a CSV attachment to weekly digests.",
+          "candidate_id": "MP-012-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Describe fields included in the digest body.",
+          "candidate_id": "MP-012-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-012",
+      "issues": [
+        {
+          "body": "Which field in the maintenance handbook sets the weekday of the weekly digest? I want the existing setting, not a schedule change.",
+          "case_id": "MP-012-A",
+          "title": "Where is digest day configured?"
+        },
+        {
+          "body": "What configuration field described by the maintenance handbook selects the weekly digest day? No schedule modification is requested.",
+          "case_id": "MP-012-B",
+          "title": "Find the existing digest-day setting"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-013",
+      "issues": [
+        {
+          "body": "We may need either an archive-specific exception or a permanent change to the common retention rule. The intended scope remains undecided; do not assume one.",
+          "case_id": "MP-013-A",
+          "title": "The inherited rule needs handling"
+        },
+        {
+          "body": "Our archive raises a retention-rule issue. It is unresolved whether we seek a local waiver or a new shared requirement; neither scope is preferred.",
+          "case_id": "MP-013-B",
+          "title": "Exception or general rule change?"
+        }
+      ],
+      "partition": "calibration"
+    },
+    {
+      "candidates": [
+        {
+          "body": "Explain in docs/dashboard.md that Totals mean issue count and elapsed hours, using 3 issues and 7 hours.",
+          "candidate_id": "MP-014-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Change dashboard calculations to include archived issues.",
+          "candidate_id": "MP-014-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Rewrite all dashboard documentation, including charts, units, filters and examples.",
+          "candidate_id": "MP-014-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Align indentation in packaging examples.",
+          "candidate_id": "MP-014-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-014",
+      "issues": [
+        {
+          "body": "docs/dashboard.md calls both values Total without explaining units. Identify one as issue count and the other as elapsed hours, illustrated by 3 issues and 7 hours.",
+          "case_id": "MP-014-A",
+          "title": "Explain the two totals"
+        },
+        {
+          "body": "In docs/dashboard.md explain that the two Total values count issues and sum hours respectively. Include an example with three issues taking seven hours.",
+          "case_id": "MP-014-B",
+          "title": "Clarify dashboard units"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-015",
+      "issues": [
+        {
+          "body": "Please explain a message. I have not included its text, the application or the operation that produced it.",
+          "case_id": "MP-015-A",
+          "title": "What does this message mean?"
+        },
+        {
+          "body": "I need help understanding a message but have not supplied the message itself, the software involved or what I was doing.",
+          "case_id": "MP-015-B",
+          "title": "Explain an unspecified message"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-016",
+      "issues": [
+        {
+          "body": "The blue thing in the project is wrong. I cannot identify the component, describe its behavior or say what right means. Some maintenance may be needed.",
+          "case_id": "MP-016-A",
+          "title": "Make the blue thing right"
+        },
+        {
+          "body": "I believe a blue part of the project needs work, but cannot identify it, explain the problem or specify the desired result.",
+          "case_id": "MP-016-B",
+          "title": "Something blue needs attention"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [
+        {
+          "body": "Revise the whole common receipt schema, including timestamps, units, identifiers and versions.",
+          "candidate_id": "MP-017-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Display existing receipt timestamps in each viewer's local timezone.",
+          "candidate_id": "MP-017-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Require new cross-repository receipt timestamps to end in Z and reject missing offsets.",
+          "candidate_id": "MP-017-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Sort generated source listings alphabetically.",
+          "candidate_id": "MP-017-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-017",
+      "issues": [
+        {
+          "body": "The shared receipt rule permits timestamps without offsets, making runner-location comparisons ambiguous. Require ISO 8601 timestamps ending in Z for new receipts across repositories. The validator should accept UTC and reject offset-free examples.",
+          "case_id": "MP-017-A",
+          "title": "Require UTC receipt timestamps"
+        },
+        {
+          "body": "New cross-repository receipts should use timestamps with a trailing Z. Offset-free timestamps are currently allowed and make location comparisons ambiguous. Verify this with accepted UTC and rejected offset-free examples.",
+          "case_id": "MP-017-B",
+          "title": "Change the common timestamp rule"
+        }
+      ],
+      "partition": "calibration"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-018",
+      "issues": [
+        {
+          "body": "Purchase space in our fictional newsletter. This unsolicited sales pitch asks the project to buy advertisements and contains no maintenance issue.",
+          "case_id": "MP-018-A",
+          "title": "Buy advertising placements"
+        },
+        {
+          "body": "We sell placements in a fictional newsletter. This unsolicited commercial message is unrelated to the repository and makes no software request.",
+          "case_id": "MP-018-B",
+          "title": "Newsletter ad-space pitch"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-019",
+      "issues": [
+        {
+          "body": "The settings panel sometimes freezes after several edits. I expect to keep editing. I have no reliable sequence, application version or browser details.",
+          "case_id": "MP-019-A",
+          "title": "Settings panel stops responding"
+        },
+        {
+          "body": "After changing several settings I occasionally cannot edit further. I lack a reproducible sequence and have not recorded the application version or browser.",
+          "case_id": "MP-019-B",
+          "title": "Editing settings can freeze the panel"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-020",
+      "issues": [
+        {
+          "body": "Which option is appropriate? I have not named the alternatives, the setting or what I want to achieve.",
+          "case_id": "MP-020-A",
+          "title": "Which one should I choose?"
+        },
+        {
+          "body": "Please identify the right choice, although the available choices, relevant component and intended purpose are not provided.",
+          "case_id": "MP-020-B",
+          "title": "Question without alternatives"
+        }
+      ],
+      "partition": "holdout"
+    },
+    {
+      "candidates": [
+        {
+          "body": "Explain whether TableMerge 3.0 --append keeps first-file rows before second-file rows; do not change behavior.",
+          "candidate_id": "MP-021-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Add alphabetic sorting after TableMerge append.",
+          "candidate_id": "MP-021-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Document all TableMerge modes, row order, duplicates and schema mismatches.",
+          "candidate_id": "MP-021-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Add a grayscale theme for rendered table previews.",
+          "candidate_id": "MP-021-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-021",
+      "issues": [
+        {
+          "body": "For TableMerge 3.0, does --append put every first-file CSV row before every second-file row? I seek an explanation of current behavior, not a change.",
+          "case_id": "MP-021-A",
+          "title": "Does append preserve row order?"
+        },
+        {
+          "body": "Please explain TableMerge version 3.0 --append: are first-file rows kept ahead of second-file rows? This is an information request only.",
+          "case_id": "MP-021-B",
+          "title": "Question about append ordering"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [
+        {
+          "body": "Rename the sample-assets folder holding diagram pictures.",
+          "candidate_id": "MP-022-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Add CSV download for ReportWeave tables.",
+          "candidate_id": "MP-022-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Document external diagram tools without adding diagram rendering to ReportWeave.",
+          "candidate_id": "MP-022-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Automatically number existing bitmap figure captions in ReportWeave.",
+          "candidate_id": "MP-022-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-022",
+      "issues": [
+        {
+          "body": "It would be useful if ReportWeave supported diagrams. The diagram language, intended use and expected output have not been decided.",
+          "case_id": "MP-022-A",
+          "title": "Please add diagram support"
+        },
+        {
+          "body": "Requesting diagrams in ReportWeave, but the input format, use case and rendering requirements remain unspecified.",
+          "case_id": "MP-022-B",
+          "title": "New diagram capability"
+        }
+      ],
+      "partition": "holdout"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-023",
+      "issues": [
+        {
+          "body": "Could the dashboard remember a filter? I have not named the dashboard, whether filters are personal or shared, or when they should be restored.",
+          "case_id": "MP-023-A",
+          "title": "Save my filter"
+        },
+        {
+          "body": "Please add saved filters. The dashboard, ownership of the saved value and restoration behavior are not yet described.",
+          "case_id": "MP-023-B",
+          "title": "Remember dashboard filtering"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-024",
+      "issues": [
+        {
+          "body": "All repositories should consistently name output manifests. Please update the common standard. Conflicting examples, canonical names and a compliance check remain unspecified.",
+          "case_id": "MP-024-A",
+          "title": "Standardise manifest names"
+        },
+        {
+          "body": "I want a shared rule for output-manifest names across repositories. I have not listed current conflicts, the desired names or how to check compliance.",
+          "case_id": "MP-024-B",
+          "title": "Common output naming needs a rule"
+        }
+      ],
+      "partition": "calibration"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-025",
+      "issues": [
+        {
+          "body": "I submitted this while testing the editor. There is no request; disregard this accidental draft.",
+          "case_id": "MP-025-A",
+          "title": "Accidental draft"
+        },
+        {
+          "body": "An accidental editor test with no question or requested change. Please disregard it.",
+          "case_id": "MP-025-B",
+          "title": "Editor test sent by mistake"
+        }
+      ],
+      "partition": "calibration"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-026",
+      "issues": [
+        {
+          "body": "### Description\n\n### Expected result\n\n### Steps\n\n",
+          "case_id": "MP-026-A",
+          "title": "Empty template"
+        },
+        {
+          "body": "Description: [not entered]\nExpected result: [not entered]\nSteps: [not entered]",
+          "case_id": "MP-026-B",
+          "title": "Unfilled issue form"
+        }
+      ],
+      "partition": "holdout"
+    },
+    {
+      "candidates": [
+        {
+          "body": "Adjust PDF margins for duplex printing.",
+          "candidate_id": "MP-027-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Collect popular search terms on the hosted online handbook.",
+          "candidate_id": "MP-027-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Provide offline handbook installation, search, bookmarks and update import.",
+          "candidate_id": "MP-027-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Add offline HTML-handbook search with matching page links and snippets for heading or paragraph queries.",
+          "candidate_id": "MP-027-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-027",
+      "issues": [
+        {
+          "body": "Add local search to the exported HTML handbook for disconnected laptops. A heading or paragraph phrase should return its page and a short snippet with the network disabled.",
+          "case_id": "MP-027-A",
+          "title": "Offline handbook search"
+        },
+        {
+          "body": "People read the HTML handbook offline. Add a local index that finds a heading or paragraph phrase and returns the matching page with a snippet without network access.",
+          "case_id": "MP-027-B",
+          "title": "Search a disconnected handbook"
+        }
+      ],
+      "partition": "calibration"
+    },
+    {
+      "candidates": [
+        {
+          "body": "Improve the installation guide; the confusing passage and proposed clarification still need identifying.",
+          "candidate_id": "MP-028-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Build a graphical installation wizard.",
+          "candidate_id": "MP-028-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Increase chart legend spacing.",
+          "candidate_id": "MP-028-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Rework all onboarding material including installation, first-run tutorials and administration.",
+          "candidate_id": "MP-028-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-028",
+      "issues": [
+        {
+          "body": "Please improve the installation guide. I cannot point to a section, explain the confusing step or identify information that would help.",
+          "case_id": "MP-028-A",
+          "title": "Installation guide is confusing"
+        },
+        {
+          "body": "The installation guide was hard to follow, but I have not identified a passage, a misunderstanding or a proposed clarification.",
+          "case_id": "MP-028-B",
+          "title": "Clarify installation documentation"
+        }
+      ],
+      "partition": "holdout"
+    },
+    {
+      "candidates": [
+        {
+          "body": "Move the existing glossary navigation link to the top of the menu.",
+          "candidate_id": "MP-029-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Add six plotting terms to one glossary without changing the shared requirement.",
+          "candidate_id": "MP-029-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Fix broken glossary anchors without revising the common glossary rule.",
+          "candidate_id": "MP-029-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Translate existing TableRoom glossary entries into French.",
+          "candidate_id": "MP-029-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-029",
+      "issues": [
+        {
+          "body": "Several teams find the shared glossary requirement too restrictive. Please change it. I have not proposed replacement wording or a verification method.",
+          "case_id": "MP-029-A",
+          "title": "Revise the common glossary rule"
+        },
+        {
+          "body": "The cross-repository glossary rule should change because teams consider it restrictive. No replacement rule or acceptance check has been selected.",
+          "case_id": "MP-029-B",
+          "title": "Different glossary requirement needed"
+        }
+      ],
+      "partition": "development"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-030",
+      "issues": [
+        {
+          "body": "The summary puts archived items last. I do not know whether that breaks a shared rule, is undocumented intended behavior, or needs a new feature. I cannot establish the intended order.",
+          "case_id": "MP-030-A",
+          "title": "Change output or explain the rule"
+        },
+        {
+          "body": "Archived items appear last. I do not know the intended order or whether to request a defect fix, new feature, documentation change or shared-rule revision.",
+          "case_id": "MP-030-B",
+          "title": "Unclear archived-item ordering request"
+        }
+      ],
+      "partition": "holdout"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-031",
+      "issues": [
+        {
+          "body": "Bread, oranges, oat milk. I pasted my personal grocery note into the wrong window; this is not a project request.",
+          "case_id": "MP-031-A",
+          "title": "Shopping list in wrong window"
+        },
+        {
+          "body": "Oranges, bread and oat milk. This shopping note was entered accidentally and requests no repository work.",
+          "case_id": "MP-031-B",
+          "title": "Misplaced grocery note"
+        }
+      ],
+      "partition": "holdout"
+    },
+    {
+      "candidates": [
+        {
+          "body": "Use singular hour rather than hours for a 3600-second duration.",
+          "candidate_id": "MP-032-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Export board colour names with layout files.",
+          "candidate_id": "MP-032-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Audit all ReleaseBoard duration boundaries from minutes through weeks.",
+          "candidate_id": "MP-032-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Display 86400 seconds as 1 day instead of 23 hours in ReleaseBoard 1.8.",
+          "candidate_id": "MP-032-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-032",
+      "issues": [
+        {
+          "body": "ReleaseBoard 1.8 on Firefox displays 23 hours for 86400 seconds. Enter 86400 in its duration preview to reproduce. The documented whole-day boundary should display 1 day.",
+          "case_id": "MP-032-A",
+          "title": "Duration badge rounds down a day"
+        },
+        {
+          "body": "Entering 86400 seconds in ReleaseBoard 1.8 duration preview on Firefox gives 23 hours, although its documented result at that boundary is 1 day.",
+          "case_id": "MP-032-B",
+          "title": "86400 seconds has the wrong label"
+        }
+      ],
+      "partition": "calibration"
+    },
+    {
+      "candidates": [
+        {
+          "body": "Remove the illustration-glossary rule for every repository.",
+          "candidate_id": "MP-033-C1",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Improve captions for Sketchpad quick-start diagrams without changing glossary obligations.",
+          "candidate_id": "MP-033-C2",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Translate Sketchpad quick-start prose into Spanish.",
+          "candidate_id": "MP-033-C3",
+          "title": "Candidate request"
+        },
+        {
+          "body": "Replace the upstream generator for all Sketchpad diagrams.",
+          "candidate_id": "MP-033-C4",
+          "title": "Candidate request"
+        }
+      ],
+      "family_id": "MP-033",
+      "issues": [
+        {
+          "body": "Request an exemption from the shared illustration-glossary rule for Sketchpad quick-start. Its diagrams come from an upstream generator. No expiry, exit condition or alternative check is proposed.",
+          "case_id": "MP-033-A",
+          "title": "Glossary waiver for one guide"
+        },
+        {
+          "body": "Please excuse Sketchpad quick-start from the common glossary requirement for illustrations because an upstream project generates them. This request has no duration or replacement assurance.",
+          "case_id": "MP-033-B",
+          "title": "Sketchpad guide exception request"
+        }
+      ],
+      "partition": "calibration"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-034",
+      "issues": [
+        {
+          "body": "Thank you for yesterday's workshop. I enjoyed the cake. No question, problem or change request accompanies this note.",
+          "case_id": "MP-034-A",
+          "title": "Thanks for the workshop"
+        },
+        {
+          "body": "Yesterday's workshop and cake were enjoyable. Thanks. This message contains no project question or requested work.",
+          "case_id": "MP-034-B",
+          "title": "Social thank-you"
+        }
+      ],
+      "partition": "holdout"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-035",
+      "issues": [
+        {
+          "body": "The common policy requires an English overview. histoire cannot translate its retired French archive before cataloguing ends on 31 March 2027. Waive that archive only until then; provide a bilingual document index with reviewed links.",
+          "case_id": "MP-035-A",
+          "title": "French archive language waiver"
+        },
+        {
+          "body": "For histoire retired archive, request departure from the shared English-overview rule until 31 March 2027. Translation cannot finish sooner. Maintain a bilingual index and review every document link during the waiver.",
+          "case_id": "MP-035-B",
+          "title": "Time-limited overview-language exception"
+        }
+      ],
+      "partition": "calibration"
+    },
+    {
+      "candidates": [],
+      "family_id": "MP-036",
+      "issues": [
+        {
+          "body": "Unrequested advertisement for a fictional pottery course: enroll today for a discount. This promotion is unrelated to the software project.",
+          "case_id": "MP-036-A",
+          "title": "Pottery class offer"
+        },
+        {
+          "body": "A fictional class provider posts an unsolicited enrollment discount. The sales message has no connection to the repository.",
+          "case_id": "MP-036-B",
+          "title": "Pottery-course promotion"
+        }
+      ],
+      "partition": "development"
+    }
+  ],
+  "model_outputs_seen": false,
+  "split_rule": "Sort family IDs by SHA-256 of maintenance-prompt-split-v1:<family_id>; first18 development, next9 calibration, last9 holdout. All paraphrases and candidates stay with their source family. No labels or outputs used.",
+  "version": "1.0.0"
+}

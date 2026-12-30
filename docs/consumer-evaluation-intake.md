@@ -2,15 +2,17 @@
 
 ## Received development-wave observations
 
-The existing `repository-standards-d03-prompt-wave-v1` interface has now
-received actual Actions wrappers from runs52556989322 and52557143264 in the
-current evidence tranche. Their separate catalogue envelopes and original
-archives are described in the [native development receiving record](../conductor/tracks/qualification-system_20261229/native-development-receiving-20261229.md).
-The common offline gate validates all catalogue intakes; none grants task
-qualification. Original collector wrappers, raw reports and import receipts
-remain unchanged. Failure denominators, insertion order and Brier0–2 are
-preserved. The new complete native wave52557266059 requires its own exact
-profile receiving and hosted evaluation before a third report can be admitted.
+The existing `repository-standards-d03-prompt-wave-v1` interface retains
+Actions wrappers from runs 52556989322 and 52557143264 and now adds complete-wave
+hosted evaluation 52572931483. Fresh historical replay 52736793503 reproduces
+all 17 original replay members byte for byte. The additive envelopes and original
+archives are described in the [current prompt receiving record](../conductor/tracks/qualification-system_20261229/prompt-receiving-20261230.md).
+The [earlier receiving record](../conductor/tracks/qualification-system_20261229/native-development-receiving-20261229.md)
+preserves previous failures and then-pending observations. All 360 slots in the
+complete wave have verified terminal evidence; the report remains authored
+development evidence admitted only for review. The common gate validates all
+catalogue intakes without granting task qualification. Original wrapper bytes,
+insertion order, failure denominators and Brier 0–2 remain unchanged.
 
 
 Package source version 0.5.0 introduced an offline intake interface alongside the
