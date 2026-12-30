@@ -75,11 +75,13 @@ with an explicit compatibility profile for the received D03 collector. Consumer 
 independent labels, actual-device tests and measured optimisation remain
 separately evidenced acceptance items.
 
-The [current owned increment](conductor/tracks/qualification-system_20261229/qualification-receiving-20261229.md)
-reconciles the actual D03 evidence, dataset preparation, bounded process-exit
-verification correction and retrieval-sidecar recovery. It records the failed
-new native prompt wave and the separate QS-04 receiving owner without claiming
-task qualification or deployment approval.
+The [current owned increment](conductor/tracks/qualification-system_20261229/qualification-receiving-20261230.md)
+receives the completed 360-observation D03 report, preserves a new failed greedy
+attempt and adds exact-pinned public PAWS-Wiki preparation. The exploratory
+ranking result and zero conditional proposal eligibility remain separate from
+task qualification. The registry retains 22 functional records and no
+task-qualified configuration. Package 0.7.1 preparation applies the owner's
+Apache 2.0 decision within the [documented scope](docs/licensing.md).
 
 Existing experimental artifacts include:
 

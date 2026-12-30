@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.7.1 — evidence receiving and public source preparation
+
+- Receive the exact completed third D03 report and original workflow artifact.
+  Preserve all 360 observations, the 0–2 Brier definition, exploratory intervals
+  and zero eligible conditional proposals. Extend installed-package checks to
+  validate the additive intake.
+- Preserve failed greedy run 52737469376 with 6 completed, 1 failed and 57
+  unattempted arms. Append failed DFlash2 and blocked DSpark records; retain
+  all 20 previous entries and regenerate the 22-record dashboard.
+- Prepare fixed-hash PAWS-Wiki acquisition and 64 training cases selected without
+  using labels. Keep adjudication, document grouping, independent partitions
+  and task admission unresolved.
+- Apply the owner's Apache 2.0 root-code decision with third-party rights
+  boundaries. Retain zero core dependencies, four CLI entry points and unchanged
+  evidence contract versions. Package-index publication remains separate.
+- Reconcile the existing 13 QS/C criteria, downstream heads and archive scope.
+  Preserve original failures and distinct source, functional, task and deployment
+  acceptance.
+
+This is source release preparation. Independent task qualification and deployment
+approval remain absent.
+
 ## Unreleased — native evidence receiving and local preparation
 
 - Preserve two actual hosted development-wave evaluations with their original

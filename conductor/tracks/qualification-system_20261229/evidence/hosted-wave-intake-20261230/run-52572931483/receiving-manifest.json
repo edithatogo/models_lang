@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "analysis_run_id": "52572931483",
+  "files": {
+    "analysis-manifest.json": {
+      "bytes": 6000,
+      "sha256": "d26b149193b6c7882aa3a3ed31f196814dd11d87fb88bfdf73e0fc20f1d08058"
+    },
+    "consumer-evaluation-intake.json": {
+      "bytes": 501,
+      "sha256": "e0a1696c722dfd81c9d8a3565d55676e47d64cd3a8a6e13255d7ca0e7f35c89d"
+    },
+    "consumer-wrapper.json": {
+      "bytes": 930139,
+      "sha256": "201cb81123058a151732d08627de825d7c1ebdae981578be7619061018273af4"
+    },
+    "evaluator-identity.json": {
+      "bytes": 202,
+      "sha256": "a4306736319ac3811b6210af9a5c25162f157acfc3291af5168b75319540f8c7"
+    },
+    "import-receipt.json": {
+      "bytes": 6055,
+      "sha256": "ed1c6cd04217976e1bda0e772a68c84506912c571dc0ed949fb0e1c2bb02d1b9"
+    },
+    "intake-receipt.json": {
+      "bytes": 933401,
+      "sha256": "14e5f3e3515ef146404b31b99a2c57020fe34bcba71baebed66f2c6d0a2ce374"
+    },
+    "original-workflow-artifact.zip": {
+      "bytes": 870925,
+      "sha256": "dfdbf7ca804c4cd6b2a25ee4e517da0e8c2a97ebbb7dd7cf674ddbd916b1323e"
+    },
+    "raw-evaluation.json": {
+      "bytes": 302372,
+      "sha256": "c4a3f9ab7f2f07441c66f2fa72f206c1dc2ca258e77183a9b832e23aba759aca"
+    }
+  },
+  "original_byte_verification": {
+    "run_id": "52572931483",
+    "source": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+    "native_run_id": "52557266059",
+    "native_source": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+    "analysis_manifest_files_verified": 40,
+    "original_native_files_retained": 30,
+    "original_native_zip_archives_verified": 3,
+    "observations": {
+      "base": 20,
+      "rubric": 20,
+      "pairs": 64,
+      "ranks": 256,
+      "total": 360
+    },
+    "profile": "d03-wave-52557266059-v1",
+    "intake_status": "review_only",
+    "metrics_recomputed": false,
+    "qualification_admitted": false,
+    "deployment_authorised": false
+  },
+  "catalogue_envelope": "catalog/evaluations/repository-standards-d03-wave-52572931483.json",
+  "original_artifact_contains_complete_producer_and_replay_files": true,
+  "metrics_recomputed": false,
+  "qualification_admitted": false
+}

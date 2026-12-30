@@ -3,40 +3,44 @@
   "evidence_kind": "maintained_existing_QS_C_programme_status",
   "snapshot": {
     "models_lang": {
-      "revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
-      "tree": "fcacd23ef826515fd994f9ad6a1e571b9b0a322f",
+      "revision": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "tree": "393110bf3b89666db8817a2acd7937bd4419fa2b",
       "package_version": "0.7.0",
-      "source_receiving": "https://github.com/edithatogo/models_lang/pull/90",
-      "administrative_main_protection": false,
-      "receiving_semantics": "Ordinary PR after independent panel and all checks; no ruleset or branch protection is currently enforced. No bypass or administration change."
+      "source_receiving": "https://github.com/edithatogo/models_lang/pull/91",
+      "administrative_main_protection": true,
+      "receiving_semantics": "PR91 received; active main ruleset30886117 independently verified through the API with individual edithatogo owner bypass. Ordinary current-source receiving checks remain required.",
+      "ruleset_evidence": "evidence/administration-20261230/main-ruleset.json"
     },
     "repository_standards": {
-      "revision": "81ea2e3fbd8692ed684bc5a75aa20c36518d3a4c",
-      "tree": "7ea2914284d47a428ca47d95d1ad00d900fbeb31",
-      "observation_source": "evidence/receiving-35af-20261229/current-repository-observation.json",
+      "revision": "6874349bd7089e488f40b107d9d3417fb01d1788",
+      "tree": "2097d2175346d201dd57fc9eeb83258e1e8321fe",
+      "observation_source": "Fresh connector branch observation on 30 December 2026",
       "other_agent_work_preserved": [
-        "PR778",
-        "PR784"
+        "PR802",
+        "PR803",
+        "PR804"
       ],
       "own_received_evaluator": "a9eed3f1590bfe5a2cfa764921a13e310c1ba869",
-      "own_received_privacy_action": "b521d4c0e593a80c8f4cc02fe7a41d58d7c86033"
+      "own_received_privacy_action": "b1b84b5fe892f0646165605695c799158357ba30"
     },
-    "pending_prs_at_snapshot": [],
+    "pending_prs_at_snapshot": [
+      "https://github.com/edithatogo/repository-standards/pull/805"
+    ],
     "registry_counts": {
-      "functional": 20,
+      "functional": 22,
       "passed": 9,
-      "failed": 7,
-      "blocked": 4,
+      "failed": 8,
+      "blocked": 5,
       "task_qualified": 0,
-      "candidate_status": "Five additive functional records await this receiving tranche; original15 are unchanged."
+      "candidate_status": "20 received records unchanged; two additive failed/unattempted greedy records await receiving."
     },
     "received_offline_gate": {
-      "tests_passed": 861,
-      "subtests_passed": 1347,
+      "tests_passed": 887,
+      "subtests_passed": 1406,
       "existing_skips": 7,
       "strict_typed_modules": 8,
-      "source": "evidence/receiving-35af-20261229/ml-pr90-receiving.json",
-      "source_status": "Hosted candidate and exact received35af verified; current new source candidate requires its own complete gate."
+      "source": "evidence/receiving-preparation-20261230/baseline-offline.log",
+      "source_status": "Complete local gate at received8284 passed; current0.7.1 candidate requires its own full gate."
     },
     "received_wave_evaluator": {
       "pull_request": "https://github.com/edithatogo/repository-standards/pull/785",
@@ -65,9 +69,10 @@
       "actual_saved_native_scoring_completed": true,
       "actual_saved_native_scoring_runs": [
         52556989322,
-        52557143264
+        52557143264,
+        52572931483
       ],
-      "scientific_scope": "Separate authored development waves; no pooling, independent holdout or task admission. Third complete wave awaits its separately bound hosted replay."
+      "scientific_scope": "Three original development reports exist; completed third report52572931483 is preserved and being received. No independent holdout/task admission."
     },
     "standards_check": {
       "revision": "52e1e1d8dffc16b35d6b3102441ffaa1484953d2",
@@ -195,7 +200,7 @@
         }
       },
       "task_scoring_performed_by_this_audit": false,
-      "actual_consumer_scoring": "pending exact profile receiving and hosted replay",
+      "actual_consumer_scoring": "Completed original hosted replay52572931483 retained; no collection/scoring repeat.",
       "profile": "d03-wave-52557266059-v1",
       "source": "evidence/native-d03-52557266059/hosted-identity.json"
     },
@@ -232,7 +237,32 @@
         "model_executed": false
       }
     },
-    "current_source_candidate": {
+    "paired_native_observations": {
+      "source_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "vision": {
+        "run_id": 52557389537,
+        "status": "success",
+        "planned_load_profiles": 3,
+        "completed_load_profiles": 3,
+        "image_encoding_attempts": 0,
+        "inference_attempts": 0
+      },
+      "greedy": {
+        "run_id": 52557531045,
+        "status": "failed",
+        "planned_pairs": 32,
+        "planned_arm_slots": 64,
+        "completed_arm_slots": 22,
+        "failed_arm_slots": 1,
+        "unattempted_arm_slots": 41,
+        "dflash2_complete_pairs": 11,
+        "dspark_complete_pairs": 0
+      },
+      "receiving": "evidence/paired-hosted-35af-20261229/transport-manifest.json",
+      "task_qualified": false,
+      "deployment_authorized": false
+    },
+    "historical_candidate_pr91": {
       "base_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
       "package_version": "0.7.0",
       "status": "Draft PR91; initial hosted offline gate passed887/1406/7,strict8. Windows fixture setup repaired without changing native durability; complete local gate passes again. Central exact checksum review, received action pin and fresh hosted checks remain required.",
@@ -263,28 +293,50 @@
         "post_merge_checks"
       ]
     },
-    "paired_native_observations": {
-      "source_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
-      "vision": {
-        "run_id": 52557389537,
-        "status": "success",
-        "planned_load_profiles": 3,
-        "completed_load_profiles": 3,
-        "image_encoding_attempts": 0,
-        "inference_attempts": 0
+    "current_source_candidate": {
+      "base_revision": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "package_version": "0.7.1",
+      "status": "Preparation: third D03 report,22-record registry, public PAWS acquisition, Apache2.0; integrated offline/hosted receiving pending.",
+      "native_execution_performed_locally": false,
+      "saved_native_task_scoring_performed_locally": false,
+      "task_qualified": false,
+      "deployment_authorized": false,
+      "offline_validation": {
+        "tests_passed": 906,
+        "subtests_passed": 1406,
+        "existing_skips": 7,
+        "warnings": 2,
+        "strict_typed_modules": 8,
+        "exit_code": 0,
+        "log": "evidence/receiving-preparation-20261230/current-receiving-offline.log"
       },
-      "greedy": {
-        "run_id": 52557531045,
-        "status": "failed",
-        "planned_pairs": 32,
-        "planned_arm_slots": 64,
-        "completed_arm_slots": 22,
-        "failed_arm_slots": 1,
-        "unattempted_arm_slots": 41,
-        "dflash2_complete_pairs": 11,
-        "dspark_complete_pairs": 0
-      },
-      "receiving": "evidence/paired-hosted-35af-20261229/transport-manifest.json",
+      "privacy_staged": {
+        "detected": 14,
+        "reviewed": 0,
+        "blocking": 14,
+        "status": "held_for_exact_new_original_greedy_digest_disposition",
+        "scanner_or_original_evidence_altered": false
+      }
+    },
+    "owner_decisions_20261230": {
+      "root_code_licence": "Apache-2.0 prior explicit decision applied to original code only",
+      "main_rule": "Approved and active; exact-main ruleset30886117 verified through the API with sole individual edithatogo owner bypass",
+      "release_destination": "unresolved",
+      "raw_HF_scope_publisher": "unresolved; metadata-only OIDC insufficient",
+      "physical_devices": "owner will execute and return original receipts"
+    },
+    "greedy_repeat_52737469376": {
+      "run_url": "https://github.com/edithatogo/models_lang/actions/runs/52737469376",
+      "source_revision": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "attempt": 1,
+      "status": "failed",
+      "completed_arm_slots": 6,
+      "failed_arm_slots": 1,
+      "unattempted_arm_slots": 57,
+      "dflash2_complete_pairs": 3,
+      "dspark_complete_pairs": 0,
+      "evidence": "evidence/native-greedy-20261230/run-52737469376/receiving-manifest.json",
+      "failure": "Required cleanup RSS unavailable; retired descendant has2 task entries with individual states/children unobserved.",
       "task_qualified": false,
       "deployment_authorized": false
     }
@@ -310,16 +362,16 @@
       "track": "QS-01",
       "status": "source-complete",
       "boundary": {
-        "source": "Common harness, immutable provenance guards, strict8-module typing, installed-package matrix and exact shared privacy action pin received in PR90 at35af. Current candidate additionally validates every catalogue evaluation intake.",
+        "source": "Common offline/provenance harness received at8284; candidate adds third installed-package intake and PAWS source-acquisition workflow.",
         "functional": "Engineering checks only; this work package does not establish model execution or task fitness.",
         "task_qualified": false,
         "deployment_authorized": false
       },
       "owner": "models_lang integrator; RS policy owner; independent panel",
       "dependencies": [
-        "RS PR788",
-        "exact protected source identity",
-        "ordinary offline and hosted CI"
+        "RS805 actual receiving",
+        "ordinary offline and hosted checks",
+        "independent integration review"
       ],
       "evidence": [
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/conductor/tracks/qualification-system_20261229/qualification-receiving-20261229.md",
@@ -328,10 +380,11 @@
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/.github/workflows/package-compatibility.yml",
         "https://github.com/edithatogo/repository-standards/pull/788",
         "evidence/receiving-35af-20261229/ml-pr90-receiving.json",
-        "evidence/receiving-35af-20261229/all-intakes-gate-independent-review.md"
+        "evidence/receiving-35af-20261229/all-intakes-gate-independent-review.md",
+        "qualification-receiving-20261230.md"
       ],
-      "remaining_blocker": "Current additive source/evidence tranche needs its own complete offline and hosted receiving gates. ML main administrative protection is absent and remains a separate QS-06 owner action; no enforced protected-merge claim.",
-      "exact_next_action": "Receive the independently reviewed current tranche after complete offline and applicable hosted checks; verify exact received tree and post-merge results. Preserve all original failures.",
+      "remaining_blocker": "Current source/evidence needs integrated offline, independent review, hosted and ordinary PR receiving. Central exact privacy review805 awaits dependency remediation.",
+      "exact_next_action": "Run tools/check.py against8284; complete panel/hosted gates, ordinary merge, exact received tree and post-merge verification.",
       "remaining_work_class": [
         "agent_implementation_and_receiving"
       ],
@@ -349,8 +402,8 @@
       "track": "QS-02",
       "status": "source-complete",
       "boundary": {
-        "source": "Dependency-minimal v2 evidence, registry v1, deterministic selector, expiry/invalidation and generated dashboard are received; legacy v1 remains readable.",
-        "functional": "Original15 functional records retained. Current candidate adds3 successful vision load-only records,1 failed DFlash2 greedy record and1 unattempted/blocked DSpark record:20 total,9passed7failed4blocked;0task-qualified.",
+        "source": "Unchanged registry/selector/dashboard contracts; candidate appends failed DFlash2 and unattempted DSpark records, preserving20 prior entries.",
+        "functional": "22 candidate functional records:9passed8failed5blocked;20 original records unchanged;0task-qualified.",
         "task_qualified": false,
         "deployment_authorized": false
       },
@@ -365,10 +418,12 @@
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/docs/qualification-registry.md",
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/contracts/qualification-result-v2.schema.json",
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/src/models_lang_decisions/qualification.py",
-        "evidence/paired-hosted-35af-20261229/transport-manifest.json"
+        "evidence/paired-hosted-35af-20261229/transport-manifest.json",
+        "qualification-receiving-20261230.md",
+        "evidence/native-greedy-20261230/run-52737469376/receiving-manifest.json"
       ],
-      "remaining_blocker": "Comparable accepted task evidence is absent. Pareto selection and operational profiles cannot be admitted from functional-only records.",
-      "exact_next_action": "Reuse current validate/select/dashboard commands. Admit only subsequently reviewed exact task evidence; add a task-specific Pareto comparison only when multiple accepted profiles share a comparable cohort and metrics.",
+      "remaining_blocker": "Independent comparable task evidence absent; no admitted consumer selection profile.",
+      "exact_next_action": "Receive22 functional records and generated dashboard; reuse no_match. Add task-specific Pareto only after comparable independent task evidence.",
       "remaining_work_class": [
         "independent_labels_and_scientific_evidence",
         "agent_integration_after_evidence"
@@ -386,17 +441,17 @@
       "track": "QS-03",
       "status": "blocked",
       "boundary": {
-        "source": "Consumer evaluator received at a9eed3f; exact-pinned ML intake/bridge received in PR90. Two actual hosted development reports are being received; the new complete native wave has a separately appended immutable replay profile.",
-        "functional": "Original Qwen3-forward and Liquid8-request/100-answer canaries and distinct D03ten-request/111-answer cohort remain separate. Native52557266059 retained all360 planned observations with original terminal evidence.",
+        "source": "Third original completed D03 report52572931483 retained through existing intake; PAWS external-reference preparation implemented.",
+        "functional": "360/360 observations and original complete hosted report retained. Authored ranking improves; all8 conditional combinations retain0eligible proposals. No independent task qualification.",
         "task_qualified": false,
         "deployment_authorized": false
       },
       "owner": "RS F06/D03 consumer owner; models_lang intake/dataset owners; independent adjudicators",
       "dependencies": [
-        "RS PR785 received at a9eed3f",
-        "ML PR90 received at35af",
-        "new exact profile receiving",
-        "rights-cleared independent labels"
+        "Third original report preserved",
+        "pinned public acquisition",
+        "independent labels/source groups",
+        "frozen final protocol"
       ],
       "evidence": [
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/evaluations/repository-standards-d03-received-20261229.json",
@@ -406,10 +461,13 @@
         "https://github.com/edithatogo/repository-standards/pull/785",
         "evidence/saved-wave-source-20261229/consumer-wave-intake-compatibility-review.md",
         "evidence/hosted-wave-intake-20261229/observed-report-summary.json",
-        "evidence/native-d03-52557266059/artifact-receiving.json"
+        "evidence/native-d03-52557266059/artifact-receiving.json",
+        "qualification-receiving-20261230.md",
+        "../../../docs/public-qualification-datasets.md",
+        "evidence/hosted-wave-intake-20261230/run-52572931483/receiving-manifest.json"
       ],
-      "remaining_blocker": "Independent labels, calibration/holdout and prespecified task claims remain absent. Two failed-native development waves now have actual consumer reports. The new complete360-slot wave still requires its exact-profile hosted evaluation after receiving. Classical/structured-generative and broader retrieval comparisons remain unexecuted.",
-      "exact_next_action": "Receive d03-wave-52557266059-v1 and dispatch D03 saved wave replay on received main, attempt1, with that exact profile. Preserve raw wrapper/report/imports and receive via the existing intake. Obtain independent labels and freeze group-disjoint partitions/criteria before task admission.",
+      "remaining_blocker": "Independent adjudication, document grouping, calibration/holdout, final configurations and matched broader baselines absent; original PAWS acquisition unverified.",
+      "exact_next_action": "Receive source; dispatch paws-wiki-preparation.yml acquire=true on main attempt1; verify/preserve artifact. Resolve independent references/grouping and freeze final protocol before task evaluation.",
       "remaining_work_class": [
         "agent_implementation_and_receiving",
         "additional_hosted_evaluation",
@@ -428,8 +486,8 @@
       "track": "QS-04",
       "status": "blocked",
       "boundary": {
-        "source": "Six-OS inventory, eight-job package matrix and bounded hosted collectors are received. The current candidate adds an independently reviewed held Debian13/x86_64/glibc CPU load-only adapter and complete original-byte return route; no physical-device run yet.",
-        "functional": "Native vision52557389537 completed3/3load profiles with0image/inference calls. Additional greedy52557531045 failed:22completed1failed41unattempted/64arms,11/16DFlash2pairs0/16DSpark. Earlier complete greedy and failed sampled evidence remain unchanged.",
+        "source": "Held Debian13 adapter/return route received inPR91. New greedy52737469376 failed6complete1failed57unattempted; diagnostic and held vision source are separate preparation.",
+        "functional": "Prior complete greedy/failed sampled evidence retained;52737469376 failed6complete1failed57unattempted. Vision remains3load profiles,0image encodings/inference.",
         "task_qualified": false,
         "deployment_authorized": false
       },
@@ -448,10 +506,12 @@
         "evidence/saved-wave-source-20261229/local-device-preparation-audit.md",
         "https://github.com/edithatogo/models_lang/pull/87",
         "evidence/paired-hosted-35af-20261229/paired-native-52557-receiving-handoff.md",
-        "evidence/local-load-source-20261229/local-load-independent-review.md"
+        "evidence/local-load-source-20261229/local-load-independent-review.md",
+        "qualification-receiving-20261230.md",
+        "evidence/native-greedy-20261230/run-52737469376/receiving-manifest.json"
       ],
-      "remaining_blocker": "Full-condition repetition, sampled fidelity, vision inference and relevant non-Linux native paths remain open. Diagnostic helper changes require explicit vision source hold and separate reactivation; no automatic old-activation refresh. Local adapter requires actual received disabled-source activation, then owner prerequisites and receipts.",
-      "exact_next_action": "Receive the reviewed source and original native results. Prepare separately reviewed source-bound local activation from the actual received disabled commit/tree; owner then runs and returns the exact full receipt bundle. Retain paired failure and improve bounded diagnostics without relaxing gates.",
+      "remaining_blocker": "Full repeated greedy, sampled/vision fidelity, relevant native backends and physical-device receipts remain incomplete. Held source needs actual received activation.",
+      "exact_next_action": "Receive new failure; review bounded task diagnostics without relaxing guards. Complete held vision source, then separately activate exact received source. Prepare local activation and receive owner device bundle.",
       "remaining_work_class": [
         "agent_implementation",
         "additional_native_execution",
@@ -471,7 +531,7 @@
       "track": "QS-05",
       "status": "blocked",
       "boundary": {
-        "source": "Revision/seed/split preparation, Intel padding/evaluation fixes, grouped ColBERT validation and persistent sidecar recovery are received. Sidecar 39 tests use fake engines/processes.",
+        "source": "Existing revision/seed/split preparation, Intel fixes and fake-engine sidecar durability tests retained.",
         "functional": "Historical OpenVINO evidence is a tiny synthetic FP/INT8 smoke, not real LFM2.5 checkpoint evaluation. Native PyLate durability/retrieval quality, LoRA and export benefits are unqualified.",
         "task_qualified": false,
         "deployment_authorized": false
@@ -487,10 +547,11 @@
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/training/tests/test_lfm2_colbert_sidecar.py",
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/training/mem0/README.md",
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/training/fine-tuning/lfm2.5-1.2b-intel-lora-smoke/cpu_latency.json",
-        "evidence/native-archive-preparation-20261229/manifest-v1.json"
+        "evidence/native-archive-preparation-20261229/manifest-v1.json",
+        "qualification-receiving-20261230.md"
       ],
-      "remaining_blocker": "No frozen independent held-out comparison or received real-checkpoint OpenVINO/PyLate run. No measured gap justifies added distillation/caching/architecture.",
-      "exact_next_action": "Choose a named benign consumer requirement and rights-cleared frozen data; run established lexical/classical baselines and real-checkpoint embedding/cross-encoder/late-interaction comparison under a reviewed native condition. Exercise native sidecar failure/restart/concurrency/deletion semantics. Evaluate prompt/retrieval before adaptation, then base-versus-adapter/export fidelity only for a measured gap.",
+      "remaining_blocker": "No independent matched holdout or real-checkpoint OpenVINO/PyLate quality/durability evidence. Tiny synthetic INT8 result remains negative.",
+      "exact_next_action": "Choose named benign task/data using public source assessment; freeze lexical/classical and native retrieval/export comparisons under reviewed budgets; measure durability and task/resource outcomes before adaptation.",
       "remaining_work_class": [
         "additional_native_execution",
         "independent_labels_and_scientific_evidence"
@@ -507,18 +568,18 @@
       "track": "QS-06",
       "status": "blocked",
       "boundary": {
-        "source": "Package0.7.0, zero runtime dependencies,4CLI entries and8installed-package configurations received in PR90; consumer preflight received in standards_check PR226. Exact original native/report transport archives and versioned manifests are prepared.",
-        "functional": "Package compatibility is verified software behavior; no package publication, QS evidence Hub revision or consumer deployment is established.",
+        "source": "Package0.7.1/Apache2.0 scope prepared; original D03 archives privately preserved. Active exact-main ruleset30886117 independently verified with sole owner bypass.",
+        "functional": "Received0.7.0 compatibility retained;0.7.1 prepared, current hosted gate pending. No public raw archive/package release or deployment.",
         "task_qualified": false,
         "deployment_authorized": false
       },
       "owner": "models_lang release/archive integrator; RS delivery owner; repository/HF owner for rights, licence and publisher scope",
       "dependencies": [
-        "QS-01 policy checks",
-        "exact reviewed packet bytes",
-        "archive-specific rights/scope",
-        "owner licence/release decision",
-        "effective protection evidence"
+        "QS-01 checks",
+        "exact permitted bytes",
+        "archive rights/publisher",
+        "release destination/provenance",
+        "effective protection verification"
       ],
       "evidence": [
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/pyproject.toml",
@@ -527,10 +588,11 @@
         "https://huggingface.co/datasets/edithatogo/hermes-training-artifacts/tree/dcc70629fe06c2f594f9ecac3fcf81c28b28d418",
         "https://huggingface.co/datasets/edithatogo/dataset-estate-registry/tree/15be17e7d05ef184cc0b2078bfae29dbdca3f8f6",
         "evidence/receiving-35af-20261229/rs780-current-closure.md",
-        "evidence/receiving-35af-20261229/current-repository-observation.json"
+        "evidence/receiving-35af-20261229/current-repository-observation.json",
+        "qualification-receiving-20261230.md"
       ],
-      "remaining_blocker": "ML main has no active ruleset/branch protection; owner administrative action is required to enforce protections. Root-code licence/release target and a permitted raw-QS archive publisher are undecided. Existing HF metadata-only OIDC grant does not cover this raw packet; current privacy issue780 is resolved.",
-      "exact_next_action": "Keep original receipts, validated projections and exploratory development reports separate in the versioned packet; preserve Library prior versions. Owner supplies root-code licence/release target and grants a packet-specific existing publisher scope, or retains the private Library archive. Enable reviewed main protections administratively without weakening checks.",
+      "remaining_blocker": "Release destination/provenance and exact raw-HF publisher scope remain open. Whole-history privacy findings need separate review/capacity work; main protection is verified.",
+      "exact_next_action": "Receive current source/installed-wheel checks under the active main rule. Keep Library originals while exact packet destination/prefix/parent/publisher is resolved; metadata-only OIDC cannot publish raw bytes.",
       "remaining_work_class": [
         "agent_packet_preparation",
         "owner_administrative_decision",
@@ -562,9 +624,10 @@
       "evidence": [
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/candidates.json",
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/qualifications.json",
-        "evidence/native-archive-preparation-20261229/manifest-v1.json"
+        "evidence/native-archive-preparation-20261229/manifest-v1.json",
+        "qualification-receiving-20261230.md"
       ],
-      "remaining_blocker": "Every new intended use or checkpoint still needs its exact rights and runtime evidence; root-code licence remains QS-06 owner decision.",
+      "remaining_blocker": "New intended uses/checkpoints still need exact rights/runtime evidence. Root-code Apache2.0 choice is resolved; third-party rights stay separate.",
       "exact_next_action": "Reuse catalog/candidates.json and existing source/asset manifests; add only source-bound candidate/use-specific rights dispositions and retain unknown values until verified.",
       "remaining_work_class": [
         "agent_metadata_work_when_needed",
@@ -581,7 +644,7 @@
       "track": "C2",
       "status": "blocked",
       "boundary": {
-        "source": "Inventory schema/collector,6hosted inventory paths and original-byte return bundles received. Independently reviewed Debian13/x86_64/glibc load-only collector source is in the current candidate, disabled pending actual-source activation.",
+        "source": "Inventory/original-byte return and held Debian13 adapter received at8284; owner devices remain untested.",
         "functional": "Hosted inventory observations and selected Linux CPU native observations exist; personal devices and other native backends are untested.",
         "task_qualified": false,
         "deployment_authorized": false
@@ -596,10 +659,11 @@
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/docs/device-inventory.md",
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/docs/device-evidence-return.md",
         "evidence/saved-wave-source-20261229/local-device-preparation-audit.md",
-        "../../../docs/paired-decoder-local-load.md"
+        "../../../docs/paired-decoder-local-load.md",
+        "qualification-receiving-20261230.md"
       ],
       "remaining_blocker": "Actual owner device receipts and selected native backend compatibility are absent. Debian13 source readiness does not establish runtime availability; other OS/GPU/mobile paths require their own relevant conditions.",
-      "exact_next_action": "After receiving and separately reviewing local activation, owner runs the documented3-profile load check and complete create/validate return commands from the exact activation checkout; inventory-only commands are already usable on all supported inventory platforms.",
+      "exact_next_action": "After final shared-helper receiving, independently bind/review local activation to actual received commit/tree; owner follows docs/paired-decoder-local-load.md and returns complete original evidence.",
       "remaining_work_class": [
         "agent_implementation",
         "owner_local_device_tests"
@@ -616,8 +680,8 @@
       "track": "C3",
       "status": "blocked",
       "boundary": {
-        "source": "Two rights-cleared authored development manifests, source byte binding, label/adjudication definitions, split/leakage validation and non-overwrite freeze are received.",
-        "functional": "Dataset validation verifies preparation, not label truth.14 D03 cases and16 pilot families all remain development; calibration/holdout are empty.",
+        "source": "Existing dataset contract reused for pinned public PAWS training-reference preparation with original labels and conservative grouping.",
+        "functional": "PAWS fixture checks pass; local original acquisition HTTP403. Published-reference pilot remains development-only; independent adjudication/source grouping unresolved.",
         "task_qualified": false,
         "deployment_authorized": false
       },
@@ -631,10 +695,13 @@
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/datasets/d03-development-20261229/manifest.json",
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/datasets/d03-multicandidate-development-20261229/manifest.json",
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/docs/qualification-datasets.md",
-        "evidence/qualification-source-20261229/dataset-independent-review.md"
+        "evidence/qualification-source-20261229/dataset-independent-review.md",
+        "qualification-receiving-20261230.md",
+        "../../../docs/public-qualification-datasets.md",
+        "evidence/hosted-wave-intake-20261230/run-52572931483/receiving-manifest.json"
       ],
-      "remaining_blocker": "No independently adjudicated labels or independent held-out population. Broad historical consequential task families are outside the current benign maintenance scope.",
-      "exact_next_action": "Consumer/domain owner recruits independent adjudication and applies the documented procedure to rights-cleared source groups; freeze development/calibration/holdout, primary/secondary metrics, resource/error tolerances and a claim-specific sample-size rationale before final use.",
+      "remaining_blocker": "No independent per-case adjudication, document-disjoint calibration/holdout or frozen final task protocol.",
+      "exact_next_action": "Acquire/verify pinned PAWS originals; audit mappings/near duplicates and assess SQuAD2 document lineage. Obtain independent adjudication and freeze claim-specific partitions/metrics/tolerances before final evaluation.",
       "remaining_work_class": [
         "independent_labels_and_scientific_evidence"
       ],
@@ -652,8 +719,8 @@
       "track": "C4",
       "status": "blocked",
       "boundary": {
-        "source": "Portable contracts, native collection and actual consumer replay interfaces received; current candidate adds one successful360-slot profile and held local load-only condition. Diagnostic improvements preserve failed samples and source-bound activation.",
-        "functional": "Liquid and Qwen functional receipts and bounded LFM3 load/greedy execution are received. Native failures and unsupported slots remain. No general all-runtime or identical-hardware repetition claim.",
+        "source": "Completed D03 replay preserved; new original greedy attempt failed. Shared diagnostic and held vision preparation preserve separate source activation.",
+        "functional": "Existing native receipts retained;52737469376 failed6complete1failed57unattempted; no complete repeated or identical-backend claim.",
         "task_qualified": false,
         "deployment_authorized": false
       },
@@ -671,10 +738,12 @@
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/contracts/qualification-result.schema.json",
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/contracts/qualification-result-v2.schema.json",
         "evidence/native-d03-52557266059/hosted-identity.json",
-        "evidence/paired-hosted-35af-20261229/transport-manifest.json"
+        "evidence/paired-hosted-35af-20261229/transport-manifest.json",
+        "qualification-receiving-20261230.md",
+        "evidence/native-greedy-20261230/run-52737469376/receiving-manifest.json"
       ],
-      "remaining_blocker": "Full repeated paired condition, sampled/vision-inference/local-native and real-checkpoint export paths lack complete accepted observations. D03native52557266059 is complete but its distinct consumer replay remains pending; old failures are preserved.",
-      "exact_next_action": "Complete only reviewed relevant native conditions in hosted/explicitly approved execution; record exact bytes/runtime/kernel/templates/config/resources and full denominators, run repeat conditions and preserve nondeterminism/failures.",
+      "remaining_blocker": "Full repeated greedy, sampled/vision fidelity, local-native/backend/export conditions remain incomplete.",
+      "exact_next_action": "Review/receive diagnostics and held vision source, then actual-source activation and bounded native run; preserve planned denominator, terminal resource/cleanup proofs and failures.",
       "remaining_work_class": [
         "additional_native_execution",
         "agent_source_receiving"
@@ -693,8 +762,8 @@
       "track": "C5",
       "status": "blocked",
       "boundary": {
-        "source": "Existing deterministic selector and consumer evaluator reused. Hosted replay52556989322 and52557143264 provide original paired development reports and exploratory postcollection uncertainty, now undergoing receiving.",
-        "functional": "Authored development category/policy comparisons only; prior256ranking slots/wave remain failed and conditional proposal eligibility is0. Complete native52557266059 supplies new source-bound observations, not a ranking-benefit claim.",
+        "source": "Third original report: four Qwen panels12/12 positive first ranks versus lexical6/12; four no-match families separate and conditional eligibility zero.",
+        "functional": "360/360 native observations and exact completed evaluator output preserved. Original exploratory ranking/Brier results and zero conditional eligibility; no task admission.",
         "task_qualified": false,
         "deployment_authorized": false
       },
@@ -709,10 +778,13 @@
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/catalog/qualifications.json",
         "https://github.com/edithatogo/repository-standards/pull/785",
         "https://github.com/edithatogo/repository-standards/blob/a9eed3f1590bfe5a2cfa764921a13e310c1ba869/conductor/tracks/frontier_06_agent_assurance_20261113/evidence/d03-prompt-panel-evaluation-review-20261229.md",
-        "evidence/hosted-wave-intake-20261229/observed-report-summary.json"
+        "evidence/hosted-wave-intake-20261229/observed-report-summary.json",
+        "qualification-receiving-20261230.md",
+        "../../../docs/public-qualification-datasets.md",
+        "evidence/hosted-wave-intake-20261230/run-52572931483/receiving-manifest.json"
       ],
-      "remaining_blocker": "Independent holdout and comprehensive matched baseline comparisons are absent. The complete new native wave still needs hosted evaluator output and independent receiving; no end-to-end utility/Pareto or operational-threshold claim.",
-      "exact_next_action": "After receiving/evidence prerequisites, compare deterministic/classical/native/structured-generative/retrieval configurations on shared frozen benign task inputs/budgets; preserve missing/failed cases,0\u20132 Brier, selective review burden and paired uncertainty.",
+      "remaining_blocker": "Independent holdout and matched classical/generative/embedding/late-interaction comparisons remain absent; exploratory authored results do not establish utility.",
+      "exact_next_action": "Receive original report without repeating successful collection; qualify independent data and prespecify matched baselines. Retain0\u20132 Brier; no retrospective threshold success claim.",
       "remaining_work_class": [
         "additional_hosted_evaluation",
         "independent_labels_and_scientific_evidence"
@@ -742,7 +814,8 @@
       "evidence": [
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/training/mem0/README.md",
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/training/fine-tuning/lfm2.5-1.2b-intel-lora-smoke/MODEL_CARD.md",
-        "evidence/native-archive-preparation-20261229/manifest-v1.json"
+        "evidence/native-archive-preparation-20261229/manifest-v1.json",
+        "qualification-receiving-20261230.md"
       ],
       "remaining_blocker": "No independent shared holdout, real-checkpoint baseline or measured gap justifying adaptation.",
       "exact_next_action": "First run simplest deterministic/lexical/prompt/retrieval comparison; if a measured gap remains, preregister base/adaptation/export comparisons with compute/data rights and regression limits.",
@@ -764,8 +837,8 @@
       "track": "C7",
       "status": "blocked",
       "boundary": {
-        "source": "Versioned original-byte intake and dataset/device manifests received. standards_check PR226 optional preflight uses pinned ML contracts and all15 original records return no_match; its deployment authority remains false.",
-        "functional": "Received0.7.0 installed-package contracts pass;2actual hosted development reports are preserved for receiving. Imported evidence remains review-only and no downstream deployment is approved.",
+        "source": "Original reports/private archives preserved; fresh seven-consumer head audit unchanged with two archived.",
+        "functional": "Three original development reports retained;0.7.1 source and current installed-package gates pending. Imported records remain review-only.",
         "task_qualified": false,
         "deployment_authorized": false
       },
@@ -780,10 +853,11 @@
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/docs/consumer-evaluation-intake.md",
         "https://github.com/edithatogo/models_lang/blob/f07555443d26459ffb6412c210e59b44034e4f63/docs/device-evidence-return.md",
         "qs06-release-archive-20261229.md",
-        "evidence/receiving-35af-20261229/standards-check-pr226-receiving.json"
+        "evidence/receiving-35af-20261229/standards-check-pr226-receiving.json",
+        "qualification-receiving-20261230.md"
       ],
-      "remaining_blocker": "Durable QS external archive revision, package release decision and compatible reviewed consumer repins remain open. Archived consumers cannot be treated as active integration targets.",
-      "exact_next_action": "Complete QS-06 exact packet rights/immutable publication and pinned export; update only consumer-owned protocols after compatibility proof. Retain deployment authority and privacy gates in each consumer.",
+      "remaining_blocker": "Public raw archive/package release and task-qualified consumer profile remain unresolved; no justified frozen-protocol repin.",
+      "exact_next_action": "Receive exact byte-preserving exports and installed-package checks; preserve archived consumers and freezes. Repin only after compatible consumer-owned acceptance and independent evidence.",
       "remaining_work_class": [
         "agent_integration_after_evidence",
         "owner_administrative_decision",
@@ -862,7 +936,10 @@
           "url": "https://github.com/edithatogo/rcagent/blob/7945883bb757974425996598fc7387d38b8da7a3/tools/native_decision_trial.py"
         }
       ],
-      "task_qualification_or_deployment_admitted": false
+      "task_qualification_or_deployment_admitted": false,
+      "rechecked_on": "2026-12-30",
+      "head_unchanged_on_recheck": true,
+      "modified_in_current_increment": false
     },
     {
       "repository": "edithatogo/standards_check",
@@ -956,7 +1033,10 @@
           "failed": 0,
           "receipt": "evidence/receiving-35af-20261229/standards-check-pr226-receiving.json"
         }
-      }
+      },
+      "rechecked_on": "2026-12-30",
+      "head_unchanged_on_recheck": true,
+      "modified_in_current_increment": false
     },
     {
       "repository": "edithatogo/Iatonoesis",
@@ -1018,7 +1098,10 @@
           "url": "https://github.com/edithatogo/Iatonoesis/blob/08a50a0b8b41d5f0cdacf9a1835f82027a41c11a/research/protocols/b07-native-v1/README.md"
         }
       ],
-      "task_qualification_or_deployment_admitted": false
+      "task_qualification_or_deployment_admitted": false,
+      "rechecked_on": "2026-12-30",
+      "head_unchanged_on_recheck": true,
+      "modified_in_current_increment": false
     },
     {
       "repository": "edithatogo/hermes-training",
@@ -1071,7 +1154,10 @@
           "url": "https://github.com/edithatogo/hermes-training/blob/69f28bd1f861f2ee96a2f04ecc43173386b53fd9/conductor/index.md"
         }
       ],
-      "task_qualification_or_deployment_admitted": false
+      "task_qualification_or_deployment_admitted": false,
+      "rechecked_on": "2026-12-30",
+      "head_unchanged_on_recheck": true,
+      "modified_in_current_increment": false
     },
     {
       "repository": "edithatogo/searchright",
@@ -1169,7 +1255,10 @@
           "url": "https://github.com/edithatogo/searchright/blob/631703abf3313c4bd2608c3c67fe0c90942dfc64/integration/ecosystem-lock.json"
         }
       ],
-      "task_qualification_or_deployment_admitted": false
+      "task_qualification_or_deployment_admitted": false,
+      "rechecked_on": "2026-12-30",
+      "head_unchanged_on_recheck": true,
+      "modified_in_current_increment": false
     },
     {
       "repository": "edithatogo/authentext",
@@ -1240,7 +1329,10 @@
           "url": "https://github.com/edithatogo/authentext/blob/86b7edb8bfe3383975469e601db477f347c980cb/evaluation/ecosystem.yaml"
         }
       ],
-      "task_qualification_or_deployment_admitted": false
+      "task_qualification_or_deployment_admitted": false,
+      "rechecked_on": "2026-12-30",
+      "head_unchanged_on_recheck": true,
+      "modified_in_current_increment": false
     },
     {
       "repository": "edithatogo/hermes-ollama-pack",
@@ -1275,15 +1367,18 @@
           "url": "https://github.com/edithatogo/hermes-ollama-pack/blob/cc5e769e7315f2bd40c70a8fd136efb6ecd5a880/conductor/tracks/model-runtime-qualification_20261108/index.md"
         }
       ],
-      "task_qualification_or_deployment_admitted": false
+      "task_qualification_or_deployment_admitted": false,
+      "rechecked_on": "2026-12-30",
+      "head_unchanged_on_recheck": true,
+      "modified_in_current_increment": false
     }
   ],
   "audit_limitations": [
-    "Read-only repo/downstream audit, original JSON/ZIP metadata projection and report generation only; no native or actual task scoring, CI dispatch, source edits or downstream deployment.",
-    "Public branch protection flags do not establish the full effective administrative protection policy.",
-    "Agent scientific/reliability reviews are independent implementation perspectives, not independent reference labels.",
-    "Pending PR and runtime state is intentionally tied to this snapshot; root must reconcile exact receiving identities before final publication.",
-    "This maintained status file updates the original read-only handoff; original review artifacts and native receipts are preserved separately. All pending merge and execution states must be re-observed before a later current-state claim."
+    "Original artifacts and decoded log-export bytes verified; no local native inference or task scoring. One new hosted greedy run failed and is preserved.",
+    "Independent agent reviews are engineering scrutiny, not independent reference labels.",
+    "Active main ruleset30886117 verified through the API; ordinary compliant PR receiving under that rule still requires its current checks.",
+    "Candidate/receiving states need rechecking after merge; source preparation is not task qualification.",
+    "113 historical scanner occurrences remain unresolved; exact receiving review does not establish whole-history cleanliness."
   ],
   "criteria_reconciliation": {
     "source_revision": "f07555443d26459ffb6412c210e59b44034e4f63",

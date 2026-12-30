@@ -4,15 +4,22 @@
 
 ## Current C1–C7 receiving status
 
+The [30 December receiving and execution record](../qualification-system_20261229/qualification-receiving-20261230.md)
+supersedes the dated receiving observations below. It preserves the completed
+third D03 report, the new failed greedy attempt, public reference preparation,
+and the owner's Apache 2.0 and branch-protection decisions. The current candidate
+has 22 functional records: nine passed, eight failed, five blocked; none is
+task-qualified or deployment-authorised. Original C1–C7 criteria are unchanged.
+
 All seven original criteria remain unchanged below. Their current owners,
 dependencies, exact evidence and next acceptance are maintained together with
 QS-01–QS-06 in the [programme status](../qualification-system_20261229/programme-status-20261229.json)
-and [receiving record](../qualification-system_20261229/qualification-receiving-20261229.md).
+and [receiving record](../qualification-system_20261229/qualification-receiving-20261230.md).
 C1 catalogue/source infrastructure is source-complete for the received uses.
 C2–C7 retain outstanding device, independent-data, native, comparative,
-adaptation or delivery criteria. The current receiving candidate preserves the
-original fifteen records and adds five functional observations: twenty total,
-nine passed, seven failed and four blocked; none is task-qualified.
+adaptation or delivery criteria. The current receiving candidate preserves all
+twenty received records and adds the failed greedy and blocked DSpark observations:
+twenty-two total, nine passed, eight failed and five blocked; none is task-qualified.
 [Actual native and consumer observations](../qualification-system_20261229/native-development-receiving-20261229.md)
 remain distinct from source completion and independent task acceptance. This increment concerns benign maintenance and
 its reusable evidence interfaces; historical consequential-use aspirations do

@@ -1,0 +1,198 @@
+{
+  "additive_package_command_only": true,
+  "base_revision": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+  "command_results": [
+    {
+      "check": 0,
+      "chunk_id": "cf227e",
+      "exit_code": 0,
+      "original_token_count": 9,
+      "output": "{\"status\": \"valid\", \"records\": 22}\n",
+      "status": "fulfilled",
+      "wall_time_seconds": 0.150832113
+    },
+    {
+      "check": 1,
+      "chunk_id": "d183fc",
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": "",
+      "status": "fulfilled",
+      "wall_time_seconds": 0.149291323
+    },
+    {
+      "check": 2,
+      "chunk_id": "3d4682",
+      "exit_code": 0,
+      "original_token_count": 1203,
+      "output": "{\n  \"schema_version\": 1,\n  \"profile\": \"repository-standards-d03-prompt-wave-v1\",\n  \"status\": \"review_only\",\n  \"consumer\": {\n    \"repository\": \"edithatogo/repository-standards\",\n    \"revision\": \"a9eed3f1590bfe5a2cfa764921a13e310c1ba869\",\n    \"tree\": \"1ad40762b231f25a52ed107e6358770a4d950918\",\n    \"evaluator_path\": \"scripts/issue_prompt_panel_evaluation.py\",\n    \"evaluator_sha256\": \"7d3846430ab3050c64ce6bce7e937b8a94d6f5d4932714ef601eb5a44deca040\"\n  },\n  \"report_sha256\": \"201cb81123058a151732d08627de825d7c1ebdae981578be7619061018273af4\",\n  \"summary\": {\n    \"denominators\": {\n      \"d03_authored_cases\": 14,\n      \"d03_controls\": 4,\n      \"requests_per_full_panel\": 10,\n      \"answers_per_full_panel\": 111,\n      \"pilot_families\": 16,\n      \"positive_families\": 12,\n      \"no_match_families\": 4,\n      \"pilot_pairs\": 64,\n      \"rank_scores\": 256\n    },\n    \"parts\": {\n      \"base\": {\n        \"status\": \"passed\",\n        \"execution_verified_by_producer\": true,\n        \"planned\": 20,\n        \"counts\": {\n          \"valid\": 20,\n          \"missing\": 0,\n          \"invalid\": 0,\n          \"unavailable\": 0,\n          \"refused\": 0,\n          \"failed\": 0\n        },\n        \"counts_kind\": \"effective_scoring_eligibility\",\n        \"input_status_counts\": {\n          \"validated\": 20,\n          \"attempted\": 0,\n          \"not_attempted\": 0,\n          \"missing\": 0,\n          \"invalid\": 0,\n          \"unavailable\": 0,\n          \"refused\": 0,\n          \"failed\": 0\n        },\n        \"reported_call_seconds\": {\n          \"observed\": 20,\n          \"planned\": 20,\n          \"sum\": 185.79392873200072,\n          \"diagnostic_only\": false\n        },\n        \"aggregate_resource_measurements\": \"preserved unchanged in wrapper resources\"\n      },\n      \"rubric\": {\n        \"status\": \"passed\",\n        \"execution_verified_by_producer\": true,\n        \"planned\": 20,\n        \"counts\": {\n          \"valid\": 20,\n          \"missing\": 0,\n          \"invalid\": 0,\n          \"unavailable\": 0,\n          \"refused\": 0,\n          \"failed\": 0\n        },\n        \"counts_kind\": \"effective_scoring_eligibility\",\n        \"input_status_counts\": {\n          \"validated\": 20,\n          \"attempted\": 0,\n          \"not_attempted\": 0,\n          \"missing\": 0,\n          \"invalid\": 0,\n          \"unavailable\": 0,\n          \"refused\": 0,\n          \"failed\": 0\n        },\n        \"reported_call_seconds\": {\n          \"observed\": 20,\n          \"planned\": 20,\n          \"sum\": 188.5197242100004,\n          \"diagnostic_only\": false\n        },\n        \"aggregate_resource_measurements\": \"preserved unchanged in wrapper resources\"\n      },\n      \"pairs\": {\n        \"status\": \"passed\",\n        \"execution_verified_by_producer\": true,\n        \"planned\": 64,\n        \"counts\": {\n          \"valid\": 64,\n          \"missing\": 0,\n          \"invalid\": 0,\n          \"unavailable\": 0,\n          \"refused\": 0,\n          \"failed\": 0\n        },\n        \"counts_kind\": \"effective_scoring_eligibility\",\n        \"input_status_counts\": {\n          \"validated\": 64,\n          \"attempted\": 0,\n          \"not_attempted\": 0,\n          \"missing\": 0,\n          \"invalid\": 0,\n          \"unavailable\": 0,\n          \"refused\": 0,\n          \"failed\": 0\n        },\n        \"reported_call_seconds\": {\n          \"observed\": 64,\n          \"planned\": 64,\n          \"sum\": 249.05241198099995,\n          \"diagnostic_only\": false\n        },\n        \"aggregate_resource_measurements\": \"preserved unchanged in wrapper resources\"\n      },\n      \"rank\": {\n        \"status\": \"passed\",\n        \"execution_verified_by_producer\": true,\n        \"planned\": 256,\n        \"counts\": {\n          \"valid\": 256,\n          \"missing\": 0,\n          \"invalid\": 0,\n          \"unavailable\": 0,\n          \"refused\": 0,\n          \"failed\": 0\n        },\n        \"counts_kind\": \"effective_scoring_eligibility\",\n        \"input_status_counts\": {\n          \"validated\": 256,\n          \"attempted\": 0,\n          \"not_attempted\": 0,\n          \"missing\": 0,\n          \"invalid\": 0,\n          \"unavailable\": 0,\n          \"refused\": 0,\n          \"failed\": 0\n        },\n        \"reported_call_seconds\": {\n          \"observed\": 256,\n          \"planned\": 256,\n          \"sum\": 248.64029359200146,\n          \"diagnostic_only\": false\n        },\n        \"aggregate_resource_measurements\": \"preserved unchanged in wrapper resources\"\n      }\n    },\n    \"metrics_recomputed\": false,\n    \"qualification_status\": \"unqualified\"\n  },\n  \"prerequisites\": [\n    \"independently_adjudicated_labels\",\n    \"frozen_group_disjoint_holdout\",\n    \"prespecified_acceptance_and_uncertainty\",\n    \"verified_paired_native_collection\",\n    \"labelled_multicandidate_ranking_and_retrieval_recall\",\n    \"task_rights_runtime_and_consumer_receiving_review\"\n  ],\n  \"execution_authorised\": false,\n  \"qualification_admitted\": false,\n  \"provenance_verified\": false\n}\n",
+      "status": "fulfilled",
+      "wall_time_seconds": 0.154803989
+    }
+  ],
+  "complete_originals": 139,
+  "findings": [],
+  "frozen_files": {
+    ".github/workflows/package-compatibility.yml": {
+      "bytes": 6020,
+      "sha256": "a8cefbe6332c2b2059921526bf38feabb2e3d9e6b9745edeed2a6642619a88a1"
+    },
+    ".github/workflows/paws-wiki-preparation.yml": {
+      "bytes": 5542,
+      "sha256": "c9f57e655b429c392dd0388ca8bdf3a9461fcabab459dc48ad822add04447992"
+    },
+    "catalog/qualifications.json": {
+      "bytes": 108200,
+      "sha256": "598895dce2b4fc2048dc967d6d3169abd85780e8de96b863d457e4c3aad696eb"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261230/run-52737469376/device-inventory.json": {
+      "bytes": 6659,
+      "sha256": "17b3d5f2f4d2b69bda13141e17cafbd05c22ea86a64becacffcb08d7e6eac539"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261230/run-52737469376/dflash2-receipt.json": {
+      "bytes": 19178,
+      "sha256": "f25b4f354c931d37e6b8e30c7a13e1bdcb2b66cdced16874b660923f025ae18a"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261230/run-52737469376/diagnosis.md": {
+      "bytes": 11736,
+      "sha256": "180f48ede6d8fbd3bfea8366fc31de0bdacebd7fab0c5b51db389935f911fb68"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261230/run-52737469376/dspark-receipt.json": {
+      "bytes": 18268,
+      "sha256": "e924c66d19d66a5b2d54aaabae7bc8900b368a1993bc8d2183c743c32b4b5e5b"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261230/run-52737469376/evidence-manifest.json": {
+      "bytes": 21208,
+      "sha256": "cc247fe2533fb1df22dba5b41ba1c77c625a7c5ad41e58423a8d056c07d83216"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261230/run-52737469376/export-verification-manifest.json": {
+      "bytes": 48646,
+      "sha256": "49010e9524fe14d707863e08e39f685ebd17ebde898c0b1b9a69db917b44a61e"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261230/run-52737469376/greedy-52737469376-original-byte-receiving.zip": {
+      "bytes": 412045,
+      "sha256": "1862318682691bc1b2388ecfadacb64698f3db8cbbe24143971927c322b5e458"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261230/run-52737469376/native-evidence-verification.json": {
+      "bytes": 49300,
+      "sha256": "beeabd8fae0bac587000706a714e9d471da7749a6c8ac84f7ef7344c670c79d7"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261230/run-52737469376/native-summary.json": {
+      "bytes": 41117,
+      "sha256": "21e3c2d427b067749be69e1e12ca34a21e5effbc86193195130a1c43769f6eae"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261230/run-52737469376/receipt.json": {
+      "bytes": 3285,
+      "sha256": "e3ebccb5899514afc57deec9a17b555bf8a4e67f5127f3b0ad0b5d0eaf83bed4"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261230/run-52737469376/receiving-manifest.json": {
+      "bytes": 2921,
+      "sha256": "bd2987ee160d6068bbe0f71d06e433c152b8e764a1521b46cc16bb963e0eb3f6"
+    },
+    "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261230/run-52737469376/rights-review.json": {
+      "bytes": 502,
+      "sha256": "bde09ed51c4b92efda5d4fbe5e09766cd49f4a27de2cddb3cba583fe20e7304b"
+    },
+    "docs/qualification-status.md": {
+      "bytes": 2686,
+      "sha256": "a2ed8b47e68994f1bb2d6f9d20a95e6a57b69bb921649a77ea576b0662f5a4bf"
+    }
+  },
+  "full_runtime_help_original_available": false,
+  "json_bytes": 447555,
+  "json_files": 115,
+  "native_execution": false,
+  "network_or_download": false,
+  "preparer_executed": false,
+  "previous_records_unchanged": 20,
+  "projected_original_counters": [
+    {
+      "counters": {
+        "completed_accelerated_arms": 3,
+        "completed_baseline_arms": 3,
+        "completed_pairs": 3,
+        "failed_accelerated_arms": 1,
+        "failed_baseline_arms": 0,
+        "matching_stop_type_pairs": 3,
+        "matching_token_pairs": 3,
+        "unattempted_accelerated_arms": 12,
+        "unattempted_baseline_arms": 13
+      },
+      "method": "dflash2",
+      "status": "failed"
+    },
+    {
+      "counters": {
+        "completed_accelerated_arms": 0,
+        "completed_baseline_arms": 0,
+        "completed_pairs": 0,
+        "failed_accelerated_arms": 0,
+        "failed_baseline_arms": 0,
+        "matching_stop_type_pairs": 0,
+        "matching_token_pairs": 0,
+        "unattempted_accelerated_arms": 16,
+        "unattempted_baseline_arms": 16
+      },
+      "method": "dspark",
+      "status": "blocked"
+    }
+  ],
+  "registry_records": 22,
+  "review_artifacts": {
+    "root-workflow-registry-review-check.py": {
+      "bytes": 12503,
+      "sha256": "20f60ef33b5907751d7512f57d309ac4400ac04294f96ccd5473619307ebda63"
+    },
+    "root-workflow-registry-review-checks.json": {
+      "bytes": 5440,
+      "sha256": "630ef113322507388e3d81788056923e21f5fee86e942038703970ec8597e139"
+    },
+    "root-workflow-registry-review-commands.json": {
+      "bytes": 5903,
+      "sha256": "060b917f45e6b299add5e4abe3fe248904aab70febbfffc80387a934ad3acbcf"
+    },
+    "root-workflow-registry-review.md": {
+      "bytes": 7254,
+      "sha256": "c2464c6f1087e709ff91ded62b5968f33ab0592eaa1f31112ddcaa8f724255f7"
+    }
+  },
+  "review_result": "pass_scoped_offline_review",
+  "root_files_modified": false,
+  "scope_exclusions": [
+    "PAWS preparer substantive review",
+    "original greedy diagnostic substantive review",
+    "Conductor narrative edits",
+    "other root changes",
+    "separate secret-scanner classification"
+  ],
+  "scoring_executed": false,
+  "source_files_unchanged_during_review": true,
+  "workflow_mock_cases": [
+    {
+      "case": "success",
+      "checked": true,
+      "step_failed": false
+    },
+    {
+      "case": "nonzero_exit",
+      "checked": true,
+      "step_failed": true
+    },
+    {
+      "case": "timeout",
+      "checked": true,
+      "step_failed": true
+    },
+    {
+      "case": "os_error",
+      "checked": true,
+      "step_failed": true
+    },
+    {
+      "case": "source_mismatch",
+      "checked": true,
+      "step_failed": true
+    }
+  ],
+  "zip_members_verified": 144
+}

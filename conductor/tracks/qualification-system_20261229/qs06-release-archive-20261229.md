@@ -1,5 +1,21 @@
 # QS-06 release and archive reconciliation
 
+## 30 December update
+
+The owner's prior Apache 2.0 choice is now implemented in package 0.7.1 source
+preparation; third-party rights remain separate. All four completed D03 archives
+are verified and preserved in the private Library. The three inspected Hub
+revisions remain unchanged, and metadata-only OIDC still does not admit raw QS
+payloads. Release destination and a source-specific raw publisher remain open.
+
+The owner approved the prepared main rule with an individual `edithatogo`
+bypass. Active ruleset30886117 is now saved and independently verified through
+the API, including the owner's individual actor identity, exact-main target,
+strict four required checks and zero human approvals. The [observed rule](evidence/administration-20261230/main-ruleset.json)
+preserves that administrative evidence. See the [current receiving record](qualification-receiving-20261230.md).
+The older owner-action table below is historical and does not reopen the
+resolved root-code licence choice.
+
 ## Current receiving and owner actions
 
 Package0.7.0 is received in PR90 at35af, with eight hosted installed-package
