@@ -2,8 +2,9 @@
 
 This additive package reuses the existing consumer evaluator, intake catalogue
 and functional registry. It preserves the original native observations and
-failed waves. No model runtime, operational threshold or deployment authority
-changes. The maintained [programme status](programme-status-20261229.json)
+failed waves. The historical runtime, operational thresholds and deployment
+authority remain unchanged; the new development condition is separately held.
+The maintained [programme status](programme-status-20261229.json)
 records the remaining gates.
 
 ## Reconciled baseline and actual hosted execution
@@ -230,3 +231,132 @@ both original evidence copies as provenance; there is no second catalogue
 record for that run. Its package, licensing, PAWS and greedy-failure changes
 remain untouched. Prompt-specific work depends on its receiving, including the
 existing central privacy-action dependency, before a protected main merge.
+
+## Bounded development execution source
+
+The [new native stage](../../../docs/prompt-qualification-stage.md) implements
+one separate condition using the existing supervisor, native renderer and
+qualified CPU assets. It prespecifies historical wording, instructions alone,
+definitions alone and their combination on the same 36 development issue
+presentations from 18 families. Its 144 planned calls remain unexecuted. The
+existing D03 plans and command forms remain unchanged. Independent software
+and statistical reviews have closed all identified
+Liquid findings, including raw failure-body preservation, probability-rounding
+diagnostics and mandatory preparation/token-receipt completeness. The final
+source is bound in additive review receipts; historical runtime and metric
+functions are unchanged. Activation still requires the protected-received
+renderer pin and the exact producer's required receiving checks.
+
+The category-only evaluator retains every planned denominator, ties, missing
+and invalid observations, unchanged native probabilities, and descriptive
+paired family intervals. It does not use calibration or holdout cases, fit
+thresholds, score the incompatible auxiliary labels, or change operational
+policy. The analysis is a development screen specified before its own
+collection, after the historical evidence and pilot were available.
+
+The combined source at `a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8` passed
+[hosted validation 52752732038](https://github.com/edithatogo/models_lang/actions/runs/52752732038):
+970 tests and 1,406 subtests, with seven skips, two warnings and strict typing
+across eight modules. Its original agreement artifact 18242027046 is retained;
+the report is byte-identical to the earlier report and supplies no additional
+independent judgments. This source precedes the new native-stage extension.
+
+The required [privacy run 52752732236](https://github.com/edithatogo/models_lang/actions/runs/52752732236)
+failed on the existing action pin. Its Gitleaks summary records 1,418 generic-key
+occurrences with a truncated 100-row safe summary; Presidio records zero
+blocking personal-identifier findings and explicit binary coverage gaps. The
+original decoded log and failure receipt are preserved. Distinct immutable
+source identities require independent verification through the existing exact
+review mechanism; no original bytes, scanner rules or protection are waived.
+
+
+## Independent ranking stage and current receiving dependencies
+
+The [new ranking stage](../../../docs/prompt-ranking-stage.md) compares the
+registered generic R00 instruction with the same-outcome/scope R02 instruction
+on eight development families, four supplied candidates per family. The 64
+planned scores reuse the existing Qwen 0.6B assets, wheel lock and CPU float32
+implementation. Both conditions remain disabled pending protected receiving.
+
+The full title-and-body Jaccard baseline, frozen input-order tie rule and
+positive/no-match denominators are specified before this stage's collection.
+Metrics support multiple relevant candidates. Native margins remain margins;
+there is no claim that they are Liquid probabilities or calibrated duplicate
+probabilities. Missing observations remain in planned denominators, with
+observed-only summaries, the declared failure-as-zero diagnostic and unknown-
+quality bounds distinguished. The separate software and statistical review
+closed both the canonical native-score issue and the subsequent demonstrated
+evidence-completeness issue. Both receivers now validate emitted token records
+and require the preparation receipts already written by their producers.
+Rejection preserves raw bytes and planned invalid/missing denominators. No
+actual cohort was scored locally.
+
+The combined local software gate before that repair passed 996 tests and
+1,473 subtests, with nine skips and two warnings. This is source-test evidence
+only and does not cover later repaired bytes. The complete original log and
+its versioned receipt are retained. The preceding Liquid-only gate separately
+passed 987 tests and 1,446 subtests, with eight skips.
+
+The required privacy failure has been reproduced using the unchanged native
+scanner. Independent review accepted 545 exact original prompt-evidence
+identities across eight unchanged files, plus explicit complete-file copy
+bindings through real descendant merges. Four retained file checksums were
+recomputed. Recorded token-vector and model-asset identities were classified
+from immutable producer context and archive bindings; missing original token
+arrays and model bytes were not independently rehashed. This admission does
+not claim execution fidelity or scientific validity. Existing source and
+refusal controls remain enforced. The separate producer [PR819](https://github.com/edithatogo/repository-standards/pull/819) depends on
+[RS PR805](https://github.com/edithatogo/repository-standards/pull/805); a fresh
+hosted consumer privacy result is still required after its receiving and pin
+adoption.
+
+[RS policy run 52757700195](https://github.com/edithatogo/repository-standards/actions/runs/52757700195)
+passed 5,190 tests on candidate `0838f5c`'s exact tree, with 155 skips and no
+failures/errors across 391 modules. The separate enrolled Python check correctly
+held one exact conflict-loader prerequisite changed by received PR813.
+[PR817](https://github.com/edithatogo/repository-standards/pull/817) has received
+that producer renewal. The existing [PR816](https://github.com/edithatogo/repository-standards/pull/816)
+integrator owns the successor producer and the corresponding consumer workflow
+and pinned-test adoption; this prompt package does not duplicate that ownership. Native Node/Docs starter checks also
+retain their upstream dependency/advisory failures. These failures are neither
+waived nor converted into prompt failures. Current-main composition and every
+applicable receiving gate still need their own passing evidence.
+
+
+The final combined offline source gate after these repairs passed **998 tests
+and 1,571 subtests**, with nine explicit skips, two warnings and strict typing
+in eight modules (78.96 seconds for tests). The independent focused suite
+passed 82 of 85 tests, with three explicit default integration skips; both new
+exact-consumer compiler tests separately passed. The new workflows also run
+those compiler checks on PR events while native jobs remain manual/main-only
+and disabled. These are software and input-construction receipts, not native
+model responses or task qualification.
+
+The dependent privacy producer's initial
+[hosted policy run 52763271387](https://github.com/edithatogo/repository-standards/actions/runs/52763271387)
+passed 5,178 tests across 393 modules, with 165 skips and zero failures/errors.
+Its initial behavioral job passed 160 tests with 35 skips, including five new
+exact-source checks that lacked the Models Lang source environment. The independently
+reviewed existing-job extension fetches the two original immutable source
+revisions and requires all 23 source/copy controls with zero skips. Its actual
+final-source hosted execution remains pending.
+This gap is explicit; the earlier green job is not claimed as a full replay.
+
+
+Current published Repository Standards prompt candidate is
+`2367c1a70462c600456c9c3be3c5908fa5cf5a71`, tree
+`95958630bdc9671b392c1f1e468dc1fe366fd720`, composed with received main
+`527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3`. All 31 prompt-owned files remain
+unchanged; all 34 incoming paths equal received main. The exact-source
+preflight passed in 11.9336 seconds. The privacy coverage extension is
+published at `a8918c205fc090f022c1f6936e06c4b7e227c2d2`, tree
+`d2389f9bbe94b1da188fb7cc66738a69dbfd5d77`, preserving all 18 original
+reviewed files. Fresh hosted results remain distinct from the preserved
+previous checks. Neither candidate is protected-received.
+
+The [natural cadence refresh](evidence/prompt-receiving-20261230/cadence-refresh-20261230.json)
+at 14:18:46 UTC found no maintenance schedule run newer than 52701969788.
+That run completed deterministic prechecks; model startup, the mini-swe loop
+and publication were skipped. Four natural dispatches are observed, but their
+cron-slot identity is unavailable and sustained twice-daily semantic work is
+not demonstrated. Manual qualification runs cannot establish that service.

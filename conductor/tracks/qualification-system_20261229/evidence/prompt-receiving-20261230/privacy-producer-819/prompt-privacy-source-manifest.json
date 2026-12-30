@@ -1,0 +1,193 @@
+{
+  "base": "15c2c1fee15c66cac73c5aab825b5b53503042b3",
+  "commits_created": false,
+  "full_local_validation_clean": false,
+  "known_full_gate_limit": "Unchanged AF_UNIX tests receive EPERM; clean capable-runner hosted gate required.",
+  "logs": [
+    {
+      "bytes": 159059,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-privacy-red.log",
+      "sha256": "2e8837f6cf8f48ced832842dca7d3fb08c36a0666854c06a719a470cdb930761"
+    },
+    {
+      "bytes": 4405,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-privacy-green.log",
+      "sha256": "00c9b8f9417d4193e3c04cccc84cdfaa34b9f75f7e0a5b76e89e35f234aacb40"
+    },
+    {
+      "bytes": 27155,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-privacy-affected.log",
+      "sha256": "b4676e14be1549eb1a8598e30c397393d4335324648db9057efb3309a3385510"
+    },
+    {
+      "bytes": 24625,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-privacy-affected-repaired.log",
+      "sha256": "dae849548de0597158264ca1c4554340bd35aaf0167d5c58bc4eaa252533e372"
+    },
+    {
+      "bytes": 283258,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-privacy-full.log",
+      "sha256": "fffb455bd7bfde5ca6c3344205601171d9ab96ca8ef95bf2dea3651df3c293f9"
+    },
+    {
+      "bytes": 914495,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-privacy-full-final.log",
+      "sha256": "e0cff2b9d6ec750cdc794335eb9eb457f34a99ce7f20065e98e0304547d433f4"
+    },
+    {
+      "bytes": 4280,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-privacy-socket-reproduction.log",
+      "sha256": "d1d0fd779a243c17d9508c0ff98fc42a768e988e28a0db310707196432527584"
+    },
+    {
+      "bytes": 4405,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-privacy-independent-review.log",
+      "sha256": "2dbac69341a18aeee994db9b0f5b06c1bd524e67b58db5c9764b319da7318187"
+    },
+    {
+      "bytes": 1111,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-privacy-independent-transition.log",
+      "sha256": "ab22f634ecb024a05284c58b124962438ea24ec1dda6aef6ffaa23d8085795d1"
+    },
+    {
+      "bytes": 14778,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-privacy-preflight-final.json",
+      "sha256": "1d3df73a2fecc1afaea5dbfb9cdc5e184280bc820418e6163902f58009593712"
+    },
+    {
+      "bytes": 528,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-privacy-preflight-final.log",
+      "sha256": "2533e73a89b3ddf02b0a9bd85d2d5675f15e53a1433aeb10f6d7840927fce4a0"
+    },
+    {
+      "bytes": 1111,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-privacy-final-record-check.log",
+      "sha256": "9e64e206c0a1c24cd70140d4119fd9a8f4b284590bf104b315605d52e113cb5a"
+    },
+    {
+      "bytes": 19123,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/independent-review-1682cc253d64.md",
+      "sha256": "1682cc253d64d2247f4ff73275f48f95076ae335e6c03233823b3d870d65fc49"
+    }
+  ],
+  "parent_receiving_pending": true,
+  "patch": {
+    "bytes": 1097663,
+    "path": "/workspace/scratch/68392748755f/privacy-investigation/models-lang-prompt-privacy-dependent.patch",
+    "sha256": "3c276d1cbaba88c3785c682d73332784c26aa980da46e17f77ba85eac392a9a8"
+  },
+  "path_count": 18,
+  "paths": [
+    {
+      "bytes": 78022,
+      "git_blob": "480c8d6128b132aed116735506e324fc838236f6",
+      "path": "conductor/tracks/privacy_secrets_rollout_20261110/plan.md",
+      "sha256": "4eca2af0a4db2411acb8a56f060d6a03491c15a041215f892ade65a6f9983bd1"
+    },
+    {
+      "bytes": 60706,
+      "git_blob": "687ca398c2c4a5a0862224f9c1b2a2adeb7571e1",
+      "path": "privacy/models-lang-prompt-source-review-20261230.json",
+      "sha256": "7a34e12c0c8365a97e5f3331e913831fc8bbd607c9945b16f9df82dc854c31d9"
+    },
+    {
+      "bytes": 11854,
+      "git_blob": "42123a3883b0d48a94555e16493f6bf596d0be29",
+      "path": "privacy/models-lang-prompt-source-review-20261230.md",
+      "sha256": "f04b3026a40c4f1beed7b5647427cde2af70cae0579c871bd25044b78bf7592f"
+    },
+    {
+      "bytes": 745969,
+      "git_blob": "68b64878d9f79a07eed07568463c7666464f2c6a",
+      "path": "privacy/reviewed-findings.json",
+      "sha256": "c085889dd432f5d56dbb3af1a524d406403584ffdb890f996115b75234de764a"
+    },
+    {
+      "bytes": 34541,
+      "git_blob": "afdf3156eecfabd54ce0a0a6e0db35d41645e09f",
+      "path": "privacy/reviewed-findings.md",
+      "sha256": "398c07db9c9b7f9739e41384682c2d3eb44de3b017d1b472932d98a346a7aea0"
+    },
+    {
+      "bytes": 571394,
+      "git_blob": "1ff2715bb3166c4afd971ea9b9070adc716c1bb2",
+      "path": "privacy/reviewed-merge-copies.json",
+      "sha256": "a778446234e5566784a7aa23418ca2610ee7c99dd42b9202c801be6aac60370a"
+    },
+    {
+      "bytes": 25771,
+      "git_blob": "8ec20efdc526981ac6ecf4e84448231a9b451a4a",
+      "path": "scripts/secrets_scan.py",
+      "sha256": "f8180c51858fce762caab095f2471827319cbd660382a57ab4be533f5e40d4d7"
+    },
+    {
+      "bytes": 19545,
+      "git_blob": "bc71a1ed99c8dbdf6cfa5221bd852dc9a8be0f1d",
+      "path": "tests/test_models_lang_metadata_review.py",
+      "sha256": "fd6a7d42f3974ef065671c465f52bbc447cb3f5a690843eeda629fb735b032d9"
+    },
+    {
+      "bytes": 5277,
+      "git_blob": "18f632ad7e2e46761ab9767fffe06722b57d3517",
+      "path": "tests/test_models_lang_native_receiving_review.py",
+      "sha256": "71ba965b6303380872a9b900180152d564740f43db00064ac5f17d047144e527"
+    },
+    {
+      "bytes": 8960,
+      "git_blob": "5f9cd2994370d4716730e49131c068658d643d1d",
+      "path": "tests/test_secrets_digitalequity_review.py",
+      "sha256": "3c0ec27182932fb52cef7e9b954bbbee2f83b83580db43025414657d44f79d2c"
+    },
+    {
+      "bytes": 4516,
+      "git_blob": "a4b0710e324e5d25cd48ced4a3c1ae634d73b2e8",
+      "path": "tests/test_secrets_glkvm_producer_prerequisite.py",
+      "sha256": "3e275da2281d6b9df748345150fba83cf32910936d9f9de33b237e4e9af78093"
+    },
+    {
+      "bytes": 14146,
+      "git_blob": "395d498d08845f7010f1894bc5b1748394860177",
+      "path": "tests/test_secrets_glkvm_source_review.py",
+      "sha256": "bd9b411b6c114a3f77d1d37939d01bc4aa68a8f62545ad5c87961940c9f37494"
+    },
+    {
+      "bytes": 5210,
+      "git_blob": "ad7b895cfa753a124cb76fe9108c58ffef562e31",
+      "path": "tests/test_secrets_models_lang_d03_receiving_review.py",
+      "sha256": "87c4fa82acfe78e2d5d9d91a4aa35ac15bdafa5995c7e58a118980a152fc1749"
+    },
+    {
+      "bytes": 13268,
+      "git_blob": "fbc6f0e021fd19f84369e101bda4dc389bc7a85d",
+      "path": "tests/test_secrets_models_lang_d03_source_review.py",
+      "sha256": "7177d5df3c0a376dd48cc2bd35bf42ea090067024b93db71afd0746043bab803"
+    },
+    {
+      "bytes": 12078,
+      "git_blob": "d76347e9affaf910938e97e22c715efcb73dd947",
+      "path": "tests/test_secrets_models_lang_greedy_receiving.py",
+      "sha256": "7b8bb88e1b9dc0da960703bed4d20a80581bc7e501b094c834c102e678cf322c"
+    },
+    {
+      "bytes": 17662,
+      "git_blob": "ebbad1d19fda2448471a5d280b0468c69fd34816",
+      "path": "tests/test_secrets_models_lang_prompt_source_review.py",
+      "sha256": "905293a4dbf75a4a9f5803cb353078fe1e9a3a1f4da2c818eb2add48c057e979"
+    },
+    {
+      "bytes": 14405,
+      "git_blob": "f3f20c0d146a4fe6f2324dcad013cae918cedcb0",
+      "path": "tests/test_secrets_models_lang_sampled_review.py",
+      "sha256": "09fd78919b592db35348f358df8a4222db7ae8e0e55c802faf74896c64752089"
+    },
+    {
+      "bytes": 56398,
+      "git_blob": "0e60b591c3a81941344d726eca2a5e80c7f5e9d6",
+      "path": "tests/test_secrets_scan.py",
+      "sha256": "d6d448b82c496903dd127d96bac8d6803d7a454c27946adea0069bbc9861e6d9"
+    }
+  ],
+  "remote_writes": false,
+  "schema_version": 1,
+  "worktree": "/workspace/scratch/68392748755f/rs-prompt-privacy"
+}

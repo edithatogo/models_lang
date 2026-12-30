@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "kind": "local_offline_software_validation",
+  "command": ".venv/bin/python tools/check.py --base-ref 8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+  "result": "pass",
+  "tests_passed": 998,
+  "subtests_passed": 1571,
+  "skips": 9,
+  "warnings": 2,
+  "test_seconds": 78.96,
+  "strict_typed_modules": 8,
+  "log": "native-final-full-check.log.gz",
+  "decoded_log_sha256": "3d98bb21b84d4db341d5a06af8e0b80b53bb184223238e10b2cc0980d1a90957",
+  "source_files": [
+    {
+      "path": "training/prompt_qualification_stage.py",
+      "sha256": "ac099ad772f848c87381b487bd7e26da676c40efa704ce3203acb5c9bdc947a9"
+    },
+    {
+      "path": "training/prompt_ranking_stage.py",
+      "sha256": "c6450cd2f47f9f4dbc7b9683408b6a5b235a8322be8468844ae5a2949be1a34d"
+    },
+    {
+      "path": "training/decision_models/liquid_cpu_isolation.py",
+      "sha256": "30581116249c02f8cb160cbb3e568e7569df097611abdd0878c271b1092566e1"
+    },
+    {
+      "path": ".github/workflows/prompt-qualification-stage.yml",
+      "sha256": "9c6a91f3d701a88a2acf2fb0f11a63f624103df73da71d1b17f4ae67b2215aff"
+    },
+    {
+      "path": ".github/workflows/prompt-ranking-stage.yml",
+      "sha256": "9c6b53688408452fec262b3cef72013f033b0f970a42af2c2cb04e41c4092dce"
+    },
+    {
+      "path": "training/tests/test_prompt_qualification_stage.py",
+      "sha256": "18445a05dcc8e14cdea712e727ee7351961c2cfa60eafa7dfe525836cd3c5017"
+    },
+    {
+      "path": "training/tests/test_prompt_ranking_stage.py",
+      "sha256": "dfc4f83cce832b712f22a01b1835841c8dff5b50d14ef8d11fa761f266e77fa2"
+    },
+    {
+      "path": "training/tests/test_liquid_cpu_isolation.py",
+      "sha256": "0204fbe6426795934d4450d0b4d075214bffee8caf70b7c90294c442e66bee3a"
+    }
+  ],
+  "scope": "Final new-stage source after R1 canonical scoring and R2 mandatory-artifact/token-record repairs. Offline software fixtures and deterministic input construction only; no model acquisition, native inference, actual benchmark scoring or annotation aggregation.",
+  "historical_runtime_changed": false,
+  "native_calls": 0,
+  "task_qualified": false,
+  "receiving_required": true
+}

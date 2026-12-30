@@ -1,0 +1,379 @@
+{
+  "parent": "bece7ad6715e221c784009b771fda8700c464b7e",
+  "parent_tree": "180f0827808cac1638eea2033ed33d4f62482c7b",
+  "additional_parents": [
+    "64fb891226b20ba401fa3a8d7fc040df98f9d6d4",
+    "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3"
+  ],
+  "received_main": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+  "tree": "d2389f9bbe94b1da188fb7cc66738a69dbfd5d77",
+  "entries": [
+    {
+      "path": ".github/workflows/merge-conflict-pr-target.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eee8434fbca650c234dd9aba95211d7d453ea06b",
+      "bytes": 1034,
+      "sha256": "f2947d473f765f1489c2f185a74b0fdf356f30220a1165165effc657b6931705",
+      "existing_remote_blob": true
+    },
+    {
+      "path": ".github/workflows/merge-conflict-reconcile.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55607b543269f8c019ddb6372b26e91b6eef0c99",
+      "bytes": 1187,
+      "sha256": "bf76c3c33fc467f74955ffe8f606300c25f78cb5bccd6f5e9da729f5800d7e8d",
+      "existing_remote_blob": true
+    },
+    {
+      "path": ".github/workflows/privacy-guard-tests.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57640e8d369bb5f05cbf4605d3833eec55f303fd",
+      "bytes": 6540,
+      "sha256": "4ee1115ce65d08bca3377499e3a610d8e7e85717ab43cf01a455b07245231627",
+      "existing_remote_blob": false
+    },
+    {
+      "path": "conductor/tracks.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aee8a2b6c4d58874f54eff1cf7c21788695b5421",
+      "bytes": 23295,
+      "sha256": "c186d61c12d1bba41ca9b7fb52fa8b481b6f873d3e9541041e03d5dccea12dd2",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/dataset_catalogue_20261226/evidence/physiology-registry-20261230/receiving-base-verification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bac70808d47b145e6bb25bc3ff5fd824e808788a",
+      "bytes": 1707,
+      "sha256": "f78bf565d42a62d02b7166a8a2a173af89b95bbb55d69eb1119f94420b4606db",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/dataset_catalogue_20261226/evidence/physiology-registry-20261230/receiving-rebased-focused-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0578b1df82ec590040c5b9382e14dcbd7cbf59e1",
+      "bytes": 4921,
+      "sha256": "e7a358c9c594b2e60203fc0edb42ed6ec8995ffe4efaef7f969ffc6073428d89",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/dataset_catalogue_20261226/evidence/physiology-registry-20261230/receiving-rebased-preflight.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "383adda127ace8f56015c48ed102b6508a5fed70",
+      "bytes": 9931,
+      "sha256": "3b04f2df74c0549539dfb284c2e522e0ecb299b29d8b0eac1950520837954843",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/dataset_catalogue_20261226/evidence/physiology-registry-20261230/receiving-rebased-preflight.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "870facaf916d367b06a4d84f014a7e5a278aca5f",
+      "bytes": 524,
+      "sha256": "d58308e16bb4c5eb40ebf37e0a4f2c98c71a924005e122bf75fcc98c2f9ea4d5",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/dataset_catalogue_20261226/evidence/physiology-registry-20261230/registry-candidate-c3ba0417969c-focused-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8051be7cd7e0fbb09d5a55ddc098ff8f285dada",
+      "bytes": 4921,
+      "sha256": "c5ed84850e4c2c06bb05bdbc95199f8bcfe396b5df519975c34a93f3201fba03",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/dataset_catalogue_20261226/evidence/physiology-registry-20261230/registry-candidate-c3ba0417969c-independent-review.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "100e24f0ebd834ea094ec95dfebc6dc525bdca2e",
+      "bytes": 7029,
+      "sha256": "c7ab344910b1b409d4ef2d6e8845382b3fa80913f378062b4cf35e5194182aad",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/dataset_catalogue_20261226/evidence/physiology-registry-20261230/registry-candidate-c3ba0417969c-independent-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a56f155cd865fa3e116eef45053c0bf76f72fee",
+      "bytes": 2984,
+      "sha256": "25e95655bfecc98a10263794217ece6026d97b0423e72001c30332ce4d739207",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/dataset_catalogue_20261226/index.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72ed3a734aaeb0a406df8a5541d82d63ff6a3c34",
+      "bytes": 1910,
+      "sha256": "03fd275d91ca7744b604c3040f6890c46cd4da7013faadc0958813836f029e73",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/dataset_catalogue_20261226/metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e521445705f28c4e4109d660fce3e03507039de",
+      "bytes": 6155,
+      "sha256": "a792972a06b66676e77de0a215db2af960d2091da051fa76a4686bb0f7a73013",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/dataset_catalogue_20261226/plan.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6f6ea825fc7a27278e185a40599d67f9c1f6c11",
+      "bytes": 7870,
+      "sha256": "d4ef1eea4a06d03d4a2fec0b1503643f26eb01e27b03cb38ed287df056c195b5",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/loader-admission-renewal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4747c83f71b912faa26c780c2d695e66115fae6d",
+      "bytes": 7318,
+      "sha256": "a24a0d4449cf81006018d18ef6f49493df22af936f1fa896fd049439dfc9b9ee",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/frontier_07_observability_certification_20261113/cf-f-service-qualification-20261230.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "429e1495a320d395532b6c210e7c09443b9fb622",
+      "bytes": 13741,
+      "sha256": "5718ffe6d84c64b2c3fc4de18bb187933aa7c9f379c15ba2087e28b1af16c33c",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/consumer-assessment.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d72fc6964d027c3797f0e997c912d072ee7d5857",
+      "bytes": 4948,
+      "sha256": "9dfe6bcee4bdbf861af8017d38896ea3b353e70eebaa978c094ece547b7a4309",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/manual-cancellation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c079b897f9609b15eea05764c1dc76e29ea3829",
+      "bytes": 21400,
+      "sha256": "907fee736b9678e5ffe63756b8fc6d4b5b33a403ddcff284210e4ffd29e09294",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/policy-activation.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0eb645e4220a2a13bbc14f2f8e0c89ae58d5f5af",
+      "bytes": 1749,
+      "sha256": "a3b424da720d428c2d81dc95a46e0ff41894f666edbb804544b2e44999420cca",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/service-assessment.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66d9da6e5ab65f5aef3f31d522d98b9fe8cc71b5",
+      "bytes": 13076,
+      "sha256": "7965ea70ef7b0c78c3c144023dec6deaf6f5ac5a27314fcc1d9ecd0b86d0c502",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/trigger-assessment.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04bbf1de6a1c744283ba3dc1e19abf161a209608",
+      "bytes": 4649,
+      "sha256": "ab695a567ca2584b6a141ac0b31ef1b600fb85d52d1696f9bc89c15f45d690b9",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "conductor/tracks/frontier_07_observability_certification_20261113/index.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db638dab6aee114bba1d9958e817949698f8ce3a",
+      "bytes": 8075,
+      "sha256": "be36f15ced27717d125e68e954f5c9a67f89ec1e237005edbdaf7c17864da0f9",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "docs/dataset-catalogue.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19811def42516a9cf2dfede053041b93bc742b4e",
+      "bytes": 11639,
+      "sha256": "189ec741ff92c17d089d5c23008aa98644906e323ce9b359c39b3b6b07dd1be4",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "profiles/huggingface-registry/additions.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecf4ad761009d04022d8d76128caef17cb34cea1",
+      "bytes": 661,
+      "sha256": "65a7ff3e7d47942bb9afa77ca7b1f87798cb9eb0f74b2bf62cefe30a31fd925d",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "profiles/huggingface-registry/notice.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bcd26ba877ba1a160c983842f761a82f4b564c4c",
+      "bytes": 1259,
+      "sha256": "6a6dc9c841dd1c15f8e8330b2a405f3a962703defd578055b38ef805f4768c90",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "profiles/opengrep-frozen-admissions.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4d7841ba8d9b201143f35adb46914a01696d57d",
+      "bytes": 99525,
+      "sha256": "8800458843a49db1c9d47ac24499450c914b83e1f2f586ab41948098d638dfb8",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "profiles/security-scanners.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c110314d4bf6b8d7b2e93a1f22ec4663d486af56",
+      "bytes": 3070,
+      "sha256": "b1fe7e3a0accb8891ff243ee6160500cc136d2bb0e7b63c214da87782ae6fb45",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "scripts/huggingface_registry.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e757e05e6bfe170bf91aed4eee48120427a81fa",
+      "bytes": 11258,
+      "sha256": "18680ab9abf1bf2d88290fba11a772c85a8af951a68f3dc8a5e22a31e911c751",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "scripts/merge_conflict_enroll.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1945130c317d6970d1c4d0990b3abd40abee4099",
+      "bytes": 7992,
+      "sha256": "1aee6358e01da6b1a05d86215749cc45c6da4d7079f9287de6e288ed3e826d40",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "scripts/merge_conflict_wakeups.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e046647d9b165eeda2fd7bfa56eb2b5330d2f4cc",
+      "bytes": 20306,
+      "sha256": "9429b16c9104cc5e983637c6b632ecb3cf30e89d481abea438dd03a40f05b814",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "tests/test_huggingface_registry.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89211080cf1ad6cfb9495fcdfb717bca8922f701",
+      "bytes": 11937,
+      "sha256": "cfa53aa5f40a5ec55af8e4cf8de18c857b6b4835eeffb1330edda4f25f9102b6",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "tests/test_merge_conflict_automation.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4af26e6586ed4604ffa6a2c47f2ee2aad7bd2259",
+      "bytes": 23724,
+      "sha256": "90f38ca1e84ae0481f0773212c738ba99bc725a7507ea705d1b68cbe52277683",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "tests/test_merge_conflict_pending.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef74f65918ec5cc71278a5ebfb179fb722ebc92e",
+      "bytes": 7613,
+      "sha256": "17e01943a55a05076d191b5178b20a52db99924ac345f3dc1565928bcf580f7e",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "tests/test_merge_conflict_split_callers.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e546da47365c504d2573ec4c52fec7d7dc8b8827",
+      "bytes": 14521,
+      "sha256": "f538a687a6c7e736e80dd8be011fdec2a676315cdecbabcd525e7b460fe5986d",
+      "existing_remote_blob": true
+    },
+    {
+      "path": "tests/test_privacy_prompt_source_workflow.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de0248f5b8afa3feac839741501d68ec23e983e3",
+      "bytes": 12058,
+      "sha256": "1a2c19a04692c74d3264a5497a152ff485fd7bcc8ba3a71f6ad9021f330d3174",
+      "existing_remote_blob": false
+    },
+    {
+      "path": "tests/test_sync_conductor_views.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5dce8e94a9f5a15fa20b949621d03bf130d4ecf",
+      "bytes": 43635,
+      "sha256": "a838546494b19ad415986f20a11607df70111f2fc8b61c1fdcb5d47b8fe254f3",
+      "existing_remote_blob": true
+    }
+  ],
+  "incoming_paths": [
+    ".github/workflows/merge-conflict-pr-target.yml",
+    ".github/workflows/merge-conflict-reconcile.yml",
+    "conductor/tracks.md",
+    "conductor/tracks/dataset_catalogue_20261226/evidence/physiology-registry-20261230/receiving-base-verification.json",
+    "conductor/tracks/dataset_catalogue_20261226/evidence/physiology-registry-20261230/receiving-rebased-focused-tests.log",
+    "conductor/tracks/dataset_catalogue_20261226/evidence/physiology-registry-20261230/receiving-rebased-preflight.json",
+    "conductor/tracks/dataset_catalogue_20261226/evidence/physiology-registry-20261230/receiving-rebased-preflight.log",
+    "conductor/tracks/dataset_catalogue_20261226/evidence/physiology-registry-20261230/registry-candidate-c3ba0417969c-focused-tests.log",
+    "conductor/tracks/dataset_catalogue_20261226/evidence/physiology-registry-20261230/registry-candidate-c3ba0417969c-independent-review.json",
+    "conductor/tracks/dataset_catalogue_20261226/evidence/physiology-registry-20261230/registry-candidate-c3ba0417969c-independent-review.md",
+    "conductor/tracks/dataset_catalogue_20261226/index.md",
+    "conductor/tracks/dataset_catalogue_20261226/metadata.json",
+    "conductor/tracks/dataset_catalogue_20261226/plan.md",
+    "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/loader-admission-renewal.json",
+    "conductor/tracks/frontier_07_observability_certification_20261113/cf-f-service-qualification-20261230.md",
+    "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/consumer-assessment.json",
+    "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/manual-cancellation.json",
+    "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/policy-activation.json",
+    "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/service-assessment.json",
+    "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/trigger-assessment.json",
+    "conductor/tracks/frontier_07_observability_certification_20261113/index.md",
+    "docs/dataset-catalogue.md",
+    "profiles/huggingface-registry/additions.json",
+    "profiles/huggingface-registry/notice.md",
+    "profiles/opengrep-frozen-admissions.json",
+    "profiles/security-scanners.json",
+    "scripts/huggingface_registry.py",
+    "scripts/merge_conflict_enroll.py",
+    "scripts/merge_conflict_wakeups.py",
+    "tests/test_huggingface_registry.py",
+    "tests/test_merge_conflict_automation.py",
+    "tests/test_merge_conflict_pending.py",
+    "tests/test_merge_conflict_split_callers.py",
+    "tests/test_sync_conductor_views.py"
+  ],
+  "reviewed_original_paths_preserved": 18,
+  "hosted_coverage_file_sha256": {
+    ".github/workflows/privacy-guard-tests.yml": "4ee1115ce65d08bca3377499e3a610d8e7e85717ab43cf01a455b07245231627",
+    "tests/test_privacy_prompt_source_workflow.py": "1a2c19a04692c74d3264a5497a152ff485fd7bcc8ba3a71f6ad9021f330d3174"
+  },
+  "native_execution": false,
+  "parent_receiving_claimed": false
+}

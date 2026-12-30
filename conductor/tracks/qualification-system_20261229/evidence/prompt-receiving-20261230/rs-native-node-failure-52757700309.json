@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "retained_unrelated_hosted_failure",
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 814,
+  "head_revision": "0838f5c5395861aa932788e16948e42465dc267f",
+  "run_id": 52757700309,
+  "job_id": 163290227132,
+  "job": "Native starter (node)",
+  "conclusion": "failure",
+  "original_artifact": {
+    "id": 18243967540,
+    "path": "rs-starter-node-upstream-advisories-52757700309-1.zip",
+    "bytes": 2865,
+    "sha256": "9c17347569afa105c2b580bbea2993bc9ddfb8040683449b1d52f62a5df820c8"
+  },
+  "decoded_log": "rs-native-node-job-163290227132-failed.log.gz",
+  "observed_causes": [
+    "Existing minimatch dependency audit reports GHSA-p9q2-3w37-w9wr.",
+    "Unchanged npm distribution review refuses11 newly returned upstream advisories."
+  ],
+  "owner": "Existing Renovate minimatch update PR802 and locked npm distribution/template maintenance owners",
+  "next_action": "Receive maintained dependency/provenance and upstream review repairs through existing owned candidates, then requalify applicable starter checks.",
+  "vulnerability_reproduction_performed": false,
+  "prompt_source_implicated": false,
+  "failure_waived": false,
+  "scope_note": "Original report/log retained; no safety or dependency-policy exception is inferred from unrelated ownership."
+}

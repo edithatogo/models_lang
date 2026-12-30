@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "hosted_policy_checkout_binding",
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 819,
+  "policy_run_id": 52763271387,
+  "policy_job_id": 163309179312,
+  "candidate_revision": "bece7ad6715e221c784009b771fda8700c464b7e",
+  "candidate_tree": "180f0827808cac1638eea2033ed33d4f62482c7b",
+  "actual_checkout_revision": "ed9f125a4a99f479d9279626d71dd34d0148a55f",
+  "actual_checkout_tree": "e1d53e921d3f66a5af5d72873af0257156ca2110",
+  "actual_checkout_ref": "refs/pull/819/merge",
+  "ordered_checkout_parents": [
+    "60c061682c3155c6fc175b082e0eadd0658b3467",
+    "bece7ad6715e221c784009b771fda8700c464b7e"
+  ],
+  "identity_verification": [
+    "original_policy_job_log",
+    "original_behavioral_job_log",
+    "local_git_commit_tree_and_parent_objects",
+    "github_connector_git_commit_response"
+  ],
+  "connector_selection": {
+    "path": "hosted-policy-merge-ed9f125-identity.json",
+    "sha256": "1fa6de031188d7858b33f023fa723e6ec5a2dc30f219471153261657295f4915"
+  },
+  "source_review_manifest": {
+    "path": "../prompt-privacy-source-manifest.json",
+    "sha256": "93a4fbc7b6bbe98ad140f9dc49fea02093e9dd03d2ff7e2c4cd3d167a75d642f"
+  },
+  "blob_comparison": {
+    "path": "hosted-policy-18-blob-comparison.json",
+    "sha256": "f428e64d4daaf7ee4b584f6e136cd5b882ee4196c640f6e988fac542dd14cddd",
+    "compared_paths": 18,
+    "identical_candidate_and_checkout_paths": 18,
+    "original_review_hash_matches": 18
+  },
+  "original_hosted_evidence": [
+    {
+      "path": "../../rs-privacy-producer-policy-52763271387-1.zip",
+      "bytes": 7286,
+      "sha256": "4201852719150bce875e87df7ca5af6cc76d9d9cc90341979db27fa3a7840ba8"
+    },
+    {
+      "path": "../../rs-privacy-producer-policy-job-163309179312.log.gz",
+      "bytes": 10919,
+      "sha256": "a3be67f4ea696e997a42a44ab699ef80351526027e843aa81f659f6df1dfc9c5",
+      "decoded_bytes": 54680,
+      "decoded_sha256": "f2f639e68755a818c9bbf813f3f415340dca8484df95abe1e13b08dc8cbc393f",
+      "checkout_lines": [
+        "2026-12-30T13:55:48.1080422Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ed9f125a4a99f479d9279626d71dd34d0148a55f:refs/remotes/pull/819/merge",
+        "2026-12-30T13:55:49.0615929Z  * [new ref]         ed9f125a4a99f479d9279626d71dd34d0148a55f -> pull/819/merge",
+        "2026-12-30T13:55:49.2305865Z HEAD is now at ed9f125 Merge bece7ad6715e221c784009b771fda8700c464b7e into 60c061682c3155c6fc175b082e0eadd0658b3467",
+        "2026-12-30T13:55:49.2380070Z ed9f125a4a99f479d9279626d71dd34d0148a55f",
+        "2026-12-30T13:58:22.8768727Z {\"coverage_sha256\": \"5ac0099d28dcb9f51641dab5a99f51993a73038bbd7755a8e56e472935897616\", \"file_count\": 250, \"lines_covered\": 46838, \"lines_valid\": 54954, \"source_sha\": \"ed9f125a4a99f479d9279626d71dd34d0148a55f\", \"status\": \"validated\"}"
+      ]
+    },
+    {
+      "path": "../../rs-privacy-producer-behavior-job-163309177975.log.gz",
+      "bytes": 19265,
+      "sha256": "b3208daaa4744c14c11746789c81e2a76cbfb2b9fac7d0b2d2bf4e82e7604309",
+      "decoded_bytes": 99538,
+      "decoded_sha256": "33ff461c6a60e2f004e6136056bd279cbb61da72d4dba1fb988c571d14749149",
+      "checkout_lines": [
+        "2026-12-30T13:54:26.9716009Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ed9f125a4a99f479d9279626d71dd34d0148a55f:refs/remotes/pull/819/merge",
+        "2026-12-30T13:54:27.9950333Z  * [new ref]         ed9f125a4a99f479d9279626d71dd34d0148a55f -> pull/819/merge",
+        "2026-12-30T13:54:28.1752227Z HEAD is now at ed9f125 Merge bece7ad6715e221c784009b771fda8700c464b7e into 60c061682c3155c6fc175b082e0eadd0658b3467",
+        "2026-12-30T13:54:28.1845418Z ed9f125a4a99f479d9279626d71dd34d0148a55f"
+      ]
+    },
+    {
+      "path": "../../rs-offline-image-failure-52763271316-1.zip",
+      "bytes": 3281,
+      "sha256": "a9a497edb7129db12d5228c128bcbb819385804b109cad44fede1f8f42b065ee"
+    },
+    {
+      "path": "../../rs-privacy-producer-image-job-163309179156-failed.log.gz",
+      "bytes": 7970,
+      "sha256": "31c46c9e719f1cac0fcfb652c5396aa637d5b0d4ae64c818ccb6cf737fd587f8",
+      "decoded_bytes": 35993,
+      "decoded_sha256": "01fd63f9d991ef329c6c8d680ea9ba458e52a1f71526c3468df40864fbef6ae4"
+    }
+  ],
+  "original_policy_member": {
+    "archive": "../../rs-privacy-producer-policy-52763271387-1.zip",
+    "member": "policy-gate.json",
+    "bytes": 90114,
+    "sha256": "8a0bab096cc01390ca1e357e0c4ff1f6a80e4981c13322fb191c979d1665a6a6"
+  },
+  "policy_test_summary": {
+    "cpu_sum_duration_s": 517.1815,
+    "crashes": 0,
+    "errors": 0,
+    "failures": 0,
+    "modules_failed": 0,
+    "modules_passed": 393,
+    "modules_total": 393,
+    "skipped": 165,
+    "tests_run": 5178,
+    "timeouts": 0,
+    "wall_duration_s": 129.8748
+  },
+  "behavioral_test_summary": {
+    "tests": 160,
+    "skips": 35,
+    "duration_s": 69.728,
+    "new_exact_source_tests_skipped": 5,
+    "covers_new_545_identity_source_replay": false
+  },
+  "limitations": [
+    "The complete actual test-merge tree differs from the candidate tree; equality is established only for the 18 listed reviewed privacy files.",
+    "The policy pass and generic behavioral pass do not demonstrate execution of the five source-bound tests that skipped.",
+    "The two-file hosted-coverage extension is independently reviewed local source evidence; its final-source 23-test zero-skip Actions receipt remains pending.",
+    "No model execution, task qualification, missing-token reconstruction or GGUF digest reproduction is claimed."
+  ],
+  "native_model_calls": 0,
+  "hosted_exact_source_replay_claimed": false
+}

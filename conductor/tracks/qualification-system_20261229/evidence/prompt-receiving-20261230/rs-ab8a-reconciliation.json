@@ -1,0 +1,207 @@
+{
+  "parent": "0838f5c5395861aa932788e16948e42465dc267f",
+  "main": "ab8a368bbb03b17ff3709d27b2df08cfa6553f63",
+  "tree": "2a0bbf3b594237a12bb568f7bd8d3fe0df807f91",
+  "entries": [
+    {
+      "path": ".github/workflows/coverage-evidence.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b4e1883ab8fd781b58e97bb022f7f8f2c91296b"
+    },
+    {
+      "path": ".github/workflows/data-ci.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "adeb7f49c973287ccd068e15a77f9e912ca735e2"
+    },
+    {
+      "path": ".github/workflows/docs-ci.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15c0e3e8c6bc58f26902b9800646320b36dd22e8"
+    },
+    {
+      "path": ".github/workflows/latex-ci.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08da3399073367f1d24db96d41a7c0c32d65f4bf"
+    },
+    {
+      "path": ".github/workflows/maintenance-hosted.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e06942184e059608ff71513b6efe85ab0032e269"
+    },
+    {
+      "path": ".github/workflows/node-ci.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65e8c92bd28707bcb56e31e0f3a628caf3305ef3"
+    },
+    {
+      "path": ".github/workflows/python-ci.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3afd612df5c9164520e2550cfab6e20a187a7d4c"
+    },
+    {
+      "path": ".github/workflows/python-quality.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eaa3ddd49249758f58141b6f6d358792b42a7230"
+    },
+    {
+      "path": ".github/workflows/python-test.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8173f4256438ba19dd3d7c3cf0657922ce3ef58"
+    },
+    {
+      "path": ".github/workflows/reusable-ai-sec-apple.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bda63d5006c87fe5d907cebf900a8e5b03489cc"
+    },
+    {
+      "path": ".github/workflows/reusable-ai-sec-dapane.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb82e098d6e46fab6294a48e2b5771944e809028"
+    },
+    {
+      "path": ".github/workflows/reusable-ai-sec-pipeline.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "500be4f155d1599602dbae13249494c39698e83b"
+    },
+    {
+      "path": ".github/workflows/reusable-ast-autofix.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b24d76399564e811b22d224863e67a625c562463"
+    },
+    {
+      "path": ".github/workflows/reusable-cargo-machete.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd33e22b7759b5348bf6cc17a40c02ceff22e7cc"
+    },
+    {
+      "path": ".github/workflows/reusable-knip.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b3e4c8eff57757caf622a962d0480c7216541da"
+    },
+    {
+      "path": ".github/workflows/reusable-merge-conflict-reconcile-uv.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b62ee30c33168cb0e79cfc33c0d5eef6effb8cd8"
+    },
+    {
+      "path": ".github/workflows/reusable-merge-conflict-reconcile.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4354a0bad62e744d66001a85bef1fc52894e9230"
+    },
+    {
+      "path": ".github/workflows/reusable-opengrep-sast.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a4207608c99e17ed642db5967b06f3fc225cded"
+    },
+    {
+      "path": ".github/workflows/reusable-repository-maintenance.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb9ecb699a00ca99675a56c9c29c5967ff47c71f"
+    },
+    {
+      "path": ".github/workflows/reusable-vulture.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed6df40321d48eed0e69add6b110d8c594d8cbaf"
+    },
+    {
+      "path": ".github/workflows/rust-audit.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78d8fc04fa5a7497d15ba6e29491aca29bb0e5ce"
+    },
+    {
+      "path": ".github/workflows/rust-ci.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92df203be78f0e4e9907b9224d982666ccad6634"
+    },
+    {
+      "path": ".github/workflows/rust-dependency-policy.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21443e146ca7bfd29ef071acd4a8b52af402b15c"
+    },
+    {
+      "path": ".github/workflows/typst-ci.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06eff7b4c34539a13765fcf2275109c4a17cbda0"
+    },
+    {
+      "path": "conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-20261230.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fc6eb0d3048bd7d58cfafd7f42f448841a45e5d"
+    },
+    {
+      "path": "conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-dependency-repair-handoff-20261230.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc8dd656feb411f712b180388bf62aa26f42b196"
+    },
+    {
+      "path": "conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-dependency-repair-observation-20261230.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04e4b7a00c94789d5da883d00affb6a85256b89c"
+    },
+    {
+      "path": "conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-hosted-20261230.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77363e7815c3b48f2d695434ab066fe60eaefd78"
+    },
+    {
+      "path": "conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-panel-20261230.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebaf5e9a362182e330aeb3653dab1049f01be137"
+    },
+    {
+      "path": "conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-receiving-policy-20261230.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9df3d4660cca2fbca4ef5e0238070219752c24f6"
+    },
+    {
+      "path": "conductor/tracks/deterministic_maintenance_hardening_20261228/plan.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d6f3fd8734b4ef2f51b8c7e63008cc587c6d2b0"
+    },
+    {
+      "path": "tests/test_deterministic_maintenance_phase1.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36da12ee204b31316b090d2f3b5d9455a1b7e88b"
+    },
+    {
+      "path": "tests/test_merge_conflict_automation.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09902db19619c7c411eb7201dde67167b899b7cd"
+    }
+  ],
+  "all_incoming_blobs_match_received_main": true,
+  "reviewed_prompt_paths_changed": 0
+}

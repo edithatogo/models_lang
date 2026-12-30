@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "initial_diff_check": "failed",
+  "reason": "The original expected-failure test log contains trailing whitespace. Its contents are preserved, not reformatted.",
+  "original_log_sha256": "739e667f97f0895e5559b23d9c4f1e20e8cf0863373a10f86418d4f295bc8aff",
+  "stored_as": "privacy-producer-819/hosted-coverage/prompt-source-hosted-workflow-red.log.gz",
+  "stored_sha256": "a5a8b12ff75e916a128406c65ff4566b9b6eb81472373badc79738454685907e",
+  "decoded_bytes_equal_original": true,
+  "original_handoff_manifest_unchanged": true,
+  "source_changes": false
+}

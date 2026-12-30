@@ -345,12 +345,12 @@
     },
     "prompt_receiving_observed_on": "2026-12-30",
     "prompt_qualification_20261230": {
-      "status": "Published prompt source8a66f716 reconciled with PR92 headbfa08044; blind AI annotations, separate AI adjudication and actual hosted agreement retained. Combined-source checks, dependent PR92 receiving and protected prompt receiving remain pending; no task promotion.",
+      "status": "Historical evidence and blind AI annotation are retained in the candidate. Liquid and Qwen development stages are implemented and independently reviewed; the final local source gate passed 998 tests and 1,571 subtests. Actual new inference remains zero. Protected parent/producer receiving and final received consumer pins remain pending.",
       "base_revision": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
       "prompt_registry_namespace": "maintenance-prompts-v2",
-      "repository_standards_candidate": "4c1b88264e91f63aa5bbf00896c5f1abe79ee483",
-      "rs_hosted_policy_run": 52741679981,
-      "rs_hosted_tests": 5130,
+      "repository_standards_candidate": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+      "rs_hosted_policy_run": 52757700195,
+      "rs_hosted_tests": 5190,
       "rs_hosted_skips": 155,
       "fresh_saved_response_replay_run": 52736793503,
       "new_native_calls": 0,
@@ -367,7 +367,7 @@
         "holdout": 9
       },
       "reference_process": "two fresh blind AI raters plus separate AI adjudicator; no human task-owner validation",
-      "agreement_execution": "Completed in GitHub Actions run52748033238 job163257634100 at source8a66f716; no local annotation scoring.",
+      "agreement_execution": "Completed in GitHub Actions run 52748033238, job 163257634100, at source 8a66f716147604cb2480d91886b415f8c298e343; no local annotation scoring.",
       "task_boundaries": [
         "applicability auxiliary and not P02",
         "completeness auxiliary and not historical/P03",
@@ -379,16 +379,16 @@
         "independent_sample_size_not_established",
         "configuration_not_frozen"
       ],
-      "receiving_blocker": "PR92 dependency, integrated source tests, independent review, required hosted checks and protected receiving remain. Configured automatic-review cost controls have been verified; the earlier Codex-settings uncertainty is resolved.",
-      "native_condition_blocker": "Existing native wave is main-only and immutable legacy plans. New corpus requires separately received exact condition; old admission is unchanged.",
+      "receiving_blocker": "PR819 adds independently reviewed exact prompt-source identities and complete-file merge bindings, dependent on PR805. Its reviewed existing-job extension requires hosted execution of all 23 source/copy tests without skips. PR817 received the launcher prerequisite renewal; the existing PR816 integrator owns the successor producer and its consumer workflow/test adoption. Applicable starter/image failures remain separate gates. ML PR92 must receive before PR93. Review-cost controls are resolved.",
+      "native_condition_blocker": "Both bounded development conditions have closed independent software/statistical reviews and a passing final local source gate. They still require exact protected-received renderer pins and producer source receiving, followed by manual first-attempt main dispatch.",
       "task_qualified": false,
       "deployment_authorized": false,
-      "published_source_revision": "8a66f716147604cb2480d91886b415f8c298e343",
+      "published_source_revision": "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
       "pr92_receiving_dependency": {
         "pull_request": "https://github.com/edithatogo/models_lang/pull/92",
         "head_revision": "bfa080443d75666719fc586b7cc2e08e61aedd5d",
         "status": "Exact PR92 source is integrated into this merge candidate; its reviewed receiving remains an explicit dependency.",
-        "preserved_scope": "Package0.7.1, original-code Apache2.0 licence, PAWS preparation, original greedy failure records and canonical D03 intake."
+        "preserved_scope": "Package 0.7.1, original-code Apache 2.0 licence, PAWS preparation, original greedy failure records and canonical D03 intake."
       },
       "review_cost_controls": {
         "status": "verified_for_configured_automatic_review_mechanisms",
@@ -447,6 +447,21 @@
         "scope": "Statistics copied from actual hosted annotation agreement; not recomputed locally. Agreement does not establish correctness or independent sampling."
       },
       "hosted_source_validation": {
+        "run_id": 52752732038,
+        "job_id": 163273477413,
+        "source_revision": "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+        "source_tree": "42a6cce52ef9747ad1cd95d1962c03b51331b4bf",
+        "tests_passed": 970,
+        "subtests_passed": 1406,
+        "existing_skips": 7,
+        "warnings": 2,
+        "test_seconds": 93.9,
+        "strict_typed_modules": 8,
+        "covers_combined_merge_tree": true,
+        "covers_new_native_stage": false,
+        "receipt": "evidence/prompt-receiving-20261230/hosted-integrated-validation-52752732038.json"
+      },
+      "previous_hosted_source_validation": {
         "run_id": 52748033238,
         "job_id": 163257634100,
         "source_revision": "8a66f716147604cb2480d91886b415f8c298e343",
@@ -455,6 +470,149 @@
         "existing_skips": 7,
         "strict_typed_modules": 8,
         "covers_combined_merge_tree": false
+      },
+      "native_development_stage": {
+        "condition": "maintenance-prompt-stage-cpu-v1",
+        "implementation": "training/prompt_qualification_stage.py",
+        "workflow": ".github/workflows/prompt-qualification-stage.yml",
+        "documentation": "docs/prompt-qualification-stage.md",
+        "status": "implemented_independently_reviewed_execution_held",
+        "arms": [
+          "p00",
+          "instructions",
+          "definitions",
+          "combined"
+        ],
+        "development_families": 18,
+        "issue_presentations_per_arm": 36,
+        "planned_native_calls": 144,
+        "observed_native_calls": 0,
+        "calibration_cases_used": 0,
+        "holdout_cases_used": 0,
+        "execution_enabled": false,
+        "task_qualification_admitted": false,
+        "limits_per_worker": {
+          "memory_bytes": 6442450944,
+          "cpu_threads": 3,
+          "aggregate_inference_seconds": 480,
+          "call_seconds": 60,
+          "load_seconds": 120
+        },
+        "source_review_findings": "Earlier findings and final mandatory preparation-receipt/token-record completeness finding closed. Receiver reuses unchanged historical token-admission validator; historical metrics, HTTP byte handling and plans remain unchanged.",
+        "reviewed_module_sha256": "ac099ad772f848c87381b487bd7e26da676c40efa704ce3203acb5c9bdc947a9",
+        "software_review": "evidence/prompt-receiving-20261230/review-native-stage-software.md",
+        "statistical_review": "evidence/prompt-receiving-20261230/review-native-stage-statistics.md",
+        "focused_tests": {
+          "total": 56,
+          "passed": 54,
+          "default_integration_skips": 2,
+          "both_skipped_integrations_separately_passed": true,
+          "scope": "inert construction and fixture verification; no inference or actual label scoring"
+        },
+        "receiving_recheck": "evidence/prompt-receiving-20261230/review-native-stage-receiving-recheck.md",
+        "statistical_receiving_recheck": "evidence/prompt-receiving-20261230/review-native-liquid-receiving-statistics.md"
+      },
+      "privacy_failure": {
+        "run_id": 52752732236,
+        "job_id": 163273477879,
+        "source_revision": "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+        "gitleaks_occurrences": 1418,
+        "safe_summary_truncated": true,
+        "presidio_blocking": 0,
+        "receipt": "evidence/prompt-receiving-20261230/privacy-failure-52752732236.json",
+        "status": "Independent exact-source review is closed. The initial producer policy job passed; complete hosted source coverage, parent receiving, additive review admission and consumer repin remain pending.",
+        "scanner_weakened": false,
+        "original_bytes_changed": false
+      },
+      "native_ranking_stage": {
+        "condition": "maintenance-prompt-ranking-stage-cpu-v1",
+        "implementation": "training/prompt_ranking_stage.py",
+        "workflow": ".github/workflows/prompt-ranking-stage.yml",
+        "documentation": "docs/prompt-ranking-stage.md",
+        "status": "implemented_independently_reviewed_execution_held",
+        "arms": [
+          "r00",
+          "r02"
+        ],
+        "development_ranking_families": 8,
+        "candidates_per_family": 4,
+        "planned_native_scores": 64,
+        "observed_native_scores": 0,
+        "calibration_cases_used": 0,
+        "holdout_cases_used": 0,
+        "execution_enabled": false,
+        "task_qualification_admitted": false,
+        "candidate_module_sha256": "c6450cd2f47f9f4dbc7b9683408b6a5b235a8322be8468844ae5a2949be1a34d",
+        "runtime": "Existing d03_wave.rankings and exact Qwen0.6B CPU float32 runtime, assets and wheel lock reused unchanged.",
+        "baseline": "Full title-and-body Jaccard; frozen candidate order resolves ties and every tie group is reported.",
+        "limits_per_worker": {
+          "memory_bytes": 6442450944,
+          "cpu_threads": 3,
+          "aggregate_inference_seconds": 480,
+          "call_seconds": 60,
+          "load_seconds": 120
+        },
+        "metrics_boundary": "Positive-pool MRR/Recall/nDCG; no-match controls separate. Native yes-minus-no logits remain ranking margins, not calibrated probabilities. No Liquid eligibility or operational threshold is changed.",
+        "plan_sha256": {
+          "r00": "d34f9a5a807d5e47217cbcad3bfeea61403a64e852590b5776fecac782f81636",
+          "r02": "6a994c9ebba5a94305034e9799e76a690f6d67b620fe3f7a026c76cc66ac5796"
+        },
+        "software_review": "evidence/prompt-receiving-20261230/review-native-ranking-software.md",
+        "statistical_review": "evidence/prompt-receiving-20261230/review-native-ranking-statistics.md",
+        "source_review_findings": "Canonical native float32 representation and complete mandatory preparation/token receipts are enforced. R1/R2 independently closed without changing experiment or historical runtime."
+      },
+      "rs_inherited_security_failure": {
+        "run_id": 52757700283,
+        "job_id": 163290227256,
+        "source_revision": "0838f5c5395861aa932788e16948e42465dc267f",
+        "receipt": "evidence/prompt-receiving-20261230/rs-python-security-failure-52757700283.json",
+        "prompt_source_implicated": false,
+        "failure_waived": false,
+        "producer_renewal_pull_request": "https://github.com/edithatogo/repository-standards/pull/817",
+        "consumer_adoption_owner_pull_request": "https://github.com/edithatogo/repository-standards/pull/816",
+        "consumer_adoption_ownership_verified_head": "4cd72f64345f53945a45d74457396c5e1299c5af"
+      },
+      "rs_hosted_policy_receipt": "evidence/prompt-receiving-20261230/rs-hosted-validation-52757700195.json",
+      "privacy_producer_candidate": {
+        "pull_request": "https://github.com/edithatogo/repository-standards/pull/819",
+        "source_revision": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
+        "tree": "d2389f9bbe94b1da188fb7cc66738a69dbfd5d77",
+        "parent_dependency": 805,
+        "independent_review": "closed",
+        "status": "independently_reviewed_dependent_draft_pending_hosted_receiving",
+        "receipt": "evidence/prompt-receiving-20261230/privacy-producer-819/receipt.json",
+        "initial_hosted_validation": "evidence/prompt-receiving-20261230/privacy-producer-hosted-validation-52763271387.json",
+        "initial_hosted_tests": 5178,
+        "initial_hosted_skips": 165,
+        "exact_source_hosted_replay": "Two-file independently accepted extension published; current hosted run must demonstrate exactly 23 source/copy tests with zero skips.",
+        "previous_source_revision": "bece7ad6715e221c784009b771fda8700c464b7e",
+        "publication_receipt": "evidence/prompt-receiving-20261230/privacy-producer-819/hosted-coverage-publication.json"
+      },
+      "native_source_full_validation": {
+        "kind": "local_offline_source_validation",
+        "tests_passed": 998,
+        "subtests_passed": 1571,
+        "skips": 9,
+        "warnings": 2,
+        "test_seconds": 78.96,
+        "strict_typed_modules": 8,
+        "native_calls": 0,
+        "actual_benchmark_scoring": false,
+        "receipt": "evidence/prompt-receiving-20261230/native-final-full-validation.json",
+        "hosted_receiving_still_required": true
+      },
+      "repository_standards_candidate_tree": "95958630bdc9671b392c1f1e468dc1fe366fd720",
+      "repository_standards_received_base": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+      "repository_standards_composition_receipt": "evidence/prompt-receiving-20261230/rs-527fa-reconciliation.json",
+      "rs_hosted_policy_scope": "Historical candidate 0838f5c5395861aa932788e16948e42465dc267f; does not attest the later composed head.",
+      "published_source_revision_scope": "Last published ancestor observed while freezing this additive candidate; final candidate identity is bound by its Git commit and subsequent Actions receipts.",
+      "cadence_refresh": {
+        "observed_at": "2026-12-30T14:18:46Z",
+        "receipt": "evidence/prompt-receiving-20261230/cadence-refresh-20261230.json",
+        "latest_natural_run": 52701969788,
+        "newer_natural_maintenance_run_found": false,
+        "model_executed_in_latest_run": false,
+        "strict_twice_daily_semantic_service_verified": false
       }
     }
   },

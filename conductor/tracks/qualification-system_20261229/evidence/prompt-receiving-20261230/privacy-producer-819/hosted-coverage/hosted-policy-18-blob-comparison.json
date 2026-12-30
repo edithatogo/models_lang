@@ -1,0 +1,272 @@
+[
+  {
+    "candidate": {
+      "blob": "480c8d6128b132aed116735506e324fc838236f6",
+      "sha256": "4eca2af0a4db2411acb8a56f060d6a03491c15a041215f892ade65a6f9983bd1",
+      "bytes": 78022
+    },
+    "checkout": {
+      "blob": "480c8d6128b132aed116735506e324fc838236f6",
+      "sha256": "4eca2af0a4db2411acb8a56f060d6a03491c15a041215f892ade65a6f9983bd1",
+      "bytes": 78022
+    },
+    "path": "conductor/tracks/privacy_secrets_rollout_20261110/plan.md",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "687ca398c2c4a5a0862224f9c1b2a2adeb7571e1",
+      "sha256": "7a34e12c0c8365a97e5f3331e913831fc8bbd607c9945b16f9df82dc854c31d9",
+      "bytes": 60706
+    },
+    "checkout": {
+      "blob": "687ca398c2c4a5a0862224f9c1b2a2adeb7571e1",
+      "sha256": "7a34e12c0c8365a97e5f3331e913831fc8bbd607c9945b16f9df82dc854c31d9",
+      "bytes": 60706
+    },
+    "path": "privacy/models-lang-prompt-source-review-20261230.json",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "42123a3883b0d48a94555e16493f6bf596d0be29",
+      "sha256": "f04b3026a40c4f1beed7b5647427cde2af70cae0579c871bd25044b78bf7592f",
+      "bytes": 11854
+    },
+    "checkout": {
+      "blob": "42123a3883b0d48a94555e16493f6bf596d0be29",
+      "sha256": "f04b3026a40c4f1beed7b5647427cde2af70cae0579c871bd25044b78bf7592f",
+      "bytes": 11854
+    },
+    "path": "privacy/models-lang-prompt-source-review-20261230.md",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "68b64878d9f79a07eed07568463c7666464f2c6a",
+      "sha256": "c085889dd432f5d56dbb3af1a524d406403584ffdb890f996115b75234de764a",
+      "bytes": 745969
+    },
+    "checkout": {
+      "blob": "68b64878d9f79a07eed07568463c7666464f2c6a",
+      "sha256": "c085889dd432f5d56dbb3af1a524d406403584ffdb890f996115b75234de764a",
+      "bytes": 745969
+    },
+    "path": "privacy/reviewed-findings.json",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "afdf3156eecfabd54ce0a0a6e0db35d41645e09f",
+      "sha256": "398c07db9c9b7f9739e41384682c2d3eb44de3b017d1b472932d98a346a7aea0",
+      "bytes": 34541
+    },
+    "checkout": {
+      "blob": "afdf3156eecfabd54ce0a0a6e0db35d41645e09f",
+      "sha256": "398c07db9c9b7f9739e41384682c2d3eb44de3b017d1b472932d98a346a7aea0",
+      "bytes": 34541
+    },
+    "path": "privacy/reviewed-findings.md",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "1ff2715bb3166c4afd971ea9b9070adc716c1bb2",
+      "sha256": "a778446234e5566784a7aa23418ca2610ee7c99dd42b9202c801be6aac60370a",
+      "bytes": 571394
+    },
+    "checkout": {
+      "blob": "1ff2715bb3166c4afd971ea9b9070adc716c1bb2",
+      "sha256": "a778446234e5566784a7aa23418ca2610ee7c99dd42b9202c801be6aac60370a",
+      "bytes": 571394
+    },
+    "path": "privacy/reviewed-merge-copies.json",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "8ec20efdc526981ac6ecf4e84448231a9b451a4a",
+      "sha256": "f8180c51858fce762caab095f2471827319cbd660382a57ab4be533f5e40d4d7",
+      "bytes": 25771
+    },
+    "checkout": {
+      "blob": "8ec20efdc526981ac6ecf4e84448231a9b451a4a",
+      "sha256": "f8180c51858fce762caab095f2471827319cbd660382a57ab4be533f5e40d4d7",
+      "bytes": 25771
+    },
+    "path": "scripts/secrets_scan.py",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "bc71a1ed99c8dbdf6cfa5221bd852dc9a8be0f1d",
+      "sha256": "fd6a7d42f3974ef065671c465f52bbc447cb3f5a690843eeda629fb735b032d9",
+      "bytes": 19545
+    },
+    "checkout": {
+      "blob": "bc71a1ed99c8dbdf6cfa5221bd852dc9a8be0f1d",
+      "sha256": "fd6a7d42f3974ef065671c465f52bbc447cb3f5a690843eeda629fb735b032d9",
+      "bytes": 19545
+    },
+    "path": "tests/test_models_lang_metadata_review.py",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "18f632ad7e2e46761ab9767fffe06722b57d3517",
+      "sha256": "71ba965b6303380872a9b900180152d564740f43db00064ac5f17d047144e527",
+      "bytes": 5277
+    },
+    "checkout": {
+      "blob": "18f632ad7e2e46761ab9767fffe06722b57d3517",
+      "sha256": "71ba965b6303380872a9b900180152d564740f43db00064ac5f17d047144e527",
+      "bytes": 5277
+    },
+    "path": "tests/test_models_lang_native_receiving_review.py",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "5f9cd2994370d4716730e49131c068658d643d1d",
+      "sha256": "3c0ec27182932fb52cef7e9b954bbbee2f83b83580db43025414657d44f79d2c",
+      "bytes": 8960
+    },
+    "checkout": {
+      "blob": "5f9cd2994370d4716730e49131c068658d643d1d",
+      "sha256": "3c0ec27182932fb52cef7e9b954bbbee2f83b83580db43025414657d44f79d2c",
+      "bytes": 8960
+    },
+    "path": "tests/test_secrets_digitalequity_review.py",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "a4b0710e324e5d25cd48ced4a3c1ae634d73b2e8",
+      "sha256": "3e275da2281d6b9df748345150fba83cf32910936d9f9de33b237e4e9af78093",
+      "bytes": 4516
+    },
+    "checkout": {
+      "blob": "a4b0710e324e5d25cd48ced4a3c1ae634d73b2e8",
+      "sha256": "3e275da2281d6b9df748345150fba83cf32910936d9f9de33b237e4e9af78093",
+      "bytes": 4516
+    },
+    "path": "tests/test_secrets_glkvm_producer_prerequisite.py",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "395d498d08845f7010f1894bc5b1748394860177",
+      "sha256": "bd9b411b6c114a3f77d1d37939d01bc4aa68a8f62545ad5c87961940c9f37494",
+      "bytes": 14146
+    },
+    "checkout": {
+      "blob": "395d498d08845f7010f1894bc5b1748394860177",
+      "sha256": "bd9b411b6c114a3f77d1d37939d01bc4aa68a8f62545ad5c87961940c9f37494",
+      "bytes": 14146
+    },
+    "path": "tests/test_secrets_glkvm_source_review.py",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "ad7b895cfa753a124cb76fe9108c58ffef562e31",
+      "sha256": "87c4fa82acfe78e2d5d9d91a4aa35ac15bdafa5995c7e58a118980a152fc1749",
+      "bytes": 5210
+    },
+    "checkout": {
+      "blob": "ad7b895cfa753a124cb76fe9108c58ffef562e31",
+      "sha256": "87c4fa82acfe78e2d5d9d91a4aa35ac15bdafa5995c7e58a118980a152fc1749",
+      "bytes": 5210
+    },
+    "path": "tests/test_secrets_models_lang_d03_receiving_review.py",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "fbc6f0e021fd19f84369e101bda4dc389bc7a85d",
+      "sha256": "7177d5df3c0a376dd48cc2bd35bf42ea090067024b93db71afd0746043bab803",
+      "bytes": 13268
+    },
+    "checkout": {
+      "blob": "fbc6f0e021fd19f84369e101bda4dc389bc7a85d",
+      "sha256": "7177d5df3c0a376dd48cc2bd35bf42ea090067024b93db71afd0746043bab803",
+      "bytes": 13268
+    },
+    "path": "tests/test_secrets_models_lang_d03_source_review.py",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "d76347e9affaf910938e97e22c715efcb73dd947",
+      "sha256": "7b8bb88e1b9dc0da960703bed4d20a80581bc7e501b094c834c102e678cf322c",
+      "bytes": 12078
+    },
+    "checkout": {
+      "blob": "d76347e9affaf910938e97e22c715efcb73dd947",
+      "sha256": "7b8bb88e1b9dc0da960703bed4d20a80581bc7e501b094c834c102e678cf322c",
+      "bytes": 12078
+    },
+    "path": "tests/test_secrets_models_lang_greedy_receiving.py",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "ebbad1d19fda2448471a5d280b0468c69fd34816",
+      "sha256": "905293a4dbf75a4a9f5803cb353078fe1e9a3a1f4da2c818eb2add48c057e979",
+      "bytes": 17662
+    },
+    "checkout": {
+      "blob": "ebbad1d19fda2448471a5d280b0468c69fd34816",
+      "sha256": "905293a4dbf75a4a9f5803cb353078fe1e9a3a1f4da2c818eb2add48c057e979",
+      "bytes": 17662
+    },
+    "path": "tests/test_secrets_models_lang_prompt_source_review.py",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "f3f20c0d146a4fe6f2324dcad013cae918cedcb0",
+      "sha256": "09fd78919b592db35348f358df8a4222db7ae8e0e55c802faf74896c64752089",
+      "bytes": 14405
+    },
+    "checkout": {
+      "blob": "f3f20c0d146a4fe6f2324dcad013cae918cedcb0",
+      "sha256": "09fd78919b592db35348f358df8a4222db7ae8e0e55c802faf74896c64752089",
+      "bytes": 14405
+    },
+    "path": "tests/test_secrets_models_lang_sampled_review.py",
+    "identical": true,
+    "matches_original_review": true
+  },
+  {
+    "candidate": {
+      "blob": "0e60b591c3a81941344d726eca2a5e80c7f5e9d6",
+      "sha256": "d6d448b82c496903dd127d96bac8d6803d7a454c27946adea0069bbc9861e6d9",
+      "bytes": 56398
+    },
+    "checkout": {
+      "blob": "0e60b591c3a81941344d726eca2a5e80c7f5e9d6",
+      "sha256": "d6d448b82c496903dd127d96bac8d6803d7a454c27946adea0069bbc9861e6d9",
+      "bytes": 56398
+    },
+    "path": "tests/test_secrets_scan.py",
+    "identical": true,
+    "matches_original_review": true
+  }
+]

@@ -1,0 +1,672 @@
+{
+  "schema_version": "1.0",
+  "tool": "agent_preflight",
+  "mode": "changed-only",
+  "base_ref": "ab8a368bbb03b17ff3709d27b2df08cfa6553f63",
+  "effective_base_ref": "ab8a368bbb03b17ff3709d27b2df08cfa6553f63",
+  "generated_at": "2026-12-30T13:43:25+00:00",
+  "python_executable": "/workspace/scratch/68392748755f/repository-standards/.venv/bin/python",
+  "python_version": "3.15.1",
+  "changed_files": [
+    ".github/workflows/coverage-evidence.yml",
+    ".github/workflows/data-ci.yml",
+    ".github/workflows/docs-ci.yml",
+    ".github/workflows/latex-ci.yml",
+    ".github/workflows/maintenance-hosted.yml",
+    ".github/workflows/node-ci.yml",
+    ".github/workflows/python-ci.yml",
+    ".github/workflows/python-quality.yml",
+    ".github/workflows/python-test.yml",
+    ".github/workflows/reusable-ai-sec-apple.yml",
+    ".github/workflows/reusable-ai-sec-dapane.yml",
+    ".github/workflows/reusable-ai-sec-pipeline.yml",
+    ".github/workflows/reusable-ast-autofix.yml",
+    ".github/workflows/reusable-cargo-machete.yml",
+    ".github/workflows/reusable-knip.yml",
+    ".github/workflows/reusable-merge-conflict-reconcile-uv.yml",
+    ".github/workflows/reusable-merge-conflict-reconcile.yml",
+    ".github/workflows/reusable-opengrep-sast.yml",
+    ".github/workflows/reusable-repository-maintenance.yml",
+    ".github/workflows/reusable-vulture.yml",
+    ".github/workflows/rust-audit.yml",
+    ".github/workflows/rust-ci.yml",
+    ".github/workflows/rust-dependency-policy.yml",
+    ".github/workflows/typst-ci.yml",
+    "conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-20261230.json",
+    "conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-dependency-repair-handoff-20261230.json",
+    "conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-dependency-repair-observation-20261230.json",
+    "conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-hosted-20261230.json",
+    "conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-panel-20261230.json",
+    "conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-receiving-policy-20261230.json",
+    "conductor/tracks/deterministic_maintenance_hardening_20261228/plan.md",
+    "conductor/tracks/privacy_secrets_rollout_20261110/plan.md",
+    "privacy/models-lang-d03-receiving-review-20261230.json",
+    "privacy/models-lang-d03-receiving-review-20261230.md",
+    "privacy/models-lang-greedy-receiving-review-20261230.json",
+    "privacy/models-lang-greedy-receiving-review-20261230.md",
+    "privacy/models-lang-greedy-secret-classification.json",
+    "privacy/models-lang-greedy-secret-classification.md",
+    "privacy/models-lang-prompt-source-review-20261230.json",
+    "privacy/models-lang-prompt-source-review-20261230.md",
+    "privacy/reviewed-findings.json",
+    "privacy/reviewed-findings.md",
+    "privacy/reviewed-merge-copies.json",
+    "scripts/secrets_scan.py",
+    "tests/test_deterministic_maintenance_phase1.py",
+    "tests/test_merge_conflict_automation.py",
+    "tests/test_models_lang_metadata_review.py",
+    "tests/test_models_lang_native_receiving_review.py",
+    "tests/test_secrets_digitalequity_review.py",
+    "tests/test_secrets_glkvm_producer_prerequisite.py",
+    "tests/test_secrets_glkvm_source_review.py",
+    "tests/test_secrets_models_lang_d03_receiving_review.py",
+    "tests/test_secrets_models_lang_d03_source_review.py",
+    "tests/test_secrets_models_lang_greedy_receiving.py",
+    "tests/test_secrets_models_lang_prompt_source_review.py",
+    "tests/test_secrets_models_lang_sampled_review.py",
+    "tests/test_secrets_scan.py"
+  ],
+  "routing": {
+    "clean_stdlib_tests": true,
+    "blob_pin_integrity": true,
+    "workflow_hygiene": true,
+    "conductor_coherence": true,
+    "compileall_and_diff": true,
+    "modified_pinned_files": []
+  },
+  "overall_status": "pass",
+  "passed": true,
+  "total_duration_s": 18.4623,
+  "checks": [
+    {
+      "name": "clean_stdlib_tests",
+      "status": "pass",
+      "applicable": true,
+      "duration_s": 11.6828,
+      "detail": "13/13 isolated test module(s) passed",
+      "items": [
+        {
+          "target": "tests/test_deterministic_maintenance_phase1.py",
+          "module": "test_deterministic_maintenance_phase1",
+          "isolation_mode": "policy_guarded",
+          "approved_deps": [
+            "yaml"
+          ],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 5,
+          "duration_s": 1.2998,
+          "detail": "Ran 5 tests under isolated policy-guarded Python (-I -W error, approved=yaml)"
+        },
+        {
+          "target": "tests/test_merge_conflict_automation.py",
+          "module": "test_merge_conflict_automation",
+          "isolation_mode": "policy_guarded",
+          "approved_deps": [
+            "yaml"
+          ],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 17,
+          "duration_s": 0.4658,
+          "detail": "Ran 17 tests under isolated policy-guarded Python (-I -W error, approved=yaml)"
+        },
+        {
+          "target": "tests/test_models_lang_metadata_review.py",
+          "module": "test_models_lang_metadata_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 12,
+          "duration_s": 0.7625,
+          "detail": "Ran 12 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_models_lang_native_receiving_review.py",
+          "module": "test_models_lang_native_receiving_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 3,
+          "duration_s": 0.6891,
+          "detail": "Ran 3 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_digitalequity_review.py",
+          "module": "test_secrets_digitalequity_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 5,
+          "duration_s": 0.6068,
+          "detail": "Ran 5 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_glkvm_producer_prerequisite.py",
+          "module": "test_secrets_glkvm_producer_prerequisite",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 3,
+          "duration_s": 0.493,
+          "detail": "Ran 3 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_glkvm_source_review.py",
+          "module": "test_secrets_glkvm_source_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 6,
+          "duration_s": 0.7116,
+          "detail": "Ran 6 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_models_lang_d03_receiving_review.py",
+          "module": "test_secrets_models_lang_d03_receiving_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 4,
+          "duration_s": 0.7631,
+          "detail": "Ran 4 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_models_lang_d03_source_review.py",
+          "module": "test_secrets_models_lang_d03_source_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 8,
+          "duration_s": 0.5813,
+          "detail": "Ran 8 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_models_lang_greedy_receiving.py",
+          "module": "test_secrets_models_lang_greedy_receiving",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 7,
+          "duration_s": 0.7598,
+          "detail": "Ran 7 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_models_lang_prompt_source_review.py",
+          "module": "test_secrets_models_lang_prompt_source_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 10,
+          "duration_s": 0.6985,
+          "detail": "Ran 10 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_models_lang_sampled_review.py",
+          "module": "test_secrets_models_lang_sampled_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 7,
+          "duration_s": 0.551,
+          "detail": "Ran 7 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_scan.py",
+          "module": "test_secrets_scan",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 47,
+          "duration_s": 2.9427,
+          "detail": "Ran 47 tests under isolated stdlib Python (-I -S -W error)"
+        }
+      ]
+    },
+    {
+      "name": "blob_pin_integrity",
+      "status": "pass",
+      "applicable": true,
+      "duration_s": 1.4646,
+      "detail": "17/17 blob-pin/integrity check(s) passed",
+      "items": [
+        {
+          "kind": "blob_pin",
+          "target": ".github/workflows/inventory-telemetry-coverage.yml",
+          "status": "pass",
+          "actual_sha": "ccdd8f6979d72e960dac57c962dd000e50a6f614",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": ".github/workflows/model-catalogue-surveillance.yml",
+          "status": "pass",
+          "actual_sha": "c6761a05c6c8cdabcf61d85eb7d1d36adc3b9f9d",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": ".github/workflows/pr-integration-plan.yml",
+          "status": "pass",
+          "actual_sha": "055b592a37855995789daeb528558b1ba2732053",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/bounded_process.py",
+          "status": "pass",
+          "actual_sha": "920ce8ee81d9bd5c15dbb5fa73e95926884c48eb",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/free_inference.py",
+          "status": "pass",
+          "actual_sha": "d538884c57ce5a548b9320a1c726da876b5dabb5",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/inventory_coverage.py",
+          "status": "pass",
+          "actual_sha": "86b5442179f513358dbc33c7f7fb6564c6919dda",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/model_candidate_review.py",
+          "status": "pass",
+          "actual_sha": "dc2efee50d958fc2dc1ea76168bb9e6ac20fb114",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/model_catalogue_watch.py",
+          "status": "pass",
+          "actual_sha": "b2dbd23985a8d87799541941c6208ef3173b020e",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/paired_maintenance_evaluation.py",
+          "status": "pass",
+          "actual_sha": "439044bfb1be025ecc52f6c8178a07388385ecfa",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/pr_integration_plan.py",
+          "status": "pass",
+          "actual_sha": "27a07585bd9fcea7e7665154285a973b78ffa24e",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "tests/test_free_inference.py",
+          "status": "pass",
+          "actual_sha": "a3bcbe52ebe7d202b2cd49d0db64b883a376e52f",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "tests/test_inventory_coverage.py",
+          "status": "pass",
+          "actual_sha": "7785e17e520f28e3a6f82a811f082294a67898de",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "tests/test_model_catalogue_watch.py",
+          "status": "pass",
+          "actual_sha": "a4e7c20dfe5d6786ee0bc7142e15b25457e65ce2",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "tests/test_pr_integration_plan.py",
+          "status": "pass",
+          "actual_sha": "e8fe87cdbfae7e1fdeeffbb76e0b677860b60124",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "target": "tests/test_inventory_coverage_receipt.py",
+          "module": "test_inventory_coverage_receipt",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 13,
+          "duration_s": 0.4255,
+          "detail": "Ran 13 tests (-W error)",
+          "kind": "integrity_test"
+        },
+        {
+          "target": "tests/test_model_catalogue_evidence.py",
+          "module": "test_model_catalogue_evidence",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 20,
+          "duration_s": 0.6537,
+          "detail": "Ran 20 tests (-W error)",
+          "kind": "integrity_test"
+        },
+        {
+          "target": "tests/test_registry_integrity.py",
+          "module": "test_registry_integrity",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 8,
+          "duration_s": 0.383,
+          "detail": "Ran 8 tests (-W error)",
+          "kind": "integrity_test"
+        }
+      ]
+    },
+    {
+      "name": "workflow_hygiene",
+      "status": "pass",
+      "applicable": true,
+      "duration_s": 3.2687,
+      "detail": "26/26 workflow hygiene check(s) passed",
+      "items": [
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/coverage-evidence.yml",
+          "status": "pass",
+          "external_uses": 2,
+          "detail": "All 2 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/data-ci.yml",
+          "status": "pass",
+          "external_uses": 6,
+          "detail": "All 6 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/docs-ci.yml",
+          "status": "pass",
+          "external_uses": 2,
+          "detail": "All 2 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/latex-ci.yml",
+          "status": "pass",
+          "external_uses": 3,
+          "detail": "All 3 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/maintenance-hosted.yml",
+          "status": "pass",
+          "external_uses": 6,
+          "detail": "All 6 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/node-ci.yml",
+          "status": "pass",
+          "external_uses": 6,
+          "detail": "All 6 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/python-ci.yml",
+          "status": "pass",
+          "external_uses": 6,
+          "detail": "All 6 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/python-quality.yml",
+          "status": "pass",
+          "external_uses": 5,
+          "detail": "All 5 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/python-test.yml",
+          "status": "pass",
+          "external_uses": 2,
+          "detail": "All 2 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/reusable-ai-sec-apple.yml",
+          "status": "pass",
+          "external_uses": 0,
+          "detail": "All 0 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/reusable-ai-sec-dapane.yml",
+          "status": "pass",
+          "external_uses": 8,
+          "detail": "All 8 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/reusable-ai-sec-pipeline.yml",
+          "status": "pass",
+          "external_uses": 6,
+          "detail": "All 6 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/reusable-ast-autofix.yml",
+          "status": "pass",
+          "external_uses": 1,
+          "detail": "All 1 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/reusable-cargo-machete.yml",
+          "status": "pass",
+          "external_uses": 1,
+          "detail": "All 1 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/reusable-knip.yml",
+          "status": "pass",
+          "external_uses": 1,
+          "detail": "All 1 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/reusable-merge-conflict-reconcile-uv.yml",
+          "status": "pass",
+          "external_uses": 2,
+          "detail": "All 2 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/reusable-merge-conflict-reconcile.yml",
+          "status": "pass",
+          "external_uses": 3,
+          "detail": "All 3 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/reusable-opengrep-sast.yml",
+          "status": "pass",
+          "external_uses": 3,
+          "detail": "All 3 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/reusable-repository-maintenance.yml",
+          "status": "pass",
+          "external_uses": 4,
+          "detail": "All 4 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/reusable-vulture.yml",
+          "status": "pass",
+          "external_uses": 1,
+          "detail": "All 1 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/rust-audit.yml",
+          "status": "pass",
+          "external_uses": 2,
+          "detail": "All 2 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/rust-ci.yml",
+          "status": "pass",
+          "external_uses": 3,
+          "detail": "All 3 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/rust-dependency-policy.yml",
+          "status": "pass",
+          "external_uses": 2,
+          "detail": "All 2 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/typst-ci.yml",
+          "status": "pass",
+          "external_uses": 3,
+          "detail": "All 3 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "target": "tests/test_ci_trigger_hygiene.py",
+          "module": "test_ci_trigger_hygiene",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 6,
+          "duration_s": 2.0824,
+          "detail": "Ran 6 tests (-W error)",
+          "kind": "workflow_test"
+        },
+        {
+          "target": "tests/test_workflow_pin_coherence.py",
+          "module": "test_workflow_pin_coherence",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 7,
+          "duration_s": 1.1829,
+          "detail": "Ran 7 tests (-W error)",
+          "kind": "workflow_test"
+        }
+      ]
+    },
+    {
+      "name": "conductor_coherence",
+      "status": "pass",
+      "applicable": true,
+      "duration_s": 1.7865,
+      "detail": "4/4 Conductor coherence check(s) passed",
+      "items": [
+        {
+          "kind": "conductor_views_audit",
+          "target": "scripts/sync_conductor_views.py",
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.0952,
+          "findings": [],
+          "detail": "audit_conductor clean (0 findings across 26 track(s))"
+        },
+        {
+          "kind": "conductor_runtime_audit",
+          "target": "scripts/conductor_runtime.py",
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.0829,
+          "errors": [],
+          "detail": "conductor_runtime.audit clean (0 errors)"
+        },
+        {
+          "target": "tests/test_conductor_runtime.py",
+          "module": "test_conductor_runtime",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 16,
+          "duration_s": 1.2299,
+          "detail": "Ran 16 tests (-W error)",
+          "kind": "conductor_test"
+        },
+        {
+          "target": "tests/test_sync_conductor_views.py",
+          "module": "test_sync_conductor_views",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 12,
+          "duration_s": 0.3779,
+          "detail": "Ran 12 tests (-W error)",
+          "kind": "conductor_test"
+        }
+      ]
+    },
+    {
+      "name": "compileall_and_diff",
+      "status": "pass",
+      "applicable": true,
+      "duration_s": 0.2079,
+      "detail": "4/4 compileall/diff check(s) passed",
+      "items": [
+        {
+          "kind": "compileall",
+          "targets": [
+            "scripts/secrets_scan.py",
+            "tests/test_deterministic_maintenance_phase1.py",
+            "tests/test_merge_conflict_automation.py",
+            "tests/test_models_lang_metadata_review.py",
+            "tests/test_models_lang_native_receiving_review.py",
+            "tests/test_secrets_digitalequity_review.py",
+            "tests/test_secrets_glkvm_producer_prerequisite.py",
+            "tests/test_secrets_glkvm_source_review.py",
+            "tests/test_secrets_models_lang_d03_receiving_review.py",
+            "tests/test_secrets_models_lang_d03_source_review.py",
+            "tests/test_secrets_models_lang_greedy_receiving.py",
+            "tests/test_secrets_models_lang_prompt_source_review.py",
+            "tests/test_secrets_models_lang_sampled_review.py",
+            "tests/test_secrets_scan.py"
+          ],
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.176,
+          "detail": "Compiled 14 Python target(s) cleanly"
+        },
+        {
+          "kind": "git_diff_check_worktree",
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.008,
+          "detail": "Clean whitespace check"
+        },
+        {
+          "kind": "git_diff_check_cached",
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.0115,
+          "detail": "Clean whitespace check"
+        },
+        {
+          "kind": "git_diff_check_branch",
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.0085,
+          "detail": "Clean whitespace check"
+        }
+      ]
+    }
+  ]
+}

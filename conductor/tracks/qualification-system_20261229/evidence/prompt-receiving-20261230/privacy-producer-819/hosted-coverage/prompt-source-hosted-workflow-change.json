@@ -1,0 +1,73 @@
+{
+  "base": "bece7ad6715e221c784009b771fda8700c464b7e",
+  "independent_review_report": {
+    "bytes": 9476,
+    "path": "/workspace/scratch/68392748755f/review-prompt-privacy-hosted-source.md",
+    "sha256": "93614d7181e063738a0d4d5406505c0afdf7548c4358dbe2cf8b890fdf20654e"
+  },
+  "local_commits": false,
+  "logs": [
+    {
+      "bytes": 25992,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-source-hosted-workflow-red.log",
+      "sha256": "739e667f97f0895e5559b23d9c4f1e20e8cf0863373a10f86418d4f295bc8aff"
+    },
+    {
+      "bytes": 1891,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-source-hosted-workflow-green.log",
+      "sha256": "0496aada891ba296b0ab453d57466160368d25f1dbade1b3bdb0f1639df63d9e"
+    },
+    {
+      "bytes": 4541,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-source-hosted-workflow-affected.log",
+      "sha256": "b9a5c1f3a722f4d12f6b7c37185c77c8b89a2feb91fff8adc0c79ce9d972fffb"
+    },
+    {
+      "bytes": 4127,
+      "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-source-hosted-workflow-preflight.json",
+      "sha256": "cdd71ca774c15cae06f1e22722919fa046fa2d0cb02e23a03e03500013b98e97"
+    }
+  ],
+  "original_hosted_skips": {
+    "actual_source_scanner": 2,
+    "source_evidence": 3
+  },
+  "parent_workflow_sha256": "c4544ea8c9f29c039ce11d902cabd70127e7a7b09d2f187b915d8d101edda2a3",
+  "patch": {
+    "applies_to_exact_base": true,
+    "bytes": 17261,
+    "path": "/workspace/scratch/68392748755f/privacy-investigation/prompt-source-hosted-workflow.patch",
+    "sha256": "852f4f9fc07e8b06e42c659f35a7f27be94fb305f20b4fe84b5f283121375db0"
+  },
+  "paths": [
+    {
+      "bytes": 6540,
+      "path": ".github/workflows/privacy-guard-tests.yml",
+      "sha256": "4ee1115ce65d08bca3377499e3a610d8e7e85717ab43cf01a455b07245231627"
+    },
+    {
+      "bytes": 12058,
+      "path": "tests/test_privacy_prompt_source_workflow.py",
+      "sha256": "1a2c19a04692c74d3264a5497a152ff485fd7bcc8ba3a71f6ad9021f330d3174"
+    }
+  ],
+  "permissions_runtime_and_timeouts_unchanged": true,
+  "prior_job_steps_preserved": true,
+  "prior_reviewed_files_preserved": 18,
+  "remote_writes": false,
+  "schema_version": 1,
+  "validation": {
+    "affected_failures": 0,
+    "affected_skips": 0,
+    "affected_tests": 24,
+    "exact_base_preflight_passed": true,
+    "hosted_exact_source_execution": "not_yet_executed",
+    "independent_elapsed_seconds": 0.541,
+    "independent_review": "accepted_no_open_findings",
+    "independent_tests": 9,
+    "new_test_failures": 0,
+    "new_test_skips": 0,
+    "new_tests": 9
+  },
+  "worktree": "/workspace/scratch/68392748755f/rs-prompt-privacy"
+}

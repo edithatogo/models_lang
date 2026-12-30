@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_revision": "602823f168b156ff3b670cb7f11789e0c618e57d",
+  "run_id": 52754044192,
+  "job_id": 163277937166,
+  "status": "failure",
+  "check": "Native starter (docs)",
+  "failure": "Unchanged npm upstream backport audit returned11 unreviewed package advisories",
+  "original_artifact_id": 18243606077,
+  "original_artifact": "rs-starter-docs-upstream-advisories-52754044192-1.zip",
+  "artifact_sha256": "ec77441a948833424aa223aa99f0201c057182259c0aced104c53b6133b35fbc",
+  "decoded_log_sha256": "7d2950de03c5241f2600f34bd3157c51c1b8908be15818b794c486b84c3d49f5",
+  "owner": "Repository Standards starter/npm security maintenance lane",
+  "next_action": "Independently review and repair the changed upstream package advisory set through the existing producer and starter qualification process. No waiver in this prompt work package.",
+  "prompt_source_affected": false,
+  "all_repository_ci_green": false,
+  "task_qualification_admitted": false
+}

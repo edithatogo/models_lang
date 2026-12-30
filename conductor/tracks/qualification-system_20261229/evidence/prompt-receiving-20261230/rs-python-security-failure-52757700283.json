@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "original_hosted_failure_and_exact_source_diagnosis",
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 814,
+  "source_revision": "0838f5c5395861aa932788e16948e42465dc267f",
+  "tested_merge_revision": "4194fe0906cf0cd61e2b16738cbeef47cf13de68",
+  "tested_tree": "78fd871e0eb50c52730954978b69b8160d6d4c2f",
+  "run_id": 52757700283,
+  "attempt": 1,
+  "job_id": 163290227256,
+  "job_conclusion": "failure",
+  "producer_revision": "e95df800eaa89dfe6962b955f3e6448e056d9493",
+  "artifact": {
+    "id": 18244382710,
+    "path": "rs-python-security-52757700283-1.zip",
+    "bytes": 3190,
+    "sha256": "a5db7a0853be016c8ffe33dc6aad72cb732902115db266494234fc5ce9cddbe3",
+    "original_archive_preserved": true
+  },
+  "decoded_log": {
+    "path": "rs-python-security-job-163290227256-failed.log.gz",
+    "decoded_bytes": 30912,
+    "decoded_sha256": "6a49051235469573a400ba977196ef8375af3377f9a74b638a62097453d001a4",
+    "transport_archive_claimed": false
+  },
+  "observed": {
+    "selected_files": 742,
+    "scanned_files": 742,
+    "skipped_files": 0,
+    "rule": "python_exec_rule-exec-used",
+    "total_occurrences": 4,
+    "reviewed_occurrences": 3,
+    "inactive_admissions": 1,
+    "native_exit_code": 0,
+    "policy_gate_exit_code": 1
+  },
+  "exact_mismatch": {
+    "finding_path": "scripts/merge_conflict_launch.py",
+    "finding_sha256": "b47783460dcc4ccf67096ccb62485d51af219d425c2277dd73c0e6b1eef9e763",
+    "launcher_and_eight_other_prerequisites_match": true,
+    "prerequisite_path": "scripts/merge_conflict_candidate.py",
+    "expected_sha256": "33072cb539e8d4289227965c1483ab4e1c09c374f229b8efee19978d36e52844",
+    "actual_sha256": "ef8424bc047656b421704a2e057de40f9dfff40e843ddc6602fb0584cdeaf0e8",
+    "received_change": "https://github.com/edithatogo/repository-standards/pull/813"
+  },
+  "owner": "existing conflict-loader source-admission producer work package",
+  "next_action": "Receive PR817 through its independent review and protected gates, then receive the owned consumer producer-pin adoption; refresh this candidate on received main and rerun applicable checks.",
+  "existing_fix": "https://github.com/edithatogo/repository-standards/pull/817",
+  "prompt_source_implicated": false,
+  "failure_waived": false,
+  "policy_weakened": false,
+  "native_prompt_execution": false
+}
