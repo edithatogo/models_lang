@@ -2,15 +2,31 @@
 
 ## Received development-wave observations
 
-The existing `repository-standards-d03-prompt-wave-v1` interface has now
-received actual Actions wrappers from runs52556989322 and52557143264 in the
-current evidence tranche. Their separate catalogue envelopes and original
-archives are described in the [native development receiving record](../conductor/tracks/qualification-system_20261229/native-development-receiving-20261229.md).
-The common offline gate validates all catalogue intakes; none grants task
-qualification. Original collector wrappers, raw reports and import receipts
-remain unchanged. Failure denominators, insertion order and Brier0–2 are
-preserved. The new complete native wave52557266059 requires its own exact
-profile receiving and hosted evaluation before a third report can be admitted.
+The existing `repository-standards-d03-prompt-wave-v1` interface preserves the
+actual Actions wrappers from runs 52556989322 and 52557143264. A third catalogue
+envelope now receives the completed replay
+[52572931483](https://github.com/edithatogo/models_lang/actions/runs/52572931483)
+of the complete native wave 52557266059. Its original wrapper, raw report,
+import and intake receipts, analysis manifest and original ZIP remain unchanged
+under `evidence/hosted-wave-intake-20261230/run-52572931483` in the existing track.
+The catalogue envelope changes only the report's repository-relative location.
+
+All 360 planned observations are retained: 20 base decisions, 20 rubric
+decisions, 64 pair observations and 256 ranking observations. Each Qwen ranking
+panel placed the relevant candidate first in all 12 authored positive families;
+the lexical comparator did so in six. Four no-match families remain separate.
+All eight conditional confirmation combinations have zero eligible families at
+the frozen 0.95 threshold. These are development findings with exploratory
+uncertainty, not independent task qualification or observed cascade benefit.
+
+The common offline gate validates every catalogue intake. None grants task
+qualification. Failure denominators, original insertion order and the
+consumer's Brier 0–2 definition remain intact. The existing command is:
+
+```sh
+consumer-evaluation-intake --root . \
+  --intake catalog/evaluations/repository-standards-d03-wave-52572931483.json --summary
+```
 
 
 Package source version 0.5.0 introduced an offline intake interface alongside the

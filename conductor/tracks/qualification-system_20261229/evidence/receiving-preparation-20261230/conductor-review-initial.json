@@ -1,0 +1,271 @@
+{
+  "review_kind": "read_only_final_conductor_reconciliation",
+  "base_revision": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+  "head_at_review": "33f36a36c690e4e836cdd16a1faf432214ef8b00",
+  "frozen_files": [
+    {
+      "path": "conductor/tracks/qualification-system_20261229/programme-status-20261229.json",
+      "bytes": 85008,
+      "sha256": "4ab94b417fcb8e35b92889f8aff17c103601b75cecc3d7a08361fbe4ab4b55dc"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/index.md",
+      "bytes": 47200,
+      "sha256": "277f3e2861e97e653879685051cb8f69b32187d48fcce6d04cc9a66ab77a2d92"
+    },
+    {
+      "path": "conductor/tracks/local-model-qualification_20261108/index.md",
+      "bytes": 61443,
+      "sha256": "f053f9d75c123c40744ea1504b4d33362d3518b3c43de02fd31d6ac3cdaf4641"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/qualification-receiving-20261230.md",
+      "bytes": 8169,
+      "sha256": "86c4362a08fea78a698beda5fb92101ce59e8c5d59ee9152802001aa84393c89"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/qs06-release-archive-20261229.md",
+      "bytes": 17274,
+      "sha256": "6b9a0a817b315bc77fa027288e66f9ef7ffe6ea1f82072edfc29d50d083f558d"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/administration-20261230/main-ruleset.json",
+      "bytes": 2742,
+      "sha256": "9bfdb61e4ee7783f26951bf3fac67bbec027621e0ce98d3bd0763a94b84b62c0"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "QS-01",
+      "status": "source-complete",
+      "criterion_sha256": "3244f94587a73e66346f13cb918281b123f667f9426b162e91b65bd857624ed3",
+      "checks": {
+        "machine_criterion_unchanged": true,
+        "markdown_criterion_unchanged": true,
+        "current_machine_matches_original_markdown": true,
+        "crosswalk_unchanged": true,
+        "crosswalk_matches_first_qs_table": true,
+        "source_unchanged": true,
+        "task_qualified_false": true,
+        "deployment_authorized_false": true
+      }
+    },
+    {
+      "id": "QS-02",
+      "status": "source-complete",
+      "criterion_sha256": "e220509b2b41d946de93cc21dde9050fc1691902de4d468c77f15fa781742c94",
+      "checks": {
+        "machine_criterion_unchanged": true,
+        "markdown_criterion_unchanged": true,
+        "current_machine_matches_original_markdown": true,
+        "crosswalk_unchanged": true,
+        "crosswalk_matches_first_qs_table": true,
+        "source_unchanged": true,
+        "task_qualified_false": true,
+        "deployment_authorized_false": true
+      }
+    },
+    {
+      "id": "QS-03",
+      "status": "blocked",
+      "criterion_sha256": "c719f042b531cb85faa667b80ded5432e42128504ec9e3e4177529a5ab4d855f",
+      "checks": {
+        "machine_criterion_unchanged": true,
+        "markdown_criterion_unchanged": true,
+        "current_machine_matches_original_markdown": true,
+        "crosswalk_unchanged": true,
+        "crosswalk_matches_first_qs_table": true,
+        "source_unchanged": true,
+        "task_qualified_false": true,
+        "deployment_authorized_false": true
+      }
+    },
+    {
+      "id": "QS-04",
+      "status": "blocked",
+      "criterion_sha256": "b3a7061cb4f666da26400f3a532aa9d48bc63a52e725d12d017359e59286df03",
+      "checks": {
+        "machine_criterion_unchanged": true,
+        "markdown_criterion_unchanged": true,
+        "current_machine_matches_original_markdown": true,
+        "crosswalk_unchanged": true,
+        "crosswalk_matches_first_qs_table": true,
+        "source_unchanged": true,
+        "task_qualified_false": true,
+        "deployment_authorized_false": true
+      }
+    },
+    {
+      "id": "QS-05",
+      "status": "blocked",
+      "criterion_sha256": "ccd87a5d36176f3c978724c4fe83915d3fd98f30164f953d8746bfaef7445f64",
+      "checks": {
+        "machine_criterion_unchanged": true,
+        "markdown_criterion_unchanged": true,
+        "current_machine_matches_original_markdown": true,
+        "crosswalk_unchanged": true,
+        "crosswalk_matches_first_qs_table": true,
+        "source_unchanged": true,
+        "task_qualified_false": true,
+        "deployment_authorized_false": true
+      }
+    },
+    {
+      "id": "QS-06",
+      "status": "blocked",
+      "criterion_sha256": "3c9494251b60fed5651b9c532a2a11cf38d5d9eb58c022a4865cd5c25d1f61b8",
+      "checks": {
+        "machine_criterion_unchanged": true,
+        "markdown_criterion_unchanged": true,
+        "current_machine_matches_original_markdown": true,
+        "crosswalk_unchanged": true,
+        "crosswalk_matches_first_qs_table": true,
+        "source_unchanged": true,
+        "task_qualified_false": true,
+        "deployment_authorized_false": true
+      }
+    },
+    {
+      "id": "C1",
+      "status": "source-complete",
+      "criterion_sha256": "9cb7a6d6a45010db8adc902ce5a7cd412c0f3117516fc29f8275f23fcd56fd63",
+      "checks": {
+        "machine_criterion_unchanged": true,
+        "markdown_criterion_unchanged": true,
+        "current_machine_matches_original_markdown": true,
+        "crosswalk_unchanged": true,
+        "crosswalk_matches_first_qs_table": true,
+        "source_unchanged": true,
+        "task_qualified_false": true,
+        "deployment_authorized_false": true
+      }
+    },
+    {
+      "id": "C2",
+      "status": "blocked",
+      "criterion_sha256": "287b76550082f7cbaa3a069194fdf11cfe949d41aa01f445190902d83ff2217e",
+      "checks": {
+        "machine_criterion_unchanged": true,
+        "markdown_criterion_unchanged": true,
+        "current_machine_matches_original_markdown": true,
+        "crosswalk_unchanged": true,
+        "crosswalk_matches_first_qs_table": true,
+        "source_unchanged": true,
+        "task_qualified_false": true,
+        "deployment_authorized_false": true
+      }
+    },
+    {
+      "id": "C3",
+      "status": "blocked",
+      "criterion_sha256": "a800225207984ee71e0d37f5baa6c91e8f327e372ac212bdda5d38b534393b89",
+      "checks": {
+        "machine_criterion_unchanged": true,
+        "markdown_criterion_unchanged": true,
+        "current_machine_matches_original_markdown": true,
+        "crosswalk_unchanged": true,
+        "crosswalk_matches_first_qs_table": true,
+        "source_unchanged": true,
+        "task_qualified_false": true,
+        "deployment_authorized_false": true
+      }
+    },
+    {
+      "id": "C4",
+      "status": "blocked",
+      "criterion_sha256": "a9e9bcac5394b15dd092ab2c2f47a13467280fb703b2b58108df45094431f46c",
+      "checks": {
+        "machine_criterion_unchanged": true,
+        "markdown_criterion_unchanged": true,
+        "current_machine_matches_original_markdown": true,
+        "crosswalk_unchanged": true,
+        "crosswalk_matches_first_qs_table": true,
+        "source_unchanged": true,
+        "task_qualified_false": true,
+        "deployment_authorized_false": true
+      }
+    },
+    {
+      "id": "C5",
+      "status": "blocked",
+      "criterion_sha256": "1b78f1126293f771311d2f12068c663ecfa314cd517a85bd4923433414c57ebf",
+      "checks": {
+        "machine_criterion_unchanged": true,
+        "markdown_criterion_unchanged": true,
+        "current_machine_matches_original_markdown": true,
+        "crosswalk_unchanged": true,
+        "crosswalk_matches_first_qs_table": true,
+        "source_unchanged": true,
+        "task_qualified_false": true,
+        "deployment_authorized_false": true
+      }
+    },
+    {
+      "id": "C6",
+      "status": "blocked",
+      "criterion_sha256": "02b900722c356b440975f7af5f2c6e3dafda4c5a690cb4c87bcc520f47d163b6",
+      "checks": {
+        "machine_criterion_unchanged": true,
+        "markdown_criterion_unchanged": true,
+        "current_machine_matches_original_markdown": true,
+        "crosswalk_unchanged": true,
+        "crosswalk_matches_first_qs_table": true,
+        "source_unchanged": true,
+        "task_qualified_false": true,
+        "deployment_authorized_false": true
+      }
+    },
+    {
+      "id": "C7",
+      "status": "blocked",
+      "criterion_sha256": "99cca3777ed606d4faad8788ad59a5749349fd705d87b962663b150ae18b434d",
+      "checks": {
+        "machine_criterion_unchanged": true,
+        "markdown_criterion_unchanged": true,
+        "current_machine_matches_original_markdown": true,
+        "crosswalk_unchanged": true,
+        "crosswalk_matches_first_qs_table": true,
+        "source_unchanged": true,
+        "task_qualified_false": true,
+        "deployment_authorized_false": true
+      }
+    }
+  ],
+  "ruleset_checks": {
+    "saved_ruleset_full_object_equal_live_api": true,
+    "owner_login_equals_live_repository": true,
+    "owner_id_equals_live_repository": true,
+    "active": true,
+    "exact_main": true,
+    "sole_owner_actor": true
+  },
+  "raw_api_receipts": [
+    {
+      "path": "/workspace/scratch/b7eff86470da/reviews/conductor-ruleset-live-api.json",
+      "bytes": 1432,
+      "sha256": "bfbef264fb269c05b0673ee191feaf3da8b186ef1b5bb4b175ca2361b9dbedeb"
+    },
+    {
+      "path": "/workspace/scratch/b7eff86470da/reviews/conductor-repository-live-api.json",
+      "bytes": 5658,
+      "sha256": "8747a2ca0b1c65c9de5eea5df1dda39980a627c753118c00d48c92faae948713"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "path": "conductor/tracks/local-model-qualification_20261108/index.md",
+      "lines": [
+        17,
+        20,
+        21,
+        22
+      ],
+      "finding": "The leading current C1-C7 status calls both 22 records (9 passed, 8 failed, 5 blocked) and 20 records (9 passed, 7 failed, 4 blocked) current. The latter paragraph also links the prior 20261229 receiving record.",
+      "impact": "A reader can use stale current counts omitting the new failed greedy and blocked DSpark observations.",
+      "requested_correction": "Update the current paragraph and its receiving-record link to the 20261230/22-record state, or explicitly mark the paragraph historical."
+    }
+  ],
+  "repository_files_modified": false,
+  "native_or_scoring_executed": false
+}

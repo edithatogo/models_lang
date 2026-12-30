@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "receiving_bundle_of_original_log_exported_bytes",
+  "run_id": 52737469376,
+  "job_id": 163222395001,
+  "source_revision": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+  "run_attempt": 1,
+  "run_url": "https://github.com/edithatogo/models_lang/actions/runs/52737469376",
+  "original_run_status": "failed",
+  "source_transport": "decoded GitHub job log returned by connector; UTF-8 bytes checked against retained response content",
+  "not_an_original_workflow_zip": true,
+  "complete_exported_originals": 139,
+  "json_files": 115,
+  "json_bytes": 447555,
+  "partial_diagnostic": "runtime-help.log; only original labelled excerpt retained; full bytes unavailable",
+  "verifier_independently_rerun": true,
+  "new_model_calls": 0,
+  "new_task_scoring": false,
+  "task_qualified": false,
+  "deployment_authorized": false,
+  "files": {
+    "device-inventory.json": {
+      "bytes": 6659,
+      "sha256": "17b3d5f2f4d2b69bda13141e17cafbd05c22ea86a64becacffcb08d7e6eac539",
+      "class": "original_exported_bytes"
+    },
+    "dflash2-receipt.json": {
+      "bytes": 19178,
+      "sha256": "f25b4f354c931d37e6b8e30c7a13e1bdcb2b66cdced16874b660923f025ae18a",
+      "class": "original_exported_bytes"
+    },
+    "diagnosis.md": {
+      "bytes": 11736,
+      "sha256": "180f48ede6d8fbd3bfea8366fc31de0bdacebd7fab0c5b51db389935f911fb68",
+      "class": "derived_verification"
+    },
+    "dspark-receipt.json": {
+      "bytes": 18268,
+      "sha256": "e924c66d19d66a5b2d54aaabae7bc8900b368a1993bc8d2183c743c32b4b5e5b",
+      "class": "original_exported_bytes"
+    },
+    "evidence-manifest.json": {
+      "bytes": 21208,
+      "sha256": "cc247fe2533fb1df22dba5b41ba1c77c625a7c5ad41e58423a8d056c07d83216",
+      "class": "original_exported_bytes"
+    },
+    "export-verification-manifest.json": {
+      "bytes": 48646,
+      "sha256": "49010e9524fe14d707863e08e39f685ebd17ebde898c0b1b9a69db917b44a61e",
+      "class": "derived_verification"
+    },
+    "greedy-52737469376-original-byte-receiving.zip": {
+      "bytes": 412045,
+      "sha256": "1862318682691bc1b2388ecfadacb64698f3db8cbbe24143971927c322b5e458",
+      "class": "receiving_container"
+    },
+    "native-evidence-verification.json": {
+      "bytes": 49300,
+      "sha256": "beeabd8fae0bac587000706a714e9d471da7749a6c8ac84f7ef7344c670c79d7",
+      "class": "derived_verification"
+    },
+    "native-summary.json": {
+      "bytes": 41117,
+      "sha256": "21e3c2d427b067749be69e1e12ca34a21e5effbc86193195130a1c43769f6eae",
+      "class": "original_exported_bytes"
+    },
+    "receipt.json": {
+      "bytes": 3285,
+      "sha256": "e3ebccb5899514afc57deec9a17b555bf8a4e67f5127f3b0ad0b5d0eaf83bed4",
+      "class": "original_exported_bytes"
+    },
+    "rights-review.json": {
+      "bytes": 502,
+      "sha256": "bde09ed51c4b92efda5d4fbe5e09766cd49f4a27de2cddb3cba583fe20e7304b",
+      "class": "original_exported_bytes"
+    }
+  }
+}

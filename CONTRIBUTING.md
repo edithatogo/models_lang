@@ -75,7 +75,7 @@ Follow the [account security policy](https://github.com/edithatogo/.github/blob/
 
 ## Licensing and conduct
 
-Preserve existing attribution and applicable source or package terms. This guide does not grant a new license. Submit only material you are entitled to contribute, and document unclear permissions before adding third-party content. Follow the [account code of conduct](https://github.com/edithatogo/.github/blob/main/CODE_OF_CONDUCT.md). This guide adds no CLA, mandatory sign-off, or relicensing condition.
+Original repository code uses [Apache License 2.0](LICENSE). Preserve existing attribution and applicable third-party source, model and dataset terms; see [licence scope](docs/licensing.md). Submit only material you are entitled to contribute, and document unclear permissions before adding third-party content. Follow the [account code of conduct](https://github.com/edithatogo/.github/blob/main/CODE_OF_CONDUCT.md). This guide adds no CLA or mandatory sign-off.
 
 ## Reference guidance
 
