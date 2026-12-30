@@ -206,7 +206,7 @@ def prepare(source_dir, output, *, groups_per_partition=8, cases_per_group=2):
         manifest = {"schema_version": 1, "dataset_id": "squad2-public-answerability-preparation", "version": "1.0.0",
                     "sources": [{"source_id": "squad2-" + name.split("-", 1)[0], "uri": expected["url"],
                         "revision": LOCK["publisher_revision"], "content": reference("originals/" + name),
-                        "licence_id": "CC-BY-SA-4.0", "licence": reference("source/CC-BY-SA-4.0.html"),
+                        "licence_id": "CC-BY-SA-4.0", "licence": reference("source/CC-BY-SA-4.0-legalcode.html"),
                         "rights_scope": "SQuAD 2.0 by Rajpurkar, Jia and Liang; publisher CC BY-SA 4.0. Original bytes unchanged; answerability selection/grouping is an attributed adaptation retaining share-alike terms. Exact scope remains subject to receiving review."}
                         for name, expected in ASSETS.items()],
                     "label_definitions": {"squad2-answerability-v1": {"version": "1.0.0", "task_type": "classification",

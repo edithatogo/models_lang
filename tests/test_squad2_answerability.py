@@ -99,7 +99,7 @@ def test_repeat_is_byte_reproducible_and_preserves_terms(intake, tmp_path):
     for path in sorted((tmp_path / "a").rglob("*")):
         if path.is_file():
             assert path.read_bytes() == (tmp_path / "b" / path.relative_to(tmp_path / "a")).read_bytes()
-    terms = "source/CC-BY-SA-4.0.html"
+    terms = "source/CC-BY-SA-4.0-legalcode.html"
     assert (tmp_path / "a/dataset" / terms).read_bytes() == (module.PREPARATION / terms).read_bytes()
     lineage = json.loads((tmp_path / "a/lineage.json").read_bytes())
     original_ids = [identity for group in lineage["groups"] for article in group["original_articles"]
@@ -108,6 +108,33 @@ def test_repeat_is_byte_reproducible_and_preserves_terms(intake, tmp_path):
     for name, expected in a["files"].items():
         raw = (tmp_path / "a" / name).read_bytes()
         assert len(raw) == expected["size_bytes"] and hashlib.sha256(raw).hexdigest() == expected["sha256"]
+
+
+def test_prepared_terms_keep_complete_legal_spans_without_web_contact_wrappers(intake, tmp_path):
+    module, _, _, _ = intake
+    output = tmp_path / "prepared"
+    receipt, manifest = prepared(intake, output)
+    terms = "source/CC-BY-SA-4.0-legalcode.html"
+    publisher = "source/publisher-dataset-licence.txt"
+    assert {source["licence"]["path"] for source in manifest["sources"]} == {terms}
+    metadata = {item["path"]: item for item in module.LOCK["metadata_files"]}
+    # Independently reviewed original spans include the complete legal code,
+    # closing CC0/trademark notice, and publisher dataset terms/download links.
+    for name, length, sha in [
+        (terms, 27150, "c161e4cb6767afbb17dc2fecb51e33da30deee720af0ef5f7f6cfd44ed0be865"),
+        (publisher, 562, "daf64046e7c42fe96a2b71fc16ddc3a65151da46c3ddb5b54f24ae13caa1602c"),
+    ]:
+        raw = (output / "dataset" / name).read_bytes()
+        body = raw[metadata[name]["derivation"]["prefix_bytes"]:]
+        assert len(body) == length and hashlib.sha256(body).hexdigest() == sha
+        assert metadata[name]["representation"] == "deterministic_derivative"
+    for old in ("source/CC-BY-SA-4.0.html", "source/publisher-index.pug"):
+        assert not (output / "dataset" / old).exists()
+        assert "dataset/" + old not in receipt["files"]
+    notice = (output / "dataset/source/publisher-code-LICENSE").read_bytes()
+    assert hashlib.sha256(notice).hexdigest() == "9c92e90621a47dc8508ddd78f0ee41a7b6a8fd5d37fd00709ff1c6eb1a7d7019"
+    assert receipt["validation"]["status"] == "blocked"
+    assert receipt["model_executed"] is receipt["task_qualified"] is receipt["deployment_authorized"] is False
 
 
 def test_group_selection_and_membership_ignore_all_reference_labels(intake):

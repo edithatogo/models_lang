@@ -1,0 +1,14 @@
+Deterministic derivative: exact publisher dataset-licence and download-statement excerpt.
+Attribution: SQuAD 2.0 by Pranav Rajpurkar, Robin Jia and Percy Liang; Stanford NLP.
+Original source identity and byte span: ../source-lock.json. The publisher source MIT notice is retained unchanged in publisher-code-LICENSE.
+              p 
+                | Download a copy of the dataset (distributed under the  
+                a(href="http://creativecommons.org/licenses/by-sa/4.0/legalcode") CC BY-SA 4.0
+                |  license):
+                ul.list-unstyled
+                  li
+                    a.btn.actionBtn.inverseBtn(href="/dataset/train-v2.0.json", download)
+                      | Training Set v2.0 (40 MB)
+                  li
+                    a.btn.actionBtn.inverseBtn(href="/dataset/dev-v2.0.json", download)
+                      | Dev Set v2.0 (4 MB)

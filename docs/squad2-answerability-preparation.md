@@ -45,13 +45,45 @@ public file called `dev` retains that upstream designation throughout this
 preparation; hidden test labels are not requested.
 
 The pinned [publisher page source](https://github.com/rajpurkar/SQuAD-explorer/blob/eee5fdbf62f8613a7812b03419e6b29617b74fd1/views/index.pug)
-declares the dataset **CC BY-SA 4.0**. The exact page source, its separate MIT
-code licence, the checksum table and the
-[official licence text](https://github.com/creativecommons/creativecommons.org/blob/7f5253347532fc0cb6cf51d78a7085d081fb4216/docroot/legalcode/by-sa_4.0.html)
-are retained with byte counts and SHA-256 digests. The three publisher/TFDS
-Git blobs were reproduced against original directory/file metadata. For the
-CC HTML, its local Git blob digest is recorded, but the connector did not
-expose a separate publisher blob to compare; the source lock says so.
+declares the dataset **CC BY-SA 4.0**. The public preparation now carries two
+explicitly labelled deterministic derivatives instead of complete web-page
+wrappers:
+
+| Public derivative | Unchanged original span | Retained content |
+| --- | --- | --- |
+| [CC legal-code fragment](../catalog/datasets/squad2-answerability-20261230/source/CC-BY-SA-4.0-legalcode.html) | Original lines 172–404; zero-based bytes `[13647, 40797)` | Complete title, introductory disclaimers, sections 1–8, closing CC0/trademark/not-party notice and language links |
+| [Publisher statement excerpt](../catalog/datasets/squad2-answerability-20261230/source/publisher-dataset-licence.txt) | Original lines 145–155; zero-based bytes `[5587, 6149)` | Exact dataset licence statement and explicit train/dev v2.0 download links |
+
+Each file consists only of a declared UTF-8 label prefix followed by its exact
+original byte span. No legal text is rewritten, and no suffix is added. The
+source lock separately records the current derivative size/SHA-256/Git blob,
+original whole-page identity and URL, source span, body hash and prefix length.
+The CC closing notice after the original `Legalcode End` marker is retained.
+The [publisher-code MIT notice](../catalog/datasets/squad2-answerability-20261230/source/publisher-code-LICENSE)
+and TFDS checksum table remain byte-identical. For the original CC HTML,
+`publisher_blob_compared` remains false: local span verification is not a new
+remote publisher-blob comparison. The original publisher/TFDS comparisons remain
+recorded separately from the derived local blobs.
+
+Before replacing the public whole-page copies, their exact bytes and the original
+source lock were verified against the existing private Library archive
+`models-lang-squad2-source-preparation-20261230.zip`, SHA-256
+`7880444c98cadc3268bb4c6c818c315481497c06f658b85d1491dd3633fd39f0`.
+The unchanged original CC HTML is 44,855 bytes, SHA-256
+`d48546c6161cd2698445d184a859363a2436a6a3bcda655564730e3861e74a9e`;
+the publisher page source is 8,905 bytes, SHA-256
+`f576095c38cb63a7d110442bdd17bc6877f46a51a96af6d8f06ec09d20ccd886`.
+Original immutable upstream URLs/revisions and these original hashes remain in
+the source lock. Private retention and historical Git originals are preserved;
+the derivatives are not represented as original whole-page bytes.
+
+This minimizes unnecessary public navigation/footer contacts in future prepared
+bundles. The original [PR94 privacy failure](https://github.com/edithatogo/models_lang/actions/runs/52803959756/job/163448313541)
+remains failed and privately retained in `models-lang-pr94-hosted-773a1b2-20261231.zip`,
+SHA-256 `f1f06641dcb9b8a87701e571a63cd9013fa729c14e9ba6bcd77a9a520c46b8dc`.
+No contact exemption, scanner-policy change or retrospective pass is introduced.
+The numeric `original_split_counts` values remain unchanged and require their
+separate exact-source review; this source edit does not admit that finding.
 
 SQuAD 2.0 attribution to Pranav Rajpurkar, Robin Jia and Percy Liang, source
 links, original terms and the description of this derived selection/grouping
@@ -159,7 +191,8 @@ failure while preserving the available originals for review. It does not
 truncate original payloads to make the limit pass.
 
 A successful preparation contains the v1 dataset manifest, exact original
-payloads and terms, source metadata, authored adjudication procedure, source
+payloads, unchanged legal terms in the labelled derivative, source metadata,
+authored adjudication procedure, source
 lock, full question lineage and a deterministic preparation receipt binding
 every prepared file. The completion receipt is written last. A manifest
 without that receipt is incomplete preparation. Keep the original workflow
