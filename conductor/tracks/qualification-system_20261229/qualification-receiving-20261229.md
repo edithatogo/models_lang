@@ -1,5 +1,8 @@
 # Qualification receiving increment — 29 December 2026
 
+Current state is maintained in the [30 December receiving and execution record](qualification-receiving-20261230.md).
+The dated observations below remain historical.
+
 ## Latest additive receiving observation
 
 PR90 is received at `35af8227bc62824fd2170e3965dbfaaa98e7fe7c`; package 0.7.0

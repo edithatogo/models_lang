@@ -1,0 +1,50 @@
+{
+  "reviewer": "/root/standards_privacy",
+  "base": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+  "head": "ecc37eac0cfbf5d732771883f505b3d2a1fccf9d",
+  "tree": "1f7c6763c505f9d278ede06deefeaf26318833e7",
+  "files": [
+    {
+      "path": "catalog/datasets/paws-wiki-development-20261230/adjudication.md",
+      "bytes": 3296,
+      "sha256": "f60765105e5e0a17b8846ea767041d48b1787ef05c3d1b114525a1b87f501fb6",
+      "git_blob": "b85869d1a6202bdaf9552fc1f7630600eaedbaaa"
+    },
+    {
+      "path": "catalog/datasets/paws-wiki-development-20261230/source-lock.json",
+      "bytes": 1563,
+      "sha256": "7b8eb8834afba8ab261d2300c9ec3187376f98909698c5fcb6486be207c4cc4d",
+      "git_blob": "260db7d3933c339550bbe9d775b111ccd0690641"
+    },
+    {
+      "path": "catalog/datasets/paws-wiki-development-20261230/source/LICENSE",
+      "bytes": 320,
+      "sha256": "3f2d0f4e3fd88fa1bfeff353754da904c0060ec9d26c9266b8fda73ef98b8a25",
+      "git_blob": "36e2afbda6609c562320591b9ef50ee84f974798"
+    },
+    {
+      "path": "docs/public-qualification-datasets.md",
+      "bytes": 9358,
+      "sha256": "c5cdbf1fe9ced6e12849dc0cde41a1d40e4bf536a6d0561407308570b70e7f8e",
+      "git_blob": "5feb978ec57276c5594ec98fa57eb282484af9ef"
+    },
+    {
+      "path": "tests/test_paws_wiki.py",
+      "bytes": 10513,
+      "sha256": "ebb531694623d6ad9fbe81c3edb0e03cdfe489de453efc001e3e4c61a94508e2",
+      "git_blob": "65d23175bf6e26ef335cd913d35e3b0036d27339"
+    },
+    {
+      "path": "tools/prepare_paws_wiki.py",
+      "bytes": 13020,
+      "sha256": "749dcb3ea874ccc4a31bb1aea44e60e7a091f1fbd6214edd64826ac91d507e2a",
+      "git_blob": "82183d7780382015a68c7e6085724f04754da4e5"
+    }
+  ],
+  "review_sha256": "da30c24787ceea8f1993ac0bc763b15fd036618d6cbd766afbf3324bbb106c29",
+  "read_only": true,
+  "review_result": "no_unresolved_substantive_findings_source_preparation_only",
+  "native_data_acquisition_verified": false,
+  "task_qualified": false,
+  "deployment_authorized": false
+}

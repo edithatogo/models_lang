@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "paws_repository": {
+    "url": "https://github.com/google-research-datasets/paws",
+    "revision": "02b29f3af1143620d1b7f352247e65c0bdd2ec18",
+    "licence_path": "LICENSE",
+    "licence_sha256": "3f2d0f4e3fd88fa1bfeff353754da904c0060ec9d26c9266b8fda73ef98b8a25",
+    "licence_size_bytes": 320,
+    "readme_sha256": "3ca6b3aea8a9e8807f9b5b4c1e53f422312d82a5680675c3504221faf06c6579",
+    "mapping_readme_sha256": "850cc31b67ba58480f522e16c6a9f8a964d2b46af9d4eca0561cb1ec74d3a192"
+  },
+  "checksum_reference": {
+    "url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/datasets/paws_wiki/checksums.tsv",
+    "revision": "252301af4a62f264bddf16491fd0bfe57db8140f",
+    "blob": "4cca3fdbd5344c60b4385d075a3ffa4d2d0315f0",
+    "meaning": "Expected download identities published by TensorFlow Datasets; this lock is not an acquisition receipt."
+  },
+  "assets": {
+    "paws_wiki_labeled_final.tar.gz": {
+      "size_bytes": 4687157,
+      "sha256": "1aad6cbb8a90b15563a0c154752c2b2c8e3bc5bdaa125172214d598bc76bc9fd"
+    },
+    "wiki_raw_and_mapping.tar.gz": {
+      "size_bytes": 5920112,
+      "sha256": "85e4467c5a7f895e64420cd605c4115f7c9d97a4e7f2d3fc9421e2064504d3cf"
+    }
+  },
+  "acquisition_base_url": "https://storage.googleapis.com/paws/english/",
+  "original_split_counts": {"train": 49401, "dev": 8000, "test": 8000},
+  "article_identifiers_available": false,
+  "individual_rater_records_available": false,
+  "task_qualified": false,
+  "deployment_authorized": false
+}

@@ -1,0 +1,147 @@
+{
+  "review_kind": "additive_closure_of_final_conductor_reconciliation",
+  "initial_review": {
+    "path": "/workspace/scratch/b7eff86470da/reviews/conductor-final-reconciliation.json",
+    "sha256": "260e256225697f9df6d3e771afda616c4df4cb30eb5dc95949ba8e65a6dacea8",
+    "preserved_unmodified": true
+  },
+  "result": "closed",
+  "closed_findings": [
+    {
+      "initial_finding_index": 0,
+      "path": "conductor/tracks/local-model-qualification_20261108/index.md",
+      "resolution": "Leading current paragraph now links the 30 December receiving record and preserves twenty received records plus failed greedy and blocked DSpark additions: 22 total, 9 passed, 8 failed, 5 blocked. No task qualification claim.",
+      "only_expected_index_edits_since_initial": true
+    }
+  ],
+  "criteria_reverified": [
+    {
+      "track": "QS-01",
+      "criterion_sha256": "3244f94587a73e66346f13cb918281b123f667f9426b162e91b65bd857624ed3",
+      "criterion_and_crosswalk_unchanged": true,
+      "no_task_or_deployment_admission": true
+    },
+    {
+      "track": "QS-02",
+      "criterion_sha256": "e220509b2b41d946de93cc21dde9050fc1691902de4d468c77f15fa781742c94",
+      "criterion_and_crosswalk_unchanged": true,
+      "no_task_or_deployment_admission": true
+    },
+    {
+      "track": "QS-03",
+      "criterion_sha256": "c719f042b531cb85faa667b80ded5432e42128504ec9e3e4177529a5ab4d855f",
+      "criterion_and_crosswalk_unchanged": true,
+      "no_task_or_deployment_admission": true
+    },
+    {
+      "track": "QS-04",
+      "criterion_sha256": "b3a7061cb4f666da26400f3a532aa9d48bc63a52e725d12d017359e59286df03",
+      "criterion_and_crosswalk_unchanged": true,
+      "no_task_or_deployment_admission": true
+    },
+    {
+      "track": "QS-05",
+      "criterion_sha256": "ccd87a5d36176f3c978724c4fe83915d3fd98f30164f953d8746bfaef7445f64",
+      "criterion_and_crosswalk_unchanged": true,
+      "no_task_or_deployment_admission": true
+    },
+    {
+      "track": "QS-06",
+      "criterion_sha256": "3c9494251b60fed5651b9c532a2a11cf38d5d9eb58c022a4865cd5c25d1f61b8",
+      "criterion_and_crosswalk_unchanged": true,
+      "no_task_or_deployment_admission": true
+    },
+    {
+      "track": "C1",
+      "criterion_sha256": "9cb7a6d6a45010db8adc902ce5a7cd412c0f3117516fc29f8275f23fcd56fd63",
+      "criterion_and_crosswalk_unchanged": true,
+      "no_task_or_deployment_admission": true
+    },
+    {
+      "track": "C2",
+      "criterion_sha256": "287b76550082f7cbaa3a069194fdf11cfe949d41aa01f445190902d83ff2217e",
+      "criterion_and_crosswalk_unchanged": true,
+      "no_task_or_deployment_admission": true
+    },
+    {
+      "track": "C3",
+      "criterion_sha256": "a800225207984ee71e0d37f5baa6c91e8f327e372ac212bdda5d38b534393b89",
+      "criterion_and_crosswalk_unchanged": true,
+      "no_task_or_deployment_admission": true
+    },
+    {
+      "track": "C4",
+      "criterion_sha256": "a9e9bcac5394b15dd092ab2c2f47a13467280fb703b2b58108df45094431f46c",
+      "criterion_and_crosswalk_unchanged": true,
+      "no_task_or_deployment_admission": true
+    },
+    {
+      "track": "C5",
+      "criterion_sha256": "1b78f1126293f771311d2f12068c663ecfa314cd517a85bd4923433414c57ebf",
+      "criterion_and_crosswalk_unchanged": true,
+      "no_task_or_deployment_admission": true
+    },
+    {
+      "track": "C6",
+      "criterion_sha256": "02b900722c356b440975f7af5f2c6e3dafda4c5a690cb4c87bcc520f47d163b6",
+      "criterion_and_crosswalk_unchanged": true,
+      "no_task_or_deployment_admission": true
+    },
+    {
+      "track": "C7",
+      "criterion_sha256": "99cca3777ed606d4faad8788ad59a5749349fd705d87b962663b150ae18b434d",
+      "criterion_and_crosswalk_unchanged": true,
+      "no_task_or_deployment_admission": true
+    }
+  ],
+  "frozen_files": [
+    {
+      "path": "conductor/tracks/qualification-system_20261229/programme-status-20261229.json",
+      "bytes": 85008,
+      "sha256": "4ab94b417fcb8e35b92889f8aff17c103601b75cecc3d7a08361fbe4ab4b55dc",
+      "unchanged_since_initial": true
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/index.md",
+      "bytes": 47200,
+      "sha256": "277f3e2861e97e653879685051cb8f69b32187d48fcce6d04cc9a66ab77a2d92",
+      "unchanged_since_initial": true
+    },
+    {
+      "path": "conductor/tracks/local-model-qualification_20261108/index.md",
+      "bytes": 61467,
+      "sha256": "2087d8a6312cd4044963c9d482d1122a382e792ab622d87ab7a75e344f17ddb6",
+      "unchanged_since_initial": false
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/qualification-receiving-20261230.md",
+      "bytes": 8169,
+      "sha256": "86c4362a08fea78a698beda5fb92101ce59e8c5d59ee9152802001aa84393c89",
+      "unchanged_since_initial": true
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/qs06-release-archive-20261229.md",
+      "bytes": 17274,
+      "sha256": "6b9a0a817b315bc77fa027288e66f9ef7ffe6ea1f82072edfc29d50d083f558d",
+      "unchanged_since_initial": true
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/administration-20261230/main-ruleset.json",
+      "bytes": 2742,
+      "sha256": "9bfdb61e4ee7783f26951bf3fac67bbec027621e0ce98d3bd0763a94b84b62c0",
+      "unchanged_since_initial": true
+    }
+  ],
+  "new_review_cost_receipt": {
+    "path": "conductor/tracks/qualification-system_20261229/evidence/administration-20261230/review-cost-settings.json",
+    "bytes": 1080,
+    "sha256": "3714c68f9fdc709086dc5b8f0b4c6a96df15c6d1878f5f83a987741134c4108a",
+    "observation_not_mutation_explicit": true,
+    "internal_statement_checks": "passed",
+    "independent_browser_verification_performed": false,
+    "limitation": "This closure reviews the newly supplied observation receipt for consistency and scope. It does not independently reproduce the parent browser observation."
+  },
+  "remaining_substantive_discrepancies": [],
+  "repository_files_modified": false,
+  "native_or_scoring_executed": false
+}

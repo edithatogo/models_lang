@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "hosted_annotation_agreement_receiving",
+  "repository": "edithatogo/models_lang",
+  "run_id": 52748033238,
+  "attempt": 1,
+  "job_id": 163257634100,
+  "event": "workflow_dispatch",
+  "source_revision": "8a66f716147604cb2480d91886b415f8c298e343",
+  "source_tree": "1eb64169166411893bbd7dfddb5853ac92e2c3fc",
+  "url": "https://github.com/edithatogo/models_lang/actions/runs/52748033238",
+  "workflow": ".github/workflows/offline-tests.yml",
+  "result": "success",
+  "tests": {
+    "passed": 951,
+    "subtests_passed": 1406,
+    "skipped": 7,
+    "warnings": 2,
+    "strict_typed_modules": 8,
+    "reported_test_seconds": 67.1
+  },
+  "artifact": {
+    "id": 18239082959,
+    "name": "prompt-reference-agreement-52748033238-1",
+    "bytes": 2473,
+    "sha256": "36103a66e5b4df4a3199b99e38f31e657199f30f496f82d93c942bd5d17fa95a",
+    "report_sha256": "a7d3d620770dd333ae6ff2796d1c7ac760f64af0afce33c65107d2d91f312daf"
+  },
+  "reporter_sha256": "2ea3fcecb8a16a510480538e898ee6ccd581c89e435920b0594f9aaebb55ee95",
+  "verification": "Archive digest and original report member matched; agreement values copied from the hosted report, not recomputed locally.",
+  "model_calls": 0,
+  "task_qualified": false,
+  "independent_human_validation": false,
+  "calibration_fit": false,
+  "missing_measurements": [
+    "annotation CPU time",
+    "annotation peak memory",
+    "provider token cost for the three independent annotation contexts"
+  ],
+  "limitation": "This receipt proves the named source only. Later merged-source CI and protected receiving remain separate."
+}

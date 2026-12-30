@@ -2,17 +2,45 @@
 
 ## Received development-wave observations
 
-The existing `repository-standards-d03-prompt-wave-v1` interface retains
-Actions wrappers from runs 52556989322 and 52557143264 and now adds complete-wave
-hosted evaluation 52572931483. Fresh historical replay 52736793503 reproduces
-all 17 original replay members byte for byte. The additive envelopes and original
-archives are described in the [current prompt receiving record](../conductor/tracks/qualification-system_20261229/prompt-receiving-20261230.md).
-The [earlier receiving record](../conductor/tracks/qualification-system_20261229/native-development-receiving-20261229.md)
-preserves previous failures and then-pending observations. All 360 slots in the
-complete wave have verified terminal evidence; the report remains authored
-development evidence admitted only for review. The common gate validates all
-catalogue intakes without granting task qualification. Original wrapper bytes,
-insertion order, failure denominators and Brier 0–2 remain unchanged.
+The existing `repository-standards-d03-prompt-wave-v1` interface preserves the
+actual Actions wrappers from runs 52556989322 and 52557143264. A third catalogue
+envelope now receives the completed replay
+[52572931483](https://github.com/edithatogo/models_lang/actions/runs/52572931483)
+of the complete native wave 52557266059. Its original wrapper, raw report,
+import and intake receipts, analysis manifest and original ZIP remain unchanged
+under `evidence/hosted-wave-intake-20261230/run-52572931483` in the existing track.
+The catalogue envelope changes only the report's repository-relative location.
+
+This canonical envelope comes from [Models Lang PR #92](https://github.com/edithatogo/models_lang/pull/92),
+whose checked receiving remains an explicit dependency of the prompt tranche.
+The [independently preserved prompt evidence](../conductor/tracks/qualification-system_20261229/prompt-receiving-20261230.md)
+retains another byte-identical original wrapper and archive for verification.
+The catalogue has one entry for this wave; preserved copies are not additional
+observations or additional benchmark runs.
+
+Fresh historical replay
+[52736793503](https://github.com/edithatogo/models_lang/actions/runs/52736793503)
+reproduces all 17 members of the original historical replay byte for byte.
+Its separate [repeat envelope](../catalog/evaluations/repository-standards-d03-repeat-20261230.json)
+records that reproduction with zero new native calls. Original historical
+receipts, the prompt-wave result and their distinct denominators remain intact.
+
+All 360 planned observations are retained: 20 base decisions, 20 rubric
+decisions, 64 pair observations and 256 ranking observations. Each Qwen ranking
+panel placed the relevant candidate first in all 12 authored positive families;
+the lexical comparator did so in six. Four no-match families remain separate.
+All eight conditional confirmation combinations have zero eligible families at
+the frozen 0.95 threshold. These are development findings with exploratory
+uncertainty, not independent task qualification or observed cascade benefit.
+
+The common offline gate validates every catalogue intake. None grants task
+qualification. Failure denominators, original insertion order and the
+consumer's Brier 0–2 definition remain intact. The existing command is:
+
+```sh
+consumer-evaluation-intake --root . \
+  --intake catalog/evaluations/repository-standards-d03-wave-52572931483.json --summary
+```
 
 
 Package source version 0.5.0 introduced an offline intake interface alongside the

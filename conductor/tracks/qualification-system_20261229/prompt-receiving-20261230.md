@@ -59,8 +59,9 @@ pinned to `f295b29315cc1763f73ed2d7b05212f6ed9cc52d`.
 
 Four additional **functional** registry records index the exact original base,
 rubric, pairs and rank parts, with separate plan and terminal-memory bindings.
-All original 20 records remain unchanged. The resulting 24 records comprise
-13 passed, seven failed and four blocked; **zero are task-qualified**. New
+All original 20 records remain unchanged. Concurrent PR92 also adds two
+separate failed/blocked greedy-development records. The reconciled 26 records
+comprise 13 passed, eight failed and five blocked; **zero are task-qualified**. New
 records have `approval: none`, zero independently adjudicated groups and no
 quality metric. Development comparisons remain in the consumer report.
 
@@ -157,8 +158,30 @@ fresh contexts without author labels or model outputs. This is process-level
 independent AI annotation, with possible shared model biases and no human
 task-owner validation. The exact external blind freeze is also retained.
 The [annotation procedure](../../../catalog/datasets/maintenance-prompt-qualification-20261230/adjudication-v1.1.0.md)
-states the boundaries and immutable byte bindings. Agreement is measured in
-Actions by `tools/prompt_reference_agreement.py`; local tests use inert fixtures.
+states the boundaries and immutable byte bindings. Agreement was measured in
+[Actions run 52748033238](https://github.com/edithatogo/models_lang/actions/runs/52748033238)
+at candidate `8a66f716147604cb2480d91886b415f8c298e343` by
+`tools/prompt_reference_agreement.py`; local tests use inert fixtures.
+The full hosted gate passed 951 tests, 1,406 subtests and strict typing in eight
+modules, with seven existing skips. The source and agreement steps succeeded.
+
+| Reference field | Paired judgments | Agreement | Nominal Cohen kappa |
+| --- | ---: | ---: | ---: |
+| Category | 72/72 | 100% | 1.0 |
+| Auxiliary applicability | 72/72 | 100% | 1.0 |
+| Auxiliary completeness | 72/72 | 100% | 1.0 |
+| Expected category abstention | 72/72 | 100% | 1.0 |
+| Candidate relation | 64/64 | 98.4375% (63/64) | 0.9781196581 |
+
+There are no missing judgments. The sole relation disagreement concerns
+`MP-022-C2` (related versus unrelated); the separate adjudicator preserves the
+reasoned resolution. These are descriptive agent-agreement results, not
+correctness or independent human validity. No IID interval is supplied for
+nested presentations/candidates. The [original hosted report](evidence/prompt-receiving-20261230/annotation-agreement-52748033238.json)
+and original artifact 18239082959 are retained. The ZIP SHA-256 is
+`36103a66e5b4df4a3199b99e38f31e657199f30f496f82d93c942bd5d17fa95a`;
+the report SHA-256 is
+`a7d3d620770dd333ae6ff2796d1c7ac760f64af0afce33c65107d2d91f312daf`.
 
 Applicability and completeness are auxiliary labels. Applicability measures a
 maintenance request's presence, not P02 primary-purpose identifiability;
@@ -191,9 +214,19 @@ active ruleset `models-lang-main` (30886117), updated at 21:32 Brisbane on
 `Offline validation`, `privacy-and-secrets`, `Analyze (python)` and
 `Analyze (actions)`. No bypass is used.
 
-The [receiving-control observation](evidence/prompt-receiving-20261230/receiving-controls-20261230.json)
-also records RS ruleset 29688322. Neither ruleset exposes Codex account-level
-automatic review or paid-credit controls. RS `AGENTS.md` and its linked public
-maintenance policy require verifying the zero-spend review condition before a
-PR event. That setting remains unknown; source branches may be published and
-validated, but no PR or protected merge is claimed for this candidate.
+The initial [receiving-control observation](evidence/prompt-receiving-20261230/receiving-controls-20261230.json)
+also records RS ruleset 29688322 and its then-unknown review setting. A fresh
+[visible GitHub controls check](evidence/prompt-receiving-20261230/review-cost-controls-verified-20261230.json)
+supersedes that uncertainty for both repositories: no automatic Copilot review
+rulesets, and all AI review/security scan/autofix features disabled. No setting
+was changed. Independent reassessment confirms that the provider-neutral policy
+does not require access to a Codex account page absent a configured trigger.
+Ordinary CI and protected receiving still apply.
+
+Concurrent [PR92](https://github.com/edithatogo/models_lang/pull/92) appeared
+after this candidate was prepared and already owns the canonical completed-wave
+intake. The reconciliation uses its single catalogue envelope and preserves
+both original evidence copies as provenance; there is no second catalogue
+record for that run. Its package, licensing, PAWS and greedy-failure changes
+remain untouched. Prompt-specific work depends on its receiving, including the
+existing central privacy-action dependency, before a protected main merge.

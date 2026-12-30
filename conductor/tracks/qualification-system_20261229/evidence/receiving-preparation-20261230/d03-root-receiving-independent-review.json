@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/standards_privacy",
+  "date": "2026-12-30",
+  "repository": "edithatogo/models_lang",
+  "reviewed_head": "33f36a36c690e4e836cdd16a1faf432214ef8b00",
+  "reviewed_state": "16 requested working-tree paths, stable throughout review",
+  "author_of_reviewed_changes": false,
+  "disposition": "no_unresolved_substantive_findings_for_bounded_receiving_and_licence_preparation",
+  "findings": [],
+  "scope": [
+    "D03 third-report original-byte receiving",
+    "catalogue-envelope adaptation",
+    "scientific and admission claim boundaries",
+    "Apache-2.0 root-code licence scope",
+    "package 0.7.1 licence inclusion"
+  ],
+  "not_reviewed": [
+    "later uncommitted package-compatibility workflow changes",
+    "later PAWS workflow and documentation changes",
+    "public release publication or destination authorisation",
+    "task qualification or independent label validity",
+    "historical full-history privacy registry repair"
+  ],
+  "files": [
+    {
+      "path": "catalog/evaluations/repository-standards-d03-wave-52572931483.json",
+      "bytes": 666,
+      "sha256": "8bbf87e69e90593b53d1df3bba02921a0ec24fc1b21fb5defac7ba76376e0c0e"
+    },
+    {
+      "path": "docs/consumer-evaluation-intake.md",
+      "bytes": 21641,
+      "sha256": "8daff55ae649bc220820433225af02a939346be659ea4689b7a4764a02ab896b"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "docs/licensing.md",
+      "bytes": 1130,
+      "sha256": "94cf11f0ca506ae3dace9a1b4723db89a3abb50790ea3c67b4a4b0bb6666fdde"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 5655,
+      "sha256": "2d666bde7fe2ffc8722a6f79dd3e7e348563a709e3bddc4568efed5b657a3bbb"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 705,
+      "sha256": "490e333cac23c4460329ac150a23ffc0c13300f093acb269fa779691db76d89f"
+    },
+    {
+      "path": "src/models_lang_decisions/__init__.py",
+      "bytes": 93,
+      "sha256": "42c6b443fefdec7ee28180bb7fa2349323404da28aca087fb72fdd413772114f"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261230/run-52572931483/analysis-manifest.json",
+      "bytes": 6000,
+      "sha256": "d26b149193b6c7882aa3a3ed31f196814dd11d87fb88bfdf73e0fc20f1d08058"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261230/run-52572931483/consumer-evaluation-intake.json",
+      "bytes": 501,
+      "sha256": "e0a1696c722dfd81c9d8a3565d55676e47d64cd3a8a6e13255d7ca0e7f35c89d"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261230/run-52572931483/consumer-wrapper.json",
+      "bytes": 930139,
+      "sha256": "201cb81123058a151732d08627de825d7c1ebdae981578be7619061018273af4"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261230/run-52572931483/evaluator-identity.json",
+      "bytes": 202,
+      "sha256": "a4306736319ac3811b6210af9a5c25162f157acfc3291af5168b75319540f8c7"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261230/run-52572931483/import-receipt.json",
+      "bytes": 6055,
+      "sha256": "ed1c6cd04217976e1bda0e772a68c84506912c571dc0ed949fb0e1c2bb02d1b9"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261230/run-52572931483/intake-receipt.json",
+      "bytes": 933401,
+      "sha256": "14e5f3e3515ef146404b31b99a2c57020fe34bcba71baebed66f2c6d0a2ce374"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261230/run-52572931483/original-workflow-artifact.zip",
+      "bytes": 870925,
+      "sha256": "dfdbf7ca804c4cd6b2a25ee4e517da0e8c2a97ebbb7dd7cf674ddbd916b1323e"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261230/run-52572931483/raw-evaluation.json",
+      "bytes": 302372,
+      "sha256": "c4a3f9ab7f2f07441c66f2fa72f206c1dc2ca258e77183a9b832e23aba759aca"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261230/run-52572931483/receiving-manifest.json",
+      "bytes": 2139,
+      "sha256": "d3f3190e11bfb528b3ed37a7f84e70e6b3aae79e6c3a97a9b3b37561131b14ea"
+    }
+  ],
+  "all_reviewed_path_bytes_stable": true,
+  "integrity": {
+    "status": "passed",
+    "original_artifact": {
+      "bytes": 870925,
+      "sha256": "dfdbf7ca804c4cd6b2a25ee4e517da0e8c2a97ebbb7dd7cf674ddbd916b1323e"
+    },
+    "zip_members": 45,
+    "copied_json_files_verified_against_zip_and_extracted_original": [
+      {
+        "path": "analysis-manifest.json",
+        "bytes": 6000,
+        "sha256": "d26b149193b6c7882aa3a3ed31f196814dd11d87fb88bfdf73e0fc20f1d08058"
+      },
+      {
+        "path": "consumer-evaluation-intake.json",
+        "bytes": 501,
+        "sha256": "e0a1696c722dfd81c9d8a3565d55676e47d64cd3a8a6e13255d7ca0e7f35c89d"
+      },
+      {
+        "path": "consumer-wrapper.json",
+        "bytes": 930139,
+        "sha256": "201cb81123058a151732d08627de825d7c1ebdae981578be7619061018273af4"
+      },
+      {
+        "path": "evaluator-identity.json",
+        "bytes": 202,
+        "sha256": "a4306736319ac3811b6210af9a5c25162f157acfc3291af5168b75319540f8c7"
+      },
+      {
+        "path": "import-receipt.json",
+        "bytes": 6055,
+        "sha256": "ed1c6cd04217976e1bda0e772a68c84506912c571dc0ed949fb0e1c2bb02d1b9"
+      },
+      {
+        "path": "intake-receipt.json",
+        "bytes": 933401,
+        "sha256": "14e5f3e3515ef146404b31b99a2c57020fe34bcba71baebed66f2c6d0a2ce374"
+      },
+      {
+        "path": "raw-evaluation.json",
+        "bytes": 302372,
+        "sha256": "c4a3f9ab7f2f07441c66f2fa72f206c1dc2ca258e77183a9b832e23aba759aca"
+      }
+    ],
+    "analysis_manifest_files_verified": 40,
+    "native_archives_verified": 3,
+    "native_files_verified": 30,
+    "receiving_manifest_records_verified": 8,
+    "envelope_changed_fields": [
+      "/report/path"
+    ],
+    "catalogue_intakes": [
+      {
+        "path": "catalog/evaluations/repository-standards-d03-20261229.json",
+        "status": "review_only",
+        "execution_authorised": false,
+        "qualification_admitted": false,
+        "provenance_verified": false
+      },
+      {
+        "path": "catalog/evaluations/repository-standards-d03-received-20261229.json",
+        "status": "review_only",
+        "execution_authorised": false,
+        "qualification_admitted": false,
+        "provenance_verified": false
+      },
+      {
+        "path": "catalog/evaluations/repository-standards-d03-wave-52556989322.json",
+        "status": "review_only",
+        "execution_authorised": false,
+        "qualification_admitted": false,
+        "provenance_verified": false
+      },
+      {
+        "path": "catalog/evaluations/repository-standards-d03-wave-52557143264.json",
+        "status": "review_only",
+        "execution_authorised": false,
+        "qualification_admitted": false,
+        "provenance_verified": false
+      },
+      {
+        "path": "catalog/evaluations/repository-standards-d03-wave-52572931483.json",
+        "status": "review_only",
+        "execution_authorised": false,
+        "qualification_admitted": false,
+        "provenance_verified": false
+      }
+    ],
+    "new_receipt_exact_order_preserving_decoded_match_original": true,
+    "planned_observations": {
+      "base": 20,
+      "rubric": 20,
+      "pairs": 64,
+      "rank": 256
+    },
+    "total_planned_observations": 360,
+    "reported_rank_one_counts_checked_against_report_family_fields": {
+      "lexical": 6,
+      "R00": 12,
+      "R01": 12,
+      "R02": 12,
+      "R03": 12
+    },
+    "confirmation_combinations": 8,
+    "eligible_proposal_families_each": 0,
+    "no_match_families_each": 4,
+    "brier_definition": "multiclass_sum_squared_error_0_to_2",
+    "all_initial_reviewed_path_bytes_unchanged": true,
+    "metrics_recomputed": false,
+    "new_model_execution": false,
+    "qualification_admitted": false
+  },
+  "license_canonical_verification": {
+    "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+    "http_status": 200,
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "matches_reviewed_license": true
+  },
+  "package_build": {
+    "status": "passed",
+    "snapshot_files": 786,
+    "work_directory": "/workspace/scratch/b7eff86470da/reviews/d03-package-review-bnc_vshv",
+    "build_python": "3.12.16",
+    "setuptools": "84.2.1",
+    "network_dependency_installation": false,
+    "wheel": {
+      "path": "/workspace/scratch/b7eff86470da/reviews/d03-package-review-bnc_vshv/dist/models_lang_decisions-0.7.1-py3-none-any.whl",
+      "bytes": 49852,
+      "sha256": "91904819db58d864b2bd82a548a9d7f3b1c46e787fa545802b937d6286ba51d1",
+      "members": 15,
+      "license_file_exact": true,
+      "name": "models-lang-decisions",
+      "version": "0.7.1",
+      "contains_catalogue_training_or_evidence": false
+    },
+    "sdist": {
+      "path": "/workspace/scratch/b7eff86470da/reviews/d03-package-review-bnc_vshv/dist/models_lang_decisions-0.7.1.tar.gz",
+      "bytes": 84408,
+      "sha256": "b6cad870d090c0c6d1496e25b341fe3c79eaa6808e38736929f85123f0379894",
+      "members": 33,
+      "root_license_exact": true
+    },
+    "published": false
+  },
+  "checks": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_consumer_evaluation.py tests/test_offline_checks.py",
+      "exit_code": 0,
+      "passed": 150,
+      "skipped": 0,
+      "seconds": 1.39
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python /workspace/scratch/b7eff86470da/reviews/verify_d03_receiving.py",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python tools/check.py --source-only --base-ref 8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "exit_code": 0,
+      "result": "Source guards passed."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Independent verification confirms local byte equality and contract consistency; does not independently authenticate remote execution or label correctness.",
+    "The intake remains review_only with execution_authorised, qualification_admitted and provenance_verified false.",
+    "No model calls, evaluator score recomputation, dependency installation, publication, or repository-file edits were performed by this reviewer.",
+    "Root-code licence applies to original code; existing model, runtime, dataset and evidence terms remain in force.",
+    "The full receiving gate and protected merge remain parent integrator responsibilities."
+  ]
+}

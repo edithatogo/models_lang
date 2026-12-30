@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "observed_repository_settings",
+  "repository": "edithatogo/models_lang",
+  "observed_date": "2026-12-30",
+  "observation_method": "Read-only visible GitHub settings in the connected owner browser",
+  "source_urls": [
+    "https://github.com/edithatogo/models_lang/settings/copilot/code_review",
+    "https://github.com/edithatogo/models_lang/settings/security_analysis"
+  ],
+  "automatic_copilot_review_rulesets": 0,
+  "secret_protection_ai_scan_during_review": false,
+  "ai_license_compliance_during_review": false,
+  "ai_dependency_vulnerability_review": false,
+  "repository_ai_security_scan": false,
+  "pull_request_ai_security_scan": false,
+  "ai_application_scan": false,
+  "copilot_autofix": false,
+  "agentic_autofix": false,
+  "copilot_approvals": false,
+  "github_push_protection": true,
+  "settings_modified_during_observation": false,
+  "scope": "Observed automatic review triggers for the proposed repository PR; no paid review requested or activated. Ordinary CodeQL, dependency and privacy checks remain independent."
+}
