@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "observed_from_live_connector": true,
+  "observation_scope": "One bounded metadata collection; no owner branches or remote state changed.",
+  "models_lang_main": {
+    "revision": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+    "tree": "393110bf3b89666db8817a2acd7937bd4419fa2b"
+  },
+  "repository_standards_main": {
+    "revision": "6e36c6625f44ea7da4313156b36c53cbe7f5ea97",
+    "tree": "1add190513535cde9af555424f2a225582e12910"
+  },
+  "pull_requests": [
+    {
+      "repository": "edithatogo/models_lang",
+      "number": 92,
+      "url": "https://github.com/edithatogo/models_lang/pull/92",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "updated_at": "2026-12-30T11:57:59Z",
+      "head": "bfa080443d75666719fc586b7cc2e08e61aedd5d",
+      "base": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "mergeable": true,
+      "mergeable_state": "blocked"
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "number": 93,
+      "url": "https://github.com/edithatogo/models_lang/pull/93",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "updated_at": "2026-12-30T15:06:47Z",
+      "head": "a4e1f56faa399cc5a27340169bf3a2fb307215df",
+      "base": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "mergeable": true,
+      "mergeable_state": "blocked"
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "number": 805,
+      "url": "https://github.com/edithatogo/repository-standards/pull/805",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "merged_at": null,
+      "updated_at": "2026-12-30T14:59:53Z",
+      "head": "ff7d5d7adfdc002d41b7541bf6bb842e9bf7be73",
+      "base": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+      "mergeable": true,
+      "mergeable_state": "behind"
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "number": 814,
+      "url": "https://github.com/edithatogo/repository-standards/pull/814",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "merged_at": null,
+      "updated_at": "2026-12-30T15:00:56Z",
+      "head": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+      "base": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+      "mergeable": false,
+      "mergeable_state": "dirty"
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "number": 819,
+      "url": "https://github.com/edithatogo/repository-standards/pull/819",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "updated_at": "2026-12-30T15:00:57Z",
+      "head": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
+      "base": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+      "mergeable": true,
+      "mergeable_state": "behind"
+    }
+  ],
+  "ml92_owner_activity": {
+    "head_commit": "bfa080443d75666719fc586b7cc2e08e61aedd5d",
+    "committed_at": "2026-12-30T11:57:28Z",
+    "pr_updated_at": "2026-12-30T11:57:59Z",
+    "comments": 0,
+    "reviews": 0,
+    "timeline_events": 1,
+    "latest_timeline_event": "committed",
+    "later_activity_observed": false
+  }
+}

@@ -2,6 +2,10 @@
 
 ## Current actual execution and receiving
 
+The [31 December follow-through](prompt-receiving-20261231.md) adds the
+independently reviewed historical full-text comparator and latest exact-source
+receiving evidence. Its hosted comparison remains a separate observation.
+
 The [30 December prompt receiving record](prompt-receiving-20261230.md) is the
 current update. Complete-wave replay 52572931483 passed and supplies the full
 360-slot consumer report; fresh historical replay 52736793503 reproduces all

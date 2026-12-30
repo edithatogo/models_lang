@@ -1,0 +1,9 @@
+{
+  "format": "lossless gzip of connector-decoded workflow log",
+  "decoded_bytes": 54658,
+  "decoded_sha256": "74ff1fab983e23df5ec47f993bdaf8286f87cfd0b4beec37a5613ccc9677b6ab",
+  "stored_bytes": 10960,
+  "stored_sha256": "49a3bb103241bf5b332cb498bf2ef12e470ea2394f2f4c7393918ded6d3d82ca",
+  "gzip_mtime": 0,
+  "native_inference": false
+}

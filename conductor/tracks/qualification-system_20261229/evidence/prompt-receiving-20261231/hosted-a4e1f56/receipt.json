@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "models_lang_current_hosted_readiness_intake",
+  "repository": "edithatogo/models_lang",
+  "pull_request": 93,
+  "candidate_revision": "a4e1f56faa399cc5a27340169bf3a2fb307215df",
+  "candidate_tree": "a124b2107481f2a3f9df60e77de47e87ef4a0425",
+  "actual_checkout_revision": "fbce2357f947c0015fbc4b415a90bacc350ad781",
+  "actual_checkout_tree": "a124b2107481f2a3f9df60e77de47e87ef4a0425",
+  "candidate_and_checkout_trees_identical": true,
+  "identity_evidence": "identity-bindings.json",
+  "jobs": [
+    {
+      "role": "offline",
+      "run_id": 52776750589,
+      "job_id": 163355082596,
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52776750589/job/163355082596",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "started_at": "2026-12-30T15:13:39Z",
+      "completed_at": "2026-12-30T15:15:34Z",
+      "decoded_log": {
+        "path": "job-163355082596.log.gz",
+        "bytes": 15020,
+        "sha256": "d42490171677a5b536722c33eebe1eebee82c15fa4bd389183562ac0441c2405",
+        "decoded_bytes": 80756,
+        "decoded_sha256": "80d2d3542cffbbb0b4372fcbc90dbe6e67d3d2cd2192b25b7205c9187548882d",
+        "encoding": "utf-8",
+        "compression": "gzip_mtime_0"
+      },
+      "published_artifact_count": 1,
+      "checkout_lines": [
+        "2026-12-30T15:13:41.7524894Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +fbce2357f947c0015fbc4b415a90bacc350ad781:refs/remotes/pull/93/merge"
+      ],
+      "reported_result": {
+        "tests_passed": 998,
+        "subtests_passed": 1571,
+        "skipped": 9,
+        "warnings": 2,
+        "seconds": 93.04,
+        "strict_typed_modules": 8
+      }
+    },
+    {
+      "role": "liquid_exact_plan",
+      "run_id": 52776750739,
+      "job_id": 163355084868,
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52776750739/job/163355084868",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "started_at": "2026-12-30T15:14:08Z",
+      "completed_at": "2026-12-30T15:14:20Z",
+      "decoded_log": {
+        "path": "job-163355084868.log.gz",
+        "bytes": 8329,
+        "sha256": "8596761323d5ed69084651155ae906f1de34c04f49e98f63cec976242f2796b1",
+        "decoded_bytes": 46084,
+        "decoded_sha256": "db213c5ee5c99d695ee5a1cdf16a80d1cd35aac8200bd08b7a26dcdf1e9f004e",
+        "encoding": "utf-8",
+        "compression": "gzip_mtime_0"
+      },
+      "published_artifact_count": 0,
+      "checkout_lines": [
+        "2026-12-30T15:14:10.4969711Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fbce2357f947c0015fbc4b415a90bacc350ad781:refs/remotes/pull/93/merge"
+      ],
+      "reported_result": {
+        "tests_run": 57,
+        "skipped": 1,
+        "seconds": 0.741,
+        "exact_compiler_test_passed": true,
+        "compiler_test_log_lines": [
+          "2026-12-30T15:14:16.8271215Z test_complete_frozen_development_plans_and_single_factor_arms (training.tests.test_prompt_qualification_stage.StageTests.test_complete_frozen_development_plans_and_single_factor_arms) ... ok"
+        ],
+        "native_execution": false
+      }
+    },
+    {
+      "role": "qwen_exact_plan",
+      "run_id": 52776750767,
+      "job_id": 163355083879,
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52776750767/job/163355083879",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "started_at": "2026-12-30T15:13:24Z",
+      "completed_at": "2026-12-30T15:13:35Z",
+      "decoded_log": {
+        "path": "job-163355083879.log.gz",
+        "bytes": 8006,
+        "sha256": "8071f66dfd346e8286d8d0bddaa6173dc6ac4105c09d1f5963293cf99dd5d9bf",
+        "decoded_bytes": 44348,
+        "decoded_sha256": "ebf802f921148fcd6ff4182756939ca0731d70eaaf55ace7cae868be1bd1d4ec",
+        "encoding": "utf-8",
+        "compression": "gzip_mtime_0"
+      },
+      "published_artifact_count": 0,
+      "checkout_lines": [
+        "2026-12-30T15:13:26.0796158Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fbce2357f947c0015fbc4b415a90bacc350ad781:refs/remotes/pull/93/merge"
+      ],
+      "reported_result": {
+        "tests_run": 49,
+        "skipped": 0,
+        "seconds": 0.412,
+        "native_execution": false
+      }
+    },
+    {
+      "role": "privacy",
+      "run_id": 52776750663,
+      "job_id": 163355083936,
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52776750663/job/163355083936",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "started_at": "2026-12-30T15:13:06Z",
+      "completed_at": "2026-12-30T15:13:55Z",
+      "decoded_log": {
+        "path": "job-163355083936.log.gz",
+        "bytes": 15322,
+        "sha256": "af2021b8f22c501ee6a8c2960955cdc45d895d09b09232b53103560246e91c80",
+        "decoded_bytes": 167509,
+        "decoded_sha256": "1c3191810facb258a55a68d84b1015c29521e9b2a4e40695918c98be42e0b870",
+        "encoding": "utf-8",
+        "compression": "gzip_mtime_0"
+      },
+      "published_artifact_count": 0,
+      "checkout_lines": [
+        "2026-12-30T15:13:11.3391035Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +fbce2357f947c0015fbc4b415a90bacc350ad781:refs/remotes/pull/93/merge"
+      ],
+      "producer_action_pin": "b1b84b5fe892f0646165605695c799158357ba30",
+      "reported_result": [
+        {
+          "tool": "gitleaks",
+          "version": "8.30.1",
+          "checksum_verified": true
+        },
+        {
+          "counts_by_rule": {
+            "generic-api-key": 1418
+          },
+          "detected_finding_count": 1418,
+          "finding_count": 1418,
+          "mode": "commit_range",
+          "reviewed_nonsecret_count": 0,
+          "scanner": "gitleaks",
+          "status": "findings",
+          "summary_truncated": true,
+          "retained_summary_finding_rows": 100
+        },
+        {
+          "advisory_findings": 2548,
+          "blocking_findings": 0,
+          "coverage_complete": false,
+          "engine": "presidio",
+          "files_scanned": 269,
+          "files_selected": 339,
+          "findings_omitted": 0,
+          "limitations": [
+            "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+            "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+            "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+            "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+          ],
+          "profile": "repository",
+          "reviewed_nonidentifier_count": 0,
+          "schema_version": 1,
+          "scope": "changed",
+          "skipped_count": 70,
+          "skipped_counts_by_reason": {
+            "binary": 70
+          },
+          "skipped_omitted": 0,
+          "status": "incomplete",
+          "retained_summary_finding_rows": 400,
+          "retained_summary_skipped_rows": 70
+        }
+      ]
+    }
+  ],
+  "new_native_and_evaluation_jobs": [
+    {
+      "id": 163360482471,
+      "name": "evaluate",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52776750739/job/163360482471"
+    },
+    {
+      "id": 163360481708,
+      "name": "native",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52776750739/job/163360481708"
+    },
+    {
+      "id": 163360018207,
+      "name": "evaluate",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52776750767/job/163360018207"
+    },
+    {
+      "id": 163360017160,
+      "name": "native",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/models_lang/actions/runs/52776750767/job/163360017160"
+    }
+  ],
+  "agreement_artifact": {
+    "artifact_id": 18251163961,
+    "github_digest": "sha256:a70d5278b3a0e4f1b402e42ad0fc0120d427df4de348c85a8a34ee57a86ce165",
+    "original_zip": {
+      "path": "prompt-reference-agreement-52776750589-1.zip",
+      "bytes": 2473,
+      "sha256": "a70d5278b3a0e4f1b402e42ad0fc0120d427df4de348c85a8a34ee57a86ce165"
+    },
+    "original_member": {
+      "path": "report.json",
+      "bytes": 11164,
+      "sha256": "a7d3d620770dd333ae6ff2796d1c7ac760f64af0afce33c65107d2d91f312daf"
+    },
+    "byte_identical_to_existing_historical_report": true,
+    "historical_report": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/annotation-agreement-52748033238.json",
+    "agreement_recomputed_locally": false
+  },
+  "readiness": {
+    "offline_passed": true,
+    "both_exact_plan_jobs_passed": true,
+    "codeql_and_package_passed": true,
+    "privacy_passed": false,
+    "ml92_received": false,
+    "rs_privacy_producer_received": false,
+    "rs_prompt_renderer_received": false,
+    "native_execution_enabled": false
+  },
+  "source_readiness": "local-source-readiness.json",
+  "dependency_snapshot": "dependency-snapshot.json",
+  "current_checks": "a4-checks.json",
+  "limits": [
+    "No artifact was published by either new exact-plan inventory job or the privacy job; no missing plan or full scanner report was reconstructed.",
+    "The privacy log retains only the emitted 100-row Gitleaks safe summary, representing 1,418 reported occurrences; exact finding coverage cannot be reconstructed from that truncated summary alone.",
+    "Registry/task quality, model execution and receiving are not established by offline or input-plan success.",
+    "This is a bounded point-in-time dependency inspection. No running target remained to justify polling."
+  ],
+  "collection_completed_at": "2026-12-30T15:28:38.206131+00:00",
+  "native_model_calls": 0,
+  "local_cohort_or_calibration_scoring": false,
+  "local_scanner_execution": false,
+  "remote_writes": false,
+  "repository_source_changes": false
+}

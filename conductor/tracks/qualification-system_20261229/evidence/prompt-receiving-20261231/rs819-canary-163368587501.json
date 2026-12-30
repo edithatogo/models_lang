@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "run_id": 52780708558,
+  "job_id": 163368587501,
+  "candidate": "329220f7356a7813a091b8556d4d5cdc3421aea7",
+  "stored_log": "rs819-canary-163368587501.log.gz",
+  "decoded_bytes": 53421,
+  "decoded_sha256": "c2272ba510d48ba19a7c336cfbae063f325a6d0b7ba570f1a10e7e1ac809b25b",
+  "stored_sha256": "3cb2dda7d0c61a1896ed10a530e6c1ac7ecebc41cb1c139dc21063cad09b981d",
+  "reported_summaries": [
+    {
+      "counts_by_rule": {
+        "generic-api-key": 2
+      },
+      "detected_finding_count": 2,
+      "finding_count": 2,
+      "findings": [
+        {
+          "file": "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/pending-isolation.json",
+          "line": 79,
+          "rule_id": "generic-api-key"
+        },
+        {
+          "file": "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/pending-isolation.json",
+          "line": 79,
+          "rule_id": "generic-api-key"
+        }
+      ],
+      "mode": "commit_range",
+      "reviewed_nonsecret_count": 0,
+      "scanner": "gitleaks",
+      "status": "findings",
+      "summary_truncated": false
+    },
+    {
+      "advisory_findings": 2,
+      "blocking_findings": 0,
+      "coverage_complete": true,
+      "engine": "presidio",
+      "files_scanned": 26,
+      "files_selected": 26,
+      "findings": [
+        {
+          "count": 1,
+          "entity": "PHONE_NUMBER",
+          "line": 1897,
+          "path": "privacy/reviewed-findings.json",
+          "severity": "advisory"
+        },
+        {
+          "count": 1,
+          "entity": "PHONE_NUMBER",
+          "line": 5,
+          "path": "privacy/reviewed-merge-copies.json",
+          "severity": "advisory"
+        }
+      ],
+      "findings_omitted": 0,
+      "limitations": [
+        "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+        "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+        "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+        "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+      ],
+      "profile": "repository",
+      "reviewed_nonidentifier_count": 0,
+      "schema_version": 1,
+      "scope": "changed",
+      "skipped": [],
+      "skipped_count": 0,
+      "skipped_counts_by_reason": {},
+      "skipped_omitted": 0,
+      "status": "advisory_findings"
+    }
+  ],
+  "status": "failure",
+  "source_modified": false,
+  "finding_values_not_reconstructed": true
+}

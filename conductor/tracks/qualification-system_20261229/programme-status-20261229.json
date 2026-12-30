@@ -343,14 +343,14 @@
       "task_qualified": false,
       "deployment_authorized": false
     },
-    "prompt_receiving_observed_on": "2026-12-30",
+    "prompt_receiving_observed_on": "2026-12-31",
     "prompt_qualification_20261230": {
-      "status": "Historical evidence and blind AI annotation are retained. Published Liquid and Qwen development-stage source passed hosted validation (998 tests, 1,571 subtests, nine skips, strict typing in eight modules) and both exact-plan jobs. Actual new inference remains zero. Both RS source candidates passed policy; exact privacy source coverage passed 23 tests with zero skips. Protected parent/producer receiving, applicable failed checks and final received consumer pins remain pending.",
+      "status": "The historical prompt evidence and blind AI annotation are retained. Exact a4e1f56 source passed hosted validation (998 tests, 1571 subtests, nine skips, eight strictly typed modules) and both native-stage plan jobs; no new inference ran. RS814 is reconciled with received97f1709 and published at224fee71 for fresh hosted checks. The additive historical full-text ranking diagnostic is implemented for Actions evaluation; results are not yet observed. Parent/producer receiving, applicable source checks and actual received pins remain incomplete.",
       "base_revision": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
       "prompt_registry_namespace": "maintenance-prompts-v2",
-      "repository_standards_candidate": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
-      "rs_hosted_policy_run": 52769106176,
-      "rs_hosted_tests": 5198,
+      "repository_standards_candidate": "224fee7132fea004b3fcf70ecc3d9299442e7f47",
+      "rs_hosted_policy_run": 52780151129,
+      "rs_hosted_tests": 5209,
       "rs_hosted_skips": 155,
       "fresh_saved_response_replay_run": 52736793503,
       "new_native_calls": 0,
@@ -379,11 +379,11 @@
         "independent_sample_size_not_established",
         "configuration_not_frozen"
       ],
-      "receiving_blocker": "RS PR819 exact-source hosted coverage passed 23 tests without skips, but parent PR805 and additive review admission remain unreceived. Received PR817 renewed the launcher prerequisite; PR821 owns direct interim adoption of received cfa1392 in the enrolled-security workflow and pin test. PR816 queue work has received separately without changing that pin; PR822 retains queue-admission work. Applicable Node/Docs starter and Dapane failures remain separate owned gates. ML PR92 must receive before PR93, with an actually received privacy producer pin and passing consumer privacy. Review-cost controls are resolved.",
+      "receiving_blocker": "The privacy parent owner superseded historical RS PR805 with PR831; its actual protected receiving remains prerequisite to the dependent PR819. PR819 at329220f7 passed23 exact-source tests without skips and5198 policy tests including165 skips, but remains unreceived. PR822 queue admissions have received ata7ae; PR821 and PR826 retain their active overlapping security-pin/review ownership. Exact failed privacy, enrolled-security, Node/Docs and Dapane receipts remain failed and undergo independent applicability attribution. ML PR92 remains a receiving dependency of PR93, and consumer privacy must pass with an actually received producer. Review-cost controls are resolved.",
       "native_condition_blocker": "Both bounded development conditions have closed independent software/statistical reviews, a passing hosted source gate and passing exact compiler integrations. Native and evaluation jobs explicitly skipped. Exact protected-received renderer pins and producer source receiving remain required before authorized first-attempt manual main execution.",
       "task_qualified": false,
       "deployment_authorized": false,
-      "published_source_revision": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+      "published_source_revision": "a4e1f56faa399cc5a27340169bf3a2fb307215df",
       "pr92_receiving_dependency": {
         "pull_request": "https://github.com/edithatogo/models_lang/pull/92",
         "head_revision": "bfa080443d75666719fc586b7cc2e08e61aedd5d",
@@ -447,21 +447,22 @@
         "scope": "Statistics copied from actual hosted annotation agreement; not recomputed locally. Agreement does not establish correctness or independent sampling."
       },
       "hosted_source_validation": {
-        "run_id": 52769947906,
-        "job_id": 163331886248,
-        "source_revision": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
-        "actual_checkout": "5ee298189ae1ad4a3207a66ec53f971da388f2f0",
-        "source_tree": "2df77f434287a89f2879ff1ae873a637a222fc8a",
+        "run_id": 52776750589,
+        "job_id": 163355082596,
+        "source_revision": "a4e1f56faa399cc5a27340169bf3a2fb307215df",
+        "actual_checkout": "fbce2357f947c0015fbc4b415a90bacc350ad781",
+        "source_tree": "a124b2107481f2a3f9df60e77de47e87ef4a0425",
         "checkout_tree_equals_source_tree": true,
         "tests_passed": 998,
         "subtests_passed": 1571,
         "existing_skips": 9,
         "warnings": 2,
-        "test_seconds": 93.67,
+        "test_seconds": 93.04,
         "strict_typed_modules": 8,
         "covers_new_native_stage_source": true,
+        "covers_historical_fulltext_diagnostic": false,
         "native_calls": 0,
-        "receipt": "evidence/prompt-receiving-20261230/hosted-1d74f541/receipt-followup-144338.json"
+        "receipt": "evidence/prompt-receiving-20261231/hosted-a4e1f56/receipt.json"
       },
       "previous_hosted_source_validation": {
         "run_id": 52748033238,
@@ -515,18 +516,18 @@
         "statistical_receiving_recheck": "evidence/prompt-receiving-20261230/review-native-liquid-receiving-statistics.md"
       },
       "privacy_failure": {
-        "run_id": 52769947730,
-        "job_id": 163331886098,
-        "source_revision": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+        "run_id": 52776750663,
+        "job_id": 163355083936,
+        "source_revision": "a4e1f56faa399cc5a27340169bf3a2fb307215df",
         "producer_revision": "b1b84b5fe892f0646165605695c799158357ba30",
         "gitleaks_occurrences": 1418,
         "reviewed_occurrences": 0,
         "safe_summary_truncated": true,
         "presidio_blocking": 0,
-        "presidio_advisory": 2522,
-        "binary_coverage_gaps": 51,
-        "receipt": "evidence/prompt-receiving-20261230/privacy-failure-52769947730.json",
-        "status": "failed_on_existing_producer_pin; reviewed additive producer source passed hosted coverage but remains unreceived and unadopted",
+        "presidio_advisory": 2548,
+        "binary_coverage_gaps": 70,
+        "receipt": "evidence/prompt-receiving-20261231/hosted-a4e1f56/privacy-safe-summary.json",
+        "status": "failed_on_existing_producer_pin; reviewed additive producer remains unreceived and unadopted",
         "scanner_weakened": false,
         "original_bytes_changed": false
       },
@@ -590,44 +591,45 @@
           "policy_result": "failed"
         }
       },
-      "rs_hosted_policy_receipt": "evidence/prompt-receiving-20261230/hosted-rs2367c1a/receipt.json",
+      "rs_hosted_policy_receipt": "evidence/prompt-receiving-20261231/hosted-source-bindings.json",
       "privacy_producer_candidate": {
         "pull_request": "https://github.com/edithatogo/repository-standards/pull/819",
-        "source_revision": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
-        "tree": "d2389f9bbe94b1da188fb7cc66738a69dbfd5d77",
-        "parent_dependency": 805,
+        "source_revision": "329220f7356a7813a091b8556d4d5cdc3421aea7",
+        "tree": "95c8a07ce839e9e105cdb8c02296ac588ca0b812",
+        "parent_dependency": 831,
         "independent_review": "closed",
         "status": "independently_reviewed_hosted_source_coverage_passed_dependent_draft_unreceived",
-        "receipt": "evidence/prompt-receiving-20261230/privacy-producer-819/receipt.json",
+        "receipt": "evidence/prompt-receiving-20261231/hosted-source-bindings.json",
         "initial_hosted_validation": "evidence/prompt-receiving-20261230/privacy-producer-hosted-validation-52763271387.json",
         "initial_hosted_tests": 5178,
         "initial_hosted_skips": 165,
         "exact_source_hosted_replay": {
-          "run_id": 52768930832,
-          "job_id": 163328411071,
+          "run_id": 52780708558,
+          "job_id": 163368587076,
           "tests": 23,
           "skips": 0,
           "failures": 0,
           "errors": 0,
-          "seconds": 14.688,
-          "receipt": "evidence/prompt-receiving-20261230/privacy-producer-819/hosted-a8918c20/receipt.json"
+          "seconds": 22.73,
+          "receipt": "evidence/prompt-receiving-20261231/hosted-source-bindings.json"
         },
         "previous_source_revision": "bece7ad6715e221c784009b771fda8700c464b7e",
         "publication_receipt": "evidence/prompt-receiving-20261230/privacy-producer-819/hosted-coverage-publication.json",
         "current_hosted_policy": {
-          "run_id": 52768930896,
-          "job_id": 163328410247,
-          "tests_including_skips": 5187,
+          "run_id": 52780708591,
+          "job_id": 163368587976,
+          "tests_including_skips": 5198,
           "modules": 394,
           "skips": 165,
           "failures": 0,
           "errors": 0,
           "crashes": 0,
           "timeouts": 0,
-          "receipt": "evidence/prompt-receiving-20261230/privacy-producer-819/hosted-a8918c20/receipt.json"
+          "receipt": "evidence/prompt-receiving-20261231/hosted-source-bindings.json"
         },
-        "actual_checkout": "1938030ac0eb3d339e4573097f06310cb4120fff",
-        "checkout_tree_equals_candidate_tree": true
+        "actual_checkout": "d147b20f61cc52721a3cd3800a4f795c93c513e3",
+        "checkout_tree_equals_candidate_tree": true,
+        "historical_parent_dependency": 805
       },
       "native_source_full_validation": {
         "kind": "local_offline_source_validation",
@@ -642,11 +644,11 @@
         "receipt": "evidence/prompt-receiving-20261230/native-final-full-validation.json",
         "hosted_receiving_still_required": true
       },
-      "repository_standards_candidate_tree": "95958630bdc9671b392c1f1e468dc1fe366fd720",
-      "repository_standards_received_base": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
-      "repository_standards_composition_receipt": "evidence/prompt-receiving-20261230/rs-527fa-reconciliation.json",
-      "rs_hosted_policy_scope": "Candidate 2367c1a70462c600456c9c3be3c5908fa5cf5a71 and actual PR checkout d7a9ea913fe662652cb2e5fa84cc666092e8a5d7 have identical complete tree 95958630bdc9671b392c1f1e468dc1fe366fd720. Policy passed 392 modules with zero failures, errors, crashes or timeouts. Separate failed checks and later main composition remain gates.",
-      "published_source_revision_scope": "Exact implementation revision covered by retained hosted results. The later additive receipt-only commit has its own identity and must satisfy current-source protected checks; ancestor checks are not checks on that later commit.",
+      "repository_standards_candidate_tree": "df1d201bb6db157dbd6436160f28238c68eef993",
+      "repository_standards_received_base": "97f1709129954c437e6cef88f910c3bdaafc3465",
+      "repository_standards_composition_receipt": "evidence/prompt-receiving-20261231/rs-97f170-composition.json",
+      "rs_hosted_policy_scope": "Observed31537aca source and test mergec215d977 have identical complete treeee3880bd. All392 modules passed,5209 tests including155 skips, zero failures/errors/crashes/timeouts. This pass does not attest the later6df8c915 tree; its required and applicable checks are pending.",
+      "published_source_revision_scope": "Latest exact implementation/evidence revision with retained completed hosted results. The new historical full-text diagnostic is a subsequent unvalidated candidate increment until its own Actions execution is observed.",
       "cadence_refresh": {
         "observed_at": "2026-12-30T14:18:46Z",
         "receipt": "evidence/prompt-receiving-20261230/cadence-refresh-20261230.json",
@@ -680,13 +682,30 @@
           "covers_combined_merge_tree": true,
           "covers_new_native_stage": false,
           "receipt": "evidence/prompt-receiving-20261230/hosted-integrated-validation-52752732038.json"
+        },
+        {
+          "run_id": 52769947906,
+          "job_id": 163331886248,
+          "source_revision": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+          "actual_checkout": "5ee298189ae1ad4a3207a66ec53f971da388f2f0",
+          "source_tree": "2df77f434287a89f2879ff1ae873a637a222fc8a",
+          "checkout_tree_equals_source_tree": true,
+          "tests_passed": 998,
+          "subtests_passed": 1571,
+          "existing_skips": 9,
+          "warnings": 2,
+          "test_seconds": 93.67,
+          "strict_typed_modules": 8,
+          "covers_new_native_stage_source": true,
+          "native_calls": 0,
+          "receipt": "evidence/prompt-receiving-20261230/hosted-1d74f541/receipt-followup-144338.json"
         }
       ],
       "hosted_exact_plan_validation": {
-        "source_revision": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+        "source_revision": "a4e1f56faa399cc5a27340169bf3a2fb307215df",
         "liquid": {
-          "run_id": 52769947910,
-          "job_id": 163331887113,
+          "run_id": 52776750739,
+          "job_id": 163355084868,
           "tests_reported_including_skips": 57,
           "skips": 1,
           "exact_new_compiler_integration": "passed",
@@ -695,8 +714,8 @@
           "evaluate_job": "skipped"
         },
         "qwen": {
-          "run_id": 52769947838,
-          "job_id": 163331886607,
+          "run_id": 52776750767,
+          "job_id": 163355083879,
           "tests_reported_including_skips": 49,
           "skips": 0,
           "exact_new_compiler_integration": "passed",
@@ -706,7 +725,7 @@
         "consumer_candidate_revision": "61739374c9e1ff8c5493fb5f4c3e940d99a755e8",
         "consumer_candidate_tree": "9ac7e1a36d879abbcfadfaf0abfc1ad584210d43",
         "received_consumer_rebinding_required": true,
-        "receipt": "evidence/prompt-receiving-20261230/hosted-1d74f541/receipt-followup-144338.json"
+        "receipt": "evidence/prompt-receiving-20261231/hosted-a4e1f56/receipt.json"
       },
       "previous_privacy_failure": {
         "run_id": 52752732236,
@@ -727,12 +746,95 @@
         "receipt": "evidence/prompt-receiving-20261230/rs-hosted-validation-52757700195.json"
       },
       "repository_standards_main_later_observed": {
-        "revision": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
-        "received_pr": 816,
-        "scope": "PR820 seven retained-wakeup isolation paths and then PR816 queue source/shared records received after validated base527fa. Neither prompt candidate is asserted current-base. Security consumer remains pinned to e95df800. Final receiving must reconcile later main and run applicable checks."
+        "revision": "97f1709129954c437e6cef88f910c3bdaafc3465",
+        "received_pr": 832,
+        "scope": "Received observer metadata is preserved exactly; all31 prompt files unchanged. New224fee71 requires fresh applicable hosted checks."
       },
-      "receiving_manifest": "evidence/prompt-receiving-20261230/receiving-manifest-v4.json",
+      "receiving_manifest": "evidence/prompt-receiving-20261231/manifest.json",
       "final_receiving_dependency_snapshot": {
+        "receipt": "evidence/prompt-receiving-20261231/receiving-dependencies-20261231-prepublish.json",
+        "repository_standards_main": "fa616623d9a2eb556326e57357ffe44c7640568c",
+        "models_lang_main": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+        "rs814": {
+          "head": "6df8c9157ecf1a37fda3a530c3866b79372a14cd",
+          "current_source_checks": "queued/in progress; no ancestor pass inferred"
+        },
+        "rs819": {
+          "head": "329220f7356a7813a091b8556d4d5cdc3421aea7",
+          "parent_dependency": 831,
+          "state": "dependent draft, unreceived"
+        },
+        "ml93": {
+          "head": "a4e1f56faa399cc5a27340169bf3a2fb307215df",
+          "required_privacy": "failed; original retained",
+          "new_diagnostic": "unpublished source increment"
+        },
+        "root_received_packages": 0,
+        "checks_on_later_commit_inferred": false,
+        "latest_source_publication": {
+          "rs814": "224fee7132fea004b3fcf70ecc3d9299442e7f47",
+          "received_base": "97f1709129954c437e6cef88f910c3bdaafc3465",
+          "receipt": "evidence/prompt-receiving-20261231/rs814-97f170-publication.json",
+          "checks": "pending; earlier observation preserved"
+        }
+      },
+      "receiving_policy_boundary": {
+        "review": "evidence/prompt-receiving-20261231/review-receiving-policy-boundary.md",
+        "ordinary_component_receiving": "Permitted only after exact required and applicable component checks pass and other-owner failures have demonstrated source separation. Unknown applicability remains unresolved.",
+        "automatic_controllers": "The stricter full-rollup/suite rules remain unchanged; no controller refusal is retried through a bypass.",
+        "controls_weakened": false,
+        "bypass_used": false
+      },
+      "previous_privacy_failures": [
+        {
+          "run_id": 52769947730,
+          "job_id": 163331886098,
+          "source_revision": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+          "producer_revision": "b1b84b5fe892f0646165605695c799158357ba30",
+          "gitleaks_occurrences": 1418,
+          "reviewed_occurrences": 0,
+          "safe_summary_truncated": true,
+          "presidio_blocking": 0,
+          "presidio_advisory": 2522,
+          "binary_coverage_gaps": 51,
+          "receipt": "evidence/prompt-receiving-20261230/privacy-failure-52769947730.json",
+          "status": "failed_on_existing_producer_pin; reviewed additive producer source passed hosted coverage but remains unreceived and unadopted",
+          "scanner_weakened": false,
+          "original_bytes_changed": false
+        }
+      ],
+      "historical_fulltext_diagnostic": {
+        "version": "1.0.0",
+        "implementation": "training/historical_ranking_fulltext.py",
+        "documentation": "docs/historical-ranking-fulltext.md",
+        "workflow": ".github/workflows/offline-tests.yml",
+        "status": "independently_reviewed_local_source_gate_passed_pending_hosted_execution",
+        "historical_native_run": 52557266059,
+        "historical_replay_run": 52572931483,
+        "planned_families": 16,
+        "candidates_per_family": 4,
+        "preserved_native_scores": 256,
+        "systems": [
+          "title_lexical",
+          "fulltext_lexical",
+          "R00",
+          "R01",
+          "R02",
+          "R03"
+        ],
+        "native_calls": 0,
+        "calibration_cases_used": 0,
+        "holdout_cases_used": 0,
+        "label_status": "author_proposed_not_independently_adjudicated",
+        "prespecified_before_native_collection": false,
+        "confirmatory": false,
+        "qualification_admitted": false,
+        "result": null,
+        "independent_review": "evidence/prompt-receiving-20261231/review-historical-ranking-fulltext-software.md",
+        "local_source_validation": "evidence/prompt-receiving-20261231/ml-fulltext-source-check.json"
+      },
+      "historical_receiving_manifest_v4": "evidence/prompt-receiving-20261230/receiving-manifest-v4.json",
+      "previous_final_receiving_dependency_snapshot": {
         "receipt": "evidence/prompt-receiving-20261230/receiving-dependencies-v4-20261230-145845.json",
         "sha256": "23eee63f83a7a338a58d84669002a726732550c555e5552a9906a26b3b6cf566",
         "observed_at_utc": "2026-12-30T14:58:45Z",

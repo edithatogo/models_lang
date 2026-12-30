@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "root_receiving_composition_verification",
+  "tree": "ee3880bdbc4518ad5e7af51b95a6c908939526c0",
+  "parents": [
+    "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+    "6e36c6625f44ea7da4313156b36c53cbe7f5ea97"
+  ],
+  "nonshared_owned_files_unchanged": 29,
+  "nonshared_incoming_files_equal_main": 24,
+  "shared_plan_prefaces_preserved_exactly": 2,
+  "removing_preface_reproduces_complete_main_blob": true,
+  "all_other_tree_entries_equal_main": true,
+  "new_model_calls": 0,
+  "runtime_code_changed_by_conflict_resolution": false,
+  "result": "pass"
+}

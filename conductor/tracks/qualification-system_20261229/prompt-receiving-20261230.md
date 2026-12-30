@@ -1,5 +1,9 @@
 # QS-03: complete prompt-wave evidence and historical reproduction
 
+This is the dated 30 December record. The [31 December follow-through](prompt-receiving-20261231.md)
+extends its software and receiving evidence; the programme status remains the
+mutable readiness record. Original observations below retain their source dates.
+
 This additive package reuses the existing consumer evaluator, intake catalogue
 and functional registry. It preserves the original native observations and
 failed waves. The historical runtime, operational thresholds and deployment

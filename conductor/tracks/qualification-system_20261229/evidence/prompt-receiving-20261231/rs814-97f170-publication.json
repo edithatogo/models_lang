@@ -1,0 +1,18 @@
+{
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 814,
+  "branch": "feat/prompt-qualification-20261230",
+  "previous_head": "6df8c9157ecf1a37fda3a530c3866b79372a14cd",
+  "published_head": "224fee7132fea004b3fcf70ecc3d9299442e7f47",
+  "tree": "df1d201bb6db157dbd6436160f28238c68eef993",
+  "parents": [
+    "6df8c9157ecf1a37fda3a530c3866b79372a14cd",
+    "97f1709129954c437e6cef88f910c3bdaafc3465"
+  ],
+  "local_remote_tree_verified": true,
+  "working_tree_clean": true,
+  "preflight": "rs-97f170-preflight.json",
+  "independent_review": "independent-rs-97f170-overlay-review.json",
+  "source_scope": "Five received-main paths only;31 prompt-owned files unchanged",
+  "fresh_hosted_checks": "pending"
+}

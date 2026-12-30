@@ -1,0 +1,502 @@
+{
+  "rs814": {
+    "parent": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+    "additional_parents": [
+      "6e36c6625f44ea7da4313156b36c53cbe7f5ea97"
+    ],
+    "base_tree": "95958630bdc9671b392c1f1e468dc1fe366fd720",
+    "tree": "ee3880bdbc4518ad5e7af51b95a6c908939526c0",
+    "entries": [
+      {
+        "path": ".github/workflows/merge-conflict-pr-target.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "93e88c1e18ceae2090ae4ca28e243cdbb4df20b6",
+        "bytes": 1045,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/.github/workflows/merge-conflict-pr-target.yml",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": ".github/workflows/merge-conflict-reconcile.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9d64cdd8cb5c2f032a544cec18e321f0f4b033bc",
+        "bytes": 1198,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/.github/workflows/merge-conflict-reconcile.yml",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "260eca0a86f50ed1f119db511e7ca3b998875af5",
+        "bytes": 23295,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/dataset_catalogue_20261226/index.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50c024a5dca5eea170598ae3ff0b4bbe8e36f799",
+        "bytes": 2063,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks/dataset_catalogue_20261226/index.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/dataset_catalogue_20261226/metadata.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "911ee666cabe623a9baaeaad780c9969f54ae191",
+        "bytes": 7608,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks/dataset_catalogue_20261226/metadata.json",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/dataset_catalogue_20261226/plan.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dd252c97cdbf7814c5941aa5f8c579b6218a8508",
+        "bytes": 9647,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks/dataset_catalogue_20261226/plan.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_03_managed_remediation_20261113/metadata.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cbe50aae5cbb359fdb5412d8d486c90fcb3f8969",
+        "bytes": 2958,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks/frontier_03_managed_remediation_20261113/metadata.json",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_03_managed_remediation_20261113/plan.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a52223efc928e28492db538cb9caa36de7043b95",
+        "bytes": 81515,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks/frontier_03_managed_remediation_20261113/plan.md",
+        "remote_blob_exists_in_main": false
+      },
+      {
+        "path": "conductor/tracks/frontier_03_managed_remediation_20261113/spec.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "373ae6b36403053ed708f5afd2ee79f5978d6944",
+        "bytes": 5630,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks/frontier_03_managed_remediation_20261113/spec.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_06_agent_assurance_20261113/conflict-detection-first-20261229.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "33a18a8c7ac905989d09d1d2713bb2251d70ebdb",
+        "bytes": 214878,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks/frontier_06_agent_assurance_20261113/conflict-detection-first-20261229.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_06_agent_assurance_20261113/metadata.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5a92c758085ca58691059404364e0090c26dde58",
+        "bytes": 2208,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks/frontier_06_agent_assurance_20261113/metadata.json",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_06_agent_assurance_20261113/plan.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "59c6fc9ccdd54b27aee6c7e8502d3570c98251d2",
+        "bytes": 69308,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks/frontier_06_agent_assurance_20261113/plan.md",
+        "remote_blob_exists_in_main": false
+      },
+      {
+        "path": "conductor/tracks/frontier_06_agent_assurance_20261113/spec.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f981d99a10b6b07e42708a729c5e237d8755466f",
+        "bytes": 6527,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks/frontier_06_agent_assurance_20261113/spec.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_07_observability_certification_20261113/cf-f-service-qualification-20261230.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "360c6ebe89387c3c5a6a8fd993c526cb66dd8cb9",
+        "bytes": 17386,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks/frontier_07_observability_certification_20261113/cf-f-service-qualification-20261230.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/pending-isolation.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "46c04150159237c0ddfadbd8825d2d59cdf354d0",
+        "bytes": 6298,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/pending-isolation.json",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_07_observability_certification_20261113/metadata.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "96bbd6c3689a83c97432bfda796f9b233f853658",
+        "bytes": 1801,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks/frontier_07_observability_certification_20261113/metadata.json",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_07_observability_certification_20261113/plan.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "23f78776d86a82ae6c70f1f79662c40ea9b0ac46",
+        "bytes": 26180,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks/frontier_07_observability_certification_20261113/plan.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_07_observability_certification_20261113/spec.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "13897dd10e95d96b4c2bf5bfbfc285d7e3dd7def",
+        "bytes": 5350,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/conductor/tracks/frontier_07_observability_certification_20261113/spec.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "scripts/dataset_catalogue.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c00df95b052696c530df42c635aff0dcbdfb1ae1",
+        "bytes": 11677,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/scripts/dataset_catalogue.py",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "scripts/merge_conflict_enroll.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a0af43998a3f4a71b029b20f44fcc0413690eccc",
+        "bytes": 8201,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/scripts/merge_conflict_enroll.py",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "scripts/merge_conflict_github.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1e89fa837a781de2d3bdbd0d2532f8675296add3",
+        "bytes": 96196,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/scripts/merge_conflict_github.py",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "scripts/merge_conflict_wakeups.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b400576ef825a53287ea8cff32672017325df74",
+        "bytes": 20881,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/scripts/merge_conflict_wakeups.py",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "tests/test_dataset_catalogue.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "643a4ece297f1da307dc467998fbf0b8fb8fc384",
+        "bytes": 10207,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/tests/test_dataset_catalogue.py",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "tests/test_f03_continuation_compatibility.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4fd2774523040db77b212d1733c5f99078cdc5cf",
+        "bytes": 8443,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/tests/test_f03_continuation_compatibility.py",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "tests/test_merge_conflict_github.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b2cd8b74ae2f6f05469c605386bafe39241ed60d",
+        "bytes": 57180,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/tests/test_merge_conflict_github.py",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "tests/test_merge_conflict_pending.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "695635ea56ef4dd2d36d1dfed5cbdecbec206e4e",
+        "bytes": 10653,
+        "absolute_path": "/workspace/scratch/68392748755f/repository-standards/tests/test_merge_conflict_pending.py",
+        "remote_blob_exists_in_main": true
+      }
+    ],
+    "root": "/workspace/scratch/68392748755f/repository-standards",
+    "branch": "feat/prompt-qualification-20261230",
+    "published_revision": "31537aca6161f5b8e53b63eb6e53a490e1514bb1",
+    "published_tree_verified": true,
+    "working_tree_clean": true
+  },
+  "rs819": {
+    "parent": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
+    "additional_parents": [
+      "ff7d5d7adfdc002d41b7541bf6bb842e9bf7be73",
+      "6e36c6625f44ea7da4313156b36c53cbe7f5ea97"
+    ],
+    "base_tree": "d2389f9bbe94b1da188fb7cc66738a69dbfd5d77",
+    "tree": "95c8a07ce839e9e105cdb8c02296ac588ca0b812",
+    "entries": [
+      {
+        "path": ".github/workflows/merge-conflict-pr-target.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "93e88c1e18ceae2090ae4ca28e243cdbb4df20b6",
+        "bytes": 1045,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/.github/workflows/merge-conflict-pr-target.yml",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": ".github/workflows/merge-conflict-reconcile.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9d64cdd8cb5c2f032a544cec18e321f0f4b033bc",
+        "bytes": 1198,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/.github/workflows/merge-conflict-reconcile.yml",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "260eca0a86f50ed1f119db511e7ca3b998875af5",
+        "bytes": 23295,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/dataset_catalogue_20261226/index.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "50c024a5dca5eea170598ae3ff0b4bbe8e36f799",
+        "bytes": 2063,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks/dataset_catalogue_20261226/index.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/dataset_catalogue_20261226/metadata.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "911ee666cabe623a9baaeaad780c9969f54ae191",
+        "bytes": 7608,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks/dataset_catalogue_20261226/metadata.json",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/dataset_catalogue_20261226/plan.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dd252c97cdbf7814c5941aa5f8c579b6218a8508",
+        "bytes": 9647,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks/dataset_catalogue_20261226/plan.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_03_managed_remediation_20261113/metadata.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cbe50aae5cbb359fdb5412d8d486c90fcb3f8969",
+        "bytes": 2958,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks/frontier_03_managed_remediation_20261113/metadata.json",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_03_managed_remediation_20261113/plan.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "986f2eaa6a372c8237ba5c8fa3b6c05c4dfa1d39",
+        "bytes": 81264,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks/frontier_03_managed_remediation_20261113/plan.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_03_managed_remediation_20261113/spec.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "373ae6b36403053ed708f5afd2ee79f5978d6944",
+        "bytes": 5630,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks/frontier_03_managed_remediation_20261113/spec.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_06_agent_assurance_20261113/conflict-detection-first-20261229.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "33a18a8c7ac905989d09d1d2713bb2251d70ebdb",
+        "bytes": 214878,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks/frontier_06_agent_assurance_20261113/conflict-detection-first-20261229.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_06_agent_assurance_20261113/metadata.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5a92c758085ca58691059404364e0090c26dde58",
+        "bytes": 2208,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks/frontier_06_agent_assurance_20261113/metadata.json",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_06_agent_assurance_20261113/plan.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "54d46a756b70e76d8acbb9b8a8f3ef2d6d503b5b",
+        "bytes": 69113,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks/frontier_06_agent_assurance_20261113/plan.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_06_agent_assurance_20261113/spec.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f981d99a10b6b07e42708a729c5e237d8755466f",
+        "bytes": 6527,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks/frontier_06_agent_assurance_20261113/spec.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_07_observability_certification_20261113/cf-f-service-qualification-20261230.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "360c6ebe89387c3c5a6a8fd993c526cb66dd8cb9",
+        "bytes": 17386,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks/frontier_07_observability_certification_20261113/cf-f-service-qualification-20261230.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/pending-isolation.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "46c04150159237c0ddfadbd8825d2d59cdf354d0",
+        "bytes": 6298,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/pending-isolation.json",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_07_observability_certification_20261113/metadata.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "96bbd6c3689a83c97432bfda796f9b233f853658",
+        "bytes": 1801,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks/frontier_07_observability_certification_20261113/metadata.json",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_07_observability_certification_20261113/plan.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "23f78776d86a82ae6c70f1f79662c40ea9b0ac46",
+        "bytes": 26180,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks/frontier_07_observability_certification_20261113/plan.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "conductor/tracks/frontier_07_observability_certification_20261113/spec.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "13897dd10e95d96b4c2bf5bfbfc285d7e3dd7def",
+        "bytes": 5350,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/conductor/tracks/frontier_07_observability_certification_20261113/spec.md",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "scripts/dataset_catalogue.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c00df95b052696c530df42c635aff0dcbdfb1ae1",
+        "bytes": 11677,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/scripts/dataset_catalogue.py",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "scripts/merge_conflict_enroll.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a0af43998a3f4a71b029b20f44fcc0413690eccc",
+        "bytes": 8201,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/scripts/merge_conflict_enroll.py",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "scripts/merge_conflict_github.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1e89fa837a781de2d3bdbd0d2532f8675296add3",
+        "bytes": 96196,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/scripts/merge_conflict_github.py",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "scripts/merge_conflict_wakeups.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5b400576ef825a53287ea8cff32672017325df74",
+        "bytes": 20881,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/scripts/merge_conflict_wakeups.py",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "tests/test_dataset_catalogue.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "643a4ece297f1da307dc467998fbf0b8fb8fc384",
+        "bytes": 10207,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/tests/test_dataset_catalogue.py",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "tests/test_f03_continuation_compatibility.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4fd2774523040db77b212d1733c5f99078cdc5cf",
+        "bytes": 8443,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/tests/test_f03_continuation_compatibility.py",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "tests/test_merge_conflict_github.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b2cd8b74ae2f6f05469c605386bafe39241ed60d",
+        "bytes": 57180,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/tests/test_merge_conflict_github.py",
+        "remote_blob_exists_in_main": true
+      },
+      {
+        "path": "tests/test_merge_conflict_pending.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "695635ea56ef4dd2d36d1dfed5cbdecbec206e4e",
+        "bytes": 10653,
+        "absolute_path": "/workspace/scratch/68392748755f/rs-prompt-privacy/tests/test_merge_conflict_pending.py",
+        "remote_blob_exists_in_main": true
+      }
+    ],
+    "root": "/workspace/scratch/68392748755f/rs-prompt-privacy",
+    "branch": "fix/prompt-evidence-review-20261230",
+    "published_revision": "329220f7356a7813a091b8556d4d5cdc3421aea7",
+    "published_tree_verified": true,
+    "working_tree_clean": true,
+    "all_three_parents_verified": true
+  }
+}

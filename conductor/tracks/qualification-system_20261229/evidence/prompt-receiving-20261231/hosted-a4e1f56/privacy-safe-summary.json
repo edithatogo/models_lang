@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "source": "job-163355083936.log.gz",
+  "classification": "reported scanner diagnostics only; no local scanner or model execution",
+  "reports": [
+    {
+      "tool": "gitleaks",
+      "version": "8.30.1",
+      "checksum_verified": true
+    },
+    {
+      "counts_by_rule": {
+        "generic-api-key": 1418
+      },
+      "detected_finding_count": 1418,
+      "finding_count": 1418,
+      "mode": "commit_range",
+      "reviewed_nonsecret_count": 0,
+      "scanner": "gitleaks",
+      "status": "findings",
+      "summary_truncated": true,
+      "retained_summary_finding_rows": 100
+    },
+    {
+      "advisory_findings": 2548,
+      "blocking_findings": 0,
+      "coverage_complete": false,
+      "engine": "presidio",
+      "files_scanned": 269,
+      "files_selected": 339,
+      "findings_omitted": 0,
+      "limitations": [
+        "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+        "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+        "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+        "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+      ],
+      "profile": "repository",
+      "reviewed_nonidentifier_count": 0,
+      "schema_version": 1,
+      "scope": "changed",
+      "skipped_count": 70,
+      "skipped_counts_by_reason": {
+        "binary": 70
+      },
+      "skipped_omitted": 0,
+      "status": "incomplete",
+      "retained_summary_finding_rows": 400,
+      "retained_summary_skipped_rows": 70
+    }
+  ]
+}

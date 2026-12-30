@@ -1,0 +1,19 @@
+{
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 814,
+  "branch": "feat/prompt-qualification-20261230",
+  "previous_head": "31537aca6161f5b8e53b63eb6e53a490e1514bb1",
+  "published_head": "6df8c9157ecf1a37fda3a530c3866b79372a14cd",
+  "tree": "3bae6fd16f0979b078d8a7ba1737e9386305e7fb",
+  "parents": [
+    "31537aca6161f5b8e53b63eb6e53a490e1514bb1",
+    "fa616623d9a2eb556326e57357ffe44c7640568c"
+  ],
+  "publication": "GitHub connector; leased fast-forward",
+  "local_and_remote_tree_verified": true,
+  "working_tree_clean": true,
+  "preflight": "rs-fa616-preflight.json",
+  "composition": "rs-fa616-composition.json",
+  "source_change": "six received-main paths only; all 31 prompt-owned files unchanged",
+  "independent_composition_review": "consumer_security_pin; no composition defect; publication only, receiving not yet qualified"
+}

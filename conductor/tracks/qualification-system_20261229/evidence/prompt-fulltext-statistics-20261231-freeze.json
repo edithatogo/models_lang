@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/review_statistics_fulltext",
+  "scope": "independent statistical source and authored-fixture review",
+  "observed_at_utc": "2026-12-30T16:20:40Z",
+  "client_date": "2026-12-31",
+  "client_timezone": "Australia/Brisbane",
+  "disposition": "no_blocking_statistical_implementation_finding; bounded_actions_diagnostic_only",
+  "sources": {
+    "training/historical_ranking_fulltext.py": {
+      "bytes": 19950,
+      "sha256": "072bbfe3aaed7857b822d36f946863148587b497cdb9cbe73d27b31b113182de"
+    },
+    "training/tests/test_historical_ranking_fulltext.py": {
+      "bytes": 15927,
+      "sha256": "c2bcea4448de2b6946ba190d470b5c5b252ca588ea5c149783e12a0464c5b08a"
+    },
+    "docs/historical-ranking-fulltext.md": {
+      "bytes": 5087,
+      "sha256": "37b8c6d2f3c39b56da4ca51e93e8f6cde355964ed6e0d9cc2c016e5e8b7cad2a"
+    },
+    ".github/workflows/offline-tests.yml": {
+      "bytes": 3618,
+      "sha256": "94da5e8f09da204436c77ae3b522021d572ea1e880078f2cddc9a3671f1f8bc4"
+    }
+  },
+  "report": {
+    "path": "review-historical-ranking-fulltext-statistics.md",
+    "bytes": 11148,
+    "sha256": "3c34ee70429e402df283f48ace582c3ecf2930872d480e58c2959d2375106724"
+  },
+  "fixture_log": {
+    "path": "review-historical-ranking-fulltext-statistical-fixtures.log",
+    "bytes": 960,
+    "sha256": "2201bab0b607c3de7029acc6b9dad06fdc81ca0f452eeca93b15073bd48433b1"
+  },
+  "fixture_result": {
+    "tests": 4,
+    "passed": 4,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 0.007
+  },
+  "actual_cohort_loaded_or_scored": false,
+  "native_inference": false,
+  "source_mutation": false,
+  "remote_mutation": false,
+  "qualification_admitted": false,
+  "full_protected_consumer_integration_executed": false
+}

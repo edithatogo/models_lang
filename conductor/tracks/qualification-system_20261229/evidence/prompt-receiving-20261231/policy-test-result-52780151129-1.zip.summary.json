@@ -1,0 +1,4074 @@
+{
+  "mode": "full",
+  "modules": [
+    {
+      "duration_s": 0.1861,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_action_dependency_update.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 1.2746,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_agent_assurance_harness.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 46
+    },
+    {
+      "duration_s": 21.6964,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_agent_preflight.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 31
+    },
+    {
+      "duration_s": 2.5467,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_agent_skills_apm.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.2854,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_align_maintenance_profile.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.1647,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_assurance_metrics.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 13
+    },
+    {
+      "duration_s": 0.285,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_attested_evidence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 16
+    },
+    {
+      "duration_s": 0.1242,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_audit_repository_product_metadata.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.2072,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_auditor_token_environment.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 3
+    },
+    {
+      "duration_s": 37.2412,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_auto_update_prs_workflow.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 59
+    },
+    {
+      "duration_s": 0.1064,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_bounded_execution_standard.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.7125,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_bounded_process.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 13
+    },
+    {
+      "duration_s": 0.1259,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_canary_registry.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.1261,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_cargo_dependency_update.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.1056,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_cargo_lock_sbom.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.1235,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_cargo_native_update_probe.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 1.2586,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_central_ci_continuation.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 15
+    },
+    {
+      "duration_s": 0.1256,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_ci_attempt_history.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 12
+    },
+    {
+      "duration_s": 0.2258,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_ci_checker_comparison.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 3.5394,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_ci_trigger_hygiene.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.1858,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_codeql_coverage_evidence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 6.7171,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_codeql_workflow.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.1297,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_colab_qualification_workflow.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 3
+    },
+    {
+      "duration_s": 0.167,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_colab_runtime_probe.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.2252,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_colab_wheel_lock_candidate.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 3
+    },
+    {
+      "duration_s": 1.3432,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_community_bootstrap.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 53
+    },
+    {
+      "duration_s": 0.1651,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_community_contract.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 0.7932,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_community_standards.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 17
+    },
+    {
+      "duration_s": 51.2934,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_conductor_cycle.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 115
+    },
+    {
+      "duration_s": 4.4021,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_conductor_cycle_runtime.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 31
+    },
+    {
+      "duration_s": 1.2192,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_conductor_cycle_workflow.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 33
+    },
+    {
+      "duration_s": 2.7111,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_conductor_hosted.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 12
+    },
+    {
+      "duration_s": 1.2793,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_conductor_runtime.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 16
+    },
+    {
+      "duration_s": 1.4622,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_conflict_coding_development.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 4.5798,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_conflict_coding_evaluation.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 18
+    },
+    {
+      "duration_s": 0.246,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_conflict_coding_evidence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 17
+    },
+    {
+      "duration_s": 3.8512,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_conflict_coding_native.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 25
+    },
+    {
+      "duration_s": 5.8353,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_conflict_executor_qualification.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 12
+    },
+    {
+      "duration_s": 0.1091,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_conflict_replay_evidence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 11
+    },
+    {
+      "duration_s": 0.1055,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_conflict_service_metrics.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 11
+    },
+    {
+      "duration_s": 0.1439,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_consumer_producer_tools.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 4.7452,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_continuous_publication.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 22
+    },
+    {
+      "duration_s": 0.146,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_continuous_publication_canary_workflow.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 3
+    },
+    {
+      "duration_s": 0.4332,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_coverage_report.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 23
+    },
+    {
+      "duration_s": 0.4911,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_create_project.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 20
+    },
+    {
+      "duration_s": 0.1035,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_d03_multicandidate_pilot.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 1
+    },
+    {
+      "duration_s": 6.8719,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_dapane_hosted_workflow.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 16
+    },
+    {
+      "duration_s": 0.1864,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_dataset_catalogue.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 16
+    },
+    {
+      "duration_s": 0.1262,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_decision_asset_preflight.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.1648,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_decision_asset_snapshot.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.2874,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_decision_candidate_trial.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.2441,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_decision_conflict_cohort.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 0.2255,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_decision_cpu_research.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.1031,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_decision_maintenance_cohort.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 2
+    },
+    {
+      "duration_s": 0.1259,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_decision_native_batch.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 0.1056,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_decision_native_choice.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.1059,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_decision_native_response.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 0.104,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_decision_probability_evaluation.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.3097,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_decision_reference_cohort.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.2087,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_decision_runtime_archive.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.1042,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_decision_runtime_elf.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.1061,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_decision_systemone.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.2471,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_dependency_graph.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 28
+    },
+    {
+      "duration_s": 0.2503,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_dependency_snapshot.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 33
+    },
+    {
+      "duration_s": 1.5565,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_deterministic_maintenance_phase1.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.1042,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_deterministic_maintenance_phase2.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.1261,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_deterministic_maintenance_phase3.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 3
+    },
+    {
+      "duration_s": 0.0839,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_deterministic_maintenance_phase4.py",
+      "returncode": 0,
+      "skipped": 2,
+      "status": "pass",
+      "tests_run": 2
+    },
+    {
+      "duration_s": 0.7342,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_disposable_git_transaction.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.1461,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_docs_link_check.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 0.1045,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_document_alignment.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 14
+    },
+    {
+      "duration_s": 0.9562,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_duplicate_issue_report.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 1.7855,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_estate_audit_credential.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 46
+    },
+    {
+      "duration_s": 0.2265,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_estate_evidence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 54
+    },
+    {
+      "duration_s": 0.8874,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_estate_evidence_finalization.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 21
+    },
+    {
+      "duration_s": 2.3854,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_estate_evidence_freshness.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 12
+    },
+    {
+      "duration_s": 0.6676,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_estate_evidence_publish.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.3248,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_estate_evidence_rate_limits.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.2263,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_estate_evidence_required_checks.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 26
+    },
+    {
+      "duration_s": 0.2079,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_estate_evidence_review.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 0.8138,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_estate_evidence_schedule.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 29
+    },
+    {
+      "duration_s": 0.2446,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_estate_evidence_workflow.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.144,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_estate_lifecycle_lineage.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 0.3458,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_estate_pr_automerge.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 30
+    },
+    {
+      "duration_s": 1.7222,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_estate_registry_publication.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 11
+    },
+    {
+      "duration_s": 0.1272,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_estate_registry_reconciliation.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 23
+    },
+    {
+      "duration_s": 0.2066,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_estate_request_retries.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.7894,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_evidence_gate_contract.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 2
+    },
+    {
+      "duration_s": 2.7517,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_evidence_schema_acceptance.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.1233,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_exception_audit_clock.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 3
+    },
+    {
+      "duration_s": 0.2047,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_external_hold_recheck.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 24
+    },
+    {
+      "duration_s": 4.323,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_f02_enforcement_policy.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 54
+    },
+    {
+      "duration_s": 7.2228,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_f02_f05_canaries.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 0.2261,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_f03_continuation_compatibility.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.1049,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_f05_build_transport.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 0.1661,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_f05_wheel_inventory.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.1063,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_fair_research_software_policy.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 0.104,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_find_shared_ci_blockers.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 3
+    },
+    {
+      "duration_s": 1.3316,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_fixture_resource_ownership.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 2
+    },
+    {
+      "duration_s": 0.1036,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_free_inference.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 13
+    },
+    {
+      "duration_s": 0.8298,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_free_inference_canary.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 30
+    },
+    {
+      "duration_s": 0.2049,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_github_api.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 15
+    },
+    {
+      "duration_s": 1.4611,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_github_estate_maintenance_skill.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 13
+    },
+    {
+      "duration_s": 0.1858,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_graphql_estate_fetch.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.1839,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_graphql_metadata_errors.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.5281,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_graphql_metadata_fetch.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.1454,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_grype_scan.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 19
+    },
+    {
+      "duration_s": 0.1045,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_health_spelling_inventory.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.1664,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_huggingface_registry.py",
+      "returncode": 0,
+      "skipped": 14,
+      "status": "pass",
+      "tests_run": 22
+    },
+    {
+      "duration_s": 0.3047,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_innovation_scope_policy.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 24
+    },
+    {
+      "duration_s": 1.0717,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_install_verified_local_package.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.547,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_integration_baseline.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 11
+    },
+    {
+      "duration_s": 0.1661,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_integration_model_benchmark.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 19
+    },
+    {
+      "duration_s": 0.4469,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_integration_model_hold.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 11
+    },
+    {
+      "duration_s": 9.444,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_integration_model_timeout.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 1.0541,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_inventory_coverage.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 52
+    },
+    {
+      "duration_s": 0.1656,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_inventory_coverage_receipt.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 13
+    },
+    {
+      "duration_s": 0.4867,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_inventory_coverage_storage.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 11
+    },
+    {
+      "duration_s": 0.2463,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_inventory_ingestion.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 14
+    },
+    {
+      "duration_s": 0.1261,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_inventory_interval_history.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 2.3226,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_inventory_private_store.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 16
+    },
+    {
+      "duration_s": 0.1652,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_inventory_provenance_workflow.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.1064,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_inventory_schedule_cadence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.2451,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_inventory_signed_ingestion.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 14
+    },
+    {
+      "duration_s": 0.126,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_inventory_snapshot_ledger.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 11
+    },
+    {
+      "duration_s": 0.8703,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_inventory_transport.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.1889,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_label_triage.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 17
+    },
+    {
+      "duration_s": 1.4022,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_lifecycle.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 27
+    },
+    {
+      "duration_s": 1.0123,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_lifecycle_cli.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 17
+    },
+    {
+      "duration_s": 10.2815,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_lifecycle_coordinator.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 15
+    },
+    {
+      "duration_s": 10.648,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_lifecycle_cycle.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 18
+    },
+    {
+      "duration_s": 2.0498,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_lifecycle_github.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 30
+    },
+    {
+      "duration_s": 4.0043,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_lifecycle_hosted.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 1.4352,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_lifecycle_ledger.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 15
+    },
+    {
+      "duration_s": 25.2083,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_lifecycle_receiving.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 8.3651,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_lifecycle_worker.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 31
+    },
+    {
+      "duration_s": 3.4595,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_lifecycle_workflow.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 21
+    },
+    {
+      "duration_s": 1.4237,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_prompt_calibration.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 19
+    },
+    {
+      "duration_s": 4.3704,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_prompt_panel_evaluation.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 23
+    },
+    {
+      "duration_s": 0.1036,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_prompt_panels.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.2869,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_prompt_registry.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 22
+    },
+    {
+      "duration_s": 0.7537,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_reranker_assets.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 15
+    },
+    {
+      "duration_s": 1.4387,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_reranker_canary.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 46
+    },
+    {
+      "duration_s": 0.4744,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_reranker_native.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 24
+    },
+    {
+      "duration_s": 0.1262,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_triage.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 1.1331,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_triage_native.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 26
+    },
+    {
+      "duration_s": 0.4099,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_triage_native_rerank.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 11
+    },
+    {
+      "duration_s": 0.4093,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_issue_triage_rerank.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 16
+    },
+    {
+      "duration_s": 1.5844,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_latex_receipt.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 17
+    },
+    {
+      "duration_s": 0.1861,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_lifecycle_remediation_preview.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 12
+    },
+    {
+      "duration_s": 0.1444,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_lineage_manifest.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 11
+    },
+    {
+      "duration_s": 0.106,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_local_agent_escalation.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 2.628,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_local_agent_maintenance.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 19
+    },
+    {
+      "duration_s": 4.3173,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_local_agent_pr_credential.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 12
+    },
+    {
+      "duration_s": 0.3467,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_local_ai_pr_review.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 14
+    },
+    {
+      "duration_s": 0.2266,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_local_ai_pr_review_contract.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 2.7058,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_local_ci_diagnosis.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 20
+    },
+    {
+      "duration_s": 0.1478,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_local_hermes_scripts.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 14
+    },
+    {
+      "duration_s": 0.1837,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_local_reconcile.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.9737,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_local_semantic_output.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 16
+    },
+    {
+      "duration_s": 0.5467,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_adoption.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 0.5504,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_benchmark.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.2263,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_ci_recovery.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 18
+    },
+    {
+      "duration_s": 0.1648,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_completion.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 17
+    },
+    {
+      "duration_s": 0.1842,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_completion_receipts.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 0.6079,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_credential.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.7713,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_delivery.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.2056,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_dependency_review.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 2.4904,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_end_to_end.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.7324,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_event_receipt.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 13
+    },
+    {
+      "duration_s": 0.1256,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_failure_plan.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 15
+    },
+    {
+      "duration_s": 0.1042,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_followup.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 13
+    },
+    {
+      "duration_s": 0.3451,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_hosted.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.3885,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_inventory.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.1265,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_metamorphic.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.3867,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_metrics.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.5274,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_observation.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.4908,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_observer_adoption.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 21
+    },
+    {
+      "duration_s": 0.3695,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_opengrep_input.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 2.2894,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_profile.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 25
+    },
+    {
+      "duration_s": 1.7404,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_recovery.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.4479,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_rollout.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.4654,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_state.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 0.1249,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_track_patch.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 4.5786,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_maintenance_upgrade.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 18
+    },
+    {
+      "duration_s": 0.245,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_managed_remediation_canary.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.1038,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_advisory_qualification.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.3259,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_automation.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 17
+    },
+    {
+      "duration_s": 3.0557,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_batch.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 18
+    },
+    {
+      "duration_s": 4.1275,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_canary.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 15
+    },
+    {
+      "duration_s": 2.1633,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_candidate.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 21
+    },
+    {
+      "duration_s": 0.4706,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_claim.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 14
+    },
+    {
+      "duration_s": 8.3361,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_coding_executor.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 22
+    },
+    {
+      "duration_s": 0.126,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_controller.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 27
+    },
+    {
+      "duration_s": 0.2867,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_detection.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 15
+    },
+    {
+      "duration_s": 7.8242,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_execution.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 19
+    },
+    {
+      "duration_s": 0.3079,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_execution_evidence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 0.7924,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_external_check.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 18
+    },
+    {
+      "duration_s": 0.9932,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_fairness.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 23
+    },
+    {
+      "duration_s": 1.1341,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_github.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 62
+    },
+    {
+      "duration_s": 0.1437,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_handoff_check.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 5.6709,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_hosted.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 19
+    },
+    {
+      "duration_s": 5.2968,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_install.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 21
+    },
+    {
+      "duration_s": 0.2864,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_metadata_diagnostic.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 30
+    },
+    {
+      "duration_s": 0.307,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_models.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 37
+    },
+    {
+      "duration_s": 0.1283,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_npm_canary.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 0.2091,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_npm_profile.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 1.4726,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_pending.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 7.7796,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_pilot_qualification.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 25
+    },
+    {
+      "duration_s": 5.4323,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_proposal.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 18
+    },
+    {
+      "duration_s": 14.3168,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_receive_pack.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 21
+    },
+    {
+      "duration_s": 2.5119,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_receiving.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 17
+    },
+    {
+      "duration_s": 1.42,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_recovery.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 11
+    },
+    {
+      "duration_s": 0.4705,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_recovery_drill.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 12.408,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_remote_transaction.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 31
+    },
+    {
+      "duration_s": 0.2243,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_remote_workflow_scope.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 2
+    },
+    {
+      "duration_s": 0.1243,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_repair.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 24
+    },
+    {
+      "duration_s": 0.1271,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_replay_route.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.5091,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_retained_inputs.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 14
+    },
+    {
+      "duration_s": 1.358,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_split_callers.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 17
+    },
+    {
+      "duration_s": 0.7926,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_telemetry.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 19
+    },
+    {
+      "duration_s": 3.4554,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_tree.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 18
+    },
+    {
+      "duration_s": 0.1639,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_uv_canary.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.187,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_uv_profile.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 4.874,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_verify.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 21
+    },
+    {
+      "duration_s": 2.9006,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_wakeups.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 30
+    },
+    {
+      "duration_s": 0.1261,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_watchdog.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 13
+    },
+    {
+      "duration_s": 0.1457,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_watchdog_provider.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.2046,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_merge_conflict_workflow.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.1037,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_metadata_archetype.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.1233,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_metadata_reconciliation.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.1464,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_metadata_version.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 0.124,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_model_candidate_review.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 16
+    },
+    {
+      "duration_s": 0.1844,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_model_catalogue_evidence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 20
+    },
+    {
+      "duration_s": 0.1665,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_model_catalogue_watch.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 26
+    },
+    {
+      "duration_s": 0.124,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_model_review_queue.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.1483,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_model_role_admission.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 13
+    },
+    {
+      "duration_s": 0.1038,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_model_runtime_contract.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 0.3092,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_models_lang_metadata_review.py",
+      "returncode": 0,
+      "skipped": 8,
+      "status": "pass",
+      "tests_run": 12
+    },
+    {
+      "duration_s": 0.1838,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_models_lang_native_receiving_review.py",
+      "returncode": 0,
+      "skipped": 2,
+      "status": "pass",
+      "tests_run": 3
+    },
+    {
+      "duration_s": 0.2071,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_models_lang_native_token_review.py",
+      "returncode": 0,
+      "skipped": 4,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.9695,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_native_archive_intake.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 17
+    },
+    {
+      "duration_s": 0.87,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_native_artifact_transport.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 19
+    },
+    {
+      "duration_s": 36.5955,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_native_release_profile.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 33
+    },
+    {
+      "duration_s": 0.3505,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_nli_asset_evidence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 19
+    },
+    {
+      "duration_s": 0.1039,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_nli_asset_preflight.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.3277,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_nli_asset_snapshot.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 24
+    },
+    {
+      "duration_s": 0.1871,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_nli_asset_workflow.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.2457,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_nli_model_load_canary.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 15
+    },
+    {
+      "duration_s": 0.3464,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_nli_model_load_evidence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.3501,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_nli_model_load_probe.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 17
+    },
+    {
+      "duration_s": 0.428,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_nli_model_load_workflow.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 0.1074,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_nli_preservation_cohort.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.1236,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_nli_runtime_import_probe.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.1262,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_nli_wheel_lock_candidate.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.165,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_node_ci_command.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 0.1467,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_npm_verifier_failure.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 2
+    },
+    {
+      "duration_s": 0.1663,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_archive_sast.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 3.9437,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_asset_preflight.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.4682,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_container_controls.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 19
+    },
+    {
+      "duration_s": 0.1505,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_dlp_keys.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.6498,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_dlp_socket_contract.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.2072,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_gitleaks_candidate.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 17
+    },
+    {
+      "duration_s": 23.3994,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_image_qualification.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 12
+    },
+    {
+      "duration_s": 0.4463,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_model_preparation.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 11
+    },
+    {
+      "duration_s": 1.9591,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_model_qualification.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 12
+    },
+    {
+      "duration_s": 0.1646,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_native_model.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 11
+    },
+    {
+      "duration_s": 0.8105,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_os_packages.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 28
+    },
+    {
+      "duration_s": 10.211,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_policy_source.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 20
+    },
+    {
+      "duration_s": 0.3897,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_sbom_evidence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 15
+    },
+    {
+      "duration_s": 1.2561,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_trusted_python.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 3
+    },
+    {
+      "duration_s": 0.2665,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_vendor_preparation.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 19
+    },
+    {
+      "duration_s": 0.4083,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_offline_vulnerability_evidence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 19
+    },
+    {
+      "duration_s": 0.1052,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_opengrep_canary_receipt.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 1
+    },
+    {
+      "duration_s": 4.2696,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_opengrep_reviewed_findings.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.1056,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_opengrep_sast_standard.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.0854,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_paired_maintenance_evaluation.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.0832,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_paired_performance_budget.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.1852,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_parallel_action_resolution.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 3
+    },
+    {
+      "duration_s": 0.1654,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_pelican_workflow_digest_review.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 2
+    },
+    {
+      "duration_s": 0.3685,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_performance_measurement.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 25
+    },
+    {
+      "duration_s": 0.1032,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_pip_dependency_update.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 2.6091,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_plan_managed_remediation.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.184,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_policy_control_plane.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 21
+    },
+    {
+      "duration_s": 0.1443,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_policy_impact_cache.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.4882,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_policy_validation_primitives.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 25
+    },
+    {
+      "duration_s": 0.2265,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_pr_automerge_guard.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 35
+    },
+    {
+      "duration_s": 0.1663,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_pr_cron_pilot.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 12
+    },
+    {
+      "duration_s": 0.1061,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_pr_integration_plan.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 11
+    },
+    {
+      "duration_s": 0.2251,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_pr_overlap_check.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 1.3578,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_pr_stack_lifecycle.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 24
+    },
+    {
+      "duration_s": 3.6651,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_prepare_ci_python.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.2053,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_privacy_dapane_numeric.py",
+      "returncode": 0,
+      "skipped": 7,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.1451,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_privacy_digitalequity_coordinates.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 2
+    },
+    {
+      "duration_s": 0.1276,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_privacy_guard.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.1054,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_privacy_line_exact.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 1
+    },
+    {
+      "duration_s": 0.1653,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_privacy_pelican_numeric.py",
+      "returncode": 0,
+      "skipped": 5,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.2455,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_privacy_public_reviews.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.1856,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_privacy_rare_venomics_native_review.py",
+      "returncode": 0,
+      "skipped": 3,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 0.1644,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_privacy_rcagent_blood_gas.py",
+      "returncode": 0,
+      "skipped": 8,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.1064,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_privacy_reimbursement_byte_size.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 1
+    },
+    {
+      "duration_s": 0.1706,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_privacy_runtime.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.9733,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_privacy_scan.py",
+      "returncode": 0,
+      "skipped": 26,
+      "status": "pass",
+      "tests_run": 34
+    },
+    {
+      "duration_s": 0.2079,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_privacy_searchright_reviews.py",
+      "returncode": 0,
+      "skipped": 5,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.1864,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_privacy_searchright_workbench.py",
+      "returncode": 0,
+      "skipped": 6,
+      "status": "pass",
+      "tests_run": 11
+    },
+    {
+      "duration_s": 0.165,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_privacy_unimelb_abn.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 2
+    },
+    {
+      "duration_s": 0.1434,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_privacy_wheel_build.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 3
+    },
+    {
+      "duration_s": 3.5412,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_public_ci_failure_intake.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 38
+    },
+    {
+      "duration_s": 0.3264,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_public_maintenance_rotation.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 13
+    },
+    {
+      "duration_s": 0.6881,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_python_quality_profile.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.1036,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_qodana_advisory_diagnostic.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 2
+    },
+    {
+      "duration_s": 1.013,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_qodana_opengrep.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 14
+    },
+    {
+      "duration_s": 3.7779,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_qodana_profiles.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 16
+    },
+    {
+      "duration_s": 2.8658,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_queue_continuation_publication.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 17
+    },
+    {
+      "duration_s": 2.6147,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_receipt_fuzz_environment.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 12
+    },
+    {
+      "duration_s": 1.62,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_receipt_fuzz_harness.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 1.27,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_recovery_arbitration.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 12
+    },
+    {
+      "duration_s": 1.2567,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_recovery_dispatch.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.2064,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_registry_integrity.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.1246,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_release_config.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 3
+    },
+    {
+      "duration_s": 17.3319,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_release_supply_chain.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 43
+    },
+    {
+      "duration_s": 0.1457,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_released_sbom.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 1.1907,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_remediation_ledger.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.1073,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_remediation_plan_contract.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 10
+    },
+    {
+      "duration_s": 0.1044,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_renovate_templates_coverage.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.0837,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_repository_lifecycle_admission.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.8514,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_repository_maintenance.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 60
+    },
+    {
+      "duration_s": 0.1643,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_repository_maintenance_workflow.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 1.7579,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_research_evidence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 18
+    },
+    {
+      "duration_s": 0.4686,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_reusable_ci_security.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.1053,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_reviewed_go_renovate.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 1
+    },
+    {
+      "duration_s": 0.1036,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_reviewed_npm_renovate.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 1
+    },
+    {
+      "duration_s": 12.0789,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_run_policy_gate.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 13
+    },
+    {
+      "duration_s": 0.1035,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_runtime_isolation_canary.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.165,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_rust_audit_profile.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 0.1042,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_rust_dependency_inventory.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 0.1046,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_scientific_ecosystem.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 16
+    },
+    {
+      "duration_s": 0.1089,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_sec21_artifact_transport.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.1868,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_secrets_align_review.py",
+      "returncode": 0,
+      "skipped": 2,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.2045,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_secrets_ctw_review.py",
+      "returncode": 0,
+      "skipped": 3,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.2456,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_secrets_digitalequity_history_review.py",
+      "returncode": 0,
+      "skipped": 4,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.1854,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_secrets_digitalequity_review.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.1655,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_secrets_glkvm_producer_prerequisite.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 3
+    },
+    {
+      "duration_s": 0.2059,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_secrets_glkvm_source_review.py",
+      "returncode": 0,
+      "skipped": 2,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 1.9471,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_secrets_merge_copies.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 13
+    },
+    {
+      "duration_s": 0.1843,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_secrets_models_lang_d03_source_review.py",
+      "returncode": 0,
+      "skipped": 6,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.2046,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_secrets_models_lang_sampled_review.py",
+      "returncode": 0,
+      "skipped": 5,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.1878,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_secrets_osf_reviews.py",
+      "returncode": 0,
+      "skipped": 2,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.1845,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_secrets_rare_venomics_biostudies_review.py",
+      "returncode": 0,
+      "skipped": 3,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 0.1856,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_secrets_rare_venomics_catalogue_review.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 2
+    },
+    {
+      "duration_s": 0.1646,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_secrets_rare_venomics_routing_review.py",
+      "returncode": 0,
+      "skipped": 2,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.2449,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_secrets_rcagent_cognitive_autopsy.py",
+      "returncode": 0,
+      "skipped": 4,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 9.6876,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_secrets_scan.py",
+      "returncode": 0,
+      "skipped": 16,
+      "status": "pass",
+      "tests_run": 47
+    },
+    {
+      "duration_s": 0.388,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_security_alerts.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 17
+    },
+    {
+      "duration_s": 1.9237,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_security_opengrep.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 18
+    },
+    {
+      "duration_s": 0.8502,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_security_opengrep_admissions.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 13
+    },
+    {
+      "duration_s": 0.9987,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_security_opengrep_review.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 15
+    },
+    {
+      "duration_s": 0.3677,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_security_reports.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 22
+    },
+    {
+      "duration_s": 0.9143,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_security_scanners.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 16
+    },
+    {
+      "duration_s": 3.4536,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_security_static_workflows.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.3259,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_security_tooling.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 15
+    },
+    {
+      "duration_s": 0.2046,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_stale_branch_audit.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 14
+    },
+    {
+      "duration_s": 0.1469,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_stale_items_audit.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 0.3051,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_sync_conductor_views.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 12
+    },
+    {
+      "duration_s": 0.1042,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_systemone_anchor_contract.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 3
+    },
+    {
+      "duration_s": 0.49,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_systemone_anchor_publication.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 5
+    },
+    {
+      "duration_s": 0.3313,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_systemone_anchored_transition.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.2089,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_systemone_evidence_canary.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.0831,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_systemone_hosted_probe.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 3.812,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_systemone_http_transport.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.692,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_systemone_issue_benchmark.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 14
+    },
+    {
+      "duration_s": 1.5193,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_systemone_issue_collection.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 15
+    },
+    {
+      "duration_s": 0.5461,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_systemone_issue_execution_bundle.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 14
+    },
+    {
+      "duration_s": 0.1446,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_systemone_issue_inventory.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.1239,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_systemone_probe_campaign.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.2871,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_systemone_trial_checkpoint.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.184,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_systemone_trial_evidence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 0.3079,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_systemone_trial_ledger.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 8
+    },
+    {
+      "duration_s": 0.1437,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_systemone_trial_native_coexistence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 1
+    },
+    {
+      "duration_s": 0.184,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_template_maintenance.py",
+      "returncode": 0,
+      "skipped": 1,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.1444,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_template_review_receipt.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 2
+    },
+    {
+      "duration_s": 1.8448,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_tracker_preflight.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 20
+    },
+    {
+      "duration_s": 0.2045,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_typesetting_applicability.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 15
+    },
+    {
+      "duration_s": 1.1536,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_typesetting_receipt.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 19
+    },
+    {
+      "duration_s": 0.1032,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_universal_health.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 4
+    },
+    {
+      "duration_s": 3.0518,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_universal_health_gitlink.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 2
+    },
+    {
+      "duration_s": 10.2525,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_universal_health_markdown.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 6
+    },
+    {
+      "duration_s": 0.1032,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_validation_scope.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    },
+    {
+      "duration_s": 0.6292,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_verification_receipt.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 11
+    },
+    {
+      "duration_s": 1.5463,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_work_packages.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 42
+    },
+    {
+      "duration_s": 0.1838,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_workflow_alert_boundaries.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 3
+    },
+    {
+      "duration_s": 2.0763,
+      "errors": 0,
+      "failures": 0,
+      "module": "test_workflow_pin_coherence.py",
+      "returncode": 0,
+      "skipped": 0,
+      "status": "pass",
+      "tests_run": 7
+    }
+  ],
+  "python_executable": "/home/runner/work/_temp/standards-test-python/bin/python",
+  "python_version": "3.15.1",
+  "schema_version": "1.0",
+  "slowest_modules": [
+    {
+      "duration_s": 51.2934,
+      "module": "test_conductor_cycle.py",
+      "status": "pass",
+      "tests_run": 115
+    },
+    {
+      "duration_s": 37.2412,
+      "module": "test_auto_update_prs_workflow.py",
+      "status": "pass",
+      "tests_run": 59
+    },
+    {
+      "duration_s": 36.5955,
+      "module": "test_native_release_profile.py",
+      "status": "pass",
+      "tests_run": 33
+    },
+    {
+      "duration_s": 25.2083,
+      "module": "test_issue_lifecycle_receiving.py",
+      "status": "pass",
+      "tests_run": 9
+    },
+    {
+      "duration_s": 23.3994,
+      "module": "test_offline_image_qualification.py",
+      "status": "pass",
+      "tests_run": 12
+    },
+    {
+      "duration_s": 21.6964,
+      "module": "test_agent_preflight.py",
+      "status": "pass",
+      "tests_run": 31
+    },
+    {
+      "duration_s": 17.3319,
+      "module": "test_release_supply_chain.py",
+      "status": "pass",
+      "tests_run": 43
+    },
+    {
+      "duration_s": 14.3168,
+      "module": "test_merge_conflict_receive_pack.py",
+      "status": "pass",
+      "tests_run": 21
+    },
+    {
+      "duration_s": 12.408,
+      "module": "test_merge_conflict_remote_transaction.py",
+      "status": "pass",
+      "tests_run": 31
+    },
+    {
+      "duration_s": 12.0789,
+      "module": "test_run_policy_gate.py",
+      "status": "pass",
+      "tests_run": 13
+    }
+  ],
+  "static_checks": [
+    {
+      "detail": "",
+      "duration_s": 0.0003,
+      "name": "json:profiles/archetype-profiles.json",
+      "status": "pass"
+    },
+    {
+      "detail": "",
+      "duration_s": 0.0057,
+      "name": "json:registry/repositories.json",
+      "status": "pass"
+    },
+    {
+      "detail": "",
+      "duration_s": 0.0001,
+      "name": "json:registry/canaries.json",
+      "status": "pass"
+    },
+    {
+      "detail": "",
+      "duration_s": 0.0001,
+      "name": "json:managed-files/manifest.json",
+      "status": "pass"
+    },
+    {
+      "detail": "",
+      "duration_s": 0.0001,
+      "name": "json:schemas/repository-entry.schema.json",
+      "status": "pass"
+    },
+    {
+      "detail": "",
+      "duration_s": 0.0001,
+      "name": "json:schemas/verification-receipt.schema.json",
+      "status": "pass"
+    },
+    {
+      "detail": "",
+      "duration_s": 0.0002,
+      "name": "json:schemas/estate-evidence.schema.json",
+      "status": "pass"
+    },
+    {
+      "detail": "",
+      "duration_s": 0.0001,
+      "name": "json:schemas/estate-evidence-public.schema.json",
+      "status": "pass"
+    },
+    {
+      "detail": "",
+      "duration_s": 0.0001,
+      "name": "json:registry/assurance-controls.json",
+      "status": "pass"
+    },
+    {
+      "detail": "",
+      "duration_s": 0.1515,
+      "name": "scientific_ecosystem:profiles/scientific-native.json",
+      "status": "pass"
+    },
+    {
+      "detail": "",
+      "duration_s": 2.7876,
+      "name": "compileall:scripts,tests",
+      "status": "pass"
+    }
+  ],
+  "status": "pass",
+  "test_summary": {
+    "cpu_sum_duration_s": 656.6895,
+    "crashes": 0,
+    "errors": 0,
+    "failures": 0,
+    "modules_failed": 0,
+    "modules_passed": 392,
+    "modules_total": 392,
+    "skipped": 155,
+    "tests_run": 5209,
+    "timeouts": 0,
+    "wall_duration_s": 164.959
+  },
+  "total_duration_s": 167.9138,
+  "workers": 4
+}

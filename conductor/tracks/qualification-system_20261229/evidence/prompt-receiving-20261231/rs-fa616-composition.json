@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "base_head": "31537aca6161f5b8e53b63eb6e53a490e1514bb1",
+  "received_main": "fa616623d9a2eb556326e57357ffe44c7640568c",
+  "tree": "3bae6fd16f0979b078d8a7ba1737e9386305e7fb",
+  "parent_shas": [
+    "31537aca6161f5b8e53b63eb6e53a490e1514bb1",
+    "fa616623d9a2eb556326e57357ffe44c7640568c"
+  ],
+  "changed_paths": [
+    "conductor/tracks/dataset_catalogue_20261226/index.md",
+    "conductor/tracks/dataset_catalogue_20261226/metadata.json",
+    "conductor/tracks/dataset_catalogue_20261226/plan.md",
+    "conductor/tracks/dataset_catalogue_20261226/qualification.md",
+    "profiles/opengrep-frozen-admissions.json",
+    "profiles/security-scanners.json"
+  ],
+  "incoming_paths_byte_exact_received_main": true,
+  "owned_path_count": 31,
+  "all_owned_paths_unchanged": true,
+  "qualification_boundary": "source composition, no native model execution or benchmark scoring"
+}

@@ -1,0 +1,1283 @@
+{
+  "schema_version": 1,
+  "record_kind": "actionable_receiving_dependency_handoff",
+  "frozen_at_utc": "2026-12-30T15:24:28Z",
+  "first_observed_at_utc": "2026-12-30T15:17:07Z",
+  "stopped_on_parent_instruction": true,
+  "scope": {
+    "read_only": true,
+    "remote_mutations": false,
+    "source_changes": false,
+    "new_tracks": false,
+    "tests_or_scans_executed": false,
+    "vulnerability_reproduction": false,
+    "model_execution": false,
+    "local_artifact_write_only": true
+  },
+  "ready_now": {
+    "candidate_numbers": [],
+    "surveyed_candidate_numbers": [
+      805,
+      821,
+      822,
+      826,
+      827,
+      828,
+      802,
+      803,
+      808
+    ],
+    "result": "No completed, fully green dependency is presently established as ready for protected receiving. Every inspected candidate has an actual failed applicable check, unfinished required checks, a draft/stacked boundary, or a stale receiving base. No merge, bypass or failure waiver is proposed."
+  },
+  "received_state": {
+    "repository": "edithatogo/repository-standards",
+    "main_sha": "6e36c6625f44ea7da4313156b36c53cbe7f5ea97",
+    "source": "https://api.github.com/repos/edithatogo/repository-standards/branches/main",
+    "new_received_change": {
+      "commit": "6e36c6625f44ea7da4313156b36c53cbe7f5ea97",
+      "title": "fix(catalogue): accept GitHub SHA-256 IDs and record physiology registration (#825)",
+      "parent": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+      "tree": "1add190513535cde9af555424f2a225582e12910",
+      "source": "https://api.github.com/repos/edithatogo/repository-standards/commits/6e36c6625f44ea7da4313156b36c53cbe7f5ea97",
+      "paths": [
+        "conductor/tracks.md",
+        "conductor/tracks/dataset_catalogue_20261226/index.md",
+        "conductor/tracks/dataset_catalogue_20261226/metadata.json",
+        "conductor/tracks/dataset_catalogue_20261226/plan.md",
+        "scripts/dataset_catalogue.py",
+        "tests/test_dataset_catalogue.py"
+      ],
+      "effect": "PR825 repairs catalogue handling of provider Git object identifiers and records physiology registration. It changes no admission catalogue, security/privacy consumer pin, npm distribution, release-evidence lock or prompt source. It does not resolve the receiving failures listed below."
+    },
+    "preceding_changes_retained": [
+      {
+        "pr": 817,
+        "commit": "cfa1392c7939bc201b591684a1ce7d2a63f7f770",
+        "effect": "Received exact launcher prerequisite renewal. Subsequent consumer adoption remains unreceived."
+      },
+      {
+        "pr": 820,
+        "commit": "36c80ae67d0059676274df8da80c2b3fb6596903",
+        "effect": "Received retained-wakeup concurrency isolation. Its new public commit-ID evidence has a separately owned privacy review."
+      },
+      {
+        "pr": 816,
+        "commit": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+        "effect": "Received queue confirmation source and evidence. Its six exact admission renewals remain with unreceived PR822."
+      }
+    ],
+    "current_security_pin": {
+      "value": "e95df800eaa89dfe6962b955f3e6448e056d9493",
+      "source": "https://api.github.com/repos/edithatogo/repository-standards/contents/.github/workflows/security-python.yml?ref=6e36c6625f44ea7da4313156b36c53cbe7f5ea97"
+    },
+    "current_privacy_pin": {
+      "value": "a4e9b02632aab16a77fdea5474c763414588099a",
+      "source": "https://api.github.com/repos/edithatogo/repository-standards/contents/.github/workflows/privacy-secrets.yml?ref=6e36c6625f44ea7da4313156b36c53cbe7f5ea97"
+    }
+  },
+  "policy_basis": [
+    {
+      "source": "https://api.github.com/repos/edithatogo/repository-standards/contents/AGENTS.md?ref=6e36c6625f44ea7da4313156b36c53cbe7f5ea97",
+      "rule": "One integrator/writer per overlapping path; preserve producer/consumer receiving boundaries, current-base qualification and historical failures."
+    },
+    {
+      "source": "https://api.github.com/repos/edithatogo/repository-standards/contents/docs/agentic-development.md?ref=6e36c6625f44ea7da4313156b36c53cbe7f5ea97",
+      "rule": "Receive only the independently reviewed head after applicable hosted checks pass. A recommendation cannot override a failed check."
+    },
+    {
+      "source": "https://api.github.com/repos/edithatogo/repository-standards/contents/docs/opengrep-admitted-policy.md?ref=6e36c6625f44ea7da4313156b36c53cbe7f5ea97",
+      "rule": "The consumer uses a received immutable producer. Candidate catalogue edits do not change a separately pinned producer; producer receiving precedes real-consumer qualification and adoption."
+    }
+  ],
+  "inspected_candidates": [
+    {
+      "number": 805,
+      "url": "https://github.com/edithatogo/repository-standards/pull/805",
+      "metadata_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/805",
+      "head_sha": "ff7d5d7adfdc002d41b7541bf6bb842e9bf7be73",
+      "base_sha": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+      "base_branch": "main",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "behind",
+      "changed_paths_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/805/files?per_page=100",
+      "changed_paths": [
+        "conductor/tracks/privacy_secrets_rollout_20261110/plan.md",
+        "privacy/models-lang-d03-receiving-review-20261230.json",
+        "privacy/models-lang-d03-receiving-review-20261230.md",
+        "privacy/models-lang-greedy-receiving-review-20261230.json",
+        "privacy/models-lang-greedy-receiving-review-20261230.md",
+        "privacy/models-lang-greedy-secret-classification.json",
+        "privacy/models-lang-greedy-secret-classification.md",
+        "privacy/reviewed-findings.json",
+        "privacy/reviewed-findings.md",
+        "privacy/reviewed-merge-copies.json",
+        "scripts/secrets_scan.py",
+        "tests/test_models_lang_metadata_review.py",
+        "tests/test_models_lang_native_receiving_review.py",
+        "tests/test_secrets_digitalequity_review.py",
+        "tests/test_secrets_glkvm_producer_prerequisite.py",
+        "tests/test_secrets_glkvm_source_review.py",
+        "tests/test_secrets_models_lang_d03_receiving_review.py",
+        "tests/test_secrets_models_lang_d03_source_review.py",
+        "tests/test_secrets_models_lang_greedy_receiving.py",
+        "tests/test_secrets_models_lang_sampled_review.py",
+        "tests/test_secrets_scan.py"
+      ],
+      "checks": {
+        "source": "https://api.github.com/repos/edithatogo/repository-standards/commits/ff7d5d7adfdc002d41b7541bf6bb842e9bf7be73/check-runs?per_page=100",
+        "total_count": 34,
+        "returned_count": 34,
+        "counts": {
+          "neutral": 1,
+          "queued": 9,
+          "skipped": 3,
+          "success": 16,
+          "failure": 3,
+          "in_progress": 2
+        },
+        "required_contexts": [
+          {
+            "name": "policy-gate",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775656672/job/163351435904"
+          },
+          {
+            "name": "Analyze (python)",
+            "state": "queued",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775650099/job/163351409417"
+          },
+          {
+            "name": "Analyze (actions)",
+            "state": "queued",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775650099/job/163351408631"
+          }
+        ],
+        "failures": [
+          {
+            "name": "privacy-and-secrets",
+            "state": "failure",
+            "job_id": 163351458642,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775656696/job/163351458642"
+          },
+          {
+            "name": "Enrolled Python security",
+            "state": "failure",
+            "job_id": 163351436620,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775656712/job/163351436620"
+          },
+          {
+            "name": "canary-scan",
+            "state": "failure",
+            "job_id": 163351432077,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775656698/job/163351432077"
+          }
+        ],
+        "unfinished": [
+          {
+            "name": "policy-coverage",
+            "state": "queued"
+          },
+          {
+            "name": "Local agentic maintenance (fast)",
+            "state": "queued"
+          },
+          {
+            "name": "Python formatting check (advisory)",
+            "state": "queued"
+          },
+          {
+            "name": "Shell script warnings",
+            "state": "queued"
+          },
+          {
+            "name": "Workflow syntax lint (actionlint)",
+            "state": "queued"
+          },
+          {
+            "name": "dependency-review",
+            "state": "queued"
+          },
+          {
+            "name": "dapane-image-controls",
+            "state": "in_progress"
+          },
+          {
+            "name": "image-controls",
+            "state": "in_progress"
+          },
+          {
+            "name": "Analyze (python)",
+            "state": "queued"
+          },
+          {
+            "name": "Analyze (actions)",
+            "state": "queued"
+          },
+          {
+            "name": "Analyze (rust)",
+            "state": "queued"
+          }
+        ]
+      },
+      "ready_for_protected_receiving": false
+    },
+    {
+      "number": 821,
+      "url": "https://github.com/edithatogo/repository-standards/pull/821",
+      "metadata_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/821",
+      "head_sha": "9cfee708fbe3a36490b890e0315947363d5364e0",
+      "base_sha": "36c80ae67d0059676274df8da80c2b3fb6596903",
+      "base_branch": "main",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "behind",
+      "changed_paths_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/821/files?per_page=100",
+      "changed_paths": [
+        ".github/workflows/security-python.yml",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/consumer-policy-adoption.json",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/README.md",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/audits/deterministic-received-main.json",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/audits/deterministic-repaired-source.json",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/audits/native-failed-attempt.json",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/audits/native-failed-authentication.json",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/audits/native-successor-authentication.json",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/audits/native-successor-collector.json",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/audits/native-successor-executor.json",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/audits/received-source-composition.json",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/execution-receipts.json",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/file-manifest.json",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/originals/18238036704.zip",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/originals/18238068168.zip",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/originals/18238725442.zip",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/originals/18241528645.zip",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/originals/18241810477.zip",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/originals/18242274237.zip",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/originals/18242706489.zip",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/originals/18242962275.zip",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/originals/18243245597.zip",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/originals/18244274584.zip",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/conflict-execution-20261230/receipts-v1/originals/18244733737.zip",
+        "tests/test_security_static_workflows.py"
+      ],
+      "checks": {
+        "source": "https://api.github.com/repos/edithatogo/repository-standards/commits/9cfee708fbe3a36490b890e0315947363d5364e0/check-runs?per_page=100",
+        "total_count": 28,
+        "returned_count": 28,
+        "counts": {
+          "skipped": 6,
+          "success": 21,
+          "failure": 1
+        },
+        "required_contexts": [
+          {
+            "name": "policy-gate",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772583776/job/163340876507"
+          },
+          {
+            "name": "Analyze (python)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772578547/job/163340857273"
+          },
+          {
+            "name": "Analyze (actions)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772578547/job/163340857120"
+          }
+        ],
+        "failures": [
+          {
+            "name": "privacy-and-secrets",
+            "state": "failure",
+            "job_id": 163340876171,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772583785/job/163340876171"
+          }
+        ],
+        "unfinished": []
+      },
+      "ready_for_protected_receiving": false
+    },
+    {
+      "number": 822,
+      "url": "https://github.com/edithatogo/repository-standards/pull/822",
+      "metadata_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/822",
+      "head_sha": "7b6e3fea753de357351eead4d05140af281307a0",
+      "base_sha": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+      "base_branch": "main",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "behind",
+      "changed_paths_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/822/files?per_page=100",
+      "changed_paths": [
+        "profiles/opengrep-frozen-admissions.json",
+        "profiles/security-scanners.json"
+      ],
+      "checks": {
+        "source": "https://api.github.com/repos/edithatogo/repository-standards/commits/7b6e3fea753de357351eead4d05140af281307a0/check-runs?per_page=100",
+        "total_count": 39,
+        "returned_count": 39,
+        "counts": {
+          "skipped": 7,
+          "queued": 7,
+          "success": 21,
+          "failure": 4
+        },
+        "required_contexts": [
+          {
+            "name": "policy-gate",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775684391/job/163351533117"
+          },
+          {
+            "name": "Analyze (actions)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775680182/job/163351514911"
+          },
+          {
+            "name": "Analyze (python)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775680182/job/163351514672"
+          }
+        ],
+        "failures": [
+          {
+            "name": "Native starter (docs)",
+            "state": "failure",
+            "job_id": 163351536925,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775684576/job/163351536925"
+          },
+          {
+            "name": "Native starter (node)",
+            "state": "failure",
+            "job_id": 163351536364,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775684576/job/163351536364"
+          },
+          {
+            "name": "Enrolled Python security",
+            "state": "failure",
+            "job_id": 163351531962,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775684514/job/163351531962"
+          },
+          {
+            "name": "privacy-and-secrets",
+            "state": "failure",
+            "job_id": 163351531752,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775684303/job/163351531752"
+          }
+        ],
+        "unfinished": [
+          {
+            "name": "policy-coverage",
+            "state": "queued"
+          },
+          {
+            "name": "Local agentic maintenance (fast)",
+            "state": "queued"
+          },
+          {
+            "name": "Native starter (typst)",
+            "state": "queued"
+          },
+          {
+            "name": "Python formatting check (advisory)",
+            "state": "queued"
+          },
+          {
+            "name": "Workflow syntax lint (actionlint)",
+            "state": "queued"
+          },
+          {
+            "name": "Shell script warnings",
+            "state": "queued"
+          },
+          {
+            "name": "skill-updates",
+            "state": "queued"
+          }
+        ]
+      },
+      "ready_for_protected_receiving": false
+    },
+    {
+      "number": 826,
+      "url": "https://github.com/edithatogo/repository-standards/pull/826",
+      "metadata_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/826",
+      "head_sha": "8cf580a1278c84401a634eb7947fa1efb2a1d3a2",
+      "base_sha": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+      "base_branch": "main",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "behind",
+      "changed_paths_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/826/files?per_page=100",
+      "changed_paths": [
+        ".github/workflows/security-python.yml",
+        "privacy/reviewed-findings.json",
+        "tests/test_security_static_workflows.py"
+      ],
+      "checks": {
+        "source": "https://api.github.com/repos/edithatogo/repository-standards/commits/8cf580a1278c84401a634eb7947fa1efb2a1d3a2/check-runs?per_page=100",
+        "total_count": 36,
+        "returned_count": 36,
+        "counts": {
+          "skipped": 5,
+          "success": 20,
+          "in_progress": 2,
+          "failure": 9
+        },
+        "required_contexts": [
+          {
+            "name": "policy-gate",
+            "state": "failure",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775008132/job/163349180642"
+          },
+          {
+            "name": "Analyze (actions)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775004155/job/163349174502"
+          },
+          {
+            "name": "Analyze (python)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775004155/job/163349174314"
+          }
+        ],
+        "failures": [
+          {
+            "name": "exact-source-canary",
+            "state": "failure",
+            "job_id": 163349180907,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775008075/job/163349180907"
+          },
+          {
+            "name": "policy-gate",
+            "state": "failure",
+            "job_id": 163349180642,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775008132/job/163349180642"
+          },
+          {
+            "name": "behavioral-tests",
+            "state": "failure",
+            "job_id": 163349180520,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775008030/job/163349180520"
+          },
+          {
+            "name": "Enrolled Python security",
+            "state": "failure",
+            "job_id": 163349180364,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775008153/job/163349180364"
+          },
+          {
+            "name": "canary-scan",
+            "state": "failure",
+            "job_id": 163349180048,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775008030/job/163349180048"
+          },
+          {
+            "name": "exact-source-canary",
+            "state": "failure",
+            "job_id": 163349180029,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775008140/job/163349180029"
+          },
+          {
+            "name": "exact-source-canary",
+            "state": "failure",
+            "job_id": 163349179996,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775007926/job/163349179996"
+          },
+          {
+            "name": "exact-source-canary",
+            "state": "failure",
+            "job_id": 163349179912,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775007884/job/163349179912"
+          },
+          {
+            "name": "exact-source-canary",
+            "state": "failure",
+            "job_id": 163349179740,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775007955/job/163349179740"
+          }
+        ],
+        "unfinished": [
+          {
+            "name": "Local agentic maintenance (fast)",
+            "state": "in_progress"
+          },
+          {
+            "name": "dapane-image-controls",
+            "state": "in_progress"
+          }
+        ]
+      },
+      "ready_for_protected_receiving": false
+    },
+    {
+      "number": 827,
+      "url": "https://github.com/edithatogo/repository-standards/pull/827",
+      "metadata_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/827",
+      "head_sha": "61a8ddcb6804f1cbf0a3d5f6b37d7b379092f2c9",
+      "base_sha": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+      "base_branch": "main",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "behind",
+      "changed_paths_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/827/files?per_page=100",
+      "changed_paths": [
+        ".github/actions/job-summary/action.yml",
+        ".github/actions/job-summary/summary.py",
+        ".github/workflows/codeql.yml",
+        ".github/workflows/data-ci.yml",
+        ".github/workflows/docs-ci.yml",
+        ".github/workflows/latex-ci.yml",
+        ".github/workflows/managed-remediation.yml",
+        ".github/workflows/node-ci.yml",
+        ".github/workflows/policy-gate.yml",
+        ".github/workflows/python-ci.yml",
+        ".github/workflows/rust-ci.yml",
+        ".github/workflows/security-python.yml",
+        ".github/workflows/template-catalog.yml",
+        ".github/workflows/typst-ci.yml",
+        "conductor/tracks/deterministic_maintenance_hardening_20261228/ci-efficiency-20261231.md",
+        "conductor/tracks/deterministic_maintenance_hardening_20261228/ci-runtime-baseline-20261231.json",
+        "conductor/tracks/deterministic_maintenance_hardening_20261228/ci-runtime-protocol-20261231.json",
+        "conductor/tracks/deterministic_maintenance_hardening_20261228/plan.md",
+        "docs/ci-efficiency.md",
+        "docs/continuous-conformance-standard.md",
+        "profiles/archetype-profiles.json",
+        "scripts/audit_community_bootstrap.py",
+        "scripts/audit_estate_conformance.py",
+        "scripts/ci_attempt_history.py",
+        "tests/test_ci_attempt_history.py",
+        "tests/test_ci_job_summary.py",
+        "tests/test_ci_summary_workflows.py",
+        "tests/test_codeql_workflow.py",
+        "tests/test_community_bootstrap.py",
+        "tests/test_parallel_action_resolution.py",
+        "tests/test_policy_control_plane.py",
+        "tests/test_rust_ci_cache.py",
+        "tests/test_security_static_workflows.py",
+        "tooling/npm-cli/README.md",
+        "tooling/npm-cli/backport-manifest.json",
+        "tooling/npm-cli/build-tools-minimatch-verification-20261230.json",
+        "tooling/npm-cli/build-tools/package-lock.json",
+        "tooling/npm-cli/package-lock.json",
+        "tooling/npm-cli/package.json",
+        "tooling/npm-cli/runtime-minimatch-verification-20261230.json",
+        "tooling/npm-cli/vendor/reconstruction-build-tools-20261230-result.json",
+        "tooling/npm-cli/vendor/reconstruction.json",
+        "tooling/npm-cli/vendor/repository-standards-tar7-backport-7.5.24-debian.2.1-buildtools-20261230.tgz",
+        "tooling/npm-cli/vendor/tar-build-tools-20261230-provenance.json"
+      ],
+      "checks": {
+        "source": "https://api.github.com/repos/edithatogo/repository-standards/commits/61a8ddcb6804f1cbf0a3d5f6b37d7b379092f2c9/check-runs?per_page=100",
+        "total_count": 50,
+        "returned_count": 50,
+        "counts": {
+          "neutral": 1,
+          "skipped": 9,
+          "success": 15,
+          "queued": 18,
+          "in_progress": 5,
+          "failure": 2
+        },
+        "required_contexts": [
+          {
+            "name": "policy-gate",
+            "state": "in_progress",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52776882721/job/163355544247"
+          },
+          {
+            "name": "Analyze (python)",
+            "state": "queued",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52776874078/job/163355519955"
+          },
+          {
+            "name": "Analyze (actions)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52776874078/job/163355519365"
+          }
+        ],
+        "failures": [
+          {
+            "name": "Reviewed npm distribution and upstream advisories",
+            "state": "failure",
+            "job_id": 163355545162,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52776882740/job/163355545162"
+          },
+          {
+            "name": "privacy-and-secrets",
+            "state": "failure",
+            "job_id": 163355544118,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52776882855/job/163355544118"
+          }
+        ],
+        "unfinished": [
+          {
+            "name": "Native starter (docs)",
+            "state": "queued"
+          },
+          {
+            "name": "Native starter (python)",
+            "state": "queued"
+          },
+          {
+            "name": "Shared Rust workflow qualification / test",
+            "state": "in_progress"
+          },
+          {
+            "name": "Native starter (node)",
+            "state": "queued"
+          },
+          {
+            "name": "Native starter (data)",
+            "state": "queued"
+          },
+          {
+            "name": "Native starter (rust)",
+            "state": "queued"
+          },
+          {
+            "name": "python / quality",
+            "state": "queued"
+          },
+          {
+            "name": "arXiv source, PDF and variant assurance",
+            "state": "in_progress"
+          },
+          {
+            "name": "Workflow syntax lint (actionlint)",
+            "state": "queued"
+          },
+          {
+            "name": "Native starter (latex)",
+            "state": "in_progress"
+          },
+          {
+            "name": "Shell script warnings",
+            "state": "queued"
+          },
+          {
+            "name": "skill-updates",
+            "state": "in_progress"
+          },
+          {
+            "name": "dependency-review",
+            "state": "queued"
+          },
+          {
+            "name": "label",
+            "state": "queued"
+          },
+          {
+            "name": "Route model tier",
+            "state": "queued"
+          },
+          {
+            "name": "policy-gate",
+            "state": "in_progress"
+          },
+          {
+            "name": "validation-only",
+            "state": "queued"
+          },
+          {
+            "name": "local-links",
+            "state": "queued"
+          },
+          {
+            "name": "Enrolled Python security",
+            "state": "queued"
+          },
+          {
+            "name": "Offline Python security",
+            "state": "queued"
+          },
+          {
+            "name": "Analyze (javascript-typescript)",
+            "state": "queued"
+          },
+          {
+            "name": "Analyze (python)",
+            "state": "queued"
+          },
+          {
+            "name": "Analyze (rust)",
+            "state": "queued"
+          }
+        ]
+      },
+      "ready_for_protected_receiving": false
+    },
+    {
+      "number": 828,
+      "url": "https://github.com/edithatogo/repository-standards/pull/828",
+      "metadata_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/828",
+      "head_sha": "a508fb1f4676762fdadcdb0448568486a7763aaa",
+      "base_sha": "7b6e3fea753de357351eead4d05140af281307a0",
+      "base_branch": "automation/conflict-queue-policy-producer-20261230-5a0a25",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "unstable",
+      "changed_paths_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/828/files?per_page=100",
+      "changed_paths": [
+        "conductor/tracks/deterministic_maintenance_hardening_20261228/npm-url-renewal-20261231.md",
+        "profiles/opengrep-frozen-admissions.json",
+        "profiles/security-scanners.json"
+      ],
+      "checks": {
+        "source": "https://api.github.com/repos/edithatogo/repository-standards/commits/a508fb1f4676762fdadcdb0448568486a7763aaa/check-runs?per_page=100",
+        "total_count": 29,
+        "returned_count": 29,
+        "counts": {
+          "queued": 22,
+          "skipped": 3,
+          "success": 4
+        },
+        "required_contexts": [
+          {
+            "name": "policy-gate",
+            "state": "queued",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52777847487/job/163358825632"
+          }
+        ],
+        "failures": [],
+        "unfinished": [
+          {
+            "name": "Local agentic maintenance (fast)",
+            "state": "queued"
+          },
+          {
+            "name": "validate-policy",
+            "state": "queued"
+          },
+          {
+            "name": "community-standards",
+            "state": "queued"
+          },
+          {
+            "name": "privacy-and-secrets",
+            "state": "queued"
+          },
+          {
+            "name": "policy-gate",
+            "state": "queued"
+          },
+          {
+            "name": "Enrolled Python security",
+            "state": "queued"
+          },
+          {
+            "name": "f02-enforcement-canary",
+            "state": "queued"
+          },
+          {
+            "name": "skill-updates",
+            "state": "queued"
+          },
+          {
+            "name": "Native starter (data)",
+            "state": "queued"
+          },
+          {
+            "name": "Native starter (rust)",
+            "state": "queued"
+          },
+          {
+            "name": "Offline Python security",
+            "state": "queued"
+          },
+          {
+            "name": "Native starter (node)",
+            "state": "queued"
+          },
+          {
+            "name": "Native starter (python)",
+            "state": "queued"
+          },
+          {
+            "name": "Native starter (typst)",
+            "state": "queued"
+          },
+          {
+            "name": "Native starter (docs)",
+            "state": "queued"
+          },
+          {
+            "name": "conductor",
+            "state": "queued"
+          },
+          {
+            "name": "Workflow syntax lint (actionlint)",
+            "state": "queued"
+          },
+          {
+            "name": "python / quality",
+            "state": "queued"
+          },
+          {
+            "name": "dependency-review",
+            "state": "queued"
+          },
+          {
+            "name": "zizmor",
+            "state": "queued"
+          },
+          {
+            "name": "Native starter (latex)",
+            "state": "queued"
+          },
+          {
+            "name": "Shell script warnings",
+            "state": "queued"
+          }
+        ]
+      },
+      "ready_for_protected_receiving": false
+    },
+    {
+      "number": 802,
+      "url": "https://github.com/edithatogo/repository-standards/pull/802",
+      "metadata_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/802",
+      "head_sha": "d9c6e9dbef735747322c913ce840f61a7b957719",
+      "base_sha": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+      "base_branch": "main",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "behind",
+      "changed_paths_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/802/files?per_page=100",
+      "changed_paths": [
+        "security/offline-ai/provision/promptfoo/package-lock.json",
+        "security/offline-ai/provision/promptfoo/package.json",
+        "tooling/npm-cli/package-lock.json",
+        "tooling/npm-cli/package.json"
+      ],
+      "checks": {
+        "source": "https://api.github.com/repos/edithatogo/repository-standards/commits/d9c6e9dbef735747322c913ce840f61a7b957719/check-runs?per_page=100",
+        "total_count": 47,
+        "returned_count": 47,
+        "counts": {
+          "skipped": 8,
+          "success": 29,
+          "queued": 2,
+          "in_progress": 3,
+          "failure": 5
+        },
+        "required_contexts": [
+          {
+            "name": "policy-gate",
+            "state": "failure",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775602018/job/163351365410"
+          },
+          {
+            "name": "Analyze (actions)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775589578/job/163351204963"
+          },
+          {
+            "name": "Analyze (python)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775589578/job/163351204909"
+          }
+        ],
+        "failures": [
+          {
+            "name": "Native starter (docs)",
+            "state": "failure",
+            "job_id": 163351399085,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775602115/job/163351399085"
+          },
+          {
+            "name": "policy-gate",
+            "state": "failure",
+            "job_id": 163351365410,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775602018/job/163351365410"
+          },
+          {
+            "name": "Reviewed npm distribution and upstream advisories",
+            "state": "failure",
+            "job_id": 163351246209,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775601959/job/163351246209"
+          },
+          {
+            "name": "image-controls",
+            "state": "failure",
+            "job_id": 163351245765,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775601930/job/163351245765"
+          },
+          {
+            "name": "Enrolled Python security",
+            "state": "failure",
+            "job_id": 163351238888,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775601937/job/163351238888"
+          }
+        ],
+        "unfinished": [
+          {
+            "name": "Native starter (python)",
+            "state": "queued"
+          },
+          {
+            "name": "Native starter (typst)",
+            "state": "queued"
+          },
+          {
+            "name": "Native starter (node)",
+            "state": "in_progress"
+          },
+          {
+            "name": "Native starter (data)",
+            "state": "in_progress"
+          },
+          {
+            "name": "dapane-image-controls",
+            "state": "in_progress"
+          }
+        ]
+      },
+      "ready_for_protected_receiving": false
+    },
+    {
+      "number": 803,
+      "url": "https://github.com/edithatogo/repository-standards/pull/803",
+      "metadata_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/803",
+      "head_sha": "734a4419a8cf342e2ac08eaa54d0a2dcb4b0b738",
+      "base_sha": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+      "base_branch": "main",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "behind",
+      "changed_paths_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/803/files?per_page=100",
+      "changed_paths": [
+        "security/offline-ai/provision/promptfoo/package-lock.json",
+        "security/offline-ai/provision/promptfoo/package.json"
+      ],
+      "checks": {
+        "source": "https://api.github.com/repos/edithatogo/repository-standards/commits/734a4419a8cf342e2ac08eaa54d0a2dcb4b0b738/check-runs?per_page=100",
+        "total_count": 30,
+        "returned_count": 30,
+        "counts": {
+          "skipped": 7,
+          "success": 19,
+          "in_progress": 1,
+          "failure": 3
+        },
+        "required_contexts": [
+          {
+            "name": "policy-gate",
+            "state": "failure",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775630480/job/163351342267"
+          },
+          {
+            "name": "Analyze (actions)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775624618/job/163351320672"
+          },
+          {
+            "name": "Analyze (python)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775624618/job/163351320347"
+          }
+        ],
+        "failures": [
+          {
+            "name": "image-controls",
+            "state": "failure",
+            "job_id": 163351508513,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775630476/job/163351508513"
+          },
+          {
+            "name": "policy-gate",
+            "state": "failure",
+            "job_id": 163351342267,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775630480/job/163351342267"
+          },
+          {
+            "name": "Enrolled Python security",
+            "state": "failure",
+            "job_id": 163351341686,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775630494/job/163351341686"
+          }
+        ],
+        "unfinished": [
+          {
+            "name": "dapane-image-controls",
+            "state": "in_progress"
+          }
+        ]
+      },
+      "ready_for_protected_receiving": false
+    },
+    {
+      "number": 808,
+      "url": "https://github.com/edithatogo/repository-standards/pull/808",
+      "metadata_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/808",
+      "head_sha": "bb1fe0e5d8c57c8804460224d7212fec59ff0b12",
+      "base_sha": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+      "base_branch": "main",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "behind",
+      "changed_paths_source": "https://api.github.com/repos/edithatogo/repository-standards/pulls/808/files?per_page=100",
+      "changed_paths": [
+        ".github/workflows/f05-supply-chain-canary.yml",
+        ".github/workflows/supply-chain-evidence.yml",
+        "conductor/tracks/frontier_05_release_supplychain_20261113/plan.md",
+        "conductor/tracks/frontier_05_release_supplychain_20261113/release-tooling-20261230.json",
+        "conductor/tracks/frontier_05_release_supplychain_20261113/release-tooling-hosted-coverage-20261230.json",
+        "docs/native-binary-release-profile.md",
+        "tests/test_f02_f05_canaries.py",
+        "tests/test_native_release_profile.py",
+        "tooling/release-evidence-requirements.txt"
+      ],
+      "checks": {
+        "source": "https://api.github.com/repos/edithatogo/repository-standards/commits/bb1fe0e5d8c57c8804460224d7212fec59ff0b12/check-runs?per_page=100",
+        "total_count": 37,
+        "returned_count": 37,
+        "counts": {
+          "queued": 2,
+          "success": 26,
+          "skipped": 7,
+          "failure": 2
+        },
+        "required_contexts": [
+          {
+            "name": "policy-gate",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772128276/job/163339337195"
+          },
+          {
+            "name": "Analyze (actions)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772124830/job/163339320099"
+          },
+          {
+            "name": "Analyze (python)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772124830/job/163339319938"
+          }
+        ],
+        "failures": [
+          {
+            "name": "Enrolled Python security",
+            "state": "failure",
+            "job_id": 163339337580,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772128504/job/163339337580"
+          },
+          {
+            "name": "privacy-and-secrets",
+            "state": "failure",
+            "job_id": 163339336251,
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772128350/job/163339336251"
+          }
+        ],
+        "unfinished": [
+          {
+            "name": "reconcile / reconcile",
+            "state": "queued"
+          },
+          {
+            "name": "verify-inventory / Verify F05 release supply-chain contract",
+            "state": "queued"
+          }
+        ]
+      },
+      "ready_for_protected_receiving": false
+    }
+  ],
+  "concrete_repairs": {
+    "pr826_capacity": {
+      "owner": "Existing PR826 writer, coordinated with the incumbent PR805/PR819 privacy registry integrators.",
+      "source": "https://github.com/edithatogo/repository-standards/pull/826",
+      "head": "8cf580a1278c84401a634eb7947fa1efb2a1d3a2",
+      "registry_path": "privacy/reviewed-findings.json",
+      "registry_utf8_bytes": 312962,
+      "scanner_path": "scripts/secrets_scan.py",
+      "existing_limit_bytes": 311296,
+      "existing_limit_expression": "MAX_REVIEW_REGISTRY_BYTES = 304 * 1024",
+      "measured_excess_bytes": 1666,
+      "registry_source": "https://api.github.com/repos/edithatogo/repository-standards/contents/privacy/reviewed-findings.json?ref=8cf580a1278c84401a634eb7947fa1efb2a1d3a2",
+      "scanner_source": "https://api.github.com/repos/edithatogo/repository-standards/contents/scripts/secrets_scan.py?ref=8cf580a1278c84401a634eb7947fa1efb2a1d3a2",
+      "hosted_policy_failure": {
+        "job_id": 163349180642,
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775008132/job/163349180642",
+        "diagnostic": "AssertionError: 312962 not less than or equal to 311296; many existing readers fail with invalid_reviewed_findings."
+      },
+      "hosted_behavior_failure": {
+        "job_id": 163349180520,
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52775008030/job/163349180520",
+        "diagnostic": "Six registry-dependent behavioral errors; seven recorded skips."
+      },
+      "reusable_existing_source": {
+        "owner": "PR805",
+        "head": "ff7d5d7adfdc002d41b7541bf6bb842e9bf7be73",
+        "path": "scripts/secrets_scan.py",
+        "limit_bytes": 327680,
+        "expression": "MAX_REVIEW_REGISTRY_BYTES = 320 * 1024",
+        "source": "https://api.github.com/repos/edithatogo/repository-standards/contents/scripts/secrets_scan.py?ref=ff7d5d7adfdc002d41b7541bf6bb842e9bf7be73"
+      },
+      "repair_boundary": "Compose through the existing registry owner and the already-reviewed finite-capacity mechanism, then verify the exact resulting registry/tests. No new detector, wildcard review, unbounded loader or independent capacity abstraction is needed. This handoff does not perform or qualify that composition.",
+      "receiving_boundary": "The current root privacy workflow still uses received a4e9b026; adding candidate registry records cannot change that immutable consumer. Producer receiving and actual pin adoption remain separate steps."
+    },
+    "pr827_tar_monitor": {
+      "owner": "Existing PR827 npm distribution/reconstruction writer, coordinated with Renovate PR802.",
+      "head": "61a8ddcb6804f1cbf0a3d5f6b37d7b379092f2c9",
+      "job_id": 163355545162,
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/52776882740/job/163355545162",
+      "observed_failure": "Upstream advisory set changed; security review required.",
+      "unreviewed_advisory_record_count": 11,
+      "actual_resolution_observed": false,
+      "owned_paths": [
+        "tooling/npm-cli/package.json",
+        "tooling/npm-cli/package-lock.json",
+        "tooling/npm-cli/backport-manifest.json",
+        "tooling/npm-cli/build-tools/package-lock.json",
+        "tooling/npm-cli/vendor/reconstruction.json",
+        "tooling/npm-cli/vendor/repository-standards-tar7-backport-7.5.24-debian.2.1-buildtools-20261230.tgz",
+        "tooling/npm-cli/vendor/tar-build-tools-20261230-provenance.json"
+      ],
+      "remaining_review_paths_from_received_handoff": [
+        "tooling/npm-cli/vendor/upstream-advisories.json",
+        "tooling/npm-cli/vendor/advisory-coverage.json",
+        "tooling/npm-cli/vendor/advisory-record-review-20261222.json",
+        "tooling/npm-cli/vendor/tar-distribution-provenance.json"
+      ],
+      "repair_boundary": "The current candidate already repairs the minimatch runtime/build-tool graphs and reconstruction provenance. The unchanged original-identity tar monitor still requires the existing owner's substantive review, any necessary compatible correction and real qualification. A successful install/audit or the new archive does not resolve those eleven records."
+    },
+    "pr828_stacked_producer": {
+      "owner": "Existing PR828 producer writer on the canonical PR822 branch.",
+      "head": "a508fb1f4676762fdadcdb0448568486a7763aaa",
+      "base_branch": "automation/conflict-queue-policy-producer-20261230-5a0a25",
+      "base_sha": "7b6e3fea753de357351eead4d05140af281307a0",
+      "draft": true,
+      "paths": [
+        "profiles/opengrep-frozen-admissions.json",
+        "profiles/security-scanners.json",
+        "conductor/tracks/deterministic_maintenance_hardening_20261228/npm-url-renewal-20261231.md"
+      ],
+      "preserved_parent_scope": "PR822 owns the six queue source renewals. PR828 adds only the npm rebuild manifest/recipe prerequisite renewal, checksum and evidence.",
+      "required_sequence": "Receive the qualified PR822 producer on main first. Reconcile PR828 with that actual main and obtain its own complete successful protected receiving. Only then may PR827 adopt the received immutable producer. A merge into a candidate feature branch is not received-main policy.",
+      "not_resolved_by_url_review": [
+        "Eleven tar original-identity records",
+        "Package/image/runtime qualification",
+        "Unbounded response reads or unconstrained redirects described by the owner"
+      ]
+    },
+    "pr808_release_tooling": {
+      "owner": "Existing F05/release-evidence integrator.",
+      "head": "bb1fe0e5d8c57c8804460224d7212fec59ff0b12",
+      "completed_component": "The owner's retained hosted F05 installation/import receipt passes43strict-warning tests and8inert CLI cases. Current policy and both required CodeQL contexts pass.",
+      "actual_receiving_failures": [
+        "privacy-and-secrets",
+        "Enrolled Python security"
+      ],
+      "task_specific_paths": [
+        "tooling/release-evidence-requirements.txt",
+        ".github/workflows/supply-chain-evidence.yml",
+        ".github/workflows/f05-supply-chain-canary.yml"
+      ],
+      "next_required_action": "Preserve completed component evidence, receive the existing policy/privacy prerequisites, compose current main and obtain fresh applicable receiving checks. No additional independent release-lock implementation is indicated."
+    }
+  },
+  "active_path_overlaps": [
+    {
+      "paths": [
+        ".github/workflows/security-python.yml",
+        "tests/test_security_static_workflows.py"
+      ],
+      "candidates": [
+        821,
+        826,
+        827
+      ],
+      "instruction": "Existing adopters/integrators must compose one reviewed consumer result. This audit creates no fourth pin writer."
+    },
+    {
+      "paths": [
+        "privacy/reviewed-findings.json"
+      ],
+      "candidates": [
+        805,
+        819,
+        826
+      ],
+      "instruction": "PR805 owns inherited D03/greedy source, PR819 the dependent prompt additions, and PR826 the additional current-main records. Coordinate exact registry/capacity receiving under one writer; no duplicate registry."
+    },
+    {
+      "paths": [
+        "profiles/opengrep-frozen-admissions.json",
+        "profiles/security-scanners.json"
+      ],
+      "candidates": [
+        822,
+        828
+      ],
+      "instruction": "Intentional stacked producer ownership; preserve parent-first main receiving and both exact review populations."
+    },
+    {
+      "paths": [
+        "tooling/npm-cli/package.json",
+        "tooling/npm-cli/package-lock.json"
+      ],
+      "candidates": [
+        802,
+        827
+      ],
+      "instruction": "Renovate proposal and existing reconstruction implementation must be reconciled by their owners; leave the dependency-manager branch intact."
+    },
+    {
+      "paths": [
+        "security/offline-ai/provision/promptfoo/package.json",
+        "security/offline-ai/provision/promptfoo/package-lock.json"
+      ],
+      "candidates": [
+        802,
+        803
+      ],
+      "instruction": "Both active dependency proposals need coherent lock/source review through their existing owners."
+    }
+  ],
+  "downstream_adoption": [
+    {
+      "consumer": "RS814/RS819 and other root consumers",
+      "gate": "After current-main policy/privacy producer receiving and explicit existing caller adoption, qualify the exact composed source; old-head passes do not attest new source."
+    },
+    {
+      "consumer": "Models Lang PR92",
+      "head": "bfa080443d75666719fc586b7cc2e08e61aedd5d",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "gate": "Receive the central PR805 privacy producer before changing the existing privacy action pin; then require current privacy/offline/CodeQL/package receiving evidence."
+    },
+    {
+      "consumer": "Models Lang PR93",
+      "gate": "Preserve PR92 receiving, the separate RS819 prompt privacy producer, and RS814 renderer/qualification dependencies. Only actual received immutable source can satisfy any main-only native execution contract."
+    }
+  ],
+  "limits": [
+    "No candidate was promoted from passing required contexts to fully green receiving while applicable failures remain.",
+    "Check counts are dated snapshots and include queued/in-progress work. No unfinished observation is reported as a success.",
+    "Decoded existing logs were inspected; no native scan, package installation, vulnerability test, model run or original archive-byte authentication was performed.",
+    "PR826 exact record overlap with PR805 was not inspected: the planned additional read was aborted before dispatch on the parent's freeze instruction. No duplication claim about individual registry records is made.",
+    "No underlying privacy finding classification or scanner waiver is supplied by this audit. Existing owner reviews and immutable producer boundaries remain authoritative.",
+    "Further polling stopped at the parent's requested boundary. Root must revalidate exact heads before any later protected transaction."
+  ]
+}

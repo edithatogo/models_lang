@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "run_id": 52780151146,
+  "job_id": 163366681758,
+  "candidate": "31537aca6161f5b8e53b63eb6e53a490e1514bb1",
+  "stored_log": "rs814-privacy-163366681758.log.gz",
+  "decoded_bytes": 55073,
+  "decoded_sha256": "67a4c8b0e8fce356ad53410513bcbfd20a121ca887545de7986a13aeb692e867",
+  "stored_sha256": "315eadbebe7416077b665d0dd60fcb5eac0c816277d4adea54abc7e785ead799",
+  "reported_summaries": [
+    {
+      "counts_by_rule": {
+        "generic-api-key": 1
+      },
+      "detected_finding_count": 1,
+      "finding_count": 1,
+      "findings": [
+        {
+          "file": "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/pending-isolation.json",
+          "line": 79,
+          "rule_id": "generic-api-key"
+        }
+      ],
+      "mode": "commit_range",
+      "reviewed_nonsecret_count": 0,
+      "scanner": "gitleaks",
+      "status": "findings",
+      "summary_truncated": false
+    },
+    {
+      "advisory_findings": 5,
+      "blocking_findings": 0,
+      "coverage_complete": false,
+      "engine": "presidio",
+      "files_scanned": 25,
+      "files_selected": 31,
+      "findings": [
+        {
+          "count": 1,
+          "entity": "PHONE_NUMBER",
+          "line": 64,
+          "path": "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/prompt-qualification-20261230/review-statistics.md",
+          "severity": "advisory"
+        },
+        {
+          "count": 1,
+          "entity": "CREDIT_CARD",
+          "line": 96,
+          "path": "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/prompt-qualification-20261230/review-statistics.md",
+          "severity": "advisory"
+        },
+        {
+          "count": 3,
+          "entity": "PHONE_NUMBER",
+          "line": 38,
+          "path": "conductor/tracks/frontier_06_agent_assurance_20261113/prompt-qualification-20261230.md",
+          "severity": "advisory"
+        }
+      ],
+      "findings_omitted": 0,
+      "limitations": [
+        "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+        "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+        "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+        "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+      ],
+      "profile": "repository",
+      "reviewed_nonidentifier_count": 0,
+      "schema_version": 1,
+      "scope": "changed",
+      "skipped": [
+        {
+          "path": "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/prompt-qualification-20261230/calibration-review-green.log.gz",
+          "reason": "binary"
+        },
+        {
+          "path": "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/prompt-qualification-20261230/calibration-review-red.log.gz",
+          "reason": "binary"
+        },
+        {
+          "path": "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/prompt-qualification-20261230/preflight-720d04e-20261230.log.gz",
+          "reason": "binary"
+        },
+        {
+          "path": "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/prompt-qualification-20261230/prompt-policy-52741679981.zip",
+          "reason": "binary"
+        },
+        {
+          "path": "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/prompt-qualification-20261230/registry-completeness-green.log.gz",
+          "reason": "binary"
+        },
+        {
+          "path": "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/prompt-qualification-20261230/registry-completeness-red.log.gz",
+          "reason": "binary"
+        }
+      ],
+      "skipped_count": 6,
+      "skipped_counts_by_reason": {
+        "binary": 6
+      },
+      "skipped_omitted": 0,
+      "status": "incomplete"
+    }
+  ],
+  "status": "failure",
+  "source_modified": false,
+  "finding_values_not_reconstructed": true
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "source_file": "rs-6e36-reconciliation.json",
+      "stored_file": "rs-6e36-reconciliation.json",
+      "source_bytes": 41739,
+      "source_sha256": "bc3bd0ec8072e21d23d8e7e9e5ffa2679ad6bc441458917819e2de833fce308d",
+      "stored_bytes": 41739,
+      "stored_sha256": "bc3bd0ec8072e21d23d8e7e9e5ffa2679ad6bc441458917819e2de833fce308d",
+      "gzip_mtime": null
+    },
+    {
+      "source_file": "rs-6e36-root-review.json",
+      "stored_file": "rs-6e36-root-review.json",
+      "source_bytes": 593,
+      "source_sha256": "fe589a5f92558c3e544acfd48ac005541a423d5ad82ad9c49d37f2e65ac42bb1",
+      "stored_bytes": 593,
+      "stored_sha256": "fe589a5f92558c3e544acfd48ac005541a423d5ad82ad9c49d37f2e65ac42bb1",
+      "gzip_mtime": null
+    },
+    {
+      "source_file": "privacy-6e-composition.json",
+      "stored_file": "privacy-6e-composition.json",
+      "source_bytes": 2408,
+      "source_sha256": "ba03e4bce811460065eed172b8af008ce14d2a0abc1b7bcdac6ceb57e546e425",
+      "stored_bytes": 2408,
+      "stored_sha256": "ba03e4bce811460065eed172b8af008ce14d2a0abc1b7bcdac6ceb57e546e425",
+      "gzip_mtime": null
+    },
+    {
+      "source_file": "privacy-6e-preflight.json",
+      "stored_file": "privacy-6e-preflight.json",
+      "source_bytes": 20591,
+      "source_sha256": "a4c8b9a5fb1303665d7d0836cce6ebb30a1ae9236cd6f42585ac73748eb0c1c1",
+      "stored_bytes": 20591,
+      "stored_sha256": "a4c8b9a5fb1303665d7d0836cce6ebb30a1ae9236cd6f42585ac73748eb0c1c1",
+      "gzip_mtime": null
+    },
+    {
+      "source_file": "privacy-6e-preflight.log",
+      "stored_file": "privacy-6e-preflight.log.gz",
+      "source_bytes": 526,
+      "source_sha256": "afed9f9530a18334fa973a209d10650e5b19242d737b690e43061611eb3cd3ab",
+      "stored_bytes": 306,
+      "stored_sha256": "e8cec9a69f01eab3a52215f57e42b1407a8fb1ae2c6ddb8a57c2ef5325c4cb81",
+      "gzip_mtime": 0
+    },
+    {
+      "source_file": "review-privacy-6e36-composition.md",
+      "stored_file": "review-privacy-6e36-composition.md",
+      "source_bytes": 1406,
+      "source_sha256": "f72f3daecbd2a3cdde700e9fa1f5fc80aee02549a6a9a0c2dc8127ba085ae2d2",
+      "stored_bytes": 1406,
+      "stored_sha256": "f72f3daecbd2a3cdde700e9fa1f5fc80aee02549a6a9a0c2dc8127ba085ae2d2",
+      "gzip_mtime": null
+    },
+    {
+      "source_file": "review-privacy-6e36-composition.json",
+      "stored_file": "review-privacy-6e36-composition.json",
+      "source_bytes": 7696,
+      "source_sha256": "305d3e71b1ee04cdce47097efbfb8fc6853c60abd974450d5701d33824a3e7d2",
+      "stored_bytes": 7696,
+      "stored_sha256": "305d3e71b1ee04cdce47097efbfb8fc6853c60abd974450d5701d33824a3e7d2",
+      "gzip_mtime": null
+    },
+    {
+      "source_file": "review-privacy-6e36-workflow-tests.log",
+      "stored_file": "review-privacy-6e36-workflow-tests.log.gz",
+      "source_bytes": 1891,
+      "source_sha256": "37c3df296cf861f0943d29bd05ada2a01ab9931bdb171e8286cd9dcf511e46cb",
+      "stored_bytes": 457,
+      "stored_sha256": "8a88a93422349ebcaa7ee676d9bfe50fc6381d29f343ed2e4f2681fe43b25e2c",
+      "gzip_mtime": 0
+    },
+    {
+      "source_file": "rs-resume-publications.json",
+      "stored_file": "rs-resume-publications.json",
+      "source_bytes": 22293,
+      "source_sha256": "a93d285923476edaba700ed58ed844ce38aa9de3cc5dc2a382fa08c635bd7cb5",
+      "stored_bytes": 22293,
+      "stored_sha256": "a93d285923476edaba700ed58ed844ce38aa9de3cc5dc2a382fa08c635bd7cb5",
+      "gzip_mtime": null
+    },
+    {
+      "source_file": "actionable-receiving-handoff-20261230-152428.json",
+      "stored_file": "actionable-receiving-handoff-20261230-152428.json",
+      "source_bytes": 53599,
+      "source_sha256": "9db115f377adc651f2f05ef17083102b25d4556e1aca722a8278c2540314f1e9",
+      "stored_bytes": 53599,
+      "stored_sha256": "9db115f377adc651f2f05ef17083102b25d4556e1aca722a8278c2540314f1e9",
+      "gzip_mtime": null
+    }
+  ],
+  "original_collector_manifest_verified": true,
+  "new_model_execution": false,
+  "local_metric_scoring": false
+}
