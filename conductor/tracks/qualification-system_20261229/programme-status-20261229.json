@@ -345,12 +345,12 @@
     },
     "prompt_receiving_observed_on": "2026-12-30",
     "prompt_qualification_20261230": {
-      "status": "Historical evidence and blind AI annotation are retained in the candidate. Liquid and Qwen development stages are implemented and independently reviewed; the final local source gate passed 998 tests and 1,571 subtests. Actual new inference remains zero. Protected parent/producer receiving and final received consumer pins remain pending.",
+      "status": "Historical evidence and blind AI annotation are retained. Published Liquid and Qwen development-stage source passed hosted validation (998 tests, 1,571 subtests, nine skips, strict typing in eight modules) and both exact-plan jobs. Actual new inference remains zero. Both RS source candidates passed policy; exact privacy source coverage passed 23 tests with zero skips. Protected parent/producer receiving, applicable failed checks and final received consumer pins remain pending.",
       "base_revision": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
       "prompt_registry_namespace": "maintenance-prompts-v2",
       "repository_standards_candidate": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
-      "rs_hosted_policy_run": 52757700195,
-      "rs_hosted_tests": 5190,
+      "rs_hosted_policy_run": 52769106176,
+      "rs_hosted_tests": 5198,
       "rs_hosted_skips": 155,
       "fresh_saved_response_replay_run": 52736793503,
       "new_native_calls": 0,
@@ -379,11 +379,11 @@
         "independent_sample_size_not_established",
         "configuration_not_frozen"
       ],
-      "receiving_blocker": "PR819 adds independently reviewed exact prompt-source identities and complete-file merge bindings, dependent on PR805. Its reviewed existing-job extension requires hosted execution of all 23 source/copy tests without skips. PR817 received the launcher prerequisite renewal; the existing PR816 integrator owns the successor producer and its consumer workflow/test adoption. Applicable starter/image failures remain separate gates. ML PR92 must receive before PR93. Review-cost controls are resolved.",
-      "native_condition_blocker": "Both bounded development conditions have closed independent software/statistical reviews and a passing final local source gate. They still require exact protected-received renderer pins and producer source receiving, followed by manual first-attempt main dispatch.",
+      "receiving_blocker": "RS PR819 exact-source hosted coverage passed 23 tests without skips, but parent PR805 and additive review admission remain unreceived. Received PR817 renewed the launcher prerequisite; PR821 owns direct interim adoption of received cfa1392 in the enrolled-security workflow and pin test. PR816 queue work has received separately without changing that pin; PR822 retains queue-admission work. Applicable Node/Docs starter and Dapane failures remain separate owned gates. ML PR92 must receive before PR93, with an actually received privacy producer pin and passing consumer privacy. Review-cost controls are resolved.",
+      "native_condition_blocker": "Both bounded development conditions have closed independent software/statistical reviews, a passing hosted source gate and passing exact compiler integrations. Native and evaluation jobs explicitly skipped. Exact protected-received renderer pins and producer source receiving remain required before authorized first-attempt manual main execution.",
       "task_qualified": false,
       "deployment_authorized": false,
-      "published_source_revision": "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+      "published_source_revision": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
       "pr92_receiving_dependency": {
         "pull_request": "https://github.com/edithatogo/models_lang/pull/92",
         "head_revision": "bfa080443d75666719fc586b7cc2e08e61aedd5d",
@@ -447,19 +447,21 @@
         "scope": "Statistics copied from actual hosted annotation agreement; not recomputed locally. Agreement does not establish correctness or independent sampling."
       },
       "hosted_source_validation": {
-        "run_id": 52752732038,
-        "job_id": 163273477413,
-        "source_revision": "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
-        "source_tree": "42a6cce52ef9747ad1cd95d1962c03b51331b4bf",
-        "tests_passed": 970,
-        "subtests_passed": 1406,
-        "existing_skips": 7,
+        "run_id": 52769947906,
+        "job_id": 163331886248,
+        "source_revision": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+        "actual_checkout": "5ee298189ae1ad4a3207a66ec53f971da388f2f0",
+        "source_tree": "2df77f434287a89f2879ff1ae873a637a222fc8a",
+        "checkout_tree_equals_source_tree": true,
+        "tests_passed": 998,
+        "subtests_passed": 1571,
+        "existing_skips": 9,
         "warnings": 2,
-        "test_seconds": 93.9,
+        "test_seconds": 93.67,
         "strict_typed_modules": 8,
-        "covers_combined_merge_tree": true,
-        "covers_new_native_stage": false,
-        "receipt": "evidence/prompt-receiving-20261230/hosted-integrated-validation-52752732038.json"
+        "covers_new_native_stage_source": true,
+        "native_calls": 0,
+        "receipt": "evidence/prompt-receiving-20261230/hosted-1d74f541/receipt-followup-144338.json"
       },
       "previous_hosted_source_validation": {
         "run_id": 52748033238,
@@ -513,14 +515,18 @@
         "statistical_receiving_recheck": "evidence/prompt-receiving-20261230/review-native-liquid-receiving-statistics.md"
       },
       "privacy_failure": {
-        "run_id": 52752732236,
-        "job_id": 163273477879,
-        "source_revision": "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+        "run_id": 52769947730,
+        "job_id": 163331886098,
+        "source_revision": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+        "producer_revision": "b1b84b5fe892f0646165605695c799158357ba30",
         "gitleaks_occurrences": 1418,
+        "reviewed_occurrences": 0,
         "safe_summary_truncated": true,
         "presidio_blocking": 0,
-        "receipt": "evidence/prompt-receiving-20261230/privacy-failure-52752732236.json",
-        "status": "Independent exact-source review is closed. The initial producer policy job passed; complete hosted source coverage, parent receiving, additive review admission and consumer repin remain pending.",
+        "presidio_advisory": 2522,
+        "binary_coverage_gaps": 51,
+        "receipt": "evidence/prompt-receiving-20261230/privacy-failure-52769947730.json",
+        "status": "failed_on_existing_producer_pin; reviewed additive producer source passed hosted coverage but remains unreceived and unadopted",
         "scanner_weakened": false,
         "original_bytes_changed": false
       },
@@ -569,24 +575,59 @@
         "prompt_source_implicated": false,
         "failure_waived": false,
         "producer_renewal_pull_request": "https://github.com/edithatogo/repository-standards/pull/817",
-        "consumer_adoption_owner_pull_request": "https://github.com/edithatogo/repository-standards/pull/816",
-        "consumer_adoption_ownership_verified_head": "4cd72f64345f53945a45d74457396c5e1299c5af"
+        "consumer_adoption_owner_pull_request": "https://github.com/edithatogo/repository-standards/pull/821",
+        "consumer_adoption_ownership_verified_head": "9cfee708fbe3a36490b890e0315947363d5364e0",
+        "current_privacy_candidate_failure": {
+          "run_id": 52768930897,
+          "job_id": 163328411923,
+          "source_revision": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
+          "receipt": "evidence/prompt-receiving-20261230/rs-privacy-security-failure-52768930897.json",
+          "selected_and_scanned_files": 743,
+          "exec_occurrences": 4,
+          "reviewed_occurrences": 3,
+          "inactive_admissions": 1,
+          "scanner_exit_code": 0,
+          "policy_result": "failed"
+        }
       },
-      "rs_hosted_policy_receipt": "evidence/prompt-receiving-20261230/rs-hosted-validation-52757700195.json",
+      "rs_hosted_policy_receipt": "evidence/prompt-receiving-20261230/hosted-rs2367c1a/receipt.json",
       "privacy_producer_candidate": {
         "pull_request": "https://github.com/edithatogo/repository-standards/pull/819",
         "source_revision": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
         "tree": "d2389f9bbe94b1da188fb7cc66738a69dbfd5d77",
         "parent_dependency": 805,
         "independent_review": "closed",
-        "status": "independently_reviewed_dependent_draft_pending_hosted_receiving",
+        "status": "independently_reviewed_hosted_source_coverage_passed_dependent_draft_unreceived",
         "receipt": "evidence/prompt-receiving-20261230/privacy-producer-819/receipt.json",
         "initial_hosted_validation": "evidence/prompt-receiving-20261230/privacy-producer-hosted-validation-52763271387.json",
         "initial_hosted_tests": 5178,
         "initial_hosted_skips": 165,
-        "exact_source_hosted_replay": "Two-file independently accepted extension published; current hosted run must demonstrate exactly 23 source/copy tests with zero skips.",
+        "exact_source_hosted_replay": {
+          "run_id": 52768930832,
+          "job_id": 163328411071,
+          "tests": 23,
+          "skips": 0,
+          "failures": 0,
+          "errors": 0,
+          "seconds": 14.688,
+          "receipt": "evidence/prompt-receiving-20261230/privacy-producer-819/hosted-a8918c20/receipt.json"
+        },
         "previous_source_revision": "bece7ad6715e221c784009b771fda8700c464b7e",
-        "publication_receipt": "evidence/prompt-receiving-20261230/privacy-producer-819/hosted-coverage-publication.json"
+        "publication_receipt": "evidence/prompt-receiving-20261230/privacy-producer-819/hosted-coverage-publication.json",
+        "current_hosted_policy": {
+          "run_id": 52768930896,
+          "job_id": 163328410247,
+          "tests_including_skips": 5187,
+          "modules": 394,
+          "skips": 165,
+          "failures": 0,
+          "errors": 0,
+          "crashes": 0,
+          "timeouts": 0,
+          "receipt": "evidence/prompt-receiving-20261230/privacy-producer-819/hosted-a8918c20/receipt.json"
+        },
+        "actual_checkout": "1938030ac0eb3d339e4573097f06310cb4120fff",
+        "checkout_tree_equals_candidate_tree": true
       },
       "native_source_full_validation": {
         "kind": "local_offline_source_validation",
@@ -604,8 +645,8 @@
       "repository_standards_candidate_tree": "95958630bdc9671b392c1f1e468dc1fe366fd720",
       "repository_standards_received_base": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
       "repository_standards_composition_receipt": "evidence/prompt-receiving-20261230/rs-527fa-reconciliation.json",
-      "rs_hosted_policy_scope": "Historical candidate 0838f5c5395861aa932788e16948e42465dc267f; does not attest the later composed head.",
-      "published_source_revision_scope": "Last published ancestor observed while freezing this additive candidate; final candidate identity is bound by its Git commit and subsequent Actions receipts.",
+      "rs_hosted_policy_scope": "Candidate 2367c1a70462c600456c9c3be3c5908fa5cf5a71 and actual PR checkout d7a9ea913fe662652cb2e5fa84cc666092e8a5d7 have identical complete tree 95958630bdc9671b392c1f1e468dc1fe366fd720. Policy passed 392 modules with zero failures, errors, crashes or timeouts. Separate failed checks and later main composition remain gates.",
+      "published_source_revision_scope": "Exact implementation revision covered by retained hosted results. The later additive receipt-only commit has its own identity and must satisfy current-source protected checks; ancestor checks are not checks on that later commit.",
       "cadence_refresh": {
         "observed_at": "2026-12-30T14:18:46Z",
         "receipt": "evidence/prompt-receiving-20261230/cadence-refresh-20261230.json",
@@ -613,6 +654,134 @@
         "newer_natural_maintenance_run_found": false,
         "model_executed_in_latest_run": false,
         "strict_twice_daily_semantic_service_verified": false
+      },
+      "previous_hosted_source_validations": [
+        {
+          "run_id": 52748033238,
+          "job_id": 163257634100,
+          "source_revision": "8a66f716147604cb2480d91886b415f8c298e343",
+          "tests_passed": 951,
+          "subtests_passed": 1406,
+          "existing_skips": 7,
+          "strict_typed_modules": 8,
+          "covers_combined_merge_tree": false
+        },
+        {
+          "run_id": 52752732038,
+          "job_id": 163273477413,
+          "source_revision": "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+          "source_tree": "42a6cce52ef9747ad1cd95d1962c03b51331b4bf",
+          "tests_passed": 970,
+          "subtests_passed": 1406,
+          "existing_skips": 7,
+          "warnings": 2,
+          "test_seconds": 93.9,
+          "strict_typed_modules": 8,
+          "covers_combined_merge_tree": true,
+          "covers_new_native_stage": false,
+          "receipt": "evidence/prompt-receiving-20261230/hosted-integrated-validation-52752732038.json"
+        }
+      ],
+      "hosted_exact_plan_validation": {
+        "source_revision": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+        "liquid": {
+          "run_id": 52769947910,
+          "job_id": 163331887113,
+          "tests_reported_including_skips": 57,
+          "skips": 1,
+          "exact_new_compiler_integration": "passed",
+          "skip_scope": "historical fixed-panel test requires its different frozen consumer checkout",
+          "native_job": "skipped",
+          "evaluate_job": "skipped"
+        },
+        "qwen": {
+          "run_id": 52769947838,
+          "job_id": 163331886607,
+          "tests_reported_including_skips": 49,
+          "skips": 0,
+          "exact_new_compiler_integration": "passed",
+          "native_job": "skipped",
+          "evaluate_job": "skipped"
+        },
+        "consumer_candidate_revision": "61739374c9e1ff8c5493fb5f4c3e940d99a755e8",
+        "consumer_candidate_tree": "9ac7e1a36d879abbcfadfaf0abfc1ad584210d43",
+        "received_consumer_rebinding_required": true,
+        "receipt": "evidence/prompt-receiving-20261230/hosted-1d74f541/receipt-followup-144338.json"
+      },
+      "previous_privacy_failure": {
+        "run_id": 52752732236,
+        "job_id": 163273477879,
+        "source_revision": "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+        "gitleaks_occurrences": 1418,
+        "safe_summary_truncated": true,
+        "presidio_blocking": 0,
+        "receipt": "evidence/prompt-receiving-20261230/privacy-failure-52752732236.json",
+        "status": "Independent exact-source review is closed. The initial producer policy job passed; complete hosted source coverage, parent receiving, additive review admission and consumer repin remain pending.",
+        "scanner_weakened": false,
+        "original_bytes_changed": false
+      },
+      "rs_previous_hosted_policy": {
+        "run_id": 52757700195,
+        "tests_including_skips": 5190,
+        "skips": 155,
+        "receipt": "evidence/prompt-receiving-20261230/rs-hosted-validation-52757700195.json"
+      },
+      "repository_standards_main_later_observed": {
+        "revision": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+        "received_pr": 816,
+        "scope": "PR820 seven retained-wakeup isolation paths and then PR816 queue source/shared records received after validated base527fa. Neither prompt candidate is asserted current-base. Security consumer remains pinned to e95df800. Final receiving must reconcile later main and run applicable checks."
+      },
+      "receiving_manifest": "evidence/prompt-receiving-20261230/receiving-manifest-v4.json",
+      "final_receiving_dependency_snapshot": {
+        "receipt": "evidence/prompt-receiving-20261230/receiving-dependencies-v4-20261230-145845.json",
+        "sha256": "23eee63f83a7a338a58d84669002a726732550c555e5552a9906a26b3b6cf566",
+        "observed_at_utc": "2026-12-30T14:58:45Z",
+        "repository_standards_main": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+        "models_lang_main": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+        "rs814": {
+          "head": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+          "passed_checks": 29,
+          "skipped_checks": 9,
+          "failed_checks": [
+            "enrolled Python",
+            "Node starter",
+            "Docs starter"
+          ]
+        },
+        "rs819": {
+          "head": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
+          "passed_checks": 30,
+          "skipped_checks": 6,
+          "failed_checks": [
+            "enrolled Python",
+            "Dapane image"
+          ],
+          "general_image_controls": "passed"
+        },
+        "ml93": {
+          "head": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+          "passed_checks": 23,
+          "skipped_checks": 12,
+          "failed_checks": [
+            "privacy"
+          ]
+        },
+        "rs821": {
+          "head": "9cfee708fbe3a36490b890e0315947363d5364e0",
+          "received": false,
+          "enrolled_policy_and_required_codeql": "passed",
+          "privacy": "failed",
+          "privacy_failure_cause": "not diagnosed in bounded snapshot",
+          "validated_base_predates_received_pr816": true
+        },
+        "queue_admission_dependency": {
+          "pull_request": 822,
+          "head": "16751f504e433526d169b42bc059c35ac88ada58",
+          "received": false,
+          "next_action": "Receive existing queue admission work and verify composed current main without replacing direct interim adoption ownership."
+        },
+        "root_received_packages": 0,
+        "checks_on_later_receipt_only_commit_inferred": false
       }
     }
   },

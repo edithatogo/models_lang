@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "bounded_read_only_current_head_hosted_observation_followup",
+  "status": "three_requested_hosted_targets_successful",
+  "repository": "edithatogo/models_lang",
+  "pull_request": 93,
+  "published_head": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+  "actual_checkout": "5ee298189ae1ad4a3207a66ec53f971da388f2f0",
+  "checkout_kind": "GitHub pull-request test merge",
+  "shared_head_and_checkout_tree": "2df77f434287a89f2879ff1ae873a637a222fc8a",
+  "checkout_parents": [
+    "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+    "1d74f54101d3c6c8df316f658bbd9689243eebb5"
+  ],
+  "source_bindings_file": "source-bindings.json",
+  "previous_pending_receipt": {
+    "file": "receipt-pending-143825.json",
+    "sha256": "2da94ba4251ca32812e08f568412691684c93cc89e24a3e22a9723800b8f13a9",
+    "retained_unchanged": true,
+    "cutoff_utc": "2026-12-30 14:38:25 UTC"
+  },
+  "followup_window": {
+    "started_utc": "2026-12-30 14:40:52 UTC",
+    "authorized_deadline_utc": "2026-12-30 14:45:52 UTC",
+    "final_status_observed_utc": "2026-12-30 14:43:38 UTC",
+    "scope": "Only the three requested target workflows. No other run statuses refreshed."
+  },
+  "targets": [
+    {
+      "run_id": 52769947910,
+      "run": {
+        "id": 52769947910,
+        "name": "Prompt qualification development stage",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+        "event": "pull_request",
+        "run_attempt": 1,
+        "created_at": "2026-12-30T14:27:28Z",
+        "updated_at": "2026-12-30T14:41:09Z",
+        "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52769947910"
+      },
+      "jobs": [
+        {
+          "id": 163331887113,
+          "name": "inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 52769947910,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Verify exact plans without model execution",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 163340161538,
+          "name": "evaluate",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 52769947910,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163340161752,
+          "name": "native",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 52769947910,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "reported_tests": 57,
+      "reported_skips": 1,
+      "reported_elapsed_seconds": 0.765,
+      "exact_compiler_integration": {
+        "test": "training.tests.test_prompt_qualification_stage.StageTests.test_complete_frozen_development_plans_and_single_factor_arms",
+        "conclusion": "success"
+      },
+      "skipped_tests": [
+        {
+          "test": "training.tests.test_d03_wave.Wave.test_complete_fixed_panel",
+          "reason": "frozen consumer checkout required"
+        }
+      ],
+      "artifacts": [],
+      "observed_at_utc": "2026-12-30 14:42:09 UTC",
+      "stored_log": "job-163331887113-qualification-inventory.log.gz",
+      "decoded_log_bytes": 46080,
+      "decoded_log_sha256": "63b3bb9d60e8bed1b69fbb12f016c17e70a357643a09ba81bba7588da9c44577"
+    },
+    {
+      "run_id": 52769947838,
+      "run": {
+        "id": 52769947838,
+        "name": "Prompt ranking development stage",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+        "event": "pull_request",
+        "run_attempt": 1,
+        "created_at": "2026-12-30T14:27:28Z",
+        "updated_at": "2026-12-30T14:40:56Z",
+        "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52769947838"
+      },
+      "jobs": [
+        {
+          "id": 163331886607,
+          "name": "inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 52769947838,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Verify frozen ranking plans without inference or cohort scoring",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 163340024011,
+          "name": "native",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 52769947838,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163340026349,
+          "name": "evaluate",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 52769947838,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "reported_tests": 49,
+      "reported_skips": 0,
+      "reported_elapsed_seconds": 0.34,
+      "exact_compiler_integration": {
+        "test": "training.tests.test_prompt_ranking_stage.RankingStageTests.test_exact_plans_are_paired_and_change_only_instruction",
+        "conclusion": "success"
+      },
+      "skipped_tests": [],
+      "artifacts": [],
+      "observed_at_utc": "2026-12-30 14:42:09 UTC",
+      "stored_log": "job-163331886607-ranking-inventory.log.gz",
+      "decoded_log_bytes": 44347,
+      "decoded_log_sha256": "51a4f59c59805029e3fdd0532337fb507ea62ced348e7c99691e46bb69936e89"
+    },
+    {
+      "run_id": 52769947906,
+      "run": {
+        "id": 52769947906,
+        "name": "Offline validation",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+        "event": "pull_request",
+        "run_attempt": 1,
+        "created_at": "2026-12-30T14:27:28Z",
+        "updated_at": "2026-12-30T14:43:00Z",
+        "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52769947906"
+      },
+      "jobs": [
+        {
+          "id": 163331886248,
+          "name": "Offline validation",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 52769947906,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Install lightweight validation dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Validate source, active tests and typed package",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Measure blinded agent reference agreement",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Preserve reference agreement report",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13
+            }
+          ]
+        }
+      ],
+      "observed_at_utc": "2026-12-30 14:43:38 UTC",
+      "pytest_reported": {
+        "passed": 998,
+        "skipped": 9,
+        "warnings": 2,
+        "subtests_passed": 1571,
+        "elapsed_seconds": 93.67
+      },
+      "mypy_reported": {
+        "status": "success",
+        "source_files": 8
+      },
+      "warnings": [
+        "StarletteDeprecationWarning: httpx use with starlette.testclient",
+        "UserWarning: duplicate archive path in test_duplicate_paths_and_expansion_limits_are_rejected"
+      ],
+      "skip_reason_limit": "The preserved quiet pytest output does not enumerate reasons for all nine skips.",
+      "reference_agreement_step": "success",
+      "reference_agreement_upload_step": "success",
+      "artifacts": [
+        {
+          "id": 18249791892,
+          "name": "prompt-reference-agreement-52769947906-1",
+          "size_in_bytes": 2473,
+          "url": "https://api.github.com/repos/edithatogo/models_lang/actions/artifacts/18249791892",
+          "archive_download_url": "https://api.github.com/repos/edithatogo/models_lang/actions/artifacts/18249791892/zip",
+          "expired": false,
+          "created_at": "2026-12-30T14:42:57Z",
+          "expires_at": "2027-01-29T14:42:57Z",
+          "updated_at": "2026-12-30T14:42:57Z",
+          "digest": "sha256:cbb5f355d8ddd318fde8f76ccf22394c58f9b0f45ed92cf00ed3f21d63056d02",
+          "workflow_run": {
+            "id": 52769947906,
+            "repository_id": 1255096671,
+            "head_repository_id": 1255096671,
+            "head_branch": "feat/prompt-qualification-20261230",
+            "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5"
+          }
+        }
+      ],
+      "stored_log": "job-163331886248-offline-validation.log.gz",
+      "decoded_log_bytes": 80758,
+      "decoded_log_sha256": "ccbfd77272a2f578a15cab8f5482927c73936061d791626bd49079ab1bbe1205"
+    }
+  ],
+  "consumer_binding": {
+    "revision": "61739374c9e1ff8c5493fb5f4c3e940d99a755e8",
+    "tree": "9ac7e1a36d879abbcfadfaf0abfc1ad584210d43",
+    "revision_observed_in_both_inventory_checkout_logs": true,
+    "exact_new_stage_plan_tests_passed": true
+  },
+  "native_execution_controls": {
+    "static_source_receipt": "static-execution-holds.json",
+    "both_new_stage_execution_enabled_flags": false,
+    "qualification_native_job": {
+      "id": 163340161752,
+      "conclusion": "skipped"
+    },
+    "qualification_evaluate_job": {
+      "id": 163340161538,
+      "conclusion": "skipped"
+    },
+    "ranking_native_job": {
+      "id": 163340024011,
+      "conclusion": "skipped"
+    },
+    "ranking_evaluate_job": {
+      "id": 163340026349,
+      "conclusion": "skipped"
+    }
+  },
+  "preserved_artifacts": [
+    {
+      "artifact_id": 18249855264,
+      "bytes": 12672,
+      "contents_executed": false,
+      "file": "liquid-d03-preflight-52769947714-1.zip",
+      "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+      "members": [
+        {
+          "bytes": 37782,
+          "name": "collection.json",
+          "sha256": "8c8f94a797e88daa6e5442ea26b88ff1cca1c4744c30b34449a5dde94af7c1c2"
+        },
+        {
+          "bytes": 2879,
+          "name": "manifest.json",
+          "sha256": "59362de68663909023b5ab090aa46fab2e605c7dc167e8098f94704ae4075962"
+        },
+        {
+          "bytes": 4626,
+          "name": "preflight.json",
+          "sha256": "65f3308bac7d9ebed1f628ff192973c16e41a2da8f2481a241e48a6bf72674da"
+        },
+        {
+          "bytes": 33478,
+          "name": "bundle.json",
+          "sha256": "7e573e3fd0bc7152b6b7533cadbad60b4d0eaa3b6ff4f8dc80d82712e122fc5f"
+        },
+        {
+          "bytes": 2791,
+          "name": "protocol.json",
+          "sha256": "6cf70d8149e203c837ac30aef1c4323e84a592e50abe11d8c4ce660890f210e5"
+        }
+      ],
+      "provider_digest_matched": true,
+      "run_id": 52769947714,
+      "sha256": "777ad6d4875ee0d40cbda1da1ba9ae55f9bb1e7270226ea986d4b513cf366f86"
+    },
+    {
+      "artifact_id": 18249791892,
+      "run_id": 52769947906,
+      "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+      "file": "prompt-reference-agreement-52769947906-1.zip",
+      "bytes": 2473,
+      "sha256": "cbb5f355d8ddd318fde8f76ccf22394c58f9b0f45ed92cf00ed3f21d63056d02",
+      "provider_digest_matched": true,
+      "members": [
+        {
+          "name": "report.json",
+          "bytes": 11164,
+          "sha256": "a7d3d620770dd333ae6ff2796d1c7ac760f64af0afce33c65107d2d91f312daf"
+        }
+      ],
+      "contents_executed": false,
+      "local_metric_computation": false,
+      "created_at": "2026-12-30T14:42:57Z",
+      "expires_at": "2027-01-29T14:42:57Z"
+    }
+  ],
+  "evidence_handling": {
+    "connector_reads_only": true,
+    "job_logs": "Connector-decoded strings encoded as UTF-8 without normalization, retained losslessly as deterministic .log.gz files with mtime 0. Original log transport bytes are not claimed.",
+    "artifact_zips": "Original downloaded archive bytes retained and SHA-256 matched to provider digests.",
+    "archive_members": "Names, lengths and SHA-256 recorded without executing or scoring contents.",
+    "native_model_execution_performed": false,
+    "local_model_or_annotation_metrics_computed": false,
+    "model_assets_downloaded": false,
+    "remote_mutations_performed": false,
+    "reruns_or_cancellations_requested": false,
+    "source_files_changed_by_collector": false,
+    "decoded_log_storage_map": "decoded-log-storage.json",
+    "pending_log_names_resolved_by_storage_map": true
+  },
+  "limitations": [
+    "The final follow-up covers only the three requested workflows. Other workflows retain their initial-window status at 14:38:25 UTC.",
+    "No overall PR required-check success or merge authorization is asserted.",
+    "Qualification inventory reports one historical fixed-panel consumer integration skip; its new exact compiler integration passed.",
+    "Offline validation reports nine skipped tests and two warnings; this is not a zero-skip claim.",
+    "The independent local 998-test/1571-subtest gate remains separate evidence.",
+    "Native model quality, measured resource behavior and native rollout authorization are outside this offline hosted evidence."
+  ]
+}

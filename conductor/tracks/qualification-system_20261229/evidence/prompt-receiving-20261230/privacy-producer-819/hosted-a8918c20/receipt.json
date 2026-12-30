@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "privacy_producer_exact_source_and_policy_hosted_validation",
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 819,
+  "candidate_source_revision": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
+  "candidate_source_tree": "d2389f9bbe94b1da188fb7cc66738a69dbfd5d77",
+  "actual_checkout_revision": "1938030ac0eb3d339e4573097f06310cb4120fff",
+  "actual_checkout_tree": "d2389f9bbe94b1da188fb7cc66738a69dbfd5d77",
+  "checkout_ref": "refs/pull/819/merge",
+  "ordered_checkout_parents": [
+    "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+    "a8918c205fc090f022c1f6936e06c4b7e227c2d2"
+  ],
+  "candidate_and_checkout_trees_identical": true,
+  "tree_equality_proof": "Authenticated GitHub commit metadata reports the same complete Git tree for the candidate and the actual test merge. Both original job logs identify that test merge; the source-canary summary repeats it. Candidate Git objects were independently read for all 20 reviewed files.",
+  "reviewed_file_bindings": {
+    "path": "candidate-reviewed-file-bindings.json",
+    "sha256": "91f1a9b992d7196b908cf8da3217780f08a53310ef15c7b2497738c62c8b3cbf",
+    "original_privacy_files": 18,
+    "hosted_coverage_files": 2,
+    "total_matching_files": 20
+  },
+  "behavioral_job": {
+    "run_id": 52768930832,
+    "run_attempt": 1,
+    "job_id": 163328411071,
+    "url": "https://github.com/edithatogo/repository-standards/actions/runs/52768930832/job/163328411071",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-30T14:33:32Z",
+    "completed_at": "2026-12-30T14:35:18Z",
+    "source_canary": {
+      "errors": 0,
+      "evidence_kind": "models_lang_prompt_privacy_source_canary",
+      "failures": 0,
+      "model_execution": false,
+      "model_or_task_qualification": false,
+      "producer_commit": "1938030ac0eb3d339e4573097f06310cb4120fff",
+      "run_attempt": "1",
+      "run_id": "52768930832",
+      "schema_version": 1,
+      "skipped": 0,
+      "source_commit": "8a66f716147604cb2480d91886b415f8c298e343",
+      "status": "passed",
+      "test_merge": "2b69ac7f8336a6fdbb1a9fa78b25329c2bd85b2e",
+      "tests_run": 23
+    },
+    "source_canary_elapsed_seconds": 14.688,
+    "generic_discovery_log_summaries": [
+      {
+        "pattern": "test_privacy*.py",
+        "tests_run": 118,
+        "skipped": 7,
+        "seconds": 18.904,
+        "status": "success"
+      },
+      {
+        "pattern": "test_secrets_*.py",
+        "tests_run": 160,
+        "skipped": 35,
+        "seconds": 52.967,
+        "status": "success"
+      }
+    ],
+    "generic_discovery_skips": 42,
+    "generic_discovery_skips_distinct_from_explicit_source_canary": true,
+    "original_artifact_id": 18249840875,
+    "original_artifact": "models-lang-prompt-source-canary-52768930832-1.zip"
+  },
+  "policy_job": {
+    "run_id": 52768930896,
+    "run_attempt": 1,
+    "job_id": 163328410247,
+    "url": "https://github.com/edithatogo/repository-standards/actions/runs/52768930896/job/163328410247",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-30T14:33:11Z",
+    "completed_at": "2026-12-30T14:36:35Z",
+    "test_summary": {
+      "cpu_sum_duration_s": 659.9517,
+      "crashes": 0,
+      "errors": 0,
+      "failures": 0,
+      "modules_failed": 0,
+      "modules_passed": 394,
+      "modules_total": 394,
+      "skipped": 165,
+      "tests_run": 5187,
+      "timeouts": 0,
+      "wall_duration_s": 165.7407
+    },
+    "python_version": "3.15.1",
+    "total_duration_s": 168.3064,
+    "original_artifact_id": 18249831070,
+    "original_artifact": "policy-test-result-52768930896-1.zip"
+  },
+  "workflow_status_at_collection": {
+    "privacy": {
+      "id": 52768930832,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
+      "run_attempt": 1
+    },
+    "policy": {
+      "id": 52768930896,
+      "status": "queued",
+      "conclusion": null,
+      "head_sha": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
+      "run_attempt": 1
+    },
+    "other_policy_jobs": [
+      {
+        "id": 163328410672,
+        "name": "community-standards",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 163337407978,
+        "name": "policy-coverage",
+        "status": "queued",
+        "conclusion": null
+      }
+    ]
+  },
+  "original_artifacts": [
+    {
+      "artifact_id": 18249840875,
+      "artifact_name": "models-lang-prompt-source-canary-52768930832-1",
+      "github_digest": "sha256:757e9b28acffc81d3c88fbbf7498674628d61847077f3dbbf43b508596fa1c03",
+      "original_zip": {
+        "path": "models-lang-prompt-source-canary-52768930832-1.zip",
+        "bytes": 1523,
+        "sha256": "757e9b28acffc81d3c88fbbf7498674628d61847077f3dbbf43b508596fa1c03"
+      },
+      "members": [
+        {
+          "path": "models-lang-prompt-privacy.log",
+          "bytes": 4405,
+          "sha256": "f7f1ee3d8999f92873893a830708a7d09cc6443f2503c55107119d7783cd928e"
+        },
+        {
+          "path": "models-lang-prompt-privacy-summary.json",
+          "bytes": 483,
+          "sha256": "6f3860341ac485158bc6638da2ea16793d10f4244657c510bc958dba013d3e94"
+        }
+      ]
+    },
+    {
+      "artifact_id": 18249831070,
+      "artifact_name": "policy-test-result-52768930896-1",
+      "github_digest": "sha256:45e04df64d3a4b202a683ea62291aa6e433107158edbfb13cbb535201b235e56",
+      "original_zip": {
+        "path": "policy-test-result-52768930896-1.zip",
+        "bytes": 7333,
+        "sha256": "45e04df64d3a4b202a683ea62291aa6e433107158edbfb13cbb535201b235e56"
+      },
+      "members": [
+        {
+          "path": "policy-gate.json",
+          "bytes": 90354,
+          "sha256": "8a9a9936b61f2fa4161f1acc68d4a401eb59689e297552269fb3c0ec51928356"
+        }
+      ]
+    },
+    {
+      "artifact_id": 18249641538,
+      "artifact_name": "policy-coverage-52768930896-1",
+      "github_digest": "sha256:7801bb9202b6cb8d0d46395e289992947ab6f27d62cae70c8d00fa7e6a2ac0e4",
+      "original_zip": {
+        "path": "policy-coverage-52768930896-1.zip",
+        "bytes": 181346,
+        "sha256": "7801bb9202b6cb8d0d46395e289992947ab6f27d62cae70c8d00fa7e6a2ac0e4"
+      },
+      "members": [
+        {
+          "path": "coverage.xml",
+          "bytes": 2875572,
+          "sha256": "5ac0099d28dcb9f51641dab5a99f51993a73038bbd7755a8e56e472935897616"
+        },
+        {
+          "path": "coverage-validation.json",
+          "bytes": 81891,
+          "sha256": "d15fd039531474efebd57ae0e4bd962bb2a1af49c6bdc4b4f473a86aea87da1f"
+        }
+      ]
+    }
+  ],
+  "decoded_job_logs": [
+    {
+      "job_id": 163328411071,
+      "path": "job-163328411071.log.gz",
+      "bytes": 22474,
+      "sha256": "3332e2e6c3483841b3b67f7cafe6ebd17b08c5c86ed98c1c84b47e3ed0a7e081",
+      "decoded_bytes": 116352,
+      "decoded_sha256": "79262ee87f340bbaa5de59d1dbf1bd8072cd38ff48b702017aae0d4f0b916c29",
+      "encoding": "utf-8",
+      "compression": "gzip_mtime_0",
+      "checkout_lines": [
+        "2026-12-30T14:33:34.2168151Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1938030ac0eb3d339e4573097f06310cb4120fff:refs/remotes/pull/819/merge",
+        "2026-12-30T14:33:35.1868863Z HEAD is now at 1938030 Merge a8918c205fc090f022c1f6936e06c4b7e227c2d2 into 527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3"
+      ]
+    },
+    {
+      "job_id": 163328410247,
+      "path": "job-163328410247.log.gz",
+      "bytes": 10914,
+      "sha256": "78186b052b9977cb84bb78507314736ac21889ceef726b61574c4b27890550f5",
+      "decoded_bytes": 54675,
+      "decoded_sha256": "7b29a392f78eb3363ff482a89c78b0f5c079930b76fa0168fe52b21a5d80fde7",
+      "encoding": "utf-8",
+      "compression": "gzip_mtime_0",
+      "checkout_lines": [
+        "2026-12-30T14:33:13.3029598Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +1938030ac0eb3d339e4573097f06310cb4120fff:refs/remotes/pull/819/merge",
+        "2026-12-30T14:33:15.1760371Z HEAD is now at 1938030 Merge a8918c205fc090f022c1f6936e06c4b7e227c2d2 into 527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3"
+      ]
+    }
+  ],
+  "initial_queue_observation": "2026-12-30T14:28:18Z",
+  "last_polled_job_observation": "2026-12-30T14:35:32.469Z",
+  "collection_completed_at": "2026-12-30T14:40:01.715677+00:00",
+  "limits": [
+    "Success applies to the two named target jobs and the exact 23-test source/copy suite; a downstream policy coverage-upload job was still queued at collection.",
+    "Generic privacy discovery reports 118 tests with 7 skips; generic secrets discovery reports 160 tests with 35 skips. The full policy suite reports 165 skips. The separately executed exact-source suite reports 23 tests with zero skips. These invocations overlap in test coverage and are not summed as distinct tests.",
+    "Source-role acceptance retains the reviewed missing-token-vector and GGUF-input limitations; no missing material was reconstructed.",
+    "This receipt does not establish model inference, task/model qualification, operational issue mutation authority, protected merge or consumer adoption."
+  ],
+  "native_model_calls": 0,
+  "model_or_task_qualification": false,
+  "remote_mutations_performed": false,
+  "local_model_or_benchmark_scoring_performed": false
+}

@@ -315,9 +315,11 @@ passed 5,190 tests on candidate `0838f5c`'s exact tree, with 155 skips and no
 failures/errors across 391 modules. The separate enrolled Python check correctly
 held one exact conflict-loader prerequisite changed by received PR813.
 [PR817](https://github.com/edithatogo/repository-standards/pull/817) has received
-that producer renewal. The existing [PR816](https://github.com/edithatogo/repository-standards/pull/816)
-integrator owns the successor producer and the corresponding consumer workflow
-and pinned-test adoption; this prompt package does not duplicate that ownership. Native Node/Docs starter checks also
+that producer renewal. [PR821](https://github.com/edithatogo/repository-standards/pull/821)
+now owns direct interim adoption of that received producer in the consumer
+workflow and pinned test. PR816's queue implementation has received without
+that pin change; PR822 retains its separate queue-admission work. This prompt
+package does not duplicate either ownership. Native Node/Docs starter checks also
 retain their upstream dependency/advisory failures. These failures are neither
 waived nor converted into prompt failures. Current-main composition and every
 applicable receiving gate still need their own passing evidence.
@@ -339,8 +341,9 @@ Its initial behavioral job passed 160 tests with 35 skips, including five new
 exact-source checks that lacked the Models Lang source environment. The independently
 reviewed existing-job extension fetches the two original immutable source
 revisions and requires all 23 source/copy controls with zero skips. Its actual
-final-source hosted execution remains pending.
-This gap is explicit; the earlier green job is not claimed as a full replay.
+final-source hosted execution subsequently passed all 23 tests with zero
+skips, as recorded below. The earlier green job remains a separate, incomplete
+source-coverage observation.
 
 
 Current published Repository Standards prompt candidate is
@@ -360,3 +363,95 @@ That run completed deterministic prechecks; model startup, the mini-swe loop
 and publication were skipped. Four natural dispatches are observed, but their
 cron-slot identity is unavailable and sustained twice-daily semantic work is
 not demonstrated. Manual qualification runs cannot establish that service.
+
+## Current hosted results and protected receiving boundary
+
+The published Models Lang implementation at
+`1d74f54101d3c6c8df316f658bbd9689243eebb5`, tree
+`2df77f434287a89f2879ff1ae873a637a222fc8a`, passed
+[hosted validation 52769947906](https://github.com/edithatogo/models_lang/actions/runs/52769947906):
+998 tests and 1,571 subtests, nine explicit skips, two warnings and strict
+typing in eight modules. Tests took 93.67 seconds. The actual PR test merge
+`5ee298189ae1ad4a3207a66ec53f971da388f2f0` has the identical complete tree.
+The [hosted receipt archive](evidence/prompt-receiving-20261230/hosted-1d74f541/)
+retains original artifact ZIPs, exact source bindings and losslessly compressed
+decoded logs. The repeated annotation report is byte-identical to the original;
+it supplies no additional independent judgments.
+
+Both new input-plan jobs passed against their exact pinned consumer:
+
+| Hosted source check | Observed result | Native/evaluation jobs |
+| --- | --- | --- |
+| [Liquid stage 52769947910](https://github.com/edithatogo/models_lang/actions/runs/52769947910) | 57 reported tests, one historical fixed-panel skip; new exact compiler integration passed | Both skipped |
+| [Qwen stage 52769947838](https://github.com/edithatogo/models_lang/actions/runs/52769947838) | 49 tests, zero skips; new exact compiler integration passed | Both skipped |
+
+These jobs establish software and frozen-input construction. They collected
+zero new model responses. The two execution flags remain false, and the
+candidate renderer pin still requires replacement with its exact protected-
+received revision before activation.
+
+Repository Standards PR814 at `2367c1a` passed
+[policy run 52769106176](https://github.com/edithatogo/repository-standards/actions/runs/52769106176):
+5,198 tests including 155 skips, all 392 modules, zero failures/errors/crashes/
+timeouts. Its actual test merge `d7a9ea9` has the identical complete candidate
+tree. CodeQL and privacy also passed; enrolled Python and Node/Docs starter
+checks failed. The [original policy archive](evidence/prompt-receiving-20261230/hosted-rs2367c1a/)
+preserves the passing evidence and the time-stamped separate gate snapshot.
+
+The privacy source producer PR819 at `a8918c20` passed
+[its exact-source canary 52768930832](https://github.com/edithatogo/repository-standards/actions/runs/52768930832):
+23 tests, zero skips/failures/errors, 14.688 seconds. Its
+[policy job 52768930896](https://github.com/edithatogo/repository-standards/actions/runs/52768930896)
+passed 5,187 tests including 165 skips across all 394 modules. The actual test
+merge `1938030` has the identical complete candidate tree. The generic
+discovery and exact-source suites overlap and must not be summed as distinct
+tests. The [producer archive](evidence/prompt-receiving-20261230/privacy-producer-819/hosted-a8918c20/)
+retains original ZIPs, safe results, logs and all reviewed file bindings.
+
+Its [enrolled-security run 52768930897](https://github.com/edithatogo/repository-standards/actions/runs/52768930897)
+still fails on the old producer pin: 743 files selected/scanned, four execution
+occurrences, three reviewed and one inactive admission. Scanner exit zero is
+distinct from the failed policy gate. The exact launcher and changed
+prerequisite remain byte-identical to the earlier diagnosed failure. The
+current sanitized report does not expose finding paths, so that linkage is
+recorded as consistent with the earlier source diagnosis, not a new exposed
+path-level finding. PR821 owns the direct interim consumer adoption.
+
+Models Lang's [current privacy run 52769947730](https://github.com/edithatogo/models_lang/actions/runs/52769947730)
+also fails on its existing received producer `b1b84b5`: 1,418 Gitleaks
+occurrences, zero reviewed, with the safe summary truncated. Presidio reports
+zero blocking findings, 2,522 advisory findings and 51 binary coverage gaps.
+These are not privacy-clean results. The unchanged original decoded log and
+[failure receipt](evidence/prompt-receiving-20261230/privacy-failure-52769947730.json)
+are preserved. The reviewed source-admission change must receive through
+RS PR805/819 and then be adopted and checked by the ML PR92/93 chain.
+
+All three new packages remain unreceived. These RS test trees compose main
+`527fa9a`; main subsequently advanced through PR820's seven CF-F retained-
+wakeup isolation paths and PR816's queue implementation to `f6d5b1e`.
+PR816 did not adopt the renewed security producer. Passing ancestor checks do
+not attest a later integration tree. The receiving owner must reconcile
+current main and run every applicable check after the parent and separate
+dependency gates resolve. The existing Node/Docs dependency and Dapane image-
+policy owners retain their failures and next actions; no check is waived.
+
+The bounded [final dependency snapshot](evidence/prompt-receiving-20261230/receiving-dependencies-v4-20261230-145845.json)
+records completed checks at the exact published heads: RS814 has 29 passed,
+nine skipped and three failed checks; RS819 has 30 passed, six skipped and two
+failed checks; ML93 has 23 passed, 12 skipped and one failed check. RS819's
+general image-controls job has now passed, while Dapane remains failed.
+PR821's enrolled-security, policy and required CodeQL checks passed on its
+older integration tree, but its privacy check failed and it remains
+unreceived. That privacy cause was not diagnosed in this bounded observation.
+After PR816 landed, existing PR822's queue-admission work is an additional
+current-main qualification dependency. Neither passing earlier checks nor
+the existence of these owner PRs establishes their receiving.
+
+The additive [v4 manifest](evidence/prompt-receiving-20261230/receiving-manifest-v4.json)
+preserves earlier manifests and all source/evidence history. Its containing
+commit changes receipts and the prompt-owned status only; implementation,
+workflows, benchmarks, labels, existing registry records and execution holds
+remain byte-identical to `1d74f541`. That metadata commit still needs its own
+applicable checks. No task qualification, calibration fit, threshold change,
+held-out evaluation, architecture benefit or operational admission follows
+from this source validation.

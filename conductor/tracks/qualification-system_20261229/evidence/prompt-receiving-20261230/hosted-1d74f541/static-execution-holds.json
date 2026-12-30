@@ -1,0 +1,34 @@
+{
+  "inspection": "static committed source only; no imported or executed repository code",
+  "source_commit": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+  "stages": [
+    {
+      "constants": {
+        "EXECUTION_ENABLED": false,
+        "PLAN_HASHES": {
+          "combined": "e65bdd50444c2d2373a3bc68991b0e010fdad1369c172b045bd1c4de28bac541",
+          "definitions": "23ff44977e572e216bd48c108a10c7ba48085b033adbfe030f2a0b4c1973cdd2",
+          "instructions": "8e1c04a32ba7e2134bed77608f6993d2154a063f729f1bb2baddb6f55244043c",
+          "p00": "71d204a45afebf40cb69f41baf27879d1dc466721dae50a31031108909d3ab61"
+        },
+        "REVISION": "61739374c9e1ff8c5493fb5f4c3e940d99a755e8",
+        "TREE": "9ac7e1a36d879abbcfadfaf0abfc1ad584210d43"
+      },
+      "path": "training/prompt_qualification_stage.py",
+      "sha256": "ac099ad772f848c87381b487bd7e26da676c40efa704ce3203acb5c9bdc947a9"
+    },
+    {
+      "constants": {
+        "EXECUTION_ENABLED": false,
+        "PLAN_HASHES": {
+          "r00": "d34f9a5a807d5e47217cbcad3bfeea61403a64e852590b5776fecac782f81636",
+          "r02": "6a994c9ebba5a94305034e9799e76a690f6d67b620fe3f7a026c76cc66ac5796"
+        },
+        "REVISION": "61739374c9e1ff8c5493fb5f4c3e940d99a755e8",
+        "TREE": "9ac7e1a36d879abbcfadfaf0abfc1ad584210d43"
+      },
+      "path": "training/prompt_ranking_stage.py",
+      "sha256": "c6450cd2f47f9f4dbc7b9683408b6a5b235a8322be8468844ae5a2949be1a34d"
+    }
+  ]
+}

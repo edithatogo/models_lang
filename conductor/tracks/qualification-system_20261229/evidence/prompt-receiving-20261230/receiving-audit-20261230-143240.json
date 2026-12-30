@@ -1,0 +1,783 @@
+{
+  "schema_version": 1,
+  "record_kind": "bounded_receiving_source_ownership_queue_audit",
+  "observed_window_utc": {
+    "started": "2026-12-30T14:28:41Z",
+    "finished": "2026-12-30T14:32:40Z"
+  },
+  "scope": {
+    "github_reads_only": true,
+    "repository_file_edits": false,
+    "github_mutations": false,
+    "reruns_or_cancellations": false,
+    "model_execution": false,
+    "security_reproduction": false,
+    "external_messages": false
+  },
+  "main_branches": [
+    {
+      "repository": "edithatogo/repository-standards",
+      "sha": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/branches/main"
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "sha": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "source_url": "https://api.github.com/repos/edithatogo/models_lang/branches/main"
+    }
+  ],
+  "pull_requests": [
+    {
+      "repository": "edithatogo/repository-standards",
+      "number": 814,
+      "url": "https://github.com/edithatogo/repository-standards/pull/814",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/814",
+      "head_sha": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+      "base_sha": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "blocked",
+      "check_source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/2367c1a70462c600456c9c3be3c5908fa5cf5a71/check-runs?per_page=100",
+      "check_total": 33,
+      "checks_returned": 33,
+      "check_counts": {
+        "skipped": 4,
+        "queued": 29
+      },
+      "key_check_states": {
+        "Enrolled Python security": "queued",
+        "Native starter (docs)": "queued",
+        "policy-gate": "queued",
+        "Native starter (node)": "queued",
+        "privacy-and-secrets": "queued",
+        "Analyze (python)": "queued",
+        "Analyze (actions)": "queued"
+      },
+      "failure_details": []
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "number": 819,
+      "url": "https://github.com/edithatogo/repository-standards/pull/819",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/819",
+      "head_sha": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
+      "base_sha": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "blocked",
+      "check_source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/a8918c205fc090f022c1f6936e06c4b7e227c2d2/check-runs?per_page=100",
+      "check_total": 31,
+      "checks_returned": 31,
+      "check_counts": {
+        "skipped": 2,
+        "queued": 29
+      },
+      "key_check_states": {
+        "Enrolled Python security": "queued",
+        "dapane-image-controls": "queued",
+        "behavioral-tests": "queued",
+        "privacy-and-secrets": "queued",
+        "image-controls": "queued",
+        "policy-gate": "queued",
+        "Analyze (python)": "queued",
+        "Analyze (actions)": "queued"
+      },
+      "failure_details": []
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "number": 93,
+      "url": "https://github.com/edithatogo/models_lang/pull/93",
+      "source_url": "https://api.github.com/repos/edithatogo/models_lang/pulls/93",
+      "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+      "base_sha": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "blocked",
+      "check_source_url": "https://api.github.com/repos/edithatogo/models_lang/commits/1d74f54101d3c6c8df316f658bbd9689243eebb5/check-runs?per_page=100",
+      "check_total": 24,
+      "checks_returned": 24,
+      "check_counts": {
+        "skipped": 1,
+        "queued": 21,
+        "success": 2
+      },
+      "key_check_states": {
+        "Offline validation": "queued",
+        "privacy-and-secrets": "queued",
+        "Analyze (actions)": "queued",
+        "Analyze (python)": "queued"
+      },
+      "failure_details": []
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "number": 805,
+      "url": "https://github.com/edithatogo/repository-standards/pull/805",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/805",
+      "head_sha": "aa7fbec9304689c7e0525cf8b5ab310f1ea00777",
+      "base_sha": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "blocked",
+      "check_source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/aa7fbec9304689c7e0525cf8b5ab310f1ea00777/check-runs?per_page=100",
+      "check_total": 30,
+      "checks_returned": 30,
+      "check_counts": {
+        "queued": 28,
+        "skipped": 2
+      },
+      "key_check_states": {
+        "dapane-image-controls": "queued",
+        "image-controls": "queued",
+        "policy-gate": "queued",
+        "Enrolled Python security": "queued",
+        "privacy-and-secrets": "queued",
+        "behavioral-tests": "queued",
+        "Analyze (actions)": "queued",
+        "Analyze (python)": "queued"
+      },
+      "failure_details": []
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "number": 816,
+      "url": "https://github.com/edithatogo/repository-standards/pull/816",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/816",
+      "head_sha": "4cd72f64345f53945a45d74457396c5e1299c5af",
+      "base_sha": "cfa1392c7939bc201b591684a1ce7d2a63f7f770",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "behind",
+      "check_source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/4cd72f64345f53945a45d74457396c5e1299c5af/check-runs?per_page=100",
+      "check_total": 33,
+      "checks_returned": 33,
+      "check_counts": {
+        "skipped": 9,
+        "success": 23,
+        "failure": 1
+      },
+      "key_check_states": {
+        "Enrolled Python security": "failure",
+        "policy-gate": "success",
+        "privacy-and-secrets": "success",
+        "Analyze (actions)": "success",
+        "Analyze (python)": "success"
+      },
+      "failure_details": [
+        {
+          "id": 163320446193,
+          "name": "Enrolled Python security",
+          "conclusion": "failure",
+          "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52766595428/job/163320446193"
+        }
+      ]
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "number": 92,
+      "url": "https://github.com/edithatogo/models_lang/pull/92",
+      "source_url": "https://api.github.com/repos/edithatogo/models_lang/pulls/92",
+      "head_sha": "bfa080443d75666719fc586b7cc2e08e61aedd5d",
+      "base_sha": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "blocked",
+      "check_source_url": "https://api.github.com/repos/edithatogo/models_lang/commits/bfa080443d75666719fc586b7cc2e08e61aedd5d/check-runs?per_page=100",
+      "check_total": 26,
+      "checks_returned": 26,
+      "check_counts": {
+        "skipped": 6,
+        "success": 19,
+        "failure": 1
+      },
+      "key_check_states": {
+        "privacy-and-secrets": "failure",
+        "Offline validation": "success",
+        "Analyze (python)": "success",
+        "Analyze (actions)": "success"
+      },
+      "failure_details": [
+        {
+          "id": 163247871459,
+          "name": "privacy-and-secrets",
+          "conclusion": "failure",
+          "details_url": "https://github.com/edithatogo/models_lang/actions/runs/52745133010/job/163247871459"
+        }
+      ]
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "number": 821,
+      "url": "https://github.com/edithatogo/repository-standards/pull/821",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/821",
+      "head_sha": "269d7e9685fd42cc090f9c34794ff1a20f9982a9",
+      "base_sha": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "blocked",
+      "check_source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/269d7e9685fd42cc090f9c34794ff1a20f9982a9/check-runs?per_page=100",
+      "check_total": 21,
+      "checks_returned": 21,
+      "check_counts": {
+        "skipped": 2,
+        "queued": 19
+      },
+      "key_check_states": {
+        "policy-gate": "queued",
+        "Enrolled Python security": "queued",
+        "privacy-and-secrets": "queued",
+        "Analyze (actions)": "queued",
+        "Analyze (python)": "queued"
+      },
+      "failure_details": []
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "number": 822,
+      "url": "https://github.com/edithatogo/repository-standards/pull/822",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/822",
+      "head_sha": "970a21183fe436b7571229b9c91e846ecc972b38",
+      "base_sha": "cfa1392c7939bc201b591684a1ce7d2a63f7f770",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "behind",
+      "check_source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/970a21183fe436b7571229b9c91e846ecc972b38/check-runs?per_page=100",
+      "check_total": 39,
+      "checks_returned": 39,
+      "check_counts": {
+        "queued": 2,
+        "skipped": 7,
+        "success": 27,
+        "failure": 3
+      },
+      "key_check_states": {
+        "policy-gate": "success",
+        "Enrolled Python security": "failure",
+        "Native starter (node)": "failure",
+        "Native starter (docs)": "failure",
+        "privacy-and-secrets": "success",
+        "Analyze (python)": "success",
+        "Analyze (actions)": "success"
+      },
+      "failure_details": [
+        {
+          "id": 163323897269,
+          "name": "Enrolled Python security",
+          "conclusion": "failure",
+          "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52767611964/job/163323897269"
+        },
+        {
+          "id": 163323897109,
+          "name": "Native starter (node)",
+          "conclusion": "failure",
+          "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52767611892/job/163323897109"
+        },
+        {
+          "id": 163323897103,
+          "name": "Native starter (docs)",
+          "conclusion": "failure",
+          "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52767611892/job/163323897103"
+        }
+      ]
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "number": 802,
+      "url": "https://github.com/edithatogo/repository-standards/pull/802",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/802",
+      "head_sha": "002b7fae814cf364ff87847c834e02e8288f4d74",
+      "base_sha": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "blocked",
+      "check_source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/002b7fae814cf364ff87847c834e02e8288f4d74/check-runs?per_page=100",
+      "check_total": 41,
+      "checks_returned": 41,
+      "check_counts": {
+        "skipped": 3,
+        "queued": 33,
+        "in_progress": 2,
+        "success": 3
+      },
+      "key_check_states": {
+        "dapane-image-controls": "queued",
+        "image-controls": "queued",
+        "Native starter (node)": "queued",
+        "Native starter (docs)": "queued",
+        "policy-gate": "queued",
+        "Enrolled Python security": "queued",
+        "privacy-and-secrets": "queued",
+        "Analyze (python)": "queued",
+        "Analyze (actions)": "queued"
+      },
+      "failure_details": []
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "number": 803,
+      "url": "https://github.com/edithatogo/repository-standards/pull/803",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/803",
+      "head_sha": "7bf8d6335a5014ac192160aef2463b5aca8e0123",
+      "base_sha": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "blocked",
+      "check_source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/7bf8d6335a5014ac192160aef2463b5aca8e0123/check-runs?per_page=100",
+      "check_total": 24,
+      "checks_returned": 24,
+      "check_counts": {
+        "queued": 22,
+        "skipped": 2
+      },
+      "key_check_states": {
+        "dapane-image-controls": "queued",
+        "image-controls": "queued",
+        "policy-gate": "queued",
+        "Enrolled Python security": "queued",
+        "privacy-and-secrets": "queued",
+        "Analyze (actions)": "queued",
+        "Analyze (python)": "queued"
+      },
+      "failure_details": []
+    }
+  ],
+  "pr814_queue": {
+    "head_sha": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+    "source_url": "https://api.github.com/repos/edithatogo/repository-standards/actions/runs?head_sha=2367c1a70462c600456c9c3be3c5908fa5cf5a71&per_page=100",
+    "total_runs": 15,
+    "returned_runs": 15,
+    "status_counts": {
+      "pending": 3,
+      "queued": 12
+    },
+    "runs": [
+      {
+        "id": 52770174739,
+        "name": "Merge conflict PR target reconciliation",
+        "event": "pull_request_target",
+        "status": "pending",
+        "conclusion": null,
+        "created_at": "2026-12-30T14:28:47Z",
+        "run_attempt": 1,
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52770174739"
+      },
+      {
+        "id": 52769106114,
+        "name": "Starter catalogue",
+        "event": "pull_request",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-30T14:22:41Z",
+        "run_attempt": 1,
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106114"
+      },
+      {
+        "id": 52769106176,
+        "name": "Policy gate",
+        "event": "pull_request",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-30T14:22:41Z",
+        "run_attempt": 1,
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106176"
+      },
+      {
+        "id": 52769106260,
+        "name": "Source quality",
+        "event": "pull_request",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-30T14:22:41Z",
+        "run_attempt": 1,
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106260"
+      },
+      {
+        "id": 52769106173,
+        "name": "Conductor runtime",
+        "event": "pull_request",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-30T14:22:41Z",
+        "run_attempt": 1,
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106173"
+      },
+      {
+        "id": 52769106324,
+        "name": "Local agent maintenance",
+        "event": "pull_request",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-30T14:22:41Z",
+        "run_attempt": 1,
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106324"
+      },
+      {
+        "id": 52769106200,
+        "name": "Privacy and secrets",
+        "event": "pull_request",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-30T14:22:41Z",
+        "run_attempt": 1,
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106200"
+      },
+      {
+        "id": 52769106291,
+        "name": "F02 enforcement canary",
+        "event": "pull_request",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-30T14:22:41Z",
+        "run_attempt": 1,
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106291"
+      },
+      {
+        "id": 52769106084,
+        "name": "Deterministic PR labeler",
+        "event": "pull_request",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-30T14:22:41Z",
+        "run_attempt": 1,
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106084"
+      },
+      {
+        "id": 52769106256,
+        "name": "Offline Python security",
+        "event": "pull_request",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-30T14:22:41Z",
+        "run_attempt": 1,
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106256"
+      },
+      {
+        "id": 52769106074,
+        "name": "Estate conformance",
+        "event": "pull_request",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-30T14:22:41Z",
+        "run_attempt": 1,
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106074"
+      },
+      {
+        "id": 52769106091,
+        "name": "Documentation link check",
+        "event": "pull_request",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-30T14:22:41Z",
+        "run_attempt": 1,
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106091"
+      },
+      {
+        "id": 52769103894,
+        "name": "Merge conflict PR target reconciliation",
+        "event": "pull_request_target",
+        "status": "pending",
+        "conclusion": null,
+        "created_at": "2026-12-30T14:22:40Z",
+        "run_attempt": 1,
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769103894"
+      },
+      {
+        "id": 52769099823,
+        "name": "PR #814",
+        "event": "dynamic",
+        "status": "queued",
+        "conclusion": null,
+        "created_at": "2026-12-30T14:22:39Z",
+        "run_attempt": 1,
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769099823"
+      },
+      {
+        "id": 52769099486,
+        "name": "Merge conflict reconciliation",
+        "event": "push",
+        "status": "pending",
+        "conclusion": null,
+        "created_at": "2026-12-30T14:22:39Z",
+        "run_attempt": 1,
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769099486"
+      }
+    ],
+    "policy_jobs": {
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/actions/runs/52769106176/jobs?per_page=100",
+      "jobs": [
+        {
+          "id": 163329006814,
+          "name": "policy-gate",
+          "status": "queued",
+          "conclusion": null,
+          "started_at": "2026-12-30T14:22:41Z",
+          "completed_at": null,
+          "runner_id": 0,
+          "runner_name": "",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "returned_step_count": 0
+        },
+        {
+          "id": 163329007321,
+          "name": "community-standards",
+          "status": "queued",
+          "conclusion": null,
+          "started_at": "2026-12-30T14:22:42Z",
+          "completed_at": null,
+          "runner_id": 0,
+          "runner_name": "",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "returned_step_count": 0
+        }
+      ]
+    },
+    "codeql_jobs": {
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/actions/runs/52769099823/jobs?per_page=100",
+      "jobs": [
+        {
+          "id": 163328992462,
+          "name": "Analyze (actions)",
+          "status": "queued",
+          "conclusion": null,
+          "started_at": "2026-12-30T14:22:40Z",
+          "completed_at": null,
+          "runner_id": 0,
+          "runner_name": "",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "returned_step_count": 0
+        },
+        {
+          "id": 163328993071,
+          "name": "Analyze (javascript-typescript)",
+          "status": "queued",
+          "conclusion": null,
+          "started_at": "2026-12-30T14:22:40Z",
+          "completed_at": null,
+          "runner_id": 0,
+          "runner_name": "",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "returned_step_count": 0
+        },
+        {
+          "id": 163328993158,
+          "name": "Analyze (rust)",
+          "status": "queued",
+          "conclusion": null,
+          "started_at": "2026-12-30T14:22:40Z",
+          "completed_at": null,
+          "runner_id": 0,
+          "runner_name": "",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "returned_step_count": 0
+        },
+        {
+          "id": 163328993159,
+          "name": "Analyze (python)",
+          "status": "queued",
+          "conclusion": null,
+          "started_at": "2026-12-30T14:22:40Z",
+          "completed_at": null,
+          "runner_id": 0,
+          "runner_name": "",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "returned_step_count": 0
+        }
+      ]
+    },
+    "assessment": "The 29 non-skipped current-head checks remain queued. Policy and all four CodeQL jobs report runner_id 0, empty runner_name and no steps. No new-head policy or CodeQL execution pass is observed. The three conflict workflow runs are separately pending.",
+    "provider_queue_cause": null,
+    "timestamp_interpretation": "Provider started_at/run_started_at fields are preserved even when status is queued or pending. They are not treated as proof of runner assignment or step execution."
+  },
+  "policy_adoption": {
+    "received_catalogue_producer": "cfa1392c7939bc201b591684a1ce7d2a63f7f770",
+    "received_producer_pr": 817,
+    "main_enrolled_pin": "e95df800eaa89dfe6962b955f3e6448e056d9493",
+    "main_pin_source_url": "https://api.github.com/repos/edithatogo/repository-standards/contents/.github/workflows/security-python.yml?ref=527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+    "intermediate_adopter": {
+      "pr": 821,
+      "url": "https://github.com/edithatogo/repository-standards/pull/821",
+      "head_sha": "269d7e9685fd42cc090f9c34794ff1a20f9982a9",
+      "adopted_pin": "cfa1392c7939bc201b591684a1ce7d2a63f7f770",
+      "pin_source_url": "https://api.github.com/repos/edithatogo/repository-standards/contents/.github/workflows/security-python.yml?ref=269d7e9685fd42cc090f9c34794ff1a20f9982a9",
+      "changed_paths_source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/821/files?per_page=100",
+      "owned_pin_paths": [
+        ".github/workflows/security-python.yml",
+        "tests/test_security_static_workflows.py"
+      ],
+      "received": false
+    },
+    "queue_admission_producer": {
+      "pr": 822,
+      "url": "https://github.com/edithatogo/repository-standards/pull/822",
+      "head_sha": "970a21183fe436b7571229b9c91e846ecc972b38",
+      "changed_paths": [
+        "profiles/opengrep-frozen-admissions.json",
+        "profiles/security-scanners.json"
+      ],
+      "changed_paths_source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/822/files?per_page=100",
+      "received": false,
+      "consumer_owner": "PR816"
+    },
+    "assessment": "PR821 now implements the interim received-PR817 pin adoption in both existing consumer paths. It remains open with fresh checks queued. PR822 separately owns the six queue binding renewals; it is behind main and unreceived. PR816 owns later adoption of that successor producer. No new producer or consumer-pin adoption was observed received after main527fa9."
+  },
+  "ownership_and_dependencies": [
+    {
+      "dependency": "PR814 enrolled Python consumer compatibility",
+      "owner": "PR821 conflict execution evidence/adoption integrator",
+      "status": "active_open_candidate",
+      "source_url": "https://github.com/edithatogo/repository-standards/pull/821",
+      "next_action": "The existing owner obtains fresh current-head hosted enrolled/policy/CodeQL evidence and protected receiving. Downstream prompt work then reconciles the actually received source."
+    },
+    {
+      "dependency": "PR816 queue source admission",
+      "owner": "PR822 producer followed by PR816 consumer",
+      "status": "active_open_candidates",
+      "source_urls": [
+        "https://github.com/edithatogo/repository-standards/pull/822",
+        "https://github.com/edithatogo/repository-standards/pull/816"
+      ],
+      "next_action": "Receive the complementary producer through its existing boundary, adopt the received immutable pin on the reviewed queue consumer and qualify that combined source."
+    },
+    {
+      "dependency": "ML92 original D03/greedy privacy admission",
+      "owner": "RS805 privacy producer; ML92 consumer",
+      "status": "active_open_candidates",
+      "source_urls": [
+        "https://github.com/edithatogo/repository-standards/pull/805",
+        "https://github.com/edithatogo/models_lang/pull/92"
+      ],
+      "next_action": "Receive the actual central producer before ML92 changes its action pin and reruns its existing receiving checks. The current ML92 privacy failure remains preserved."
+    },
+    {
+      "dependency": "ML93 prompt evidence privacy admission and parent receiving",
+      "owner": "RS819 dependent privacy producer plus ML92/ML93 existing integrators",
+      "status": "active_dependent_drafts",
+      "source_urls": [
+        "https://github.com/edithatogo/repository-standards/pull/819",
+        "https://github.com/edithatogo/models_lang/pull/93"
+      ],
+      "next_action": "Preserve RS805 first, then RS819 current-source replay and protected receiving; preserve ML92 before ML93. No candidate producer pin is approved by this audit."
+    },
+    {
+      "dependency": "Node/docs npm distribution and minimatch correction",
+      "owner": "Renovate PR802 plus the existing locked npm distribution integrator/reconstruction owner",
+      "status": "dependency_proposal_active; companion_provenance_and_tar_review_remain_registered",
+      "source_urls": [
+        "https://github.com/edithatogo/repository-standards/pull/802",
+        "https://api.github.com/repos/edithatogo/repository-standards/contents/conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-dependency-repair-handoff-20261230.json?ref=527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3"
+      ],
+      "changed_dependency_paths": [
+        "security/offline-ai/provision/promptfoo/package-lock.json",
+        "security/offline-ai/provision/promptfoo/package.json",
+        "tooling/npm-cli/package-lock.json",
+        "tooling/npm-cli/package.json"
+      ],
+      "companion_paths": [
+        "tooling/npm-cli/backport-manifest.json",
+        "tooling/npm-cli/README.md",
+        "tooling/npm-cli/vendor/"
+      ],
+      "current_companion_pr_identified": null,
+      "next_action": "Existing owner reconciles provenance and separately reviews the retained tar original-identity advisory records, preserving the known failed compatibility experiment and ordinary qualification gates. A dependency version update alone does not resolve those requirements."
+    },
+    {
+      "dependency": "Offline Promptfoo dependency changes",
+      "owner": "Renovate PR802/PR803 plus existing offline image policy/candidate receiving integrator",
+      "status": "active_dependency_proposals; producer_review_boundary_remains",
+      "source_urls": [
+        "https://github.com/edithatogo/repository-standards/pull/802",
+        "https://github.com/edithatogo/repository-standards/pull/803",
+        "https://api.github.com/repos/edithatogo/repository-standards/contents/conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-dependency-repair-handoff-20261230.json?ref=527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3"
+      ],
+      "pr803_paths": [
+        "security/offline-ai/provision/promptfoo/package-lock.json",
+        "security/offline-ai/provision/promptfoo/package.json"
+      ],
+      "companion_paths": [
+        "security/offline-ai/provision/dependency-review.json",
+        "security/offline-ai/provision/sources.json"
+      ]
+    },
+    {
+      "dependency": "Root image preparation and Dapane advisory holds",
+      "owner": "Existing offline image policy/candidate receiving integrator",
+      "status": "registered_ownership; no_new_dedicated_image_remediation_candidate_identified_in_open_pr_snapshot",
+      "source_urls": [
+        "https://api.github.com/repos/edithatogo/repository-standards/contents/conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-dependency-repair-handoff-20261230.json?ref=527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+        "https://api.github.com/repos/edithatogo/repository-standards/contents/conductor/tracks/offline_ai_security_rollout_20261111/plan.md?ref=527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3"
+      ],
+      "next_action": "Keep the separate failed preparations/advisory outcomes. Diagnose the actual OS preparation error from retained evidence through the image owner; require current-source image qualifications. No error cause or advisory disposition is inferred here."
+    }
+  ],
+  "historical_image_failures_rechecked": {
+    "candidate_pr": 819,
+    "candidate_sha": "bece7ad6715e221c784009b771fda8700c464b7e",
+    "check_source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/bece7ad6715e221c784009b771fda8700c464b7e/check-runs?per_page=100",
+    "workflow_run_id": 52763271316,
+    "jobs": [
+      {
+        "id": 163309179156,
+        "name": "image-controls",
+        "conclusion": "failure",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52763271316/job/163309179156",
+        "decoded_log_source_url": "https://api.github.com/repos/edithatogo/repository-standards/actions/jobs/163309179156/logs",
+        "observed_diagnostic": "2026-12-30T13:56:42.3600901Z Offline OS package preparation failed",
+        "exit_code": 2,
+        "underlying_cause": null
+      },
+      {
+        "id": 163309179791,
+        "name": "dapane-image-controls",
+        "conclusion": "failure",
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52763271316/job/163309179791",
+        "decoded_log_source_url": "https://api.github.com/repos/edithatogo/repository-standards/actions/jobs/163309179791/logs",
+        "observed_diagnostic": "2026-12-30T14:05:03.2829746Z Wolfi image review found unresolved or ignored advisories",
+        "exit_code": 2
+      }
+    ],
+    "interpretation": "These are observed older-head failures. Current PR819/805 image jobs are queued; no older failure is relabeled as a current-head outcome and no older pass is substituted."
+  },
+  "unowned_concrete_blockers_identified": [],
+  "actionable_unowned_fix_assessment": "No unowned implementation blocker was established in this bounded audit. Current receiving work has explicit owners. The queue cause and root-image preparation cause remain unconfirmed; the absence of a new dedicated image PR is not proof of absent ownership.",
+  "limitations": [
+    "This is a dated read-only provider snapshot. Branches and check states can change after the final observation.",
+    "The open PR snapshot covers the 14 current RS candidates returned at the start; no all-estate ownership census was performed.",
+    "Historical image logs were fetched as decoded text through the connector; no original archive-byte authentication or model/security execution was performed.",
+    "Protected-branch settings were not re-audited in this subtask; current required-context observations are reported without granting merge authority.",
+    "Registered companion ownership is distinguished from a currently published companion implementation. No new writer or ownership handoff was requested.",
+    "No gate, skip, protection, model permission or review status was changed."
+  ]
+}
