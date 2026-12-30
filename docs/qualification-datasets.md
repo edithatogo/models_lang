@@ -6,6 +6,9 @@ execute a benchmark, authenticate independent labels or grant qualification.
 The core implementation uses the Python standard library and the existing
 contract error/JSON helpers; consumers retain their scoring implementation.
 
+See the [D03 independent-label review pack](d03-review/README.md) for the development census,
+blinded forms, prospective sampling design and acceptance gates.
+
 ## Current prepared datasets
 
 The [D03 manifest](../catalog/datasets/d03-development-20261229/manifest.json)
