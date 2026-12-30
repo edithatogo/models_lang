@@ -1,0 +1,19 @@
+{
+  "source_revision": "c0ae2e7b6accfc5bdfdd96613ad4276d223872ef",
+  "source_tree": "ab996b419023756ad5a94d522184954ce2d7f910",
+  "base_revision": "3c41ec34558bd4411c23b3db19120082614e8f23",
+  "command": [
+    "/workspace/scratch/b7eff86470da/models_lang/.venv/bin/python",
+    "tools/check.py",
+    "--base-ref",
+    "3c41ec34558bd4411c23b3db19120082614e8f23"
+  ],
+  "cwd": "/workspace/scratch/b7eff86470da/native-vision-integration",
+  "exit_code": 0,
+  "elapsed_seconds": 91.831,
+  "log": "/workspace/scratch/b7eff86470da/reviews/native-activation-integrated-offline-c0ae2e7.log",
+  "bytes": 22683,
+  "sha256": "25661ff23bdf685e3958870f5cf003c469f538163ee1c1d42d2ca3cdd07271be",
+  "native_model_execution": false,
+  "task_scoring": false
+}

@@ -4,6 +4,7 @@ import base64
 import hashlib
 import json
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 import subprocess
 import unittest
@@ -148,7 +149,11 @@ class LocalLoadTests(unittest.TestCase):
         self.root = Path(temporary.name)
 
     def test_disabled_plan_reuses_exact_assets_runtime_scope_and_numeric_bounds(self):
-        with patch.object(local.acquisition, "_prepare", side_effect=AssertionError("no acquisition")), \
+        condition = deepcopy(local.read_condition())
+        condition.update(execution_enabled=False, received_activation=None)
+        with patch.object(local, "NATIVE_LOCAL_LOAD_ENABLED", False), \
+                patch.object(local, "read_condition", return_value=condition), \
+                patch.object(local.acquisition, "_prepare", side_effect=AssertionError("no acquisition")), \
                 patch.object(local.subprocess, "Popen", side_effect=AssertionError("no process")):
             plan = local.plan()
         parent = local.acquisition.read_condition()
@@ -219,9 +224,13 @@ class LocalLoadTests(unittest.TestCase):
         changed.write_bytes(local.CONDITION_FILE.read_bytes() + b" ")
         with self.assertRaisesRegex(ValueError, "reviewed source"):
             local.read_condition(changed)
-        with patch.dict(local.os.environ, {"EXECUTE_LOCAL_LOAD": "true", "GITHUB_ACTIONS": "true"}):
+        with patch.object(local, "NATIVE_LOCAL_LOAD_ENABLED", False), \
+                patch.dict(local.os.environ, {"EXECUTE_LOCAL_LOAD": "true", "GITHUB_ACTIONS": "true"}):
             with self.assertRaisesRegex(ValueError, "held"):
                 local.execute(self.root / "attempt", "fixture-device")
+        with patch.dict(local.os.environ, {"GITHUB_ACTIONS": "true"}), \
+                self.assertRaisesRegex(ValueError, "not a hosted dispatch"):
+            local.local_context(self.root / "attempt")
 
     def test_missing_and_interrupted_profiles_remain_in_the_three_slot_denominator(self):
         summary = local.summarize_load_files({})
@@ -455,6 +464,17 @@ class LocalLoadTests(unittest.TestCase):
             target = root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes((local.ROOT / name).read_bytes())
+        condition = deepcopy(local.read_condition())
+        condition.update(execution_enabled=False, received_activation=None)
+        disabled_raw = encoded(condition)
+        (root / local.CONDITION_PATH).write_bytes(disabled_raw)
+        module = root / local.MODULE_PATH
+        original = re.sub(rb'^NATIVE_LOCAL_LOAD_ENABLED = (?:False|True)$',
+                          b'NATIVE_LOCAL_LOAD_ENABLED = False', module.read_bytes(), flags=re.M)
+        original = re.sub(rb'^CONDITION_SHA256 = "[0-9a-f]{64}"$',
+                          ('CONDITION_SHA256 = "' + hashlib.sha256(disabled_raw).hexdigest() + '"').encode(),
+                          original, flags=re.M)
+        module.write_bytes(original)
 
         def git(*args):
             return subprocess.check_output(["git", *args], cwd=root, stderr=subprocess.DEVNULL)
@@ -473,7 +493,6 @@ class LocalLoadTests(unittest.TestCase):
         review = b"Fictional unit-test review text; no independent approval or native evidence.\n"
         (root / review_path).parent.mkdir(parents=True)
         (root / review_path).write_bytes(review)
-        condition = deepcopy(local.read_condition())
         reviewed = {"repository": "edithatogo/models_lang", "revision": source, "tree": tree,
                     "review_path": review_path, "review_sha256": hashlib.sha256(review).hexdigest()}
         with patch.object(local, "ROOT", root), patch.object(local.references, "ROOT", root), \
@@ -491,16 +510,40 @@ class LocalLoadTests(unittest.TestCase):
                              received_activation={"path": activation_path, "sha256": hashlib.sha256(raw).hexdigest()})
             condition_raw = encoded(condition)
             local.CONDITION_FILE.write_bytes(condition_raw)
-            module = root / local.MODULE_PATH
-            original = module.read_bytes()
             enabled = original.replace(b'NATIVE_LOCAL_LOAD_ENABLED = False\n', b'NATIVE_LOCAL_LOAD_ENABLED = True\n').replace(
-                ('CONDITION_SHA256 = "' + local.CONDITION_SHA256 + '"\n').encode(),
+                ('CONDITION_SHA256 = "' + hashlib.sha256(disabled_raw).hexdigest() + '"\n').encode(),
                 ('CONDITION_SHA256 = "' + hashlib.sha256(condition_raw).hexdigest() + '"\n').encode())
             module.write_bytes(enabled)
             commit("Fictional exact activation fixture")
             accepted = local.load_activation(condition)
             self.assertEqual(accepted["reviewed_disabled_source"], reviewed)
             self.assertFalse(accepted["receiving_and_review_authenticated"])
+            read_condition = local.read_condition
+            with patch.object(local, "NATIVE_LOCAL_LOAD_ENABLED", True), \
+                    patch.object(local, "CONDITION_SHA256", hashlib.sha256(condition_raw).hexdigest()), \
+                    patch.object(local, "read_condition", side_effect=lambda: read_condition(local.CONDITION_FILE)), \
+                    patch.object(local.acquisition, "_prepare", side_effect=AssertionError("no acquisition")), \
+                    patch.object(local, "run_modes", side_effect=AssertionError("no model process")):
+                plan = local.plan()
+            self.assertTrue(plan["execution_enabled"])
+            self.assertTrue(plan["activation_received"])
+            self.assertEqual(plan["planned_load_conditions"], ["standard", "dflash2", "dspark"])
+            self.assertEqual(plan["planned_condition_count"], 3)
+            self.assertEqual(plan["bounds"], condition["bounds"])
+            self.assertEqual(plan["observations"], [])
+            self.assertEqual(plan["inference_attempts"], 0)
+            self.assertFalse(plan["native_qualification"])
+            self.assertEqual(plan["admission"], "none")
+            for change in ({"schema_version": True}, {"inference_authorised": True},
+                           {"native_qualification": True}, {"admission": "task"}, {"extra": 1}):
+                altered = encoded({**activation, **change})
+                (root / activation_path).write_bytes(altered)
+                altered_condition = deepcopy(condition)
+                altered_condition["received_activation"]["sha256"] = hashlib.sha256(altered).hexdigest()
+                with self.subTest(activation_change=change), \
+                        self.assertRaisesRegex(ValueError, "local activation scope or helper identity differs"):
+                    local.load_activation(altered_condition)
+            (root / activation_path).write_bytes(raw)
             for fault in ("helper", "module", "review", "condition"):
                 with self.subTest(fault=fault):
                     changed = (root / "training/decision_models/paired_decoder_load_only.py" if fault == "helper"

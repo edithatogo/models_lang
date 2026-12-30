@@ -1,0 +1,109 @@
+name: ColBERT native fixture durability
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute_native:
+        description: Request the separately received and activated fixed five-document CPU durability condition
+        type: boolean
+        required: true
+        default: false
+  pull_request:
+    paths:
+      - '.github/workflows/colbert-native-durability.yml'
+      - 'training/mem0/colbert_native_*'
+      - 'training/mem0/lfm2_colbert_*'
+      - 'training/mem0/datasets/bootstrap/**'
+      - 'training/decision_models/probe_public_cpu.py'
+      - 'training/decision_models/runner_policy.py'
+      - 'training/tests/test_colbert_native_durability.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/colbert-native-durability.yml'
+      - 'training/mem0/colbert_native_*'
+      - 'training/mem0/lfm2_colbert_*'
+      - 'training/mem0/datasets/bootstrap/**'
+      - 'training/decision_models/probe_public_cpu.py'
+      - 'training/decision_models/runner_policy.py'
+      - 'training/tests/test_colbert_native_durability.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: colbert-native-durability-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline-guards:
+    if: github.repository == 'edithatogo/models_lang' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      execution_enabled: ${{ steps.condition.outputs.enabled }}
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.16'
+      - name: Check source admission, exact fixture accounting and owned inert processes
+        run: |
+          python -m venv "$RUNNER_TEMP/colbert-offline"
+          "$RUNNER_TEMP/colbert-offline/bin/python" -m pip install --disable-pip-version-check -r requirements-dev.txt
+          "$RUNNER_TEMP/colbert-offline/bin/python" -B -m pytest -p no:cacheprovider -q training/tests/test_colbert_native_durability.py
+      - name: Read the independently received source and acquisition gates
+        id: condition
+        run: |
+          python -B - <<'PY'
+          import json
+          import os
+          from training.mem0.colbert_native_durability import plan
+          value = plan()
+          print(json.dumps(value, sort_keys=True))
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write('enabled=' + str(value['execution_enabled'] is True).lower() + '\n')
+          PY
+
+  bounded-native:
+    needs: offline-guards
+    if: >-
+      needs.offline-guards.outputs.execution_enabled == 'true' &&
+      github.event_name == 'workflow_dispatch' && inputs.execute_native == true &&
+      github.repository == 'edithatogo/models_lang' && github.repository_id == '1255096671' &&
+      github.event.repository.visibility == 'public' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: '1'
+      COLBERT_RUNNER_LABEL: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.16'
+      - name: Observe the fixed original native condition
+        timeout-minutes: 22
+        run: >-
+          python -B -m training.mem0.colbert_native_durability execute
+          --work "$RUNNER_TEMP/colbert-native-${GITHUB_RUN_ID}-1"
+      - name: Preserve exact complete and partial file bytes in bounded job-log lines
+        if: always()
+        timeout-minutes: 2
+        run: >-
+          python -B -m training.mem0.colbert_native_durability report
+          --work "$RUNNER_TEMP/colbert-native-${GITHUB_RUN_ID}-1"
+      # No retry, paid fallback, artifact upload, model cache or persistent assets.

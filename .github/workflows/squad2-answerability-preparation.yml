@@ -1,0 +1,125 @@
+name: SQuAD2 public answerability preparation
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/squad2-answerability-preparation.yml'
+      - 'tools/prepare_squad2_answerability.py'
+      - 'tests/test_squad2_answerability.py'
+      - 'docs/squad2-answerability-preparation.md'
+      - 'catalog/datasets/squad2-answerability-20261230/**'
+      - 'src/models_lang_decisions/dataset.py'
+      - 'src/models_lang_decisions/contract.py'
+  workflow_dispatch:
+    inputs:
+      acquire:
+        description: Acquire the two pinned public SQuAD2 files and prepare at most 48 answerability cases
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONPATH: src
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.16'
+      - name: Install the received development test lock
+        run: python -m pip install -r requirements-dev.txt
+      - name: Verify intake using fictional QA bytes and inert network streams
+        run: python -m pytest -q tests/test_dataset.py tests/test_squad2_answerability.py
+
+  acquire:
+    needs: offline
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.acquire &&
+      github.repository == 'edithatogo/models_lang' && github.repository_id == '1255096671' &&
+      github.event.repository.visibility == 'public' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SQUAD2_RUNNER_LABEL: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.16'
+      - name: Acquire exact original files and freeze preparation
+        shell: python
+        run: |
+          import hashlib, json, os, platform, subprocess, sys, time
+          from pathlib import Path
+          output = Path(os.environ['RUNNER_TEMP']) / 'squad2-evidence'
+          output.mkdir(exist_ok=False)
+          command = [sys.executable, '-B', 'tools/prepare_squad2_answerability.py', '--acquire',
+                     '--source-dir', str(output / 'originals'), '--output', str(output / 'prepared'),
+                     '--groups-per-partition', '8', '--cases-per-group', '2']
+          started = time.monotonic()
+          exit_code, failure = None, None
+          try:
+              with (output / 'stdout.log').open('xb') as stdout, (output / 'stderr.log').open('xb') as stderr:
+                  result = subprocess.run(command, stdout=stdout, stderr=stderr, timeout=480, check=False)
+              exit_code = result.returncode
+          except (OSError, subprocess.TimeoutExpired) as error:
+              failure = type(error).__name__
+          receipt = {
+              'schema_version': 1, 'source_revision': os.environ['GITHUB_SHA'],
+              'workflow_source_revision': os.environ['GITHUB_WORKFLOW_SHA'],
+              'workflow_ref': os.environ['GITHUB_WORKFLOW_REF'],
+              'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': int(os.environ['GITHUB_RUN_ATTEMPT']),
+              'python': sys.version, 'system': platform.system(), 'machine': platform.machine(),
+              'elapsed_seconds': time.monotonic() - started, 'maximum_spend_usd': 0,
+              'exit_code': exit_code, 'failure': failure,
+              'preparer_sha256': hashlib.sha256(Path('tools/prepare_squad2_answerability.py').read_bytes()).hexdigest(),
+              'source_lock_sha256': hashlib.sha256(Path('catalog/datasets/squad2-answerability-20261230/source-lock.json').read_bytes()).hexdigest(),
+              'model_executed': False, 'task_qualified': False, 'deployment_authorized': False,
+          }
+          (output / 'execution-receipt.json').write_text(json.dumps(receipt, sort_keys=True, indent=2) + '\n')
+          if exit_code != 0:
+              raise SystemExit('acquisition or preparation failed; original files and failures remain retained')
+      - name: Bind all available original and partial evidence
+        if: always()
+        shell: python
+        run: |
+          import hashlib, json, os
+          from pathlib import Path
+          output = Path(os.environ['RUNNER_TEMP']) / 'squad2-evidence'
+          output.mkdir(exist_ok=True)
+          files = {p.relative_to(output).as_posix(): {'bytes': p.stat().st_size,
+                   'sha256': hashlib.sha256(p.read_bytes()).hexdigest()}
+                   for p in sorted(output.rglob('*')) if p.is_file()}
+          within_budget = len(files) <= 64 and sum(row['bytes'] for row in files.values()) <= 128 * 1024 * 1024
+          manifest = {'schema_version': 1, 'source_revision': os.environ['GITHUB_SHA'],
+                      'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': int(os.environ['GITHUB_RUN_ATTEMPT']),
+                      'files': files, 'within_retention_budget': within_budget,
+                      'preparation_receipt_present': (output / 'prepared/preparation-receipt.json').is_file(),
+                      'qualification_status': 'unqualified', 'model_executed': False,
+                      'task_qualified': False, 'deployment_authorized': False}
+          with (output / 'artifact-manifest.json').open('x') as stream:
+              json.dump(manifest, stream, sort_keys=True, indent=2)
+              stream.write('\n')
+          if not within_budget:
+              raise SystemExit('retention budget exceeded; preserve available originals as failed evidence')
+      - name: Preserve originals, partial downloads, preparation and failure evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: squad2-answerability-preparation-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 7
+          if-no-files-found: error
+          path: ${{ runner.temp }}/squad2-evidence/
