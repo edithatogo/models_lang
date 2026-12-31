@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "held_vision_source_integration_only",
+  "repository": "edithatogo/models_lang",
+  "source_author_revision": "git-commit:b0bbc631a0226e30495fd6661a3bf5fa9e0365f5",
+  "source_author_tree": "git-tree:94b85bf6a7c6498d2301cd68bdcd3fce6c42f4d6",
+  "integrated_source_revision": "git-commit:2e077ee80e064e746ba0317eb19d3dc032808b80",
+  "integrated_source_tree": "git-tree:dc77312c355ca161b1cd876e261c1d98c6c64bb6",
+  "integration_base": "git-commit:bfa080443d75666719fc586b7cc2e08e61aedd5d",
+  "reviewed_file_blobs_unchanged": true,
+  "source_files": [
+    {
+      "path": ".github/workflows/paired-decoder-vision-greedy.yml",
+      "git_blob": "git-blob:1b771861a47a70b45417230523054680c3f193a9",
+      "bytes": 5047,
+      "sha256": "sha256:617231713dd6508d1fca285138127e6e0e3604ba1707aa8e5e2a900011f9748c"
+    },
+    {
+      "path": "docs/paired-decoder-vision-greedy.md",
+      "git_blob": "git-blob:e4ee845b6c5f3f5441a5f9606a62c1c02b9eacb9",
+      "bytes": 12700,
+      "sha256": "sha256:3971b598bf8258944b0e79224fd1c3c6a1724faaa50c096f3f977c064cd23ddf"
+    },
+    {
+      "path": "training/decision_models/liquid_cpu_isolation.py",
+      "git_blob": "git-blob:1fdbf195cdb204c13a495b2523d12c3393c67fc6",
+      "bytes": 53718,
+      "sha256": "sha256:88cd2f96ed9a6dbea6ae1c383baadd00b18771bee8791845b005f26346762932"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_native_condition.py",
+      "git_blob": "git-blob:7f86d0b5f29c22e7dda4f0a414663faec2a30b03",
+      "bytes": 79688,
+      "sha256": "sha256:a704b928502047edd453c5f78290d8583ef2530e24f83a4da0acd3ed86ad1445"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_sampled_native_condition.json",
+      "git_blob": "git-blob:9d48515db76897eb3951c670a74cd830dc58acac",
+      "bytes": 2375,
+      "sha256": "sha256:e57ee776055dfcc0c36cc6b19c2e26f6185bff9701509f2b5703f47539e353b5"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_sampled_native_condition.py",
+      "git_blob": "git-blob:51303a2d954c6d368ae98806383f4d1ecc7fa3c5",
+      "bytes": 52181,
+      "sha256": "sha256:437f96021d5eaefe812671c55ab75cdcbc1cc5a42922be0566d5c86aed0655ae"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_admission.py",
+      "git_blob": "git-blob:737d0a094b31db51572902916763a601e5e4879e",
+      "bytes": 12943,
+      "sha256": "sha256:e7e5e371846b27c62da8dee7fb1c58804afdc15c67fc241a8d1a5e4bf2c7b48c"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_greedy.py",
+      "git_blob": "git-blob:ae57d0f5d0b3b6fefc295ad31b0d6108bb38269c",
+      "bytes": 19850,
+      "sha256": "sha256:d6ea6a735ff7377f7bd8758e6339e1643c46b0b61cdb04f89bf5cb1dfbe05c08"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_ledger.py",
+      "git_blob": "git-blob:d73df278cfcb2323d202b9166c5a3abf393e1f49",
+      "bytes": 4154,
+      "sha256": "sha256:f3b11a843eb6f3ef7f5ce4af463f848c8d79c494a36efe8ea6ae9247b747e07a"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_native_condition.json",
+      "git_blob": "git-blob:a68eb9b14e27127893318802532c033646e0e7d5",
+      "bytes": 2196,
+      "sha256": "sha256:4eec5f1ef0cff813c832aaffc5f97b41a65d8f302c28c99843a55176ae6546e2"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_native_condition.py",
+      "git_blob": "git-blob:404723b4188927dd042879c7918218a73a6d4762",
+      "bytes": 56786,
+      "sha256": "sha256:2b437283bcff65b7904dfdcedb241ac6f5ee8a4a51e95e7accdf7ee50e368f23"
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_runtime.py",
+      "git_blob": "git-blob:aed51f1492f28c4d1f576d73de0dc1223ccd7dda",
+      "bytes": 10494,
+      "sha256": "sha256:c9845af9e93b1b03885d17cbc559c8ee40c4558ade0895d4aac221cf91f10dc3"
+    },
+    {
+      "path": "training/decision_models/score_paired_decoder_native.py",
+      "git_blob": "git-blob:3cfd00e5afa7ee1166911f8555fd056c0cad457d",
+      "bytes": 11754,
+      "sha256": "sha256:d51c046a244289e4a7e0dc01bd3ca4c44d5e40e011fc095b416d3c39811b3724"
+    },
+    {
+      "path": "training/tests/test_liquid_cpu_isolation.py",
+      "git_blob": "git-blob:923c7c1dfbc3cfaedba547eea0a54913d0918ffb",
+      "bytes": 65367,
+      "sha256": "sha256:50f6dc0a921169cf0410ff6046beefc3a62b25a8a7c7db03331dc0a44f00e7c8"
+    },
+    {
+      "path": "training/tests/test_paired_decoder_sampled_admission.py",
+      "git_blob": "git-blob:1cf8760b1c7eb4c4da3e02d081691cb4463bbfa3",
+      "bytes": 15213,
+      "sha256": "sha256:29d3ff4d44a65a83c34ab0ece8dc1eb49e0cd109c1ad5f520308fb97b4ba2a4a"
+    },
+    {
+      "path": "training/tests/test_paired_decoder_vision_greedy.py",
+      "git_blob": "git-blob:d40d698e605fda374a3bd3aef5693618f8e757e5",
+      "bytes": 15270,
+      "sha256": "sha256:f51bd9ee18d8b987d856d46b2de2d4dc585d47169f8db44023d849f1b5a94e31"
+    },
+    {
+      "path": "training/tests/test_paired_decoder_vision_native.py",
+      "git_blob": "git-blob:e945719aa8366fcb92191c8a8d01a5beafacdd1e",
+      "bytes": 30658,
+      "sha256": "sha256:8cb1917e553f65ca3155d60abb922d27494e61ea2fb81b57edd5bcad2d75334e"
+    },
+    {
+      "path": "training/tests/test_paired_decoder_vision_runtime.py",
+      "git_blob": "git-blob:167aa576ade9fd693c01a8537014515d9b811dd7",
+      "bytes": 6877,
+      "sha256": "sha256:f2c8396f896acf21c09f2e47cc2572cf5be3535eef037308faea0224e66bf1c9"
+    }
+  ],
+  "retained_original_reports": [
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/held-vision-source-20261230/vision-integrated-independent-review.md",
+      "bytes": 15568,
+      "sha256": "sha256:5d125de43da7ca405f99e6746dfedff1af52ca0f76e1982dec79e9dacb4146f8"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/held-vision-source-20261230/vision-integrated-independent-review.json",
+      "bytes": 18402,
+      "sha256": "sha256:107611e2ef7f179a41bef09830adbb5ee83aae7bfb6355f1fd5e83166e43320f"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/held-vision-source-20261230/vision-independent-verification.json",
+      "bytes": 24064,
+      "sha256": "sha256:993340c91edbb743b4ef302a746458b2d2f250dccca761b0dec92dd82f816a00"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/held-vision-source-20261230/retired-task-diagnostics-root-review.md",
+      "bytes": 1878,
+      "sha256": "sha256:ef89e793aea47f99d420b31c66d8ca258d5b3aae2dc0e46111643516fc90babf"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/held-vision-source-20261230/models-lang-held-vision-integrated-review-manifest-20261230.json",
+      "bytes": 14187,
+      "sha256": "sha256:cfaec4e12bed4e1edd47fec9582574797f5ab558e88060453a5560c282bf702c"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/held-vision-source-20261230/native-vision-combined-offline-20261230.log",
+      "bytes": 22620,
+      "sha256": "sha256:4df09a8f41b0a7804017cd670a0d714232e7c6d7541a1d2957e14dcb8b9fe246"
+    }
+  ],
+  "offline_gate": {
+    "command": "python tools/check.py --base-ref bfa080443d75666719fc586b7cc2e08e61aedd5d",
+    "exit_code": 0,
+    "tests_passed": 949,
+    "subtests_passed": 1474,
+    "skipped": 7,
+    "warnings": 2,
+    "strict_modules": 8,
+    "runtime_seconds": 94.8
+  },
+  "independent_review": {
+    "disposition": "no_substantive_findings",
+    "focused_tests_passed": 308,
+    "subtests_passed": 773,
+    "skipped": 0,
+    "upstream_blobs_verified": 13,
+    "fixture_pngs_visually_inspected": 8
+  },
+  "vision_execution_enabled": false,
+  "vision_received_activation": null,
+  "sampled_execution_enabled": false,
+  "sampled_received_activation": null,
+  "existing_text_execution_switch_changed": false,
+  "resource_or_cleanup_acceptance_changed": false,
+  "native_model_execution_performed_for_source_receiving": false,
+  "task_qualified": false,
+  "deployment_authorized": false,
+  "remaining_gates": [
+    "ordinary protected disabled-source receiving",
+    "actual received-source activation review and receiving",
+    "explicit bounded native execution",
+    "independent original-byte result receiving"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "complete_offline_source_validation_and_received_producer_range_scan",
+  "source_revision": "765cf373f50e932807bb25cbc0792451caca3d3e",
+  "source_tree": "531eed664427681d84f4b3015b2b113476bb95cc",
+  "full_offline": {
+    "tests_passed": 1090,
+    "subtests_passed": 1520,
+    "existing_skips": 7,
+    "warnings": 2,
+    "strict_typed_modules": 8,
+    "elapsed_seconds": 94.79429799100035,
+    "started_utc": "2026-12-30T17:02:18.359304+00:00",
+    "log_bytes": 22847,
+    "log_sha256": "10356be35b1869bdaad8deb636fe3713f6e96343e47dfc8b8365300292d36b53",
+    "exit_code": 0,
+    "head_unchanged": true,
+    "worktree_clean": true
+  },
+  "range_scan": {
+    "base": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+    "head": "765cf373f50e932807bb25cbc0792451caca3d3e",
+    "producer_revision": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+    "producer_tree": "f63738d29f18bf4fa2eb8ee2125be449f27c296d",
+    "all14_closure_files_verified": true,
+    "detected": 14,
+    "reviewed_nonsecret": 14,
+    "blocking": 0,
+    "stdout_sha256": "71c97cc46a27c7863b4116fa2662694a467a5c3f3302828f7977f99548693f81",
+    "elapsed_seconds": 1.2214478040004906,
+    "exit_code": 0,
+    "full_history": false
+  },
+  "d03_quality": {
+    "source_revision": "001722228c76ecbc3c7c472660d312dbbc4c3856",
+    "isolated_javascript_checks": 40,
+    "timestamp_cases": 4,
+    "independent_review_sha256": "efcb18250e11700e09bed6a869754404610104ea2d43a24a0e1d539086eafced",
+    "private_derivative_archive_sha256": "6eac81ac73f3d19ec8684c697f05ce369f44126dd77224554a856c01f9414edf",
+    "private_derivative_root_verification_sha256": "17a2fae230568ba963147c2329e405fc61515eb97e382bcc7514288f453dfec5",
+    "original_private_members_unchanged": 15,
+    "derivative_members": 26,
+    "new_ids_or_cases_generated": false,
+    "issued": false
+  },
+  "registry": {
+    "functional": 22,
+    "passed": 9,
+    "failed": 8,
+    "blocked": 5,
+    "task_qualified": 0,
+    "deployment_authorized": 0
+  },
+  "limits": [
+    "Local source gate only; final hosted checks and actual consumer receiving remain separate.",
+    "Later result-recording edits are documentation only and require source guards plus final hosted validation.",
+    "No native models,real reviewer returns,task scoring or task/deployment approval.",
+    "Original warnings and failed native/privacy attempts remain preserved."
+  ]
+}

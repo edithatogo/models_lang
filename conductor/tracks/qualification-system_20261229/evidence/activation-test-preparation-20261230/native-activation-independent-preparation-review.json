@@ -1,0 +1,238 @@
+{
+  "review_kind": "independent_activation_test_fixture_preparation_only",
+  "reviewer": "/root/qualification_datasets",
+  "source_author": "/root/preserve_d03",
+  "repository": "edithatogo/models_lang",
+  "head": "3f9d7b31d13f4f97ef1a809be45721ecb8b80f3e",
+  "tree": "52eb352f266399e875ef5e03c8f5908029393f2e",
+  "base": "2e077ee80e064e746ba0317eb19d3dc032808b80",
+  "disposition": "no_substantive_findings_in_preparation_scope",
+  "findings": [],
+  "changed_file_count": 4,
+  "changed_files": [
+    {
+      "path": "docs/paired-decoder-local-load.md",
+      "bytes": 13035,
+      "sha256": "6bb0a81384f0a72346f574bebed1e9894f40d395050ddab0224a87c62a6ca7e4"
+    },
+    {
+      "path": "docs/paired-decoder-vision-greedy.md",
+      "bytes": 13166,
+      "sha256": "25ae3d19eeb974cc0a05a43ee0caa1eb5eafb2bed5a2b04de8d0b98795b1b564"
+    },
+    {
+      "path": "training/tests/test_paired_decoder_local_load.py",
+      "bytes": 36743,
+      "sha256": "c510bf3b48c0bbb1d96c3a88e4636a5d9b2b081177dbb0c5cd9b78c469ce239f"
+    },
+    {
+      "path": "training/tests/test_paired_decoder_vision_native.py",
+      "bytes": 42888,
+      "sha256": "1951d1129b7158f3ca748a6557bc7d8f2a2a628af7fe513142e349c1cc4ee50a"
+    }
+  ],
+  "production_modules_conditions_and_helpers_unchanged": true,
+  "actual_received_disabled_source": null,
+  "real_activation_receipts_created": false,
+  "actual_plan_observations": {
+    "local": {
+      "execution_enabled": false,
+      "condition_execution_enabled": false,
+      "activation_received": false,
+      "received_activation": null,
+      "native_qualification": false,
+      "admission": "none",
+      "observations": [],
+      "source_binding_count": 27,
+      "all_bound_source_bytes_match_base": true
+    },
+    "vision": {
+      "execution_enabled": false,
+      "condition_execution_enabled": false,
+      "activation_received": false,
+      "received_activation": null,
+      "native_qualification": false,
+      "admission": "none",
+      "observations": [],
+      "source_binding_count": 29,
+      "all_bound_source_bytes_match_base": true
+    }
+  },
+  "independent_executions": {
+    "held_two_modules": {
+      "head": "3f9d7b31d13f4f97ef1a809be45721ecb8b80f3e",
+      "command": [
+        "/workspace/scratch/b7eff86470da/models_lang/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "training.tests.test_paired_decoder_local_load",
+        "training.tests.test_paired_decoder_vision_native",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/b7eff86470da/native-activation",
+      "exit_code": 0,
+      "seconds": 14.569,
+      "log": "/workspace/scratch/b7eff86470da/reviews/native-activation-independent-two-modules.log",
+      "bytes": 8386,
+      "sha256": "a4eba62fac7be3fba83a238d254208134fe4a36e688e6230413c2c0fe40a291b",
+      "authored_fixtures_only": true,
+      "native_model_execution": false
+    },
+    "authored_activated_two_modules": {
+      "command": [
+        "/workspace/scratch/b7eff86470da/models_lang/.venv/bin/python",
+        "-B",
+        "/workspace/scratch/b7eff86470da/reviews/native-activation-stage-fixture.py",
+        "--source",
+        "/workspace/scratch/b7eff86470da/native-activation",
+        "training.tests.test_paired_decoder_local_load",
+        "training.tests.test_paired_decoder_vision_native"
+      ],
+      "head": "3f9d7b31d13f4f97ef1a809be45721ecb8b80f3e",
+      "exit_code": 0,
+      "seconds": 16.652,
+      "log": "/workspace/scratch/b7eff86470da/reviews/native-activation-independent-authored-stage.log",
+      "bytes": 8595,
+      "sha256": "3f7f84dbfe2c8733e91aa3625cc7c509dc827452316806e0021ff20d823f58b8",
+      "authored_activated_temporary_git_history": true,
+      "real_activation": false,
+      "native_execution": false
+    },
+    "same_test_methods_in_both_stages": 38,
+    "additional_committed_rights_negatives": [
+      {
+        "field": "purpose",
+        "committed_changed_condition_and_rehashed_receipt": true,
+        "result": "rejected",
+        "error": "preserved condition differs from received disabled source"
+      },
+      {
+        "field": "intended_use_confirmation",
+        "committed_changed_condition_and_rehashed_receipt": true,
+        "result": "rejected",
+        "error": "preserved condition differs from received disabled source"
+      }
+    ]
+  },
+  "author_evidence_verified": {
+    "frozen_manifest_file_count": 15,
+    "frozen_files": [
+      {
+        "path": "/workspace/scratch/b7eff86470da/reviews/models-lang-native-activation-preparation-handoff-20261230.md",
+        "bytes": 5794,
+        "sha256": "7973692a1bc9139c1a90c5bb6e770bcf8bba9e5a481e93be9004f2041cfc1718"
+      },
+      {
+        "path": "/workspace/scratch/b7eff86470da/reviews/models-lang-native-activation-preparation-20261230.patch",
+        "bytes": 24008,
+        "sha256": "49df3197d7dbee592206ed5edb48595e421f46d5b68406b9881436de841c0e24"
+      },
+      {
+        "path": "/workspace/scratch/b7eff86470da/reviews/native-activation-preparation-snapshot.json",
+        "bytes": 9393,
+        "sha256": "94ad31906dd3eef6a60ad363073e922c4ab3eebe5dfccbdc339324be67d4a2df"
+      },
+      {
+        "path": "/workspace/scratch/b7eff86470da/reviews/native-activation-stage-fixture.py",
+        "bytes": 6930,
+        "sha256": "9eccb9b92444f07aecc4e6f629eead585cc6d9dab5afebca0897c05814fc5b3d"
+      },
+      {
+        "path": "/workspace/scratch/b7eff86470da/reviews/native-activation-stage-fixtures-red.log",
+        "bytes": 8165,
+        "sha256": "c1e0726270996417aa5d76334b9fd9a3860aa16f19bf7180924c4d149c68b1d2"
+      },
+      {
+        "path": "/workspace/scratch/b7eff86470da/reviews/native-activation-stage-fixtures-green.log",
+        "bytes": 1401,
+        "sha256": "745e312cca767b5620af248e066bcd448e16faa755e9ed3bff99066cdd1228be"
+      },
+      {
+        "path": "/workspace/scratch/b7eff86470da/reviews/native-activation-committed-fixtures.log",
+        "bytes": 1370,
+        "sha256": "8dc7ff52b420e8cf99128371701680a4c1386fabcc6cfd5bc1e55284af581553"
+      },
+      {
+        "path": "/workspace/scratch/b7eff86470da/reviews/native-activation-stage-fixtures-expanded.log",
+        "bytes": 8595,
+        "sha256": "04503e071f83d07ef35f66792203f7cefcd483667d0911b3aaf578316518c16d"
+      },
+      {
+        "path": "/workspace/scratch/b7eff86470da/reviews/native-activation-committed-scope-check.log",
+        "bytes": 313,
+        "sha256": "08d9274ec8c7050141b608bcf876ec4dd2488e4ecc99d26f708fd1a0ba7fd8ac"
+      },
+      {
+        "path": "/workspace/scratch/b7eff86470da/reviews/native-activation-preparation-offline.log",
+        "bytes": 22683,
+        "sha256": "6df8bbabc120b8ec92c0cbed5c4fcc3f8c72870b9bb7d7aefde01c886b3e0d04"
+      },
+      {
+        "path": "/workspace/scratch/b7eff86470da/reviews/native-activation-preparation-offline-before-committed-scope.log",
+        "bytes": 22684,
+        "sha256": "e741d30b1cf5e484a60283a4d1f6cda025426684d4af6f65f386fd20ea45a9b8"
+      },
+      {
+        "path": "/workspace/scratch/b7eff86470da/reviews/native-activation-stage-fixtures-setup-error.log",
+        "bytes": 5897,
+        "sha256": "3f097bf54d9449c30a0a06161f14c048186cd91c78e460ac684107f5bedaaba1"
+      },
+      {
+        "path": "/workspace/scratch/b7eff86470da/reviews/native-activation-stage-fixtures-setup-error-2.log",
+        "bytes": 1225,
+        "sha256": "0cc68bdb196b6e66dd993efc83f0c599e20ada50e5ae8b95ac92e34f1fd4547f"
+      },
+      {
+        "path": "/workspace/scratch/b7eff86470da/reviews/native-activation-stage-fixtures-setup-error-3.log",
+        "bytes": 1261,
+        "sha256": "9aa0ee931e64edd5c31a4a26b60834d1c3efb4fec7e99ee0655e239611e79e85"
+      },
+      {
+        "path": "/workspace/scratch/b7eff86470da/reviews/native-activation-stage-fixtures-expanded-missing-lock.log",
+        "bytes": 42562,
+        "sha256": "81a5a83bf2456c7b0c7a3b72f13ba387e38001f6a2564f61d1a52f94093ddbe5"
+      }
+    ],
+    "red_stage_methods": 5,
+    "red_failures": 4,
+    "red_errors": 1,
+    "red_log_retained": true,
+    "setup_error_logs_separately_retained": true,
+    "committed_fixture_methods_passed": 6,
+    "full_gate": {
+      "passed": 954,
+      "subtests_passed": 1507,
+      "skipped": 7,
+      "warnings": 2,
+      "strict_modules": 8,
+      "exit_code": 0,
+      "log_sha256": "6df8bbabc120b8ec92c0cbed5c4fcc3f8c72870b9bb7d7aefde01c886b3e0d04",
+      "independently_reexecuted": false
+    },
+    "snapshot_sha256": "94ad31906dd3eef6a60ad363073e922c4ab3eebe5dfccbdc339324be67d4a2df"
+  },
+  "assessment": {
+    "git_source_guards": "Source object type, exact tree and real ancestry are checked against temporary committed Git history; Git validators are not mocked.",
+    "retained_bytes": "Rehashed uncommitted activation/source-review/image-review bytes are rejected against HEAD.",
+    "helper_and_module_guards": "Refreshed helper hashes cannot admit helper drift; extra module changes and changed condition budgets/denominator are rejected; exactly the two intended module-literal projections are exercised.",
+    "rights_and_scope": "Existing purpose/intended-use are retained by whole-condition projection. Two additional committed/rehashed rights mutations were independently rejected. Local inference-authorised=true and native/task admission mutations remain negative tests. Vision permission truth values are specific to the authored future vision scope and do not enable real source.",
+    "failure_retention": "Original lifecycle/ledger/return failures remain in both 38-method runs. The explicit held fixtures replace assumptions about the repository stage; they do not relax production acceptance predicates or discard historical failures.",
+    "documentation": "Both guides require a committed candidate and distinguish authored fixtures from actual protected receiving, physical device observation and native evidence. The underlying vision request plan remains prospective.",
+    "complexity": "No new runtime abstraction or dependency; focused fixture helpers support multiple tests."
+  },
+  "remaining_gates": [
+    "Actual protected-main disabled source SHA/tree from root",
+    "Reconcile preparation with that exact received source and helper bytes",
+    "Separate actual activation receipts and allowed literal/condition changes",
+    "Direct actual committed-activation assertions and applicable complete gate",
+    "Independent activation review and ordinary protected receiving before any execution"
+  ],
+  "author_discussion": "Scope and preliminary no-finding outcome communicated to preserve_d03; no repository changes requested.",
+  "native_model_execution": false,
+  "model_downloads": false,
+  "task_scoring": false,
+  "remote_writes": false,
+  "repository_edits": false,
+  "repository_clean_after_review": true
+}

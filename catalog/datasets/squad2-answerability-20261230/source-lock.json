@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "dataset": "SQuAD 2.0 public train and development reference files",
+  "publisher": "Pranav Rajpurkar, Robin Jia and Percy Liang; Stanford NLP",
+  "publisher_url": "https://rajpurkar.github.io/SQuAD-explorer/",
+  "paper_url": "https://aclanthology.org/P18-2124/",
+  "publisher_revision": "eee5fdbf62f8613a7812b03419e6b29617b74fd1",
+  "publisher_tree": "620f9919744203d50647a58912dabc4eda80f1b7",
+  "checksum_revision": "252301af4a62f264bddf16491fd0bfe57db8140f",
+  "checksum_provenance": "Pinned TensorFlow Datasets checksum table; not computed from locally acquired dataset payloads.",
+  "dataset_licence": "CC-BY-SA-4.0",
+  "licence_scope": "The publisher statement assigns CC BY-SA 4.0 to the dataset. Public deterministic fragments preserve the complete CC legal code and closing notice, and the exact publisher licence/download statement. The separate MIT notice covers copied publisher source; it does not replace dataset terms. Original whole-page snapshots and source lock are privately retained at the recorded archive hash.",
+  "original_split_counts": {"train": 130319, "dev": 11873},
+  "counts_source": "https://www.tensorflow.org/datasets/catalog/squad#squadv20",
+  "counts_status": "Published metadata; payload counts have not been observed in this preparation increment.",
+  "assets": {
+    "train-v2.0.json": {
+      "url": "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/eee5fdbf62f8613a7812b03419e6b29617b74fd1/dataset/train-v2.0.json",
+      "size_bytes": 42123633,
+      "sha256": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002",
+      "git_blob_sha1": "312f804dbf85888fdce3299eaa58d6ec3f0bb6b7"
+    },
+    "dev-v2.0.json": {
+      "url": "https://raw.githubusercontent.com/rajpurkar/SQuAD-explorer/eee5fdbf62f8613a7812b03419e6b29617b74fd1/dataset/dev-v2.0.json",
+      "size_bytes": 4370528,
+      "sha256": "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8",
+      "git_blob_sha1": "c6fa1a89a12c90b7fbfa8f6fb437cfff27af41ca"
+    }
+  },
+  "metadata_files": [
+    {
+      "path": "source/CC-BY-SA-4.0-legalcode.html",
+      "size_bytes": 27309,
+      "sha256": "1cdda9af2338af566624c54b5dd55138ede056b497bfc21b6e3096254607d511",
+      "git_blob_sha1": "302ee0e7b5b0addca9a00d2e8d2ae304aea25147",
+      "representation": "deterministic_derivative",
+      "publisher_blob_compared": false,
+      "source_url": "https://github.com/creativecommons/creativecommons.org/blob/7f5253347532fc0cb6cf51d78a7085d081fb4216/docroot/legalcode/by-sa_4.0.html",
+      "original": {
+        "path": "source/CC-BY-SA-4.0.html",
+        "size_bytes": 44855,
+        "sha256": "d48546c6161cd2698445d184a859363a2436a6a3bcda655564730e3861e74a9e",
+        "git_blob_sha1": "c8fbbe1d343762e8381ebbb58b697dbdf09cbca1",
+        "publisher_blob_compared": false,
+        "source_url": "https://github.com/creativecommons/creativecommons.org/blob/7f5253347532fc0cb6cf51d78a7085d081fb4216/docroot/legalcode/by-sa_4.0.html"
+      },
+      "derivation": {
+        "operation": "UTF-8 label prefix followed by unchanged contiguous original bytes; no suffix",
+        "source_lines_inclusive": [
+          172,
+          404
+        ],
+        "source_byte_range_zero_based_end_exclusive": [
+          13647,
+          40797
+        ],
+        "source_span_size_bytes": 27150,
+        "source_span_sha256": "c161e4cb6767afbb17dc2fecb51e33da30deee720af0ef5f7f6cfd44ed0be865",
+        "prefix_bytes": 159
+      }
+    },
+    {
+      "path": "source/publisher-dataset-licence.txt",
+      "size_bytes": 879,
+      "sha256": "0858d10162d28840e3a283e3a6bbd57df027d4e0d4e6239956058227455b0cfc",
+      "git_blob_sha1": "153525b5af83b3953b62953c8620969fe97a4e55",
+      "representation": "deterministic_derivative",
+      "publisher_blob_compared": false,
+      "source_url": "https://github.com/rajpurkar/SQuAD-explorer/blob/eee5fdbf62f8613a7812b03419e6b29617b74fd1/views/index.pug",
+      "original": {
+        "path": "source/publisher-index.pug",
+        "size_bytes": 8905,
+        "sha256": "f576095c38cb63a7d110442bdd17bc6877f46a51a96af6d8f06ec09d20ccd886",
+        "git_blob_sha1": "364cb66299b7eb1ea1c22176fd5ef44e6af4c09b",
+        "publisher_blob_compared": true,
+        "source_url": "https://github.com/rajpurkar/SQuAD-explorer/blob/eee5fdbf62f8613a7812b03419e6b29617b74fd1/views/index.pug"
+      },
+      "derivation": {
+        "operation": "UTF-8 label prefix followed by unchanged contiguous original bytes; no suffix",
+        "source_lines_inclusive": [
+          145,
+          155
+        ],
+        "source_byte_range_zero_based_end_exclusive": [
+          5587,
+          6149
+        ],
+        "source_span_size_bytes": 562,
+        "source_span_sha256": "daf64046e7c42fe96a2b71fc16ddc3a65151da46c3ddb5b54f24ae13caa1602c",
+        "prefix_bytes": 317
+      }
+    },
+    {
+      "path": "source/publisher-code-LICENSE",
+      "size_bytes": 1073,
+      "sha256": "9c92e90621a47dc8508ddd78f0ee41a7b6a8fd5d37fd00709ff1c6eb1a7d7019",
+      "git_blob_sha1": "9e216c584c533a4b28e38e469ba5342ffc1363c3",
+      "publisher_blob_compared": true,
+      "source_url": "https://github.com/rajpurkar/SQuAD-explorer/blob/eee5fdbf62f8613a7812b03419e6b29617b74fd1/LICENSE"
+    },
+    {
+      "path": "source/tfds-checksums.tsv",
+      "size_bytes": 618,
+      "sha256": "6bff5dba38005848ff679235d7801b00995c50a202ac4cbef7694d53f8e68bdf",
+      "git_blob_sha1": "f68d541dc89412ab8251bba4c6e2acac95738c43",
+      "publisher_blob_compared": true,
+      "source_url": "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/datasets/squad/checksums.tsv"
+    }
+  ],
+  "payload_acquired_in_source_preparation": false,
+  "independent_labels_authenticated": false,
+  "task_qualified": false,
+  "deployment_authorized": false,
+  "private_original_metadata_archive": {
+    "filename": "models-lang-squad2-source-preparation-20261230.zip",
+    "sha256": "7880444c98cadc3268bb4c6c818c315481497c06f658b85d1491dd3633fd39f0",
+    "member_prefix": "source/catalog/datasets/squad2-answerability-20261230/",
+    "source_revision": "773a1b2c773fa66b5b237582d3c4b83539bbb34a",
+    "original_source_lock": {
+      "path": "source-lock.json",
+      "size_bytes": 3656,
+      "sha256": "bc5740c6a8713e2e012255dabcdbe3ad9d47e6b0e28f6a402ec30e61eb24f9ae",
+      "git_blob_sha1": "de95bec45c7ac322403f8dd31aacba8777b0a740"
+    },
+    "scope": "Verified original metadata and licence snapshots; private retention, not a public dataset payload or publication destination."
+  }
+}

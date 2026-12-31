@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "activity": "QS-03 independent label preparation",
+  "as_of": "2026-12-30",
+  "main": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+  "dataset_contract_pr": 89,
+  "native_pr": 91,
+  "native_run": {
+    "repository": "edithatogo/models_lang",
+    "revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+    "run_id": "52557266059",
+    "attempt": 1,
+    "consumer_revision": "6df7e32428b66b90773524cce719e18b259fc566"
+  },
+  "native_archives_sha256": {
+    "base": "19d82ded86301f09c009179b9200cd3839dcb5589ee18ed18c609e6987c50996",
+    "rubric": "58f1a3e7ec396c1c10a08eafac5e450a7200b189283a3640ec336fe91f648d6d",
+    "pairs": "bdd83b8b66384fa73f969e6c320accefbe4b458e25dcf3b08d47525d3abd7201"
+  },
+  "hosted_replay": {
+    "run": "52572931483",
+    "attempt": 1,
+    "artifact_id": 18167346180,
+    "archive_sha256": "dfdbf7ca804c4cd6b2a25ee4e517da0e8c2a97ebbb7dd7cf674ddbd916b1323e",
+    "profile": "d03-wave-52557266059-v1",
+    "verified_manifest_members": 40,
+    "evaluator": {
+      "repository": "edithatogo/repository-standards",
+      "revision": "a9eed3f1590bfe5a2cfa764921a13e310c1ba869",
+      "tree": "1ad40762b231f25a52ed107e6358770a4d950918",
+      "evaluator_path": "scripts/issue_prompt_panel_evaluation.py",
+      "evaluator_sha256": "7d3846430ab3050c64ce6bce7e937b8a94d6f5d4932714ef601eb5a44deca040"
+    },
+    "hashes": {
+      "analysis-manifest.json": "d26b149193b6c7882aa3a3ed31f196814dd11d87fb88bfdf73e0fc20f1d08058",
+      "consumer-wrapper.json": "201cb81123058a151732d08627de825d7c1ebdae981578be7619061018273af4",
+      "raw-evaluation.json": "c4a3f9ab7f2f07441c66f2fa72f206c1dc2ca258e77183a9b832e23aba759aca",
+      "intake-receipt.json": "14e5f3e3515ef146404b31b99a2c57020fe34bcba71baebed66f2c6d0a2ce374",
+      "import-receipt.json": "ed1c6cd04217976e1bda0e772a68c84506912c571dc0ed949fb0e1c2bb02d1b9"
+    },
+    "status": "review_only",
+    "qualification_admitted": false,
+    "denominators": {
+      "d03_authored_cases": 14,
+      "d03_controls": 4,
+      "requests_per_full_panel": 10,
+      "answers_per_full_panel": 111,
+      "pilot_families": 16,
+      "positive_families": 12,
+      "no_match_families": 4,
+      "pilot_pairs": 64,
+      "rank_scores": 256
+    },
+    "valid_slots": {
+      "base": 20,
+      "rubric": 20,
+      "pairs": 64,
+      "rank": 256
+    },
+    "conditional_proposals": {
+      "original_R00": 0,
+      "original_R01": 0,
+      "original_R02": 0,
+      "original_R03": 0,
+      "scope_R00": 0,
+      "scope_R01": 0,
+      "scope_R02": 0,
+      "scope_R03": 0
+    }
+  },
+  "datasets": [
+    {
+      "status": "blocked",
+      "dataset_id": "repository-standards-d03-development",
+      "manifest_sha256": "383286caa554e6486120ec6f1048eb5e8a8e37e5390e480b4bbe0589af95b408",
+      "partitions": {
+        "calibration": 0,
+        "development": 14,
+        "holdout": 0
+      },
+      "within_partition_duplicate_pairs": 0,
+      "meaningful_retrieval_cases": 0,
+      "no_relevant_controls": 0,
+      "blockers": [
+        "labels_not_independently_adjudicated",
+        "calibration_partition_missing",
+        "holdout_partition_missing",
+        "primary_tolerances_incomplete",
+        "resource_budgets_incomplete",
+        "independent_sample_size_not_established",
+        "configuration_not_frozen"
+      ],
+      "independent_labels_authenticated": false,
+      "rights_authenticated": false,
+      "task_qualified": false,
+      "deployment_authorized": false,
+      "execution_authorized": false
+    },
+    {
+      "status": "blocked",
+      "dataset_id": "repository-standards-d03-multicandidate-development",
+      "manifest_sha256": "6628f43970552d3bd858f59b5cdc3e6ffa47f0fb0cf7816b6b9aae3436b65e41",
+      "partitions": {
+        "calibration": 0,
+        "development": 16,
+        "holdout": 0
+      },
+      "within_partition_duplicate_pairs": 6,
+      "meaningful_retrieval_cases": 12,
+      "no_relevant_controls": 4,
+      "blockers": [
+        "labels_not_independently_adjudicated",
+        "calibration_partition_missing",
+        "holdout_partition_missing",
+        "primary_tolerances_incomplete",
+        "resource_budgets_incomplete",
+        "independent_sample_size_not_established",
+        "configuration_not_frozen"
+      ],
+      "independent_labels_authenticated": false,
+      "rights_authenticated": false,
+      "task_qualified": false,
+      "deployment_authorized": false,
+      "execution_authorized": false
+    }
+  ],
+  "independent_reference_records": 0,
+  "independent_holdout_groups": 0,
+  "agreement": null,
+  "design_approved": false,
+  "task_qualified": false,
+  "execution_authorized": false,
+  "deployment_authorized": false
+}

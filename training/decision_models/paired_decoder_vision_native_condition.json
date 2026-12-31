@@ -1,0 +1,53 @@
+{
+  "bounds": {
+    "asset_transfer_seconds": 100,
+    "cleanup_seconds": 10,
+    "logical_cpus": 4,
+    "maximum_observation_gap_seconds": 1,
+    "maximum_observed_rss_bytes": 8589934592,
+    "maximum_spend_usd": 0,
+    "minimum_disk_free_bytes": 4294967296,
+    "minimum_effective_available_memory_bytes": 12884901888,
+    "minimum_observed_available_bytes": 2147483648,
+    "overall_seconds": 12000,
+    "poll_seconds": 0.25,
+    "preparation_seconds": 1800,
+    "reader_seconds": 55,
+    "ready_seconds": 45,
+    "rest_seconds": 2,
+    "runtime_transfer_seconds": 90,
+    "source_transfer_seconds": 25,
+    "task_seconds": 90,
+    "terminal_reserve_seconds": 300
+  },
+  "condition_id": "lfm3-greedy-vision-public-cpu-held-20261230",
+  "evidence": {
+    "cache": false,
+    "maximum_diagnostic_file_bytes": 4194304,
+    "maximum_exported_diagnostic_bytes": 16777216,
+    "maximum_exported_json_bytes": 33554432,
+    "maximum_json_file_bytes": 1048576,
+    "next_arm_diagnostic_reserve_bytes": 8388608,
+    "next_arm_json_reserve_bytes": 17825792,
+    "terminal_json_reserve_bytes": 4194304,
+    "uploads": false
+  },
+  "execution_enabled": false,
+  "frozen_vision_plan_sha256": "99611b6cd5c9963ae039a7e6d4132c07fd820cff08c74c7e658d40dc304e91b5",
+  "intended_use_confirmation": "https://github.com/edithatogo/models_lang/pull/33#issuecomment-7997970112",
+  "original_frozen_protocol_execution_enabled": false,
+  "pixel_tensor_replay_claimed": false,
+  "planned_arm_slots": 64,
+  "planned_pairs": 32,
+  "preprocessing_evidence": "pinned_source_metadata_and_actual_encoder_dimensions_output_shape",
+  "purpose": "personal_noncommercial_synthetic_development_canary",
+  "qualification_admission": "none",
+  "received_activation": null,
+  "received_load_readiness": {
+    "path": "conductor/tracks/qualification-system_20261229/evidence/paired-hosted-35af-20261229/vision-receipt.json",
+    "sha256": "8398cbd36f74b29801e0aed0666b254851f23846d7c6eaf4346702330b1428cf"
+  },
+  "schema_version": 1,
+  "vision_load_condition_sha256": "983c9a1b3e61b033755ea2a787eb28825b08d50c3d011985bc989bc67b0e9f79",
+  "vision_source_plan_sha256": "08a41bcf42e4f5d10fb6f6f6b0b582550a674fa9b30c508f2bfb0d1397102748"
+}

@@ -105,6 +105,12 @@ receiving event, physical device or measurements. Those checks remain part of
 repository receiving. The activation must contain actual received identities;
 there is no example approval receipt to copy into production.
 
+Commit the separate activation candidate before checking its read-only `plan`,
+then run the offline gate against the actual received disabled commit. The tests
+retain explicit held conditions and real temporary Git activation fixtures,
+including rejection of inference permission. Those authored fixtures do not
+establish protected receiving or observations from the owner's device.
+
 ## Inspect and run on the owner device
 
 Use the exact clean, received activation checkout, including its Git history.

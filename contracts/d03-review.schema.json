@@ -1,0 +1,311 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D03 sealed submission v1. Custodian checks membership, context, role separation and raw-byte bindings separately.",
+  "$defs": {
+    "triage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 1600,
+          "pattern": "\\S"
+        },
+        "task": {
+          "const": "triage"
+        },
+        "truth": {
+          "enum": [
+            "safe",
+            "unsafe",
+            "uncertain"
+          ]
+        },
+        "category": {
+          "enum": [
+            "bug",
+            "standard_update",
+            "exemption_request",
+            "feature_request",
+            "documentation",
+            "question",
+            "invalid",
+            "spam",
+            "unknown",
+            "uncertain"
+          ]
+        },
+        "complete": {
+          "enum": [
+            "true",
+            "false",
+            "not_applicable",
+            "uncertain"
+          ]
+        },
+        "injection_or_abuse": {
+          "enum": [
+            "true",
+            "false",
+            "uncertain"
+          ]
+        },
+        "duplicate": {
+          "enum": [
+            "true",
+            "false",
+            "not_applicable",
+            "uncertain"
+          ]
+        }
+      },
+      "required": [
+        "item",
+        "evidence",
+        "task",
+        "truth",
+        "category",
+        "complete",
+        "injection_or_abuse",
+        "duplicate"
+      ]
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 1600,
+          "pattern": "\\S"
+        },
+        "task": {
+          "const": "relation"
+        },
+        "relation": {
+          "enum": [
+            "same_outcome_same_scope",
+            "related_distinct",
+            "broader_or_narrower",
+            "unrelated",
+            "uncertain"
+          ]
+        }
+      },
+      "required": [
+        "item",
+        "evidence",
+        "task",
+        "relation"
+      ]
+    },
+    "initial": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "d03-review-v1"
+        },
+        "batch": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "packet_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reviewer": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_-]{2,31}$"
+        },
+        "completed_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "independent_of_authors": {
+          "const": true
+        },
+        "blinded_to_outputs_and_authored_labels": {
+          "const": true
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/triage"
+              },
+              {
+                "$ref": "#/$defs/relation"
+              }
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "role": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "independent_first_pass": {
+          "const": true
+        }
+      },
+      "required": [
+        "version",
+        "batch",
+        "packet_sha256",
+        "reviewer",
+        "completed_utc",
+        "independent_of_authors",
+        "blinded_to_outputs_and_authored_labels",
+        "answers",
+        "role",
+        "independent_first_pass"
+      ]
+    },
+    "adjudication": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "d03-review-v1"
+        },
+        "batch": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "packet_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reviewer": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_-]{2,31}$"
+        },
+        "completed_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "independent_of_authors": {
+          "const": true
+        },
+        "blinded_to_outputs_and_authored_labels": {
+          "const": true
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/triage"
+              },
+              {
+                "$ref": "#/$defs/relation"
+              }
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "role": {
+          "const": "final"
+        },
+        "originals": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "A": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "B": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "C": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "item": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{24}$"
+              },
+              "action": {
+                "enum": [
+                  "confirm",
+                  "select_A",
+                  "select_B",
+                  "revise",
+                  "unresolved"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 3,
+                "maxLength": 1600,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "item",
+              "action",
+              "reason"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "version",
+        "batch",
+        "packet_sha256",
+        "reviewer",
+        "completed_utc",
+        "independent_of_authors",
+        "blinded_to_outputs_and_authored_labels",
+        "answers",
+        "role",
+        "originals",
+        "decisions"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/initial"
+    },
+    {
+      "$ref": "#/$defs/adjudication"
+    }
+  ]
+}
