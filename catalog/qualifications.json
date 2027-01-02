@@ -2255,6 +2255,291 @@
         "Observed AMD EPYC7763 CPU/backend differs from earlier hosted runs. Source/device-identical replication, sampled/vision fidelity, physical-device qualification and deployment acceptance remain unestablished.",
         "All previous registry records and original failed observations remain unchanged. Qualification scope is functional, approval none and quality_metric null."
       ]
+
+    },
+    {
+      "schema_version": 2,
+      "record_id": "d03-wave-base-cpu-52557266059",
+      "candidate_id": "LiquidAI/d1-2B-GGUF",
+      "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+      "source_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "task_id": "authored-synthetic-d03-development-base",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-cpu-3threads-run52557266059-base",
+      "runtime_id": "llama.cpp@8642541b255bfb5dc39cd351a178be09013a55d6:Q4_0",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "authored_synthetic_d03_diagnostic",
+      "qualification_scope": "functional",
+      "status": "passed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "development",
+        "fixture_sha256": "57697a0f925bc57ef3bb0ddf03c09c60d02fb6730c84d3c6932b705c1f418338",
+        "planned_cases": 20,
+        "observed_cases": 20,
+        "independent_groups": 0,
+        "grouping": "Authored development requests; repeated prompt arms and pairs are not independently adjudicated groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "valid_response_fraction": {
+          "value": 1,
+          "unit": "ratio",
+          "sample_count": 20,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "terminal_cgroup_peak_bytes": {
+          "value": 1427025920,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-base-52557266059/receipt.json",
+          "sha256": "c2ce7de244647df52e6f1bb6ff277b7ac4a08751bcb0d6b062f01ae88eda61a5"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-base-52557266059/supervision.json",
+          "sha256": "ee14bdfdb16c45144000045d6fb5588c1832aa9a54bc9fac122748fe7ff01f77"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/verification.json",
+          "sha256": "3c804eef43931a4d958e2342742e7d9819c6595f4341a12fa29c63cb9eb38b30"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/analysis-manifest.json",
+          "sha256": "d26b149193b6c7882aa3a3ed31f196814dd11d87fb88bfdf73e0fc20f1d08058"
+        }
+      ],
+      "limitations": [
+        "Functional receipt index only. Development metrics and their exploratory uncertainty remain in the original consumer evaluation, not task qualification.",
+        "Original native run 52557266059; hosted evaluation 52572931483. Receiving and replay perform zero new inference calls.",
+        "No independently adjudicated groups, locked holdout, calibration fit, operational policy change or deployment approval.",
+        "Hardware identity is part-specific; separate jobs are not authenticated as one physical host."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "d03-wave-rubric-cpu-52557266059",
+      "candidate_id": "LiquidAI/d1-2B-GGUF",
+      "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+      "source_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "task_id": "authored-synthetic-d03-development-rubric",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-cpu-3threads-run52557266059-rubric",
+      "runtime_id": "llama.cpp@8642541b255bfb5dc39cd351a178be09013a55d6:Q4_0",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "authored_synthetic_d03_diagnostic",
+      "qualification_scope": "functional",
+      "status": "passed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "development",
+        "fixture_sha256": "5bd62f7271fa86d8c16dca77e33f51c996ec4f8476ea2d5188527ac8f322e79e",
+        "planned_cases": 20,
+        "observed_cases": 20,
+        "independent_groups": 0,
+        "grouping": "Authored development requests; repeated prompt arms and pairs are not independently adjudicated groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "valid_response_fraction": {
+          "value": 1,
+          "unit": "ratio",
+          "sample_count": 20,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "terminal_cgroup_peak_bytes": {
+          "value": 1434259456,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-rubric-52557266059/receipt.json",
+          "sha256": "845195bea31e5313807f5a660e562aa57428cd06cc8b45cd93bdecfc6874c185"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-rubric-52557266059/supervision.json",
+          "sha256": "df986cd0dc8b750d222c1c1cbc7bbc1d9dc438899e8fa7e6a164bb918604252c"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/verification.json",
+          "sha256": "3c804eef43931a4d958e2342742e7d9819c6595f4341a12fa29c63cb9eb38b30"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/analysis-manifest.json",
+          "sha256": "d26b149193b6c7882aa3a3ed31f196814dd11d87fb88bfdf73e0fc20f1d08058"
+        }
+      ],
+      "limitations": [
+        "Functional receipt index only. Development metrics and their exploratory uncertainty remain in the original consumer evaluation, not task qualification.",
+        "Original native run 52557266059; hosted evaluation 52572931483. Receiving and replay perform zero new inference calls.",
+        "No independently adjudicated groups, locked holdout, calibration fit, operational policy change or deployment approval.",
+        "Hardware identity is part-specific; separate jobs are not authenticated as one physical host."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "d03-wave-pairs-cpu-52557266059",
+      "candidate_id": "LiquidAI/d1-2B-GGUF",
+      "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+      "source_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "task_id": "authored-synthetic-d03-development-pairs",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-cpu-3threads-run52557266059-pairs",
+      "runtime_id": "llama.cpp@8642541b255bfb5dc39cd351a178be09013a55d6:Q4_0",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "authored_synthetic_d03_diagnostic",
+      "qualification_scope": "functional",
+      "status": "passed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "development",
+        "fixture_sha256": "6ea68d62a73b8abf487eba829db5d5f74290a2aaca606cdd340b2e9aa4240e2c",
+        "planned_cases": 64,
+        "observed_cases": 64,
+        "independent_groups": 0,
+        "grouping": "Authored development requests; repeated prompt arms and pairs are not independently adjudicated groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "valid_response_fraction": {
+          "value": 1,
+          "unit": "ratio",
+          "sample_count": 64,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "terminal_cgroup_peak_bytes": {
+          "value": 1194668032,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-pairs-52557266059/receipt.json",
+          "sha256": "4fba4186db9c66322a3a1415691da3cebb2b415eff6293f99383b9fe55fb8cbd"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-pairs-52557266059/supervision.json",
+          "sha256": "8f5336b804782efd01f5b39678f35f32ea0d3165d3cfdfc3909b0112d0c71189"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/verification.json",
+          "sha256": "3c804eef43931a4d958e2342742e7d9819c6595f4341a12fa29c63cb9eb38b30"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/analysis-manifest.json",
+          "sha256": "d26b149193b6c7882aa3a3ed31f196814dd11d87fb88bfdf73e0fc20f1d08058"
+        }
+      ],
+      "limitations": [
+        "Functional receipt index only. Development metrics and their exploratory uncertainty remain in the original consumer evaluation, not task qualification.",
+        "Original native run 52557266059; hosted evaluation 52572931483. Receiving and replay perform zero new inference calls.",
+        "No independently adjudicated groups, locked holdout, calibration fit, operational policy change or deployment approval.",
+        "Hardware identity is part-specific; separate jobs are not authenticated as one physical host."
+      ]
+    },
+    {
+      "schema_version": 2,
+      "record_id": "d03-wave-rank-cpu-52557266059",
+      "candidate_id": "Qwen/Qwen3-Reranker-0.6B",
+      "checkpoint_revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+      "source_revision": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "task_id": "authored-synthetic-d03-development-rank",
+      "hardware_id": "github-public-ubuntu24.04-x86_64-cpu-3threads-run52557266059-rank",
+      "runtime_id": "torch-2.13.0+cpu:transformers-5.25.0:sdpa:float32:python-3.12.16:3threads",
+      "execution_mode": "local",
+      "data_class": "synthetic",
+      "rights_scope": "authored_synthetic_d03_development_shadow_ranking",
+      "qualification_scope": "functional",
+      "status": "passed",
+      "approval": "none",
+      "evaluated_on": "2026-12-29",
+      "valid_until": null,
+      "evaluation": {
+        "split": "development",
+        "fixture_sha256": "06dc40142505824488bc5d566336d2bfa2e01798b69ed0bd22bdf7e50df541b3",
+        "planned_cases": 256,
+        "observed_cases": 256,
+        "independent_groups": 0,
+        "grouping": "Four instructions on 64 supplied candidate pairs across 16 authored families; repeated forwards do not form independent groups.",
+        "quality_metric": null
+      },
+      "metrics": {
+        "valid_response_fraction": {
+          "value": 1,
+          "unit": "ratio",
+          "sample_count": 256,
+          "independent_groups": 0,
+          "interval": null
+        },
+        "terminal_cgroup_peak_bytes": {
+          "value": 2774614016,
+          "unit": "bytes",
+          "sample_count": 1,
+          "independent_groups": null,
+          "interval": null
+        }
+      },
+      "evidence": [
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-rank-52557266059/receipt.json",
+          "sha256": "09f3c79baf2090c14ac8bdc2c67913bda7ecbf25eca6900186956f1e77cf39f0"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-rank-52557266059/supervision.json",
+          "sha256": "cb4d5b764875aecabb4d670b87a0aeec70cd7c507d0ad6392542ffbc20bcfac9"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/verification.json",
+          "sha256": "3c804eef43931a4d958e2342742e7d9819c6595f4341a12fa29c63cb9eb38b30"
+        },
+        {
+          "role": "run",
+          "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/analysis-manifest.json",
+          "sha256": "d26b149193b6c7882aa3a3ed31f196814dd11d87fb88bfdf73e0fc20f1d08058"
+        }
+      ],
+      "limitations": [
+        "Functional receipt index only. Development metrics and their exploratory uncertainty remain in the original consumer evaluation, not task qualification.",
+        "Original native run 52557266059; hosted evaluation 52572931483. Receiving and replay perform zero new inference calls.",
+        "No independently adjudicated groups, locked holdout, calibration fit, operational policy change or deployment approval.",
+        "Hardware identity is part-specific; separate jobs are not authenticated as one physical host."
+      ]
     }
   ],
   "invalidations": []

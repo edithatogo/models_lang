@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 819,
+  "source_revision": "ed9f125a4a99f479d9279626d71dd34d0148a55f",
+  "source_tree": "e1d53e921d3f66a5af5d72873af0257156ca2110",
+  "parent_pull_request": 805,
+  "run_id": 52763271387,
+  "job_id": 163309179312,
+  "status": "pass",
+  "test_summary": {
+    "cpu_sum_duration_s": 517.1815,
+    "crashes": 0,
+    "errors": 0,
+    "failures": 0,
+    "modules_failed": 0,
+    "modules_passed": 393,
+    "modules_total": 393,
+    "skipped": 165,
+    "tests_run": 5178,
+    "timeouts": 0,
+    "wall_duration_s": 129.8748
+  },
+  "python_version": "3.15.1",
+  "total_duration_s": 131.828,
+  "original_artifact_id": 18247485919,
+  "original_artifact": "rs-privacy-producer-policy-52763271387-1.zip",
+  "artifact_sha256": "4201852719150bce875e87df7ca5af6cc76d9d9cc90341979db27fa3a7840ba8",
+  "behavioral_job": {
+    "run_id": 52763271223,
+    "job_id": 163309177975,
+    "tests": 160,
+    "skips": 35,
+    "status": "success",
+    "new_exact_source_tests_skipped": 5,
+    "covers_new_545_identity_source_replay": false,
+    "next_action": "Two-file extension of existing behavioral job supplies frozen source and requires all23 source/copy controls to execute without skips.",
+    "source_revision": "ed9f125a4a99f479d9279626d71dd34d0148a55f",
+    "source_tree": "e1d53e921d3f66a5af5d72873af0257156ca2110",
+    "source_revision_role": "actual_actions_checkout_pr_test_merge"
+  },
+  "other_failure": {
+    "run_id": 52763271316,
+    "job_id": 163309179156,
+    "status": "failed",
+    "last_stage": "os-package-preparation/downloads",
+    "underlying_download_exception": "not retained in original public receipt",
+    "artifact_id": 18246601727,
+    "artifact": "rs-offline-image-failure-52763271316-1.zip",
+    "sha256": "a9a497edb7129db12d5228c128bcbb819385804b109cad44fede1f8f42b065ee",
+    "owner": "Existing offline image/OS package qualification work package",
+    "next_action": "Inspect bounded preparation diagnostics and verify original pinned downloads; obtain a fresh successful applicable image result. No gate waiver."
+  },
+  "native_model_calls": 0,
+  "hosted_exact_source_replay_claimed": false,
+  "source_revision_role": "actual_actions_checkout_pr_test_merge",
+  "candidate_source_revision": "bece7ad6715e221c784009b771fda8700c464b7e",
+  "candidate_source_tree": "180f0827808cac1638eea2033ed33d4f62482c7b",
+  "checkout_ref": "refs/pull/819/merge",
+  "checkout_parents": [
+    "60c061682c3155c6fc175b082e0eadd0658b3467",
+    "bece7ad6715e221c784009b771fda8700c464b7e"
+  ],
+  "source_binding": {
+    "path": "privacy-producer-819/hosted-coverage/initial-policy-checkout-binding.json",
+    "sha256": "bb7a505025c1e8bc2d7e424deabf20c01711e101f1b0d2a0765e411e732db2c3",
+    "reviewed_paths_compared": 18,
+    "reviewed_paths_byte_identical": 18,
+    "whole_candidate_and_checkout_trees_identical": false
+  },
+  "metadata_correction": {
+    "reason": "The initial unreceived metadata named the candidate head/tree as source; preserved job logs show the Actions checkout was the PR test merge. Candidate identities are retained separately.",
+    "previous_receipt": "privacy-producer-819/hosted-coverage/privacy-producer-hosted-validation-52763271387.before-checkout-binding.json",
+    "previous_receipt_sha256": "9097c755dd5d7e1eb5ae755f640f5172e1c696401988d77802af1bdd062342ff",
+    "original_artifact_and_logs_unchanged": true
+  }
+}

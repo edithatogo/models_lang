@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "record_kind": "additive_v4_final_dependency_snapshot",
+  "frozen_at_utc": "2026-12-30T14:58:45Z",
+  "first_clock_observation_utc": "2026-12-30T14:55:41Z",
+  "scope": "Bounded read-only connector snapshot for the three existing published prompt candidates. Stopped further polling when requested. No source integration, tests, model calls, security reproduction, GitHub writes, reruns, cancellations, tracks or waivers.",
+  "received_main": {
+    "repository_standards": {
+      "sha": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/branches/main",
+      "commit_url": "https://github.com/edithatogo/repository-standards/commit/f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+      "tree": "502790a0bcd9cd50a124d8319c745bc86008fa17"
+    },
+    "models_lang": {
+      "sha": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "source_url": "https://api.github.com/repos/edithatogo/models_lang/branches/main"
+    },
+    "preceding_received_commit": {
+      "sha": "36c80ae67d0059676274df8da80c2b3fb6596903",
+      "pr": 820,
+      "title": "fix(conflicts): isolate retained wakeups from legacy queues (#820)",
+      "parent": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+      "tree": "235779327c6142672b63dfdcac97a36d514a3912",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/36c80ae67d0059676274df8da80c2b3fb6596903",
+      "changed_paths": [
+        ".github/workflows/merge-conflict-pr-target.yml",
+        ".github/workflows/merge-conflict-reconcile.yml",
+        "conductor/tracks/frontier_07_observability_certification_20261113/cf-f-service-qualification-20261230.md",
+        "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/pending-isolation.json",
+        "scripts/merge_conflict_enroll.py",
+        "scripts/merge_conflict_wakeups.py",
+        "tests/test_merge_conflict_pending.py"
+      ],
+      "scope": "Isolate pending-retention concurrency for the two central split callers; update enrollment/wakeup validation, tests and F07 evidence. Seven paths, no security consumer pin or admission catalogue."
+    },
+    "latest_received_commit": {
+      "sha": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+      "pr": 816,
+      "title": "fix(conflicts): bound queue receiving confirmation and retain evidence (#816)",
+      "parent": "36c80ae67d0059676274df8da80c2b3fb6596903",
+      "tree": "502790a0bcd9cd50a124d8319c745bc86008fa17",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+      "changed_paths": [
+        "conductor/tracks/frontier_03_managed_remediation_20261113/metadata.json",
+        "conductor/tracks/frontier_03_managed_remediation_20261113/plan.md",
+        "conductor/tracks/frontier_03_managed_remediation_20261113/spec.md",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/conflict-detection-first-20261229.md",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/metadata.json",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/plan.md",
+        "conductor/tracks/frontier_06_agent_assurance_20261113/spec.md",
+        "conductor/tracks/frontier_07_observability_certification_20261113/metadata.json",
+        "conductor/tracks/frontier_07_observability_certification_20261113/plan.md",
+        "conductor/tracks/frontier_07_observability_certification_20261113/spec.md",
+        "scripts/merge_conflict_github.py",
+        "tests/test_f03_continuation_compatibility.py",
+        "tests/test_merge_conflict_github.py"
+      ],
+      "scope": "Bound queue receiving confirmation and retain diagnostics, with two test changes and shared F03/F06/F07 source/evidence records. Thirteen paths, no security consumer pin or admission catalogue."
+    },
+    "pr816_receiving": {
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/816",
+      "head_sha": "cdb6ffd794bbd0583faeebe60cd0058af7bbcb59",
+      "state": "closed",
+      "merged": true,
+      "merged_at": "2026-12-30T14:55:38Z",
+      "merge_commit_sha": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+      "interpretation": "Actual provider receiving supersedes the stale draft/hold text still present in the PR body. This observation does not establish receipt of the separate policy producer or successful policy qualification of a subsequent composed consumer."
+    },
+    "enrolled_pin": {
+      "value": "e95df800eaa89dfe6962b955f3e6448e056d9493",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/contents/.github/workflows/security-python.yml?ref=f6d5b1e5b2a1ded6ceee43b96c2533550be27d99",
+      "verified_at_source": "f6d5b1e5b2a1ded6ceee43b96c2533550be27d99"
+    }
+  },
+  "published_prompt_candidates": [
+    {
+      "repository": "edithatogo/repository-standards",
+      "number": 814,
+      "url": "https://github.com/edithatogo/repository-standards/pull/814",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/814",
+      "head_sha": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+      "reported_base_sha": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "d7a9ea913fe662652cb2e5fa84cc666092e8a5d7",
+      "reported_mergeable_state": "unknown",
+      "checks": {
+        "source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/2367c1a70462c600456c9c3be3c5908fa5cf5a71/check-runs?per_page=100",
+        "total_count": 41,
+        "returned_count": 41,
+        "counts": {
+          "skipped": 9,
+          "success": 29,
+          "failure": 3
+        },
+        "required_contexts": [
+          {
+            "name": "policy-gate",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106176/job/163329006814"
+          },
+          {
+            "name": "Analyze (python)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52769099823/job/163328993159"
+          },
+          {
+            "name": "Analyze (actions)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52769099823/job/163328992462"
+          }
+        ],
+        "task_checks": [
+          {
+            "name": "Enrolled Python security",
+            "state": "failure",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106256/job/163329007070"
+          },
+          {
+            "name": "Native starter (docs)",
+            "state": "failure",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106114/job/163329006897"
+          },
+          {
+            "name": "Native starter (node)",
+            "state": "failure",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106114/job/163329006793"
+          },
+          {
+            "name": "privacy-and-secrets",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106200/job/163329006493"
+          }
+        ],
+        "other_failures": []
+      }
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "number": 819,
+      "url": "https://github.com/edithatogo/repository-standards/pull/819",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/819",
+      "head_sha": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
+      "reported_base_sha": "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "1938030ac0eb3d339e4573097f06310cb4120fff",
+      "reported_mergeable_state": "unknown",
+      "checks": {
+        "source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/a8918c205fc090f022c1f6936e06c4b7e227c2d2/check-runs?per_page=100",
+        "total_count": 38,
+        "returned_count": 38,
+        "counts": {
+          "skipped": 6,
+          "success": 30,
+          "failure": 2
+        },
+        "required_contexts": [
+          {
+            "name": "policy-gate",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52768930896/job/163328410247"
+          },
+          {
+            "name": "Analyze (python)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52768922965/job/163328388611"
+          },
+          {
+            "name": "Analyze (actions)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52768922965/job/163328388054"
+          }
+        ],
+        "task_checks": [
+          {
+            "name": "Enrolled Python security",
+            "state": "failure",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52768930897/job/163328411923"
+          },
+          {
+            "name": "dapane-image-controls",
+            "state": "failure",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52768930930/job/163328411080"
+          },
+          {
+            "name": "behavioral-tests",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52768930832/job/163328411071"
+          },
+          {
+            "name": "privacy-and-secrets",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52768930866/job/163328410703"
+          },
+          {
+            "name": "image-controls",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52768930930/job/163328410422"
+          }
+        ],
+        "other_failures": []
+      }
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "number": 93,
+      "url": "https://github.com/edithatogo/models_lang/pull/93",
+      "source_url": "https://api.github.com/repos/edithatogo/models_lang/pulls/93",
+      "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+      "reported_base_sha": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "5ee298189ae1ad4a3207a66ec53f971da388f2f0",
+      "reported_mergeable_state": "blocked",
+      "checks": {
+        "source_url": "https://api.github.com/repos/edithatogo/models_lang/commits/1d74f54101d3c6c8df316f658bbd9689243eebb5/check-runs?per_page=100",
+        "total_count": 36,
+        "returned_count": 36,
+        "counts": {
+          "skipped": 12,
+          "success": 23,
+          "failure": 1
+        },
+        "required_contexts": [
+          {
+            "name": "Analyze (actions)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/models_lang/actions/runs/52769939085/job/163331862626"
+          },
+          {
+            "name": "Analyze (python)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/models_lang/actions/runs/52769939085/job/163331862060"
+          }
+        ],
+        "task_checks": [
+          {
+            "name": "Offline validation",
+            "state": "success",
+            "url": "https://github.com/edithatogo/models_lang/actions/runs/52769947906/job/163331886248"
+          },
+          {
+            "name": "privacy-and-secrets",
+            "state": "failure",
+            "url": "https://github.com/edithatogo/models_lang/actions/runs/52769947730/job/163331886098"
+          }
+        ],
+        "other_failures": []
+      }
+    }
+  ],
+  "direct_receiving_dependencies": [
+    {
+      "repository": "edithatogo/repository-standards",
+      "number": 805,
+      "url": "https://github.com/edithatogo/repository-standards/pull/805",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/805",
+      "head_sha": "cb8a77a1956e46f43e2a42bb5f4300d867c95bf7",
+      "reported_base_sha": "36c80ae67d0059676274df8da80c2b3fb6596903",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "a8b87a305e49c04fdf512cc015322fb2273087b0",
+      "reported_mergeable_state": "unknown",
+      "checks": {
+        "source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/cb8a77a1956e46f43e2a42bb5f4300d867c95bf7/check-runs?per_page=100",
+        "total_count": 30,
+        "returned_count": 30,
+        "counts": {
+          "queued": 28,
+          "skipped": 2
+        },
+        "required_contexts": [
+          {
+            "name": "policy-gate",
+            "state": "queued",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52773950208/job/163345560411"
+          },
+          {
+            "name": "Analyze (python)",
+            "state": "queued",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52773944163/job/163345541243"
+          },
+          {
+            "name": "Analyze (actions)",
+            "state": "queued",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52773944163/job/163345540709"
+          }
+        ],
+        "task_checks": [
+          {
+            "name": "image-controls",
+            "state": "queued",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52773950139/job/163345774923"
+          },
+          {
+            "name": "dapane-image-controls",
+            "state": "queued",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52773950139/job/163345774347"
+          },
+          {
+            "name": "behavioral-tests",
+            "state": "queued",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52773950299/job/163345553366"
+          },
+          {
+            "name": "Enrolled Python security",
+            "state": "queued",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52773950403/job/163345553103"
+          },
+          {
+            "name": "privacy-and-secrets",
+            "state": "queued",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52773950250/job/163345552348"
+          }
+        ],
+        "other_failures": []
+      }
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "number": 821,
+      "url": "https://github.com/edithatogo/repository-standards/pull/821",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/821",
+      "head_sha": "9cfee708fbe3a36490b890e0315947363d5364e0",
+      "reported_base_sha": "36c80ae67d0059676274df8da80c2b3fb6596903",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "33482e8337d35b831356b0f7b6b110883ca0900b",
+      "reported_mergeable_state": "unknown",
+      "checks": {
+        "source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/9cfee708fbe3a36490b890e0315947363d5364e0/check-runs?per_page=100",
+        "total_count": 26,
+        "returned_count": 26,
+        "counts": {
+          "skipped": 4,
+          "queued": 2,
+          "success": 19,
+          "failure": 1
+        },
+        "required_contexts": [
+          {
+            "name": "policy-gate",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772583776/job/163340876507"
+          },
+          {
+            "name": "Analyze (python)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772578547/job/163340857273"
+          },
+          {
+            "name": "Analyze (actions)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772578547/job/163340857120"
+          }
+        ],
+        "task_checks": [
+          {
+            "name": "Enrolled Python security",
+            "state": "success",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772583904/job/163340876562"
+          },
+          {
+            "name": "privacy-and-secrets",
+            "state": "failure",
+            "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772583785/job/163340876171"
+          }
+        ],
+        "other_failures": []
+      }
+    },
+    {
+      "repository": "edithatogo/models_lang",
+      "number": 92,
+      "url": "https://github.com/edithatogo/models_lang/pull/92",
+      "source_url": "https://api.github.com/repos/edithatogo/models_lang/pulls/92",
+      "head_sha": "bfa080443d75666719fc586b7cc2e08e61aedd5d",
+      "reported_base_sha": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "0824b166477555b80a351d93b906593ea4f3d7fb",
+      "reported_mergeable_state": "blocked",
+      "checks": {
+        "source_url": "https://api.github.com/repos/edithatogo/models_lang/commits/bfa080443d75666719fc586b7cc2e08e61aedd5d/check-runs?per_page=100",
+        "total_count": 26,
+        "returned_count": 26,
+        "counts": {
+          "skipped": 6,
+          "success": 19,
+          "failure": 1
+        },
+        "required_contexts": [
+          {
+            "name": "Analyze (python)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/models_lang/actions/runs/52745126688/job/163247856206"
+          },
+          {
+            "name": "Analyze (actions)",
+            "state": "success",
+            "url": "https://github.com/edithatogo/models_lang/actions/runs/52745126688/job/163247855837"
+          }
+        ],
+        "task_checks": [
+          {
+            "name": "privacy-and-secrets",
+            "state": "failure",
+            "url": "https://github.com/edithatogo/models_lang/actions/runs/52745133010/job/163247871459"
+          },
+          {
+            "name": "Offline validation",
+            "state": "success",
+            "url": "https://github.com/edithatogo/models_lang/actions/runs/52745132812/job/163247871209"
+          }
+        ],
+        "other_failures": []
+      }
+    }
+  ],
+  "separate_queue_admission_dependency": {
+    "source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/822",
+    "pr": 822,
+    "url": "https://github.com/edithatogo/repository-standards/pull/822",
+    "head_sha": "16751f504e433526d169b42bc059c35ac88ada58",
+    "state": "open",
+    "merged": false,
+    "reported_base_sha": "36c80ae67d0059676274df8da80c2b3fb6596903",
+    "reported_mergeable_state": "behind",
+    "owner": "Existing PR822 conflict queue policy producer workstream; received PR816 consumer workstream retains follow-through.",
+    "interpretation": "PR822 renews the six queue bindings and remains unreceived. It was a later dependency relative to the published prompt trees and PR821's pre-PR816 tree. Because PR816 is now on received main, final compositions with that main need this queue admission boundary addressed and fresh exact-source qualification.",
+    "current_head_checks_refreshed": false
+  },
+  "direct_vs_later_policy_boundary": {
+    "direct_for_published_prompt_trees": "PR821 owns the interim adoption of already received PR817 producer cfa1392c7939bc201b591684a1ce7d2a63f7f770 in security-python.yml and its existing pin contract test.",
+    "pr821_enrolled_pass_applies_to": "9cfee708fbe3a36490b890e0315947363d5364e0",
+    "pr821_remaining_observed_failure": {
+      "name": "privacy-and-secrets",
+      "run_id": 52772583785,
+      "job_id": 163340876171,
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/52772583785/job/163340876171",
+      "cause": "Not diagnosed in this bounded snapshot; a planned log read was aborted before dispatch when polling was stopped.",
+      "owner": "PR821 evidence/adoption integrator, with existing central privacy review owner where required."
+    },
+    "pr821_received": false,
+    "current_main_effect": "PR821's successful enrolled/policy/CodeQL results are tied to its tree based on received36c80, before newly received PR816. No passing composed-main result is inferred. The PR822 queue-source producer remains a distinct unresolved gate for any final tree incorporating f6d5b1e.",
+    "no_waiver_or_source_policy_change": true
+  },
+  "starter_dependency": {
+    "current_owner_candidate": {
+      "pr": 802,
+      "url": "https://github.com/edithatogo/repository-standards/pull/802",
+      "head_sha": "0bcddb8193c5000b41c0e6513c544a776e0d0f1d",
+      "source_url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/802",
+      "state": "open",
+      "merged": false,
+      "reported_base_sha": "36c80ae67d0059676274df8da80c2b3fb6596903",
+      "reported_mergeable_state": "behind"
+    },
+    "last_verified_changed_path_scope": {
+      "head_sha": "002b7fae814cf364ff87847c834e02e8288f4d74",
+      "observed_in_previous_bounded_audit": true,
+      "paths": [
+        "tooling/npm-cli/package.json",
+        "tooling/npm-cli/package-lock.json",
+        "security/offline-ai/provision/promptfoo/package.json",
+        "security/offline-ai/provision/promptfoo/package-lock.json"
+      ],
+      "current_head_scope_reverified": false
+    },
+    "provenance_and_tar_owner": "Existing locked npm distribution integrator/reconstruction owner recorded in the received dependency handoff.",
+    "ownership_source_url": "https://github.com/edithatogo/repository-standards/blob/527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3/conductor/tracks/deterministic_maintenance_hardening_20261228/concurrency-dependency-repair-handoff-20261230.json",
+    "relevant_companion_paths": [
+      "tooling/npm-cli/backport-manifest.json",
+      "tooling/npm-cli/README.md",
+      "tooling/npm-cli/vendor/upstream-advisories.json",
+      "tooling/npm-cli/vendor/advisory-coverage.json",
+      "tooling/npm-cli/vendor/advisory-record-review-20261222.json",
+      "tooling/npm-cli/vendor/tar-distribution-provenance.json"
+    ],
+    "current_published_pr814_failures": [
+      {
+        "name": "Native starter (node)",
+        "run_id": 52769106114,
+        "job_id": 163329006793,
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106114/job/163329006793"
+      },
+      {
+        "name": "Native starter (docs)",
+        "run_id": 52769106114,
+        "job_id": 163329006897,
+        "url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106114/job/163329006897"
+      }
+    ],
+    "actual_owner_resolution_observed": false,
+    "current_failure_logs_or_artifact_id_refreshed": false,
+    "evidence_limit": "The current failures are directly observed. Their detailed minimatch/tar diagnosis is retained in earlier source-bound evidence; this final snapshot did not re-fetch the current failed logs/artifacts after the stop instruction. PR802 remains an active unreceived proposal, not a received resolution. No newly published companion starter repair was identified in the open-PR snapshot.",
+    "ownership_unassigned": false
+  },
+  "remaining_gates": [
+    {
+      "candidate": "RS814",
+      "owner": "Existing prompt integrator, PR821 policy adopter and npm distribution/Renovate owners",
+      "gates": [
+        "Receive the appropriate security producer/adoption source and retain PR821's current privacy failure until resolved.",
+        "Resolve the actual Node/Docs starter failures through their existing owners.",
+        "Reconcile received main including PR820/PR816, obtain independent composition review and fresh applicable checks.",
+        "Complete protected receiving; the current head's passing policy/CodeQL checks do not themselves establish receipt."
+      ]
+    },
+    {
+      "candidate": "RS819",
+      "owner": "Existing privacy producer integrator and upstream PR805 owner; offline image owner",
+      "gates": [
+        "Receive PR805 first and preserve its exact parent/source bindings.",
+        "Preserve current passing behavioral replay/root-image checks; they do not receive the parent.",
+        "Resolve enrolled policy compatibility and the observed Dapane image failure.",
+        "Reconcile the actual received main/parent, requalify the resulting source and complete protected receiving."
+      ]
+    },
+    {
+      "candidate": "ML93",
+      "owner": "Existing Models Lang evidence integrator with ML92 and central privacy producers",
+      "gates": [
+        "Receive ML92 and the needed central privacy producer(s) before final consumer adoption.",
+        "Update only to actual received producer revisions and obtain a successful current-source privacy run.",
+        "Preserve current offline/CodeQL/package results and original response bytes, then requalify the final composition.",
+        "No native prompt execution or task/deployment admission is granted by these source checks."
+      ]
+    },
+    {
+      "candidate": "RS805",
+      "owner": "Existing central privacy integrator",
+      "gates": [
+        "Current cb8a77a head still has28queued checks and2skips; obtain current-source hosted evidence.",
+        "Reconcile latest received main and applicable security/image dependencies before protected receiving."
+      ]
+    },
+    {
+      "candidate": "PR821",
+      "owner": "Existing conflict execution evidence/adoption integrator",
+      "gates": [
+        "Resolve its observed current privacy failure; preserve successful enrolled/policy/CodeQL evidence for that exact head.",
+        "Reconcile newly received PR816 with the still-unreceived PR822 policy boundary and qualify the final composed source.",
+        "Protected receiving remains unobserved."
+      ]
+    }
+  ],
+  "limitations": [
+    "This snapshot deliberately stops polling. Heads, queues and main may advance after the last reads.",
+    "No main-composition claim is made for RS8142367c1a, RS819a8918c20 or ML931d74f541; their observed check results belong to those exact published heads.",
+    "The new main has received PR816 even though its stale PR body still describes a producer-first receiving hold. Provider state and exact commit contents are recorded without inventing a policy waiver, owner decision or missing qualification receipt.",
+    "No new unowned implementation blocker was established. Registered ownership is not a claim that the corresponding repair has been completed.",
+    "Current PR822/PR802 checks and current starter log/artifact retrieval were not dispatched after the stop instruction. No current artifact identity is invented.",
+    "All recorded model/privacy/security conclusions are observations of existing receipts and checks; no model call, vulnerability reproduction or security scan was executed."
+  ]
+}

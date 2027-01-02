@@ -1,0 +1,25 @@
+{
+  "author_labels_in_bundle": false,
+  "bundle_id": "maintenance-prompt-qualification-pilot-20261230",
+  "families": 36,
+  "files": {
+    "LICENSE": {
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size_bytes": 11358
+    },
+    "inputs.json": {
+      "sha256": "b8706e06d9f573cf60af30e1c20428888cc63440993e72ca051467dc22a4b9e9",
+      "size_bytes": 37434
+    },
+    "rubric.json": {
+      "sha256": "92970dbface9c28f522bfc2fb51a754213e9157214f427630063cc30b4a7a4f3",
+      "size_bytes": 6157
+    }
+  },
+  "issue_rows": 72,
+  "model_outputs_seen": false,
+  "ranking_candidates": 64,
+  "ranking_families": 16,
+  "status": "frozen_before_independent_annotation; exploratory_pilot_only",
+  "version": "1.0.0"
+}

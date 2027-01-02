@@ -1,0 +1,37 @@
+{
+  "artifact_id": 18249855264,
+  "bytes": 12672,
+  "contents_executed": false,
+  "file": "liquid-d03-preflight-52769947714-1.zip",
+  "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+  "members": [
+    {
+      "bytes": 37782,
+      "name": "collection.json",
+      "sha256": "8c8f94a797e88daa6e5442ea26b88ff1cca1c4744c30b34449a5dde94af7c1c2"
+    },
+    {
+      "bytes": 2879,
+      "name": "manifest.json",
+      "sha256": "59362de68663909023b5ab090aa46fab2e605c7dc167e8098f94704ae4075962"
+    },
+    {
+      "bytes": 4626,
+      "name": "preflight.json",
+      "sha256": "65f3308bac7d9ebed1f628ff192973c16e41a2da8f2481a241e48a6bf72674da"
+    },
+    {
+      "bytes": 33478,
+      "name": "bundle.json",
+      "sha256": "7e573e3fd0bc7152b6b7533cadbad60b4d0eaa3b6ff4f8dc80d82712e122fc5f"
+    },
+    {
+      "bytes": 2791,
+      "name": "protocol.json",
+      "sha256": "6cf70d8149e203c837ac30aef1c4323e84a592e50abe11d8c4ce660890f210e5"
+    }
+  ],
+  "provider_digest_matched": true,
+  "run_id": 52769947714,
+  "sha256": "777ad6d4875ee0d40cbda1da1ba9ae55f9bb1e7270226ea986d4b513cf366f86"
+}

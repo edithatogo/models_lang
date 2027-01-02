@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "github_git_commit_identity_selection",
+  "source_url": "https://api.github.com/repos/edithatogo/repository-standards/git/commits/ed9f125a4a99f479d9279626d71dd34d0148a55f",
+  "selection": "Commit, tree and ordered parent identities selected from the GitHub connector response; no claim to preserve the full HTTP response.",
+  "commit": "ed9f125a4a99f479d9279626d71dd34d0148a55f",
+  "tree": "e1d53e921d3f66a5af5d72873af0257156ca2110",
+  "parents": [
+    "60c061682c3155c6fc175b082e0eadd0658b3467",
+    "bece7ad6715e221c784009b771fda8700c464b7e"
+  ],
+  "message": "Merge bece7ad6715e221c784009b771fda8700c464b7e into 60c061682c3155c6fc175b082e0eadd0658b3467"
+}

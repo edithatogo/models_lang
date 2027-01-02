@@ -6,6 +6,10 @@ Registry snapshot: **2026-12-30**. Selection never authorises execution.
 
 | Record | Candidate | Scope | Outcome | Observed / planned cases | Independent groups |
 | --- | --- | --- | --- | ---: | ---: |
+| d03-wave-base-cpu-52557266059 | LiquidAI/d1-2B-GGUF | functional | passed | 20 / 20 | 0 |
+| d03-wave-pairs-cpu-52557266059 | LiquidAI/d1-2B-GGUF | functional | passed | 64 / 64 | 0 |
+| d03-wave-rank-cpu-52557266059 | Qwen/Qwen3-Reranker-0.6B | functional | passed | 256 / 256 | 0 |
+| d03-wave-rubric-cpu-52557266059 | LiquidAI/d1-2B-GGUF | functional | passed | 20 / 20 | 0 |
 | lfm3-dflash2-greedy-cpu-52481704035 | LiquidAI/LFM3-1.7B-GGUF | functional | failed | 0 / 16 | 0 |
 | lfm3-dflash2-greedy-cpu-52484516541 | LiquidAI/LFM3-1.7B-GGUF | functional | failed | 2 / 16 | 0 |
 | lfm3-dflash2-greedy-cpu-52502286928 | LiquidAI/LFM3-1.7B-GGUF | functional | passed | 16 / 16 | 0 |

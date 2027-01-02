@@ -1,0 +1,93 @@
+[
+  {
+    "path": "scripts/merge_conflict_github.py",
+    "rule_id": "python_crypto_rule-hash-sha1",
+    "finding_sha256": "1986b0046441f4d967f224d4614835fb1770a6adf43f7d2e09853b3b11d787cd",
+    "mismatches": [
+      {
+        "path": "scripts/merge_conflict_github.py",
+        "expected": "7153983c186307a4b851ea9dc891a6e0be597b1937381bc19b3c409ce23df6d6",
+        "actual": "fff3897b174b24522490682bdc286778345d700bb81e5ebffbc11a6dd70c3487",
+        "candidate_bytes_equal_received_base": true
+      }
+    ]
+  },
+  {
+    "path": "scripts/merge_conflict_github.py",
+    "rule_id": "python_crypto_rule-hash-sha1",
+    "finding_sha256": "34d16e067e75d0dbc92f04de499bdaaffb1162d47208e076749f39f95cd5ec40",
+    "mismatches": [
+      {
+        "path": "scripts/merge_conflict_github.py",
+        "expected": "7153983c186307a4b851ea9dc891a6e0be597b1937381bc19b3c409ce23df6d6",
+        "actual": "fff3897b174b24522490682bdc286778345d700bb81e5ebffbc11a6dd70c3487",
+        "candidate_bytes_equal_received_base": true
+      }
+    ]
+  },
+  {
+    "path": "scripts/merge_conflict_github.py",
+    "rule_id": "python_crypto_rule-hash-sha1",
+    "finding_sha256": "3c9b215b9362a4f0d2d8df1079cba249dc6b4616ec00ae720a8b882b1e2d238d",
+    "mismatches": [
+      {
+        "path": "scripts/merge_conflict_github.py",
+        "expected": "7153983c186307a4b851ea9dc891a6e0be597b1937381bc19b3c409ce23df6d6",
+        "actual": "fff3897b174b24522490682bdc286778345d700bb81e5ebffbc11a6dd70c3487",
+        "candidate_bytes_equal_received_base": true
+      }
+    ]
+  },
+  {
+    "path": "scripts/merge_conflict_github.py",
+    "rule_id": "python_crypto_rule-hash-sha1",
+    "finding_sha256": "8cea2c81fa362860192e87276fac8a6d62d990e4e8fa7fde3bba5be15e4551ed",
+    "mismatches": [
+      {
+        "path": "scripts/merge_conflict_github.py",
+        "expected": "7153983c186307a4b851ea9dc891a6e0be597b1937381bc19b3c409ce23df6d6",
+        "actual": "fff3897b174b24522490682bdc286778345d700bb81e5ebffbc11a6dd70c3487",
+        "candidate_bytes_equal_received_base": true
+      }
+    ]
+  },
+  {
+    "path": "scripts/merge_conflict_launch.py",
+    "rule_id": "python_exec_rule-exec-used",
+    "finding_sha256": "b47783460dcc4ccf67096ccb62485d51af219d425c2277dd73c0e6b1eef9e763",
+    "mismatches": [
+      {
+        "path": "scripts/merge_conflict_candidate.py",
+        "expected": "33072cb539e8d4289227965c1483ab4e1c09c374f229b8efee19978d36e52844",
+        "actual": "ef8424bc047656b421704a2e057de40f9dfff40e843ddc6602fb0584cdeaf0e8",
+        "candidate_bytes_equal_received_base": true
+      }
+    ]
+  },
+  {
+    "path": "tests/test_merge_conflict_github.py",
+    "rule_id": "python_crypto_rule-hash-sha1",
+    "finding_sha256": "3a088fae30800a066b338330283bdfda210e7070e713eb348769c5485f98623d",
+    "mismatches": [
+      {
+        "path": "tests/test_merge_conflict_github.py",
+        "expected": "427dc66cd3594a899a1cf61313a89816179932362ec2116214b1f19750e31c7c",
+        "actual": "c3710ec8290dc7330a8be74ff533fd32b2a37ef8570b40b8eea04f530e2feb5c",
+        "candidate_bytes_equal_received_base": true
+      }
+    ]
+  },
+  {
+    "path": "tests/test_merge_conflict_github.py",
+    "rule_id": "python_crypto_rule-hash-sha1",
+    "finding_sha256": "ee25af795238e6f938ad4b8bb6795534e9937fd6a3095a5f3d42ff164fb6272e",
+    "mismatches": [
+      {
+        "path": "tests/test_merge_conflict_github.py",
+        "expected": "427dc66cd3594a899a1cf61313a89816179932362ec2116214b1f19750e31c7c",
+        "actual": "c3710ec8290dc7330a8be74ff533fd32b2a37ef8570b40b8eea04f530e2feb5c",
+        "candidate_bytes_equal_received_base": true
+      }
+    ]
+  }
+]

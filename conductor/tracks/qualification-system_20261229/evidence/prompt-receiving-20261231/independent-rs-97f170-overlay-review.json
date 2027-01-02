@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "independent_received_main_overlay_review",
+  "old": "6df8c9157ecf1a37fda3a530c3866b79372a14cd",
+  "received_main": "97f1709129954c437e6cef88f910c3bdaafc3465",
+  "candidate_tree": "df1d201bb6db157dbd6436160f28238c68eef993",
+  "incoming_paths": [
+    ".github/workflows/reusable-merge-conflict-reconcile-uv.yml",
+    ".github/workflows/reusable-merge-conflict-reconcile.yml",
+    "conductor/tracks/frontier_07_observability_certification_20261113/cf-f-native-context-20261231.md",
+    "tests/test_f02_f05_canaries.py",
+    "tests/test_merge_conflict_automation.py"
+  ],
+  "incoming_count": 5,
+  "incoming_byte_exact_received_main": {
+    ".github/workflows/reusable-merge-conflict-reconcile-uv.yml": true,
+    ".github/workflows/reusable-merge-conflict-reconcile.yml": true,
+    "conductor/tracks/frontier_07_observability_certification_20261113/cf-f-native-context-20261231.md": true,
+    "tests/test_f02_f05_canaries.py": true,
+    "tests/test_merge_conflict_automation.py": true
+  },
+  "owned_prompt_paths": 31,
+  "all31_owned_files_byte_exact315": true,
+  "consumer_workflows_unchanged": {
+    ".github/workflows/security-python.yml": true,
+    ".github/workflows/privacy-secrets.yml": true,
+    ".github/workflows/merge-conflict-pr-target.yml": true,
+    ".github/workflows/merge-conflict-reconcile.yml": true
+  },
+  "no_hosted_qualification_claim": true,
+  "no_check_waiver": true
+}

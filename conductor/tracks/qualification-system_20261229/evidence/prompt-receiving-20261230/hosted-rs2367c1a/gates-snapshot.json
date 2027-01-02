@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 814,
+  "candidate_revision": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+  "observation_clock_utc": "2026-12-30 14:44:24 UTC",
+  "source_url": "https://api.github.com/repos/edithatogo/repository-standards/commits/2367c1a70462c600456c9c3be3c5908fa5cf5a71/check-runs?per_page=100",
+  "selection": "Selected relevant status and identity fields from the 39-check snapshot; diagnostic output is not included.",
+  "total_check_runs_returned": 39,
+  "relevant_checks": [
+    {
+      "id": 163340337345,
+      "name": "policy-coverage",
+      "head_sha": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+      "status": "queued",
+      "conclusion": null,
+      "started_at": "2026-12-30T14:41:27Z",
+      "completed_at": null,
+      "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106176/job/163340337345"
+    },
+    {
+      "id": 163337857212,
+      "name": "CodeQL",
+      "head_sha": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T14:37:20Z",
+      "completed_at": "2026-12-30T14:37:23Z",
+      "details_url": "https://github.com/edithatogo/repository-standards/runs/163337857212"
+    },
+    {
+      "id": 163329007070,
+      "name": "Enrolled Python security",
+      "head_sha": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-30T14:40:33Z",
+      "completed_at": "2026-12-30T14:41:16Z",
+      "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106256/job/163329007070"
+    },
+    {
+      "id": 163329006897,
+      "name": "Native starter (docs)",
+      "head_sha": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-30T14:42:37Z",
+      "completed_at": "2026-12-30T14:43:11Z",
+      "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106114/job/163329006897"
+    },
+    {
+      "id": 163329006814,
+      "name": "policy-gate",
+      "head_sha": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T14:37:35Z",
+      "completed_at": "2026-12-30T14:41:26Z",
+      "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106176/job/163329006814"
+    },
+    {
+      "id": 163329006793,
+      "name": "Native starter (node)",
+      "head_sha": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-30T14:39:52Z",
+      "completed_at": "2026-12-30T14:40:18Z",
+      "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106114/job/163329006793"
+    },
+    {
+      "id": 163329006493,
+      "name": "privacy-and-secrets",
+      "head_sha": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T14:37:40Z",
+      "completed_at": "2026-12-30T14:38:13Z",
+      "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106200/job/163329006493"
+    },
+    {
+      "id": 163328993159,
+      "name": "Analyze (python)",
+      "head_sha": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T14:38:24Z",
+      "completed_at": "2026-12-30T14:39:28Z",
+      "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769099823/job/163328993159"
+    },
+    {
+      "id": 163328993158,
+      "name": "Analyze (rust)",
+      "head_sha": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T14:39:09Z",
+      "completed_at": "2026-12-30T14:41:22Z",
+      "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769099823/job/163328993158"
+    },
+    {
+      "id": 163328993071,
+      "name": "Analyze (javascript-typescript)",
+      "head_sha": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T14:38:51Z",
+      "completed_at": "2026-12-30T14:39:36Z",
+      "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769099823/job/163328993071"
+    },
+    {
+      "id": 163328992462,
+      "name": "Analyze (actions)",
+      "head_sha": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-30T14:36:47Z",
+      "completed_at": "2026-12-30T14:37:29Z",
+      "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52769099823/job/163328992462"
+    }
+  ],
+  "diagnosis_performed": false,
+  "receiving_or_gate_waiver_claimed": false
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/repository-standards",
+  "run_id": 52748186087,
+  "attempt": 1,
+  "source_revision": "28d8e3105ef4605b52cdbb2a2b41670df03981ec",
+  "source_tree": "6e6588ba9cb31c048b5163020c9b8a7e8b55fb25",
+  "policy_job_id": 163258146599,
+  "policy_result": "success",
+  "python": "3.15.1",
+  "test_summary": {
+    "tests_run": 5155,
+    "skipped": 155,
+    "failures": 0,
+    "errors": 0,
+    "modules_passed": 389,
+    "modules_total": 389,
+    "wall_seconds": 109.8985
+  },
+  "artifact": {
+    "id": 18240698520,
+    "bytes": 7193,
+    "sha256": "23048b268b34ae8a7d398cc307d37d388629b0651ddbedd6eed7811e1d64894c",
+    "file": "rs-policy-52748186087-1.zip"
+  },
+  "scope": "Original policy artifact verified against GitHub digest; later PR814 head requires its own checks."
+}

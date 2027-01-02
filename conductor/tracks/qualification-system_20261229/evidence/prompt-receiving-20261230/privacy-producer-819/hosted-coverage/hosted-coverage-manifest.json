@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "privacy_producer_819_hosted_coverage_handoff",
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 819,
+  "candidate_base": "bece7ad6715e221c784009b771fda8700c464b7e",
+  "candidate_base_tree": "180f0827808cac1638eea2033ed33d4f62482c7b",
+  "reviewed_source_changes": [
+    {
+      "bytes": 6540,
+      "path": ".github/workflows/privacy-guard-tests.yml",
+      "sha256": "4ee1115ce65d08bca3377499e3a610d8e7e85717ab43cf01a455b07245231627"
+    },
+    {
+      "bytes": 12058,
+      "path": "tests/test_privacy_prompt_source_workflow.py",
+      "sha256": "1a2c19a04692c74d3264a5497a152ff485fd7bcc8ba3a71f6ad9021f330d3174"
+    }
+  ],
+  "reviewed_change_path_count": 2,
+  "original_18_reviewed_source_paths_preserved": true,
+  "existing_archive_files_preserved": 22,
+  "initial_policy_checkout": "ed9f125a4a99f479d9279626d71dd34d0148a55f",
+  "initial_policy_checkout_tree": "e1d53e921d3f66a5af5d72873af0257156ca2110",
+  "corrected_hosted_receipt": {
+    "path": "../../privacy-producer-hosted-validation-52763271387.json",
+    "bytes": 3430,
+    "sha256": "285c58b5e40a9cde23dd045a9bd224853adeeceb79071ba34299e3a885ff86a6"
+  },
+  "original_hosted_evidence_preserved": [
+    {
+      "path": "../../rs-privacy-producer-policy-52763271387-1.zip",
+      "bytes": 7286,
+      "sha256": "4201852719150bce875e87df7ca5af6cc76d9d9cc90341979db27fa3a7840ba8"
+    },
+    {
+      "path": "../../rs-privacy-producer-policy-job-163309179312.log.gz",
+      "bytes": 10919,
+      "sha256": "a3be67f4ea696e997a42a44ab699ef80351526027e843aa81f659f6df1dfc9c5",
+      "decoded_bytes": 54680,
+      "decoded_sha256": "f2f639e68755a818c9bbf813f3f415340dca8484df95abe1e13b08dc8cbc393f"
+    },
+    {
+      "path": "../../rs-privacy-producer-behavior-job-163309177975.log.gz",
+      "bytes": 19265,
+      "sha256": "b3208daaa4744c14c11746789c81e2a76cbfb2b9fac7d0b2d2bf4e82e7604309",
+      "decoded_bytes": 99538,
+      "decoded_sha256": "33ff461c6a60e2f004e6136056bd279cbb61da72d4dba1fb988c571d14749149"
+    },
+    {
+      "path": "../../rs-offline-image-failure-52763271316-1.zip",
+      "bytes": 3281,
+      "sha256": "a9a497edb7129db12d5228c128bcbb819385804b109cad44fede1f8f42b065ee"
+    },
+    {
+      "path": "../../rs-privacy-producer-image-job-163309179156-failed.log.gz",
+      "bytes": 7970,
+      "sha256": "31c46c9e719f1cac0fcfb652c5396aa637d5b0d4ae64c818ccb6cf737fd587f8",
+      "decoded_bytes": 35993,
+      "decoded_sha256": "01fd63f9d991ef329c6c8d680ea9ba458e52a1f71526c3468df40864fbef6ae4"
+    }
+  ],
+  "files": [
+    {
+      "path": "prompt-source-hosted-workflow.patch",
+      "bytes": 17261,
+      "sha256": "852f4f9fc07e8b06e42c659f35a7f27be94fb305f20b4fe84b5f283121375db0",
+      "origin": "/workspace/scratch/68392748755f/privacy-investigation/prompt-source-hosted-workflow.patch",
+      "role": "reviewed_two_file_patch",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "prompt-source-hosted-workflow-change.json",
+      "bytes": 2705,
+      "sha256": "136b3f331f33a64169e5ae0f99cb529dd04edafcb2d527b52164092b1c56ccd9",
+      "origin": "/workspace/scratch/68392748755f/privacy-investigation/prompt-source-hosted-workflow-change.json",
+      "role": "original_handoff_manifest",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "prompt-source-hosted-workflow-red.log.gz",
+      "bytes": 1597,
+      "sha256": "a5a8b12ff75e916a128406c65ff4566b9b6eb81472373badc79738454685907e",
+      "origin": "/workspace/scratch/68392748755f/privacy-investigation/prompt-source-hosted-workflow-red.log",
+      "role": "author_expected_failure_test_log",
+      "original_bytes_preserved": true,
+      "decoded_bytes": 25992,
+      "decoded_sha256": "739e667f97f0895e5559b23d9c4f1e20e8cf0863373a10f86418d4f295bc8aff",
+      "encoding": "gzip; original decoded bytes preserved exactly"
+    },
+    {
+      "path": "prompt-source-hosted-workflow-green.log",
+      "bytes": 1891,
+      "sha256": "0496aada891ba296b0ab453d57466160368d25f1dbade1b3bdb0f1639df63d9e",
+      "origin": "/workspace/scratch/68392748755f/privacy-investigation/prompt-source-hosted-workflow-green.log",
+      "role": "author_nine_test_success_log",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "prompt-source-hosted-workflow-affected.log",
+      "bytes": 4541,
+      "sha256": "b9a5c1f3a722f4d12f6b7c37185c77c8b89a2feb91fff8adc0c79ce9d972fffb",
+      "origin": "/workspace/scratch/68392748755f/privacy-investigation/prompt-source-hosted-workflow-affected.log",
+      "role": "author_24_test_success_log",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "prompt-source-hosted-workflow-preflight.json",
+      "bytes": 4127,
+      "sha256": "cdd71ca774c15cae06f1e22722919fa046fa2d0cb02e23a03e03500013b98e97",
+      "origin": "/workspace/scratch/68392748755f/privacy-investigation/prompt-source-hosted-workflow-preflight.json",
+      "role": "author_exact_base_preflight",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "prompt-source-hosted-workflow-preflight.log",
+      "bytes": 535,
+      "sha256": "1d36f37396899fe4a1974d321ca5c4d9b62894ca188e40b05ca436ba5510961d",
+      "origin": "/workspace/scratch/68392748755f/privacy-investigation/prompt-source-hosted-workflow-preflight.log",
+      "role": "author_preflight_log",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "review-prompt-privacy-hosted-source.md",
+      "bytes": 9476,
+      "sha256": "93614d7181e063738a0d4d5406505c0afdf7548c4358dbe2cf8b890fdf20654e",
+      "origin": "/workspace/scratch/68392748755f/review-prompt-privacy-hosted-source.md",
+      "role": "independent_review_acceptance",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "hosted-policy-merge-ed9f125-identity.json",
+      "bytes": 703,
+      "sha256": "1fa6de031188d7858b33f023fa723e6ec5a2dc30f219471153261657295f4915",
+      "origin": "/workspace/scratch/68392748755f/privacy-investigation/hosted-policy-merge-ed9f125-identity.json",
+      "role": "selected_connector_commit_identity",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "hosted-policy-18-blob-comparison.json",
+      "bytes": 9080,
+      "sha256": "f428e64d4daaf7ee4b584f6e136cd5b882ee4196c640f6e988fac542dd14cddd",
+      "origin": "/workspace/scratch/68392748755f/privacy-investigation/hosted-policy-18-blob-comparison.json",
+      "role": "read_only_git_blob_byte_comparison",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "privacy-producer-hosted-validation-52763271387.before-checkout-binding.json",
+      "bytes": 1997,
+      "sha256": "9097c755dd5d7e1eb5ae755f640f5172e1c696401988d77802af1bdd062342ff",
+      "origin": "../../privacy-producer-hosted-validation-52763271387.json",
+      "role": "prior_unreceived_receipt_before_checkout_identity_correction",
+      "original_bytes_preserved": true
+    },
+    {
+      "path": "initial-policy-checkout-binding.json",
+      "bytes": 5718,
+      "sha256": "bb7a505025c1e8bc2d7e424deabf20c01711e101f1b0d2a0765e411e732db2c3",
+      "origin": "read_only_git_connector_and_preserved_hosted_evidence_verification",
+      "role": "initial_policy_checkout_correction_binding",
+      "original_bytes_preserved": true
+    }
+  ],
+  "validation": {
+    "affected_failures": 0,
+    "affected_skips": 0,
+    "affected_tests": 24,
+    "exact_base_preflight_passed": true,
+    "hosted_exact_source_execution": "not_yet_executed",
+    "independent_elapsed_seconds": 0.541,
+    "independent_review": "accepted_no_open_findings",
+    "independent_tests": 9,
+    "new_test_failures": 0,
+    "new_test_skips": 0,
+    "new_tests": 9
+  },
+  "independent_review": {
+    "path": "review-prompt-privacy-hosted-source.md",
+    "sha256": "93614d7181e063738a0d4d5406505c0afdf7548c4358dbe2cf8b890fdf20654e",
+    "status": "accepted_no_open_findings"
+  },
+  "claim_boundary": "Initial policy and generic behavioral hosted results are preserved. The new exact-source 23-test zero-skip hosted result is not yet available in this handoff.",
+  "native_model_calls": 0,
+  "model_or_task_qualification": false,
+  "source_edits_in_this_metadata_intake": false,
+  "remote_writes_in_this_metadata_intake": false
+}

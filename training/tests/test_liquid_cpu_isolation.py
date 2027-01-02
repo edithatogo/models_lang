@@ -1,6 +1,7 @@
 """Offline contracts for the owned service; no sudo, models or network calls."""
 from contextlib import contextmanager
 from copy import deepcopy
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -111,6 +112,76 @@ class Clock:
 
 
 class LiquidIsolationTests(unittest.TestCase):
+    def test_historical_dispatch_commands_remain_byte_identical(self):
+        expected = {
+            "work": "4e66be13995c7f675394b5e91af93b7cc7120f7d975f03d24543b997b11bbe75",
+            "liquid-d03-cpu-123": "2468fcda92164bb7eda5686aaef41072ad98eda89200c4eb013a10da2cc13b93",
+            "d03-wave-base-123": "856a94755469a32f22c1e72a85b8114dd55024bcc295fb4f87f0d0b586befc4d",
+            "d03-wave-rubric-123": "26f6ee53dd26f3e289a97c6a4a7a024d3db2d0bb2ead28007fbe158ed56dab1b",
+            "d03-wave-pairs-123": "da07aada3eb7dcdb57942c77c8d375360baa07cc33b8316532ff73947ece4feb",
+            "d03-wave-rank-123": "edcdc14559764b6479e1657f6b302c5921e30250c299f37194b7f7b97be862c9",
+            "prompt-stage-p00-123": "b955276ba2d3dbeb87472e989ff4e13853c6424af65c7e95b4145c2d87dcad9b",
+            "prompt-stage-instructions-123": "611db8927b7e2f49acb9883afde49cc9c4e57822b5925a7292a0509c2db01fb1",
+            "prompt-stage-definitions-123": "d7b752907b98f3ad5b510e1c54ded2e39db914e3090d60bb0a4c7b9a6c28c188",
+            "prompt-stage-combined-123": "83e37ab9c16ab4bc4ff68b760f625a3e060cd83cb5c056153142eecd4337c57e",
+        }
+        for name, digest in expected.items():
+            with self.subTest(name=name):
+                command = isolation.service_command("liquid-test-123.service", Path("/tmp") / name,
+                                                    Path("/tmp/producer"), Path("/usr/bin/python3"), 1001)
+                raw = json.dumps(command, separators=(",", ":")).encode()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
+
+    def test_prompt_stage_has_one_explicit_worker_and_fixed_limits(self):
+        for arm in ("p00", "instructions", "definitions", "combined"):
+            work = Path("/tmp/prompt-stage-" + arm + "-123")
+            args = isolation.service_command(UNIT, work, REPO, Path("/usr/bin/python3"), 1001)
+            self.assertEqual(args[args.index("-m") + 1], "training.prompt_qualification_stage")
+            for setting in ("CPUQuota=300%", "TasksMax=128", "ReadOnlyPaths=" + str(work / "assets"),
+                            "MemoryMax=6442450944", "MemorySwapMax=0", "PrivateNetwork=yes",
+                            "RuntimeMaxSec=640", "TimeoutStopSec=20"):
+                self.assertIn("--property=" + setting, args)
+        for name in ("prompt-stage-unknown-123", "prompt-stage-p00-0", "prompt-stage-p00-01",
+                     "prompt-stage-p00-123-extra", "prompt-stage-training.other-123"):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                isolation.service_command(UNIT, Path("/tmp") / name, REPO, Path("/usr/bin/python3"), 1001)
+
+    def test_prompt_stage_readback_refuses_wrong_identity_or_limits(self):
+        work = Path("/tmp/prompt-stage-p00-123")
+        values = properties(work, ReadOnlyPaths=str(work / "assets"), TasksMax="128", CPUQuotaPerSecUSec="3s")
+        values["ExecStart"] = values["ExecStart"].replace("training.decision_models.liquid_cpu_canary",
+                                                       "training.prompt_qualification_stage")
+        self.assertTrue(self.memory_observation(work, values=values)["verified"])
+        changes = [{"ReadOnlyPaths": ""}, {"TasksMax": "129"}, {"PrivateNetwork": "no"}]
+        for module in ("training.decision_models.d03_wave", "training.decision_models.liquid_cpu_canary",
+                       "training.anything"):
+            changes.append({"ExecStart": values["ExecStart"].replace("training.prompt_qualification_stage", module)})
+        for change in changes:
+            with self.subTest(change=change):
+                self.assertFalse(self.memory_observation(work, values={**values, **change})["verified"])
+        for quota in ("", "2s", "4s"):
+            with self.subTest(quota=quota):
+                self.assertFalse(self.memory_observation(work, values={**values, "CPUQuotaPerSecUSec": quota})["verified"])
+
+    def test_ranking_stage_uses_only_explicit_module_and_identical_limits(self):
+        for arm in ("r00", "r02"):
+            work = Path("/tmp/ranking-stage-" + arm + "-123")
+            args = isolation.service_command(UNIT, work, REPO, Path("/usr/bin/python3"), 1001)
+            self.assertEqual(args[args.index("-m") + 1], "training.prompt_ranking_stage")
+            for setting in ("CPUQuota=300%", "MemoryMax=6442450944", "MemorySwapMax=0", "TasksMax=128",
+                            "ReadOnlyPaths=" + str(work / "assets"), "PrivateNetwork=yes"):
+                self.assertIn("--property=" + setting, args)
+            values = properties(work, ReadOnlyPaths=str(work / "assets"), TasksMax="128", CPUQuotaPerSecUSec="3s")
+            values["ExecStart"] = values["ExecStart"].replace("training.decision_models.liquid_cpu_canary",
+                                                           "training.prompt_ranking_stage")
+            self.assertTrue(self.memory_observation(work, values=values)["verified"])
+            values["ExecStart"] = values["ExecStart"].replace("training.prompt_ranking_stage", "training.anything")
+            self.assertFalse(self.memory_observation(work, values=values)["verified"])
+        for name in ("ranking-stage-r01-123", "ranking-stage-r02-0", "ranking-stage-r00-01",
+                     "ranking-stage-r00-123-more"):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                isolation.service_command(UNIT, Path("/tmp") / name, REPO, Path("/usr/bin/python3"), 1001)
+
     def transition_fixture(self, work, *, now=101.25):
         prior = self.memory_observation(work)
         prior["observed_monotonic"] = 101.0

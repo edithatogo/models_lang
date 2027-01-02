@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-30",
+  "source": "GitHub Actions GET run and artifact APIs",
+  "runs": [
+    {
+      "id": 52437603316,
+      "name": "Liquid reviewed CPU canary",
+      "head_sha": "960c5b3d8d21398532200169c6c5bc6f0944687e",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-29T03:01:04Z",
+      "updated_at": "2026-12-29T03:04:16Z",
+      "run_attempt": 1,
+      "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52437603316",
+      "path": ".github/workflows/liquid-cpu-canary.yml"
+    },
+    {
+      "id": 52467004338,
+      "name": "Liquid D03 reviewed CPU canary",
+      "head_sha": "5283a57a15b4ccd49cf71257a57f9d15f67b8011",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-29T06:45:42Z",
+      "updated_at": "2026-12-29T06:48:05Z",
+      "run_attempt": 1,
+      "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52467004338",
+      "path": ".github/workflows/liquid-d03-cpu-canary.yml"
+    },
+    {
+      "id": 52468582497,
+      "name": "D03 saved diagnostic replay",
+      "head_sha": "0f328e7a79ef41f8ec909f80e41393ead320788b",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-29T06:57:11Z",
+      "updated_at": "2026-12-29T06:57:24Z",
+      "run_attempt": 1,
+      "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52468582497",
+      "path": ".github/workflows/d03-saved-replay.yml"
+    },
+    {
+      "id": 52557266059,
+      "name": "D03 paired development",
+      "head_sha": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-29T15:53:19Z",
+      "updated_at": "2026-12-29T16:03:10Z",
+      "run_attempt": 1,
+      "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52557266059",
+      "path": ".github/workflows/d03-paired-development.yml"
+    },
+    {
+      "id": 52572931483,
+      "name": "D03 saved wave replay",
+      "head_sha": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-29T17:17:06Z",
+      "updated_at": "2026-12-29T17:17:40Z",
+      "run_attempt": 1,
+      "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52572931483",
+      "path": ".github/workflows/d03-wave-replay.yml"
+    },
+    {
+      "id": 52736793503,
+      "name": "D03 saved diagnostic replay",
+      "head_sha": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-30T11:05:09Z",
+      "updated_at": "2026-12-30T11:05:32Z",
+      "run_attempt": 1,
+      "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52736793503",
+      "path": ".github/workflows/d03-saved-replay.yml"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18167346180,
+      "name": "d03-wave-replay-52572931483-1",
+      "size_in_bytes": 870925,
+      "digest": "sha256:dfdbf7ca804c4cd6b2a25ee4e517da0e8c2a97ebbb7dd7cf674ddbd916b1323e",
+      "expired": false,
+      "created_at": "2026-12-29T17:17:36Z",
+      "expires_at": "2027-01-05T17:17:36Z"
+    },
+    {
+      "id": 18235142396,
+      "name": "d03-saved-replay-52736793503-1",
+      "size_in_bytes": 57918,
+      "digest": "sha256:71d6634490bc27378b86a4d3ecccf054953e7fd77a6a0c58b533d850c1acd55e",
+      "expired": false,
+      "created_at": "2026-12-30T11:05:28Z",
+      "expires_at": "2027-01-06T11:05:28Z"
+    },
+    {
+      "id": 18121637238,
+      "name": "liquid-d03-preflight-52467004338-1",
+      "size_in_bytes": 12672,
+      "digest": "sha256:e3b234d56a6871755df1e4414c8caa504c5704b362e1b487c35334a130430e43",
+      "expired": false,
+      "created_at": "2026-12-29T06:45:58Z",
+      "expires_at": "2027-01-05T06:45:57Z"
+    },
+    {
+      "id": 18121078467,
+      "name": "liquid-d03-cpu-evidence-52467004338-1",
+      "size_in_bytes": 87356,
+      "digest": "sha256:29e79cb1cb99262d1ac451c381d2b415d8b0d2c08fe29f70d15d306b51820372",
+      "expired": false,
+      "created_at": "2026-12-29T06:48:03Z",
+      "expires_at": "2027-01-05T06:48:03Z"
+    },
+    {
+      "id": 18123520109,
+      "name": "d03-saved-replay-52468582497-1",
+      "size_in_bytes": 57918,
+      "digest": "sha256:514227eaa4c7178621b77c725660286c1aaeb7c11f8446f295dbf4e4977e7269",
+      "expired": false,
+      "created_at": "2026-12-29T06:57:21Z",
+      "expires_at": "2027-01-05T06:57:20Z"
+    }
+  ]
+}

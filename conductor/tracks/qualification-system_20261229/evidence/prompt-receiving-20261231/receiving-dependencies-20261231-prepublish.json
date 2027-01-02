@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "observed_at_utc": "2026-12-30 16:02:50 UTC",
+  "client_report_date": "2026-12-31",
+  "client_timezone": "Australia/Brisbane",
+  "observations": [
+    {
+      "key": "rs-main",
+      "url": "https://api.github.com/repos/edithatogo/repository-standards/commits/main",
+      "sha": "fa616623d9a2eb556326e57357ffe44c7640568c",
+      "tree": "daca96cdee152218d230eca59b2c21622f5d8ccf"
+    },
+    {
+      "key": "rs814",
+      "url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/814",
+      "number": 814,
+      "head": "6df8c9157ecf1a37fda3a530c3866b79372a14cd",
+      "base": "fa616623d9a2eb556326e57357ffe44c7640568c",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "updated_at": "2026-12-30T15:59:40Z",
+      "mergeable": true,
+      "mergeable_state": "blocked"
+    },
+    {
+      "key": "rs819",
+      "url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/819",
+      "number": 819,
+      "head": "329220f7356a7813a091b8556d4d5cdc3421aea7",
+      "base": "6e36c6625f44ea7da4313156b36c53cbe7f5ea97",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "updated_at": "2026-12-30T16:00:19Z",
+      "mergeable": true,
+      "mergeable_state": "behind"
+    },
+    {
+      "key": "rs831",
+      "url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/831",
+      "number": 831,
+      "head": "d98cf91d6f5e49cf02772e4ab28fbe413e69aa4e",
+      "base": "fa616623d9a2eb556326e57357ffe44c7640568c",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "updated_at": "2026-12-30T16:02:32Z",
+      "mergeable": true,
+      "mergeable_state": "blocked"
+    },
+    {
+      "key": "rs821",
+      "url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/821",
+      "number": 821,
+      "head": "9e79d6f274c666138279c3d4969b59a7fba28c6a",
+      "base": "a7ae05f69be87f20512536073cd023bfe6f8671f",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "updated_at": "2026-12-30T15:50:28Z",
+      "mergeable": true,
+      "mergeable_state": "behind"
+    },
+    {
+      "key": "rs826",
+      "url": "https://api.github.com/repos/edithatogo/repository-standards/pulls/826",
+      "number": 826,
+      "head": "19ede11a49f817e919d132cd7191ae763c0077a5",
+      "base": "fa616623d9a2eb556326e57357ffe44c7640568c",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "updated_at": "2026-12-30T15:59:17Z",
+      "mergeable": true,
+      "mergeable_state": "blocked"
+    },
+    {
+      "key": "ml92",
+      "url": "https://api.github.com/repos/edithatogo/models_lang/pulls/92",
+      "number": 92,
+      "head": "bfa080443d75666719fc586b7cc2e08e61aedd5d",
+      "base": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "updated_at": "2026-12-30T11:57:59Z",
+      "mergeable": true,
+      "mergeable_state": "blocked"
+    },
+    {
+      "key": "ml93",
+      "url": "https://api.github.com/repos/edithatogo/models_lang/pulls/93",
+      "number": 93,
+      "head": "a4e1f56faa399cc5a27340169bf3a2fb307215df",
+      "base": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "updated_at": "2026-12-30T15:06:47Z",
+      "mergeable": true,
+      "mergeable_state": "blocked"
+    }
+  ],
+  "receiving": "Unreceived in this observation; fresh checks and source-specific acceptance remain necessary.",
+  "cost_control_gate": "Resolved in preserved prior receipt; no paid review requested."
+}

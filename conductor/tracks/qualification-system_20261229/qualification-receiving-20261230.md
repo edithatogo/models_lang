@@ -1,11 +1,14 @@
 # Qualification receiving and execution — 30 December 2026
 
 This updates QS-01–QS-06 and C1–C7 without changing their original criteria.
+Baseline: models_lang PR91, `8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2`,
 Historical reconstruction baseline: models_lang PR91, `8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2`,
 tree `393110bf3b89666db8817a2acd7937bd4419fa2b`. Historical interrupted
 worktrees were unavailable. Current implementation is reconstructed from
 received source and the [durable handoff](https://github.com/edithatogo/models_lang/pull/91#issuecomment-8194317572);
 missing bytes or independent reviews are not claimed recovered.
+
+## Completed D03 report
 
 ## Actual PR92 receiving — 31 December 2026 AEST
 
@@ -97,6 +100,7 @@ Authored labels and post-collection exploratory intervals do not qualify a task.
 source8284, attempt1, passed its offline guard and failed native job163222395001.
 It retains6 completed,1 failed and57 unattempted arms of64. DFlash2 has3/16
 complete pairs with matching original token/stop counters; DSpark was unattempted.
+The additive records are failed and blocked. All20 previous records remain
 PR92 received the two additive records as failed and blocked. All20 previous records remain
 unchanged:22 functional records,9 passed,8 failed,5 blocked; zero task-qualified
 or deployment-authorised configurations.
@@ -116,6 +120,8 @@ rule rejects that ambiguity. Later zero exit, cleanup and rest do not erase it.
 No memory overrun or harmless retirement is inferred. Diagnostic preparation
 keeps acceptance/resource/cleanup rules unchanged. The AMD EPYC7763 host differs
 from earlier Intel hosts; complete repetition and speed benefit remain open.
+
+## Public reference preparation
 
 ## Reviewed held vision and diagnostic source
 
@@ -161,6 +167,32 @@ tolerances and claim-specific sample size remain open. No model is scored.
 Independent source review passed19 PAWS tests and56 overlapping dataset tests.
 Local acquisition returned HTTP403. The [manual workflow](../../../.github/workflows/paws-wiki-preparation.yml)
 is limited to two fixed hash-checked public archives,64 development cases,
+received main/attempt1 and a ten-minute public CPU job. After receiving, dispatch
+with `acquire=true`, verify and preserve the original artifact before expiry.
+Acquisition alone does not resolve scientific qualification holds.
+
+## Receiving, licensing and administration
+
+[Repository Standards PR805](https://github.com/edithatogo/repository-standards/pull/805)
+reviews the one exact PR91 receiving checksum. Candidate80976bc9 has independently
+reviewed tree `d42fdc90db30414c47a5eef781306ba52d27fa9d`. All451 preceding
+registry entries, scanner rules/limits and12 action runtime files are preserved.
+Root independently passed12 source/receiving tests; author passed60 overlapping
+tests. The complete local5,093-test suite has three unchanged AF_UNIX failures
+from executor EPERM. Hosted gates and actual central receiving are required
+before the consumer action repin; the evaluator identity stays frozen.
+
+Separate whole-history scanning still has113 blocking occurrences/112 distinct
+fingerprints in the original f075554 receipt. Static digest-field classification
+does not reproduce all preimages; registry capacity is insufficient for112
+ordinary records. These need separate source-based review and representation
+work. This narrow correction does not claim a clean whole-history scan.
+
+The owner's prior Apache2.0 choice is applied to original code through LICENSE,
+package metadata and the [licensing scope](../../../docs/licensing.md).
+Third-party models/data/runtime/evidence keep their terms. Package0.7.1 retains
+zero core dependencies and four CLI entries. Release destination/provenance and
+publication remain distinct decisions; source preparation is not publication.
 received main/attempt1 and a ten-minute public CPU job. Any authorised acquisition
 must use that received condition with `acquire=true`; verify and preserve its
 original artifact before expiry. No acquisition is performed by this reconciliation.
@@ -269,6 +301,8 @@ the `edithatogo` owner, with `always` mode. The [original observed ruleset](evid
 records the exact-main target, active enforcement and GitHub Actions app15368
 binding for all four checks. Ordinary PR receiving still requires actual checks.
 
+All seven downstream heads and three inspected HF archive revisions remain
+unchanged. Two consumers are archived. Metadata-only OIDC does not permit raw
 At the retained downstream audit, all seven inspected heads and three inspected
 HF archive revisions were unchanged; two consumers were archived. This is a
 dated observation, not a fresh downstream audit. Metadata-only OIDC does not permit raw
@@ -278,6 +312,9 @@ repin or consumer deployment is introduced.
 The [thirteen-row programme status](programme-status-20261229.json) preserves
 owners/dependencies/criteria and exact next acceptance. Real-checkpoint
 OpenVINO/ONNX, native PyLate durability, matched retrieval and adaptation remain
+unexecuted. Held vision/sampled source needs review and actual-source activation.
+The first independent benign task-qualified consumer profile remains the
+scientific priority; source and functional checks cannot substitute for it.
 unexecuted. Held vision source is independently reviewed; its current-source receiving, separate actual-source activation and native execution remain open. Sampled remains held.
 The first independent benign task-qualified consumer profile remains the
 scientific priority; source and functional checks cannot substitute for it.

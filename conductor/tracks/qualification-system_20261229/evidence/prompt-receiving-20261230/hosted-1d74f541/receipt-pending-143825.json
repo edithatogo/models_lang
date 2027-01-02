@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "bounded_read_only_current_head_hosted_observation",
+  "status": "pending_hosted_validation",
+  "repository": "edithatogo/models_lang",
+  "pull_request": 93,
+  "published_head": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+  "actual_test_merge": "5ee298189ae1ad4a3207a66ec53f971da388f2f0",
+  "shared_tree": "2df77f434287a89f2879ff1ae873a637a222fc8a",
+  "observation_started_utc": "2026-12-30 14:28:41 UTC",
+  "observation_ended_utc": "2026-12-30 14:38:25 UTC",
+  "query": {
+    "repository": "edithatogo/models_lang",
+    "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+    "event": "pull_request"
+  },
+  "observed_run_count": 14,
+  "targets": [
+    {
+      "id": 52769947838,
+      "name": "Prompt ranking development stage",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947838/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947838/logs",
+      "workflow_id": 474452677,
+      "jobs": [
+        {
+          "id": 163331886607,
+          "name": "inventory",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947838,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 52769947910,
+      "name": "Prompt qualification development stage",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947910/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947910/logs",
+      "workflow_id": 474452679,
+      "jobs": [
+        {
+          "id": 163331887113,
+          "name": "inventory",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947910,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": 52769947906,
+      "name": "Offline validation",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 74,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947906/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947906/logs",
+      "workflow_id": 472463971,
+      "jobs": [
+        {
+          "id": 163331886248,
+          "name": "Offline validation",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947906,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "artifacts": []
+    }
+  ],
+  "completed_jobs": [
+    {
+      "run_id": 52769947733,
+      "workflow": "Package compatibility",
+      "job_id": 163331886168,
+      "name": "Package (windows-2025, Python 3.13)",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52769947714,
+      "workflow": "Liquid D03 reviewed CPU canary",
+      "job_id": 163331886377,
+      "name": "frozen-preflight",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52769947714,
+      "workflow": "Liquid D03 reviewed CPU canary",
+      "job_id": 163335191263,
+      "name": "bounded-native-d03",
+      "conclusion": "skipped"
+    },
+    {
+      "run_id": 52769947707,
+      "workflow": "Nemotron reviewed CPU canary",
+      "job_id": 163331885087,
+      "name": "offline-guards",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52769947707,
+      "workflow": "Nemotron reviewed CPU canary",
+      "job_id": 163334230047,
+      "name": "reviewed-native-cpu-canary",
+      "conclusion": "skipped"
+    }
+  ],
+  "new_stage_native_execution_enabled_in_published_source": false,
+  "new_stage_native_jobs_skip_status": "not_yet_listed; inventory_jobs_remain_queued",
+  "native_execution_observed": false,
+  "native_execution_performed_by_reviewer": false,
+  "local_model_or_benchmark_scoring_performed": false,
+  "remote_mutations_performed": false,
+  "reruns_or_cancellations_requested": false,
+  "local_998_test_1571_subtest_gate_remains_separate": true,
+  "preserved_artifact_ids": [
+    18249855264
+  ],
+  "preserved_decoded_job_logs": [
+    163331886168,
+    163331885087,
+    163331886377
+  ],
+  "log_representation": "GitHub connector decoded string saved as UTF-8 without normalization; not claimed to be original transport bytes",
+  "limitations": [
+    "The three target jobs remain queued at this cutoff; no hosted success or failure is claimed for them.",
+    "New native jobs are disabled in the published source and not yet listed as skipped because inventories remain queued.",
+    "This time-bound pending receipt is preserved even if later observations complete."
+  ]
+}

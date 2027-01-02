@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "repository_standards_pr814_hosted_policy_validation",
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 814,
+  "candidate_source_revision": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+  "candidate_source_tree": "95958630bdc9671b392c1f1e468dc1fe366fd720",
+  "actual_checkout_revision": "d7a9ea913fe662652cb2e5fa84cc666092e8a5d7",
+  "actual_checkout_tree": "95958630bdc9671b392c1f1e468dc1fe366fd720",
+  "checkout_ref": "refs/pull/814/merge",
+  "ordered_checkout_parents": [
+    "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3",
+    "2367c1a70462c600456c9c3be3c5908fa5cf5a71"
+  ],
+  "candidate_and_checkout_trees_identical": true,
+  "checkout_binding": {
+    "proof": "The original job log identifies the exact PR test merge. GitHub commit metadata reports the same complete tree for the candidate and test merge. The original coverage-validation member independently binds that test merge.",
+    "checkout_lines": [
+      "2026-12-30T14:37:37.6540235Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d7a9ea913fe662652cb2e5fa84cc666092e8a5d7:refs/remotes/pull/814/merge",
+      "2026-12-30T14:37:38.4320936Z HEAD is now at d7a9ea9 Merge 2367c1a70462c600456c9c3be3c5908fa5cf5a71 into 527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3"
+    ],
+    "local_candidate_identity": {
+      "attempted": true,
+      "available": true,
+      "candidate_tree_verified": "95958630bdc9671b392c1f1e468dc1fe366fd720",
+      "source": "existing_local_git_object"
+    }
+  },
+  "policy_job": {
+    "run_id": 52769106176,
+    "run_attempt": 1,
+    "job_id": 163329006814,
+    "url": "https://github.com/edithatogo/repository-standards/actions/runs/52769106176/job/163329006814",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-30T14:37:35Z",
+    "completed_at": "2026-12-30T14:41:26Z",
+    "test_summary": {
+      "cpu_sum_duration_s": 752.0185,
+      "crashes": 0,
+      "errors": 0,
+      "failures": 0,
+      "modules_failed": 0,
+      "modules_passed": 392,
+      "modules_total": 392,
+      "skipped": 155,
+      "tests_run": 5198,
+      "timeouts": 0,
+      "wall_duration_s": 188.9217
+    },
+    "python_version": "3.15.1",
+    "total_duration_s": 192.281
+  },
+  "parent_workflow_status_at_collection": {
+    "id": 52769106176,
+    "status": "queued",
+    "conclusion": null,
+    "head_sha": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+    "run_attempt": 1
+  },
+  "other_policy_jobs": [
+    {
+      "id": 163329007321,
+      "name": "community-standards",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 163340337345,
+      "name": "policy-coverage",
+      "status": "queued",
+      "conclusion": null
+    }
+  ],
+  "gates_snapshot": {
+    "path": "gates-snapshot.json",
+    "sha256": "67f571be66bdf921d6fec9fdfb5defbabe3bcb7a7df829711b1f641f1e8965fb",
+    "observation_clock_utc": "2026-12-30 14:44:24 UTC",
+    "diagnosis_performed": false
+  },
+  "original_artifacts": [
+    {
+      "artifact_id": 18250132235,
+      "artifact_name": "policy-test-result-52769106176-1",
+      "github_digest": "sha256:9792e0739f0fae2c0ef83e403ab7d07ca33d2e2664146a7b691bb4cd24e0f06d",
+      "original_zip": {
+        "path": "policy-test-result-52769106176-1.zip",
+        "bytes": 7292,
+        "sha256": "9792e0739f0fae2c0ef83e403ab7d07ca33d2e2664146a7b691bb4cd24e0f06d"
+      },
+      "members": [
+        {
+          "path": "policy-gate.json",
+          "bytes": 89858,
+          "sha256": "59a604b460f1bb232f326855e9e2c9317ccfdf99c4b865cecb7b9cbde52f2b4f"
+        }
+      ]
+    },
+    {
+      "artifact_id": 18249801792,
+      "artifact_name": "policy-coverage-52769106176-1",
+      "github_digest": "sha256:677cca8afe82debeecf30ebd8fe930aea5d6ce2bc6bc3ee6f49cfe2d82599fd8",
+      "original_zip": {
+        "path": "policy-coverage-52769106176-1.zip",
+        "bytes": 182976,
+        "sha256": "677cca8afe82debeecf30ebd8fe930aea5d6ce2bc6bc3ee6f49cfe2d82599fd8"
+      },
+      "members": [
+        {
+          "path": "coverage.xml",
+          "bytes": 2901640,
+          "sha256": "dd268bf84d8e5c774c83cf4fb3e9359f9beacbe38e21ba413c2b4d87a4c49625"
+        },
+        {
+          "path": "coverage-validation.json",
+          "bytes": 82544,
+          "sha256": "bbaf25e43387209dee6d9c9f06d2946c6fa5ea7cf465662d847eb4993ab0a9a0"
+        }
+      ]
+    }
+  ],
+  "decoded_job_log": {
+    "path": "job-163329006814.log.gz",
+    "bytes": 10985,
+    "sha256": "8f1c2c6659d731bb771cd65d3e548ceadbb7fede89487838ebeaeb96d68b1e18",
+    "decoded_bytes": 54665,
+    "decoded_sha256": "bb66f6ab87642403dd648775e07c1ad888b718d90dd131b6d3d3a110a20a3ed9",
+    "encoding": "utf-8",
+    "compression": "gzip_mtime_0"
+  },
+  "collection_completed_at": "2026-12-30T14:46:24.604646+00:00",
+  "limitations": [
+    "The full policy-gate job passed with 155 reported skips; the parent workflow still had a downstream policy-coverage job queued at collection.",
+    "At the recorded snapshot CodeQL and privacy passed; Enrolled Python security, Native starter (node), and Native starter (docs) failed. This collection records statuses without diagnosing or waiving those gates.",
+    "No model inference, benchmark scoring, protected receiving, consumer adoption or overall all-gates-pass result is claimed."
+  ],
+  "native_model_calls": 0,
+  "source_changes": false,
+  "remote_mutations": false
+}

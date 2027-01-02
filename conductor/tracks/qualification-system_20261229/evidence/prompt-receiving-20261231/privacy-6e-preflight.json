@@ -1,0 +1,555 @@
+{
+  "schema_version": "1.0",
+  "tool": "agent_preflight",
+  "mode": "changed-only",
+  "base_ref": "6e36c6625f44ea7da4313156b36c53cbe7f5ea97",
+  "effective_base_ref": "6e36c6625f44ea7da4313156b36c53cbe7f5ea97",
+  "generated_at": "2026-12-30T15:21:11+00:00",
+  "python_executable": "/workspace/scratch/68392748755f/repository-standards/.venv/bin/python",
+  "python_version": "3.15.1",
+  "changed_files": [
+    ".github/workflows/merge-conflict-pr-target.yml",
+    ".github/workflows/merge-conflict-reconcile.yml",
+    ".github/workflows/privacy-guard-tests.yml",
+    "conductor/tracks.md",
+    "conductor/tracks/dataset_catalogue_20261226/index.md",
+    "conductor/tracks/dataset_catalogue_20261226/metadata.json",
+    "conductor/tracks/dataset_catalogue_20261226/plan.md",
+    "conductor/tracks/frontier_03_managed_remediation_20261113/metadata.json",
+    "conductor/tracks/frontier_03_managed_remediation_20261113/plan.md",
+    "conductor/tracks/frontier_03_managed_remediation_20261113/spec.md",
+    "conductor/tracks/frontier_06_agent_assurance_20261113/conflict-detection-first-20261229.md",
+    "conductor/tracks/frontier_06_agent_assurance_20261113/metadata.json",
+    "conductor/tracks/frontier_06_agent_assurance_20261113/plan.md",
+    "conductor/tracks/frontier_06_agent_assurance_20261113/spec.md",
+    "conductor/tracks/frontier_07_observability_certification_20261113/cf-f-service-qualification-20261230.md",
+    "conductor/tracks/frontier_07_observability_certification_20261113/evidence/cf-f-20261230/pending-isolation.json",
+    "conductor/tracks/frontier_07_observability_certification_20261113/metadata.json",
+    "conductor/tracks/frontier_07_observability_certification_20261113/plan.md",
+    "conductor/tracks/frontier_07_observability_certification_20261113/spec.md",
+    "conductor/tracks/privacy_secrets_rollout_20261110/plan.md",
+    "privacy/models-lang-prompt-source-review-20261230.json",
+    "privacy/models-lang-prompt-source-review-20261230.md",
+    "privacy/reviewed-findings.json",
+    "privacy/reviewed-findings.md",
+    "privacy/reviewed-merge-copies.json",
+    "scripts/dataset_catalogue.py",
+    "scripts/merge_conflict_enroll.py",
+    "scripts/merge_conflict_github.py",
+    "scripts/merge_conflict_wakeups.py",
+    "scripts/secrets_scan.py",
+    "tests/test_dataset_catalogue.py",
+    "tests/test_f03_continuation_compatibility.py",
+    "tests/test_merge_conflict_github.py",
+    "tests/test_merge_conflict_pending.py",
+    "tests/test_models_lang_metadata_review.py",
+    "tests/test_models_lang_native_receiving_review.py",
+    "tests/test_privacy_prompt_source_workflow.py",
+    "tests/test_secrets_digitalequity_review.py",
+    "tests/test_secrets_glkvm_producer_prerequisite.py",
+    "tests/test_secrets_glkvm_source_review.py",
+    "tests/test_secrets_models_lang_d03_receiving_review.py",
+    "tests/test_secrets_models_lang_d03_source_review.py",
+    "tests/test_secrets_models_lang_greedy_receiving.py",
+    "tests/test_secrets_models_lang_prompt_source_review.py",
+    "tests/test_secrets_models_lang_sampled_review.py",
+    "tests/test_secrets_scan.py"
+  ],
+  "routing": {
+    "clean_stdlib_tests": true,
+    "blob_pin_integrity": true,
+    "workflow_hygiene": true,
+    "conductor_coherence": true,
+    "compileall_and_diff": true,
+    "modified_pinned_files": []
+  },
+  "overall_status": "pass",
+  "passed": true,
+  "total_duration_s": 20.329,
+  "checks": [
+    {
+      "name": "clean_stdlib_tests",
+      "status": "pass",
+      "applicable": true,
+      "duration_s": 13.6301,
+      "detail": "16/16 isolated test module(s) passed",
+      "items": [
+        {
+          "target": "tests/test_dataset_catalogue.py",
+          "module": "test_dataset_catalogue",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 16,
+          "duration_s": 0.5802,
+          "detail": "Ran 16 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_f03_continuation_compatibility.py",
+          "module": "test_f03_continuation_compatibility",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 8,
+          "duration_s": 0.6388,
+          "detail": "Ran 8 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_merge_conflict_github.py",
+          "module": "test_merge_conflict_github",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 62,
+          "duration_s": 0.9852,
+          "detail": "Ran 62 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_merge_conflict_pending.py",
+          "module": "test_merge_conflict_pending",
+          "isolation_mode": "policy_guarded",
+          "approved_deps": [
+            "fastjsonschema",
+            "yaml"
+          ],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 9,
+          "duration_s": 1.1751,
+          "detail": "Ran 9 tests under isolated policy-guarded Python (-I -W error, approved=fastjsonschema,yaml)"
+        },
+        {
+          "target": "tests/test_models_lang_metadata_review.py",
+          "module": "test_models_lang_metadata_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 12,
+          "duration_s": 0.8869,
+          "detail": "Ran 12 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_models_lang_native_receiving_review.py",
+          "module": "test_models_lang_native_receiving_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 3,
+          "duration_s": 0.4857,
+          "detail": "Ran 3 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_privacy_prompt_source_workflow.py",
+          "module": "test_privacy_prompt_source_workflow",
+          "isolation_mode": "policy_guarded",
+          "approved_deps": [
+            "yaml"
+          ],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 9,
+          "duration_s": 0.7521,
+          "detail": "Ran 9 tests under isolated policy-guarded Python (-I -W error, approved=yaml)"
+        },
+        {
+          "target": "tests/test_secrets_digitalequity_review.py",
+          "module": "test_secrets_digitalequity_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 5,
+          "duration_s": 0.6845,
+          "detail": "Ran 5 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_glkvm_producer_prerequisite.py",
+          "module": "test_secrets_glkvm_producer_prerequisite",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 3,
+          "duration_s": 0.5178,
+          "detail": "Ran 3 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_glkvm_source_review.py",
+          "module": "test_secrets_glkvm_source_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 6,
+          "duration_s": 0.5377,
+          "detail": "Ran 6 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_models_lang_d03_receiving_review.py",
+          "module": "test_secrets_models_lang_d03_receiving_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 4,
+          "duration_s": 0.6522,
+          "detail": "Ran 4 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_models_lang_d03_source_review.py",
+          "module": "test_secrets_models_lang_d03_source_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 8,
+          "duration_s": 0.5784,
+          "detail": "Ran 8 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_models_lang_greedy_receiving.py",
+          "module": "test_secrets_models_lang_greedy_receiving",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 7,
+          "duration_s": 0.6591,
+          "detail": "Ran 7 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_models_lang_prompt_source_review.py",
+          "module": "test_secrets_models_lang_prompt_source_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 10,
+          "duration_s": 0.6842,
+          "detail": "Ran 10 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_models_lang_sampled_review.py",
+          "module": "test_secrets_models_lang_sampled_review",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 7,
+          "duration_s": 0.5364,
+          "detail": "Ran 7 tests under isolated stdlib Python (-I -S -W error)"
+        },
+        {
+          "target": "tests/test_secrets_scan.py",
+          "module": "test_secrets_scan",
+          "isolation_mode": "stdlib_only",
+          "approved_deps": [],
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 47,
+          "duration_s": 2.635,
+          "detail": "Ran 47 tests under isolated stdlib Python (-I -S -W error)"
+        }
+      ]
+    },
+    {
+      "name": "blob_pin_integrity",
+      "status": "pass",
+      "applicable": true,
+      "duration_s": 1.2107,
+      "detail": "17/17 blob-pin/integrity check(s) passed",
+      "items": [
+        {
+          "kind": "blob_pin",
+          "target": ".github/workflows/inventory-telemetry-coverage.yml",
+          "status": "pass",
+          "actual_sha": "ccdd8f6979d72e960dac57c962dd000e50a6f614",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": ".github/workflows/model-catalogue-surveillance.yml",
+          "status": "pass",
+          "actual_sha": "c6761a05c6c8cdabcf61d85eb7d1d36adc3b9f9d",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": ".github/workflows/pr-integration-plan.yml",
+          "status": "pass",
+          "actual_sha": "055b592a37855995789daeb528558b1ba2732053",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/bounded_process.py",
+          "status": "pass",
+          "actual_sha": "920ce8ee81d9bd5c15dbb5fa73e95926884c48eb",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/free_inference.py",
+          "status": "pass",
+          "actual_sha": "d538884c57ce5a548b9320a1c726da876b5dabb5",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/inventory_coverage.py",
+          "status": "pass",
+          "actual_sha": "86b5442179f513358dbc33c7f7fb6564c6919dda",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/model_candidate_review.py",
+          "status": "pass",
+          "actual_sha": "dc2efee50d958fc2dc1ea76168bb9e6ac20fb114",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/model_catalogue_watch.py",
+          "status": "pass",
+          "actual_sha": "b2dbd23985a8d87799541941c6208ef3173b020e",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/paired_maintenance_evaluation.py",
+          "status": "pass",
+          "actual_sha": "439044bfb1be025ecc52f6c8178a07388385ecfa",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/pr_integration_plan.py",
+          "status": "pass",
+          "actual_sha": "27a07585bd9fcea7e7665154285a973b78ffa24e",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "tests/test_free_inference.py",
+          "status": "pass",
+          "actual_sha": "a3bcbe52ebe7d202b2cd49d0db64b883a376e52f",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "tests/test_inventory_coverage.py",
+          "status": "pass",
+          "actual_sha": "7785e17e520f28e3a6f82a811f082294a67898de",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "tests/test_model_catalogue_watch.py",
+          "status": "pass",
+          "actual_sha": "a4e7c20dfe5d6786ee0bc7142e15b25457e65ce2",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "tests/test_pr_integration_plan.py",
+          "status": "pass",
+          "actual_sha": "e8fe87cdbfae7e1fdeeffbb76e0b677860b60124",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "target": "tests/test_inventory_coverage_receipt.py",
+          "module": "test_inventory_coverage_receipt",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 13,
+          "duration_s": 0.401,
+          "detail": "Ran 13 tests (-W error)",
+          "kind": "integrity_test"
+        },
+        {
+          "target": "tests/test_model_catalogue_evidence.py",
+          "module": "test_model_catalogue_evidence",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 20,
+          "duration_s": 0.3689,
+          "detail": "Ran 20 tests (-W error)",
+          "kind": "integrity_test"
+        },
+        {
+          "target": "tests/test_registry_integrity.py",
+          "module": "test_registry_integrity",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 8,
+          "duration_s": 0.4366,
+          "detail": "Ran 8 tests (-W error)",
+          "kind": "integrity_test"
+        }
+      ]
+    },
+    {
+      "name": "workflow_hygiene",
+      "status": "pass",
+      "applicable": true,
+      "duration_s": 3.1321,
+      "detail": "5/5 workflow hygiene check(s) passed",
+      "items": [
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/merge-conflict-pr-target.yml",
+          "status": "pass",
+          "external_uses": 1,
+          "detail": "All 1 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/merge-conflict-reconcile.yml",
+          "status": "pass",
+          "external_uses": 1,
+          "detail": "All 1 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "kind": "action_sha_syntax",
+          "target": ".github/workflows/privacy-guard-tests.yml",
+          "status": "pass",
+          "external_uses": 5,
+          "detail": "All 5 external uses pinned to 40-char lowercase SHA"
+        },
+        {
+          "target": "tests/test_ci_trigger_hygiene.py",
+          "module": "test_ci_trigger_hygiene",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 6,
+          "duration_s": 1.818,
+          "detail": "Ran 6 tests (-W error)",
+          "kind": "workflow_test"
+        },
+        {
+          "target": "tests/test_workflow_pin_coherence.py",
+          "module": "test_workflow_pin_coherence",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 7,
+          "duration_s": 1.3133,
+          "detail": "Ran 7 tests (-W error)",
+          "kind": "workflow_test"
+        }
+      ]
+    },
+    {
+      "name": "conductor_coherence",
+      "status": "pass",
+      "applicable": true,
+      "duration_s": 2.0398,
+      "detail": "4/4 Conductor coherence check(s) passed",
+      "items": [
+        {
+          "kind": "conductor_views_audit",
+          "target": "scripts/sync_conductor_views.py",
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.0895,
+          "findings": [],
+          "detail": "audit_conductor clean (0 findings across 26 track(s))"
+        },
+        {
+          "kind": "conductor_runtime_audit",
+          "target": "scripts/conductor_runtime.py",
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.0735,
+          "errors": [],
+          "detail": "conductor_runtime.audit clean (0 errors)"
+        },
+        {
+          "target": "tests/test_conductor_runtime.py",
+          "module": "test_conductor_runtime",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 16,
+          "duration_s": 1.4261,
+          "detail": "Ran 16 tests (-W error)",
+          "kind": "conductor_test"
+        },
+        {
+          "target": "tests/test_sync_conductor_views.py",
+          "module": "test_sync_conductor_views",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 12,
+          "duration_s": 0.4498,
+          "detail": "Ran 12 tests (-W error)",
+          "kind": "conductor_test"
+        }
+      ]
+    },
+    {
+      "name": "compileall_and_diff",
+      "status": "pass",
+      "applicable": true,
+      "duration_s": 0.287,
+      "detail": "4/4 compileall/diff check(s) passed",
+      "items": [
+        {
+          "kind": "compileall",
+          "targets": [
+            "scripts/dataset_catalogue.py",
+            "scripts/merge_conflict_enroll.py",
+            "scripts/merge_conflict_github.py",
+            "scripts/merge_conflict_wakeups.py",
+            "scripts/secrets_scan.py",
+            "tests/test_dataset_catalogue.py",
+            "tests/test_f03_continuation_compatibility.py",
+            "tests/test_merge_conflict_github.py",
+            "tests/test_merge_conflict_pending.py",
+            "tests/test_models_lang_metadata_review.py",
+            "tests/test_models_lang_native_receiving_review.py",
+            "tests/test_privacy_prompt_source_workflow.py",
+            "tests/test_secrets_digitalequity_review.py",
+            "tests/test_secrets_glkvm_producer_prerequisite.py",
+            "tests/test_secrets_glkvm_source_review.py",
+            "tests/test_secrets_models_lang_d03_receiving_review.py",
+            "tests/test_secrets_models_lang_d03_source_review.py",
+            "tests/test_secrets_models_lang_greedy_receiving.py",
+            "tests/test_secrets_models_lang_prompt_source_review.py",
+            "tests/test_secrets_models_lang_sampled_review.py",
+            "tests/test_secrets_scan.py"
+          ],
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.247,
+          "detail": "Compiled 21 Python target(s) cleanly"
+        },
+        {
+          "kind": "git_diff_check_worktree",
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.0079,
+          "detail": "Clean whitespace check"
+        },
+        {
+          "kind": "git_diff_check_cached",
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.0126,
+          "detail": "Clean whitespace check"
+        },
+        {
+          "kind": "git_diff_check_branch",
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.0141,
+          "detail": "Clean whitespace check"
+        }
+      ]
+    }
+  ]
+}

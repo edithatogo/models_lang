@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "current_hosted_privacy_failure",
+  "repository": "edithatogo/models_lang",
+  "pull_request": 93,
+  "source_revision": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+  "tested_merge_revision": "5ee298189ae1ad4a3207a66ec53f971da388f2f0",
+  "tree": "2df77f434287a89f2879ff1ae873a637a222fc8a",
+  "run_id": 52769947730,
+  "job_id": 163331886098,
+  "run_attempt": 1,
+  "conclusion": "failure",
+  "producer_revision": "b1b84b5fe892f0646165605695c799158357ba30",
+  "decoded_log": {
+    "path": "privacy-job-163331886098-failed.log.gz",
+    "decoded_bytes": 159822,
+    "decoded_sha256": "5b849877b20cde4d3b87fbb347f92f742838329d0ac458d504785aa444a43537",
+    "lossless_storage": "gzip with mtime0",
+    "original_transport_archive_claimed": false
+  },
+  "gitleaks_summary": {
+    "counts_by_rule": {
+      "generic-api-key": 1418
+    },
+    "detected_finding_count": 1418,
+    "finding_count": 1418,
+    "mode": "commit_range",
+    "reviewed_nonsecret_count": 0,
+    "scanner": "gitleaks",
+    "status": "findings",
+    "summary_truncated": true
+  },
+  "presidio_summary": {
+    "advisory_findings": 2522,
+    "blocking_findings": 0,
+    "coverage_complete": false,
+    "engine": "presidio",
+    "files_scanned": 213,
+    "files_selected": 264,
+    "findings_omitted": 0,
+    "limitations": [
+      "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+      "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+      "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+      "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+    ],
+    "profile": "repository",
+    "reviewed_nonidentifier_count": 0,
+    "schema_version": 1,
+    "scope": "changed",
+    "skipped_count": 51,
+    "skipped_counts_by_reason": {
+      "binary": 51
+    },
+    "skipped_omitted": 0,
+    "status": "incomplete"
+  },
+  "owner_dependencies": [
+    "https://github.com/edithatogo/repository-standards/pull/805",
+    "https://github.com/edithatogo/repository-standards/pull/819",
+    "https://github.com/edithatogo/models_lang/pull/92"
+  ],
+  "next_action": "Receive the reviewed privacy producer through protected gates, adopt its actual received revision, then require a fresh current-source consumer privacy pass. Preserve original artifacts and matching/refusal rules.",
+  "original_artifact_bytes_changed": false,
+  "scanner_policy_weakened": false,
+  "failure_waived": false,
+  "native_model_calls": 0
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/models_lang",
+  "candidate_revision": "a4e1f56faa399cc5a27340169bf3a2fb307215df",
+  "entries": {
+    "candidate": {
+      "source_url": "https://api.github.com/repos/edithatogo/models_lang/git/commits/a4e1f56faa399cc5a27340169bf3a2fb307215df",
+      "commit": "a4e1f56faa399cc5a27340169bf3a2fb307215df",
+      "tree": "a124b2107481f2a3f9df60e77de47e87ef4a0425",
+      "parents": [
+        "1d74f54101d3c6c8df316f658bbd9689243eebb5"
+      ],
+      "authored_at": "2026-12-30T15:05:32Z",
+      "committed_at": "2026-12-30T15:05:32Z"
+    },
+    "checkout": {
+      "source_url": "https://api.github.com/repos/edithatogo/models_lang/git/commits/fbce2357f947c0015fbc4b415a90bacc350ad781",
+      "commit": "fbce2357f947c0015fbc4b415a90bacc350ad781",
+      "tree": "a124b2107481f2a3f9df60e77de47e87ef4a0425",
+      "parents": [
+        "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+        "a4e1f56faa399cc5a27340169bf3a2fb307215df"
+      ],
+      "authored_at": "2026-12-30T15:05:37Z",
+      "committed_at": "2026-12-30T15:05:37Z"
+    },
+    "pr92-head": {
+      "source_url": "https://api.github.com/repos/edithatogo/models_lang/git/commits/bfa080443d75666719fc586b7cc2e08e61aedd5d",
+      "commit": "bfa080443d75666719fc586b7cc2e08e61aedd5d",
+      "tree": "a097cca7a892f37b42c4733380a16650464b7d50",
+      "parents": [
+        "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2"
+      ],
+      "authored_at": "2026-12-30T11:57:28Z",
+      "committed_at": "2026-12-30T11:57:28Z"
+    }
+  }
+}

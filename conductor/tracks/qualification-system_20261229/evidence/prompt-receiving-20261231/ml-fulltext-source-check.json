@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "kind": "local_inert_software_validation",
+  "command": ".venv/bin/python tools/check.py",
+  "exit_code": 0,
+  "tests_passed": 1009,
+  "subtests_passed": 1594,
+  "skips": 10,
+  "warnings": 2,
+  "test_seconds": 85.1,
+  "strict_typed_modules": 8,
+  "native_calls": 0,
+  "actual_historical_cohort_scoring": false,
+  "four_reviewed_sources": {
+    "training/historical_ranking_fulltext.py": {
+      "bytes": 19950,
+      "sha256": "072bbfe3aaed7857b822d36f946863148587b497cdb9cbe73d27b31b113182de"
+    },
+    "training/tests/test_historical_ranking_fulltext.py": {
+      "bytes": 15927,
+      "sha256": "c2bcea4448de2b6946ba190d470b5c5b252ca588ea5c149783e12a0464c5b08a"
+    },
+    "docs/historical-ranking-fulltext.md": {
+      "bytes": 5087,
+      "sha256": "37b8c6d2f3c39b56da4ca51e93e8f6cde355964ed6e0d9cc2c016e5e8b7cad2a"
+    },
+    ".github/workflows/offline-tests.yml": {
+      "bytes": 3618,
+      "sha256": "94da5e8f09da204436c77ae3b522021d572ea1e880078f2cddc9a3671f1f8bc4"
+    }
+  },
+  "log": "ml-fulltext-source-check.log.gz",
+  "scope": "Complete local source test command before later receipt/documentation additions. Exact final integration still requires hosted CI."
+}

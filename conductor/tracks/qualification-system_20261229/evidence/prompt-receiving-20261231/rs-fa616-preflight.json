@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0",
+  "tool": "agent_preflight",
+  "mode": "changed-only",
+  "base_ref": "fa616623d9a2eb556326e57357ffe44c7640568c",
+  "effective_base_ref": "fa616623d9a2eb556326e57357ffe44c7640568c",
+  "generated_at": "2026-12-30T15:55:53+00:00",
+  "python_executable": "/workspace/scratch/68392748755f/repository-standards/.venv/bin/python",
+  "python_version": "3.15.1",
+  "changed_files": [
+    "conductor/tracks/dataset_catalogue_20261226/index.md",
+    "conductor/tracks/dataset_catalogue_20261226/metadata.json",
+    "conductor/tracks/dataset_catalogue_20261226/plan.md",
+    "conductor/tracks/dataset_catalogue_20261226/qualification.md",
+    "profiles/opengrep-frozen-admissions.json",
+    "profiles/security-scanners.json"
+  ],
+  "routing": {
+    "clean_stdlib_tests": false,
+    "blob_pin_integrity": true,
+    "workflow_hygiene": false,
+    "conductor_coherence": true,
+    "compileall_and_diff": true,
+    "modified_pinned_files": []
+  },
+  "overall_status": "pass",
+  "passed": true,
+  "total_duration_s": 3.5046,
+  "checks": [
+    {
+      "name": "clean_stdlib_tests",
+      "status": "not_applicable",
+      "applicable": false,
+      "duration_s": 0.0,
+      "detail": "No tests/test_*.py files touched",
+      "items": []
+    },
+    {
+      "name": "blob_pin_integrity",
+      "status": "pass",
+      "applicable": true,
+      "duration_s": 1.3573,
+      "detail": "17/17 blob-pin/integrity check(s) passed",
+      "items": [
+        {
+          "kind": "blob_pin",
+          "target": ".github/workflows/inventory-telemetry-coverage.yml",
+          "status": "pass",
+          "actual_sha": "ccdd8f6979d72e960dac57c962dd000e50a6f614",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": ".github/workflows/model-catalogue-surveillance.yml",
+          "status": "pass",
+          "actual_sha": "c6761a05c6c8cdabcf61d85eb7d1d36adc3b9f9d",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": ".github/workflows/pr-integration-plan.yml",
+          "status": "pass",
+          "actual_sha": "055b592a37855995789daeb528558b1ba2732053",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/bounded_process.py",
+          "status": "pass",
+          "actual_sha": "920ce8ee81d9bd5c15dbb5fa73e95926884c48eb",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/free_inference.py",
+          "status": "pass",
+          "actual_sha": "d538884c57ce5a548b9320a1c726da876b5dabb5",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/inventory_coverage.py",
+          "status": "pass",
+          "actual_sha": "86b5442179f513358dbc33c7f7fb6564c6919dda",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/model_candidate_review.py",
+          "status": "pass",
+          "actual_sha": "dc2efee50d958fc2dc1ea76168bb9e6ac20fb114",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/model_catalogue_watch.py",
+          "status": "pass",
+          "actual_sha": "b2dbd23985a8d87799541941c6208ef3173b020e",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/paired_maintenance_evaluation.py",
+          "status": "pass",
+          "actual_sha": "439044bfb1be025ecc52f6c8178a07388385ecfa",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "scripts/pr_integration_plan.py",
+          "status": "pass",
+          "actual_sha": "27a07585bd9fcea7e7665154285a973b78ffa24e",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "tests/test_free_inference.py",
+          "status": "pass",
+          "actual_sha": "a3bcbe52ebe7d202b2cd49d0db64b883a376e52f",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "tests/test_inventory_coverage.py",
+          "status": "pass",
+          "actual_sha": "7785e17e520f28e3a6f82a811f082294a67898de",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "tests/test_model_catalogue_watch.py",
+          "status": "pass",
+          "actual_sha": "a4e7c20dfe5d6786ee0bc7142e15b25457e65ce2",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "kind": "blob_pin",
+          "target": "tests/test_pr_integration_plan.py",
+          "status": "pass",
+          "actual_sha": "e8fe87cdbfae7e1fdeeffbb76e0b677860b60124",
+          "detail": "Git blob SHA-1 matches PRODUCER_PINS"
+        },
+        {
+          "target": "tests/test_inventory_coverage_receipt.py",
+          "module": "test_inventory_coverage_receipt",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 13,
+          "duration_s": 0.4806,
+          "detail": "Ran 13 tests (-W error)",
+          "kind": "integrity_test"
+        },
+        {
+          "target": "tests/test_model_catalogue_evidence.py",
+          "module": "test_model_catalogue_evidence",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 20,
+          "duration_s": 0.396,
+          "detail": "Ran 20 tests (-W error)",
+          "kind": "integrity_test"
+        },
+        {
+          "target": "tests/test_registry_integrity.py",
+          "module": "test_registry_integrity",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 8,
+          "duration_s": 0.4772,
+          "detail": "Ran 8 tests (-W error)",
+          "kind": "integrity_test"
+        }
+      ]
+    },
+    {
+      "name": "workflow_hygiene",
+      "status": "not_applicable",
+      "applicable": false,
+      "duration_s": 0.0,
+      "detail": "No workflows or action manifests touched",
+      "items": []
+    },
+    {
+      "name": "conductor_coherence",
+      "status": "pass",
+      "applicable": true,
+      "duration_s": 2.0966,
+      "detail": "4/4 Conductor coherence check(s) passed",
+      "items": [
+        {
+          "kind": "conductor_views_audit",
+          "target": "scripts/sync_conductor_views.py",
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.1116,
+          "findings": [],
+          "detail": "audit_conductor clean (0 findings across 26 track(s))"
+        },
+        {
+          "kind": "conductor_runtime_audit",
+          "target": "scripts/conductor_runtime.py",
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.0915,
+          "errors": [],
+          "detail": "conductor_runtime.audit clean (0 errors)"
+        },
+        {
+          "target": "tests/test_conductor_runtime.py",
+          "module": "test_conductor_runtime",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 16,
+          "duration_s": 1.3831,
+          "detail": "Ran 16 tests (-W error)",
+          "kind": "conductor_test"
+        },
+        {
+          "target": "tests/test_sync_conductor_views.py",
+          "module": "test_sync_conductor_views",
+          "status": "pass",
+          "returncode": 0,
+          "tests_run": 12,
+          "duration_s": 0.5094,
+          "detail": "Ran 12 tests (-W error)",
+          "kind": "conductor_test"
+        }
+      ]
+    },
+    {
+      "name": "compileall_and_diff",
+      "status": "pass",
+      "applicable": true,
+      "duration_s": 0.0262,
+      "detail": "4/4 compileall/diff check(s) passed",
+      "items": [
+        {
+          "kind": "compileall",
+          "targets": [],
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.0,
+          "detail": "No touched Python files to compile"
+        },
+        {
+          "kind": "git_diff_check_worktree",
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.0066,
+          "detail": "Clean whitespace check"
+        },
+        {
+          "kind": "git_diff_check_cached",
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.0045,
+          "detail": "Clean whitespace check"
+        },
+        {
+          "kind": "git_diff_check_branch",
+          "status": "pass",
+          "returncode": 0,
+          "duration_s": 0.0104,
+          "detail": "Clean whitespace check"
+        }
+      ]
+    }
+  ]
+}

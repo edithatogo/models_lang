@@ -1,0 +1,14 @@
+test_artifact_is_pinned_and_contains_only_the_safe_log_and_summary (test_privacy_prompt_source_workflow.PromptSourceWorkflowTests.test_artifact_is_pinned_and_contains_only_the_safe_log_and_summary) ... ok
+test_checkout_identity_mismatch_cannot_receive_a_success_summary (test_privacy_prompt_source_workflow.PromptSourceWorkflowTests.test_checkout_identity_mismatch_cannot_receive_a_success_summary) ... ok
+test_exact_23_successes_produce_only_safe_counts_and_source_bindings (test_privacy_prompt_source_workflow.PromptSourceWorkflowTests.test_exact_23_successes_produce_only_safe_counts_and_source_bindings) ... ok
+test_existing_permissions_runtime_timeout_and_discovery_remain (test_privacy_prompt_source_workflow.PromptSourceWorkflowTests.test_existing_permissions_runtime_timeout_and_discovery_remain) ... ok
+test_explicit_source_and_binary_are_bound_after_generic_discovery (test_privacy_prompt_source_workflow.PromptSourceWorkflowTests.test_explicit_source_and_binary_are_bound_after_generic_discovery) ... ok
+test_fetch_refuses_an_existing_source_directory (test_privacy_prompt_source_workflow.PromptSourceWorkflowTests.test_fetch_refuses_an_existing_source_directory) ... ok
+test_fetch_uses_only_immutable_public_refs_and_complete_history (test_privacy_prompt_source_workflow.PromptSourceWorkflowTests.test_fetch_uses_only_immutable_public_refs_and_complete_history) ... ok
+test_missing_tests_skips_failures_and_errors_fail_the_actual_result_gate (test_privacy_prompt_source_workflow.PromptSourceWorkflowTests.test_missing_tests_skips_failures_and_errors_fail_the_actual_result_gate) ... ok
+test_unavailable_merge_ref_fails_without_fallback_or_checkout (test_privacy_prompt_source_workflow.PromptSourceWorkflowTests.test_unavailable_merge_ref_fails_without_fallback_or_checkout) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.547s
+
+OK

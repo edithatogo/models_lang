@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "additive_receipt_storage_verification",
+  "implementation_revision": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+  "original_manifests_preserved_byte_for_byte": [
+    {
+      "path": "receiving-manifest.json",
+      "sha256": "9c68cc0a0bf459271cce6ce81af00a869f6a1e27a2a6a5ee0090cc4a4e1befef"
+    },
+    {
+      "path": "receiving-manifest-v2.json",
+      "sha256": "d5e59fe04716f171c80729de3f769b056ce6f938289826f303ef310f858255cc"
+    },
+    {
+      "path": "receiving-manifest-v3.json",
+      "sha256": "deecaa9a34355ef0012e2f3523fc67f63c95524d689dd1bbc20e2c801db08f03"
+    }
+  ],
+  "historical_manifest_entries_verified": [
+    75,
+    84,
+    172
+  ],
+  "new_nested_manifest_entries_verified": {
+    "hosted-1d74f541": 26,
+    "hosted-rs2367c1a": 11,
+    "privacy-producer-819/hosted-a8918c20": 23
+  },
+  "sha256sums_file": "hosted-1d74f541/SHA256SUMS",
+  "sha256sums_verified": true,
+  "decoded_log_storage_map": "hosted-1d74f541/decoded-log-storage.json",
+  "decoded_log_roundtrips_verified": true,
+  "non_prompt_programme_objects_and_original_serialization_unchanged": true,
+  "model_inference": false,
+  "actual_model_or_annotation_scoring": false,
+  "new_task_qualification": false,
+  "scope": "File identities, lengths, decoding and metadata preservation only; original native artifacts and reported metrics are not regenerated."
+}

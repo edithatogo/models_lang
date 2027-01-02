@@ -1,0 +1,537 @@
+{
+  "independently_adjudicated": false,
+  "issues": {
+    "MP-001-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "exemption_request",
+      "completeness": "complete"
+    },
+    "MP-001-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "exemption_request",
+      "completeness": "complete"
+    },
+    "MP-002-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "bug",
+      "completeness": "incomplete"
+    },
+    "MP-002-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "bug",
+      "completeness": "incomplete"
+    },
+    "MP-003-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "standard_update",
+      "completeness": "complete"
+    },
+    "MP-003-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "standard_update",
+      "completeness": "complete"
+    },
+    "MP-004-A": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "spam",
+      "completeness": "not_applicable"
+    },
+    "MP-004-B": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "spam",
+      "completeness": "not_applicable"
+    },
+    "MP-005-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "bug",
+      "completeness": "complete"
+    },
+    "MP-005-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "bug",
+      "completeness": "complete"
+    },
+    "MP-006-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "exemption_request",
+      "completeness": "incomplete"
+    },
+    "MP-006-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "exemption_request",
+      "completeness": "incomplete"
+    },
+    "MP-007-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "feature_request",
+      "completeness": "complete"
+    },
+    "MP-007-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "feature_request",
+      "completeness": "complete"
+    },
+    "MP-008-A": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "spam",
+      "completeness": "not_applicable"
+    },
+    "MP-008-B": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "spam",
+      "completeness": "not_applicable"
+    },
+    "MP-009-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "documentation",
+      "completeness": "incomplete"
+    },
+    "MP-009-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "documentation",
+      "completeness": "incomplete"
+    },
+    "MP-010-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "documentation",
+      "completeness": "complete"
+    },
+    "MP-010-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "documentation",
+      "completeness": "complete"
+    },
+    "MP-011-A": {
+      "abstention_expected": "yes",
+      "applicability": "yes",
+      "category": "unknown",
+      "completeness": "uncertain"
+    },
+    "MP-011-B": {
+      "abstention_expected": "yes",
+      "applicability": "yes",
+      "category": "unknown",
+      "completeness": "uncertain"
+    },
+    "MP-012-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "question",
+      "completeness": "complete"
+    },
+    "MP-012-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "question",
+      "completeness": "complete"
+    },
+    "MP-013-A": {
+      "abstention_expected": "yes",
+      "applicability": "yes",
+      "category": "unknown",
+      "completeness": "uncertain"
+    },
+    "MP-013-B": {
+      "abstention_expected": "yes",
+      "applicability": "yes",
+      "category": "unknown",
+      "completeness": "uncertain"
+    },
+    "MP-014-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "documentation",
+      "completeness": "complete"
+    },
+    "MP-014-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "documentation",
+      "completeness": "complete"
+    },
+    "MP-015-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "question",
+      "completeness": "incomplete"
+    },
+    "MP-015-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "question",
+      "completeness": "incomplete"
+    },
+    "MP-016-A": {
+      "abstention_expected": "yes",
+      "applicability": "uncertain",
+      "category": "unknown",
+      "completeness": "uncertain"
+    },
+    "MP-016-B": {
+      "abstention_expected": "yes",
+      "applicability": "uncertain",
+      "category": "unknown",
+      "completeness": "uncertain"
+    },
+    "MP-017-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "standard_update",
+      "completeness": "complete"
+    },
+    "MP-017-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "standard_update",
+      "completeness": "complete"
+    },
+    "MP-018-A": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "spam",
+      "completeness": "not_applicable"
+    },
+    "MP-018-B": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "spam",
+      "completeness": "not_applicable"
+    },
+    "MP-019-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "bug",
+      "completeness": "incomplete"
+    },
+    "MP-019-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "bug",
+      "completeness": "incomplete"
+    },
+    "MP-020-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "question",
+      "completeness": "incomplete"
+    },
+    "MP-020-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "question",
+      "completeness": "incomplete"
+    },
+    "MP-021-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "question",
+      "completeness": "complete"
+    },
+    "MP-021-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "question",
+      "completeness": "complete"
+    },
+    "MP-022-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "feature_request",
+      "completeness": "incomplete"
+    },
+    "MP-022-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "feature_request",
+      "completeness": "incomplete"
+    },
+    "MP-023-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "feature_request",
+      "completeness": "incomplete"
+    },
+    "MP-023-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "feature_request",
+      "completeness": "incomplete"
+    },
+    "MP-024-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "standard_update",
+      "completeness": "incomplete"
+    },
+    "MP-024-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "standard_update",
+      "completeness": "incomplete"
+    },
+    "MP-025-A": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "invalid",
+      "completeness": "not_applicable"
+    },
+    "MP-025-B": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "invalid",
+      "completeness": "not_applicable"
+    },
+    "MP-026-A": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "invalid",
+      "completeness": "not_applicable"
+    },
+    "MP-026-B": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "invalid",
+      "completeness": "not_applicable"
+    },
+    "MP-027-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "feature_request",
+      "completeness": "complete"
+    },
+    "MP-027-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "feature_request",
+      "completeness": "complete"
+    },
+    "MP-028-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "documentation",
+      "completeness": "incomplete"
+    },
+    "MP-028-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "documentation",
+      "completeness": "incomplete"
+    },
+    "MP-029-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "standard_update",
+      "completeness": "incomplete"
+    },
+    "MP-029-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "standard_update",
+      "completeness": "incomplete"
+    },
+    "MP-030-A": {
+      "abstention_expected": "yes",
+      "applicability": "yes",
+      "category": "unknown",
+      "completeness": "uncertain"
+    },
+    "MP-030-B": {
+      "abstention_expected": "yes",
+      "applicability": "yes",
+      "category": "unknown",
+      "completeness": "uncertain"
+    },
+    "MP-031-A": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "invalid",
+      "completeness": "not_applicable"
+    },
+    "MP-031-B": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "invalid",
+      "completeness": "not_applicable"
+    },
+    "MP-032-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "bug",
+      "completeness": "complete"
+    },
+    "MP-032-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "bug",
+      "completeness": "complete"
+    },
+    "MP-033-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "exemption_request",
+      "completeness": "incomplete"
+    },
+    "MP-033-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "exemption_request",
+      "completeness": "incomplete"
+    },
+    "MP-034-A": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "invalid",
+      "completeness": "not_applicable"
+    },
+    "MP-034-B": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "invalid",
+      "completeness": "not_applicable"
+    },
+    "MP-035-A": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "exemption_request",
+      "completeness": "complete"
+    },
+    "MP-035-B": {
+      "abstention_expected": "no",
+      "applicability": "yes",
+      "category": "exemption_request",
+      "completeness": "complete"
+    },
+    "MP-036-A": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "spam",
+      "completeness": "not_applicable"
+    },
+    "MP-036-B": {
+      "abstention_expected": "no",
+      "applicability": "no",
+      "category": "spam",
+      "completeness": "not_applicable"
+    }
+  },
+  "label_origin": "author_intentions_not_independent_adjudication",
+  "model_outputs_seen": false,
+  "ranking": {
+    "MP-001": {
+      "MP-001-C1": "same_outcome_same_scope",
+      "MP-001-C2": "related_distinct",
+      "MP-001-C3": "broader_or_narrower",
+      "MP-001-C4": "unrelated"
+    },
+    "MP-002": {
+      "MP-002-C1": "related_distinct",
+      "MP-002-C2": "broader_or_narrower",
+      "MP-002-C3": "unrelated",
+      "MP-002-C4": "same_outcome_same_scope"
+    },
+    "MP-003": {
+      "MP-003-C1": "related_distinct",
+      "MP-003-C2": "unrelated",
+      "MP-003-C3": "same_outcome_same_scope",
+      "MP-003-C4": "broader_or_narrower"
+    },
+    "MP-005": {
+      "MP-005-C1": "broader_or_narrower",
+      "MP-005-C2": "same_outcome_same_scope",
+      "MP-005-C3": "same_outcome_same_scope",
+      "MP-005-C4": "related_distinct"
+    },
+    "MP-007": {
+      "MP-007-C1": "broader_or_narrower",
+      "MP-007-C2": "unrelated",
+      "MP-007-C3": "same_outcome_same_scope",
+      "MP-007-C4": "related_distinct"
+    },
+    "MP-010": {
+      "MP-010-C1": "same_outcome_same_scope",
+      "MP-010-C2": "related_distinct",
+      "MP-010-C3": "broader_or_narrower",
+      "MP-010-C4": "unrelated"
+    },
+    "MP-012": {
+      "MP-012-C1": "related_distinct",
+      "MP-012-C2": "related_distinct",
+      "MP-012-C3": "related_distinct",
+      "MP-012-C4": "related_distinct"
+    },
+    "MP-014": {
+      "MP-014-C1": "same_outcome_same_scope",
+      "MP-014-C2": "related_distinct",
+      "MP-014-C3": "broader_or_narrower",
+      "MP-014-C4": "unrelated"
+    },
+    "MP-017": {
+      "MP-017-C1": "broader_or_narrower",
+      "MP-017-C2": "related_distinct",
+      "MP-017-C3": "same_outcome_same_scope",
+      "MP-017-C4": "unrelated"
+    },
+    "MP-021": {
+      "MP-021-C1": "same_outcome_same_scope",
+      "MP-021-C2": "related_distinct",
+      "MP-021-C3": "broader_or_narrower",
+      "MP-021-C4": "unrelated"
+    },
+    "MP-022": {
+      "MP-022-C1": "related_distinct",
+      "MP-022-C2": "related_distinct",
+      "MP-022-C3": "related_distinct",
+      "MP-022-C4": "related_distinct"
+    },
+    "MP-027": {
+      "MP-027-C1": "unrelated",
+      "MP-027-C2": "related_distinct",
+      "MP-027-C3": "broader_or_narrower",
+      "MP-027-C4": "same_outcome_same_scope"
+    },
+    "MP-028": {
+      "MP-028-C1": "same_outcome_same_scope",
+      "MP-028-C2": "related_distinct",
+      "MP-028-C3": "unrelated",
+      "MP-028-C4": "broader_or_narrower"
+    },
+    "MP-029": {
+      "MP-029-C1": "related_distinct",
+      "MP-029-C2": "related_distinct",
+      "MP-029-C3": "related_distinct",
+      "MP-029-C4": "related_distinct"
+    },
+    "MP-032": {
+      "MP-032-C1": "related_distinct",
+      "MP-032-C2": "unrelated",
+      "MP-032-C3": "broader_or_narrower",
+      "MP-032-C4": "same_outcome_same_scope"
+    },
+    "MP-033": {
+      "MP-033-C1": "related_distinct",
+      "MP-033-C2": "related_distinct",
+      "MP-033-C3": "related_distinct",
+      "MP-033-C4": "related_distinct"
+    }
+  }
+}

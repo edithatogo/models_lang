@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "pull_request": "https://github.com/edithatogo/repository-standards/pull/819",
+  "source_revision": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
+  "source_tree": "d2389f9bbe94b1da188fb7cc66738a69dbfd5d77",
+  "parents": [
+    "bece7ad6715e221c784009b771fda8700c464b7e",
+    "64fb891226b20ba401fa3a8d7fc040df98f9d6d4",
+    "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3"
+  ],
+  "reviewed_original_paths_unchanged": 18,
+  "reviewed_hosted_coverage_paths_added": 2,
+  "exact_incoming_paths": 34,
+  "preflight_passed": true,
+  "hosted_result": "pending",
+  "protected_receiving": false,
+  "new_native_model_execution": false
+}

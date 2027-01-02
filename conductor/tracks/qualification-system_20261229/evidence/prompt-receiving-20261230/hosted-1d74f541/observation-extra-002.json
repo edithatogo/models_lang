@@ -1,0 +1,96 @@
+{
+  "observed_at": "2026-12-30 14:43:38 UTC",
+  "run": {
+    "id": 52769947906,
+    "name": "Offline validation",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+    "event": "pull_request",
+    "run_attempt": 1,
+    "created_at": "2026-12-30T14:27:28Z",
+    "updated_at": "2026-12-30T14:43:00Z",
+    "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52769947906"
+  },
+  "jobs": [
+    {
+      "id": 163331886248,
+      "name": "Offline validation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52769947906,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Install lightweight validation dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Validate source, active tests and typed package",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Measure blinded agent reference agreement",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Preserve reference agreement report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18249791892,
+      "name": "prompt-reference-agreement-52769947906-1",
+      "size_in_bytes": 2473,
+      "url": "https://api.github.com/repos/edithatogo/models_lang/actions/artifacts/18249791892",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/models_lang/actions/artifacts/18249791892/zip",
+      "expired": false,
+      "created_at": "2026-12-30T14:42:57Z",
+      "expires_at": "2027-01-29T14:42:57Z",
+      "updated_at": "2026-12-30T14:42:57Z",
+      "digest": "sha256:cbb5f355d8ddd318fde8f76ccf22394c58f9b0f45ed92cf00ed3f21d63056d02",
+      "workflow_run": {
+        "id": 52769947906,
+        "repository_id": 1255096671,
+        "head_repository_id": 1255096671,
+        "head_branch": "feat/prompt-qualification-20261230",
+        "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5"
+      }
+    }
+  ]
+}

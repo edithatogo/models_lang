@@ -1,0 +1,193 @@
+{
+  "benchmark_scoring_performed": false,
+  "classification": "four manifest checksums independently recomputed; token-array and model-byte preimages absent from these archives",
+  "distinct_matched_value_digests": 323,
+  "files": [
+    {
+      "kind": "manifest",
+      "matched_value_recomputed_from_supplied_bytes": true,
+      "original_archive": "/workspace/scratch/68392748755f/models-evidence/d03-wave-replay/archives/base.zip",
+      "original_archive_sha256": "19d82ded86301f09c009179b9200cd3839dcb5589ee18ed18c609e6987c50996",
+      "original_bytes_equal": true,
+      "original_member": "d03-wave-base-52557266059/manifest.json",
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-base-52557266059/manifest.json",
+      "preimage_bytes": 52007,
+      "preimage_path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-base-52557266059/tokenization.json",
+      "source_blob": "15dabb12d78ef5c0bfeaf2efbde6f44b774a77b4",
+      "source_bytes": 431,
+      "source_commit": "8a66f716147604cb2480d91886b415f8c298e343",
+      "source_lines": 1,
+      "source_sha256": "6c9d4dfe098e4895c83e4c997ace730f8ca53ea066385ca35ffa891c073132aa"
+    },
+    {
+      "kind": "tokenization",
+      "matched_value_recomputed_from_supplied_bytes": false,
+      "original_archive": "/workspace/scratch/68392748755f/models-evidence/d03-wave-replay/archives/base.zip",
+      "original_archive_sha256": "19d82ded86301f09c009179b9200cd3839dcb5589ee18ed18c609e6987c50996",
+      "original_bytes_equal": true,
+      "original_member": "d03-wave-base-52557266059/tokenization.json",
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-base-52557266059/tokenization.json",
+      "source_blob": "69838e3167175ce0d44dfb31583707a6d0c2c662",
+      "source_bytes": 52007,
+      "source_commit": "8a66f716147604cb2480d91886b415f8c298e343",
+      "source_lines": 1,
+      "source_sha256": "4ee45e6ccf709b565c7fca166e7f9e1d154a98af1a431acf8a25f0c1d2d25fe4"
+    },
+    {
+      "kind": "manifest",
+      "matched_value_recomputed_from_supplied_bytes": true,
+      "original_archive": "/workspace/scratch/68392748755f/models-evidence/d03-wave-replay/archives/pairs.zip",
+      "original_archive_sha256": "bdd83b8b66384fa73f969e6c320accefbe4b458e25dcf3b08d47525d3abd7201",
+      "original_bytes_equal": true,
+      "original_member": "d03-wave-pairs-52557266059/manifest.json",
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-pairs-52557266059/manifest.json",
+      "preimage_bytes": 36465,
+      "preimage_path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-pairs-52557266059/tokenization.json",
+      "source_blob": "397ea940a198a372baf621e8ba3f01a65bf6f682",
+      "source_bytes": 431,
+      "source_commit": "8a66f716147604cb2480d91886b415f8c298e343",
+      "source_lines": 1,
+      "source_sha256": "ca5e5fbf0dd474fcd5f5d385208eaaf69d2b7a487607eaaba9bb6c57b301ff29"
+    },
+    {
+      "kind": "tokenization",
+      "matched_value_recomputed_from_supplied_bytes": false,
+      "original_archive": "/workspace/scratch/68392748755f/models-evidence/d03-wave-replay/archives/pairs.zip",
+      "original_archive_sha256": "bdd83b8b66384fa73f969e6c320accefbe4b458e25dcf3b08d47525d3abd7201",
+      "original_bytes_equal": true,
+      "original_member": "d03-wave-pairs-52557266059/tokenization.json",
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-pairs-52557266059/tokenization.json",
+      "source_blob": "43c9fe415040c6697b0dae10087c259175b7b74b",
+      "source_bytes": 36465,
+      "source_commit": "8a66f716147604cb2480d91886b415f8c298e343",
+      "source_lines": 1,
+      "source_sha256": "caf5e7129f3d80361909f321e97e0dde7adb190b86cf35bdcb56426aa0b6b40e"
+    },
+    {
+      "kind": "manifest",
+      "matched_value_recomputed_from_supplied_bytes": true,
+      "original_archive": "/workspace/scratch/68392748755f/models-evidence/d03-wave-replay/archives/pairs.zip",
+      "original_archive_sha256": "bdd83b8b66384fa73f969e6c320accefbe4b458e25dcf3b08d47525d3abd7201",
+      "original_bytes_equal": true,
+      "original_member": "d03-wave-rank-52557266059/manifest.json",
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-rank-52557266059/manifest.json",
+      "preimage_bytes": 65457,
+      "preimage_path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-rank-52557266059/tokenization.json",
+      "source_blob": "d9c290ab83c1452471cbffa60e247d293d0c908c",
+      "source_bytes": 348,
+      "source_commit": "8a66f716147604cb2480d91886b415f8c298e343",
+      "source_lines": 1,
+      "source_sha256": "23929aea135bb712a9465014265848613dea2b63d99114f4d6870f82654bfb83"
+    },
+    {
+      "kind": "manifest",
+      "matched_value_recomputed_from_supplied_bytes": true,
+      "original_archive": "/workspace/scratch/68392748755f/models-evidence/d03-wave-replay/archives/rubric.zip",
+      "original_archive_sha256": "58f1a3e7ec396c1c10a08eafac5e450a7200b189283a3640ec336fe91f648d6d",
+      "original_bytes_equal": true,
+      "original_member": "d03-wave-rubric-52557266059/manifest.json",
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-rubric-52557266059/manifest.json",
+      "preimage_bytes": 52006,
+      "preimage_path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-rubric-52557266059/tokenization.json",
+      "source_blob": "3d479927de07f4ed470cb4ccec53df352a298d65",
+      "source_bytes": 431,
+      "source_commit": "8a66f716147604cb2480d91886b415f8c298e343",
+      "source_lines": 1,
+      "source_sha256": "8b56872bc620bda82857ae2ee2bf95415d9e1a393e58c8da9ad73068a4146bc8"
+    },
+    {
+      "kind": "tokenization",
+      "matched_value_recomputed_from_supplied_bytes": false,
+      "original_archive": "/workspace/scratch/68392748755f/models-evidence/d03-wave-replay/archives/rubric.zip",
+      "original_archive_sha256": "58f1a3e7ec396c1c10a08eafac5e450a7200b189283a3640ec336fe91f648d6d",
+      "original_bytes_equal": true,
+      "original_member": "d03-wave-rubric-52557266059/tokenization.json",
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-rubric-52557266059/tokenization.json",
+      "source_blob": "b31e1340b1ea76f60e0875317ed192cb57acea9e",
+      "source_bytes": 52006,
+      "source_commit": "8a66f716147604cb2480d91886b415f8c298e343",
+      "source_lines": 1,
+      "source_sha256": "8d1c473020a5051f18a75609cbdcc0eb975eff68b58fef757579c4053ae8fecf"
+    },
+    {
+      "kind": "historical-native-run",
+      "matched_value_recomputed_from_supplied_bytes": false,
+      "original_archive": "/workspace/scratch/68392748755f/models-evidence/liquid-d03-cpu-evidence-52467004338-1.zip",
+      "original_archive_sha256": "29e79cb1cb99262d1ac451c381d2b415d8b0d2c08fe29f70d15d306b51820372",
+      "original_bytes_equal": true,
+      "original_member": "native-run.json",
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52736793503/native-run.json",
+      "source_blob": "92ca9e1e821a5efbd83a73307a7398a4acf1c536",
+      "source_bytes": 103800,
+      "source_commit": "8a66f716147604cb2480d91886b415f8c298e343",
+      "source_lines": 1,
+      "source_sha256": "816019af934718990f1c78c2cc50faf7730f14b48fe5077b8b95de81eccd6b35"
+    }
+  ],
+  "model_execution_performed": false,
+  "model_reference_provenance": {
+    "archived_asset_preimage": false,
+    "asset_bytes": 1049617728,
+    "asset_filename": "d1-2B-Q4_0.gguf",
+    "exact_immutable_constant_equal": true,
+    "field": "RUNTIME_REFERENCE.model_asset.sha256",
+    "independent_asset_digest_recomputation": false,
+    "matched_value_sha256": "f72ee982191fda90a7b68b7268b644a14e0123b4f031868b8eb5e00472dd2578",
+    "path": "training/decision_models/liquid_issue_canary.py",
+    "source_bytes": 15563,
+    "source_commit": "5283a57a15b4ccd49cf71257a57f9d15f67b8011",
+    "source_sha256": "6bbeda352d68604bd4a85c4163ed8cf46e130da0b32c184dcbe0545f8b1cdcae"
+  },
+  "original_evidence_modified": false,
+  "producer_function_provenance": [
+    {
+      "content_digest_expression_verified": true,
+      "function": "tokenize_bundle",
+      "function_source_sha256": "ac75ca6ac332b27104ca4d5b31b4e1c09a96ff32182d4213c421aae5a92de468",
+      "limitation": "Source-role evidence only. Exact historical ordered token-array preimages are absent; this check does not recompute any recorded vector digest.",
+      "original_run_id": "52467004338",
+      "path": "training/decision_models/liquid_cpu_canary.py",
+      "retained_token_fields": [
+        "name",
+        "prompt_sha256",
+        "token_vector_sha256",
+        "token_count"
+      ],
+      "role": "Hash output of local tokenize response array; no authentication role in this immutable producer function",
+      "source_bytes": 51548,
+      "source_commit": "5283a57a15b4ccd49cf71257a57f9d15f67b8011",
+      "source_sha256": "7f3191ffc5fba2f81f57cfbac0b8eaa2847039c2f06a42ebccdafeaee79c5450",
+      "token_array_retained": false
+    },
+    {
+      "content_digest_expression_verified": true,
+      "function": "count_prompt_tokens",
+      "function_source_sha256": "d2bbb5f724f7d54edb56a9e431fca36cd595338222bbce4a63499a2653cd8441",
+      "limitation": "Source-role evidence only. Exact historical ordered token-array preimages are absent; this check does not recompute any recorded vector digest.",
+      "original_run_id": "52557266059",
+      "path": "training/decision_models/liquid_cpu_canary.py",
+      "retained_token_fields": [
+        "name",
+        "prompt_sha256",
+        "token_vector_sha256",
+        "token_count"
+      ],
+      "role": "Hash output of local tokenize response array; no authentication role in this immutable producer function",
+      "source_bytes": 52249,
+      "source_commit": "35af8227bc62824fd2170e3965dbfaaa98e7fe7c",
+      "source_sha256": "6442ba0da5681f5f9b06769cffbf145165eade929ea57e094e6cafc09fb4c942",
+      "token_array_retained": false
+    }
+  ],
+  "recorded_field_populations": {
+    "model_asset_checksum": 1,
+    "producer_recorded_token_vector_checksum": 540,
+    "supplied_tokenization_file_checksum": 4
+  },
+  "retokenization_performed": false,
+  "review_disposition": "pending_independent_source_role_review",
+  "source_commit": "8a66f716147604cb2480d91886b415f8c298e343",
+  "source_parents": [
+    "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2"
+  ]
+}

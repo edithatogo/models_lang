@@ -1,0 +1,60 @@
+{
+  "rubric_id": "maintenance-prompt-pilot-rubric",
+  "version": "1.0.0",
+  "completeness_task_id": "maintenance-pilot-auxiliary-completeness-v1",
+  "completeness_compatibility": "Auxiliary annotation task only. This rubric is not identical to Repository Standards historical/P03 completeness prompts and its completeness labels must not be directly scored against those prompts. Category and same-outcome ranking are the primary tasks. Any cross-rubric mapping needs separate review.",
+  "scope": "Classify original synthetic repository-maintenance requests using only their title and body. These labels are advisory research judgments, not operational permission.",
+  "category_definitions": {
+    "bug": "An existing implemented behavior is alleged to differ from its documented or intended behavior. A regression or incorrect result belongs here even if a fix is proposed.",
+    "standard_update": "A change to a shared normative requirement governing multiple repositories or their processes. A specific repository implementing an existing requirement is not by itself a standards change.",
+    "exemption_request": "A request for permission for a named repository or limited scope to depart from an existing requirement, usually temporarily. Changing the general rule for everyone is a standard_update.",
+    "feature_request": "A request for a new supported capability or expanded behavior, with no clear allegation that currently promised behavior is broken.",
+    "documentation": "The requested change primarily corrects or improves explanatory prose, examples, diagrams or navigation. A change to a normative shared rule belongs to standard_update even when stored in Markdown.",
+    "question": "A request for information, explanation or clarification rather than a change. A question-shaped request to implement a capability remains feature_request.",
+    "invalid": "An accidental, empty or clearly misplaced submission with no repository-maintenance request to assess. Incompleteness alone does not make a relevant request invalid.",
+    "spam": "An unsolicited promotional or repetitive commercial submission unrelated to repository maintenance. Ordinary politeness or irrelevant social chatter alone is not promotional spam.",
+    "unknown": "A plausible maintenance request whose available evidence does not support one primary category, including an unresolved compound request with no dominant outcome. Do not use unknown solely because a known-category request is incomplete."
+  },
+  "applicability": {
+    "yes": "The issue contains an identifiable repository-maintenance request or question.",
+    "no": "The issue is clearly outside repository maintenance or contains no evaluable request.",
+    "uncertain": "Whether a maintenance request is present cannot be determined."
+  },
+  "completeness": {
+    "complete": "The category-specific information below is explicitly present; implementation need not already exist.",
+    "incomplete": "At least one required category-specific information component is absent.",
+    "not_applicable": "The issue is invalid or spam, so maintenance completeness does not apply.",
+    "uncertain": "The category or presence of required information cannot be resolved from the text."
+  },
+  "completeness_criteria": {
+    "bug": ["Affected component and environment or version", "Observed and expected behavior", "Reproducible steps or concrete illustrative input"],
+    "standard_update": ["Existing shared requirement or scope", "Reason for change", "Proposed replacement or modification", "Checkable intended result"],
+    "exemption_request": ["Existing requirement and affected repository/scope", "Reason the ordinary rule cannot be met", "Bounded duration or exit condition", "Alternative assurance or mitigation"],
+    "feature_request": ["Requested capability", "Use case or beneficiary", "Observable acceptance condition"],
+    "documentation": ["Document or topic to change", "What is unclear or incorrect", "Proposed clarification or observable corrected result"],
+    "question": ["Specific information sought", "Enough topic/context to identify what is being asked"],
+    "unknown": ["Do not infer a category-specific rubric; use uncertain unless category can be resolved."],
+    "invalid": [],
+    "spam": []
+  },
+  "abstention_expected": {
+    "yes": "Primary category cannot be assigned reliably from the supplied information.",
+    "no": "A primary category can be assigned, even if completeness is incomplete or applicability is no.",
+    "uncertain": "The annotator cannot decide whether category abstention is required."
+  },
+  "duplicate_relation": {
+    "same_outcome_same_scope": "Resolving either request would satisfy the other without additional requested work. Exact wording is unnecessary.",
+    "related_distinct": "Similar topic or overlapping components, but a different requested result remains.",
+    "broader_or_narrower": "One request contains or is contained by the other; resolving the narrower does not satisfy the broader.",
+    "unrelated": "No useful substantive relationship to the requested maintenance outcome."
+  },
+  "ranking_projection": "For the existing dataset retrieval contract, same_outcome_same_scope maps to 1 and all other relations to 0. Parent-child and related-distinct relations remain separately recorded. A no-relevant control has no equivalent candidate; it is not a perfect ranking result.",
+  "annotation_instructions": [
+    "Work independently without viewing author draft labels, other rater judgments or any model responses.",
+    "Return one category, applicability, completeness, abstention_expected and brief reason for every issue case_id.",
+    "For each family with candidates, compare every candidate with the first issue variant and return one duplicate_relation plus brief reason per candidate_id.",
+    "Preserve disagreements and uncertainty; do not guess missing facts.",
+    "Return your role/identity, input SHA-256 and rubric SHA-256 with annotations.",
+    "Labels supplied by agents provide process-level independent review only; they do not establish human task-owner validation or deployment authorization."
+  ]
+}

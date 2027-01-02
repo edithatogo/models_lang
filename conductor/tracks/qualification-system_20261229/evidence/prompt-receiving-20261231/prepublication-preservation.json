@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "historical_v4_files_verified": 247,
+  "v4_manifest_sha256": "80aa8cf52442585b05cec1ceafa815fccf4e6ab5d08ca84d15fb21e6aef43dd8",
+  "non_prompt_programme_objects_unchanged": true,
+  "native_stage_sources_workflows_catalogue_registry_and_historical_helpers_unchanged": true,
+  "new_diagnostic_source_scope": "four reviewed files; no model calls or actual cohort scoring locally",
+  "source_receiving_still_required": true
+}

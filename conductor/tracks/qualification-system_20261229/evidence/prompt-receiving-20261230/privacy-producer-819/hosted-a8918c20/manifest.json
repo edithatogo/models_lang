@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "privacy_producer_hosted_receipt_archive",
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 819,
+  "candidate_revision": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
+  "checkout_revision": "1938030ac0eb3d339e4573097f06310cb4120fff",
+  "checkout_tree": "d2389f9bbe94b1da188fb7cc66738a69dbfd5d77",
+  "receipt": "receipt.json",
+  "files": [
+    {
+      "path": "candidate-identity.json",
+      "bytes": 535,
+      "sha256": "a4383f685bb88e0a838857841cb3013061738c1f4c56fc26e8b80689cce7f263"
+    },
+    {
+      "path": "candidate-reviewed-file-bindings.json",
+      "bytes": 5855,
+      "sha256": "91f1a9b992d7196b908cf8da3217780f08a53310ef15c7b2497738c62c8b3cbf"
+    },
+    {
+      "path": "checkout-identity.json",
+      "bytes": 487,
+      "sha256": "1e547fe725d64f81943e327640071c61c81f869a292b78e1cc04bacd4a41a49a"
+    },
+    {
+      "path": "final-policy-jobs.json",
+      "bytes": 6750,
+      "sha256": "bc9e86119335e13c4e36754b748a271fdf96bf6eed789f125a6ba44b781341c6"
+    },
+    {
+      "path": "final-policy-run.json",
+      "bytes": 14208,
+      "sha256": "530572327fa150da58e4c6f74101b366ecf1b83978d3eec660d1a361baffad38"
+    },
+    {
+      "path": "final-privacy-jobs.json",
+      "bytes": 5521,
+      "sha256": "ea96a733c6b994a182cf1e82f7740f89deb3a210aeb7f398150c3bec7b8b7b08"
+    },
+    {
+      "path": "final-privacy-run.json",
+      "bytes": 14231,
+      "sha256": "61094b073e1d5ef2f6df6ce91bdb300b854732e31411b37b5ab254298c53dc66"
+    },
+    {
+      "path": "initial-policy-jobs.json",
+      "bytes": 1822,
+      "sha256": "bf58c0df902fea0ca2712ad88b820d84a7f791046178b0ac827669958ecf3d4b"
+    },
+    {
+      "path": "initial-policy-run.json",
+      "bytes": 14208,
+      "sha256": "ab07bb88e57a3e5c14ffc2a79f733fba95f239572f1d1da0a6d489c5f0944244"
+    },
+    {
+      "path": "initial-privacy-jobs.json",
+      "bytes": 1834,
+      "sha256": "917e839ed89f977344ba09e01338c11c1e50b58232e34c5a88f2a1bdff688a7a"
+    },
+    {
+      "path": "initial-privacy-run.json",
+      "bytes": 14223,
+      "sha256": "353397ae2c550de7a5547e00581dea12537997c74d8d3ca8d09479f695e79b5b"
+    },
+    {
+      "path": "job-163328410247.log.gz",
+      "bytes": 10914,
+      "sha256": "78186b052b9977cb84bb78507314736ac21889ceef726b61574c4b27890550f5",
+      "decoded_bytes": 54675,
+      "decoded_sha256": "7b29a392f78eb3363ff482a89c78b0f5c079930b76fa0168fe52b21a5d80fde7",
+      "encoding": "utf-8",
+      "compression": "gzip_mtime_0"
+    },
+    {
+      "path": "job-163328411071.log.gz",
+      "bytes": 22474,
+      "sha256": "3332e2e6c3483841b3b67f7cafe6ebd17b08c5c86ed98c1c84b47e3ed0a7e081",
+      "decoded_bytes": 116352,
+      "decoded_sha256": "79262ee87f340bbaa5de59d1dbf1bd8072cd38ff48b702017aae0d4f0b916c29",
+      "encoding": "utf-8",
+      "compression": "gzip_mtime_0"
+    },
+    {
+      "path": "models-lang-prompt-privacy-summary.json",
+      "bytes": 483,
+      "sha256": "6f3860341ac485158bc6638da2ea16793d10f4244657c510bc958dba013d3e94"
+    },
+    {
+      "path": "models-lang-prompt-privacy.log",
+      "bytes": 4405,
+      "sha256": "f7f1ee3d8999f92873893a830708a7d09cc6443f2503c55107119d7783cd928e"
+    },
+    {
+      "path": "models-lang-prompt-source-canary-52768930832-1.zip",
+      "bytes": 1523,
+      "sha256": "757e9b28acffc81d3c88fbbf7498674628d61847077f3dbbf43b508596fa1c03"
+    },
+    {
+      "path": "policy-artifact-metadata.json",
+      "bytes": 2274,
+      "sha256": "a2ace28b8ae0ff7266a4a0bc8616a0bed8e07c6a9f8325632c382ddedaa0f4b8"
+    },
+    {
+      "path": "policy-coverage-52768930896-1.zip",
+      "bytes": 181346,
+      "sha256": "7801bb9202b6cb8d0d46395e289992947ab6f27d62cae70c8d00fa7e6a2ac0e4"
+    },
+    {
+      "path": "policy-gate.json",
+      "bytes": 90354,
+      "sha256": "8a9a9936b61f2fa4161f1acc68d4a401eb59689e297552269fb3c0ec51928356"
+    },
+    {
+      "path": "policy-test-result-52768930896-1.zip",
+      "bytes": 7333,
+      "sha256": "45e04df64d3a4b202a683ea62291aa6e433107158edbfb13cbb535201b235e56"
+    },
+    {
+      "path": "privacy-artifact-metadata.json",
+      "bytes": 798,
+      "sha256": "f410118249a855366a8a8e6292fcda64a401f9b765c99a3c765e9e833c2a75c2"
+    },
+    {
+      "path": "queue-observations.json",
+      "bytes": 3009,
+      "sha256": "d058553abb32b8c3ee264036e1e862beaba1ab3d8992907bd9e7f115873edef7"
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 9369,
+      "sha256": "6e2bd415970a253bb202ec7f098dbe75c997980f982935a354444cb341f27fec"
+    }
+  ],
+  "file_count": 23,
+  "original_zip_bytes_verified_against_github_digests": 3,
+  "decoded_logs_preserved_losslessly": 2,
+  "exact_source_tests": {
+    "tests_run": 23,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "policy_test_summary": {
+    "cpu_sum_duration_s": 659.9517,
+    "crashes": 0,
+    "errors": 0,
+    "failures": 0,
+    "modules_failed": 0,
+    "modules_passed": 394,
+    "modules_total": 394,
+    "skipped": 165,
+    "tests_run": 5187,
+    "timeouts": 0,
+    "wall_duration_s": 165.7407
+  },
+  "no_model_execution": true,
+  "no_protected_receiving_claim": true
+}

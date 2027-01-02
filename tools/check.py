@@ -121,6 +121,10 @@ def main() -> int:
          "--manifest", "catalog/datasets/d03-development-20261229/manifest.json"],
         ["-m", "models_lang_decisions.dataset", "validate", "--root", ".",
          "--manifest", "catalog/datasets/d03-multicandidate-development-20261229/manifest.json"],
+        ["-m", "models_lang_decisions.dataset", "validate", "--root", ".",
+         "--manifest", "catalog/datasets/maintenance-prompt-qualification-20261230/manifest.json"],
+        ["-m", "models_lang_decisions.dataset", "validate", "--root", ".",
+         "--manifest", "catalog/datasets/maintenance-prompt-qualification-20261230/adjudicated-manifest-v1.1.0.json"],
         ["-m", "pytest", "-q", "tests", "training/tests"],
         ["-m", "mypy", "--strict", "src/models_lang_decisions"],
     ]

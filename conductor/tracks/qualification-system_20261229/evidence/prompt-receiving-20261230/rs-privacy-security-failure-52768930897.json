@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "kind": "original_hosted_failure_and_source_comparison",
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 819,
+  "source_revision": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
+  "actual_checkout": "1938030ac0eb3d339e4573097f06310cb4120fff",
+  "source_tree": "d2389f9bbe94b1da188fb7cc66738a69dbfd5d77",
+  "run_id": 52768930897,
+  "job_id": 163328411923,
+  "attempt": 1,
+  "conclusion": "failure",
+  "producer_revision": "e95df800eaa89dfe6962b955f3e6448e056d9493",
+  "artifact": {
+    "id": 18249361868,
+    "path": "rs-privacy-security-52768930897-1.zip",
+    "bytes": 3194,
+    "sha256": "a62bbb28637881dd6f8c6ccaa72e003cf12e5840afe5aecfa8bfce734eadad09",
+    "provider_digest_verified": true,
+    "original_bytes_preserved": true
+  },
+  "decoded_log": {
+    "path": "rs-privacy-security-job-163328411923-failed.log.gz",
+    "decoded_bytes": 30912,
+    "decoded_sha256": "724426d9d9c7a70bfa2239c097cea934f68fa7eb4e7486012437d0f079aebf14",
+    "transport_archive_claimed": false
+  },
+  "observed": {
+    "coverage": {
+      "scanned": 743,
+      "selected": 743,
+      "skipped": 0
+    },
+    "rule": {
+      "count": 4,
+      "fingerprint": "a440e90ca47cacf1234e9a88b8242b201124d9344f5cab9fbb60c45ba952dc90",
+      "reviewed_not_applicable_count": 3,
+      "rule_id": "python_exec_rule-exec-used",
+      "severity": "warning"
+    },
+    "inactive_admissions": 1,
+    "native_scanner_exit_code": 0,
+    "blocking_policy_verdict": "fail",
+    "resources": {
+      "elapsed_seconds": 21.016,
+      "peak_child_rss_kib": 296064,
+      "profile": "python-security",
+      "rss_scope": "maximum single child; not aggregate job memory"
+    }
+  },
+  "prior_exact_diagnosis": "rs-python-security-failure-52757700283.json",
+  "source_comparison": [
+    {
+      "path": "scripts/merge_conflict_launch.py",
+      "sha256": "10dfcbeac98b209e9d2279795c358373a12cc26ee308b200bb9dbad92b6cee21",
+      "equals_previous_diagnosed_source": true
+    },
+    {
+      "path": "scripts/merge_conflict_candidate.py",
+      "sha256": "ef8424bc047656b421704a2e057de40f9dfff40e843ddc6602fb0584cdeaf0e8",
+      "equals_previous_diagnosed_source": true
+    }
+  ],
+  "interpretation": "Current sanitized report omits finding paths. Its sole inactive exec admission and unchanged launcher/prerequisite bytes are consistent with the preserved prior exact loader-prerequisite diagnosis; no replacement diagnosis is inferred from a redacted path.",
+  "received_producer_renewal": "https://github.com/edithatogo/repository-standards/pull/817",
+  "consumer_adoption_owner": "https://github.com/edithatogo/repository-standards/pull/821",
+  "next_action": "Receive PR821 through its declared current-head gates, reconcile the received consumer pin, then obtain a fresh hosted enrolled result. Parent PR805 receiving is separate.",
+  "failure_waived": false,
+  "native_model_calls": 0
+}

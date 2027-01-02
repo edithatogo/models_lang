@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "purpose": "Lossless storage map for decoded connector logs, including the earlier .log names in preserved pending receipts.",
+  "decoded_representation": "Original connector-decoded strings encoded as UTF-8 without whitespace or newline normalization. These are not claimed as original HTTP transport bytes.",
+  "storage": "Deterministic gzip, compression level 9, mtime 0, no embedded filename. All decompressed bytes verified equal before removing the uncompressed working copies.",
+  "preserved_pending_files": [
+    {
+      "file": "receipt-pending-143825.json",
+      "sha256": "2da94ba4251ca32812e08f568412691684c93cc89e24a3e22a9723800b8f13a9"
+    },
+    {
+      "file": "README-pending-143825.md",
+      "sha256": "69d32b9dc176c06518dedeacd7ea6a4f2ced95cf9810776efcc52d92a56493d5"
+    }
+  ],
+  "original_zip_files_unchanged": {
+    "prompt-reference-agreement-52769947906-1.zip": "cbb5f355d8ddd318fde8f76ccf22394c58f9b0f45ed92cf00ed3f21d63056d02",
+    "liquid-d03-preflight-52769947714-1.zip": "777ad6d4875ee0d40cbda1da1ba9ae55f9bb1e7270226ea986d4b513cf366f86"
+  },
+  "logs": [
+    {
+      "referenced_decoded_file": "job-163331885087-nemotron-offline.log",
+      "stored_file": "job-163331885087-nemotron-offline.log.gz",
+      "decoded_bytes": 34820,
+      "decoded_sha256": "2e2f767d5795e5a2ba0b74fd49988b3ea4e4d6f1b6caab4c4c190a05fd736ee2",
+      "stored_bytes": 7200,
+      "stored_sha256": "9d81eb367e69d5e1d2d2eac936b237b5456075b9abe69a4f73c382e04a53507d",
+      "format": "gzip",
+      "gzip_mtime": 0,
+      "gzip_embedded_filename": null,
+      "lossless_roundtrip_verified": true
+    },
+    {
+      "referenced_decoded_file": "job-163331886168-package-windows.log",
+      "stored_file": "job-163331886168-package-windows.log.gz",
+      "decoded_bytes": 60802,
+      "decoded_sha256": "270f9cf214e65c39cc2562ebf4d9ebc0bc114ff54765b548988d6050e709aa5e",
+      "stored_bytes": 13092,
+      "stored_sha256": "a1afe746364b8c28dd5da3d49ab42ce9b04b9378571d0dc1091ffedb08f23ea2",
+      "format": "gzip",
+      "gzip_mtime": 0,
+      "gzip_embedded_filename": null,
+      "lossless_roundtrip_verified": true
+    },
+    {
+      "referenced_decoded_file": "job-163331886248-offline-validation.log",
+      "stored_file": "job-163331886248-offline-validation.log.gz",
+      "decoded_bytes": 80758,
+      "decoded_sha256": "ccbfd77272a2f578a15cab8f5482927c73936061d791626bd49079ab1bbe1205",
+      "stored_bytes": 15006,
+      "stored_sha256": "3aae8c7557497b3e6226324eb03c9be6a16905d978ef5e4ff2393744a4b474c3",
+      "format": "gzip",
+      "gzip_mtime": 0,
+      "gzip_embedded_filename": null,
+      "lossless_roundtrip_verified": true
+    },
+    {
+      "referenced_decoded_file": "job-163331886377-liquid-d03-preflight.log",
+      "stored_file": "job-163331886377-liquid-d03-preflight.log.gz",
+      "decoded_bytes": 80213,
+      "decoded_sha256": "968e0772737b8e5207d87e74fe47085e3200b7b424ea49055586389be26477c3",
+      "stored_bytes": 14402,
+      "stored_sha256": "fe0f52c4b07cc4953e00566e58873f3c9829583a3db2b71375693e71877c755b",
+      "format": "gzip",
+      "gzip_mtime": 0,
+      "gzip_embedded_filename": null,
+      "lossless_roundtrip_verified": true
+    },
+    {
+      "referenced_decoded_file": "job-163331886607-ranking-inventory.log",
+      "stored_file": "job-163331886607-ranking-inventory.log.gz",
+      "decoded_bytes": 44347,
+      "decoded_sha256": "51a4f59c59805029e3fdd0532337fb507ea62ced348e7c99691e46bb69936e89",
+      "stored_bytes": 7985,
+      "stored_sha256": "8b5ae185f8454e4e92c7619792c35294394439ea23bae6f0b8f0faee9f689f79",
+      "format": "gzip",
+      "gzip_mtime": 0,
+      "gzip_embedded_filename": null,
+      "lossless_roundtrip_verified": true
+    },
+    {
+      "referenced_decoded_file": "job-163331887113-qualification-inventory.log",
+      "stored_file": "job-163331887113-qualification-inventory.log.gz",
+      "decoded_bytes": 46080,
+      "decoded_sha256": "63b3bb9d60e8bed1b69fbb12f016c17e70a357643a09ba81bba7588da9c44577",
+      "stored_bytes": 8345,
+      "stored_sha256": "3dfd08faf5804e19fbfeff589a57f55208d527b10c87ba52d2d4a221ced793a1",
+      "format": "gzip",
+      "gzip_mtime": 0,
+      "gzip_embedded_filename": null,
+      "lossless_roundtrip_verified": true
+    }
+  ]
+}

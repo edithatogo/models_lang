@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "old": "31537aca6161f5b8e53b63eb6e53a490e1514bb1",
+  "main": "a7ae05f69be87f20512536073cd023bfe6f8671f",
+  "base_tree": "ee3880bdbc4518ad5e7af51b95a6c908939526c0",
+  "tree": "2d4e97e3fd0dccc2b50283ee3303623708127e81",
+  "changed_paths": [
+    "profiles/opengrep-frozen-admissions.json",
+    "profiles/security-scanners.json"
+  ],
+  "entries": [
+    {
+      "path": "profiles/opengrep-frozen-admissions.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90eacf53e679512c24b43b82af1f9f56c83d3e90"
+    },
+    {
+      "path": "profiles/security-scanners.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba62880c7673a33f59f6637b1df1609381630d0d"
+    }
+  ],
+  "all31prompt_paths_unchanged": true,
+  "both_incoming_files_equal_received_main": true,
+  "source_or_policy_relaxation": false,
+  "inference": false
+}

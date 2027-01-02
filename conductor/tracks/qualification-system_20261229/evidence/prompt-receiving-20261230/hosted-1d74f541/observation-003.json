@@ -1,0 +1,538 @@
+{
+  "observed_at": "2026-12-30 14:33:54 UTC",
+  "query": {
+    "repository": "edithatogo/models_lang",
+    "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+    "event": "pull_request"
+  },
+  "runs": [
+    {
+      "id": 52769947721,
+      "name": "Liquid reviewed CPU canary",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 42,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947721/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947721/logs",
+      "workflow_id": 472283293,
+      "jobs": [
+        {
+          "id": 163331885677,
+          "name": "offline-guards",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947721,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 52769947838,
+      "name": "Prompt ranking development stage",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947838/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947838/logs",
+      "workflow_id": 474452677,
+      "jobs": [
+        {
+          "id": 163331886607,
+          "name": "inventory",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947838,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 52769947910,
+      "name": "Prompt qualification development stage",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 1,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947910/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947910/logs",
+      "workflow_id": 474452679,
+      "jobs": [
+        {
+          "id": 163331887113,
+          "name": "inventory",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947910,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 52769947740,
+      "name": "D03 paired development",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 10,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947740/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947740/logs",
+      "workflow_id": 472833044,
+      "jobs": [
+        {
+          "id": 163331886030,
+          "name": "inventory",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947740,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 52769947696,
+      "name": "Paired decoder native sampled",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 26,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947696/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947696/logs",
+      "workflow_id": 472891958,
+      "jobs": [
+        {
+          "id": 163331885662,
+          "name": "offline-guards",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947696,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 52769947733,
+      "name": "Package compatibility",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 12,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947733/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947733/logs",
+      "workflow_id": 473033031,
+      "jobs": [
+        {
+          "id": 163331885639,
+          "name": "Package (ubuntu-24.04, Python 3.15.1)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163331885996,
+          "name": "Package (windows-11-arm, Python 3.13)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163331886026,
+          "name": "Package (ubuntu-24.04, Python 3.11)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163331886079,
+          "name": "Package (ubuntu-24.04-arm, Python 3.13)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163331886136,
+          "name": "Package (macos-15, Python 3.13)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163331886168,
+          "name": "Package (windows-2025, Python 3.13)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify installed interfaces without model execution",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 163331886186,
+          "name": "Package (macos-15-intel, Python 3.13)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163331886432,
+          "name": "Package (ubuntu-24.04, Python 3.13)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 52769947906,
+      "name": "Offline validation",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 74,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947906/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947906/logs",
+      "workflow_id": 472463971,
+      "jobs": [
+        {
+          "id": 163331886248,
+          "name": "Offline validation",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947906,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 52769947730,
+      "name": "Privacy and secrets",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 263,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947730/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947730/logs",
+      "workflow_id": 413009552,
+      "jobs": [
+        {
+          "id": 163331886098,
+          "name": "privacy-and-secrets",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947730,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 52769947679,
+      "name": "PAWS public source preparation",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 3,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947679/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947679/logs",
+      "workflow_id": 474290660,
+      "jobs": [
+        {
+          "id": 163331885260,
+          "name": "offline",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947679,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 52769947647,
+      "name": "D03 saved wave replay",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 9,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947647/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947647/logs",
+      "workflow_id": 473164638,
+      "jobs": [
+        {
+          "id": 163331884994,
+          "name": "offline",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947647,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 52769947682,
+      "name": "Decision trial plan",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 184,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947682/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947682/logs",
+      "workflow_id": 456370519,
+      "jobs": [
+        {
+          "id": 163331885313,
+          "name": "offline-plan",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947682,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 52769947718,
+      "name": "Paired decoder vision load readiness",
+      "status": "queued",
+      "conclusion": null,
+      "run_number": 20,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947718/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947718/logs",
+      "workflow_id": 472925911,
+      "jobs": [
+        {
+          "id": 163331886097,
+          "name": "offline-guards",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947718,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 52769947714,
+      "name": "Liquid D03 reviewed CPU canary",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 16,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947714/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947714/logs",
+      "workflow_id": 472589099,
+      "jobs": [
+        {
+          "id": 163331886377,
+          "name": "frozen-preflight",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 52769947714,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Reproduce original frozen consumer preflight without inference",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Verify exact input and test D03 and historical canary offline",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Read the distinct D03 condition",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Retain the five verified preflight inputs",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 14
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 15
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            }
+          ]
+        },
+        {
+          "id": 163335191263,
+          "name": "bounded-native-d03",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 52769947714,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "id": 52769947707,
+      "name": "Nemotron reviewed CPU canary",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 35,
+      "jobs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947707/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/models_lang/actions/runs/52769947707/logs",
+      "workflow_id": 457209379,
+      "jobs": [
+        {
+          "id": 163331885087,
+          "name": "offline-guards",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 52769947707,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Validate CPU admission and bounded failure behavior without runtime packages",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Revalidate frozen public prerequisites without installing or running models",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 163334230047,
+          "name": "reviewed-native-cpu-canary",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 52769947707,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    }
+  ]
+}

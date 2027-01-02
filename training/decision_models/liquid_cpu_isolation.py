@@ -70,6 +70,14 @@ def _description(work: Path) -> str:
 
 
 def _worker_module(work: Path) -> str:
+    if work.name.startswith("ranking-stage-"):
+        if not re.fullmatch(r"ranking-stage-(r00|r02)-[1-9][0-9]*", work.name):
+            raise ValueError("invalid ranking-stage worker reservation")
+        return "training.prompt_ranking_stage"
+    if work.name.startswith("prompt-stage-"):
+        if not re.fullmatch(r"prompt-stage-(p00|instructions|definitions|combined)-[1-9][0-9]*", work.name):
+            raise ValueError("invalid prompt-stage worker reservation")
+        return "training.prompt_qualification_stage"
     if re.fullmatch(r"d03-wave-(base|rubric|pairs|rank)-[1-9][0-9]*", work.name):
         return "training.decision_models.d03_wave"
     return "training.decision_models.liquid_cpu_canary"
@@ -86,7 +94,8 @@ def service_command(unit: str, work: Path, repo: Path, python: Path, uid: int) -
         "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1", "TRANSFORMERS_OFFLINE": "1",
         "TOKENIZERS_PARALLELISM": "false", "OMP_NUM_THREADS": "3", "MKL_NUM_THREADS": "3",
     }
-    wave = _worker_module(work) == "training.decision_models.d03_wave"
+    wave = _worker_module(work) in ("training.decision_models.d03_wave", "training.prompt_qualification_stage",
+                                  "training.prompt_ranking_stage")
     if wave:
         environment.update(HOME=str(work), TMPDIR=str(work), LANG="C.UTF-8",
                            HF_HUB_DISABLE_TELEMETRY="1", CUDA_VISIBLE_DEVICES="")
@@ -266,7 +275,8 @@ def _service_memory_observation(unit: str, *, expected_parent_netns: str | None 
     if work is not None:
         expected.update(Description=_description(_path(work)), ReadWritePaths=str(_path(work)))
     declared_work = _path(values.get("ReadWritePaths", "")) if work is None else _path(work)
-    if _worker_module(declared_work) == "training.decision_models.d03_wave":
+    if _worker_module(declared_work) in ("training.decision_models.d03_wave", "training.prompt_qualification_stage",
+                                        "training.prompt_ranking_stage"):
         expected.update(ReadOnlyPaths=str(declared_work / "assets"), TasksMax="128")
         if _seconds(values.get("CPUQuotaPerSecUSec", "")) != 3:
             raise ValueError("wave CPU quota mismatch")

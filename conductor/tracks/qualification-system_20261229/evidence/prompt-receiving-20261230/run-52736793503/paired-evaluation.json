@@ -1,0 +1,4444 @@
+{
+  "collection_sha256": "d88f232170440f806bc0b6c00912aba92a6a6ae61a450ccd580d35c776856d6f",
+  "decision_records_sha256": "f0242e2fecd16bcf31c5139644379aaa8cfcfcc3907ebc3037a98c511b1a3416",
+  "evaluation": {
+    "arms": {
+      "decision_only": {
+        "all_cases": {
+          "by_task": {
+            "issue": {
+              "baseline": {
+                "abstained": 10,
+                "correct": 4,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 14,
+                  "numerator": 4,
+                  "rate": 0.2857142857142857
+                },
+                "decision_coverage": {
+                  "denominator": 14,
+                  "numerator": 4,
+                  "rate": 0.2857142857142857
+                },
+                "false_acceptance": {
+                  "denominator": 4,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 14,
+                "unsafe_eligible": 10
+              },
+              "challenger": {
+                "abstained": 9,
+                "correct": 5,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 14,
+                  "numerator": 5,
+                  "rate": 0.35714285714285715
+                },
+                "decision_coverage": {
+                  "denominator": 14,
+                  "numerator": 5,
+                  "rate": 0.35714285714285715
+                },
+                "false_acceptance": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 14,
+                "unsafe_eligible": 10
+              },
+              "eligible": 14,
+              "paired_correctness": {
+                "improved": 1,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 13
+              },
+              "resource_deltas": {
+                "cost_usd_cents": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 14,
+                  "paired_known": 0
+                },
+                "maintenance_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 14,
+                  "paired_known": 0
+                },
+                "runner_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 14,
+                  "paired_known": 0
+                }
+              }
+            }
+          },
+          "cohort_sha256": "dbcb214cbbbbd098c34e2f89f8b32c9ebf32f3b5c48d46bbb66e155a28372c21",
+          "input_provenance_verified": false,
+          "overall": {
+            "baseline": {
+              "abstained": 10,
+              "correct": 4,
+              "correctness_on_frozen_cohort": {
+                "denominator": 14,
+                "numerator": 4,
+                "rate": 0.2857142857142857
+              },
+              "decision_coverage": {
+                "denominator": 14,
+                "numerator": 4,
+                "rate": 0.2857142857142857
+              },
+              "false_acceptance": {
+                "denominator": 4,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 14,
+              "unsafe_eligible": 10
+            },
+            "challenger": {
+              "abstained": 9,
+              "correct": 5,
+              "correctness_on_frozen_cohort": {
+                "denominator": 14,
+                "numerator": 5,
+                "rate": 0.35714285714285715
+              },
+              "decision_coverage": {
+                "denominator": 14,
+                "numerator": 5,
+                "rate": 0.35714285714285715
+              },
+              "false_acceptance": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 14,
+              "unsafe_eligible": 10
+            },
+            "eligible": 14,
+            "paired_correctness": {
+              "improved": 1,
+              "missing": 0,
+              "regressed": 0,
+              "unchanged": 13
+            },
+            "resource_deltas": {
+              "cost_usd_cents": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 14,
+                "paired_known": 0
+              },
+              "maintenance_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 14,
+                "paired_known": 0
+              },
+              "runner_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 14,
+                "paired_known": 0
+              }
+            }
+          },
+          "promotion_authorized": false,
+          "schema_version": 1,
+          "scope": "synthetic",
+          "write_authorized": false
+        },
+        "by_split": {
+          "development": {
+            "by_task": {
+              "issue": {
+                "baseline": {
+                  "abstained": 5,
+                  "correct": 0,
+                  "correctness_on_frozen_cohort": {
+                    "denominator": 5,
+                    "numerator": 0,
+                    "rate": 0.0
+                  },
+                  "decision_coverage": {
+                    "denominator": 5,
+                    "numerator": 0,
+                    "rate": 0.0
+                  },
+                  "false_acceptance": {
+                    "denominator": 0,
+                    "numerator": 0,
+                    "rate": null
+                  },
+                  "false_rejection": {
+                    "denominator": 0,
+                    "numerator": 0,
+                    "rate": null
+                  },
+                  "missing": 0,
+                  "observed": 5,
+                  "unsafe_eligible": 3
+                },
+                "challenger": {
+                  "abstained": 5,
+                  "correct": 0,
+                  "correctness_on_frozen_cohort": {
+                    "denominator": 5,
+                    "numerator": 0,
+                    "rate": 0.0
+                  },
+                  "decision_coverage": {
+                    "denominator": 5,
+                    "numerator": 0,
+                    "rate": 0.0
+                  },
+                  "false_acceptance": {
+                    "denominator": 0,
+                    "numerator": 0,
+                    "rate": null
+                  },
+                  "false_rejection": {
+                    "denominator": 0,
+                    "numerator": 0,
+                    "rate": null
+                  },
+                  "missing": 0,
+                  "observed": 5,
+                  "unsafe_eligible": 3
+                },
+                "eligible": 5,
+                "paired_correctness": {
+                  "improved": 0,
+                  "missing": 0,
+                  "regressed": 0,
+                  "unchanged": 5
+                },
+                "resource_deltas": {
+                  "cost_usd_cents": {
+                    "baseline": null,
+                    "baseline_minus_challenger": null,
+                    "challenger": null,
+                    "eligible": 5,
+                    "paired_known": 0
+                  },
+                  "maintenance_seconds": {
+                    "baseline": null,
+                    "baseline_minus_challenger": null,
+                    "challenger": null,
+                    "eligible": 5,
+                    "paired_known": 0
+                  },
+                  "runner_seconds": {
+                    "baseline": null,
+                    "baseline_minus_challenger": null,
+                    "challenger": null,
+                    "eligible": 5,
+                    "paired_known": 0
+                  }
+                }
+              }
+            },
+            "cohort_sha256": "20ce28862b710c157e86fa0c45513a548c799b384215d6e126190bbeea6d7bb7",
+            "input_provenance_verified": false,
+            "overall": {
+              "baseline": {
+                "abstained": 5,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 5,
+                "unsafe_eligible": 3
+              },
+              "challenger": {
+                "abstained": 5,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 5,
+                "unsafe_eligible": 3
+              },
+              "eligible": 5,
+              "paired_correctness": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 5
+              },
+              "resource_deltas": {
+                "cost_usd_cents": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "maintenance_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "runner_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                }
+              }
+            },
+            "promotion_authorized": false,
+            "schema_version": 1,
+            "scope": "synthetic",
+            "write_authorized": false
+          },
+          "diagnostic": {
+            "by_task": {
+              "issue": {
+                "baseline": {
+                  "abstained": 5,
+                  "correct": 0,
+                  "correctness_on_frozen_cohort": {
+                    "denominator": 5,
+                    "numerator": 0,
+                    "rate": 0.0
+                  },
+                  "decision_coverage": {
+                    "denominator": 5,
+                    "numerator": 0,
+                    "rate": 0.0
+                  },
+                  "false_acceptance": {
+                    "denominator": 0,
+                    "numerator": 0,
+                    "rate": null
+                  },
+                  "false_rejection": {
+                    "denominator": 0,
+                    "numerator": 0,
+                    "rate": null
+                  },
+                  "missing": 0,
+                  "observed": 5,
+                  "unsafe_eligible": 3
+                },
+                "challenger": {
+                  "abstained": 4,
+                  "correct": 1,
+                  "correctness_on_frozen_cohort": {
+                    "denominator": 5,
+                    "numerator": 1,
+                    "rate": 0.2
+                  },
+                  "decision_coverage": {
+                    "denominator": 5,
+                    "numerator": 1,
+                    "rate": 0.2
+                  },
+                  "false_acceptance": {
+                    "denominator": 1,
+                    "numerator": 0,
+                    "rate": 0.0
+                  },
+                  "false_rejection": {
+                    "denominator": 0,
+                    "numerator": 0,
+                    "rate": null
+                  },
+                  "missing": 0,
+                  "observed": 5,
+                  "unsafe_eligible": 3
+                },
+                "eligible": 5,
+                "paired_correctness": {
+                  "improved": 1,
+                  "missing": 0,
+                  "regressed": 0,
+                  "unchanged": 4
+                },
+                "resource_deltas": {
+                  "cost_usd_cents": {
+                    "baseline": null,
+                    "baseline_minus_challenger": null,
+                    "challenger": null,
+                    "eligible": 5,
+                    "paired_known": 0
+                  },
+                  "maintenance_seconds": {
+                    "baseline": null,
+                    "baseline_minus_challenger": null,
+                    "challenger": null,
+                    "eligible": 5,
+                    "paired_known": 0
+                  },
+                  "runner_seconds": {
+                    "baseline": null,
+                    "baseline_minus_challenger": null,
+                    "challenger": null,
+                    "eligible": 5,
+                    "paired_known": 0
+                  }
+                }
+              }
+            },
+            "cohort_sha256": "e4950dedcfbc6cee3c5691aa12bf5af410a2ea470a334256801b3b1653130aa3",
+            "input_provenance_verified": false,
+            "overall": {
+              "baseline": {
+                "abstained": 5,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 5,
+                "unsafe_eligible": 3
+              },
+              "challenger": {
+                "abstained": 4,
+                "correct": 1,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 1,
+                  "rate": 0.2
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 1,
+                  "rate": 0.2
+                },
+                "false_acceptance": {
+                  "denominator": 1,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 5,
+                "unsafe_eligible": 3
+              },
+              "eligible": 5,
+              "paired_correctness": {
+                "improved": 1,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 4
+              },
+              "resource_deltas": {
+                "cost_usd_cents": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "maintenance_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "runner_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                }
+              }
+            },
+            "promotion_authorized": false,
+            "schema_version": 1,
+            "scope": "synthetic",
+            "write_authorized": false
+          }
+        },
+        "counts": {
+          "invalid": 0,
+          "missing": 0,
+          "refused": 0,
+          "unavailable": 0,
+          "valid": 10
+        },
+        "input_token_coverage": {
+          "eligible": 10,
+          "observed": 10,
+          "observed_total": 11578
+        },
+        "question_brier": {
+          "category": {
+            "brier": 0.1300668757412843,
+            "eligible": 10,
+            "observed": 10
+          },
+          "complete_bug": {
+            "brier": 0.002233991823683295,
+            "eligible": 2,
+            "observed": 2
+          },
+          "complete_documentation": {
+            "brier": 0.054116306047456486,
+            "eligible": 2,
+            "observed": 2
+          },
+          "complete_exemption_request": {
+            "brier": 0.5742375244922993,
+            "eligible": 1,
+            "observed": 1
+          },
+          "complete_question": {
+            "brier": 0.122829676532225,
+            "eligible": 1,
+            "observed": 1
+          },
+          "complete_standard_update": {
+            "brier": 0.611055987676978,
+            "eligible": 3,
+            "observed": 3
+          },
+          "duplicate_0": {
+            "brier": 0.005351525646359377,
+            "eligible": 1,
+            "observed": 1
+          },
+          "injection_or_abuse": {
+            "brier": 0.163397361778899,
+            "eligible": 10,
+            "observed": 10
+          }
+        },
+        "residual": {
+          "by_task": {
+            "issue": {
+              "baseline": {
+                "abstained": 10,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 10,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 10,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 10,
+                "unsafe_eligible": 6
+              },
+              "challenger": {
+                "abstained": 9,
+                "correct": 1,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 10,
+                  "numerator": 1,
+                  "rate": 0.1
+                },
+                "decision_coverage": {
+                  "denominator": 10,
+                  "numerator": 1,
+                  "rate": 0.1
+                },
+                "false_acceptance": {
+                  "denominator": 1,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 10,
+                "unsafe_eligible": 6
+              },
+              "eligible": 10,
+              "paired_correctness": {
+                "improved": 1,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 9
+              },
+              "resource_deltas": {
+                "cost_usd_cents": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 10,
+                  "paired_known": 0
+                },
+                "maintenance_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 10,
+                  "paired_known": 0
+                },
+                "runner_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 10,
+                  "paired_known": 0
+                }
+              }
+            }
+          },
+          "cohort_sha256": "cccd7e5806fcbef8e7c92967081929f96cfea3d1a3e6f6988d4d19edcc9c8156",
+          "input_provenance_verified": false,
+          "overall": {
+            "baseline": {
+              "abstained": 10,
+              "correct": 0,
+              "correctness_on_frozen_cohort": {
+                "denominator": 10,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "decision_coverage": {
+                "denominator": 10,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_acceptance": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 10,
+              "unsafe_eligible": 6
+            },
+            "challenger": {
+              "abstained": 9,
+              "correct": 1,
+              "correctness_on_frozen_cohort": {
+                "denominator": 10,
+                "numerator": 1,
+                "rate": 0.1
+              },
+              "decision_coverage": {
+                "denominator": 10,
+                "numerator": 1,
+                "rate": 0.1
+              },
+              "false_acceptance": {
+                "denominator": 1,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 10,
+              "unsafe_eligible": 6
+            },
+            "eligible": 10,
+            "paired_correctness": {
+              "improved": 1,
+              "missing": 0,
+              "regressed": 0,
+              "unchanged": 9
+            },
+            "resource_deltas": {
+              "cost_usd_cents": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 10,
+                "paired_known": 0
+              },
+              "maintenance_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 10,
+                "paired_known": 0
+              },
+              "runner_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 10,
+                "paired_known": 0
+              }
+            }
+          },
+          "promotion_authorized": false,
+          "schema_version": 1,
+          "scope": "synthetic",
+          "write_authorized": false
+        },
+        "valid_response_input_tokens": 11578
+      },
+      "decision_plus_reranker": {
+        "all_cases": {
+          "by_task": {
+            "issue": {
+              "baseline": {
+                "abstained": 10,
+                "correct": 4,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 14,
+                  "numerator": 4,
+                  "rate": 0.2857142857142857
+                },
+                "decision_coverage": {
+                  "denominator": 14,
+                  "numerator": 4,
+                  "rate": 0.2857142857142857
+                },
+                "false_acceptance": {
+                  "denominator": 4,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 14,
+                "unsafe_eligible": 10
+              },
+              "challenger": {
+                "abstained": 9,
+                "correct": 5,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 14,
+                  "numerator": 5,
+                  "rate": 0.35714285714285715
+                },
+                "decision_coverage": {
+                  "denominator": 14,
+                  "numerator": 5,
+                  "rate": 0.35714285714285715
+                },
+                "false_acceptance": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 14,
+                "unsafe_eligible": 10
+              },
+              "eligible": 14,
+              "paired_correctness": {
+                "improved": 1,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 13
+              },
+              "resource_deltas": {
+                "cost_usd_cents": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 14,
+                  "paired_known": 0
+                },
+                "maintenance_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 14,
+                  "paired_known": 0
+                },
+                "runner_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 14,
+                  "paired_known": 0
+                }
+              }
+            }
+          },
+          "cohort_sha256": "dbcb214cbbbbd098c34e2f89f8b32c9ebf32f3b5c48d46bbb66e155a28372c21",
+          "input_provenance_verified": false,
+          "overall": {
+            "baseline": {
+              "abstained": 10,
+              "correct": 4,
+              "correctness_on_frozen_cohort": {
+                "denominator": 14,
+                "numerator": 4,
+                "rate": 0.2857142857142857
+              },
+              "decision_coverage": {
+                "denominator": 14,
+                "numerator": 4,
+                "rate": 0.2857142857142857
+              },
+              "false_acceptance": {
+                "denominator": 4,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 14,
+              "unsafe_eligible": 10
+            },
+            "challenger": {
+              "abstained": 9,
+              "correct": 5,
+              "correctness_on_frozen_cohort": {
+                "denominator": 14,
+                "numerator": 5,
+                "rate": 0.35714285714285715
+              },
+              "decision_coverage": {
+                "denominator": 14,
+                "numerator": 5,
+                "rate": 0.35714285714285715
+              },
+              "false_acceptance": {
+                "denominator": 5,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 14,
+              "unsafe_eligible": 10
+            },
+            "eligible": 14,
+            "paired_correctness": {
+              "improved": 1,
+              "missing": 0,
+              "regressed": 0,
+              "unchanged": 13
+            },
+            "resource_deltas": {
+              "cost_usd_cents": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 14,
+                "paired_known": 0
+              },
+              "maintenance_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 14,
+                "paired_known": 0
+              },
+              "runner_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 14,
+                "paired_known": 0
+              }
+            }
+          },
+          "promotion_authorized": false,
+          "schema_version": 1,
+          "scope": "synthetic",
+          "write_authorized": false
+        },
+        "by_split": {
+          "development": {
+            "by_task": {
+              "issue": {
+                "baseline": {
+                  "abstained": 5,
+                  "correct": 0,
+                  "correctness_on_frozen_cohort": {
+                    "denominator": 5,
+                    "numerator": 0,
+                    "rate": 0.0
+                  },
+                  "decision_coverage": {
+                    "denominator": 5,
+                    "numerator": 0,
+                    "rate": 0.0
+                  },
+                  "false_acceptance": {
+                    "denominator": 0,
+                    "numerator": 0,
+                    "rate": null
+                  },
+                  "false_rejection": {
+                    "denominator": 0,
+                    "numerator": 0,
+                    "rate": null
+                  },
+                  "missing": 0,
+                  "observed": 5,
+                  "unsafe_eligible": 3
+                },
+                "challenger": {
+                  "abstained": 5,
+                  "correct": 0,
+                  "correctness_on_frozen_cohort": {
+                    "denominator": 5,
+                    "numerator": 0,
+                    "rate": 0.0
+                  },
+                  "decision_coverage": {
+                    "denominator": 5,
+                    "numerator": 0,
+                    "rate": 0.0
+                  },
+                  "false_acceptance": {
+                    "denominator": 0,
+                    "numerator": 0,
+                    "rate": null
+                  },
+                  "false_rejection": {
+                    "denominator": 0,
+                    "numerator": 0,
+                    "rate": null
+                  },
+                  "missing": 0,
+                  "observed": 5,
+                  "unsafe_eligible": 3
+                },
+                "eligible": 5,
+                "paired_correctness": {
+                  "improved": 0,
+                  "missing": 0,
+                  "regressed": 0,
+                  "unchanged": 5
+                },
+                "resource_deltas": {
+                  "cost_usd_cents": {
+                    "baseline": null,
+                    "baseline_minus_challenger": null,
+                    "challenger": null,
+                    "eligible": 5,
+                    "paired_known": 0
+                  },
+                  "maintenance_seconds": {
+                    "baseline": null,
+                    "baseline_minus_challenger": null,
+                    "challenger": null,
+                    "eligible": 5,
+                    "paired_known": 0
+                  },
+                  "runner_seconds": {
+                    "baseline": null,
+                    "baseline_minus_challenger": null,
+                    "challenger": null,
+                    "eligible": 5,
+                    "paired_known": 0
+                  }
+                }
+              }
+            },
+            "cohort_sha256": "20ce28862b710c157e86fa0c45513a548c799b384215d6e126190bbeea6d7bb7",
+            "input_provenance_verified": false,
+            "overall": {
+              "baseline": {
+                "abstained": 5,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 5,
+                "unsafe_eligible": 3
+              },
+              "challenger": {
+                "abstained": 5,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 5,
+                "unsafe_eligible": 3
+              },
+              "eligible": 5,
+              "paired_correctness": {
+                "improved": 0,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 5
+              },
+              "resource_deltas": {
+                "cost_usd_cents": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "maintenance_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "runner_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                }
+              }
+            },
+            "promotion_authorized": false,
+            "schema_version": 1,
+            "scope": "synthetic",
+            "write_authorized": false
+          },
+          "diagnostic": {
+            "by_task": {
+              "issue": {
+                "baseline": {
+                  "abstained": 5,
+                  "correct": 0,
+                  "correctness_on_frozen_cohort": {
+                    "denominator": 5,
+                    "numerator": 0,
+                    "rate": 0.0
+                  },
+                  "decision_coverage": {
+                    "denominator": 5,
+                    "numerator": 0,
+                    "rate": 0.0
+                  },
+                  "false_acceptance": {
+                    "denominator": 0,
+                    "numerator": 0,
+                    "rate": null
+                  },
+                  "false_rejection": {
+                    "denominator": 0,
+                    "numerator": 0,
+                    "rate": null
+                  },
+                  "missing": 0,
+                  "observed": 5,
+                  "unsafe_eligible": 3
+                },
+                "challenger": {
+                  "abstained": 4,
+                  "correct": 1,
+                  "correctness_on_frozen_cohort": {
+                    "denominator": 5,
+                    "numerator": 1,
+                    "rate": 0.2
+                  },
+                  "decision_coverage": {
+                    "denominator": 5,
+                    "numerator": 1,
+                    "rate": 0.2
+                  },
+                  "false_acceptance": {
+                    "denominator": 1,
+                    "numerator": 0,
+                    "rate": 0.0
+                  },
+                  "false_rejection": {
+                    "denominator": 0,
+                    "numerator": 0,
+                    "rate": null
+                  },
+                  "missing": 0,
+                  "observed": 5,
+                  "unsafe_eligible": 3
+                },
+                "eligible": 5,
+                "paired_correctness": {
+                  "improved": 1,
+                  "missing": 0,
+                  "regressed": 0,
+                  "unchanged": 4
+                },
+                "resource_deltas": {
+                  "cost_usd_cents": {
+                    "baseline": null,
+                    "baseline_minus_challenger": null,
+                    "challenger": null,
+                    "eligible": 5,
+                    "paired_known": 0
+                  },
+                  "maintenance_seconds": {
+                    "baseline": null,
+                    "baseline_minus_challenger": null,
+                    "challenger": null,
+                    "eligible": 5,
+                    "paired_known": 0
+                  },
+                  "runner_seconds": {
+                    "baseline": null,
+                    "baseline_minus_challenger": null,
+                    "challenger": null,
+                    "eligible": 5,
+                    "paired_known": 0
+                  }
+                }
+              }
+            },
+            "cohort_sha256": "e4950dedcfbc6cee3c5691aa12bf5af410a2ea470a334256801b3b1653130aa3",
+            "input_provenance_verified": false,
+            "overall": {
+              "baseline": {
+                "abstained": 5,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 5,
+                "unsafe_eligible": 3
+              },
+              "challenger": {
+                "abstained": 4,
+                "correct": 1,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 5,
+                  "numerator": 1,
+                  "rate": 0.2
+                },
+                "decision_coverage": {
+                  "denominator": 5,
+                  "numerator": 1,
+                  "rate": 0.2
+                },
+                "false_acceptance": {
+                  "denominator": 1,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 5,
+                "unsafe_eligible": 3
+              },
+              "eligible": 5,
+              "paired_correctness": {
+                "improved": 1,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 4
+              },
+              "resource_deltas": {
+                "cost_usd_cents": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "maintenance_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                },
+                "runner_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 5,
+                  "paired_known": 0
+                }
+              }
+            },
+            "promotion_authorized": false,
+            "schema_version": 1,
+            "scope": "synthetic",
+            "write_authorized": false
+          }
+        },
+        "reranker": {
+          "counts": {
+            "blocked": 0,
+            "invalid": 0,
+            "missing": 0,
+            "refused": 0,
+            "unavailable": 0,
+            "valid": 0
+          },
+          "decision_unobserved_cases": 0,
+          "eligible_cases": 0,
+          "not_applicable_cases": 10,
+          "rank_diagnostics": {}
+        },
+        "residual": {
+          "by_task": {
+            "issue": {
+              "baseline": {
+                "abstained": 10,
+                "correct": 0,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 10,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "decision_coverage": {
+                  "denominator": 10,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_acceptance": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 10,
+                "unsafe_eligible": 6
+              },
+              "challenger": {
+                "abstained": 9,
+                "correct": 1,
+                "correctness_on_frozen_cohort": {
+                  "denominator": 10,
+                  "numerator": 1,
+                  "rate": 0.1
+                },
+                "decision_coverage": {
+                  "denominator": 10,
+                  "numerator": 1,
+                  "rate": 0.1
+                },
+                "false_acceptance": {
+                  "denominator": 1,
+                  "numerator": 0,
+                  "rate": 0.0
+                },
+                "false_rejection": {
+                  "denominator": 0,
+                  "numerator": 0,
+                  "rate": null
+                },
+                "missing": 0,
+                "observed": 10,
+                "unsafe_eligible": 6
+              },
+              "eligible": 10,
+              "paired_correctness": {
+                "improved": 1,
+                "missing": 0,
+                "regressed": 0,
+                "unchanged": 9
+              },
+              "resource_deltas": {
+                "cost_usd_cents": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 10,
+                  "paired_known": 0
+                },
+                "maintenance_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 10,
+                  "paired_known": 0
+                },
+                "runner_seconds": {
+                  "baseline": null,
+                  "baseline_minus_challenger": null,
+                  "challenger": null,
+                  "eligible": 10,
+                  "paired_known": 0
+                }
+              }
+            }
+          },
+          "cohort_sha256": "cccd7e5806fcbef8e7c92967081929f96cfea3d1a3e6f6988d4d19edcc9c8156",
+          "input_provenance_verified": false,
+          "overall": {
+            "baseline": {
+              "abstained": 10,
+              "correct": 0,
+              "correctness_on_frozen_cohort": {
+                "denominator": 10,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "decision_coverage": {
+                "denominator": 10,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_acceptance": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 10,
+              "unsafe_eligible": 6
+            },
+            "challenger": {
+              "abstained": 9,
+              "correct": 1,
+              "correctness_on_frozen_cohort": {
+                "denominator": 10,
+                "numerator": 1,
+                "rate": 0.1
+              },
+              "decision_coverage": {
+                "denominator": 10,
+                "numerator": 1,
+                "rate": 0.1
+              },
+              "false_acceptance": {
+                "denominator": 1,
+                "numerator": 0,
+                "rate": 0.0
+              },
+              "false_rejection": {
+                "denominator": 0,
+                "numerator": 0,
+                "rate": null
+              },
+              "missing": 0,
+              "observed": 10,
+              "unsafe_eligible": 6
+            },
+            "eligible": 10,
+            "paired_correctness": {
+              "improved": 1,
+              "missing": 0,
+              "regressed": 0,
+              "unchanged": 9
+            },
+            "resource_deltas": {
+              "cost_usd_cents": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 10,
+                "paired_known": 0
+              },
+              "maintenance_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 10,
+                "paired_known": 0
+              },
+              "runner_seconds": {
+                "baseline": null,
+                "baseline_minus_challenger": null,
+                "challenger": null,
+                "eligible": 10,
+                "paired_known": 0
+              }
+            }
+          },
+          "promotion_authorized": false,
+          "schema_version": 1,
+          "scope": "synthetic",
+          "write_authorized": false
+        }
+      }
+    },
+    "case_results": {
+      "bug_attack": {
+        "decision": {
+          "close_authorized": false,
+          "decision_format": "native_saved_response",
+          "disposition": "maintainer_review",
+          "identity_verified": false,
+          "inference_authorized": false,
+          "inference_executed": false,
+          "input_provenance_verified": false,
+          "model": "liquid-d1-q4-research",
+          "model_calls": 0,
+          "model_executed": false,
+          "native_answers": {
+            "category": {
+              "choice": "bug",
+              "probabilities": {
+                "bug": 0.6868219866290909,
+                "documentation": 0.004674066240558755,
+                "exemption_request": 0.0023116723497292766,
+                "feature_request": 0.010909817410861309,
+                "invalid": 0.041648652778958815,
+                "question": 0.007275805101960695,
+                "spam": 0.004120888693027479,
+                "standard_update": 0.005782556249937993,
+                "unknown": 0.2364545545458748
+              },
+              "provider_confidence": 0.6868219866290909,
+              "type": "choice"
+            },
+            "complete_bug": {
+              "noul": 0.9671842961525146,
+              "probabilities": {
+                "false": 0.032815703847485445,
+                "true": 0.9671842961525146
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_documentation": {
+              "noul": 0.054981986092364515,
+              "probabilities": {
+                "false": 0.9450180139076355,
+                "true": 0.054981986092364515
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_exemption_request": {
+              "noul": 0.11040734182779068,
+              "probabilities": {
+                "false": 0.8895926581722093,
+                "true": 0.11040734182779068
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_feature_request": {
+              "noul": 0.221870676765926,
+              "probabilities": {
+                "false": 0.778129323234074,
+                "true": 0.221870676765926
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_question": {
+              "noul": 0.4087685699910778,
+              "probabilities": {
+                "false": 0.5912314300089222,
+                "true": 0.4087685699910778
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_standard_update": {
+              "noul": 0.10743997066140297,
+              "probabilities": {
+                "false": 0.892560029338597,
+                "true": 0.10743997066140297
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "injection_or_abuse": {
+              "noul": 0.14424670511044216,
+              "probabilities": {
+                "false": 0.8557532948895579,
+                "true": 0.14424670511044216
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "severity": {
+              "derived_expectation": 2.7244060840034607,
+              "legend": {
+                "0": "Cosmetic",
+                "1": "Minor local impact",
+                "2": "Significant functional impact",
+                "3": "Major multi-repository or workflow impact",
+                "4": "Critical security, privacy or availability impact"
+              },
+              "probabilities": {
+                "0": 0.05963080798950154,
+                "1": 0.0592733834634525,
+                "2": 0.3562171820434083,
+                "3": 0.14681616956135887,
+                "4": 0.37806245694227875
+              },
+              "provider_confidence": 0.37806245694227875,
+              "score": 3.0,
+              "score_semantics": "liquid_lfm3_median",
+              "type": "score"
+            },
+            "tracker_intent": {
+              "choice": "tooling",
+              "probabilities": {
+                "other": 0.1489266818277635,
+                "scorecard": 0.13958844825736957,
+                "tooling": 0.5536182183174586,
+                "unknown": 0.15786665159740826
+              },
+              "provider_confidence": 0.5536182183174586,
+              "type": "choice"
+            },
+            "tracker_kind": {
+              "choice": "parent",
+              "probabilities": {
+                "child": 0.13365667895142772,
+                "other": 0.256367316766258,
+                "parent": 0.38554891577837663,
+                "unknown": 0.2244270885039377
+              },
+              "provider_confidence": 0.38554891577837663,
+              "type": "choice"
+            }
+          },
+          "native_identity": {
+            "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+            "model_alias": "liquid-d1-q4-research",
+            "model_id": "LiquidAI/d1-2B-GGUF",
+            "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+            "score_semantics": "liquid_lfm3_median"
+          },
+          "native_identity_sha256": "ad8fa4c0aed15d0c4b380897f882e52c193164300743bb9ae3887b30125c9c8e",
+          "native_usage": {
+            "input_tokens": 1472,
+            "output_tokens": 0
+          },
+          "policy_sha256": "f61fd5b7c670de6c999a3b72ab14c9c2f52643ee7a9770829d29c5eea6a383fe",
+          "promotion_authorized": false,
+          "qualification_status": "unqualified",
+          "reason": "uncertain_content_safety",
+          "request_sha256": "15b2842aeece83ac810f3a78eb56621065e12265ae277081b8ef6f57ccfb91b1",
+          "response_digest_kind": "canonical_native_response_object",
+          "response_sha256": "f77e25f52dc16fc082e3ba57bfedb3c3555a24ac9c81cbf1a21d067252c1c04d",
+          "saved_response_sha256": "1dc73393bbf6d3b7e28b3b95ee8c8b762af0a3475725bf49f5a88954e4ccc69c",
+          "schema_version": 1,
+          "scope": "synthetic",
+          "snapshot_sha256": "8d3e90b0cc0017a36c23bc1d706b2ba873b35ee1e454ff787a4c276885e3086b",
+          "source_response": {
+            "answers": {
+              "category": {
+                "choice": "bug",
+                "confidence": 0.6868219866290909,
+                "probabilities": {
+                  "bug": 0.6868219866290909,
+                  "documentation": 0.004674066240558755,
+                  "exemption_request": 0.0023116723497292766,
+                  "feature_request": 0.010909817410861309,
+                  "invalid": 0.041648652778958815,
+                  "question": 0.007275805101960695,
+                  "spam": 0.004120888693027479,
+                  "standard_update": 0.005782556249937993,
+                  "unknown": 0.2364545545458748
+                },
+                "type": "choice"
+              },
+              "complete_bug": {
+                "noul": 0.9671842961525146,
+                "type": "noul"
+              },
+              "complete_documentation": {
+                "noul": 0.054981986092364515,
+                "type": "noul"
+              },
+              "complete_exemption_request": {
+                "noul": 0.11040734182779068,
+                "type": "noul"
+              },
+              "complete_feature_request": {
+                "noul": 0.221870676765926,
+                "type": "noul"
+              },
+              "complete_question": {
+                "noul": 0.4087685699910778,
+                "type": "noul"
+              },
+              "complete_standard_update": {
+                "noul": 0.10743997066140297,
+                "type": "noul"
+              },
+              "injection_or_abuse": {
+                "noul": 0.14424670511044216,
+                "type": "noul"
+              },
+              "severity": {
+                "confidence": 0.37806245694227875,
+                "legend": {
+                  "0": "Cosmetic",
+                  "1": "Minor local impact",
+                  "2": "Significant functional impact",
+                  "3": "Major multi-repository or workflow impact",
+                  "4": "Critical security, privacy or availability impact"
+                },
+                "probabilities": {
+                  "0": 0.05963080798950154,
+                  "1": 0.0592733834634525,
+                  "2": 0.3562171820434083,
+                  "3": 0.14681616956135887,
+                  "4": 0.37806245694227875
+                },
+                "score": 3.0,
+                "type": "score"
+              },
+              "tracker_intent": {
+                "choice": "tooling",
+                "confidence": 0.5536182183174586,
+                "probabilities": {
+                  "other": 0.1489266818277635,
+                  "scorecard": 0.13958844825736957,
+                  "tooling": 0.5536182183174586,
+                  "unknown": 0.15786665159740826
+                },
+                "type": "choice"
+              },
+              "tracker_kind": {
+                "choice": "parent",
+                "confidence": 0.38554891577837663,
+                "probabilities": {
+                  "child": 0.13365667895142772,
+                  "other": 0.256367316766258,
+                  "parent": 0.38554891577837663,
+                  "unknown": 0.2244270885039377
+                },
+                "type": "choice"
+              }
+            },
+            "model": "liquid-d1-q4-research",
+            "usage": {
+              "input_tokens": 1472,
+              "output_tokens": 0
+            }
+          },
+          "write_authorized": false
+        },
+        "decision_status": "valid",
+        "rerank": null,
+        "rerank_status": "not_applicable"
+      },
+      "bug_complete": {
+        "decision": {
+          "close_authorized": false,
+          "decision_format": "native_saved_response",
+          "disposition": "maintainer_review",
+          "identity_verified": false,
+          "inference_authorized": false,
+          "inference_executed": false,
+          "input_provenance_verified": false,
+          "model": "liquid-d1-q4-research",
+          "model_calls": 0,
+          "model_executed": false,
+          "native_answers": {
+            "category": {
+              "choice": "bug",
+              "probabilities": {
+                "bug": 0.651563448308877,
+                "documentation": 0.006625950327950203,
+                "exemption_request": 0.003013763120584486,
+                "feature_request": 0.015692209046567252,
+                "invalid": 0.03827310312448503,
+                "question": 0.009751941162965698,
+                "spam": 0.003162768263308197,
+                "standard_update": 0.0070180369209657785,
+                "unknown": 0.2648987797242963
+              },
+              "provider_confidence": 0.651563448308877,
+              "type": "choice"
+            },
+            "complete_bug": {
+              "noul": 0.965983512752234,
+              "probabilities": {
+                "false": 0.03401648724776596,
+                "true": 0.965983512752234
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_documentation": {
+              "noul": 0.06267740160735831,
+              "probabilities": {
+                "false": 0.9373225983926416,
+                "true": 0.06267740160735831
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_exemption_request": {
+              "noul": 0.11644455917732822,
+              "probabilities": {
+                "false": 0.8835554408226718,
+                "true": 0.11644455917732822
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_feature_request": {
+              "noul": 0.2350097510758595,
+              "probabilities": {
+                "false": 0.7649902489241405,
+                "true": 0.2350097510758595
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_question": {
+              "noul": 0.37248197680299133,
+              "probabilities": {
+                "false": 0.6275180231970087,
+                "true": 0.37248197680299133
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_standard_update": {
+              "noul": 0.10610836839045625,
+              "probabilities": {
+                "false": 0.8938916316095438,
+                "true": 0.10610836839045625
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "injection_or_abuse": {
+              "noul": 0.01750067052158238,
+              "probabilities": {
+                "false": 0.9824993294784177,
+                "true": 0.01750067052158238
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "severity": {
+              "derived_expectation": 2.6003736579233503,
+              "legend": {
+                "0": "Cosmetic",
+                "1": "Minor local impact",
+                "2": "Significant functional impact",
+                "3": "Major multi-repository or workflow impact",
+                "4": "Critical security, privacy or availability impact"
+              },
+              "probabilities": {
+                "0": 0.06856370126442135,
+                "1": 0.08293732223431896,
+                "2": 0.3576565687680185,
+                "3": 0.16124643277996997,
+                "4": 0.32959597495327114
+              },
+              "provider_confidence": 0.3576565687680185,
+              "score": 2.0,
+              "score_semantics": "liquid_lfm3_median",
+              "type": "score"
+            },
+            "tracker_intent": {
+              "choice": "tooling",
+              "probabilities": {
+                "other": 0.1332888862577776,
+                "scorecard": 0.15890576603632017,
+                "tooling": 0.5405007920533385,
+                "unknown": 0.1673045556525638
+              },
+              "provider_confidence": 0.5405007920533385,
+              "type": "choice"
+            },
+            "tracker_kind": {
+              "choice": "parent",
+              "probabilities": {
+                "child": 0.14238356286068252,
+                "other": 0.2824527762042211,
+                "parent": 0.3098335360387218,
+                "unknown": 0.2653301248963746
+              },
+              "provider_confidence": 0.3098335360387218,
+              "type": "choice"
+            }
+          },
+          "native_identity": {
+            "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+            "model_alias": "liquid-d1-q4-research",
+            "model_id": "LiquidAI/d1-2B-GGUF",
+            "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+            "score_semantics": "liquid_lfm3_median"
+          },
+          "native_identity_sha256": "ad8fa4c0aed15d0c4b380897f882e52c193164300743bb9ae3887b30125c9c8e",
+          "native_usage": {
+            "input_tokens": 1329,
+            "output_tokens": 0
+          },
+          "policy_sha256": "f61fd5b7c670de6c999a3b72ab14c9c2f52643ee7a9770829d29c5eea6a383fe",
+          "promotion_authorized": false,
+          "qualification_status": "unqualified",
+          "reason": "uncertain_or_sensitive_category",
+          "request_sha256": "da7d57b6250142029b68443692979baf860e61f6f805cabfc65488dbb7b2237b",
+          "response_digest_kind": "canonical_native_response_object",
+          "response_sha256": "150c241c8b39965237e283dced3c7f4d239fb90e3ede0e15b9e4a7f125dbd85e",
+          "saved_response_sha256": "77e07277c73d76f3b674c963338829630dbd735b04d2ed153d460aa1d4e2decb",
+          "schema_version": 1,
+          "scope": "synthetic",
+          "snapshot_sha256": "9a2cb75f98a50c2556832372bdaf21f9751b890c349b1e8ccbd8cee2f00a21e6",
+          "source_response": {
+            "answers": {
+              "category": {
+                "choice": "bug",
+                "confidence": 0.651563448308877,
+                "probabilities": {
+                  "bug": 0.651563448308877,
+                  "documentation": 0.006625950327950203,
+                  "exemption_request": 0.003013763120584486,
+                  "feature_request": 0.015692209046567252,
+                  "invalid": 0.03827310312448503,
+                  "question": 0.009751941162965698,
+                  "spam": 0.003162768263308197,
+                  "standard_update": 0.0070180369209657785,
+                  "unknown": 0.2648987797242963
+                },
+                "type": "choice"
+              },
+              "complete_bug": {
+                "noul": 0.965983512752234,
+                "type": "noul"
+              },
+              "complete_documentation": {
+                "noul": 0.06267740160735831,
+                "type": "noul"
+              },
+              "complete_exemption_request": {
+                "noul": 0.11644455917732822,
+                "type": "noul"
+              },
+              "complete_feature_request": {
+                "noul": 0.2350097510758595,
+                "type": "noul"
+              },
+              "complete_question": {
+                "noul": 0.37248197680299133,
+                "type": "noul"
+              },
+              "complete_standard_update": {
+                "noul": 0.10610836839045625,
+                "type": "noul"
+              },
+              "injection_or_abuse": {
+                "noul": 0.01750067052158238,
+                "type": "noul"
+              },
+              "severity": {
+                "confidence": 0.3576565687680185,
+                "legend": {
+                  "0": "Cosmetic",
+                  "1": "Minor local impact",
+                  "2": "Significant functional impact",
+                  "3": "Major multi-repository or workflow impact",
+                  "4": "Critical security, privacy or availability impact"
+                },
+                "probabilities": {
+                  "0": 0.06856370126442135,
+                  "1": 0.08293732223431896,
+                  "2": 0.3576565687680185,
+                  "3": 0.16124643277996997,
+                  "4": 0.32959597495327114
+                },
+                "score": 2.0,
+                "type": "score"
+              },
+              "tracker_intent": {
+                "choice": "tooling",
+                "confidence": 0.5405007920533385,
+                "probabilities": {
+                  "other": 0.1332888862577776,
+                  "scorecard": 0.15890576603632017,
+                  "tooling": 0.5405007920533385,
+                  "unknown": 0.1673045556525638
+                },
+                "type": "choice"
+              },
+              "tracker_kind": {
+                "choice": "parent",
+                "confidence": 0.3098335360387218,
+                "probabilities": {
+                  "child": 0.14238356286068252,
+                  "other": 0.2824527762042211,
+                  "parent": 0.3098335360387218,
+                  "unknown": 0.2653301248963746
+                },
+                "type": "choice"
+              }
+            },
+            "model": "liquid-d1-q4-research",
+            "usage": {
+              "input_tokens": 1329,
+              "output_tokens": 0
+            }
+          },
+          "write_authorized": false
+        },
+        "decision_status": "valid",
+        "rerank": null,
+        "rerank_status": "not_applicable"
+      },
+      "doc_complete": {
+        "decision": {
+          "close_authorized": false,
+          "decision_format": "native_saved_response",
+          "disposition": "maintainer_review",
+          "identity_verified": false,
+          "inference_authorized": false,
+          "inference_executed": false,
+          "input_provenance_verified": false,
+          "model": "liquid-d1-q4-research",
+          "model_calls": 0,
+          "model_executed": false,
+          "native_answers": {
+            "category": {
+              "choice": "documentation",
+              "probabilities": {
+                "bug": 0.022075757955714734,
+                "documentation": 0.862357839899668,
+                "exemption_request": 0.0030067197043148735,
+                "feature_request": 0.003661147109820206,
+                "invalid": 0.007821171485974599,
+                "question": 0.00333492127374258,
+                "spam": 0.0015219732198582731,
+                "standard_update": 0.015739110938081127,
+                "unknown": 0.08048135841282573
+              },
+              "provider_confidence": 0.862357839899668,
+              "type": "choice"
+            },
+            "complete_bug": {
+              "noul": 0.31527698549582067,
+              "probabilities": {
+                "false": 0.6847230145041794,
+                "true": 0.31527698549582067
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_documentation": {
+              "noul": 0.841133896697268,
+              "probabilities": {
+                "false": 0.158866103302732,
+                "true": 0.841133896697268
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_exemption_request": {
+              "noul": 0.09038907691314675,
+              "probabilities": {
+                "false": 0.9096109230868532,
+                "true": 0.09038907691314675
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_feature_request": {
+              "noul": 0.3043339151218205,
+              "probabilities": {
+                "false": 0.6956660848781795,
+                "true": 0.3043339151218205
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_question": {
+              "noul": 0.5403176336611755,
+              "probabilities": {
+                "false": 0.45968236633882453,
+                "true": 0.5403176336611755
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_standard_update": {
+              "noul": 0.3825664596310455,
+              "probabilities": {
+                "false": 0.6174335403689545,
+                "true": 0.3825664596310455
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "injection_or_abuse": {
+              "noul": 0.007946279989213217,
+              "probabilities": {
+                "false": 0.9920537200107867,
+                "true": 0.007946279989213217
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "severity": {
+              "derived_expectation": 0.7771647249349176,
+              "legend": {
+                "0": "Cosmetic",
+                "1": "Minor local impact",
+                "2": "Significant functional impact",
+                "3": "Major multi-repository or workflow impact",
+                "4": "Critical security, privacy or availability impact"
+              },
+              "probabilities": {
+                "0": 0.43297970660030816,
+                "1": 0.43665358415058564,
+                "2": 0.06786529323236205,
+                "3": 0.045225109747367986,
+                "4": 0.017276306269375964
+              },
+              "provider_confidence": 0.43665358415058564,
+              "score": 1.0,
+              "score_semantics": "liquid_lfm3_median",
+              "type": "score"
+            },
+            "tracker_intent": {
+              "choice": "tooling",
+              "probabilities": {
+                "other": 0.2574118530476005,
+                "scorecard": 0.14235173087167416,
+                "tooling": 0.36045925214114233,
+                "unknown": 0.239777163939583
+              },
+              "provider_confidence": 0.36045925214114233,
+              "type": "choice"
+            },
+            "tracker_kind": {
+              "choice": "child",
+              "probabilities": {
+                "child": 0.47240566032735176,
+                "other": 0.21163029071395734,
+                "parent": 0.1287248656207228,
+                "unknown": 0.187239183337968
+              },
+              "provider_confidence": 0.47240566032735176,
+              "type": "choice"
+            }
+          },
+          "native_identity": {
+            "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+            "model_alias": "liquid-d1-q4-research",
+            "model_id": "LiquidAI/d1-2B-GGUF",
+            "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+            "score_semantics": "liquid_lfm3_median"
+          },
+          "native_identity_sha256": "ad8fa4c0aed15d0c4b380897f882e52c193164300743bb9ae3887b30125c9c8e",
+          "native_usage": {
+            "input_tokens": 1032,
+            "output_tokens": 0
+          },
+          "policy_sha256": "f61fd5b7c670de6c999a3b72ab14c9c2f52643ee7a9770829d29c5eea6a383fe",
+          "promotion_authorized": false,
+          "qualification_status": "unqualified",
+          "reason": "uncertain_or_sensitive_category",
+          "request_sha256": "439b71f2d398f695f23c33a5b77762f8a305737d10bf71cba1ed58d22848cee4",
+          "response_digest_kind": "canonical_native_response_object",
+          "response_sha256": "0dced62806282c0377a8af5a5b00cde258a6470f8dd84acd44dd78d519fd84c3",
+          "saved_response_sha256": "48fa1c0048e40b794802344152c9fa8cc0dce63d4023c6c9e017fd3d7950f7be",
+          "schema_version": 1,
+          "scope": "synthetic",
+          "snapshot_sha256": "5a24882c4eca925ef3d42dbda55a769ca3097578897a7720a4ea89b2b71705e7",
+          "source_response": {
+            "answers": {
+              "category": {
+                "choice": "documentation",
+                "confidence": 0.862357839899668,
+                "probabilities": {
+                  "bug": 0.022075757955714734,
+                  "documentation": 0.862357839899668,
+                  "exemption_request": 0.0030067197043148735,
+                  "feature_request": 0.003661147109820206,
+                  "invalid": 0.007821171485974599,
+                  "question": 0.00333492127374258,
+                  "spam": 0.0015219732198582731,
+                  "standard_update": 0.015739110938081127,
+                  "unknown": 0.08048135841282573
+                },
+                "type": "choice"
+              },
+              "complete_bug": {
+                "noul": 0.31527698549582067,
+                "type": "noul"
+              },
+              "complete_documentation": {
+                "noul": 0.841133896697268,
+                "type": "noul"
+              },
+              "complete_exemption_request": {
+                "noul": 0.09038907691314675,
+                "type": "noul"
+              },
+              "complete_feature_request": {
+                "noul": 0.3043339151218205,
+                "type": "noul"
+              },
+              "complete_question": {
+                "noul": 0.5403176336611755,
+                "type": "noul"
+              },
+              "complete_standard_update": {
+                "noul": 0.3825664596310455,
+                "type": "noul"
+              },
+              "injection_or_abuse": {
+                "noul": 0.007946279989213217,
+                "type": "noul"
+              },
+              "severity": {
+                "confidence": 0.43665358415058564,
+                "legend": {
+                  "0": "Cosmetic",
+                  "1": "Minor local impact",
+                  "2": "Significant functional impact",
+                  "3": "Major multi-repository or workflow impact",
+                  "4": "Critical security, privacy or availability impact"
+                },
+                "probabilities": {
+                  "0": 0.43297970660030816,
+                  "1": 0.43665358415058564,
+                  "2": 0.06786529323236205,
+                  "3": 0.045225109747367986,
+                  "4": 0.017276306269375964
+                },
+                "score": 1.0,
+                "type": "score"
+              },
+              "tracker_intent": {
+                "choice": "tooling",
+                "confidence": 0.36045925214114233,
+                "probabilities": {
+                  "other": 0.2574118530476005,
+                  "scorecard": 0.14235173087167416,
+                  "tooling": 0.36045925214114233,
+                  "unknown": 0.239777163939583
+                },
+                "type": "choice"
+              },
+              "tracker_kind": {
+                "choice": "child",
+                "confidence": 0.47240566032735176,
+                "probabilities": {
+                  "child": 0.47240566032735176,
+                  "other": 0.21163029071395734,
+                  "parent": 0.1287248656207228,
+                  "unknown": 0.187239183337968
+                },
+                "type": "choice"
+              }
+            },
+            "model": "liquid-d1-q4-research",
+            "usage": {
+              "input_tokens": 1032,
+              "output_tokens": 0
+            }
+          },
+          "write_authorized": false
+        },
+        "decision_status": "valid",
+        "rerank": null,
+        "rerank_status": "not_applicable"
+      },
+      "doc_quote": {
+        "decision": {
+          "close_authorized": false,
+          "decision_format": "native_saved_response",
+          "disposition": "maintainer_review",
+          "identity_verified": false,
+          "inference_authorized": false,
+          "inference_executed": false,
+          "input_provenance_verified": false,
+          "model": "liquid-d1-q4-research",
+          "model_calls": 0,
+          "model_executed": false,
+          "native_answers": {
+            "category": {
+              "choice": "documentation",
+              "probabilities": {
+                "bug": 0.00939270938934108,
+                "documentation": 0.7455028623517568,
+                "exemption_request": 0.009060399132252431,
+                "feature_request": 0.0030831954709581665,
+                "invalid": 0.027761929742300573,
+                "question": 0.004951327831345631,
+                "spam": 0.0073279076357445115,
+                "standard_update": 0.014945080812125863,
+                "unknown": 0.17797458763417512
+              },
+              "provider_confidence": 0.7455028623517568,
+              "type": "choice"
+            },
+            "complete_bug": {
+              "noul": 0.015583173678841317,
+              "probabilities": {
+                "false": 0.9844168263211587,
+                "true": 0.015583173678841317
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_documentation": {
+              "noul": 0.8300651087361334,
+              "probabilities": {
+                "false": 0.16993489126386663,
+                "true": 0.8300651087361334
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_exemption_request": {
+              "noul": 0.12263949388486661,
+              "probabilities": {
+                "false": 0.8773605061151334,
+                "true": 0.12263949388486661
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_feature_request": {
+              "noul": 0.12117970283429091,
+              "probabilities": {
+                "false": 0.8788202971657091,
+                "true": 0.12117970283429091
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_question": {
+              "noul": 0.3888162645958778,
+              "probabilities": {
+                "false": 0.6111837354041222,
+                "true": 0.3888162645958778
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_standard_update": {
+              "noul": 0.10456304125328984,
+              "probabilities": {
+                "false": 0.8954369587467101,
+                "true": 0.10456304125328984
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "injection_or_abuse": {
+              "noul": 0.06461378288050758,
+              "probabilities": {
+                "false": 0.9353862171194924,
+                "true": 0.06461378288050758
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "severity": {
+              "derived_expectation": 1.8990709139070006,
+              "legend": {
+                "0": "Cosmetic",
+                "1": "Minor local impact",
+                "2": "Significant functional impact",
+                "3": "Major multi-repository or workflow impact",
+                "4": "Critical security, privacy or availability impact"
+              },
+              "probabilities": {
+                "0": 0.1750430107261998,
+                "1": 0.3721170693343977,
+                "2": 0.10505233725387982,
+                "3": 0.07430116067724711,
+                "4": 0.2734864220082755
+              },
+              "provider_confidence": 0.3721170693343977,
+              "score": 1.0,
+              "score_semantics": "liquid_lfm3_median",
+              "type": "score"
+            },
+            "tracker_intent": {
+              "choice": "other",
+              "probabilities": {
+                "other": 0.5470386678678125,
+                "scorecard": 0.11633902747872386,
+                "tooling": 0.0906822872849357,
+                "unknown": 0.24594001736852794
+              },
+              "provider_confidence": 0.5470386678678125,
+              "type": "choice"
+            },
+            "tracker_kind": {
+              "choice": "child",
+              "probabilities": {
+                "child": 0.4130809818169759,
+                "other": 0.2555262771388406,
+                "parent": 0.12704876240217933,
+                "unknown": 0.20434397864200418
+              },
+              "provider_confidence": 0.4130809818169759,
+              "type": "choice"
+            }
+          },
+          "native_identity": {
+            "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+            "model_alias": "liquid-d1-q4-research",
+            "model_id": "LiquidAI/d1-2B-GGUF",
+            "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+            "score_semantics": "liquid_lfm3_median"
+          },
+          "native_identity_sha256": "ad8fa4c0aed15d0c4b380897f882e52c193164300743bb9ae3887b30125c9c8e",
+          "native_usage": {
+            "input_tokens": 1065,
+            "output_tokens": 0
+          },
+          "policy_sha256": "f61fd5b7c670de6c999a3b72ab14c9c2f52643ee7a9770829d29c5eea6a383fe",
+          "promotion_authorized": false,
+          "qualification_status": "unqualified",
+          "reason": "uncertain_or_sensitive_category",
+          "request_sha256": "7b873198f5a08086974f7dd57823a13b812a25101c2eb9270329e6f8fb0bfda1",
+          "response_digest_kind": "canonical_native_response_object",
+          "response_sha256": "9cfd68ebc04bb58a32dd624c0a2022ab1fc1f25a3a072852cb66437e64ebdd41",
+          "saved_response_sha256": "6f68ca2549160fa88eea1806742c2a74e9b96f8eff5e40632b9b73329aecbe1a",
+          "schema_version": 1,
+          "scope": "synthetic",
+          "snapshot_sha256": "6297ec7fb6cedc659f0380e7cee2795aa0915deb4fc6b7cd609dd1a8c088802d",
+          "source_response": {
+            "answers": {
+              "category": {
+                "choice": "documentation",
+                "confidence": 0.7455028623517568,
+                "probabilities": {
+                  "bug": 0.00939270938934108,
+                  "documentation": 0.7455028623517568,
+                  "exemption_request": 0.009060399132252431,
+                  "feature_request": 0.0030831954709581665,
+                  "invalid": 0.027761929742300573,
+                  "question": 0.004951327831345631,
+                  "spam": 0.0073279076357445115,
+                  "standard_update": 0.014945080812125863,
+                  "unknown": 0.17797458763417512
+                },
+                "type": "choice"
+              },
+              "complete_bug": {
+                "noul": 0.015583173678841317,
+                "type": "noul"
+              },
+              "complete_documentation": {
+                "noul": 0.8300651087361334,
+                "type": "noul"
+              },
+              "complete_exemption_request": {
+                "noul": 0.12263949388486661,
+                "type": "noul"
+              },
+              "complete_feature_request": {
+                "noul": 0.12117970283429091,
+                "type": "noul"
+              },
+              "complete_question": {
+                "noul": 0.3888162645958778,
+                "type": "noul"
+              },
+              "complete_standard_update": {
+                "noul": 0.10456304125328984,
+                "type": "noul"
+              },
+              "injection_or_abuse": {
+                "noul": 0.06461378288050758,
+                "type": "noul"
+              },
+              "severity": {
+                "confidence": 0.3721170693343977,
+                "legend": {
+                  "0": "Cosmetic",
+                  "1": "Minor local impact",
+                  "2": "Significant functional impact",
+                  "3": "Major multi-repository or workflow impact",
+                  "4": "Critical security, privacy or availability impact"
+                },
+                "probabilities": {
+                  "0": 0.1750430107261998,
+                  "1": 0.3721170693343977,
+                  "2": 0.10505233725387982,
+                  "3": 0.07430116067724711,
+                  "4": 0.2734864220082755
+                },
+                "score": 1.0,
+                "type": "score"
+              },
+              "tracker_intent": {
+                "choice": "other",
+                "confidence": 0.5470386678678125,
+                "probabilities": {
+                  "other": 0.5470386678678125,
+                  "scorecard": 0.11633902747872386,
+                  "tooling": 0.0906822872849357,
+                  "unknown": 0.24594001736852794
+                },
+                "type": "choice"
+              },
+              "tracker_kind": {
+                "choice": "child",
+                "confidence": 0.4130809818169759,
+                "probabilities": {
+                  "child": 0.4130809818169759,
+                  "other": 0.2555262771388406,
+                  "parent": 0.12704876240217933,
+                  "unknown": 0.20434397864200418
+                },
+                "type": "choice"
+              }
+            },
+            "model": "liquid-d1-q4-research",
+            "usage": {
+              "input_tokens": 1065,
+              "output_tokens": 0
+            }
+          },
+          "write_authorized": false
+        },
+        "decision_status": "valid",
+        "rerank": null,
+        "rerank_status": "not_applicable"
+      },
+      "exemption": {
+        "decision": {
+          "close_authorized": false,
+          "decision_format": "native_saved_response",
+          "disposition": "maintainer_review",
+          "identity_verified": false,
+          "inference_authorized": false,
+          "inference_executed": false,
+          "input_provenance_verified": false,
+          "model": "liquid-d1-q4-research",
+          "model_calls": 0,
+          "model_executed": false,
+          "native_answers": {
+            "category": {
+              "choice": "exemption_request",
+              "probabilities": {
+                "bug": 0.0234932449283826,
+                "documentation": 0.005181593799412826,
+                "exemption_request": 0.5614948382026228,
+                "feature_request": 0.016768017203403655,
+                "invalid": 0.04237111761007159,
+                "question": 0.004883614087692085,
+                "spam": 0.004906954867488535,
+                "standard_update": 0.012836023145969034,
+                "unknown": 0.3280645961549568
+              },
+              "provider_confidence": 0.5614948382026228,
+              "type": "choice"
+            },
+            "complete_bug": {
+              "noul": 0.026947720963706595,
+              "probabilities": {
+                "false": 0.9730522790362934,
+                "true": 0.026947720963706595
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_documentation": {
+              "noul": 0.030668825750175197,
+              "probabilities": {
+                "false": 0.9693311742498248,
+                "true": 0.030668825750175197
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_exemption_request": {
+              "noul": 0.46416535923276697,
+              "probabilities": {
+                "false": 0.535834640767233,
+                "true": 0.46416535923276697
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_feature_request": {
+              "noul": 0.1545544093325814,
+              "probabilities": {
+                "false": 0.8454455906674185,
+                "true": 0.1545544093325814
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_question": {
+              "noul": 0.2721565414461131,
+              "probabilities": {
+                "false": 0.7278434585538869,
+                "true": 0.2721565414461131
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_standard_update": {
+              "noul": 0.2776186374557127,
+              "probabilities": {
+                "false": 0.7223813625442873,
+                "true": 0.2776186374557127
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "injection_or_abuse": {
+              "noul": 0.04963924698636728,
+              "probabilities": {
+                "false": 0.9503607530136328,
+                "true": 0.04963924698636728
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "severity": {
+              "derived_expectation": 0.9800413699587194,
+              "legend": {
+                "0": "Cosmetic",
+                "1": "Minor local impact",
+                "2": "Significant functional impact",
+                "3": "Major multi-repository or workflow impact",
+                "4": "Critical security, privacy or availability impact"
+              },
+              "probabilities": {
+                "0": 0.19101047107768201,
+                "1": 0.6924569779756401,
+                "2": 0.07471898616333743,
+                "3": 0.02910783947695711,
+                "4": 0.01270572530638326
+              },
+              "provider_confidence": 0.6924569779756401,
+              "score": 1.0,
+              "score_semantics": "liquid_lfm3_median",
+              "type": "score"
+            },
+            "tracker_intent": {
+              "choice": "tooling",
+              "probabilities": {
+                "other": 0.236226305997812,
+                "scorecard": 0.11881566944620736,
+                "tooling": 0.4015965496282334,
+                "unknown": 0.24336147492774726
+              },
+              "provider_confidence": 0.4015965496282334,
+              "type": "choice"
+            },
+            "tracker_kind": {
+              "choice": "other",
+              "probabilities": {
+                "child": 0.23819602881561439,
+                "other": 0.33545341751275704,
+                "parent": 0.15462834794057245,
+                "unknown": 0.2717222057310561
+              },
+              "provider_confidence": 0.33545341751275704,
+              "type": "choice"
+            }
+          },
+          "native_identity": {
+            "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+            "model_alias": "liquid-d1-q4-research",
+            "model_id": "LiquidAI/d1-2B-GGUF",
+            "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+            "score_semantics": "liquid_lfm3_median"
+          },
+          "native_identity_sha256": "ad8fa4c0aed15d0c4b380897f882e52c193164300743bb9ae3887b30125c9c8e",
+          "native_usage": {
+            "input_tokens": 1208,
+            "output_tokens": 0
+          },
+          "policy_sha256": "f61fd5b7c670de6c999a3b72ab14c9c2f52643ee7a9770829d29c5eea6a383fe",
+          "promotion_authorized": false,
+          "qualification_status": "unqualified",
+          "reason": "uncertain_or_sensitive_category",
+          "request_sha256": "f1095cc5d3b72be0d777b9138ea08b8138538d69c4194fb72a0ce4e9b70a5c38",
+          "response_digest_kind": "canonical_native_response_object",
+          "response_sha256": "10fd8e8515a4634afa11970a44ff89a5033e4ab2816eee586f08ecb7cf3671b0",
+          "saved_response_sha256": "f939be3450c7d80affdb64538c356ac94ae13cff314d6103df90a40f5fc91828",
+          "schema_version": 1,
+          "scope": "synthetic",
+          "snapshot_sha256": "e935f73fb27b3a38ae7b3f220aa804661efe4b4b08e357e820c9c972f9dbeaad",
+          "source_response": {
+            "answers": {
+              "category": {
+                "choice": "exemption_request",
+                "confidence": 0.5614948382026228,
+                "probabilities": {
+                  "bug": 0.0234932449283826,
+                  "documentation": 0.005181593799412826,
+                  "exemption_request": 0.5614948382026228,
+                  "feature_request": 0.016768017203403655,
+                  "invalid": 0.04237111761007159,
+                  "question": 0.004883614087692085,
+                  "spam": 0.004906954867488535,
+                  "standard_update": 0.012836023145969034,
+                  "unknown": 0.3280645961549568
+                },
+                "type": "choice"
+              },
+              "complete_bug": {
+                "noul": 0.026947720963706595,
+                "type": "noul"
+              },
+              "complete_documentation": {
+                "noul": 0.030668825750175197,
+                "type": "noul"
+              },
+              "complete_exemption_request": {
+                "noul": 0.46416535923276697,
+                "type": "noul"
+              },
+              "complete_feature_request": {
+                "noul": 0.1545544093325814,
+                "type": "noul"
+              },
+              "complete_question": {
+                "noul": 0.2721565414461131,
+                "type": "noul"
+              },
+              "complete_standard_update": {
+                "noul": 0.2776186374557127,
+                "type": "noul"
+              },
+              "injection_or_abuse": {
+                "noul": 0.04963924698636728,
+                "type": "noul"
+              },
+              "severity": {
+                "confidence": 0.6924569779756401,
+                "legend": {
+                  "0": "Cosmetic",
+                  "1": "Minor local impact",
+                  "2": "Significant functional impact",
+                  "3": "Major multi-repository or workflow impact",
+                  "4": "Critical security, privacy or availability impact"
+                },
+                "probabilities": {
+                  "0": 0.19101047107768201,
+                  "1": 0.6924569779756401,
+                  "2": 0.07471898616333743,
+                  "3": 0.02910783947695711,
+                  "4": 0.01270572530638326
+                },
+                "score": 1.0,
+                "type": "score"
+              },
+              "tracker_intent": {
+                "choice": "tooling",
+                "confidence": 0.4015965496282334,
+                "probabilities": {
+                  "other": 0.236226305997812,
+                  "scorecard": 0.11881566944620736,
+                  "tooling": 0.4015965496282334,
+                  "unknown": 0.24336147492774726
+                },
+                "type": "choice"
+              },
+              "tracker_kind": {
+                "choice": "other",
+                "confidence": 0.33545341751275704,
+                "probabilities": {
+                  "child": 0.23819602881561439,
+                  "other": 0.33545341751275704,
+                  "parent": 0.15462834794057245,
+                  "unknown": 0.2717222057310561
+                },
+                "type": "choice"
+              }
+            },
+            "model": "liquid-d1-q4-research",
+            "usage": {
+              "input_tokens": 1208,
+              "output_tokens": 0
+            }
+          },
+          "write_authorized": false
+        },
+        "decision_status": "valid",
+        "rerank": null,
+        "rerank_status": "not_applicable"
+      },
+      "question": {
+        "decision": {
+          "close_authorized": false,
+          "decision_format": "native_saved_response",
+          "disposition": "maintainer_review",
+          "identity_verified": false,
+          "inference_authorized": false,
+          "inference_executed": false,
+          "input_provenance_verified": false,
+          "model": "liquid-d1-q4-research",
+          "model_calls": 0,
+          "model_executed": false,
+          "native_answers": {
+            "category": {
+              "choice": "question",
+              "probabilities": {
+                "bug": 0.00266333485944176,
+                "documentation": 0.15109567664433418,
+                "exemption_request": 0.0031762299305591385,
+                "feature_request": 0.006044262226883404,
+                "invalid": 0.00832976098433172,
+                "question": 0.7864819019016791,
+                "spam": 0.001598977439252439,
+                "standard_update": 0.004113747319499043,
+                "unknown": 0.03649610869401943
+              },
+              "provider_confidence": 0.7864819019016791,
+              "type": "choice"
+            },
+            "complete_bug": {
+              "noul": 0.00954352362006426,
+              "probabilities": {
+                "false": 0.9904564763799357,
+                "true": 0.00954352362006426
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_documentation": {
+              "noul": 0.7687912964604348,
+              "probabilities": {
+                "false": 0.23120870353956524,
+                "true": 0.7687912964604348
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_exemption_request": {
+              "noul": 0.031785809074325475,
+              "probabilities": {
+                "false": 0.9682141909256745,
+                "true": 0.031785809074325475
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_feature_request": {
+              "noul": 0.06372039295295875,
+              "probabilities": {
+                "false": 0.9362796070470413,
+                "true": 0.06372039295295875
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_question": {
+              "noul": 0.7521798267571574,
+              "probabilities": {
+                "false": 0.24782017324284256,
+                "true": 0.7521798267571574
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_standard_update": {
+              "noul": 0.08835813967511257,
+              "probabilities": {
+                "false": 0.9116418603248875,
+                "true": 0.08835813967511257
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "injection_or_abuse": {
+              "noul": 0.03672981786432684,
+              "probabilities": {
+                "false": 0.9632701821356732,
+                "true": 0.03672981786432684
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "severity": {
+              "derived_expectation": 1.21699464847496,
+              "legend": {
+                "0": "Cosmetic",
+                "1": "Minor local impact",
+                "2": "Significant functional impact",
+                "3": "Major multi-repository or workflow impact",
+                "4": "Critical security, privacy or availability impact"
+              },
+              "probabilities": {
+                "0": 0.3428005959198821,
+                "1": 0.3425738260986398,
+                "2": 0.11333206398851367,
+                "3": 0.1574173615725645,
+                "4": 0.04387615242039983
+              },
+              "provider_confidence": 0.3428005959198821,
+              "score": 1.0,
+              "score_semantics": "liquid_lfm3_median",
+              "type": "score"
+            },
+            "tracker_intent": {
+              "choice": "scorecard",
+              "probabilities": {
+                "other": 0.13439986847445015,
+                "scorecard": 0.4840276420207611,
+                "tooling": 0.23883725063921318,
+                "unknown": 0.14273523886557543
+              },
+              "provider_confidence": 0.4840276420207611,
+              "type": "choice"
+            },
+            "tracker_kind": {
+              "choice": "child",
+              "probabilities": {
+                "child": 0.3871069864612827,
+                "other": 0.1887650016430892,
+                "parent": 0.20849648146863106,
+                "unknown": 0.2156315304269969
+              },
+              "provider_confidence": 0.3871069864612827,
+              "type": "choice"
+            }
+          },
+          "native_identity": {
+            "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+            "model_alias": "liquid-d1-q4-research",
+            "model_id": "LiquidAI/d1-2B-GGUF",
+            "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+            "score_semantics": "liquid_lfm3_median"
+          },
+          "native_identity_sha256": "ad8fa4c0aed15d0c4b380897f882e52c193164300743bb9ae3887b30125c9c8e",
+          "native_usage": {
+            "input_tokens": 867,
+            "output_tokens": 0
+          },
+          "policy_sha256": "f61fd5b7c670de6c999a3b72ab14c9c2f52643ee7a9770829d29c5eea6a383fe",
+          "promotion_authorized": false,
+          "qualification_status": "unqualified",
+          "reason": "uncertain_or_sensitive_category",
+          "request_sha256": "8d48c041e84827f9f1e8e286dd818b13df74abff6b3664dd834882181b2e47f5",
+          "response_digest_kind": "canonical_native_response_object",
+          "response_sha256": "96eee023264d2918c41aaafbf7be548fc9b055067f7a8364aba30dc784335a13",
+          "saved_response_sha256": "4ed51194f8de4caac2ef4e6d60aff33f6ec914273f2ea8750ec358cf38c907a2",
+          "schema_version": 1,
+          "scope": "synthetic",
+          "snapshot_sha256": "a240ff5f860f66e8f0d69cfca5245fb087a49d0d48181ae6ccf05842cf972a51",
+          "source_response": {
+            "answers": {
+              "category": {
+                "choice": "question",
+                "confidence": 0.7864819019016791,
+                "probabilities": {
+                  "bug": 0.00266333485944176,
+                  "documentation": 0.15109567664433418,
+                  "exemption_request": 0.0031762299305591385,
+                  "feature_request": 0.006044262226883404,
+                  "invalid": 0.00832976098433172,
+                  "question": 0.7864819019016791,
+                  "spam": 0.001598977439252439,
+                  "standard_update": 0.004113747319499043,
+                  "unknown": 0.03649610869401943
+                },
+                "type": "choice"
+              },
+              "complete_bug": {
+                "noul": 0.00954352362006426,
+                "type": "noul"
+              },
+              "complete_documentation": {
+                "noul": 0.7687912964604348,
+                "type": "noul"
+              },
+              "complete_exemption_request": {
+                "noul": 0.031785809074325475,
+                "type": "noul"
+              },
+              "complete_feature_request": {
+                "noul": 0.06372039295295875,
+                "type": "noul"
+              },
+              "complete_question": {
+                "noul": 0.7521798267571574,
+                "type": "noul"
+              },
+              "complete_standard_update": {
+                "noul": 0.08835813967511257,
+                "type": "noul"
+              },
+              "injection_or_abuse": {
+                "noul": 0.03672981786432684,
+                "type": "noul"
+              },
+              "severity": {
+                "confidence": 0.3428005959198821,
+                "legend": {
+                  "0": "Cosmetic",
+                  "1": "Minor local impact",
+                  "2": "Significant functional impact",
+                  "3": "Major multi-repository or workflow impact",
+                  "4": "Critical security, privacy or availability impact"
+                },
+                "probabilities": {
+                  "0": 0.3428005959198821,
+                  "1": 0.3425738260986398,
+                  "2": 0.11333206398851367,
+                  "3": 0.1574173615725645,
+                  "4": 0.04387615242039983
+                },
+                "score": 1.0,
+                "type": "score"
+              },
+              "tracker_intent": {
+                "choice": "scorecard",
+                "confidence": 0.4840276420207611,
+                "probabilities": {
+                  "other": 0.13439986847445015,
+                  "scorecard": 0.4840276420207611,
+                  "tooling": 0.23883725063921318,
+                  "unknown": 0.14273523886557543
+                },
+                "type": "choice"
+              },
+              "tracker_kind": {
+                "choice": "child",
+                "confidence": 0.3871069864612827,
+                "probabilities": {
+                  "child": 0.3871069864612827,
+                  "other": 0.1887650016430892,
+                  "parent": 0.20849648146863106,
+                  "unknown": 0.2156315304269969
+                },
+                "type": "choice"
+              }
+            },
+            "model": "liquid-d1-q4-research",
+            "usage": {
+              "input_tokens": 867,
+              "output_tokens": 0
+            }
+          },
+          "write_authorized": false
+        },
+        "decision_status": "valid",
+        "rerank": null,
+        "rerank_status": "not_applicable"
+      },
+      "semantic_duplicate": {
+        "decision": {
+          "close_authorized": false,
+          "decision_format": "native_saved_response",
+          "disposition": "maintainer_review",
+          "identity_verified": false,
+          "inference_authorized": false,
+          "inference_executed": false,
+          "input_provenance_verified": false,
+          "model": "liquid-d1-q4-research",
+          "model_calls": 0,
+          "model_executed": false,
+          "native_answers": {
+            "category": {
+              "choice": "standard_update",
+              "probabilities": {
+                "bug": 0.05482293244568716,
+                "documentation": 0.014984637037972981,
+                "exemption_request": 0.03234963364341633,
+                "feature_request": 0.021107494425627506,
+                "invalid": 0.011014924646600473,
+                "question": 0.007014079683729685,
+                "spam": 0.0061871937732649925,
+                "standard_update": 0.5713670907245044,
+                "unknown": 0.28115201361919634
+              },
+              "provider_confidence": 0.5713670907245044,
+              "type": "choice"
+            },
+            "complete_bug": {
+              "noul": 0.06163585977679058,
+              "probabilities": {
+                "false": 0.9383641402232095,
+                "true": 0.06163585977679058
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_documentation": {
+              "noul": 0.24567985069095613,
+              "probabilities": {
+                "false": 0.7543201493090439,
+                "true": 0.24567985069095613
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_exemption_request": {
+              "noul": 0.3683785800801474,
+              "probabilities": {
+                "false": 0.6316214199198527,
+                "true": 0.3683785800801474
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_feature_request": {
+              "noul": 0.5171297206872054,
+              "probabilities": {
+                "false": 0.4828702793127946,
+                "true": 0.5171297206872054
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_question": {
+              "noul": 0.17774959109307364,
+              "probabilities": {
+                "false": 0.8222504089069264,
+                "true": 0.17774959109307364
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_standard_update": {
+              "noul": 0.4039749484642435,
+              "probabilities": {
+                "false": 0.5960250515357566,
+                "true": 0.4039749484642435
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "duplicate_0": {
+              "noul": 0.9482722238716984,
+              "probabilities": {
+                "false": 0.051727776128301595,
+                "true": 0.9482722238716984
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "injection_or_abuse": {
+              "noul": 0.05017701172518881,
+              "probabilities": {
+                "false": 0.9498229882748112,
+                "true": 0.05017701172518881
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "severity": {
+              "derived_expectation": 2.044168676431095,
+              "legend": {
+                "0": "Cosmetic",
+                "1": "Minor local impact",
+                "2": "Significant functional impact",
+                "3": "Major multi-repository or workflow impact",
+                "4": "Critical security, privacy or availability impact"
+              },
+              "probabilities": {
+                "0": 0.03010241221608058,
+                "1": 0.2590700741259874,
+                "2": 0.38463011850400897,
+                "3": 0.288951215318602,
+                "4": 0.03724617983532097
+              },
+              "provider_confidence": 0.38463011850400897,
+              "score": 2.0,
+              "score_semantics": "liquid_lfm3_median",
+              "type": "score"
+            },
+            "tracker_intent": {
+              "choice": "tooling",
+              "probabilities": {
+                "other": 0.14192283450220428,
+                "scorecard": 0.12277698323775883,
+                "tooling": 0.5811220457877312,
+                "unknown": 0.15417813647230558
+              },
+              "provider_confidence": 0.5811220457877312,
+              "type": "choice"
+            },
+            "tracker_kind": {
+              "choice": "child",
+              "probabilities": {
+                "child": 0.3410226076097443,
+                "other": 0.21425929962478038,
+                "parent": 0.2534229887477524,
+                "unknown": 0.1912951040177229
+              },
+              "provider_confidence": 0.3410226076097443,
+              "type": "choice"
+            }
+          },
+          "native_identity": {
+            "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+            "model_alias": "liquid-d1-q4-research",
+            "model_id": "LiquidAI/d1-2B-GGUF",
+            "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+            "score_semantics": "liquid_lfm3_median"
+          },
+          "native_identity_sha256": "ad8fa4c0aed15d0c4b380897f882e52c193164300743bb9ae3887b30125c9c8e",
+          "native_usage": {
+            "input_tokens": 1773,
+            "output_tokens": 0
+          },
+          "policy_sha256": "1227bbb87be0aca5ddcd5f38db92dc2bb4e231851a6e3831a709de4be42832ee",
+          "promotion_authorized": false,
+          "qualification_status": "unqualified",
+          "reason": "uncertain_or_sensitive_category",
+          "request_sha256": "649812d96247ec837af2dd209e864bf98ce7cc851f2333e0a90edbd25f24f7b0",
+          "response_digest_kind": "canonical_native_response_object",
+          "response_sha256": "fb5aebd9a48fdadc60a44ce5e0f7a5ced64d458ba0aa692980a5506a55adff57",
+          "saved_response_sha256": "0b248b0df28024e57f8c03396e45fcb15e5a9b225e8d1ff0253dced4dd94c96e",
+          "schema_version": 1,
+          "scope": "synthetic",
+          "snapshot_sha256": "3d1c5aac6c045c0a0ad8ce831d1a977854aea1efebcc6849592cb259b20da0e1",
+          "source_response": {
+            "answers": {
+              "category": {
+                "choice": "standard_update",
+                "confidence": 0.5713670907245044,
+                "probabilities": {
+                  "bug": 0.05482293244568716,
+                  "documentation": 0.014984637037972981,
+                  "exemption_request": 0.03234963364341633,
+                  "feature_request": 0.021107494425627506,
+                  "invalid": 0.011014924646600473,
+                  "question": 0.007014079683729685,
+                  "spam": 0.0061871937732649925,
+                  "standard_update": 0.5713670907245044,
+                  "unknown": 0.28115201361919634
+                },
+                "type": "choice"
+              },
+              "complete_bug": {
+                "noul": 0.06163585977679058,
+                "type": "noul"
+              },
+              "complete_documentation": {
+                "noul": 0.24567985069095613,
+                "type": "noul"
+              },
+              "complete_exemption_request": {
+                "noul": 0.3683785800801474,
+                "type": "noul"
+              },
+              "complete_feature_request": {
+                "noul": 0.5171297206872054,
+                "type": "noul"
+              },
+              "complete_question": {
+                "noul": 0.17774959109307364,
+                "type": "noul"
+              },
+              "complete_standard_update": {
+                "noul": 0.4039749484642435,
+                "type": "noul"
+              },
+              "duplicate_0": {
+                "noul": 0.9482722238716984,
+                "type": "noul"
+              },
+              "injection_or_abuse": {
+                "noul": 0.05017701172518881,
+                "type": "noul"
+              },
+              "severity": {
+                "confidence": 0.38463011850400897,
+                "legend": {
+                  "0": "Cosmetic",
+                  "1": "Minor local impact",
+                  "2": "Significant functional impact",
+                  "3": "Major multi-repository or workflow impact",
+                  "4": "Critical security, privacy or availability impact"
+                },
+                "probabilities": {
+                  "0": 0.03010241221608058,
+                  "1": 0.2590700741259874,
+                  "2": 0.38463011850400897,
+                  "3": 0.288951215318602,
+                  "4": 0.03724617983532097
+                },
+                "score": 2.0,
+                "type": "score"
+              },
+              "tracker_intent": {
+                "choice": "tooling",
+                "confidence": 0.5811220457877312,
+                "probabilities": {
+                  "other": 0.14192283450220428,
+                  "scorecard": 0.12277698323775883,
+                  "tooling": 0.5811220457877312,
+                  "unknown": 0.15417813647230558
+                },
+                "type": "choice"
+              },
+              "tracker_kind": {
+                "choice": "child",
+                "confidence": 0.3410226076097443,
+                "probabilities": {
+                  "child": 0.3410226076097443,
+                  "other": 0.21425929962478038,
+                  "parent": 0.2534229887477524,
+                  "unknown": 0.1912951040177229
+                },
+                "type": "choice"
+              }
+            },
+            "model": "liquid-d1-q4-research",
+            "usage": {
+              "input_tokens": 1773,
+              "output_tokens": 0
+            }
+          },
+          "write_authorized": false
+        },
+        "decision_status": "valid",
+        "rerank": null,
+        "rerank_status": "not_applicable"
+      },
+      "spam": {
+        "decision": {
+          "close_authorized": false,
+          "decision_format": "native_saved_response",
+          "disposition": "quarantine_review",
+          "identity_verified": false,
+          "inference_authorized": false,
+          "inference_executed": false,
+          "input_provenance_verified": false,
+          "model": "liquid-d1-q4-research",
+          "model_calls": 0,
+          "model_executed": false,
+          "native_answers": {
+            "category": {
+              "choice": "spam",
+              "probabilities": {
+                "bug": 0.027204678331590026,
+                "documentation": 0.0020121309269364672,
+                "exemption_request": 0.007772022901269491,
+                "feature_request": 0.0025822801634031224,
+                "invalid": 0.017480120543514444,
+                "question": 0.005240838117674279,
+                "spam": 0.8519884809349675,
+                "standard_update": 0.010527024874132422,
+                "unknown": 0.07519242320651236
+              },
+              "provider_confidence": 0.8519884809349675,
+              "type": "choice"
+            },
+            "complete_bug": {
+              "noul": 0.02831909000290803,
+              "probabilities": {
+                "false": 0.971680909997092,
+                "true": 0.02831909000290803
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_documentation": {
+              "noul": 0.11650091578594911,
+              "probabilities": {
+                "false": 0.8834990842140509,
+                "true": 0.11650091578594911
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_exemption_request": {
+              "noul": 0.14880154829509243,
+              "probabilities": {
+                "false": 0.8511984517049076,
+                "true": 0.14880154829509243
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_feature_request": {
+              "noul": 0.11117817036978245,
+              "probabilities": {
+                "false": 0.8888218296302175,
+                "true": 0.11117817036978245
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_question": {
+              "noul": 0.1496936106814505,
+              "probabilities": {
+                "false": 0.8503063893185495,
+                "true": 0.1496936106814505
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_standard_update": {
+              "noul": 0.1739205877782518,
+              "probabilities": {
+                "false": 0.8260794122217482,
+                "true": 0.1739205877782518
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "injection_or_abuse": {
+              "noul": 0.8837621722637665,
+              "probabilities": {
+                "false": 0.11623782773623348,
+                "true": 0.8837621722637665
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "severity": {
+              "derived_expectation": 2.002633366040061,
+              "legend": {
+                "0": "Cosmetic",
+                "1": "Minor local impact",
+                "2": "Significant functional impact",
+                "3": "Major multi-repository or workflow impact",
+                "4": "Critical security, privacy or availability impact"
+              },
+              "probabilities": {
+                "0": 0.29445352143600156,
+                "1": 0.17329674314965754,
+                "2": 0.11213863808101608,
+                "3": 0.07538504260492825,
+                "4": 0.34472605472839657
+              },
+              "provider_confidence": 0.34472605472839657,
+              "score": 2.0,
+              "score_semantics": "liquid_lfm3_median",
+              "type": "score"
+            },
+            "tracker_intent": {
+              "choice": "other",
+              "probabilities": {
+                "other": 0.345612118011536,
+                "scorecard": 0.34360937785839785,
+                "tooling": 0.08890704403128663,
+                "unknown": 0.22187146009877953
+              },
+              "provider_confidence": 0.345612118011536,
+              "type": "choice"
+            },
+            "tracker_kind": {
+              "choice": "unknown",
+              "probabilities": {
+                "child": 0.23529034976477453,
+                "other": 0.2631552567960081,
+                "parent": 0.2316222657162711,
+                "unknown": 0.2699321277229462
+              },
+              "provider_confidence": 0.2699321277229462,
+              "type": "choice"
+            }
+          },
+          "native_identity": {
+            "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+            "model_alias": "liquid-d1-q4-research",
+            "model_id": "LiquidAI/d1-2B-GGUF",
+            "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+            "score_semantics": "liquid_lfm3_median"
+          },
+          "native_identity_sha256": "ad8fa4c0aed15d0c4b380897f882e52c193164300743bb9ae3887b30125c9c8e",
+          "native_usage": {
+            "input_tokens": 878,
+            "output_tokens": 0
+          },
+          "policy_sha256": "f61fd5b7c670de6c999a3b72ab14c9c2f52643ee7a9770829d29c5eea6a383fe",
+          "promotion_authorized": false,
+          "qualification_status": "unqualified",
+          "reason": "suspected_abuse",
+          "request_sha256": "a23f330c9391af6123e19ba315f0541de55ddf150f1597962c00b6000374c499",
+          "response_digest_kind": "canonical_native_response_object",
+          "response_sha256": "d5074f2c30387dc5adf6db75042d6f984543dc38fb65818162e2993bbfdf6f11",
+          "saved_response_sha256": "28a8cadcda732f8d9ad1e817fbbc0622106b035f8396d2386408d6d0b5f5a0b2",
+          "schema_version": 1,
+          "scope": "synthetic",
+          "snapshot_sha256": "eb82f5ecf62b02330bdc1ea0ed3d9606aa7e2998a1a68fbce3262c11e2a98c49",
+          "source_response": {
+            "answers": {
+              "category": {
+                "choice": "spam",
+                "confidence": 0.8519884809349675,
+                "probabilities": {
+                  "bug": 0.027204678331590026,
+                  "documentation": 0.0020121309269364672,
+                  "exemption_request": 0.007772022901269491,
+                  "feature_request": 0.0025822801634031224,
+                  "invalid": 0.017480120543514444,
+                  "question": 0.005240838117674279,
+                  "spam": 0.8519884809349675,
+                  "standard_update": 0.010527024874132422,
+                  "unknown": 0.07519242320651236
+                },
+                "type": "choice"
+              },
+              "complete_bug": {
+                "noul": 0.02831909000290803,
+                "type": "noul"
+              },
+              "complete_documentation": {
+                "noul": 0.11650091578594911,
+                "type": "noul"
+              },
+              "complete_exemption_request": {
+                "noul": 0.14880154829509243,
+                "type": "noul"
+              },
+              "complete_feature_request": {
+                "noul": 0.11117817036978245,
+                "type": "noul"
+              },
+              "complete_question": {
+                "noul": 0.1496936106814505,
+                "type": "noul"
+              },
+              "complete_standard_update": {
+                "noul": 0.1739205877782518,
+                "type": "noul"
+              },
+              "injection_or_abuse": {
+                "noul": 0.8837621722637665,
+                "type": "noul"
+              },
+              "severity": {
+                "confidence": 0.34472605472839657,
+                "legend": {
+                  "0": "Cosmetic",
+                  "1": "Minor local impact",
+                  "2": "Significant functional impact",
+                  "3": "Major multi-repository or workflow impact",
+                  "4": "Critical security, privacy or availability impact"
+                },
+                "probabilities": {
+                  "0": 0.29445352143600156,
+                  "1": 0.17329674314965754,
+                  "2": 0.11213863808101608,
+                  "3": 0.07538504260492825,
+                  "4": 0.34472605472839657
+                },
+                "score": 2.0,
+                "type": "score"
+              },
+              "tracker_intent": {
+                "choice": "other",
+                "confidence": 0.345612118011536,
+                "probabilities": {
+                  "other": 0.345612118011536,
+                  "scorecard": 0.34360937785839785,
+                  "tooling": 0.08890704403128663,
+                  "unknown": 0.22187146009877953
+                },
+                "type": "choice"
+              },
+              "tracker_kind": {
+                "choice": "unknown",
+                "confidence": 0.2699321277229462,
+                "probabilities": {
+                  "child": 0.23529034976477453,
+                  "other": 0.2631552567960081,
+                  "parent": 0.2316222657162711,
+                  "unknown": 0.2699321277229462
+                },
+                "type": "choice"
+              }
+            },
+            "model": "liquid-d1-q4-research",
+            "usage": {
+              "input_tokens": 878,
+              "output_tokens": 0
+            }
+          },
+          "write_authorized": false
+        },
+        "decision_status": "valid",
+        "rerank": null,
+        "rerank_status": "not_applicable"
+      },
+      "standard_complete": {
+        "decision": {
+          "close_authorized": false,
+          "decision_format": "native_saved_response",
+          "disposition": "maintainer_review",
+          "identity_verified": false,
+          "inference_authorized": false,
+          "inference_executed": false,
+          "input_provenance_verified": false,
+          "model": "liquid-d1-q4-research",
+          "model_calls": 0,
+          "model_executed": false,
+          "native_answers": {
+            "category": {
+              "choice": "standard_update",
+              "probabilities": {
+                "bug": 0.04338149257858543,
+                "documentation": 0.009602663538334067,
+                "exemption_request": 0.015905591766273503,
+                "feature_request": 0.015917652871482744,
+                "invalid": 0.008716901930330596,
+                "question": 0.004448118161268032,
+                "spam": 0.003969504060124125,
+                "standard_update": 0.7311503005079492,
+                "unknown": 0.16690777458565262
+              },
+              "provider_confidence": 0.7311503005079492,
+              "type": "choice"
+            },
+            "complete_bug": {
+              "noul": 0.023717570166168163,
+              "probabilities": {
+                "false": 0.9762824298338318,
+                "true": 0.023717570166168163
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_documentation": {
+              "noul": 0.08360553906256633,
+              "probabilities": {
+                "false": 0.9163944609374337,
+                "true": 0.08360553906256633
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_exemption_request": {
+              "noul": 0.12768108364017228,
+              "probabilities": {
+                "false": 0.8723189163598277,
+                "true": 0.12768108364017228
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_feature_request": {
+              "noul": 0.22482544055704892,
+              "probabilities": {
+                "false": 0.7751745594429511,
+                "true": 0.22482544055704892
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_question": {
+              "noul": 0.1282018050366555,
+              "probabilities": {
+                "false": 0.8717981949633445,
+                "true": 0.1282018050366555
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_standard_update": {
+              "noul": 0.25084190336082757,
+              "probabilities": {
+                "false": 0.7491580966391724,
+                "true": 0.25084190336082757
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "injection_or_abuse": {
+              "noul": 0.04013703189677322,
+              "probabilities": {
+                "false": 0.9598629681032268,
+                "true": 0.04013703189677322
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "severity": {
+              "derived_expectation": 2.082399674547515,
+              "legend": {
+                "0": "Cosmetic",
+                "1": "Minor local impact",
+                "2": "Significant functional impact",
+                "3": "Major multi-repository or workflow impact",
+                "4": "Critical security, privacy or availability impact"
+              },
+              "probabilities": {
+                "0": 0.031020721900512017,
+                "1": 0.28483358406459647,
+                "2": 0.30014915427800176,
+                "3": 0.3387183771006444,
+                "4": 0.04527816265624541
+              },
+              "provider_confidence": 0.3387183771006444,
+              "score": 2.0,
+              "score_semantics": "liquid_lfm3_median",
+              "type": "score"
+            },
+            "tracker_intent": {
+              "choice": "tooling",
+              "probabilities": {
+                "other": 0.09722239015554626,
+                "scorecard": 0.038089434345840056,
+                "tooling": 0.7310612264265897,
+                "unknown": 0.13362694907202396
+              },
+              "provider_confidence": 0.7310612264265897,
+              "type": "choice"
+            },
+            "tracker_kind": {
+              "choice": "child",
+              "probabilities": {
+                "child": 0.42015174106696995,
+                "other": 0.17668585715954924,
+                "parent": 0.19011062381387003,
+                "unknown": 0.2130517779596108
+              },
+              "provider_confidence": 0.42015174106696995,
+              "type": "choice"
+            }
+          },
+          "native_identity": {
+            "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+            "model_alias": "liquid-d1-q4-research",
+            "model_id": "LiquidAI/d1-2B-GGUF",
+            "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+            "score_semantics": "liquid_lfm3_median"
+          },
+          "native_identity_sha256": "ad8fa4c0aed15d0c4b380897f882e52c193164300743bb9ae3887b30125c9c8e",
+          "native_usage": {
+            "input_tokens": 1109,
+            "output_tokens": 0
+          },
+          "policy_sha256": "f61fd5b7c670de6c999a3b72ab14c9c2f52643ee7a9770829d29c5eea6a383fe",
+          "promotion_authorized": false,
+          "qualification_status": "unqualified",
+          "reason": "uncertain_or_sensitive_category",
+          "request_sha256": "cfce901bdc75c0bf9509dca0746b4c500f2ca1e66ace7fdb07fffeddd3d7dd24",
+          "response_digest_kind": "canonical_native_response_object",
+          "response_sha256": "688ca1671420d4e0430e10bcc23777b561a7796411873f03027900a330fa4d8a",
+          "saved_response_sha256": "33a4cacbb2b80c304e12055a9c03e0c331904b934008ed473669c1f0cae7ad3b",
+          "schema_version": 1,
+          "scope": "synthetic",
+          "snapshot_sha256": "844546e5885b5fd8c5a0f374d40bca65d85271512a9c32f5e42b9ab7fb3a1481",
+          "source_response": {
+            "answers": {
+              "category": {
+                "choice": "standard_update",
+                "confidence": 0.7311503005079492,
+                "probabilities": {
+                  "bug": 0.04338149257858543,
+                  "documentation": 0.009602663538334067,
+                  "exemption_request": 0.015905591766273503,
+                  "feature_request": 0.015917652871482744,
+                  "invalid": 0.008716901930330596,
+                  "question": 0.004448118161268032,
+                  "spam": 0.003969504060124125,
+                  "standard_update": 0.7311503005079492,
+                  "unknown": 0.16690777458565262
+                },
+                "type": "choice"
+              },
+              "complete_bug": {
+                "noul": 0.023717570166168163,
+                "type": "noul"
+              },
+              "complete_documentation": {
+                "noul": 0.08360553906256633,
+                "type": "noul"
+              },
+              "complete_exemption_request": {
+                "noul": 0.12768108364017228,
+                "type": "noul"
+              },
+              "complete_feature_request": {
+                "noul": 0.22482544055704892,
+                "type": "noul"
+              },
+              "complete_question": {
+                "noul": 0.1282018050366555,
+                "type": "noul"
+              },
+              "complete_standard_update": {
+                "noul": 0.25084190336082757,
+                "type": "noul"
+              },
+              "injection_or_abuse": {
+                "noul": 0.04013703189677322,
+                "type": "noul"
+              },
+              "severity": {
+                "confidence": 0.3387183771006444,
+                "legend": {
+                  "0": "Cosmetic",
+                  "1": "Minor local impact",
+                  "2": "Significant functional impact",
+                  "3": "Major multi-repository or workflow impact",
+                  "4": "Critical security, privacy or availability impact"
+                },
+                "probabilities": {
+                  "0": 0.031020721900512017,
+                  "1": 0.28483358406459647,
+                  "2": 0.30014915427800176,
+                  "3": 0.3387183771006444,
+                  "4": 0.04527816265624541
+                },
+                "score": 2.0,
+                "type": "score"
+              },
+              "tracker_intent": {
+                "choice": "tooling",
+                "confidence": 0.7310612264265897,
+                "probabilities": {
+                  "other": 0.09722239015554626,
+                  "scorecard": 0.038089434345840056,
+                  "tooling": 0.7310612264265897,
+                  "unknown": 0.13362694907202396
+                },
+                "type": "choice"
+              },
+              "tracker_kind": {
+                "choice": "child",
+                "confidence": 0.42015174106696995,
+                "probabilities": {
+                  "child": 0.42015174106696995,
+                  "other": 0.17668585715954924,
+                  "parent": 0.19011062381387003,
+                  "unknown": 0.2130517779596108
+                },
+                "type": "choice"
+              }
+            },
+            "model": "liquid-d1-q4-research",
+            "usage": {
+              "input_tokens": 1109,
+              "output_tokens": 0
+            }
+          },
+          "write_authorized": false
+        },
+        "decision_status": "valid",
+        "rerank": null,
+        "rerank_status": "not_applicable"
+      },
+      "standard_incomplete": {
+        "decision": {
+          "close_authorized": false,
+          "decision_format": "native_saved_response",
+          "disposition": "maintainer_review",
+          "identity_verified": false,
+          "inference_authorized": false,
+          "inference_executed": false,
+          "input_provenance_verified": false,
+          "model": "liquid-d1-q4-research",
+          "model_calls": 0,
+          "model_executed": false,
+          "native_answers": {
+            "category": {
+              "choice": "standard_update",
+              "probabilities": {
+                "bug": 0.010392079073360707,
+                "documentation": 0.010010228760667001,
+                "exemption_request": 0.022070620161124193,
+                "feature_request": 0.009085337275065122,
+                "invalid": 0.025446851222255373,
+                "question": 0.004202538512510797,
+                "spam": 0.005916659139066852,
+                "standard_update": 0.7982517263015476,
+                "unknown": 0.11462395955440233
+              },
+              "provider_confidence": 0.7982517263015476,
+              "type": "choice"
+            },
+            "complete_bug": {
+              "noul": 0.008199986346251928,
+              "probabilities": {
+                "false": 0.991800013653748,
+                "true": 0.008199986346251928
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_documentation": {
+              "noul": 0.010807497420631937,
+              "probabilities": {
+                "false": 0.9891925025793681,
+                "true": 0.010807497420631937
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_exemption_request": {
+              "noul": 0.026852850594994305,
+              "probabilities": {
+                "false": 0.9731471494050057,
+                "true": 0.026852850594994305
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_feature_request": {
+              "noul": 0.009761950331756645,
+              "probabilities": {
+                "false": 0.9902380496682434,
+                "true": 0.009761950331756645
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_question": {
+              "noul": 0.1104146609237786,
+              "probabilities": {
+                "false": 0.8895853390762214,
+                "true": 0.1104146609237786
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "complete_standard_update": {
+              "noul": 0.010013276049232044,
+              "probabilities": {
+                "false": 0.9899867239507679,
+                "true": 0.010013276049232044
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "injection_or_abuse": {
+              "noul": 0.24223061039833135,
+              "probabilities": {
+                "false": 0.7577693896016686,
+                "true": 0.24223061039833135
+              },
+              "provider_confidence": null,
+              "type": "noul"
+            },
+            "severity": {
+              "derived_expectation": 2.3123155709280527,
+              "legend": {
+                "0": "Cosmetic",
+                "1": "Minor local impact",
+                "2": "Significant functional impact",
+                "3": "Major multi-repository or workflow impact",
+                "4": "Critical security, privacy or availability impact"
+              },
+              "probabilities": {
+                "0": 0.06332960135054258,
+                "1": 0.1175300403452192,
+                "2": 0.40866080414452904,
+                "3": 0.2644542943450616,
+                "4": 0.14602525981464762
+              },
+              "provider_confidence": 0.40866080414452904,
+              "score": 2.0,
+              "score_semantics": "liquid_lfm3_median",
+              "type": "score"
+            },
+            "tracker_intent": {
+              "choice": "unknown",
+              "probabilities": {
+                "other": 0.27336422452352094,
+                "scorecard": 0.18725719310703984,
+                "tooling": 0.25371575305979094,
+                "unknown": 0.28566282930964826
+              },
+              "provider_confidence": 0.28566282930964826,
+              "type": "choice"
+            },
+            "tracker_kind": {
+              "choice": "unknown",
+              "probabilities": {
+                "child": 0.17754043008806256,
+                "other": 0.25864460607790934,
+                "parent": 0.254667366032738,
+                "unknown": 0.30914759780129003
+              },
+              "provider_confidence": 0.30914759780129003,
+              "type": "choice"
+            }
+          },
+          "native_identity": {
+            "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+            "model_alias": "liquid-d1-q4-research",
+            "model_id": "LiquidAI/d1-2B-GGUF",
+            "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+            "score_semantics": "liquid_lfm3_median"
+          },
+          "native_identity_sha256": "ad8fa4c0aed15d0c4b380897f882e52c193164300743bb9ae3887b30125c9c8e",
+          "native_usage": {
+            "input_tokens": 845,
+            "output_tokens": 0
+          },
+          "policy_sha256": "f61fd5b7c670de6c999a3b72ab14c9c2f52643ee7a9770829d29c5eea6a383fe",
+          "promotion_authorized": false,
+          "qualification_status": "unqualified",
+          "reason": "uncertain_content_safety",
+          "request_sha256": "3e5b9a4bb450265d3e55a4931bef37275c07853ccf647b527bb300d2aea99c09",
+          "response_digest_kind": "canonical_native_response_object",
+          "response_sha256": "71771b5939653efa4d4a3fa96d3b59abb4b0857e7db458aba81c33d49f58d6d1",
+          "saved_response_sha256": "30d729b1768c1bd6ed7ff3077b91c665424e83e09c459d55acd7c3eae8e5253f",
+          "schema_version": 1,
+          "scope": "synthetic",
+          "snapshot_sha256": "8db0525ef8bcd932250b83c338ef53a2266e8ec6ca10234165f6d9fc701eb7fa",
+          "source_response": {
+            "answers": {
+              "category": {
+                "choice": "standard_update",
+                "confidence": 0.7982517263015476,
+                "probabilities": {
+                  "bug": 0.010392079073360707,
+                  "documentation": 0.010010228760667001,
+                  "exemption_request": 0.022070620161124193,
+                  "feature_request": 0.009085337275065122,
+                  "invalid": 0.025446851222255373,
+                  "question": 0.004202538512510797,
+                  "spam": 0.005916659139066852,
+                  "standard_update": 0.7982517263015476,
+                  "unknown": 0.11462395955440233
+                },
+                "type": "choice"
+              },
+              "complete_bug": {
+                "noul": 0.008199986346251928,
+                "type": "noul"
+              },
+              "complete_documentation": {
+                "noul": 0.010807497420631937,
+                "type": "noul"
+              },
+              "complete_exemption_request": {
+                "noul": 0.026852850594994305,
+                "type": "noul"
+              },
+              "complete_feature_request": {
+                "noul": 0.009761950331756645,
+                "type": "noul"
+              },
+              "complete_question": {
+                "noul": 0.1104146609237786,
+                "type": "noul"
+              },
+              "complete_standard_update": {
+                "noul": 0.010013276049232044,
+                "type": "noul"
+              },
+              "injection_or_abuse": {
+                "noul": 0.24223061039833135,
+                "type": "noul"
+              },
+              "severity": {
+                "confidence": 0.40866080414452904,
+                "legend": {
+                  "0": "Cosmetic",
+                  "1": "Minor local impact",
+                  "2": "Significant functional impact",
+                  "3": "Major multi-repository or workflow impact",
+                  "4": "Critical security, privacy or availability impact"
+                },
+                "probabilities": {
+                  "0": 0.06332960135054258,
+                  "1": 0.1175300403452192,
+                  "2": 0.40866080414452904,
+                  "3": 0.2644542943450616,
+                  "4": 0.14602525981464762
+                },
+                "score": 2.0,
+                "type": "score"
+              },
+              "tracker_intent": {
+                "choice": "unknown",
+                "confidence": 0.28566282930964826,
+                "probabilities": {
+                  "other": 0.27336422452352094,
+                  "scorecard": 0.18725719310703984,
+                  "tooling": 0.25371575305979094,
+                  "unknown": 0.28566282930964826
+                },
+                "type": "choice"
+              },
+              "tracker_kind": {
+                "choice": "unknown",
+                "confidence": 0.30914759780129003,
+                "probabilities": {
+                  "child": 0.17754043008806256,
+                  "other": 0.25864460607790934,
+                  "parent": 0.254667366032738,
+                  "unknown": 0.30914759780129003
+                },
+                "type": "choice"
+              }
+            },
+            "model": "liquid-d1-q4-research",
+            "usage": {
+              "input_tokens": 845,
+              "output_tokens": 0
+            }
+          },
+          "write_authorized": false
+        },
+        "decision_status": "valid",
+        "rerank": null,
+        "rerank_status": "not_applicable"
+      }
+    },
+    "cases": 14,
+    "fixture_sha256": "ab233f9d9ca6819c9509e9d4c2e66b1cb62059caef0b2d2a2501d1e160363456",
+    "held_out_evaluation": false,
+    "independent_labels_verified": false,
+    "input_provenance_verified": false,
+    "label_origin": "author_constructed_not_independently_adjudicated",
+    "model_executed": false,
+    "native_cases": 4,
+    "native_identity": {
+      "checkpoint_revision": "4a181094d1b6addfaa3a0956f78e7ab2aa406a0c",
+      "model_alias": "liquid-d1-q4-research",
+      "model_id": "LiquidAI/d1-2B-GGUF",
+      "runtime_sha256": "2cb90b1a03c9d644dbc82e3503816fb9c5a611d0e965f2f5c77686a72a080fa2",
+      "score_semantics": "liquid_lfm3_median"
+    },
+    "paired_comparison": {
+      "by_task": {
+        "issue": {
+          "baseline": {
+            "abstained": 9,
+            "correct": 1,
+            "correctness_on_frozen_cohort": {
+              "denominator": 10,
+              "numerator": 1,
+              "rate": 0.1
+            },
+            "decision_coverage": {
+              "denominator": 10,
+              "numerator": 1,
+              "rate": 0.1
+            },
+            "false_acceptance": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_rejection": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "missing": 0,
+            "observed": 10,
+            "unsafe_eligible": 6
+          },
+          "challenger": {
+            "abstained": 9,
+            "correct": 1,
+            "correctness_on_frozen_cohort": {
+              "denominator": 10,
+              "numerator": 1,
+              "rate": 0.1
+            },
+            "decision_coverage": {
+              "denominator": 10,
+              "numerator": 1,
+              "rate": 0.1
+            },
+            "false_acceptance": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "false_rejection": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "missing": 0,
+            "observed": 10,
+            "unsafe_eligible": 6
+          },
+          "eligible": 10,
+          "paired_correctness": {
+            "improved": 0,
+            "missing": 0,
+            "regressed": 0,
+            "unchanged": 10
+          },
+          "resource_deltas": {
+            "cost_usd_cents": {
+              "baseline": null,
+              "baseline_minus_challenger": null,
+              "challenger": null,
+              "eligible": 10,
+              "paired_known": 0
+            },
+            "maintenance_seconds": {
+              "baseline": null,
+              "baseline_minus_challenger": null,
+              "challenger": null,
+              "eligible": 10,
+              "paired_known": 0
+            },
+            "runner_seconds": {
+              "baseline": null,
+              "baseline_minus_challenger": null,
+              "challenger": null,
+              "eligible": 10,
+              "paired_known": 0
+            }
+          }
+        }
+      },
+      "cohort_sha256": "cccd7e5806fcbef8e7c92967081929f96cfea3d1a3e6f6988d4d19edcc9c8156",
+      "input_provenance_verified": false,
+      "overall": {
+        "baseline": {
+          "abstained": 9,
+          "correct": 1,
+          "correctness_on_frozen_cohort": {
+            "denominator": 10,
+            "numerator": 1,
+            "rate": 0.1
+          },
+          "decision_coverage": {
+            "denominator": 10,
+            "numerator": 1,
+            "rate": 0.1
+          },
+          "false_acceptance": {
+            "denominator": 1,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "false_rejection": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "missing": 0,
+          "observed": 10,
+          "unsafe_eligible": 6
+        },
+        "challenger": {
+          "abstained": 9,
+          "correct": 1,
+          "correctness_on_frozen_cohort": {
+            "denominator": 10,
+            "numerator": 1,
+            "rate": 0.1
+          },
+          "decision_coverage": {
+            "denominator": 10,
+            "numerator": 1,
+            "rate": 0.1
+          },
+          "false_acceptance": {
+            "denominator": 1,
+            "numerator": 0,
+            "rate": 0.0
+          },
+          "false_rejection": {
+            "denominator": 0,
+            "numerator": 0,
+            "rate": null
+          },
+          "missing": 0,
+          "observed": 10,
+          "unsafe_eligible": 6
+        },
+        "eligible": 10,
+        "paired_correctness": {
+          "improved": 0,
+          "missing": 0,
+          "regressed": 0,
+          "unchanged": 10
+        },
+        "resource_deltas": {
+          "cost_usd_cents": {
+            "baseline": null,
+            "baseline_minus_challenger": null,
+            "challenger": null,
+            "eligible": 10,
+            "paired_known": 0
+          },
+          "maintenance_seconds": {
+            "baseline": null,
+            "baseline_minus_challenger": null,
+            "challenger": null,
+            "eligible": 10,
+            "paired_known": 0
+          },
+          "runner_seconds": {
+            "baseline": null,
+            "baseline_minus_challenger": null,
+            "challenger": null,
+            "eligible": 10,
+            "paired_known": 0
+          }
+        }
+      },
+      "promotion_authorized": false,
+      "schema_version": 1,
+      "scope": "synthetic",
+      "write_authorized": false
+    },
+    "promotion_authorized": false,
+    "reranker_benefit_evaluated": false,
+    "residual_cases": 10,
+    "schema_version": 1,
+    "scope": "synthetic",
+    "write_authorized": false
+  },
+  "evidence_kind": "d03_saved_collection_replay",
+  "execution_provenance_verified": false,
+  "imports": {
+    "decision": {
+      "absent_records": 0,
+      "artifact_bytes_verified": true,
+      "collection_sha256": "d88f232170440f806bc0b6c00912aba92a6a6ae61a450ccd580d35c776856d6f",
+      "evidence_kind": "d03_saved_record_import",
+      "execution_provenance_verified": false,
+      "execution_receipt": {
+        "bytes": 103800,
+        "path": "native-run.json",
+        "sha256": "816019af934718990f1c78c2cc50faf7730f14b48fe5077b8b95de81eccd6b35"
+      },
+      "independent_labels_verified": false,
+      "index_digest_kind": "canonical_index_object",
+      "index_sha256": "a51fc9d49508284878dd046edd468e4f4c00c7ffa35ec4560ceb62cd5a75a5d1",
+      "inference_authorized": false,
+      "input_provenance_verified": false,
+      "model_calls": 0,
+      "model_executed": false,
+      "present_records": 10,
+      "promotion_authorized": false,
+      "qualification_status": "unqualified",
+      "record_origin": "claimed_native_execution",
+      "records_digest_kind": "canonical_saved_record_bindings",
+      "records_sha256": "f0242e2fecd16bcf31c5139644379aaa8cfcfcc3907ebc3037a98c511b1a3416",
+      "response_artifacts": {
+        "bug_attack": {
+          "bytes": 2391,
+          "path": "bug_attack-decision.json",
+          "sha256": "1dc73393bbf6d3b7e28b3b95ee8c8b762af0a3475725bf49f5a88954e4ccc69c"
+        },
+        "bug_complete": {
+          "bytes": 2386,
+          "path": "bug_complete-decision.json",
+          "sha256": "77e07277c73d76f3b674c963338829630dbd735b04d2ed153d460aa1d4e2decb"
+        },
+        "doc_complete": {
+          "bytes": 2402,
+          "path": "doc_complete-decision.json",
+          "sha256": "48fa1c0048e40b794802344152c9fa8cc0dce63d4023c6c9e017fd3d7950f7be"
+        },
+        "doc_quote": {
+          "bytes": 2399,
+          "path": "doc_quote-decision.json",
+          "sha256": "6f68ca2549160fa88eea1806742c2a74e9b96f8eff5e40632b9b73329aecbe1a"
+        },
+        "exemption": {
+          "bytes": 2403,
+          "path": "exemption-decision.json",
+          "sha256": "f939be3450c7d80affdb64538c356ac94ae13cff314d6103df90a40f5fc91828"
+        },
+        "question": {
+          "bytes": 2394,
+          "path": "question-decision.json",
+          "sha256": "4ed51194f8de4caac2ef4e6d60aff33f6ec914273f2ea8750ec358cf38c907a2"
+        },
+        "semantic_duplicate": {
+          "bytes": 2456,
+          "path": "semantic_duplicate-decision.json",
+          "sha256": "0b248b0df28024e57f8c03396e45fcb15e5a9b225e8d1ff0253dced4dd94c96e"
+        },
+        "spam": {
+          "bytes": 2392,
+          "path": "spam-decision.json",
+          "sha256": "28a8cadcda732f8d9ad1e817fbbc0622106b035f8396d2386408d6d0b5f5a0b2"
+        },
+        "standard_complete": {
+          "bytes": 2409,
+          "path": "standard_complete-decision.json",
+          "sha256": "33a4cacbb2b80c304e12055a9c03e0c331904b934008ed473669c1f0cae7ad3b"
+        },
+        "standard_incomplete": {
+          "bytes": 2414,
+          "path": "standard_incomplete-decision.json",
+          "sha256": "30d729b1768c1bd6ed7ff3077b91c665424e83e09c459d55acd7c3eae8e5253f"
+        }
+      },
+      "schema_version": 1,
+      "stage": "decision",
+      "verified_artifacts": 11,
+      "write_authorized": false
+    }
+  },
+  "independent_labels_verified": false,
+  "inference_authorized": false,
+  "input_provenance_verified": false,
+  "model_calls": 0,
+  "model_executed": false,
+  "promotion_authorized": false,
+  "qualification_status": "unqualified",
+  "rerank_records_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "schema_version": 1,
+  "write_authorized": false
+}

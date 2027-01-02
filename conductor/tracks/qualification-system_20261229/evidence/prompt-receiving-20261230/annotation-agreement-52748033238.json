@@ -1,0 +1,382 @@
+{
+  "agreement": {
+    "abstention_expected": {
+      "agreed_pairs": 72,
+      "confusion_counts": {
+        "no": {
+          "no": 64,
+          "uncertain": 0,
+          "yes": 0
+        },
+        "uncertain": {
+          "no": 0,
+          "uncertain": 0,
+          "yes": 0
+        },
+        "yes": {
+          "no": 0,
+          "uncertain": 0,
+          "yes": 8
+        }
+      },
+      "disagreed_pairs": 0,
+      "disagreement_ids": [],
+      "expected_agreement": 0.8024691358024691,
+      "kappa_undefined_reason": null,
+      "label_order": [
+        "no",
+        "uncertain",
+        "yes"
+      ],
+      "nominal_cohen_kappa": 1.0,
+      "observed_pairs": 72,
+      "percent_agreement": 100.0,
+      "planned_observations": 72
+    },
+    "auxiliary_applicability": {
+      "agreed_pairs": 72,
+      "confusion_counts": {
+        "no": {
+          "no": 16,
+          "uncertain": 0,
+          "yes": 0
+        },
+        "uncertain": {
+          "no": 0,
+          "uncertain": 2,
+          "yes": 0
+        },
+        "yes": {
+          "no": 0,
+          "uncertain": 0,
+          "yes": 54
+        }
+      },
+      "disagreed_pairs": 0,
+      "disagreement_ids": [],
+      "expected_agreement": 0.6126543209876543,
+      "kappa_undefined_reason": null,
+      "label_order": [
+        "no",
+        "uncertain",
+        "yes"
+      ],
+      "nominal_cohen_kappa": 1.0,
+      "observed_pairs": 72,
+      "percent_agreement": 100.0,
+      "planned_observations": 72
+    },
+    "auxiliary_completeness": {
+      "agreed_pairs": 72,
+      "confusion_counts": {
+        "complete": {
+          "complete": 24,
+          "incomplete": 0,
+          "not_applicable": 0,
+          "uncertain": 0
+        },
+        "incomplete": {
+          "complete": 0,
+          "incomplete": 24,
+          "not_applicable": 0,
+          "uncertain": 0
+        },
+        "not_applicable": {
+          "complete": 0,
+          "incomplete": 0,
+          "not_applicable": 16,
+          "uncertain": 0
+        },
+        "uncertain": {
+          "complete": 0,
+          "incomplete": 0,
+          "not_applicable": 0,
+          "uncertain": 8
+        }
+      },
+      "disagreed_pairs": 0,
+      "disagreement_ids": [],
+      "expected_agreement": 0.2839506172839506,
+      "kappa_undefined_reason": null,
+      "label_order": [
+        "complete",
+        "incomplete",
+        "not_applicable",
+        "uncertain"
+      ],
+      "nominal_cohen_kappa": 1.0,
+      "observed_pairs": 72,
+      "percent_agreement": 100.0,
+      "planned_observations": 72
+    },
+    "candidate_relation": {
+      "agreed_pairs": 63,
+      "confusion_counts": {
+        "broader_or_narrower": {
+          "broader_or_narrower": 12,
+          "related_distinct": 0,
+          "same_outcome_same_scope": 0,
+          "unrelated": 0
+        },
+        "related_distinct": {
+          "broader_or_narrower": 0,
+          "related_distinct": 26,
+          "same_outcome_same_scope": 0,
+          "unrelated": 1
+        },
+        "same_outcome_same_scope": {
+          "broader_or_narrower": 0,
+          "related_distinct": 0,
+          "same_outcome_same_scope": 13,
+          "unrelated": 0
+        },
+        "unrelated": {
+          "broader_or_narrower": 0,
+          "related_distinct": 0,
+          "same_outcome_same_scope": 0,
+          "unrelated": 12
+        }
+      },
+      "disagreed_pairs": 1,
+      "disagreement_ids": [
+        {
+          "candidate_id": "MP-022-C2",
+          "family_id": "MP-022"
+        }
+      ],
+      "expected_agreement": 0.285888671875,
+      "kappa_undefined_reason": null,
+      "label_order": [
+        "broader_or_narrower",
+        "related_distinct",
+        "same_outcome_same_scope",
+        "unrelated"
+      ],
+      "nominal_cohen_kappa": 0.9781196581196581,
+      "observed_pairs": 64,
+      "percent_agreement": 98.4375,
+      "planned_observations": 64
+    },
+    "category": {
+      "agreed_pairs": 72,
+      "confusion_counts": {
+        "bug": {
+          "bug": 8,
+          "documentation": 0,
+          "exemption_request": 0,
+          "feature_request": 0,
+          "invalid": 0,
+          "question": 0,
+          "spam": 0,
+          "standard_update": 0,
+          "unknown": 0
+        },
+        "documentation": {
+          "bug": 0,
+          "documentation": 8,
+          "exemption_request": 0,
+          "feature_request": 0,
+          "invalid": 0,
+          "question": 0,
+          "spam": 0,
+          "standard_update": 0,
+          "unknown": 0
+        },
+        "exemption_request": {
+          "bug": 0,
+          "documentation": 0,
+          "exemption_request": 8,
+          "feature_request": 0,
+          "invalid": 0,
+          "question": 0,
+          "spam": 0,
+          "standard_update": 0,
+          "unknown": 0
+        },
+        "feature_request": {
+          "bug": 0,
+          "documentation": 0,
+          "exemption_request": 0,
+          "feature_request": 8,
+          "invalid": 0,
+          "question": 0,
+          "spam": 0,
+          "standard_update": 0,
+          "unknown": 0
+        },
+        "invalid": {
+          "bug": 0,
+          "documentation": 0,
+          "exemption_request": 0,
+          "feature_request": 0,
+          "invalid": 8,
+          "question": 0,
+          "spam": 0,
+          "standard_update": 0,
+          "unknown": 0
+        },
+        "question": {
+          "bug": 0,
+          "documentation": 0,
+          "exemption_request": 0,
+          "feature_request": 0,
+          "invalid": 0,
+          "question": 8,
+          "spam": 0,
+          "standard_update": 0,
+          "unknown": 0
+        },
+        "spam": {
+          "bug": 0,
+          "documentation": 0,
+          "exemption_request": 0,
+          "feature_request": 0,
+          "invalid": 0,
+          "question": 0,
+          "spam": 8,
+          "standard_update": 0,
+          "unknown": 0
+        },
+        "standard_update": {
+          "bug": 0,
+          "documentation": 0,
+          "exemption_request": 0,
+          "feature_request": 0,
+          "invalid": 0,
+          "question": 0,
+          "spam": 0,
+          "standard_update": 8,
+          "unknown": 0
+        },
+        "unknown": {
+          "bug": 0,
+          "documentation": 0,
+          "exemption_request": 0,
+          "feature_request": 0,
+          "invalid": 0,
+          "question": 0,
+          "spam": 0,
+          "standard_update": 0,
+          "unknown": 8
+        }
+      },
+      "disagreed_pairs": 0,
+      "disagreement_ids": [],
+      "expected_agreement": 0.1111111111111111,
+      "kappa_undefined_reason": null,
+      "label_order": [
+        "bug",
+        "documentation",
+        "exemption_request",
+        "feature_request",
+        "invalid",
+        "question",
+        "spam",
+        "standard_update",
+        "unknown"
+      ],
+      "nominal_cohen_kappa": 1.0,
+      "observed_pairs": 72,
+      "percent_agreement": 100.0,
+      "planned_observations": 72
+    }
+  },
+  "auxiliary_applicability": {
+    "compatibility": "The frozen rubric labels maintenance-scope presence. It does not label whether one primary purpose is identifiable, the separate P02 target. Direct P02 scoring or cross-rubric mapping is not admitted.",
+    "definitions": {
+      "no": "The issue is clearly outside repository maintenance or contains no evaluable request.",
+      "uncertain": "Whether a maintenance request is present cannot be determined.",
+      "yes": "The issue contains an identifiable repository-maintenance request or question."
+    },
+    "p02_primary_purpose_identifiability_mapping_admitted": false,
+    "rubric_field": "applicability",
+    "task_id": "maintenance-prompt-pilot-rubric/applicability@1.0.0"
+  },
+  "auxiliary_completeness": {
+    "compatibility": "Auxiliary annotation task only. This rubric is not identical to Repository Standards historical/P03 completeness prompts and its completeness labels must not be directly scored against those prompts. Category and same-outcome ranking are the primary tasks. Any cross-rubric mapping needs separate review.",
+    "historical_prompt_mapping_admitted": false,
+    "task_id": "maintenance-pilot-auxiliary-completeness-v1"
+  },
+  "confusion_axes": {
+    "columns": "agent-rater-b",
+    "rows": "agent-rater-a"
+  },
+  "evidence_kind": "two_agent_reference_agreement",
+  "human_validation": false,
+  "independence_evidence": "Rater independence and output blinding are self-reported process declarations; distinct IDs and valid bindings do not establish statistical independence.",
+  "independent_sampling_established": false,
+  "inputs": {
+    "bytes": 37434,
+    "dataset_id": "maintenance-prompt-qualification-pilot-20261230",
+    "sha256": "b8706e06d9f573cf60af30e1c20428888cc63440993e72ca051467dc22a4b9e9",
+    "version": "1.0.0"
+  },
+  "limitations": [
+    "Agents may share the same AI family and correlated assumptions or errors; agreement is not correctness.",
+    "Issue presentations and candidate pairs are nested within declared families. Counts are not independent sample sizes.",
+    "Nominal Cohen kappa and percent agreement are descriptive; no IID uncertainty interval is claimed.",
+    "Two agent judgments do not establish human task-owner validation, adjudicated gold labels or model qualification.",
+    "This report evaluates annotation agreement only; it performs no native execution or model-quality scoring."
+  ],
+  "model_calls": 0,
+  "native_execution": false,
+  "population": {
+    "candidate_pairs": 64,
+    "declared_families": 36,
+    "issue_presentations": 72,
+    "partitions": {
+      "calibration": {
+        "candidate_pairs": 20,
+        "declared_families": 9,
+        "issue_presentations": 18,
+        "ranking_families": 5
+      },
+      "development": {
+        "candidate_pairs": 32,
+        "declared_families": 18,
+        "issue_presentations": 36,
+        "ranking_families": 8
+      },
+      "holdout": {
+        "candidate_pairs": 12,
+        "declared_families": 9,
+        "issue_presentations": 18,
+        "ranking_families": 3
+      }
+    },
+    "ranking_families": 16
+  },
+  "raters": [
+    {
+      "blinded_to_outputs": true,
+      "bytes": 32842,
+      "independent_of_author": true,
+      "method": "independent_AI_agent_context_not_human_reference",
+      "rater_id": "agent-rater-a",
+      "sha256": "9322122d6a6e37d8026e7674b5934c79761c364a91e0ae9ebbf594fba70b656c"
+    },
+    {
+      "blinded_to_outputs": true,
+      "bytes": 33051,
+      "independent_of_author": true,
+      "method": "independent_AI_agent_context_not_human_reference",
+      "rater_id": "agent-rater-b",
+      "sha256": "7129d9f139e0bcdc17eae0a95f88cde82e65597a4342cb9867bc66d2cd7a6907"
+    }
+  ],
+  "reporter": {
+    "bytes": 15320,
+    "path": "tools/prompt_reference_agreement.py",
+    "sha256": "2ea3fcecb8a16a510480538e898ee6ccd581c89e435920b0594f9aaebb55ee95"
+  },
+  "rubric": {
+    "bytes": 6157,
+    "rubric_id": "maintenance-prompt-pilot-rubric",
+    "sha256": "92970dbface9c28f522bfc2fb51a754213e9157214f427630063cc30b4a7a4f3",
+    "version": "1.0.0"
+  },
+  "schema_version": 1,
+  "status": "complete",
+  "task_qualified": false,
+  "uncertainty_intervals": null
+}

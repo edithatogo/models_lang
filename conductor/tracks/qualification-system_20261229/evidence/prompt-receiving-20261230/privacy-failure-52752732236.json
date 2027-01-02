@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "source_revision": "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+  "source_tree": "42a6cce52ef9747ad1cd95d1962c03b51331b4bf",
+  "run_id": 52752732236,
+  "job_id": 163273477879,
+  "event": "pull_request",
+  "attempt": 1,
+  "conclusion": "failure",
+  "action_pin": "b1b84b5fe892f0646165605695c799158357ba30",
+  "gitleaks_detected_occurrences": 1418,
+  "gitleaks_remaining_occurrences": 1418,
+  "safe_summary_rows": 100,
+  "safe_summary_truncated": true,
+  "presidio_blocking": 0,
+  "presidio_advisory": 2509,
+  "presidio_coverage_complete": false,
+  "decoded_log_sha256": "77e5bee2024acaddf1657fc6598dacbfadbf71a2b96c137d67e3627081909d19",
+  "decoded_log_storage": "privacy-job-163273477879-failed.log.gz",
+  "status": "exact immutable source review pending; no rule, exclusion, original byte or authority change",
+  "task_qualification_admitted": false
+}

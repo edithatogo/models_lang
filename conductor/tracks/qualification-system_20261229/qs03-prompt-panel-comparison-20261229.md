@@ -2,6 +2,20 @@
 
 ## Current actual execution and receiving
 
+The [31 December follow-through](prompt-receiving-20261231.md) adds the
+independently reviewed historical full-text comparator and latest exact-source
+receiving evidence. Its hosted comparison remains a separate observation.
+
+The [30 December prompt receiving record](prompt-receiving-20261230.md) is the
+current update. Complete-wave replay 52572931483 passed and supplies the full
+360-slot consumer report; fresh historical replay 52736793503 reproduces all
+17 original replay members byte for byte. P02 lowers category Brier while all
+arms retain nine residual abstentions. Qwen R00–R03 rank the proposed relevant
+candidate first in all 12 positive families versus six for lexical ranking;
+conditional eligibility remains zero. These are authored development results.
+
+### Earlier received observations and design history
+
 The [native development receiving record](native-development-receiving-20261229.md)
 adds actual Actions consumer reports52556989322 and52557143264 using the
 received evaluator. Their 360-slot populations retain104 and84 accepted
@@ -11,14 +25,16 @@ uncertainty is exploratory and specified after collection. No ranking or
 independent task qualification is admitted.
 
 New native run52557266059 completed all360 planned observations at received35af.
-The appended exact profile `d03-wave-52557266059-v1` requires source receiving
-before its own hosted consumer evaluation. Earlier cohorts and failures are
-retained separately. Independent labels and frozen calibration/holdout remain
+The appended exact profile `d03-wave-52557266059-v1` was subsequently received
+in PR91 and evaluated by the hosted replay linked above. Earlier cohorts and
+failures stay separate. Independent labels and frozen calibration/holdout remain
 outstanding; later sections preserve the original development design.
 
 
-**Status: offline experimental design and inventory reconciliation candidate.**
-No model execution, acquisition, policy change, calibration or promotion.
+**Original design status at preparation: offline experimental design and inventory
+reconciliation candidate.** The original design itself made no model execution,
+acquisition, policy, calibration or promotion claim. Actual later executions
+are recorded separately above.
 
 The consumer owns D03 task semantics, prompt transformations and decision
 metrics in [Repository Standards PR #763](https://github.com/edithatogo/repository-standards/pull/763).

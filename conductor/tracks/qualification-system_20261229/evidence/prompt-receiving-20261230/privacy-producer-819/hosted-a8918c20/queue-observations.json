@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "observations": [
+    {
+      "observed_at": "2026-12-30T14:28:18Z",
+      "source": "GitHub connector workflow run and job metadata",
+      "behavioral": {
+        "status": "queued",
+        "conclusion": null,
+        "executed_steps": 0
+      },
+      "policy": {
+        "status": "queued",
+        "conclusion": null,
+        "executed_steps": 0
+      }
+    },
+    {
+      "observed_at": "2026-12-30T14:29:40Z",
+      "source": "GitHub connector workflow job metadata",
+      "behavioral": {
+        "status": "queued",
+        "conclusion": null,
+        "executed_steps": 0
+      },
+      "policy": {
+        "status": "queued",
+        "conclusion": null,
+        "executed_steps": 0
+      }
+    },
+    {
+      "observed_at": "2026-12-30T14:31:06.946Z",
+      "source": "GitHub connector workflow job metadata",
+      "behavioral": {
+        "status": "queued",
+        "conclusion": null,
+        "executed_steps": 0
+      },
+      "policy": {
+        "status": "queued",
+        "conclusion": null,
+        "executed_steps": 0
+      }
+    },
+    {
+      "observed_at": "2026-12-30T14:32:19.135Z",
+      "source": "GitHub connector workflow job metadata",
+      "behavioral": {
+        "status": "queued",
+        "conclusion": null,
+        "executed_steps": 0
+      },
+      "policy": {
+        "status": "queued",
+        "conclusion": null,
+        "executed_steps": 0
+      }
+    },
+    {
+      "observed_at": "2026-12-30T14:33:34.335Z",
+      "source": "GitHub connector workflow job metadata",
+      "behavioral": {
+        "status": "in_progress",
+        "conclusion": null,
+        "executed_steps": 1,
+        "runner_id": 1001280011,
+        "runner_name": "GitHub Actions 1001280011"
+      },
+      "policy": {
+        "status": "in_progress",
+        "conclusion": null,
+        "executed_steps": 7,
+        "runner_id": 1001279993,
+        "runner_name": "GitHub Actions 1001279993"
+      }
+    },
+    {
+      "observed_at": "2026-12-30T14:34:36.686Z",
+      "source": "GitHub connector workflow job metadata",
+      "behavioral": {
+        "status": "in_progress",
+        "conclusion": null,
+        "executed_steps": 5,
+        "runner_id": 1001280011,
+        "runner_name": "GitHub Actions 1001280011"
+      },
+      "policy": {
+        "status": "in_progress",
+        "conclusion": null,
+        "executed_steps": 7,
+        "runner_id": 1001279993,
+        "runner_name": "GitHub Actions 1001279993"
+      }
+    },
+    {
+      "observed_at": "2026-12-30T14:35:32.469Z",
+      "source": "GitHub connector workflow job metadata",
+      "behavioral": {
+        "status": "completed",
+        "conclusion": "success",
+        "executed_steps": 13,
+        "runner_id": 1001280011,
+        "runner_name": "GitHub Actions 1001280011"
+      },
+      "policy": {
+        "status": "in_progress",
+        "conclusion": null,
+        "executed_steps": 7,
+        "runner_id": 1001279993,
+        "runner_name": "GitHub Actions 1001279993"
+      }
+    }
+  ]
+}

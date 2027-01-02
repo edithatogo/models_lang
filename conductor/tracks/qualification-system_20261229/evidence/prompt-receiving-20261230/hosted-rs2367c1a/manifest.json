@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "hosted_policy_evidence_archive",
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 814,
+  "candidate_revision": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+  "checkout_revision": "d7a9ea913fe662652cb2e5fa84cc666092e8a5d7",
+  "checkout_tree": "95958630bdc9671b392c1f1e468dc1fe366fd720",
+  "receipt": "receipt.json",
+  "files": [
+    {
+      "path": "candidate-identity.json",
+      "bytes": 487,
+      "sha256": "ff990e4d113305e25253eb768464cdb1c5c3cc3eee5703ff6df0e070b2d007e2"
+    },
+    {
+      "path": "checkout-identity.json",
+      "bytes": 487,
+      "sha256": "49d563c740921b787cdad80ce62a89828619b8a0ea8c80a79fc4d00a13c4d24c"
+    },
+    {
+      "path": "gates-snapshot.json",
+      "bytes": 5020,
+      "sha256": "67f571be66bdf921d6fec9fdfb5defbabe3bcb7a7df829711b1f641f1e8965fb"
+    },
+    {
+      "path": "job-163329006814.log.gz",
+      "bytes": 10985,
+      "sha256": "8f1c2c6659d731bb771cd65d3e548ceadbb7fede89487838ebeaeb96d68b1e18",
+      "decoded_bytes": 54665,
+      "decoded_sha256": "bb66f6ab87642403dd648775e07c1ad888b718d90dd131b6d3d3a110a20a3ed9",
+      "encoding": "utf-8",
+      "compression": "gzip_mtime_0"
+    },
+    {
+      "path": "policy-artifact-metadata.json",
+      "bytes": 2271,
+      "sha256": "829914e0744b2648dda3e25e739d1da6ab0a0da7b11c05e7e3cba38033a13991"
+    },
+    {
+      "path": "policy-coverage-52769106176-1.zip",
+      "bytes": 182976,
+      "sha256": "677cca8afe82debeecf30ebd8fe930aea5d6ce2bc6bc3ee6f49cfe2d82599fd8"
+    },
+    {
+      "path": "policy-gate.json",
+      "bytes": 89858,
+      "sha256": "59a604b460f1bb232f326855e9e2c9317ccfdf99c4b865cecb7b9cbde52f2b4f"
+    },
+    {
+      "path": "policy-jobs.json",
+      "bytes": 6737,
+      "sha256": "ca1f20c1a6d028c1da6bee6d20898a38347b8a950a3470df3e1ae2b9993ba247"
+    },
+    {
+      "path": "policy-run.json",
+      "bytes": 14141,
+      "sha256": "c0c6e4b1ac42f2cb2378b2a554185ed318f09ba4658c73536e129e8c7173d885"
+    },
+    {
+      "path": "policy-test-result-52769106176-1.zip",
+      "bytes": 7292,
+      "sha256": "9792e0739f0fae2c0ef83e403ab7d07ca33d2e2664146a7b691bb4cd24e0f06d"
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 5429,
+      "sha256": "a751c7de5ca4df7a1f585fa97db1157fa98ac75afdc9a6957c24a20f21d61636"
+    }
+  ],
+  "file_count": 11,
+  "original_zip_digests_verified": 2,
+  "decoded_log_preserved_losslessly": true,
+  "model_execution": false,
+  "protected_receiving_claimed": false
+}

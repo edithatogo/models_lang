@@ -1,0 +1,20 @@
+{
+  "artifact_id": 18249791892,
+  "run_id": 52769947906,
+  "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+  "file": "prompt-reference-agreement-52769947906-1.zip",
+  "bytes": 2473,
+  "sha256": "cbb5f355d8ddd318fde8f76ccf22394c58f9b0f45ed92cf00ed3f21d63056d02",
+  "provider_digest_matched": true,
+  "members": [
+    {
+      "name": "report.json",
+      "bytes": 11164,
+      "sha256": "a7d3d620770dd333ae6ff2796d1c7ac760f64af0afce33c65107d2d91f312daf"
+    }
+  ],
+  "contents_executed": false,
+  "local_metric_computation": false,
+  "created_at": "2026-12-30T14:42:57Z",
+  "expires_at": "2027-01-29T14:42:57Z"
+}

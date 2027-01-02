@@ -1,0 +1,124 @@
+{
+  "actual_model_execution": false,
+  "complete_history": true,
+  "disposition": "Structural preflight only; source-role disposition and exact reviewed bindings are pending",
+  "files": [
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-base-52557266059/manifest.json",
+      "regular_file_mode": "100644",
+      "revisions": [
+        "8a66f716147604cb2480d91886b415f8c298e343",
+        "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+        "2b69ac7f8336a6fdbb1a9fa78b25329c2bd85b2e"
+      ],
+      "source_bytes": 431,
+      "source_line": 1,
+      "source_sha256": "6c9d4dfe098e4895c83e4c997ace730f8ca53ea066385ca35ffa891c073132aa",
+      "unchanged_blob": "15dabb12d78ef5c0bfeaf2efbde6f44b774a77b4"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-base-52557266059/tokenization.json",
+      "regular_file_mode": "100644",
+      "revisions": [
+        "8a66f716147604cb2480d91886b415f8c298e343",
+        "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+        "2b69ac7f8336a6fdbb1a9fa78b25329c2bd85b2e"
+      ],
+      "source_bytes": 52007,
+      "source_line": 1,
+      "source_sha256": "4ee45e6ccf709b565c7fca166e7f9e1d154a98af1a431acf8a25f0c1d2d25fe4",
+      "unchanged_blob": "69838e3167175ce0d44dfb31583707a6d0c2c662"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-pairs-52557266059/manifest.json",
+      "regular_file_mode": "100644",
+      "revisions": [
+        "8a66f716147604cb2480d91886b415f8c298e343",
+        "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+        "2b69ac7f8336a6fdbb1a9fa78b25329c2bd85b2e"
+      ],
+      "source_bytes": 431,
+      "source_line": 1,
+      "source_sha256": "ca5e5fbf0dd474fcd5f5d385208eaaf69d2b7a487607eaaba9bb6c57b301ff29",
+      "unchanged_blob": "397ea940a198a372baf621e8ba3f01a65bf6f682"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-pairs-52557266059/tokenization.json",
+      "regular_file_mode": "100644",
+      "revisions": [
+        "8a66f716147604cb2480d91886b415f8c298e343",
+        "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+        "2b69ac7f8336a6fdbb1a9fa78b25329c2bd85b2e"
+      ],
+      "source_bytes": 36465,
+      "source_line": 1,
+      "source_sha256": "caf5e7129f3d80361909f321e97e0dde7adb190b86cf35bdcb56426aa0b6b40e",
+      "unchanged_blob": "43c9fe415040c6697b0dae10087c259175b7b74b"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-rank-52557266059/manifest.json",
+      "regular_file_mode": "100644",
+      "revisions": [
+        "8a66f716147604cb2480d91886b415f8c298e343",
+        "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+        "2b69ac7f8336a6fdbb1a9fa78b25329c2bd85b2e"
+      ],
+      "source_bytes": 348,
+      "source_line": 1,
+      "source_sha256": "23929aea135bb712a9465014265848613dea2b63d99114f4d6870f82654bfb83",
+      "unchanged_blob": "d9c290ab83c1452471cbffa60e247d293d0c908c"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-rubric-52557266059/manifest.json",
+      "regular_file_mode": "100644",
+      "revisions": [
+        "8a66f716147604cb2480d91886b415f8c298e343",
+        "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+        "2b69ac7f8336a6fdbb1a9fa78b25329c2bd85b2e"
+      ],
+      "source_bytes": 431,
+      "source_line": 1,
+      "source_sha256": "8b56872bc620bda82857ae2ee2bf95415d9e1a393e58c8da9ad73068a4146bc8",
+      "unchanged_blob": "3d479927de07f4ed470cb4ccec53df352a298d65"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52572931483/original/d03-wave-rubric-52557266059/tokenization.json",
+      "regular_file_mode": "100644",
+      "revisions": [
+        "8a66f716147604cb2480d91886b415f8c298e343",
+        "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+        "2b69ac7f8336a6fdbb1a9fa78b25329c2bd85b2e"
+      ],
+      "source_bytes": 52006,
+      "source_line": 1,
+      "source_sha256": "8d1c473020a5051f18a75609cbdcc0eb975eff68b58fef757579c4053ae8fecf",
+      "unchanged_blob": "b31e1340b1ea76f60e0875317ed192cb57acea9e"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/prompt-receiving-20261230/run-52736793503/native-run.json",
+      "regular_file_mode": "100644",
+      "revisions": [
+        "8a66f716147604cb2480d91886b415f8c298e343",
+        "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+        "2b69ac7f8336a6fdbb1a9fa78b25329c2bd85b2e"
+      ],
+      "source_bytes": 103800,
+      "source_line": 1,
+      "source_sha256": "816019af934718990f1c78c2cc50faf7730f14b48fe5077b8b95de81eccd6b35",
+      "unchanged_blob": "92ca9e1e821a5efbd83a73307a7398a4acf1c536"
+    }
+  ],
+  "integration_commit": "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8",
+  "integration_parents": [
+    "8a66f716147604cb2480d91886b415f8c298e343",
+    "bfa080443d75666719fc586b7cc2e08e61aedd5d"
+  ],
+  "merge_parents": [
+    "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+    "a26e1ec6d61d8f49b2dc889fc5777edf56ee8cc8"
+  ],
+  "scanner_rules_modified": false,
+  "source_commit": "8a66f716147604cb2480d91886b415f8c298e343",
+  "source_is_ancestor_of_merge": true,
+  "test_merge": "2b69ac7f8336a6fdbb1a9fa78b25329c2bd85b2e"
+}

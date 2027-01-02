@@ -1,0 +1,176 @@
+{
+  "observed_date": "2026-12-30",
+  "method": "GitHub connector GET rulesets; does not expose Codex account review or paid-credit controls",
+  "sources": [
+    {
+      "url": "https://api.github.com/repos/edithatogo/models_lang/rulesets/30886117",
+      "response": {
+        "id": 30886117,
+        "name": "models-lang-main",
+        "target": "branch",
+        "source_type": "Repository",
+        "source": "edithatogo/models_lang",
+        "enforcement": "active",
+        "conditions": {
+          "ref_name": {
+            "exclude": [],
+            "include": [
+              "refs/heads/main"
+            ]
+          }
+        },
+        "rules": [
+          {
+            "type": "deletion"
+          },
+          {
+            "type": "non_fast_forward"
+          },
+          {
+            "type": "pull_request",
+            "parameters": {
+              "required_approving_review_count": 0,
+              "dismiss_stale_reviews_on_push": false,
+              "required_reviewers": [],
+              "require_code_owner_review": false,
+              "require_last_push_approval": false,
+              "required_review_thread_resolution": true,
+              "require_extra_approval_for_unattributed_changes": true,
+              "allowed_merge_methods": [
+                "merge",
+                "squash",
+                "rebase"
+              ]
+            }
+          },
+          {
+            "type": "required_status_checks",
+            "parameters": {
+              "strict_required_status_checks_policy": true,
+              "do_not_enforce_on_create": false,
+              "required_status_checks": [
+                {
+                  "context": "Offline validation",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "privacy-and-secrets",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "Analyze (python)",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "Analyze (actions)",
+                  "integration_id": 15368
+                }
+              ]
+            }
+          }
+        ],
+        "node_id": "RRS_lACqUmVwb3NpdG9yec5Kz0FfzgHXSOU",
+        "created_at": "2026-12-30T21:32:10.387+10:00",
+        "updated_at": "2026-12-30T21:32:10.464+10:00",
+        "bypass_actors": [
+          {
+            "actor_id": 15080672,
+            "actor_type": "User",
+            "bypass_mode": "always"
+          }
+        ],
+        "current_user_can_bypass": "always",
+        "_links": {
+          "self": {
+            "href": "https://api.github.com/repos/edithatogo/models_lang/rulesets/30886117"
+          },
+          "html": {
+            "href": "https://github.com/edithatogo/models_lang/rules/30886117"
+          }
+        }
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/edithatogo/repository-standards/rulesets/29688322",
+      "response": {
+        "id": 29688322,
+        "name": "f02-default-branch-protection",
+        "target": "branch",
+        "source_type": "Repository",
+        "source": "edithatogo/repository-standards",
+        "enforcement": "active",
+        "conditions": {
+          "ref_name": {
+            "exclude": [],
+            "include": [
+              "~DEFAULT_BRANCH"
+            ]
+          }
+        },
+        "rules": [
+          {
+            "type": "deletion"
+          },
+          {
+            "type": "non_fast_forward"
+          },
+          {
+            "type": "required_linear_history"
+          },
+          {
+            "type": "pull_request",
+            "parameters": {
+              "required_approving_review_count": 0,
+              "dismiss_stale_reviews_on_push": false,
+              "required_reviewers": [],
+              "require_code_owner_review": false,
+              "require_last_push_approval": false,
+              "required_review_thread_resolution": true,
+              "require_extra_approval_for_unattributed_changes": false,
+              "allowed_merge_methods": [
+                "squash"
+              ]
+            }
+          },
+          {
+            "type": "required_status_checks",
+            "parameters": {
+              "strict_required_status_checks_policy": true,
+              "do_not_enforce_on_create": false,
+              "required_status_checks": [
+                {
+                  "context": "policy-gate",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "Analyze (actions)",
+                  "integration_id": 15368
+                },
+                {
+                  "context": "Analyze (python)",
+                  "integration_id": 15368
+                }
+              ]
+            }
+          }
+        ],
+        "node_id": "RRS_lACqUmVwb3NpdG9yec5Oj8OhzgHFAgI",
+        "created_at": "2026-12-16T21:26:07.675+10:00",
+        "updated_at": "2026-12-28T22:25:01.673+10:00",
+        "bypass_actors": [],
+        "current_user_can_bypass": "never",
+        "_links": {
+          "self": {
+            "href": "https://api.github.com/repos/edithatogo/repository-standards/rulesets/29688322"
+          },
+          "html": {
+            "href": "https://github.com/edithatogo/repository-standards/rules/29688322"
+          }
+        }
+      }
+    }
+  ],
+  "automatic_paid_review_status": "unknown",
+  "pr_event_allowed_by_repository_zero_spend_gate": false,
+  "native_execution_authorized_by_this_receipt": false
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "candidate": "a8918c205fc090f022c1f6936e06c4b7e227c2d2",
+  "candidate_tree": "d2389f9bbe94b1da188fb7cc66738a69dbfd5d77",
+  "reviewed_files": 20,
+  "all_reviewed_bytes_match": true,
+  "actual_hosted_checkout_verified": false,
+  "files": [
+    {
+      "path": "conductor/tracks/privacy_secrets_rollout_20261110/plan.md",
+      "bytes": 78022,
+      "sha256": "4eca2af0a4db2411acb8a56f060d6a03491c15a041215f892ade65a6f9983bd1",
+      "git_blob": "480c8d6128b132aed116735506e324fc838236f6",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "privacy/models-lang-prompt-source-review-20261230.json",
+      "bytes": 60706,
+      "sha256": "7a34e12c0c8365a97e5f3331e913831fc8bbd607c9945b16f9df82dc854c31d9",
+      "git_blob": "687ca398c2c4a5a0862224f9c1b2a2adeb7571e1",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "privacy/models-lang-prompt-source-review-20261230.md",
+      "bytes": 11854,
+      "sha256": "f04b3026a40c4f1beed7b5647427cde2af70cae0579c871bd25044b78bf7592f",
+      "git_blob": "42123a3883b0d48a94555e16493f6bf596d0be29",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "privacy/reviewed-findings.json",
+      "bytes": 745969,
+      "sha256": "c085889dd432f5d56dbb3af1a524d406403584ffdb890f996115b75234de764a",
+      "git_blob": "68b64878d9f79a07eed07568463c7666464f2c6a",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "privacy/reviewed-findings.md",
+      "bytes": 34541,
+      "sha256": "398c07db9c9b7f9739e41384682c2d3eb44de3b017d1b472932d98a346a7aea0",
+      "git_blob": "afdf3156eecfabd54ce0a0a6e0db35d41645e09f",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "privacy/reviewed-merge-copies.json",
+      "bytes": 571394,
+      "sha256": "a778446234e5566784a7aa23418ca2610ee7c99dd42b9202c801be6aac60370a",
+      "git_blob": "1ff2715bb3166c4afd971ea9b9070adc716c1bb2",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "scripts/secrets_scan.py",
+      "bytes": 25771,
+      "sha256": "f8180c51858fce762caab095f2471827319cbd660382a57ab4be533f5e40d4d7",
+      "git_blob": "8ec20efdc526981ac6ecf4e84448231a9b451a4a",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "tests/test_models_lang_metadata_review.py",
+      "bytes": 19545,
+      "sha256": "fd6a7d42f3974ef065671c465f52bbc447cb3f5a690843eeda629fb735b032d9",
+      "git_blob": "bc71a1ed99c8dbdf6cfa5221bd852dc9a8be0f1d",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "tests/test_models_lang_native_receiving_review.py",
+      "bytes": 5277,
+      "sha256": "71ba965b6303380872a9b900180152d564740f43db00064ac5f17d047144e527",
+      "git_blob": "18f632ad7e2e46761ab9767fffe06722b57d3517",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "tests/test_secrets_digitalequity_review.py",
+      "bytes": 8960,
+      "sha256": "3c0ec27182932fb52cef7e9b954bbbee2f83b83580db43025414657d44f79d2c",
+      "git_blob": "5f9cd2994370d4716730e49131c068658d643d1d",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "tests/test_secrets_glkvm_producer_prerequisite.py",
+      "bytes": 4516,
+      "sha256": "3e275da2281d6b9df748345150fba83cf32910936d9f9de33b237e4e9af78093",
+      "git_blob": "a4b0710e324e5d25cd48ced4a3c1ae634d73b2e8",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "tests/test_secrets_glkvm_source_review.py",
+      "bytes": 14146,
+      "sha256": "bd9b411b6c114a3f77d1d37939d01bc4aa68a8f62545ad5c87961940c9f37494",
+      "git_blob": "395d498d08845f7010f1894bc5b1748394860177",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "tests/test_secrets_models_lang_d03_receiving_review.py",
+      "bytes": 5210,
+      "sha256": "87c4fa82acfe78e2d5d9d91a4aa35ac15bdafa5995c7e58a118980a152fc1749",
+      "git_blob": "ad7b895cfa753a124cb76fe9108c58ffef562e31",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "tests/test_secrets_models_lang_d03_source_review.py",
+      "bytes": 13268,
+      "sha256": "7177d5df3c0a376dd48cc2bd35bf42ea090067024b93db71afd0746043bab803",
+      "git_blob": "fbc6f0e021fd19f84369e101bda4dc389bc7a85d",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "tests/test_secrets_models_lang_greedy_receiving.py",
+      "bytes": 12078,
+      "sha256": "7b8bb88e1b9dc0da960703bed4d20a80581bc7e501b094c834c102e678cf322c",
+      "git_blob": "d76347e9affaf910938e97e22c715efcb73dd947",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "tests/test_secrets_models_lang_prompt_source_review.py",
+      "bytes": 17662,
+      "sha256": "905293a4dbf75a4a9f5803cb353078fe1e9a3a1f4da2c818eb2add48c057e979",
+      "git_blob": "ebbad1d19fda2448471a5d280b0468c69fd34816",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "tests/test_secrets_models_lang_sampled_review.py",
+      "bytes": 14405,
+      "sha256": "09fd78919b592db35348f358df8a4222db7ae8e0e55c802faf74896c64752089",
+      "git_blob": "f3f20c0d146a4fe6f2324dcad013cae918cedcb0",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "tests/test_secrets_scan.py",
+      "bytes": 56398,
+      "sha256": "d6d448b82c496903dd127d96bac8d6803d7a454c27946adea0069bbc9861e6d9",
+      "git_blob": "0e60b591c3a81941344d726eca2a5e80c7f5e9d6",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": ".github/workflows/privacy-guard-tests.yml",
+      "bytes": 6540,
+      "sha256": "4ee1115ce65d08bca3377499e3a610d8e7e85717ab43cf01a455b07245231627",
+      "git_blob": "57640e8d369bb5f05cbf4605d3833eec55f303fd",
+      "matches_reviewed_bytes": true
+    },
+    {
+      "path": "tests/test_privacy_prompt_source_workflow.py",
+      "bytes": 12058,
+      "sha256": "1a2c19a04692c74d3264a5497a152ff485fd7bcc8ba3a71f6ad9021f330d3174",
+      "git_blob": "de0248f5b8afa3feac839741501d68ec23e983e3",
+      "matches_reviewed_bytes": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source_manifest_sha256": "93a4fbc7b6bbe98ad140f9dc49fea02093e9dd03d2ff7e2c4cd3d167a75d642f",
+  "parent_pr": 805,
+  "parent_candidate": "18d2ce500ffa6c1ef0ca95bc952a25840fb5089d",
+  "received_main": "ab8a368bbb03b17ff3709d27b2df08cfa6553f63",
+  "reviewed_paths_unchanged": 18,
+  "tree": "180f0827808cac1638eea2033ed33d4f62482c7b",
+  "parent_receiving_claimed": false,
+  "execution_authorized": false
+}

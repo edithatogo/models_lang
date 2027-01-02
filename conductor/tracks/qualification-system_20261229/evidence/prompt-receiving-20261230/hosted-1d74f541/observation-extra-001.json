@@ -1,0 +1,274 @@
+{
+  "observed_at": "2026-12-30 14:42:09 UTC",
+  "window_started": "2026-12-30 14:40:52 UTC",
+  "scope": "Only the three requested target workflows; additive follow-up",
+  "targets": [
+    {
+      "run_id": 52769947910,
+      "run": {
+        "id": 52769947910,
+        "name": "Prompt qualification development stage",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+        "event": "pull_request",
+        "run_attempt": 1,
+        "created_at": "2026-12-30T14:27:28Z",
+        "updated_at": "2026-12-30T14:41:09Z",
+        "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52769947910"
+      },
+      "jobs": [
+        {
+          "id": 163331887113,
+          "name": "inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 52769947910,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Verify exact plans without model execution",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 163340161538,
+          "name": "evaluate",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 52769947910,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163340161752,
+          "name": "native",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 52769947910,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run_id": 52769947838,
+      "run": {
+        "id": 52769947838,
+        "name": "Prompt ranking development stage",
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+        "event": "pull_request",
+        "run_attempt": 1,
+        "created_at": "2026-12-30T14:27:28Z",
+        "updated_at": "2026-12-30T14:40:56Z",
+        "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52769947838"
+      },
+      "jobs": [
+        {
+          "id": 163331886607,
+          "name": "inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 52769947838,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Verify frozen ranking plans without inference or cohort scoring",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 10
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            }
+          ]
+        },
+        {
+          "id": 163340024011,
+          "name": "native",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 52769947838,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163340026349,
+          "name": "evaluate",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 52769947838,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run_id": 52769947906,
+      "run": {
+        "id": 52769947906,
+        "name": "Offline validation",
+        "status": "in_progress",
+        "conclusion": null,
+        "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+        "event": "pull_request",
+        "run_attempt": 1,
+        "created_at": "2026-12-30T14:27:28Z",
+        "updated_at": "2026-12-30T14:41:05Z",
+        "html_url": "https://github.com/edithatogo/models_lang/actions/runs/52769947906"
+      },
+      "jobs": [
+        {
+          "id": 163331886248,
+          "name": "Offline validation",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_id": 52769947906,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Install lightweight validation dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Validate source, active tests and typed package",
+              "status": "in_progress",
+              "conclusion": null,
+              "number": 4
+            },
+            {
+              "name": "Measure blinded agent reference agreement",
+              "status": "pending",
+              "conclusion": null,
+              "number": 5
+            },
+            {
+              "name": "Preserve reference agreement report",
+              "status": "pending",
+              "conclusion": null,
+              "number": 6
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "pending",
+              "conclusion": null,
+              "number": 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

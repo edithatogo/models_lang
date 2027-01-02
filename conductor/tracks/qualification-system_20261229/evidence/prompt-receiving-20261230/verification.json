@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "original_hosted_prompt_evidence_receiving",
+  "verified_on": "2026-12-30",
+  "source_revision": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+  "historical_native_run": "52467004338",
+  "original_historical_replay": "52468582497",
+  "fresh_historical_replay": "52736793503",
+  "historical_replay_member_count": 17,
+  "all_replay_members_byte_identical": true,
+  "receipt_bridge_members": 14,
+  "all_receipt_bridge_members_byte_identical": true,
+  "complete_wave_native_run": "52557266059",
+  "complete_wave_hosted_evaluation": "52572931483",
+  "analysis_manifest_members_verified": 40,
+  "independently_reprepared_saved_wave_byte_identical": true,
+  "independently_reprepared_import_receipt_byte_identical": true,
+  "verification_commands": [
+    "PYTHONPATH=src python -B -m training.decision_models.d03_saved_replay --archive ORIGINAL_NATIVE_ZIP --output NEW_DIRECTORY",
+    "PYTHONPATH=src python -B -m training.decision_models.d03_wave_replay prepare --profile d03-wave-52557266059-v1 --archives ORIGINAL_ARCHIVES --output NEW_DIRECTORY"
+  ],
+  "verification_scope": "Archive/member/request/response/token/runtime/terminal bindings and existing receipt-only import; existing hosted metrics copied without local task scoring.",
+  "new_model_calls": 0,
+  "task_scores_computed_locally": false,
+  "independent_labels_verified": false,
+  "qualification_admitted": false
+}

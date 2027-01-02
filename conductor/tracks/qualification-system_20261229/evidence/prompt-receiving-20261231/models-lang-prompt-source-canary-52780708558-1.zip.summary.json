@@ -1,0 +1,16 @@
+{
+  "errors": 0,
+  "evidence_kind": "models_lang_prompt_privacy_source_canary",
+  "failures": 0,
+  "model_execution": false,
+  "model_or_task_qualification": false,
+  "producer_commit": "d147b20f61cc52721a3cd3800a4f795c93c513e3",
+  "run_attempt": "1",
+  "run_id": "52780708558",
+  "schema_version": 1,
+  "skipped": 0,
+  "source_commit": "8a66f716147604cb2480d91886b415f8c298e343",
+  "status": "passed",
+  "test_merge": "2b69ac7f8336a6fdbb1a9fa78b25329c2bd85b2e",
+  "tests_run": 23
+}

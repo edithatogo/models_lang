@@ -11,6 +11,20 @@ import and intake receipts, analysis manifest and original ZIP remain unchanged
 under `evidence/hosted-wave-intake-20261230/run-52572931483` in the existing track.
 The catalogue envelope changes only the report's repository-relative location.
 
+This canonical envelope comes from [Models Lang PR #92](https://github.com/edithatogo/models_lang/pull/92),
+whose checked receiving remains an explicit dependency of the prompt tranche.
+The [independently preserved prompt evidence](../conductor/tracks/qualification-system_20261229/prompt-receiving-20261230.md)
+retains another byte-identical original wrapper and archive for verification.
+The catalogue has one entry for this wave; preserved copies are not additional
+observations or additional benchmark runs.
+
+Fresh historical replay
+[52736793503](https://github.com/edithatogo/models_lang/actions/runs/52736793503)
+reproduces all 17 members of the original historical replay byte for byte.
+Its separate [repeat envelope](../catalog/evaluations/repository-standards-d03-repeat-20261230.json)
+records that reproduction with zero new native calls. Original historical
+receipts, the prompt-wave result and their distinct denominators remain intact.
+
 All 360 planned observations are retained: 20 base decisions, 20 rubric
 decisions, 64 pair observations and 256 ranking observations. Each Qwen ranking
 panel placed the relevant candidate first in all 12 authored positive families;

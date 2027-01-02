@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "source_url": "https://api.github.com/repos/edithatogo/repository-standards/git/commits/2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+  "selection": "Selected immutable GitHub commit identity fields; full HTTP response is not claimed.",
+  "commit": "2367c1a70462c600456c9c3be3c5908fa5cf5a71",
+  "tree": "95958630bdc9671b392c1f1e468dc1fe366fd720",
+  "parents": [
+    "077303c8bc945d7c8abcdc1f527d80f007eb1476",
+    "527fa9a17e1fcc6a8b6616e815ba49d4d57b78a3"
+  ]
+}

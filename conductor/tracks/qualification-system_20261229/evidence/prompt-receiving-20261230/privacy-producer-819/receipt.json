@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 819,
+  "source_revision": "bece7ad6715e221c784009b771fda8700c464b7e",
+  "source_tree": "180f0827808cac1638eea2033ed33d4f62482c7b",
+  "parent_pull_request": 805,
+  "parent_revision": "31f725dfba07407efe23e066ae8f972a378222d6",
+  "parent_received": false,
+  "reviewed_source_paths": 18,
+  "reviewed_source_bytes_unchanged_after_composition": true,
+  "status": "independently_reviewed_dependent_draft_pending_hosted_receiving",
+  "registry_entries_added": 545,
+  "whole_source_copy_bindings_added": 545,
+  "original_findings_preserved": 460,
+  "original_copy_bindings_preserved": 23,
+  "registry_caps_bytes": {
+    "reviewed_findings": 753664,
+    "reviewed_merge_copies": 573440,
+    "whole_source_limit_unchanged": 1048576
+  },
+  "native_scanner_only": true,
+  "native_model_inference": false,
+  "functional_or_task_model_qualification": false,
+  "full_local_suite": {
+    "tests": 5169,
+    "passed": 5001,
+    "skipped": 165,
+    "failed": 2,
+    "errors": 1,
+    "seconds": 325.774,
+    "limitation": "Unchanged AF_UNIX socket creation denied by executor with EPERM; preserved original full failure and isolated reproduction; hosted capable-runner pass still required."
+  },
+  "classification_limit": "Only four file checksums independently rehashed. Original token-vector arrays and GGUF bytes are absent;540vector and1asset identities classified through original source/archive roles, not digest reproduction.",
+  "files": [
+    {
+      "path": "prompt-privacy-red.log.gz",
+      "bytes": 20600,
+      "sha256": "48f99f0d8df16ecb2a4fac18db45b4efc0bfceabe6f0fc047c09da33b66f370c",
+      "original_bytes": 159059,
+      "original_sha256": "2e8837f6cf8f48ced832842dca7d3fb08c36a0666854c06a719a470cdb930761",
+      "original_preserved": true
+    },
+    {
+      "path": "prompt-privacy-green.log.gz",
+      "bytes": 914,
+      "sha256": "26e03b1799890b7ea631cdae5f21181563e3e975527eb2501e688c3e3dc2530d",
+      "original_bytes": 4405,
+      "original_sha256": "00c9b8f9417d4193e3c04cccc84cdfaa34b9f75f7e0a5b76e89e35f234aacb40",
+      "original_preserved": true
+    },
+    {
+      "path": "prompt-privacy-affected.log.gz",
+      "bytes": 4247,
+      "sha256": "6f8b21c7969cbb8e94c40bcc23f62dc641c2e06bd2bde2ff941281ad3bfefdc6",
+      "original_bytes": 27155,
+      "original_sha256": "b4676e14be1549eb1a8598e30c397393d4335324648db9057efb3309a3385510",
+      "original_preserved": true
+    },
+    {
+      "path": "prompt-privacy-affected-repaired.log.gz",
+      "bytes": 3896,
+      "sha256": "f18a439faf303a50f5f6b4a38696b83fcd9d03eeb889a5134b1756f4a34f9cfd",
+      "original_bytes": 24625,
+      "original_sha256": "dae849548de0597158264ca1c4554340bd35aaf0167d5c58bc4eaa252533e372",
+      "original_preserved": true
+    },
+    {
+      "path": "prompt-privacy-full.log.gz",
+      "bytes": 44119,
+      "sha256": "331b1e466dff1ac3016d3010a605ef2379df44affe7b636f3486a5eef81129fb",
+      "original_bytes": 283258,
+      "original_sha256": "fffb455bd7bfde5ca6c3344205601171d9ab96ca8ef95bf2dea3651df3c293f9",
+      "original_preserved": true
+    },
+    {
+      "path": "prompt-privacy-full-final.log.gz",
+      "bytes": 138489,
+      "sha256": "832d98a19299219d084aa5d753f0aaa224037f88d5294053d7de7b80b756ad91",
+      "original_bytes": 914495,
+      "original_sha256": "e0cff2b9d6ec750cdc794335eb9eb457f34a99ce7f20065e98e0304547d433f4",
+      "original_preserved": true
+    },
+    {
+      "path": "prompt-privacy-socket-reproduction.log.gz",
+      "bytes": 882,
+      "sha256": "3740ae20b8bd669896e36c0a140e99e681af067631160f06379cfeec25b86eea",
+      "original_bytes": 4280,
+      "original_sha256": "d1d0fd779a243c17d9508c0ff98fc42a768e988e28a0db310707196432527584",
+      "original_preserved": true
+    },
+    {
+      "path": "prompt-privacy-independent-review.log.gz",
+      "bytes": 913,
+      "sha256": "87eb10208cdd151389e2106cdc71ec0004330095802337547bce4620d1cc1514",
+      "original_bytes": 4405,
+      "original_sha256": "2dbac69341a18aeee994db9b0f5b06c1bd524e67b58db5c9764b319da7318187",
+      "original_preserved": true
+    },
+    {
+      "path": "prompt-privacy-independent-transition.log.gz",
+      "bytes": 332,
+      "sha256": "e47f12298b4d3676f3123629ee0550b00e9ca8e578ab42538c85154c5bae110f",
+      "original_bytes": 1111,
+      "original_sha256": "ab22f634ecb024a05284c58b124962438ea24ec1dda6aef6ffaa23d8085795d1",
+      "original_preserved": true
+    },
+    {
+      "path": "prompt-privacy-preflight-final.json",
+      "bytes": 14778,
+      "sha256": "1d3df73a2fecc1afaea5dbfb9cdc5e184280bc820418e6163902f58009593712",
+      "original_bytes": 14778,
+      "original_sha256": "1d3df73a2fecc1afaea5dbfb9cdc5e184280bc820418e6163902f58009593712",
+      "original_preserved": true
+    },
+    {
+      "path": "prompt-privacy-preflight-final.log.gz",
+      "bytes": 323,
+      "sha256": "26bc2f7638073d6c6da347cc4068ddcd6721eb078b6cc4c31bc2802909b18e88",
+      "original_bytes": 528,
+      "original_sha256": "2533e73a89b3ddf02b0a9bd85d2d5675f15e53a1433aeb10f6d7840927fce4a0",
+      "original_preserved": true
+    },
+    {
+      "path": "prompt-privacy-final-record-check.log.gz",
+      "bytes": 332,
+      "sha256": "d73643590c8b774099481f6f351768c0dcc733b1935d038fd271c3f6c3d10e22",
+      "original_bytes": 1111,
+      "original_sha256": "9e64e206c0a1c24cd70140d4119fd9a8f4b284590bf104b315605d52e113cb5a",
+      "original_preserved": true
+    },
+    {
+      "path": "independent-review-1682cc253d64.md",
+      "bytes": 19123,
+      "sha256": "1682cc253d64d2247f4ff73275f48f95076ae335e6c03233823b3d870d65fc49",
+      "original_bytes": 19123,
+      "original_sha256": "1682cc253d64d2247f4ff73275f48f95076ae335e6c03233823b3d870d65fc49",
+      "original_preserved": true
+    },
+    {
+      "path": "prompt-privacy-source-manifest.json",
+      "bytes": 7903,
+      "sha256": "93a4fbc7b6bbe98ad140f9dc49fea02093e9dd03d2ff7e2c4cd3d167a75d642f",
+      "original_preserved": true
+    },
+    {
+      "path": "prompt-privacy-current-composition.json",
+      "bytes": 429,
+      "sha256": "c8651f958ce100ea4a766954b430d0dca0d2bb87ec25b36fa19bfe714e1aa84d",
+      "original_preserved": true
+    },
+    {
+      "path": "prompt-privacy-publication.json",
+      "bytes": 5424,
+      "sha256": "74fedb2b2eea46c6279c8eee7db7b5072643df7f009c0eebbfc82de66ed9b19b",
+      "original_preserved": true
+    },
+    {
+      "path": "prompt-privacy-composition-preflight.json",
+      "bytes": 24908,
+      "sha256": "8e584eb25bdf81a5e9922238e5397a21852569344463d00987d24ae225bc67b6",
+      "original_preserved": true
+    },
+    {
+      "path": "pr93-original-source-bindings.json",
+      "bytes": 10997,
+      "sha256": "7e52c1d869a3db15d14e8502f4a243099391b0c0ca55cf5dd45cef9fa9c53147",
+      "original_preserved": true
+    },
+    {
+      "path": "pr93-merge-copy-preflight.json",
+      "bytes": 5565,
+      "sha256": "f1c5d6820f73b447733b1eedba0a6e302cc8947c6b31a501dc089e0eab822fd9",
+      "original_preserved": true
+    },
+    {
+      "path": "pr93-source-fields.json",
+      "bytes": 276323,
+      "sha256": "4101108347eaed81579e6af3db8c17fddc0539d12db55fe74a01ac972a5ab0ac",
+      "original_preserved": true
+    },
+    {
+      "path": "exact-pr93-detection-identities.json",
+      "bytes": 445847,
+      "sha256": "6fd60c391591066940b4bb7c313b5447076bb40c2db233c8c7584571c83d74a3",
+      "original_preserved": true
+    }
+  ]
+}

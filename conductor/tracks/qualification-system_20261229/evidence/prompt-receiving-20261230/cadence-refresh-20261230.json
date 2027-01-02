@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "record_kind": "natural_maintenance_cadence_refresh",
+  "repository": "edithatogo/repository-standards",
+  "observed_at_utc": "2026-12-30T14:18:46Z",
+  "prior_record": "conductor/tracks/frontier_06_agent_assurance_20261113/evidence/prompt-qualification-20261230/cadence-observation.json",
+  "prior_latest_run_id": 52701969788,
+  "workflow": {
+    "id": 470926578,
+    "path": ".github/workflows/local-agent-maintenance.yml",
+    "name": "Local agent maintenance",
+    "configured_cron": "43 0,12 * * *",
+    "configuration_source_revision": "6874349bd7089e488f40b107d9d3417fb01d1788",
+    "configuration_source_url": "https://api.github.com/repos/edithatogo/repository-standards/contents/.github/workflows/local-agent-maintenance.yml?ref=6874349bd7089e488f40b107d9d3417fb01d1788"
+  },
+  "discovery": {
+    "connector": "GitHub",
+    "source_url": "https://api.github.com/repos/edithatogo/repository-standards/actions/runs?event=schedule&per_page=100",
+    "event_filter": "schedule",
+    "page": 1,
+    "per_page": 100,
+    "returned_count": 100,
+    "reported_total_count": 627,
+    "returned_newest_created_at": "2026-12-30T14:12:18Z",
+    "returned_oldest_created_at": "2026-12-27T06:34:01Z",
+    "returned_dates_descending": true,
+    "latest_prior_run_present": true,
+    "matching_workflow_count": 4,
+    "newer_matching_runs": [],
+    "newer_matching_run_count": 0,
+    "scope": "The first page includes the prior latest run and all returned more-recent scheduled repository runs. No later Local agent maintenance delivery was observed. This is a dated provider observation, not a whole-history census or proof that a future run cannot be delivered."
+  },
+  "observed_matching_runs": [
+    {
+      "id": 52701969788,
+      "name": "Local agent maintenance",
+      "path": ".github/workflows/local-agent-maintenance.yml",
+      "workflow_id": 470926578,
+      "event": "schedule",
+      "head_sha": "6874349bd7089e488f40b107d9d3417fb01d1788",
+      "head_branch": "main",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-30T07:19:31Z",
+      "run_started_at": "2026-12-30T07:19:31Z",
+      "updated_at": "2026-12-30T07:23:22Z",
+      "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52701969788"
+    },
+    {
+      "id": 52607327256,
+      "name": "Local agent maintenance",
+      "path": ".github/workflows/local-agent-maintenance.yml",
+      "workflow_id": 470926578,
+      "event": "schedule",
+      "head_sha": "9bfc961d6e6dde21493a1b0943a225b68efc44f2",
+      "head_branch": "main",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-29T20:29:06Z",
+      "run_started_at": "2026-12-29T20:29:06Z",
+      "updated_at": "2026-12-29T20:32:41Z",
+      "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52607327256"
+    },
+    {
+      "id": 52474928040,
+      "name": "Local agent maintenance",
+      "path": ".github/workflows/local-agent-maintenance.yml",
+      "workflow_id": 470926578,
+      "event": "schedule",
+      "head_sha": "86a6aa9bc5467dbd31366a98881f2340b98be088",
+      "head_branch": "main",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-29T07:41:36Z",
+      "run_started_at": "2026-12-29T07:41:36Z",
+      "updated_at": "2026-12-29T07:47:10Z",
+      "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52474928040"
+    },
+    {
+      "id": 52404089585,
+      "name": "Local agent maintenance",
+      "path": ".github/workflows/local-agent-maintenance.yml",
+      "workflow_id": 470926578,
+      "event": "schedule",
+      "head_sha": "aad7b397f8d818305917c0655f37400a0b8b79ac",
+      "head_branch": "main",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T22:59:54Z",
+      "run_started_at": "2026-12-28T22:59:54Z",
+      "updated_at": "2026-12-28T23:03:03Z",
+      "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52404089585"
+    }
+  ],
+  "refreshed_latest_run": {
+    "source_url": "https://api.github.com/repos/edithatogo/repository-standards/actions/runs/52701969788",
+    "id": 52701969788,
+    "name": "Local agent maintenance",
+    "path": ".github/workflows/local-agent-maintenance.yml",
+    "workflow_id": 470926578,
+    "event": "schedule",
+    "head_sha": "6874349bd7089e488f40b107d9d3417fb01d1788",
+    "head_branch": "main",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-30T07:19:31Z",
+    "run_started_at": "2026-12-30T07:19:31Z",
+    "updated_at": "2026-12-30T07:23:22Z",
+    "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52701969788",
+    "jobs_source_url": "https://api.github.com/repos/edithatogo/repository-standards/actions/runs/52701969788/jobs?per_page=100",
+    "jobs_reported_total_count": 5,
+    "jobs": [
+      {
+        "id": 163103314936,
+        "name": "Route model tier",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-30T07:19:37Z",
+        "completed_at": "2026-12-30T07:19:45Z",
+        "run_attempt": 1,
+        "head_sha": "6874349bd7089e488f40b107d9d3417fb01d1788",
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52701969788/job/163103314936",
+        "critical_steps": []
+      },
+      {
+        "id": 163103317445,
+        "name": "Verify PR-writer GitHub App configuration",
+        "status": "completed",
+        "conclusion": "skipped",
+        "started_at": "2026-12-30T07:19:32Z",
+        "completed_at": "2026-12-30T07:19:31Z",
+        "run_attempt": 1,
+        "head_sha": "6874349bd7089e488f40b107d9d3417fb01d1788",
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52701969788/job/163103317445",
+        "critical_steps": []
+      },
+      {
+        "id": 163103417306,
+        "name": "Local agentic maintenance (accurate)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-30T07:19:52Z",
+        "completed_at": "2026-12-30T07:23:21Z",
+        "run_attempt": 1,
+        "head_sha": "6874349bd7089e488f40b107d9d3417fb01d1788",
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52701969788/job/163103417306",
+        "critical_steps": [
+          {
+            "number": 10,
+            "name": "Deterministic pre-check gate",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-30T07:20:16Z",
+            "completed_at": "2026-12-30T07:23:15Z"
+          },
+          {
+            "number": 11,
+            "name": "Start local llama.cpp MTP server",
+            "status": "completed",
+            "conclusion": "skipped",
+            "started_at": "2026-12-30T07:23:15Z",
+            "completed_at": "2026-12-30T07:23:15Z"
+          },
+          {
+            "number": 12,
+            "name": "Run bounded mini-swe-agent loop",
+            "status": "completed",
+            "conclusion": "skipped",
+            "started_at": "2026-12-30T07:23:15Z",
+            "completed_at": "2026-12-30T07:23:15Z"
+          },
+          {
+            "number": 13,
+            "name": "Stop local llama-server process",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-30T07:23:15Z",
+            "completed_at": "2026-12-30T07:23:15Z"
+          },
+          {
+            "number": 14,
+            "name": "Deterministic post-validation and diff gate",
+            "status": "completed",
+            "conclusion": "skipped",
+            "started_at": "2026-12-30T07:23:15Z",
+            "completed_at": "2026-12-30T07:23:15Z"
+          },
+          {
+            "number": 15,
+            "name": "Upload validated candidate patch artifact",
+            "status": "completed",
+            "conclusion": "skipped",
+            "started_at": "2026-12-30T07:23:15Z",
+            "completed_at": "2026-12-30T07:23:15Z"
+          },
+          {
+            "number": 16,
+            "name": "Stage failure-safe diagnostic artifacts",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-30T07:23:15Z",
+            "completed_at": "2026-12-30T07:23:15Z"
+          },
+          {
+            "number": 17,
+            "name": "Upload maintenance diagnostic artifacts",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-30T07:23:15Z",
+            "completed_at": "2026-12-30T07:23:16Z"
+          }
+        ]
+      },
+      {
+        "id": 163105121055,
+        "name": "Create maintenance pull request",
+        "status": "completed",
+        "conclusion": "skipped",
+        "started_at": "2026-12-30T07:23:22Z",
+        "completed_at": "2026-12-30T07:23:21Z",
+        "run_attempt": 1,
+        "head_sha": "6874349bd7089e488f40b107d9d3417fb01d1788",
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52701969788/job/163105121055",
+        "critical_steps": []
+      },
+      {
+        "id": 163105121258,
+        "name": "Publish validated maintenance branch",
+        "status": "completed",
+        "conclusion": "skipped",
+        "started_at": "2026-12-30T07:23:22Z",
+        "completed_at": "2026-12-30T07:23:21Z",
+        "run_attempt": 1,
+        "head_sha": "6874349bd7089e488f40b107d9d3417fb01d1788",
+        "html_url": "https://github.com/edithatogo/repository-standards/actions/runs/52701969788/job/163105121258",
+        "critical_steps": []
+      }
+    ],
+    "decoded_log_source_url": "https://api.github.com/repos/edithatogo/repository-standards/actions/jobs/163103417306/logs",
+    "decoded_log_character_count": 69487,
+    "verified_log_observations": [
+      {
+        "timestamp_utc": "2026-12-30T07:23:15.4964003Z",
+        "message": "All deterministic pre-checks passed with no semantic task prompt; skipping LLM startup."
+      }
+    ],
+    "observed_execution": "deterministic_prechecks_only",
+    "model_server_startup": "skipped",
+    "mini_swe_agent_loop": "skipped",
+    "actual_model_work_observed": false,
+    "decision_model_execution_observed": false,
+    "reranker_execution_observed": false,
+    "pr_creation": "skipped",
+    "branch_publication": "skipped"
+  },
+  "conclusions": {
+    "additional_natural_maintenance_delivery_observed": false,
+    "historical_natural_schedule_delivery_confirmed": true,
+    "latest_delivered_run_conclusion": "success",
+    "latest_run_performed_actual_model_work": false,
+    "exact_cron_slot_identity": null,
+    "twice_daily_slot_delivery_verified": false,
+    "sustained_semantic_advisory_service_qualified": false,
+    "automatic_issue_mutation_or_publication_qualified": false
+  },
+  "limitations": [
+    "Schedule events are authentic provider run records. Individual scheduled cron-slot identifiers are not exposed in these responses, so no run-to-slot mapping, lateness estimate or missed-slot diagnosis is asserted.",
+    "The latest delivered run skipped native model startup and the mini-swe-agent loop after deterministic checks; its success supplies no decision-model, reranker or semantic-maintenance execution evidence.",
+    "Skipped-job provider timestamps sometimes report completed_at one second earlier than started_at. Values are preserved verbatim and no duration is derived from them.",
+    "Job logs were fetched through the connector as decoded text. No original archive-byte authentication or log content digest is asserted in this small refresh.",
+    "The workflow-specific runs endpoint was rejected by the connector allowlist; the supported repository event-filtered runs endpoint supplied the refreshed observation.",
+    "No GitHub rerun, dispatch, mutation or model execution was performed during this refresh."
+  ],
+  "ownership": {
+    "consumer_security_adoption": "Retained with the existing PR816/F06 workstream; no workflow or pin-test edits.",
+    "repository_changes": false
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "observed_at": "2026-12-30 14:30:00 UTC",
+  "query": {
+    "repository": "edithatogo/models_lang",
+    "head_sha": "1d74f54101d3c6c8df316f658bbd9689243eebb5",
+    "event": "pull_request"
+  },
+  "runs": [
+    {
+      "run_id": 52769947721,
+      "name": "Liquid reviewed CPU canary",
+      "jobs": [
+        {
+          "id": 163331885677,
+          "name": "offline-guards",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947721,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run_id": 52769947714,
+      "name": "Liquid D03 reviewed CPU canary",
+      "jobs": [
+        {
+          "id": 163331886377,
+          "name": "frozen-preflight",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947714,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run_id": 52769947838,
+      "name": "Prompt ranking development stage",
+      "jobs": [
+        {
+          "id": 163331886607,
+          "name": "inventory",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947838,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run_id": 52769947910,
+      "name": "Prompt qualification development stage",
+      "jobs": [
+        {
+          "id": 163331887113,
+          "name": "inventory",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947910,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run_id": 52769947740,
+      "name": "D03 paired development",
+      "jobs": [
+        {
+          "id": 163331886030,
+          "name": "inventory",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947740,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run_id": 52769947696,
+      "name": "Paired decoder native sampled",
+      "jobs": [
+        {
+          "id": 163331885662,
+          "name": "offline-guards",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947696,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run_id": 52769947733,
+      "name": "Package compatibility",
+      "jobs": [
+        {
+          "id": 163331885639,
+          "name": "Package (ubuntu-24.04, Python 3.15.1)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163331885996,
+          "name": "Package (windows-11-arm, Python 3.13)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163331886026,
+          "name": "Package (ubuntu-24.04, Python 3.11)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163331886079,
+          "name": "Package (ubuntu-24.04-arm, Python 3.13)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163331886136,
+          "name": "Package (macos-15, Python 3.13)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163331886168,
+          "name": "Package (windows-2025, Python 3.13)",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Verify installed interfaces without model execution",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 163331886186,
+          "name": "Package (macos-15-intel, Python 3.13)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 163331886432,
+          "name": "Package (ubuntu-24.04, Python 3.13)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947733,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run_id": 52769947906,
+      "name": "Offline validation",
+      "jobs": [
+        {
+          "id": 163331886248,
+          "name": "Offline validation",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947906,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run_id": 52769947707,
+      "name": "Nemotron reviewed CPU canary",
+      "jobs": [
+        {
+          "id": 163331885087,
+          "name": "offline-guards",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947707,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run_id": 52769947730,
+      "name": "Privacy and secrets",
+      "jobs": [
+        {
+          "id": 163331886098,
+          "name": "privacy-and-secrets",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947730,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run_id": 52769947679,
+      "name": "PAWS public source preparation",
+      "jobs": [
+        {
+          "id": 163331885260,
+          "name": "offline",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947679,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run_id": 52769947647,
+      "name": "D03 saved wave replay",
+      "jobs": [
+        {
+          "id": 163331884994,
+          "name": "offline",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947647,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run_id": 52769947682,
+      "name": "Decision trial plan",
+      "jobs": [
+        {
+          "id": 163331885313,
+          "name": "offline-plan",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947682,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    },
+    {
+      "run_id": 52769947718,
+      "name": "Paired decoder vision load readiness",
+      "jobs": [
+        {
+          "id": 163331886097,
+          "name": "offline-guards",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 52769947718,
+          "logs_url": null,
+          "steps": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "local_offline_software_validation",
+  "scope": "Combined Liquid and Qwen candidate before independent canonical-score finding repair; no actual benchmark scoring or native inference.",
+  "command": ".venv/bin/python tools/check.py --base-ref 8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+  "result": "pass",
+  "tests_passed": 996,
+  "subtests_passed": 1473,
+  "skips": 9,
+  "warnings": 2,
+  "test_seconds": 82.85,
+  "strict_typed_modules": 8,
+  "liquid_module_sha256": "77e1e805b592aa8340c4257cd744aee48a8b6163ba6e6419946fe08edaa9a17e",
+  "ranking_module_sha256": "e45563fb471002ea76d1a58b6ee84d1fafa0c2ea90c726b6be61ecb424554877",
+  "log": "native-ranking-full-check-before-score-canonicalisation.log.gz",
+  "decoded_log_sha256": "e117de2b660b2ff7d81bb025e238491c5fd457c0531323564ecbaa9ce3d3eeb0",
+  "open_finding": "New stage Decimal ordering must not distinguish score strings that map to one float32 native score. Narrow validation/regression repair requested; this pass does not cover future repair.",
+  "native_calls": 0,
+  "task_qualified": false
+}
