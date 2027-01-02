@@ -21,3 +21,12 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 models_lang_decisions = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ty.environment]
+python-platform = "linux"
+
+[tool.ty.rules]
+import-not-found = "ignore"

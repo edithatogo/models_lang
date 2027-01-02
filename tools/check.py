@@ -126,7 +126,7 @@ def main() -> int:
         ["-m", "models_lang_decisions.dataset", "validate", "--root", ".",
          "--manifest", "catalog/datasets/maintenance-prompt-qualification-20261230/adjudicated-manifest-v1.1.0.json"],
         ["-m", "pytest", "-q", "tests", "training/tests"],
-        ["-m", "mypy", "--strict", "src/models_lang_decisions"],
+        ["-m", "ty", "check", "src/models_lang_decisions"],
     ]
     for command in commands:
         print("+", " ".join([sys.executable, *command]), flush=True)
