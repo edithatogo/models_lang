@@ -37,7 +37,7 @@ from .runner_policy import verify_github_context
 ledger, session, acquisition, adapter = native.ledger, native.session, native.acquisition, native.adapter
 ROOT = native.ROOT
 CONDITION_FILE = Path(__file__).with_suffix(".json")
-CONDITION_SHA256 = "d67213cdd8d807d2b8c0aad13f10afadffb44e98818da4ed3db84045077f7ee8"
+CONDITION_SHA256 = "e57ee776055dfcc0c36cc6b19c2e26f6185bff9701509f2b5703f47539e353b5"
 NATIVE_SAMPLED_ENABLED = False
 SOURCE_MODULE = "training.decision_models.paired_decoder_sampled_native_condition"
 OBSERVATION_KIND = "native_sampled_arm_observation"

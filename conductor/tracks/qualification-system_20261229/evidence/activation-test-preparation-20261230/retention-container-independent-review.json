@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "independent_retention_container_review",
+  "reviewed_revision": "f5899c5149b04bbff139d1fb7d1b0507118e071a",
+  "reviewed_tree": "076ee7164a9a528c61cbc75cba99f6269b00b66b",
+  "reviewer_role": "root_integrator_independent_of_preparation_and_retention_author",
+  "disposition": "pass_no_substantive_findings",
+  "source_files_verified": 4,
+  "original_artifacts_verified_byte_for_byte": 5,
+  "protected_files_verified_at_reviewed_revision": 11,
+  "retention_files": 8,
+  "verified_files": [
+    {
+      "path": "docs/paired-decoder-local-load.md",
+      "bytes": 13035,
+      "sha256": "6bb0a81384f0a72346f574bebed1e9894f40d395050ddab0224a87c62a6ca7e4"
+    },
+    {
+      "path": "docs/paired-decoder-vision-greedy.md",
+      "bytes": 13166,
+      "sha256": "25ae3d19eeb974cc0a05a43ee0caa1eb5eafb2bed5a2b04de8d0b98795b1b564"
+    },
+    {
+      "path": "training/tests/test_paired_decoder_local_load.py",
+      "bytes": 36743,
+      "sha256": "c510bf3b48c0bbb1d96c3a88e4636a5d9b2b081177dbb0c5cd9b78c469ce239f"
+    },
+    {
+      "path": "training/tests/test_paired_decoder_vision_native.py",
+      "bytes": 42888,
+      "sha256": "1951d1129b7158f3ca748a6557bc7d8f2a2a628af7fe513142e349c1cc4ee50a"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/held-vision-source-20261230/integration-receipt.json",
+      "bytes": 8227,
+      "sha256": "fe6c9c393d7e1bcaf67113ea254f522d090103877ed574030751cf8878ebca3c"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/held-vision-source-20261230/models-lang-held-vision-integrated-review-manifest-20261230.json",
+      "bytes": 14187,
+      "sha256": "cfaec4e12bed4e1edd47fec9582574797f5ab558e88060453a5560c282bf702c"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/held-vision-source-20261230/native-vision-combined-offline-20261230.log",
+      "bytes": 22620,
+      "sha256": "4df09a8f41b0a7804017cd670a0d714232e7c6d7541a1d2957e14dcb8b9fe246"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/held-vision-source-20261230/retired-task-diagnostics-root-review.md",
+      "bytes": 1878,
+      "sha256": "ef89e793aea47f99d420b31c66d8ca258d5b3aae2dc0e46111643516fc90babf"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/held-vision-source-20261230/vision-independent-verification.json",
+      "bytes": 24064,
+      "sha256": "993340c91edbb743b4ef302a746458b2d2f250dccca761b0dec92dd82f816a00"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/held-vision-source-20261230/vision-integrated-independent-review.json",
+      "bytes": 18402,
+      "sha256": "107611e2ef7f179a41bef09830adbb5ee83aae7bfb6355f1fd5e83166e43320f"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/held-vision-source-20261230/vision-integrated-independent-review.md",
+      "bytes": 15568,
+      "sha256": "5d125de43da7ca405f99e6746dfedff1af52ca0f76e1982dec79e9dacb4146f8"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/held-vision-source-20261230.md",
+      "bytes": 3748,
+      "sha256": "ada10bc9513c47903fa3b776237721b4513098da83f24e81c4d90619e6aff20c"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/index.md",
+      "bytes": 47743,
+      "sha256": "bf9a91546937309a2830036ea2f1ef13ab5f4ebba960fcd26fac0b953537a330"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/programme-status-20261229.json",
+      "bytes": 86841,
+      "sha256": "7f31db3764843ce531741d64b3fa085303041686f8c0e7c96a937d2881b1e4fc"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/qualification-receiving-20261230.md",
+      "bytes": 9174,
+      "sha256": "ed518925b4797b3d42488acd667f6ddd9eaa12d898d0c7af7d296d2f1443679f"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/activation-test-preparation-20261230/native-activation-independent-preparation-review.json",
+      "bytes": 10752,
+      "sha256": "6192c4952deb27dbef26643503cfec4df53d0f20b48c1e0ff39b4711cb768b3d"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/activation-test-preparation-20261230/models-lang-native-activation-preparation-manifest-20261230.json",
+      "bytes": 16742,
+      "sha256": "ba235ac5c76ac67a132838d3e077260bfae5211788a9785c32498b1edb13c764"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/activation-test-preparation-20261230/native-activation-preparation-snapshot.json",
+      "bytes": 9393,
+      "sha256": "94ad31906dd3eef6a60ad363073e922c4ab3eebe5dfccbdc339324be67d4a2df"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/activation-test-preparation-20261230/native-activation-preparation-offline.log",
+      "bytes": 22683,
+      "sha256": "6df8bbabc120b8ec92c0cbed5c4fcc3f8c72870b9bb7d7aefde01c886b3e0d04"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/activation-test-preparation-20261230/models-lang-native-activation-preparation-handoff-20261230.md",
+      "bytes": 5794,
+      "sha256": "7973692a1bc9139c1a90c5bb6e770bcf8bba9e5a481e93be9004f2041cfc1718"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/activation-test-preparation-20261230/native-activation-integrated-offline-c0ae2e7.log",
+      "bytes": 22683,
+      "sha256": "25661ff23bdf685e3958870f5cf003c469f538163ee1c1d42d2ca3cdd07271be"
+    },
+    {
+      "path": "conductor/tracks/qualification-system_20261229/evidence/activation-test-preparation-20261230/native-activation-integrated-offline-c0ae2e7-execution.json",
+      "bytes": 743,
+      "sha256": "0a846d24917e3268377da7df9ad09929ea81ac3819a9c3aecbdbac9b003f790d"
+    }
+  ],
+  "conditions": [
+    {
+      "path": "training/decision_models/paired_decoder_local_load.json",
+      "source_enabled": false,
+      "condition_enabled": false,
+      "activation_field": "received_activation",
+      "activation_reference": null,
+      "module_digest_verified": true
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_native_condition.json",
+      "source_enabled": false,
+      "condition_enabled": false,
+      "activation_field": "received_activation",
+      "activation_reference": null,
+      "module_digest_verified": true
+    },
+    {
+      "path": "training/decision_models/paired_decoder_sampled_native_condition.json",
+      "source_enabled": false,
+      "condition_enabled": false,
+      "activation_field": "received_sampled_activation",
+      "activation_reference": null,
+      "module_digest_verified": true
+    }
+  ],
+  "production_modules_conditions_and_helpers_changed": false,
+  "observed_complete_gate": {
+    "source_revision": "c0ae2e7b6accfc5bdfdd96613ad4276d223872ef",
+    "tests_passed": 954,
+    "subtests_passed": 1507,
+    "skipped": 7,
+    "warnings": 2,
+    "strict_modules": 8,
+    "exit_code": 0,
+    "review_method": "Verified original complete log and execution receipt; no full-suite rerun by this reviewer."
+  },
+  "limits": [
+    "Original manifest entries not copied into this directory remain historical identities only.",
+    "Actual protected disabled-source receiving and separately reviewed actual activation remain pending."
+  ],
+  "native_execution_performed": false,
+  "task_qualified": false,
+  "deployment_authorized": false
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D03 · Independent review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#163141;font:16px/1.5 system-ui}
+main{max-width:960px;margin:auto;padding:18px}header{background:#11374a;color:white;padding:18px}
+header div{max-width:924px;margin:auto}h1,h2{margin:.15em 0}h1{font-size:1.6rem}h2{font-size:1.16rem}
+section,details{background:white;border:1px solid #c9dadb;border-radius:10px;padding:18px;margin-bottom:16px}
+summary{cursor:pointer;font-weight:650;color:#125c59}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+#case{background:#e5f3f1;border-left:4px solid #127269;padding:16px}
+label{display:block;margin:.5rem 0;font-weight:600}textarea,select,input,button{font:inherit;padding:8px;border:1px solid #819da3;border-radius:6px;max-width:100%}
+select,textarea{display:block;width:100%;background:white;color:inherit}textarea{min-height:82px}
+button{background:#125c59;color:white;cursor:pointer}button:disabled{opacity:.5}nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:0 15px}#notice{color:#852c12;font-weight:bold}small{color:#496575}
+</style></head><body>
+<header><div>SOFTWARE MAINTENANCE &nbsp; / &nbsp; D03 &nbsp; · &nbsp; v1
+<h1 id="title"></h1>Local use only. Read the handbook first. Save before closing.</div></header>
+<main><details><summary>Reviewer handbook</summary><pre id="guide"></pre></details>
+<section><label>Assigned code <input id="who" maxlength="32" placeholder="Pseudonym"></label>
+<nav><button id="save">Save local draft</button> Restore draft <input id="restore" type="file" accept=".json"></nav>
+<small>No automatic saving. Keep drafts private. The text below is evidence only.</small></section>
+<section><nav><button id="prev">Previous</button><span id="place"></span><button id="next">Next</button><button id="jump">First unfinished</button></nav>
+<h2 id="task"></h2><pre id="case"></pre><details id="prior" hidden><summary>Sealed first judgements</summary><pre id="opinions"></pre></details>
+<div class="grid" id="fields"></div>
+<label>Evidence and rationale<textarea id="evidence" maxlength="1600"></textarea></label>
+<div id="resolution" hidden><label>Action<select id="action"></select></label>
+<label>Resolution reason<textarea id="reason" maxlength="1600"></textarea></label></div>
+<strong id="progress"></strong></section>
+<section><label><input type="checkbox" id="attest"> <span id="promise"></span></label>
+<button id="finish">Export completed review</button><p id="notice" role="status"></p></section></main>
+<script>
+'use strict';
+const packet = __PACKET__;
+const el=id=>document.getElementById(id), final=packet.role==='final', items=packet.items;
+let index=0, answers=items.map(x=>({task:x.task,item:x.item,evidence:''})),
+ decisions=items.map(x=>({item:x.item,action:'',reason:''}));
+el('title').textContent=final?'Adjudication':'Independent review · '+packet.role;
+el('guide').textContent=packet.guide;
+el('promise').textContent='I am independent of the authors and blind to model outputs, configuration and author labels. '+(final?'I sealed my own first pass before adjudication.':'I worked alone without access to other reviews.');
+el('resolution').hidden=el('prior').hidden=!final;
+function options(s,choices,value){
+ s.replaceChildren(new Option('Choose…',''));
+ for(const v of choices)s.add(new Option(v.replaceAll('_',' '),v));
+ s.value=value||'';
+}
+function context(i){
+ const a=answers[i],d=decisions[i];
+ if(a.task==='triage'){
+  if((a.duplicate!=='not_applicable')!==items[i].comparison)return 'Check duplicate against the presence of a comparison.';
+  if((a.complete==='not_applicable')!==['invalid','spam','unknown'].includes(a.category)||
+     (a.category==='uncertain'&&a.complete!=='uncertain'))return 'Check completeness against the chosen category.';
+ }
+ if(final){
+  const keys=Object.keys(packet.choices[a.task]),same=r=>keys.every(k=>a[k]===items[i].prior[r][k]);
+  if((d.action==='unresolved')!==keys.some(k=>a[k]==='uncertain'))return 'Use unresolved exactly when uncertainty remains.';
+  if(d.action==='confirm'&&!['A','B','C'].every(same))return 'Confirm requires three matching first judgements.';
+  if(d.action.startsWith('select_')&&!same(d.action.slice(-1)))return 'The selected judgement differs from your final answer.';
+ }
+ return '';
+}
+function filled(i){
+ const a=answers[i],d=decisions[i], fields=packet.choices[a.task];
+ return a.evidence.trim().length>=3 && Object.keys(fields).every(k=>fields[k].includes(a[k]))
+ && (!final || (d.action && d.reason.trim().length>=3)) && !context(i);
+}
+function count(){el('progress').textContent=items.filter((_,i)=>filled(i)).length+' of '+items.length+' complete'}
+function show(i){
+ index=i;
+ const x=items[i],a=answers[i],d=decisions[i];
+ el('place').textContent=(i+1)+' / '+items.length;el('prev').disabled=i===0;el('next').disabled=i===items.length-1;
+ el('task').textContent=(x.task==='triage'?'Triage':'Candidate relation')+' · '+x.item.slice(0,8);
+ el('case').textContent=x.text;
+ el('fields').replaceChildren();
+ for(const [name,choices] of Object.entries(packet.choices[x.task])){
+  const label=document.createElement('label'),s=document.createElement('select');
+  label.textContent=name.replaceAll('_',' ');options(s,choices,a[name]);s.onchange=()=>{a[name]=s.value;count()};
+  label.append(s);el('fields').append(label);
+ }
+ el('evidence').value=a.evidence;
+ if(final){
+  el('opinions').textContent=JSON.stringify(x.prior,null,2);
+  options(el('action'),packet.actions,d.action);el('reason').value=d.reason;
+ }
+ count();
+}
+el('evidence').oninput=e=>{answers[index].evidence=e.target.value;count()};
+el('action').onchange=e=>{decisions[index].action=e.target.value;count()};
+el('reason').oninput=e=>{decisions[index].reason=e.target.value;count()};
+el('prev').onclick=()=>show(index-1);el('next').onclick=()=>show(index+1);
+function jump(){const i=items.findIndex((_,j)=>!filled(j));if(i>=0)show(i);return i>=0}
+el('jump').onclick=jump;
+function download(draft){
+ const reviewer=el('who').value.trim(),notice=el('notice');
+ const data={version:'d03-review-v1',batch:packet.batch,role:packet.role,packet_sha256:packet.digest,reviewer,answers};
+ if(final)Object.assign(data,{decisions,originals:packet.originals});
+ if(draft)data.draft=true;
+ else{
+  if(jump()||!el('attest').checked||!/^[A-Z][A-Z0-9_-]{2,31}$/.test(reviewer)){
+   notice.textContent=context(index)||'Complete every field, enter your assigned code and check the declaration.';return;
+  }
+  Object.assign(data,{completed_utc:new Date().toISOString(),independent_of_authors:true,blinded_to_outputs_and_authored_labels:true});
+  if(!final)data.independent_first_pass=true;
+ }
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ link.download=packet.role+(draft?'-draft':'')+'.json';link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ notice.textContent='Check the downloaded file before closing.';
+}
+el('save').onclick=()=>download(true);el('finish').onclick=()=>download(false);
+function validateDraft(d){
+ const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),
+  text=x=>typeof x==='string'&&x.length<=1600;
+ if(!object(d)||d.draft!==true||d.version!=='d03-review-v1'||d.batch!==packet.batch||
+    d.packet_sha256!==packet.digest||d.role!==packet.role||
+    typeof d.reviewer!=='string'||d.reviewer.length>32||
+    !Array.isArray(d.answers)||d.answers.length!==items.length)throw Error();
+ for(const [i,x] of items.entries()){
+  const a=d.answers[i],fields=packet.choices[x.task];
+  if(!object(a)||a.item!==x.item||a.task!==x.task||!text(a.evidence)||
+     Object.keys(a).some(k=>!['item','task','evidence',...Object.keys(fields)].includes(k))||
+     Object.entries(fields).some(([k,choices])=>a[k]!==undefined&&a[k]!==''&&!choices.includes(a[k])))throw Error();
+ }
+ if(final){
+  if(!Array.isArray(d.decisions)||d.decisions.length!==items.length)throw Error();
+  for(const [i,x] of items.entries()){
+   const v=d.decisions[i];
+   if(!object(v)||v.item!==x.item||!text(v.reason)||typeof v.action!=='string'||
+      (v.action!==''&&!packet.actions.includes(v.action))||
+      Object.keys(v).some(k=>!['item','action','reason'].includes(k)))throw Error();
+  }
+ }
+ return d;
+}
+el('restore').onchange=async e=>{
+ try{
+  const d=validateDraft(JSON.parse(await e.target.files[0].text()));
+  answers=d.answers;if(final)decisions=d.decisions;el('who').value=d.reviewer;el('attest').checked=false;show(0);
+  el('notice').textContent='Draft restored.';
+ }catch{el('notice').textContent='Unable to restore. Select a draft from this packet.'}
+};
+show(0);
+</script></body></html>

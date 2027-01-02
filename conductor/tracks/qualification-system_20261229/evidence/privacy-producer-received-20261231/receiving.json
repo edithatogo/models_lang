@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "received_privacy_producer_and_prepared_consumer_pin",
+  "recorded_at_utc": "2026-12-30T17:01:42.202435+00:00",
+  "repository": "edithatogo/repository-standards",
+  "pull_request": "https://github.com/edithatogo/repository-standards/pull/836",
+  "candidate_revision": "e05d5c5f3a920f0590efc8c5b5a63e247d7533e6",
+  "tested_pr_merge": "188d7bf8824875cbb399f2b3f7c24b03e905861b",
+  "received_revision": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+  "received_tree": "f63738d29f18bf4fa2eb8ee2125be449f27c296d",
+  "received_parent": "97f1709129954c437e6cef88f910c3bdaafc3465",
+  "merged_at": "2026-12-30T16:41:10Z",
+  "all_three_trees_equal": true,
+  "history_and_event_ranges_are_distinct": true,
+  "component_review": {
+    "sha256": "26e936ea683f077151686a445366fc077164ed2b4c5f21bf2c391e538a8b26aa",
+    "status": "PASS_BOUNDED_COMPONENT_REVIEW",
+    "scope_paths": 32,
+    "closure_paths": 14,
+    "prior_complete_reviews_retained": 460,
+    "prior_complete_copy_bindings_retained": 23,
+    "greedy_bfa_bindings_retained": 8,
+    "whole_consolidation_approved": false
+  },
+  "action_closure": [
+    {
+      "path": ".github/actions/privacy-secrets/action.yml",
+      "mode": "100644",
+      "git_blob": "d409f096125b6bd2edb882c5801ada18cfd08216",
+      "bytes": 1465,
+      "sha256": "e5b004e75c29426fedd39056eea942200665d9834342b689f5a1a6e34f0f5dd2"
+    },
+    {
+      "path": "privacy/build-requirements.lock",
+      "mode": "100644",
+      "git_blob": "f16eb5c6fd196ff1fe65544069a7fe3c9104b996",
+      "bytes": 4143,
+      "sha256": "ce050323fbcce580de7c1bf25e4ac88833aaec79789cbeeb8460ee037d523cef"
+    },
+    {
+      "path": "privacy/gitleaks.toml",
+      "mode": "100644",
+      "git_blob": "785c5ba1aa34bff980a616a929909c02f5feb2a8",
+      "bytes": 72,
+      "sha256": "5af3992cf320cebbc933af0680ca9fee2053967c909d11c41b3e77f3c358e330"
+    },
+    {
+      "path": "privacy/install.sh",
+      "mode": "100644",
+      "git_blob": "0e825df2d918c66fe62ff1dbcf079704bc60a6d7",
+      "bytes": 2119,
+      "sha256": "730d81fe25d0449a0e212268b9cd00474388da12d7b8626d5fe99b841a0e8aed"
+    },
+    {
+      "path": "privacy/licenses/presidio-MIT.txt",
+      "mode": "100644",
+      "git_blob": "9afc65b563ea7064fb04f68e3bbe31a15080f666",
+      "bytes": 1084,
+      "sha256": "f3e86ee59a49bcfb0d9a9547484d55224ea7b2d04f95b1947b4d18d17f6de535"
+    },
+    {
+      "path": "privacy/requirements.lock",
+      "mode": "100644",
+      "git_blob": "1868b111cda3a4730cbe4b9805e82bb4916d992a",
+      "bytes": 122440,
+      "sha256": "ef97c7145cabfe4fc1c9b170e885fd4aab58adc6648e0ca5b40ca5e6523f8cd1"
+    },
+    {
+      "path": "privacy/reviewed-findings.json",
+      "mode": "100644",
+      "git_blob": "7a485468555aed3641b485cb6096a479fdc6da02",
+      "bytes": 746816,
+      "sha256": "4204b64c8111f05351ba86ede709da0256fd17392752c8586dbb404f4fcb800e"
+    },
+    {
+      "path": "privacy/reviewed-merge-copies.json",
+      "mode": "100644",
+      "git_blob": "1ff2715bb3166c4afd971ea9b9070adc716c1bb2",
+      "bytes": 571394,
+      "sha256": "a778446234e5566784a7aa23418ca2610ee7c99dd42b9202c801be6aac60370a"
+    },
+    {
+      "path": "privacy/reviewed-privacy-findings.json",
+      "mode": "100644",
+      "git_blob": "f04325c96bf95360b48651f1adc9c326b88f73a3",
+      "bytes": 244921,
+      "sha256": "621c96f5d099ebb5110422f6422d76878638ffb0eda2f1580ab1ca3e2d352a16"
+    },
+    {
+      "path": "scripts/build_privacy_guard_wheels.py",
+      "mode": "100644",
+      "git_blob": "5e551c2ca962ac11ee7c8b5ce633d874960b4882",
+      "bytes": 6175,
+      "sha256": "79cbe78689391f3b6569dd973d5816a0d907b102d8505dc2dd8a40f1a74c025e"
+    },
+    {
+      "path": "scripts/install_gitleaks.py",
+      "mode": "100755",
+      "git_blob": "f222255e027dafc2c28706fb49bed10c429171c8",
+      "bytes": 3863,
+      "sha256": "5995885e3d1e39da26680ebe5e18cf32f03a2a28ffdaeb37ccad6c1a9f29c711"
+    },
+    {
+      "path": "scripts/privacy_guard.py",
+      "mode": "100755",
+      "git_blob": "1d79bef061ddc4ceaca759c51168e27d846fec71",
+      "bytes": 3937,
+      "sha256": "e2ab2ecb706afc6052e79d1304262810840b11b64739cffae82d6ca7f80b8150"
+    },
+    {
+      "path": "scripts/privacy_scan.py",
+      "mode": "100644",
+      "git_blob": "1a2985809320af45d04ef380c899e913566d39ef",
+      "bytes": 24084,
+      "sha256": "3c61fd23634b3bb123a4f65ecf8fca53d0bd6961360cbd49afbae1970f4406a2"
+    },
+    {
+      "path": "scripts/secrets_scan.py",
+      "mode": "100644",
+      "git_blob": "8ec20efdc526981ac6ecf4e84448231a9b451a4a",
+      "bytes": 25771,
+      "sha256": "f8180c51858fce762caab095f2471827319cbd660382a57ab4be533f5e40d4d7"
+    }
+  ],
+  "received_registry": {
+    "reviews": 1006,
+    "review_bytes": 746816,
+    "review_limit_bytes": 753664,
+    "copy_bindings": 568,
+    "copy_bytes": 571394,
+    "copy_limit_bytes": 573440,
+    "source_bound_bytes": 1048576,
+    "matching_staged_refusal_rules_and_isolation_unchanged": true
+  },
+  "received_checks_observed_at_utc": "2026-12-30 16:47:54 UTC",
+  "received_checks": {
+    "checks": [
+      {
+        "completed_at": "2026-12-30T16:45:02Z",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52794112991/job/163414674206",
+        "head_sha": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+        "id": 163414674206,
+        "name": "policy-gate",
+        "run_id": 52794112991,
+        "started_at": "2026-12-30T16:42:31Z",
+        "status": "completed",
+        "workflow_name": "Policy gate"
+      },
+      {
+        "completed_at": "2026-12-30T16:43:43Z",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52794112547/job/163414682998",
+        "head_sha": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+        "id": 163414682998,
+        "name": "Analyze (actions)",
+        "run_id": 52794112547,
+        "started_at": "2026-12-30T16:42:56Z",
+        "status": "completed",
+        "workflow_name": null
+      },
+      {
+        "completed_at": "2026-12-30T16:45:16Z",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52794112547/job/163414682557",
+        "head_sha": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+        "id": 163414682557,
+        "name": "Analyze (python)",
+        "run_id": 52794112547,
+        "started_at": "2026-12-30T16:41:50Z",
+        "status": "completed",
+        "workflow_name": null
+      },
+      {
+        "completed_at": "2026-12-30T16:42:37Z",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52794113111/job/163414674680",
+        "head_sha": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+        "id": 163414674680,
+        "name": "privacy-and-secrets",
+        "run_id": 52794113111,
+        "started_at": "2026-12-30T16:42:09Z",
+        "status": "completed",
+        "workflow_name": "Privacy and secrets"
+      },
+      {
+        "completed_at": "2026-12-30T16:43:31Z",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52794112970/job/163414674454",
+        "head_sha": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+        "id": 163414674454,
+        "name": "behavioral-tests",
+        "run_id": 52794112970,
+        "started_at": "2026-12-30T16:41:31Z",
+        "status": "completed",
+        "workflow_name": "Privacy guard tests"
+      },
+      {
+        "completed_at": "2026-12-30T16:41:58Z",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52794112970/job/163414673788",
+        "head_sha": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+        "id": 163414673788,
+        "name": "canary-scan",
+        "run_id": 52794112970,
+        "started_at": "2026-12-30T16:41:27Z",
+        "status": "completed",
+        "workflow_name": "Privacy guard tests"
+      },
+      {
+        "completed_at": "2026-12-30T16:42:05Z",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52794113061/job/163414675458",
+        "head_sha": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+        "id": 163414675458,
+        "name": "Workflow syntax lint (actionlint)",
+        "run_id": 52794113061,
+        "started_at": "2026-12-30T16:41:58Z",
+        "status": "completed",
+        "workflow_name": "Source quality"
+      },
+      {
+        "completed_at": "2026-12-30T16:42:43Z",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52794112922/job/163414675052",
+        "head_sha": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+        "id": 163414675052,
+        "name": "exact-source-canary",
+        "run_id": 52794112922,
+        "started_at": "2026-12-30T16:42:23Z",
+        "status": "completed",
+        "workflow_name": "Align privacy review qualification"
+      },
+      {
+        "completed_at": "2026-12-30T16:44:09Z",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52794113088/job/163414674362",
+        "head_sha": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+        "id": 163414674362,
+        "name": "exact-source-canary",
+        "run_id": 52794113088,
+        "started_at": "2026-12-30T16:43:42Z",
+        "status": "completed",
+        "workflow_name": "Digital Equity privacy review qualification"
+      },
+      {
+        "completed_at": "2026-12-30T16:42:25Z",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52794113095/job/163414674307",
+        "head_sha": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+        "id": 163414674307,
+        "name": "exact-source-canary",
+        "run_id": 52794113095,
+        "started_at": "2026-12-30T16:41:58Z",
+        "status": "completed",
+        "workflow_name": "Rare Venomics routing privacy qualification"
+      },
+      {
+        "completed_at": "2026-12-30T16:42:25Z",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52794112985/job/163414673964",
+        "head_sha": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+        "id": 163414673964,
+        "name": "exact-source-canary",
+        "run_id": 52794112985,
+        "started_at": "2026-12-30T16:42:00Z",
+        "status": "completed",
+        "workflow_name": "OSF privacy review qualification"
+      },
+      {
+        "completed_at": "2026-12-30T16:43:25Z",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52794112972/job/163414673657",
+        "head_sha": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+        "id": 163414673657,
+        "name": "exact-source-canary",
+        "run_id": 52794112972,
+        "started_at": "2026-12-30T16:42:56Z",
+        "status": "completed",
+        "workflow_name": "SearchRight Workbench privacy qualification"
+      },
+      {
+        "completed_at": "2026-12-30T16:42:44Z",
+        "conclusion": "success",
+        "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/52794112761/job/163414672999",
+        "head_sha": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+        "id": 163414672999,
+        "name": "exact-source-canary",
+        "run_id": 52794112761,
+        "started_at": "2026-12-30T16:42:25Z",
+        "status": "completed",
+        "workflow_name": "CTW privacy review qualification"
+      }
+    ],
+    "head": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+    "passed": 13,
+    "tracked": 13
+  },
+  "received_policy": {
+    "run_id": 52794112991,
+    "job_id": 163414674206,
+    "artifact_id": 18257979118,
+    "original_bytes": 7319,
+    "original_sha256": "28cb5db9ca46dc69102bb2c5cd74374beb076aefec666281a608a5c4727f142c",
+    "modules": 398,
+    "tests_including_skips": 5268,
+    "skips": 170,
+    "failures": 0,
+    "errors": 0,
+    "crashes": 0,
+    "timeouts": 0,
+    "static_passes": 11
+  },
+  "historical_failures": {
+    "e05_privacy_job": 163407296635,
+    "e05_composite_job": 163407298845,
+    "each_detected": 7,
+    "each_reviewed": 0,
+    "each_blocking": 7,
+    "distinct_commit_value_identities": "not exposed by sanitized logs",
+    "range_difference": "pending-isolation.json is unchanged in97..ef77;61 commits in97..e05 versus1 in97..ef77. Earlier failed outcomes are unchanged.",
+    "pr831": "closed unmerged and superseded; six cancelled jobs preserved, no root reruns",
+    "pr805_failures_preserved": true
+  },
+  "consumer_workflow": {
+    "repository": "edithatogo/models_lang",
+    "pull_request": 92,
+    "path": ".github/workflows/privacy-secrets.yml",
+    "pre_pin_source_revision": "001722228c76ecbc3c7c472660d312dbbc4c3856",
+    "previous_pin": "b1b84b5fe892f0646165605695c799158357ba30",
+    "prepared_pin": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+    "before_sha256": "e9343f00ad843947808a94bd605cd7a9781679536211a0ac49f3297017fce3d7",
+    "after_sha256": "1d56a43160de7d5b2bf4b416505415b4e39672f3a57061d443847a49be1e4f87",
+    "reverse_single_pin_replacement_reproduces_original": true,
+    "consumer_receiving_complete": false
+  },
+  "frozen_d03_evaluator": "a9eed3f1590bfe5a2cfa764921a13e310c1ba869",
+  "limits": [
+    "Exact updated ML checks and protected receiving remain separate.",
+    "Incremental privacy success does not establish clean full history.",
+    "Other received RS Offline Python security and Starter catalogue failures remain with their owning workstreams.",
+    "No native execution,task qualification or deployment authority is granted."
+  ]
+}

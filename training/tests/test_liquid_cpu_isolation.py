@@ -48,10 +48,11 @@ def receipt(**runtime):
 
 
 @contextmanager
-def proc_tree(statuses, children, *, threads=None, errors=None):
+def proc_tree(statuses, children, *, threads=None, errors=None, task_statuses=None):
     """Supply only authored proc records; all other paths retain normal behavior."""
     errors = errors or {}
     threads = threads or {}
+    task_statuses = task_statuses or {}
     files, tasks, reads = {}, {}, []
     for pid, status in statuses.items():
         base = "/proc/" + str(pid)
@@ -60,8 +61,10 @@ def proc_tree(statuses, children, *, threads=None, errors=None):
         for tid in threads.get(pid, [pid]):
             task = base + "/task/" + str(tid)
             files[task + "/children"] = " ".join(str(child) for child in children.get(tid, []))
+            if tid in task_statuses or tid == pid:
+                files[task + "/status"] = task_statuses.get(tid, status)
             tasks[base + "/task"].append(Path(task))
-    original_read, original_iterdir = Path.read_text, Path.iterdir
+    original_read, original_iterdir, original_open = Path.read_text, Path.iterdir, Path.open
 
     def read(path, *args, **kwargs):
         name = str(path)
@@ -84,7 +87,16 @@ def proc_tree(statuses, children, *, threads=None, errors=None):
             raise FileNotFoundError(name)
         return iter(tasks[name])
 
-    with patch.object(Path, "read_text", read), patch.object(Path, "iterdir", iterdir):
+    def open_file(path, mode="r", *args, **kwargs):
+        if not str(path).startswith("/proc/"):
+            return original_open(path, mode, *args, **kwargs)
+        value = read(path)
+        if "b" in mode:
+            return io.BytesIO(value.encode("utf-8") if isinstance(value, str) else value)
+        return io.StringIO(value)
+
+    with patch.object(Path, "read_text", read), patch.object(Path, "iterdir", iterdir), \
+            patch.object(Path, "open", open_file):
         yield reads
 
 
@@ -323,6 +335,113 @@ class LiquidIsolationTests(unittest.TestCase):
                     proc_tree(statuses, children, threads=threads):
                 with self.assertRaises(ValueError):
                     isolation._process_tree_rss(11)
+
+    def test_retired_task_diagnostics_distinguish_retired_and_live_threads_without_acceptance(self):
+        statuses = {11: "State:\tS (sleeping)\nVmRSS:\t100 kB\n", 12: "State:\tZ (zombie)\n"}
+        for state, rss, child_ids in (("Z (zombie)", "", []), ("X (dead)", "", []),
+                                     ("S (sleeping)", "VmRSS:\t40 kB\n", [14])):
+            with self.subTest(state=state), proc_tree(
+                    statuses, {11: [12], 13: child_ids}, threads={12: [12, 13]},
+                    task_statuses={13: "Name:\tPRIVATE_TASK\nState:\t" + state + "\n" + rss}):
+                detail = {}
+                with self.assertRaisesRegex(ValueError, "retired descendant task or child observation is ambiguous"):
+                    isolation._process_tree_rss(11, diagnostic=detail)
+            self.assertEqual(detail["reason"], "retired_tasks_ambiguous")
+            witness = detail["retired_tasks"]
+            self.assertIs(witness["diagnostic_only"], True)
+            self.assertEqual(witness["task_limit"], 128)
+            self.assertFalse(witness["task_limit_exceeded"])
+            self.assertEqual([row["tid"] for row in witness["tasks"]], [12, 13])
+            self.assertEqual([row["state"] for row in witness["tasks"]], ["Z", state[0]])
+            self.assertEqual(witness["tasks"][1]["rss_fields"], int(bool(rss)))
+            self.assertEqual(witness["tasks"][1]["child_pids"], child_ids)
+            self.assertEqual(witness["tasks"][1]["child_count"], len(child_ids))
+            self.assertNotIn("PRIVATE_", json.dumps(detail))
+
+    def test_retired_task_diagnostics_are_optional_and_keep_all_other_reader_paths_unchanged(self):
+        statuses = {11: "State:\tS (sleeping)\nVmRSS:\t100 kB\n", 12: "State:\tZ (zombie)\n"}
+        with proc_tree(statuses, {11: [12]}, threads={12: [12, 13]}) as reads:
+            with self.assertRaisesRegex(ValueError, "retired descendant task or child observation is ambiguous"):
+                isolation._process_tree_rss(11)
+        self.assertFalse(any(name.endswith("/status") and "/task/" in name for name in reads))
+        with proc_tree(statuses, {11: [12]}) as reads:
+            detail = {}
+            self.assertEqual(isolation._process_tree_rss(11, diagnostic=detail), 100 * 1024)
+        self.assertNotIn("retired_tasks", detail)
+        self.assertNotIn("/proc/12/task/12/status", reads)
+
+    def test_retired_task_diagnostics_retain_failed_reads_without_overwriting_the_original_failure(self):
+        statuses = {11: "State:\tS (sleeping)\nVmRSS:\t100 kB\n", 12: "State:\tZ (zombie)\n"}
+        for entry in ("status", "children"):
+            for error, kind in ((FileNotFoundError("PRIVATE_ERROR"), "FileNotFoundError"),
+                                (PermissionError("PRIVATE_ERROR"), "PermissionError"),
+                                (UnicodeError("PRIVATE_ERROR"), "UnicodeError"),
+                                (RuntimeError("PRIVATE_ERROR"), "unclassified"),
+                                (KeyboardInterrupt(), "KeyboardInterrupt")):
+                with self.subTest(entry=entry, kind=kind), proc_tree(
+                        statuses, {11: [12]}, threads={12: [12, 13]},
+                        task_statuses={13: "State:\tS (sleeping)\nVmRSS:\t40 kB\n"},
+                        errors={"/proc/12/task/13/" + entry: error}):
+                    detail = {}
+                    with self.assertRaisesRegex(ValueError, "retired descendant task or child observation is ambiguous"):
+                        isolation._process_tree_rss(11, diagnostic=detail)
+                row = detail["retired_tasks"]["tasks"][1]
+                self.assertEqual(row[entry + "_error"], kind)
+                self.assertEqual(row["state"] if entry == "status" else row["child_count"], None)
+                self.assertEqual(detail["reader_stage"], "retired_tasks_validation")
+                self.assertNotIn("PRIVATE_", json.dumps(detail))
+
+    def test_retired_task_diagnostics_bound_task_and_child_counts_and_sanitize_invalid_fields(self):
+        statuses = {11: "State:\tS (sleeping)\nVmRSS:\t100 kB\n", 12: "State:\tZ (zombie)\n"}
+        tids = list(range(12, 142))
+        child_ids = list(range(1000, 1130))
+        with proc_tree(statuses, {11: [12], 13: child_ids, 14: [1, "PRIVATE_CHILD"]}, threads={12: tids},
+                       task_statuses={tid: "State:\tPRIVATE_STATE\nVmRSS:\tPRIVATE_RSS kB\n" for tid in tids}) as reads:
+            detail = {}
+            with self.assertRaisesRegex(ValueError, "retired descendant task or child observation is ambiguous"):
+                isolation._process_tree_rss(11, diagnostic=detail)
+        witness = detail["retired_tasks"]
+        self.assertEqual(detail["task_count"], 129)
+        self.assertEqual(len(witness["tasks"]), 128)
+        self.assertTrue(witness["task_limit_exceeded"])
+        self.assertEqual(witness["tasks"][-1]["tid"], 139)
+        self.assertFalse(any(name.startswith(("/proc/12/task/140/", "/proc/12/task/141/")) for name in reads))
+        self.assertEqual(witness["tasks"][1]["child_pids"], child_ids[:128])
+        self.assertEqual(witness["tasks"][1]["child_count"], 129)
+        self.assertTrue(witness["tasks"][1]["child_limit_exceeded"])
+        self.assertEqual(witness["tasks"][2]["child_pids"], [1, None])
+        self.assertIsNone(witness["tasks"][0]["state"])
+        self.assertNotIn("PRIVATE_", json.dumps(detail))
+        self.assertLess(len(json.dumps(detail)), 512 * 1024)
+
+    def test_retired_task_diagnostics_bound_each_read_and_reject_invalid_task_id_without_reading_it(self):
+        statuses = {11: "State:\tS (sleeping)\nVmRSS:\t100 kB\n", 12: "State:\tZ (zombie)\n"}
+        with proc_tree(statuses, {11: [12], 13: ["PRIVATE_CHILD" * 1000]}, threads={12: [12, 13, "PRIVATE_TID"]},
+                       task_statuses={13: "PRIVATE_STATUS" * 1000}) as reads:
+            detail = {}
+            with self.assertRaisesRegex(ValueError, "retired descendant task or child observation is ambiguous"):
+                isolation._process_tree_rss(11, diagnostic=detail)
+        row, invalid = detail["retired_tasks"]["tasks"][1:]
+        self.assertEqual((row["status_bytes"], row["children_bytes"]), (4097, 4097))
+        self.assertEqual((row["status_error"], row["children_error"]), ("byte_limit_exceeded", "byte_limit_exceeded"))
+        self.assertIsNone(row["state"])
+        self.assertIsNone(row["child_count"])
+        self.assertIsNone(invalid["tid"])
+        self.assertEqual(invalid["status_error"], "task_id_unavailable")
+        self.assertFalse(any("PRIVATE_TID" in name for name in reads))
+        self.assertNotIn("PRIVATE_", json.dumps(detail))
+
+    def test_retired_task_diagnostics_cannot_replace_failure_when_the_witness_collector_is_interrupted(self):
+        statuses = {11: "State:\tS (sleeping)\nVmRSS:\t100 kB\n", 12: "State:\tZ (zombie)\n"}
+        for error, kind in ((RuntimeError("PRIVATE_ERROR"), "unclassified"), (KeyboardInterrupt(), "KeyboardInterrupt")):
+            with self.subTest(kind=kind), proc_tree(statuses, {11: [12]}, threads={12: [12, 13]}), \
+                    patch.object(isolation, "_retired_tasks_diagnostic", side_effect=error):
+                detail = {}
+                with self.assertRaisesRegex(ValueError, "retired descendant task or child observation is ambiguous"):
+                    isolation._process_tree_rss(11, diagnostic=detail)
+            self.assertEqual(detail["retired_tasks"], {"diagnostic_only": True, "error_type": kind})
+            self.assertEqual(detail["reason"], "retired_tasks_ambiguous")
+            self.assertNotIn("PRIVATE_", json.dumps(detail))
 
     def test_rss_does_not_retire_the_worker_itself(self):
         for state in ("Z (zombie)", "X (dead)"):

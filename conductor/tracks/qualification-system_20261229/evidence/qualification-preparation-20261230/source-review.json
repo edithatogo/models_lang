@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "source_only_qualification_preparation_receiving",
+  "held_source_base": "8970a154b99a5c8242c01d0346a13830d230220d",
+  "integrated_source": "e0eea0200dd71cbd9e15cf63f1f13bea7d835332",
+  "integrated_tree": "dfc03a8fbb83333a78708ac9dc9832a6d05c639a",
+  "all839_existing_base_entries_unchanged": true,
+  "components": {
+    "squad2": {
+      "source": "e1cffe324c116b79e9e0b3d7c287be7e90296262",
+      "tree": "b20e2ed4da43efc6f7367177fcbdfa2e37290fd9",
+      "added_paths": 10,
+      "independent_focused_tests": 33,
+      "independent_review_sha256": "638138b7071f87465276f87d1f94d073829e6b5248b2af933636036f35b9d2a5",
+      "scope": "Source-only preparation for existing v1 answerability classification; original multi-reference answers retained but extractive scoring is unsupported. No payload acquisition or model scoring observed."
+    },
+    "colbert_disabled_source": {
+      "source": "239c901790d17b6b0bf452b7a4dc69311b01391d",
+      "tree": "79e9d34ba6094b7cbf934f36c4999e2420ae4247",
+      "added_paths": 6,
+      "independent_focused_tests": 95,
+      "independent_review_sha256": "39fe06ac6ecef2f6251528264efeaa5ecf8d4c3977f1126e5d9045a006884631",
+      "scope": "Disabled functionality collector; all four source-review findings repaired. Original missing/rejected-transfer observations remain explicit."
+    },
+    "colbert_cpu_descriptor_freeze": {
+      "source": "6afbe93b9b5a47b003a3a8e8e5998bb5e0c4d6e7",
+      "tree": "892befb81341a3cd916bc679475514ae47163ec3",
+      "changed_paths": 2,
+      "focused_tests": 43,
+      "deselected": 52,
+      "independent_review_sha256": "42add319f4242199d37a16d78ed7c55206bc921539927a4ac8715ecaf0d46dd9",
+      "scope": "Only runtime.status and runtime.missing change in the descriptor, with a guide update. All72 exact wheel rows and every other descriptor byte are unchanged; this is not payload, installation or native qualification."
+    }
+  },
+  "current_source_files": [
+    {
+      "path": ".github/workflows/colbert-native-durability.yml",
+      "mode_blob": "100644 blob 542ba301910b60c8862af1b27cebf3c6e78486d7",
+      "bytes": 4334,
+      "sha256": "a25911f0b5786c85f1835600ba6e1e0d417804730a8d1967004a2b8870425687"
+    },
+    {
+      "path": ".github/workflows/squad2-answerability-preparation.yml",
+      "mode_blob": "100644 blob 19c9a16ea4ac227569520b96d2520b99240231c3",
+      "bytes": 6340,
+      "sha256": "660efc44eb035c60400c0a097561a51ec6b28d62da13c2bf250a13c094dc4e05"
+    },
+    {
+      "path": "catalog/datasets/squad2-answerability-20261230/adjudication.md",
+      "mode_blob": "100644 blob d06a399ebcb905805836a48ee6a1bc86f926c26b",
+      "bytes": 2845,
+      "sha256": "759a27b2ac60ae0ce6dd2ab33ab078375015095ee87fe3b8c7e240801bf8c12b"
+    },
+    {
+      "path": "catalog/datasets/squad2-answerability-20261230/source-lock.json",
+      "mode_blob": "100644 blob de95bec45c7ac322403f8dd31aacba8777b0a740",
+      "bytes": 3656,
+      "sha256": "bc5740c6a8713e2e012255dabcdbe3ad9d47e6b0e28f6a402ec30e61eb24f9ae"
+    },
+    {
+      "path": "catalog/datasets/squad2-answerability-20261230/source/CC-BY-SA-4.0.html",
+      "mode_blob": "100644 blob c8fbbe1d343762e8381ebbb58b697dbdf09cbca1",
+      "bytes": 44855,
+      "sha256": "d48546c6161cd2698445d184a859363a2436a6a3bcda655564730e3861e74a9e"
+    },
+    {
+      "path": "catalog/datasets/squad2-answerability-20261230/source/publisher-code-LICENSE",
+      "mode_blob": "100644 blob 9e216c584c533a4b28e38e469ba5342ffc1363c3",
+      "bytes": 1073,
+      "sha256": "9c92e90621a47dc8508ddd78f0ee41a7b6a8fd5d37fd00709ff1c6eb1a7d7019"
+    },
+    {
+      "path": "catalog/datasets/squad2-answerability-20261230/source/publisher-index.pug",
+      "mode_blob": "100644 blob 364cb66299b7eb1ea1c22176fd5ef44e6af4c09b",
+      "bytes": 8905,
+      "sha256": "f576095c38cb63a7d110442bdd17bc6877f46a51a96af6d8f06ec09d20ccd886"
+    },
+    {
+      "path": "catalog/datasets/squad2-answerability-20261230/source/tfds-checksums.tsv",
+      "mode_blob": "100644 blob f68d541dc89412ab8251bba4c6e2acac95738c43",
+      "bytes": 618,
+      "sha256": "6bff5dba38005848ff679235d7801b00995c50a202ac4cbef7694d53f8e68bdf"
+    },
+    {
+      "path": "docs/colbert-native-durability.md",
+      "mode_blob": "100644 blob a7abbf2cf27ea9367d5ae5e9bda5ac3bf59f1595",
+      "bytes": 17306,
+      "sha256": "c4e1881218d881a15dc23a34fda2b54616334281c5a74c0172ec21ddbce868f2"
+    },
+    {
+      "path": "docs/squad2-answerability-preparation.md",
+      "mode_blob": "100644 blob e955e85b763c6e4bea37ac3cddc372ce3c9e6b3a",
+      "bytes": 11945,
+      "sha256": "a387dd810598001a0a368920ed8ddd16f68830628f13b05f46830f522b34db62"
+    },
+    {
+      "path": "tests/test_squad2_answerability.py",
+      "mode_blob": "100644 blob 84701e181115b8ce8aa5e89e34d7d36f894572ad",
+      "bytes": 16593,
+      "sha256": "08fcaaaa4970e8bce10cc6c599941b74ae416de16c4e2db258f7930209c57d5c"
+    },
+    {
+      "path": "tools/prepare_squad2_answerability.py",
+      "mode_blob": "100644 blob 385014ed1aee4d68b289b0ef37a0f494d3049afe",
+      "bytes": 21094,
+      "sha256": "0a250857157692a62f9165c2f9fe327f1c19809ec8ca86d264d1771519bc2e2b"
+    },
+    {
+      "path": "training/mem0/colbert_native_condition.json",
+      "mode_blob": "100644 blob 1d87acf8a2e37d174b015cf931fb2e9dc15c3cf4",
+      "bytes": 1857,
+      "sha256": "51efbf0e4aef9428dbceabebd3866ac829a7e8e1f02aee418f17e33b2a09dad8"
+    },
+    {
+      "path": "training/mem0/colbert_native_durability.py",
+      "mode_blob": "100644 blob 8f4edf682cbdf60e570d3a14ac081726ccaec832",
+      "bytes": 76103,
+      "sha256": "d2f0e02d34d436452d5df330619d0c8872aa8d804ee8861cc55b8923f38b3871"
+    },
+    {
+      "path": "training/mem0/colbert_native_sources.json",
+      "mode_blob": "100644 blob 6d1bf24eb0a3f2770126fb82f6a109ea186db519",
+      "bytes": 40653,
+      "sha256": "206bd344d81e30eb392802cad23b57bb1e9a457a80ba6644c56077f91bfc8ad5"
+    },
+    {
+      "path": "training/tests/test_colbert_native_durability.py",
+      "mode_blob": "100644 blob f1e7739bd5e52930378187fbf3245aafc0100aa7",
+      "bytes": 39680,
+      "sha256": "b196dfb65ee61731006b202897abe210e8db46c9d32280c273f0ee16557c5cb2"
+    }
+  ],
+  "combined_source_review": {
+    "source": "0a1d474f73e65a6c8f9e91b185eb956f20b1b612",
+    "tree": "0ca047fb4af11404ab218b78dcb6f7d9db11e702",
+    "independent_review_sha256": "532ad607ee4129c05b376ca666428006e27a8f42405ac13616e5fc7e2f5be891",
+    "paths": 855,
+    "full_gate": {
+      "tests_passed": 1082,
+      "subtests_passed": 1507,
+      "existing_skips": 7,
+      "warnings": 2,
+      "strict_typed_modules": 8,
+      "duration_seconds": 109.6551,
+      "log_bytes": 22853,
+      "log_sha256": "f41f53f5b301faf91d86beae3b7d9dc2288ba538f6f51c5f4842acfec7a196c8",
+      "exit_code": 0
+    },
+    "limitation": "This full gate precedes the separately reviewed declaration-only CPU descriptor freeze and this receiving record; exact-current hosted receiving remains required."
+  },
+  "cpu_freeze_integration_proof_sha256": "4a19e8044722ba9f84772cdc5c77fc78ed75942e6b7e17137d839d4e12769df6",
+  "cpu_descriptor": {
+    "status": "frozen",
+    "wheel_rows": 72,
+    "publisher_advertised_bytes": 363157834,
+    "active_dependency_edges": 127,
+    "wheel_payloads_verified": false,
+    "installed_runtime_verified": false,
+    "native_runtime_qualified": false
+  },
+  "colbert": {
+    "execution_enabled": false,
+    "activation": null,
+    "unknown_model_asset_sha256_count": 9,
+    "current_plan_blockers": [
+      "source_not_activated",
+      "model_asset_sha256_unresolved"
+    ],
+    "earlier_asset_transfer_status": "unconfirmed_after_rejected_continuation_of_session_70466",
+    "rejected_session_bytes_used": false
+  },
+  "squad2": {
+    "original_payload_acquisition_observed": false,
+    "hosted_maximum_selected_cases": 48,
+    "source_group_algorithm_tested": true,
+    "actual_source_group_inventory_observed": false,
+    "independent_case_adjudication_verified": false,
+    "contamination_resolved": false,
+    "final_protocol_frozen": false,
+    "task_transfer_established": false
+  },
+  "registry_changed": false,
+  "task_qualified": false,
+  "deployment_authorized": false,
+  "original_reports_and_logs": "Original full logs, reviews, metadata and source bundles are retained in the owner private evidence archive; this public record is a derived source-receiving summary."
+}

@@ -198,6 +198,8 @@ def _owned_listener(child: subprocess.Popen, port: int) -> bool:
 
 class DurableJournal(list):
     """Persist the existing session's append-before-decode transcript contract."""
+    PATHS = ("/props", "/apply-template", "/tokenize", "/completion")
+
     def __init__(self, directory: Path, metadata: dict, launch: dict, *, owner_check=lambda: True):
         super().__init__()
         self.directory, self.metadata, self.launch = directory, metadata, launch
@@ -205,10 +207,11 @@ class DurableJournal(list):
         self.properties = None
 
     def append(self, row):
-        paths = ("/props", "/apply-template", "/tokenize", "/completion")
+        paths = self.PATHS
         if (len(self) >= len(paths) or set(row) != {"path", "request", "response"}
                 or row["path"] != paths[len(self)] or not isinstance(row["response"], bytes)):
-            raise ValueError("native journal differs from fixed four-step sequence")
+            name = "four" if len(paths) == 4 else "five"
+            raise ValueError("native journal differs from fixed " + name + "-step sequence")
         raw = row["response"]
         saved = {"path": row["path"], "request": row["request"], "response_bytes": len(raw),
                  "response_sha256": hashlib.sha256(raw).hexdigest(),
@@ -227,7 +230,26 @@ class DurableJournal(list):
             props = _strict_json(raw)
             if not isinstance(props, dict):
                 raise ValueError("native props object required")
-            self.properties = load.load_properties_witness(props, self.metadata, self.launch)
+            self.properties = self.validate_properties(props)
+
+    def validate_properties(self, props: dict) -> dict:
+        return load.load_properties_witness(props, self.metadata, self.launch)
+
+    def partial_record(self, arm: dict, status: str, reason: str) -> dict:
+        return _partial_record(arm, self, status, reason, completion_steps=len(self.PATHS))
+
+    def after_collection(self, result: dict) -> None:
+        """Trusted condition hook; no additional requests or default behavior."""
+
+    def after_cleanup(self, record: dict) -> None:
+        """Trusted condition hook for stable diagnostics after owned reaping."""
+
+    def completion_attempts(self) -> tuple[int | None, str]:
+        completed = len(self) == len(self.PATHS)
+        ambiguous = len(self) == len(self.PATHS) - 1
+        return (1 if completed else None if ambiguous else 0,
+                "response_received" if completed else "dispatch_or_pre_dispatch_failure_unknown"
+                if ambiguous else "completion_step_not_reached")
 
 
 def _encoded_record(record: dict) -> dict:
@@ -246,10 +268,10 @@ def _decoded_record(value: dict) -> dict:
     return {**value["record"], "raw_response": raw}
 
 
-def _partial_record(arm: dict, journal: list, status: str, reason: str) -> dict:
+def _partial_record(arm: dict, journal: list, status: str, reason: str, *, completion_steps: int = 4) -> dict:
     record = ledger._empty(arm, True)
     record.update(status=status, reason=reason)
-    if len(journal) == 4:
+    if len(journal) == completion_steps:
         record["raw_response"] = journal[-1]["response"]
     # Preserve a usable prompt only if both native template/tokenizer steps
     # finished. Malformed partial witnesses stay in their raw journal files.
@@ -433,7 +455,7 @@ def _stop_server(child: subprocess.Popen | None, seconds: float) -> bool:
 def worker_core(inputs: dict, index: int, metadata: dict, launch: dict, directory: Path, *,
                 budget_end: float, prior_prompt: dict | None, limits=supervisor.Limits(),
                 port: int = NATIVE_PORT, decoded: dict | None = None,
-                arm_plan=None, collect_transaction=None,
+                arm_plan=None, collect_transaction=None, journal_factory=None,
                 observation_kind: str = "native_greedy_arm_observation") -> dict:
     """One trusted worker in a fresh owned group; callable with inert test assets."""
     if os.getpgrp() != os.getpid() or os.getsid(0) != os.getpid():
@@ -444,8 +466,8 @@ def worker_core(inputs: dict, index: int, metadata: dict, launch: dict, director
     start = time.monotonic()
     cutoff = budget_end - limits.cleanup_seconds - limits.rest_seconds
     child = None
-    journal = DurableJournal(directory, metadata, launch,
-                             owner_check=lambda: child is not None and _owned_listener(child, port))
+    journal = (DurableJournal if journal_factory is None else journal_factory)(
+        directory, metadata, launch, owner_check=lambda: child is not None and _owned_listener(child, port))
     record = ledger._empty(arm, True)
     observation = {"evidence_kind": observation_kind, "admission": "none",
                    "native_qualification": False, "ordinal": index, "launch_sha256": _digest(launch),
@@ -504,11 +526,12 @@ def worker_core(inputs: dict, index: int, metadata: dict, launch: dict, director
         observation["mapped_libraries_sha256"] = _digest(observation["mapped_libraries"])
         observation["decoder_startup"] = decoder_startup(directory / "server.log", arm["decoder_mode"], decoded)
         session._remaining(task_end)
-        # Mark the sole completion opportunity durably. The four-step journal
+        # Mark the sole completion opportunity durably. The fixed journal
         # distinguishes a successful response from an interrupted attempt.
         ledger._put(directory / "transaction-start.json", {"ordinal": index, "task_end": task_end})
         result = collect(inputs, index, metadata, port=port, deadline=task_end,
                          retained=journal, prior_prompt=prior_prompt)
+        journal.after_collection(result)
         record = result["record"]
         observation["properties"] = journal.properties
         ledger._put(directory / "task-finished.json", {"ordinal": index, "finished_at": time.monotonic(),
@@ -527,24 +550,26 @@ def worker_core(inputs: dict, index: int, metadata: dict, launch: dict, director
         observation["terminal_resource_acknowledged"] = True
     except (Exception, KeyboardInterrupt) as error:
         status = "timed_out" if isinstance(error, TimeoutError) else "cancelled" if isinstance(error, KeyboardInterrupt) else "failed"
-        record = _partial_record(arm, journal, status, type(error).__name__ + ": " + str(error)[:240])
+        record = journal.partial_record(arm, status, type(error).__name__ + ": " + str(error)[:240])
     finally:
         # A repeat workflow termination signal must not interrupt bounded
         # cleanup before the worker has published its terminal accounting.
         signal.signal(signal.SIGTERM, signal.SIG_IGN)
         if record["status"] == "completed" and child is not None and child.poll() is not None:
-            record = _partial_record(arm, journal, "failed", "native_server_exited_before_owned_shutdown")
+            record = journal.partial_record(arm, "failed", "native_server_exited_before_owned_shutdown")
         observation["server_cleanup_confirmed"] = _stop_server(child, limits.cleanup_seconds)
         observation["server_exit_code"] = child.poll() if child is not None else None
         observation["telemetry_end"] = telemetry()
         observation["properties"] = journal.properties
-        observation["completion_attempts"] = 1 if len(journal) == 4 else None if len(journal) == 3 else 0
-        observation["completion_attempt_accounting"] = (
-            "response_received" if len(journal) == 4 else "dispatch_or_pre_dispatch_failure_unknown"
-            if len(journal) == 3 else "completion_step_not_reached")
+        observation["completion_attempts"], observation["completion_attempt_accounting"] = journal.completion_attempts()
         observation["elapsed_seconds"] = time.monotonic() - start
         if not observation["server_cleanup_confirmed"]:
-            record = _partial_record(arm, journal, "unknown", "native_server_cleanup_unconfirmed")
+            record = journal.partial_record(arm, "unknown", "native_server_cleanup_unconfirmed")
+        elif record["status"] == "completed":
+            try:
+                journal.after_cleanup(record)
+            except (Exception, KeyboardInterrupt) as error:
+                record = journal.partial_record(arm, "failed", type(error).__name__ + ": " + str(error)[:240])
         observation.update(_encoded_record(record))
         ledger._put(directory / "worker-result.json", observation)
         signal.signal(signal.SIGTERM, old_handler)
@@ -957,16 +982,9 @@ def execute(work: Path) -> int:
     return 0 if result is not None and result["status"] == "completed" else 1
 
 
-def _observed_identity(evidence: Path, manifest: dict, *, condition_sha256: str = CONDITION_SHA256,
-                       condition: dict | None = None) -> dict:
-    """Reuse actual runtime/asset/device/rights checks for a separate condition.
-
-    The caller supplies its received condition identity. This creates no arm
-    outcomes or qualification and does not infer a verifier branch execution.
-    """
-    condition = read_condition() if condition is None else condition
+def _observed_runtime_identity(evidence: Path, manifest: dict) -> dict:
+    """Common retained device, capacity, runtime and manifest identity checks."""
     inventory = validate_inventory(_json(evidence / "device-inventory.json"))
-    validated_decoder_metadata(evidence)
     manifest_path = evidence / "evidence-manifest.json"
     if _json(manifest_path) != manifest:
         raise ValueError("published native manifest differs")
@@ -988,6 +1006,21 @@ def _observed_identity(evidence: Path, manifest: dict, *, condition_sha256: str 
             or type(capacity.get("working_disk_free_bytes")) is not int
             or capacity["working_disk_free_bytes"] < 4 * supervisor.GIB):
         raise ValueError("observed native identity prerequisites incomplete")
+    return {"inventory": inventory, "prior": prior, "manifest_sha256": manifest_sha256,
+            "inventory_sha256": hashlib.sha256((evidence / "device-inventory.json").read_bytes()).hexdigest()}
+
+
+def _observed_identity(evidence: Path, manifest: dict, *, condition_sha256: str = CONDITION_SHA256,
+                       condition: dict | None = None) -> dict:
+    """Reuse actual runtime/asset/device/rights checks for a separate condition.
+
+    The caller supplies its received condition identity. This creates no arm
+    outcomes or qualification and does not infer a verifier branch execution.
+    """
+    condition = read_condition() if condition is None else condition
+    common = _observed_runtime_identity(evidence, manifest)
+    validated_decoder_metadata(evidence)
+    prior = common["prior"]
     records = {role: _json(evidence / ("metadata-" + role + ".json")) for role in adapter.ASSETS}
     for role, value in records.items():
         if (value.get("evidence_kind") != "observed_read_only_gguf_metadata"
@@ -1002,9 +1035,7 @@ def _observed_identity(evidence: Path, manifest: dict, *, condition_sha256: str 
             or rights.get("intended_use_confirmation") != condition["intended_use_confirmation"]
             or rights.get("licence_sha256") != prior["licence"]["sha256"]):
         raise ValueError("received rights declaration binding differs")
-    return {"inventory": inventory, "records": records, "target": target, "prior": prior,
-            "manifest_sha256": manifest_sha256,
-            "inventory_sha256": hashlib.sha256((evidence / "device-inventory.json").read_bytes()).hexdigest()}
+    return {**common, "records": records, "target": target}
 
 
 def _observed_headers(evidence: Path, report: dict, manifest: dict) -> list[dict]:

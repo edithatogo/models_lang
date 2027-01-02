@@ -92,10 +92,13 @@ def _git(*args: str) -> bytes:
     return raw
 
 
-def _module_activation_projection(raw: bytes) -> tuple[bytes, bool, str]:
+def _module_activation_projection(raw: bytes, *, enabled_literal: str = "NATIVE_VISION_LOAD_ENABLED") -> tuple[bytes, bool, str]:
     """Permit only the two reviewed literal activation-line edits."""
+    if not isinstance(enabled_literal, str) or re.fullmatch(r"NATIVE_[A-Z_]+_ENABLED", enabled_literal) is None:
+        raise ValueError("exact native activation switch name required")
+    literal = enabled_literal.encode("ascii")
     patterns = (
-        (rb'^NATIVE_VISION_LOAD_ENABLED = (False|True)\n$', b'NATIVE_VISION_LOAD_ENABLED = False\n'),
+        (rb"^" + literal + rb" = (False|True)\n$", literal + b" = False\n"),
         (rb'^CONDITION_SHA256 = "([0-9a-f]{64})"\n$', b'CONDITION_SHA256 = "' + b'0' * 64 + b'"\n'),
     )
     lines, values = raw.splitlines(keepends=True), []
@@ -123,7 +126,20 @@ def load_activation(condition: dict) -> dict:
             or value["image_encoding_authorised"] is not False or value["inference_authorised"] is not False
             or value["native_qualification"] is not False or value["admission"] != "none"):
         raise ValueError("vision activation scope, preserved condition or helper binding differs")
-    reviewed = _object(value["reviewed_disabled_source"],
+    return verify_received_source(condition, condition["received_activation"], value["reviewed_disabled_source"],
+                                  value["reviewed_unchanged_helper_sha256"])
+
+
+def verify_received_source(condition: dict, reference: dict, reviewed: dict, helpers: dict, *,
+                           module_path: str = MODULE_PATH, condition_path: str = CONDITION_PATH,
+                           enabled_literal: str = "NATIVE_VISION_LOAD_ENABLED") -> dict:
+    """Reuse exact local receiving, ancestor, helper and two-literal checks.
+
+    The condition-specific caller validates activation schema, scope and
+    permissions first. This helper authenticates neither humans nor hosting.
+    """
+    activation_raw = reference_bytes(reference, "vision activation")
+    reviewed = _object(reviewed,
                        "repository revision tree review_path review_sha256", "reviewed disabled vision source")
     if (reviewed["repository"] != "edithatogo/models_lang"
             or any(not isinstance(reviewed[key], str) or re.fullmatch(r"[0-9a-f]{40}", reviewed[key]) is None
@@ -135,28 +151,28 @@ def load_activation(condition: dict) -> dict:
             or _git("rev-parse", revision + "^{tree}").strip().decode("ascii") != reviewed["tree"]):
         raise ValueError("received source commit or tree differs")
     _git("merge-base", "--is-ancestor", revision, "HEAD")
-    for name, digest in value["reviewed_unchanged_helper_sha256"].items():
+    for name, digest in helpers.items():
         if hashlib.sha256(_git("show", revision + ":" + name)).hexdigest() != digest:
             raise ValueError("helper differs from the received disabled source: " + name)
-    old_condition_raw = _git("show", revision + ":" + CONDITION_PATH)
+    old_condition_raw = _git("show", revision + ":" + condition_path)
     old_condition = _strict_json(old_condition_raw)
     if (not isinstance(old_condition, dict) or old_condition.get("execution_enabled") is not False
             or old_condition.get("received_activation") is not None
             or preserved_condition_sha256(old_condition) != preserved_condition_sha256(condition)):
         raise ValueError("preserved condition differs from received disabled source")
-    current_condition_raw = (ROOT / CONDITION_PATH).read_bytes()
+    current_condition_raw = (ROOT / condition_path).read_bytes()
     if _strict_json(current_condition_raw) != condition:
         raise ValueError("activation condition differs from local source bytes")
-    old_module, old_enabled, old_digest = _module_activation_projection(_git("show", revision + ":" + MODULE_PATH))
-    current_module, _, current_digest = _module_activation_projection((ROOT / MODULE_PATH).read_bytes())
+    old_module, old_enabled, old_digest = _module_activation_projection(_git("show", revision + ":" + module_path), enabled_literal=enabled_literal)
+    current_module, _, current_digest = _module_activation_projection((ROOT / module_path).read_bytes(), enabled_literal=enabled_literal)
     if (old_enabled or old_module != current_module
             or old_digest != hashlib.sha256(old_condition_raw).hexdigest()
             or current_digest != hashlib.sha256(current_condition_raw).hexdigest()):
         raise ValueError("vision module differs beyond the two activation literals")
-    for path, raw in ((condition["received_activation"]["path"], activation_raw), (reviewed["review_path"], review_raw)):
+    for path, raw in ((reference["path"], activation_raw), (reviewed["review_path"], review_raw)):
         if _git("show", "HEAD:" + path) != raw:
             raise ValueError("activation or review bytes are not retained at the current source revision")
-    return {"receipt": condition["received_activation"], "reviewed_disabled_source": reviewed,
+    return {"receipt": reference, "reviewed_disabled_source": reviewed,
             "local_source_ancestry_verified": True,
             "review_identity_semantics": "retained source/review assertions; independent review and GitHub receiving are not authenticated"}
 

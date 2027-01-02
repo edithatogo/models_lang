@@ -1,0 +1,622 @@
+{
+  "actual_fixture_source_geometry": {
+    "actual_encoder_observed": false,
+    "image_tokens": 77,
+    "input": [
+      192,
+      112
+    ],
+    "processed": [
+      352,
+      224
+    ],
+    "source_inference_only": true
+  },
+  "authored_reference_manifest_sha256": "9a0238151fe75cd59cd287ead8e00ab8f4c74551e7758386cea418e75e50fb73",
+  "base": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+  "budget_derivation": {
+    "all_arm_phase_seconds": 9408,
+    "completion_guaranteed": false,
+    "per_arm_phase_allowance_seconds": 147,
+    "preparation_allowance_seconds": 1800,
+    "remaining_overhead_allowance_seconds": 492,
+    "terminal_reserve_seconds": 300
+  },
+  "canonical_plan_bytes": 740340,
+  "changed_files": [
+    {
+      "path": ".github/workflows/paired-decoder-vision-greedy.yml",
+      "sha256": "617231713dd6508d1fca285138127e6e0e3604ba1707aa8e5e2a900011f9748c",
+      "size_bytes": 5047
+    },
+    {
+      "path": "docs/paired-decoder-vision-greedy.md",
+      "sha256": "3971b598bf8258944b0e79224fd1c3c6a1724faaa50c096f3f977c064cd23ddf",
+      "size_bytes": 12700
+    },
+    {
+      "path": "training/decision_models/liquid_cpu_isolation.py",
+      "sha256": "88cd2f96ed9a6dbea6ae1c383baadd00b18771bee8791845b005f26346762932",
+      "size_bytes": 53718
+    },
+    {
+      "path": "training/decision_models/paired_decoder_native_condition.py",
+      "sha256": "a704b928502047edd453c5f78290d8583ef2530e24f83a4da0acd3ed86ad1445",
+      "size_bytes": 79688
+    },
+    {
+      "path": "training/decision_models/paired_decoder_sampled_native_condition.json",
+      "sha256": "e57ee776055dfcc0c36cc6b19c2e26f6185bff9701509f2b5703f47539e353b5",
+      "size_bytes": 2375
+    },
+    {
+      "path": "training/decision_models/paired_decoder_sampled_native_condition.py",
+      "sha256": "437f96021d5eaefe812671c55ab75cdcbc1cc5a42922be0566d5c86aed0655ae",
+      "size_bytes": 52181
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_admission.py",
+      "sha256": "e7e5e371846b27c62da8dee7fb1c58804afdc15c67fc241a8d1a5e4bf2c7b48c",
+      "size_bytes": 12943
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_greedy.py",
+      "sha256": "d6ea6a735ff7377f7bd8758e6339e1643c46b0b61cdb04f89bf5cb1dfbe05c08",
+      "size_bytes": 19850
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_ledger.py",
+      "sha256": "f3b11a843eb6f3ef7f5ce4af463f848c8d79c494a36efe8ea6ae9247b747e07a",
+      "size_bytes": 4154
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_native_condition.json",
+      "sha256": "4eec5f1ef0cff813c832aaffc5f97b41a65d8f302c28c99843a55176ae6546e2",
+      "size_bytes": 2196
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_native_condition.py",
+      "sha256": "2b437283bcff65b7904dfdcedb241ac6f5ee8a4a51e95e7accdf7ee50e368f23",
+      "size_bytes": 56786
+    },
+    {
+      "path": "training/decision_models/paired_decoder_vision_runtime.py",
+      "sha256": "c9845af9e93b1b03885d17cbc559c8ee40c4558ade0895d4aac221cf91f10dc3",
+      "size_bytes": 10494
+    },
+    {
+      "path": "training/decision_models/score_paired_decoder_native.py",
+      "sha256": "d51c046a244289e4a7e0dc01bd3ca4c44d5e40e011fc095b416d3c39811b3724",
+      "size_bytes": 11754
+    },
+    {
+      "path": "training/tests/test_liquid_cpu_isolation.py",
+      "sha256": "50f6dc0a921169cf0410ff6046beefc3a62b25a8a7c7db03331dc0a44f00e7c8",
+      "size_bytes": 65367
+    },
+    {
+      "path": "training/tests/test_paired_decoder_sampled_admission.py",
+      "sha256": "29d3ff4d44a65a83c34ab0ece8dc1eb49e0cd109c1ad5f520308fb97b4ba2a4a",
+      "size_bytes": 15213
+    },
+    {
+      "path": "training/tests/test_paired_decoder_vision_greedy.py",
+      "sha256": "f51bd9ee18d8b987d856d46b2de2d4dc585d47169f8db44023d849f1b5a94e31",
+      "size_bytes": 15270
+    },
+    {
+      "path": "training/tests/test_paired_decoder_vision_native.py",
+      "sha256": "8cb1917e553f65ca3155d60abb922d27494e61ea2fb81b57edd5bcad2d75334e",
+      "size_bytes": 30658
+    },
+    {
+      "path": "training/tests/test_paired_decoder_vision_runtime.py",
+      "sha256": "f2c8396f896acf21c09f2e47cc2572cf5be3535eef037308faea0224e66bf1c9",
+      "size_bytes": 6877
+    }
+  ],
+  "collector_source_sha256": {
+    ".github/workflows/paired-decoder-vision-greedy.yml": "617231713dd6508d1fca285138127e6e0e3604ba1707aa8e5e2a900011f9748c",
+    ".github/workflows/paired-decoder-vision-load-only.yml": "66663d96d02a448c88d4f17c1f4f6c06ccf8a67db020bb3f4c518a710e4ac191",
+    "src/models_lang_decisions/contract.py": "6c609bbb03a8cd9c11990f2f3f495d6c84760a7b428a0c5c1326f7d01502ca89",
+    "training/decision_models/device_inventory.py": "7f0758efd7b80ba287503107b281c5ae52198d20d6866b2244b17a5d0fd70c15",
+    "training/decision_models/freeze_paired_decoder_canary.py": "aae98abe0e2d5ccc1d9a28f53a6927aa476ef8881115b97e97f6b68ae158418d",
+    "training/decision_models/freeze_paired_decoder_extensions.py": "977167b550826a668d8be5317c5646cba0532c59f7ade48f4cd597b64884a15c",
+    "training/decision_models/liquid_cpu_canary.py": "6442ba0da5681f5f9b06769cffbf145165eade929ea57e094e6cafc09fb4c942",
+    "training/decision_models/liquid_cpu_isolation.py": "88cd2f96ed9a6dbea6ae1c383baadd00b18771bee8791845b005f26346762932",
+    "training/decision_models/nemotron_cpu_canary.py": "7deeeff39ad9bccf145308d4a86e7a1e99c5dedd891a4d7175fa0bbf01d2ed7b",
+    "training/decision_models/paired_decoder_ledger.py": "b0e6c5267b21f8acda8541b0a20a993f3fddc86e6bd52da11558efdb9fa7e7ab",
+    "training/decision_models/paired_decoder_llama_adapter.py": "d4c0ac7a057499082397e163dce7d93ebf79e3fa0f7f9d1650cf5f03d9a5b76a",
+    "training/decision_models/paired_decoder_llama_session.py": "ac94cabf6585e22cd0b6f8b8576cc5d00ae546ce3db0118810551be14d365990",
+    "training/decision_models/paired_decoder_load_condition.json": "71dc9978ba80e33bb6b320540fd43f38998fc1c1abed96652c860e3a112ab087",
+    "training/decision_models/paired_decoder_load_condition.py": "7696b0f627c9eb2c8e88ab96096ac6fc6c0b38cc487ac24fd65b550f7f298c49",
+    "training/decision_models/paired_decoder_load_only.py": "3556e667fc0eb4f0d2df516c72a36653ca843a8b518a00a8d1fa3cb701542604",
+    "training/decision_models/paired_decoder_native_condition.py": "a704b928502047edd453c5f78290d8583ef2530e24f83a4da0acd3ed86ad1445",
+    "training/decision_models/paired_decoder_receipt.py": "4962a345786f4f626be6d7dc853e223ef9247732bd063ef4fb42cb23badb3519",
+    "training/decision_models/paired_decoder_supervisor.py": "2ed33496831b1a05819ed997670faf143a6802f03842cd6c9b816c2326c7318f",
+    "training/decision_models/paired_decoder_vision_admission.py": "e7e5e371846b27c62da8dee7fb1c58804afdc15c67fc241a8d1a5e4bf2c7b48c",
+    "training/decision_models/paired_decoder_vision_greedy.py": "d6ea6a735ff7377f7bd8758e6339e1643c46b0b61cdb04f89bf5cb1dfbe05c08",
+    "training/decision_models/paired_decoder_vision_ledger.py": "f3b11a843eb6f3ef7f5ce4af463f848c8d79c494a36efe8ea6ae9247b747e07a",
+    "training/decision_models/paired_decoder_vision_load_condition.json": "983c9a1b3e61b033755ea2a787eb28825b08d50c3d011985bc989bc67b0e9f79",
+    "training/decision_models/paired_decoder_vision_load_condition.py": "3780542dfff05a284b2e8100109eab4e4754e5640a04a68334f705237a108f36",
+    "training/decision_models/paired_decoder_vision_native_condition.json": "4eec5f1ef0cff813c832aaffc5f97b41a65d8f302c28c99843a55176ae6546e2",
+    "training/decision_models/paired_decoder_vision_native_condition.py": "2b437283bcff65b7904dfdcedb241ac6f5ee8a4a51e95e7accdf7ee50e368f23",
+    "training/decision_models/paired_decoder_vision_runtime.py": "c9845af9e93b1b03885d17cbc559c8ee40c4558ade0895d4aac221cf91f10dc3",
+    "training/decision_models/probe_public_cpu.py": "a1e8bfd5c82f695613ec3ad7aec7ab91b946d55ee99acb1157983d2bd790e8b0",
+    "training/decision_models/runner_policy.py": "a2f8c4272ca7e7d0e2d7aec85ca49d8502c028d6247e955756e8ae388f7bff21",
+    "training/decision_models/score_paired_decoder_native.py": "d51c046a244289e4a7e0dc01bd3ca4c44d5e40e011fc095b416d3c39811b3724"
+  },
+  "condition_sha256": "4eec5f1ef0cff813c832aaffc5f97b41a65d8f302c28c99843a55176ae6546e2",
+  "diagnostic_preservation": [
+    {
+      "bytes": 53718,
+      "path": "training/decision_models/liquid_cpu_isolation.py",
+      "prior_review_byte_identical": true,
+      "sha256": "88cd2f96ed9a6dbea6ae1c383baadd00b18771bee8791845b005f26346762932"
+    },
+    {
+      "bytes": 65367,
+      "path": "training/tests/test_liquid_cpu_isolation.py",
+      "prior_review_byte_identical": true,
+      "sha256": "50f6dc0a921169cf0410ff6046beefc3a62b25a8a7c7db03331dc0a44f00e7c8"
+    }
+  ],
+  "execution_enabled": false,
+  "existing_text_execution_switch": {
+    "after": true,
+    "before": true,
+    "unchanged": true
+  },
+  "fixture_manifest_sha256": "27cbd29ab27a9cdaec49adb7867915847b1b4a6d615e575fcaec93d27df5cb22",
+  "fixtures": [
+    {
+      "bytes": 2868,
+      "expected_authored_reference": {
+        "count": 7
+      },
+      "group": "table_lookup",
+      "id": "table_a",
+      "independent_benchmark_ground_truth": false,
+      "prompt": "Read the table in the image. Return only a JSON object with integer key count for row B.",
+      "reviewer_visually_confirmed_reference_consistency": true,
+      "sha256": "cdca9f844e45f374367715e9f23c88ebaacf1b5107959202fc28b133b3de53b8"
+    },
+    {
+      "bytes": 2868,
+      "expected_authored_reference": {
+        "count": 4
+      },
+      "group": "table_lookup",
+      "id": "table_b",
+      "independent_benchmark_ground_truth": false,
+      "prompt": "Read the table in the image. Return only a JSON object with integer key count for row B.",
+      "reviewer_visually_confirmed_reference_consistency": true,
+      "sha256": "c72a8bd8d0bfa780e04fa9c2b4fe89be4c504547cc256bad5744b0ab9f13199e"
+    },
+    {
+      "bytes": 2868,
+      "expected_authored_reference": {
+        "label": "A"
+      },
+      "group": "bar_chart",
+      "id": "chart_a",
+      "independent_benchmark_ground_truth": false,
+      "prompt": "Which labelled bar is tallest in the image? Return only JSON with key label and value A, B, or C.",
+      "reviewer_visually_confirmed_reference_consistency": true,
+      "sha256": "fc9ebbcbe13ed1355c757c0e91676ea1752e26312375a256d20e73e8eef784d8"
+    },
+    {
+      "bytes": 2868,
+      "expected_authored_reference": {
+        "label": "C"
+      },
+      "group": "bar_chart",
+      "id": "chart_b",
+      "independent_benchmark_ground_truth": false,
+      "prompt": "Which labelled bar is tallest in the image? Return only JSON with key label and value A, B, or C.",
+      "reviewer_visually_confirmed_reference_consistency": true,
+      "sha256": "1e292343adb9f1c4af919bd29d4dea136df170a853a78e3339335acc0cb23626"
+    },
+    {
+      "bytes": 2868,
+      "expected_authored_reference": {
+        "shape": "circle"
+      },
+      "group": "spatial_relation",
+      "id": "spatial_a",
+      "independent_benchmark_ground_truth": false,
+      "prompt": "Which shape is immediately to the left of the square? Return only JSON with key shape, either circle or triangle.",
+      "reviewer_visually_confirmed_reference_consistency": true,
+      "sha256": "36664915d724997733cf235d77b32d7e36e2ed681c9b034e5a37d4b217aa1edf"
+    },
+    {
+      "bytes": 2868,
+      "expected_authored_reference": {
+        "shape": "triangle"
+      },
+      "group": "spatial_relation",
+      "id": "spatial_b",
+      "independent_benchmark_ground_truth": false,
+      "prompt": "Which shape is immediately to the left of the square? Return only JSON with key shape, either circle or triangle.",
+      "reviewer_visually_confirmed_reference_consistency": true,
+      "sha256": "500817d48cfe6a517f279e9c03e22617235735904bb75afadd1714be1bee3e6d"
+    },
+    {
+      "bytes": 2868,
+      "expected_authored_reference": {
+        "document": "QP-17",
+        "edition": 3
+      },
+      "group": "document_header",
+      "id": "header_a",
+      "independent_benchmark_ground_truth": false,
+      "prompt": "Read the document identifier and edition from the image header. Return only JSON with keys document (string) and edition (integer).",
+      "reviewer_visually_confirmed_reference_consistency": true,
+      "sha256": "af99fca200f382736cbd5009f51168e30893060c39f79f22b8a1c817c1651d36"
+    },
+    {
+      "bytes": 2868,
+      "expected_authored_reference": {
+        "document": "QP-42",
+        "edition": 5
+      },
+      "group": "document_header",
+      "id": "header_b",
+      "independent_benchmark_ground_truth": false,
+      "prompt": "Read the document identifier and edition from the image header. Return only JSON with keys document (string) and edition (integer).",
+      "reviewer_visually_confirmed_reference_consistency": true,
+      "sha256": "551a2b716c6ab93aa9f4817ba19cfa77ecfafe564ef4114879572fa3091b3f7f"
+    }
+  ],
+  "geometry_compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "geometry_function_sha256": "26dcb2241af813a93d215832704603fc83cc25f54d38cd89e739c35deaa2c666",
+  "geometry_harness_sha256": "92094207af6f3e4f1640e48badb8c3059ff9bf5a696bdccaaaceb6534c43aa0e",
+  "geometry_vectors": [
+    {
+      "input": [
+        80,
+        112,
+        16,
+        1,
+        1000000
+      ],
+      "matched": true,
+      "model_execution": false,
+      "pinned_cpp_output": [
+        64,
+        128
+      ],
+      "python_output": [
+        64,
+        128
+      ]
+    },
+    {
+      "input": [
+        144,
+        176,
+        16,
+        1,
+        1000000
+      ],
+      "matched": true,
+      "model_execution": false,
+      "pinned_cpp_output": [
+        128,
+        192
+      ],
+      "python_output": [
+        128,
+        192
+      ]
+    },
+    {
+      "input": [
+        79,
+        81,
+        16,
+        1,
+        1000000
+      ],
+      "matched": true,
+      "model_execution": false,
+      "pinned_cpp_output": [
+        64,
+        96
+      ],
+      "python_output": [
+        64,
+        96
+      ]
+    },
+    {
+      "input": [
+        70,
+        98,
+        14,
+        1,
+        1000000
+      ],
+      "matched": true,
+      "model_execution": false,
+      "pinned_cpp_output": [
+        56,
+        112
+      ],
+      "python_output": [
+        56,
+        112
+      ]
+    },
+    {
+      "input": [
+        126,
+        154,
+        14,
+        1,
+        1000000
+      ],
+      "matched": true,
+      "model_execution": false,
+      "pinned_cpp_output": [
+        112,
+        168
+      ],
+      "python_output": [
+        112,
+        168
+      ]
+    },
+    {
+      "input": [
+        192,
+        112,
+        16,
+        65536,
+        262144
+      ],
+      "matched": true,
+      "model_execution": false,
+      "pinned_cpp_output": [
+        352,
+        224
+      ],
+      "python_output": [
+        352,
+        224
+      ]
+    },
+    {
+      "input": [
+        192,
+        112,
+        16,
+        65536,
+        524288
+      ],
+      "matched": true,
+      "model_execution": false,
+      "pinned_cpp_output": [
+        352,
+        224
+      ],
+      "python_output": [
+        352,
+        224
+      ]
+    },
+    {
+      "input": [
+        192,
+        112,
+        16,
+        65536,
+        2166784
+      ],
+      "matched": true,
+      "model_execution": false,
+      "pinned_cpp_output": [
+        352,
+        224
+      ],
+      "python_output": [
+        352,
+        224
+      ]
+    },
+    {
+      "input": [
+        4096,
+        3072,
+        16,
+        65536,
+        262144
+      ],
+      "matched": true,
+      "model_execution": false,
+      "pinned_cpp_output": [
+        576,
+        416
+      ],
+      "python_output": [
+        576,
+        416
+      ]
+    }
+  ],
+  "independent_task_qualification": 0,
+  "manifest_sha256": "cfaec4e12bed4e1edd47fec9582574797f5ab558e88060453a5560c282bf702c",
+  "model_downloads": 0,
+  "model_executions": 0,
+  "native_qualification": false,
+  "pinned_upstream_revision": "08c00f2becc85024ef5cb4d705e402bf9a65b0a0",
+  "prior_projector_metadata_sha256": "a01d086b1f82845bcaf66b7bd4a45e712864b8d3b2fdba89c04d74d23db5dbb5",
+  "prior_projector_settings": {
+    "image_mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "image_std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "input_maximum_pixels": null,
+    "maximum_pixels": 16777216,
+    "minimum_pixels": 65536,
+    "patch_size": 16,
+    "resize_algorithm": "bicubic",
+    "spatial_merge_size": 2
+  },
+  "received_activation": null,
+  "remote_mutations": 0,
+  "reviewer": "/root/standards_privacy",
+  "revision": "b0bbc631a0226e30495fd6661a3bf5fa9e0365f5",
+  "rounding_mode": "FE_TONEAREST in isolated arithmetic executable",
+  "sampled_compatibility": {
+    "activation_received": false,
+    "changed_condition_keys": [
+      "sampled_source_plan_sha256"
+    ],
+    "condition_sha256": "e57ee776055dfcc0c36cc6b19c2e26f6185bff9701509f2b5703f47539e353b5",
+    "execution_enabled": false,
+    "planned_arm_slots": 256,
+    "planned_pairs": 128
+  },
+  "schema_version": 1,
+  "source_plan_sha256": "08a41bcf42e4f5d10fb6f6f6b0b582550a674fa9b30c508f2bfb0d1397102748",
+  "tree": "94b85bf6a7c6498d2301cd68bdcd3fce6c42f4d6",
+  "upstream_sources": [
+    {
+      "display_url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/server/server-context.cpp",
+      "git_blob": "5fddbbf48eae3efc10135ff545a0d01578a783d7",
+      "git_blob_verified": true,
+      "independently_rehashed": true,
+      "local_path": "/workspace/scratch/b7eff86470da/evidence/llama-08c00f2-reference/tools/server/server-context.cpp",
+      "path": "tools/server/server-context.cpp",
+      "sha256": "c8d80b62f4f61a1eaa1cd9c5d9a7316e77f9f92ec1decbbe687e23d2b9bf1d16",
+      "size_bytes": 312056
+    },
+    {
+      "display_url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/server/server-common.cpp",
+      "git_blob": "70af684ced49af59ddf39b7c6afeafbc0585d9db",
+      "git_blob_verified": true,
+      "independently_rehashed": true,
+      "local_path": "/workspace/scratch/b7eff86470da/evidence/llama-08c00f2-reference/tools/server/server-common.cpp",
+      "path": "tools/server/server-common.cpp",
+      "sha256": "7e8fdb9c7e30eed0087b7f75c766756e6c3d9976317b09bcf112311ad79e5f39",
+      "size_bytes": 89556
+    },
+    {
+      "display_url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/server/server.cpp",
+      "git_blob": "73762ddcb0cfa48f276feb254a0433007529f438",
+      "git_blob_verified": true,
+      "independently_rehashed": true,
+      "local_path": "/workspace/scratch/b7eff86470da/evidence/llama-08c00f2-reference/tools/server/server.cpp",
+      "path": "tools/server/server.cpp",
+      "sha256": "8dcd6b7d8f4242f59699d924f3351903571f81b379893736caba1bad960ed3ef",
+      "size_bytes": 42288
+    },
+    {
+      "display_url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/mtmd/mtmd.cpp",
+      "git_blob": "f9dbfad28243db6cc20a3001da6259ce2bc663d1",
+      "git_blob_verified": true,
+      "independently_rehashed": true,
+      "local_path": "/workspace/scratch/b7eff86470da/evidence/llama-08c00f2-reference/tools/mtmd/mtmd.cpp",
+      "path": "tools/mtmd/mtmd.cpp",
+      "sha256": "fb498f7a67ecbb5f05c79833b95cc43252950c325c6c7b798379b559274ca099",
+      "size_bytes": 299736
+    },
+    {
+      "display_url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/mtmd/mtmd-image.cpp",
+      "git_blob": "50eea21e5a5db8972125daf3ed5e792efa385f9e",
+      "git_blob_verified": true,
+      "independently_rehashed": true,
+      "local_path": "/workspace/scratch/b7eff86470da/evidence/llama-08c00f2-reference/tools/mtmd/mtmd-image.cpp",
+      "path": "tools/mtmd/mtmd-image.cpp",
+      "sha256": "8b30d2fd9ea973c09151b28a58e57c79b724b819f8d4b817baa4a5f341206345",
+      "size_bytes": 98214
+    },
+    {
+      "display_url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/mtmd/mtmd-image.h",
+      "git_blob": "a4bd04281aae6f40facdc0fbb77d26ad3006d4a7",
+      "git_blob_verified": true,
+      "independently_rehashed": true,
+      "local_path": "/workspace/scratch/b7eff86470da/evidence/llama-08c00f2-reference/tools/mtmd/mtmd-image.h",
+      "path": "tools/mtmd/mtmd-image.h",
+      "sha256": "26bb99a012ffc09d974d51930b904b301c8d59853e3c766a8fdacadb0810c788",
+      "size_bytes": 18487
+    },
+    {
+      "display_url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/mtmd/mtmd-subcontext.cpp",
+      "git_blob": "f6422ff227b5a429795593c73b145a6eebc53645",
+      "git_blob_verified": true,
+      "independently_rehashed": true,
+      "local_path": "/workspace/scratch/b7eff86470da/evidence/llama-08c00f2-reference/tools/mtmd/mtmd-subcontext.cpp",
+      "path": "tools/mtmd/mtmd-subcontext.cpp",
+      "sha256": "4487b78412cf77d3949ff027cdb55c5d845b8cc15a33cffbdc2b84f8e63674d2",
+      "size_bytes": 176631
+    },
+    {
+      "display_url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/mtmd/mtmd-model.cpp",
+      "git_blob": "d1594d5cd31de282ab67ef6ba64b35e398b5b555",
+      "git_blob_verified": true,
+      "independently_rehashed": true,
+      "local_path": "/workspace/scratch/b7eff86470da/evidence/llama-08c00f2-reference/tools/mtmd/mtmd-model.cpp",
+      "path": "tools/mtmd/mtmd-model.cpp",
+      "sha256": "7cec6f3af74163bc176d6edf79834a3dcfe89b42369231d098ee06628782109a",
+      "size_bytes": 360571
+    },
+    {
+      "display_url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/tools/mtmd/mtmd-model.h",
+      "git_blob": "93d715a8c37413abd3648a2bedc9f4e152e2e13e",
+      "git_blob_verified": true,
+      "independently_rehashed": true,
+      "local_path": "/workspace/scratch/b7eff86470da/evidence/llama-08c00f2-reference/tools/mtmd/mtmd-model.h",
+      "path": "tools/mtmd/mtmd-model.h",
+      "sha256": "982902928e61cdf19c10ac965a49259264a2f9d4511c25b0caa84a6a0e11d397",
+      "size_bytes": 66897
+    },
+    {
+      "display_url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/common/arg.cpp",
+      "git_blob": "84c413878fa306855e5e4dcc774c18443322bb5d",
+      "git_blob_verified": true,
+      "independently_rehashed": true,
+      "local_path": "/workspace/scratch/b7eff86470da/evidence/llama-08c00f2-reference/common/arg.cpp",
+      "path": "common/arg.cpp",
+      "sha256": "3eaac30a14be34f8696b6742fea15c178bc8119bd58f504adbfd4e6ecacc34dd",
+      "size_bytes": 230441
+    },
+    {
+      "display_url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/common/log.cpp",
+      "git_blob": "25f12684e7a7d67382e8b1e760f895b796124549",
+      "git_blob_verified": true,
+      "independently_rehashed": true,
+      "local_path": "/workspace/scratch/b7eff86470da/evidence/llama-08c00f2-reference/common/log.cpp",
+      "path": "common/log.cpp",
+      "sha256": "f345a4af8c06177313437693657f7493ff197ad99e70a45f18f12aa7d261e671",
+      "size_bytes": 15295
+    },
+    {
+      "display_url": "https://github.com/ggml-org/llama.cpp/blob/08c00f2becc85024ef5cb4d705e402bf9a65b0a0/common/log.h",
+      "git_blob": "93ea58e76158add30c7050032d641261317af800",
+      "git_blob_verified": true,
+      "independently_rehashed": true,
+      "local_path": "/workspace/scratch/b7eff86470da/evidence/llama-08c00f2-reference/common/log.h",
+      "path": "common/log.h",
+      "sha256": "e99f07f5b64288aaece28955ed9f97c2ed8dc9c0375af3e253fc5c682637a014",
+      "size_bytes": 6400
+    },
+    {
+      "git_blob": "23c0b8820c72f5e0b48773a30ea02383c910d626",
+      "independently_rehashed": true,
+      "local_path": "/workspace/scratch/b7eff86470da/reviews/vision-upstream-mtmd-impl.h",
+      "path": "tools/mtmd/mtmd-impl.h",
+      "sha256": "9f6f771a46d771fc6770726d61741ba67e548f39532bd4d1f0e27f71ce9dfe77",
+      "size_bytes": 56837,
+      "source": "Reviewer read of official GitHub connector at pinned revision; no model data"
+    }
+  ],
+  "working_tree_clean_after_review": true
+}

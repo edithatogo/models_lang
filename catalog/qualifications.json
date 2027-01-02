@@ -2255,6 +2255,7 @@
         "Observed AMD EPYC7763 CPU/backend differs from earlier hosted runs. Source/device-identical replication, sampled/vision fidelity, physical-device qualification and deployment acceptance remain unestablished.",
         "All previous registry records and original failed observations remain unchanged. Qualification scope is functional, approval none and quality_metric null."
       ]
+
     },
     {
       "schema_version": 2,

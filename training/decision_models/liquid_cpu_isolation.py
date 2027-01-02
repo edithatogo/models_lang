@@ -33,6 +33,7 @@ TERMINAL_TRANSITION_OBSERVATIONS = 9
 MAX_RECEIPT_BYTES = 28 * 1024 ** 2
 D03_MAX_RECEIPT_BYTES = 34 * 1024 ** 2
 PROCESS_STATUS_DIAGNOSTIC_BYTES = 4096
+PROCESS_TASK_DIAGNOSTIC_LIMIT = 128
 PROCESS_STATES = frozenset((
     "R (running)", "S (sleeping)", "D (disk sleep)", "T (stopped)",
     "t (tracing stop)", "X (dead)", "Z (zombie)", "P (parked)", "I (idle)",
@@ -480,6 +481,13 @@ def _status_diagnostic(state: list[str], rss: list[list[str]]) -> dict:
     }
 
 
+def _diagnostic_error_type(error: BaseException) -> str:
+    return next((name for kind, name in (
+        (FileNotFoundError, "FileNotFoundError"), (PermissionError, "PermissionError"),
+        (UnicodeError, "UnicodeError"), (OSError, "OSError"), (KeyboardInterrupt, "KeyboardInterrupt"),
+    ) if isinstance(error, kind)), "unclassified")
+
+
 def _present_worker_diagnostic(pid: int) -> dict:
     """Observe a PID already known present, solely before its unchanged rejection."""
     result = {
@@ -503,10 +511,48 @@ def _present_worker_diagnostic(pid: int) -> dict:
     except (Exception, KeyboardInterrupt) as error:
         # This optional read must never replace the known present-PID failure or
         # interrupt its cleanup. Persist a fixed class, without exception text.
-        result["error_type"] = next((name for kind, name in (
-            (FileNotFoundError, "FileNotFoundError"), (PermissionError, "PermissionError"),
-            (UnicodeError, "UnicodeError"), (OSError, "OSError"), (KeyboardInterrupt, "KeyboardInterrupt"),
-        ) if isinstance(error, kind)), "unclassified")
+        result["error_type"] = _diagnostic_error_type(error)
+    return result
+
+
+def _diagnostic_pid_text(value: str) -> int | None:
+    return _diagnostic_pid(int(value)) if re.fullmatch(r"[1-9][0-9]{0,9}", value) else None
+
+
+def _retired_tasks_diagnostic(tasks: list[Path]) -> dict:
+    """Bounded sequential task witnesses before an unchanged rejection, never an RSS proof."""
+    limit = PROCESS_TASK_DIAGNOSTIC_LIMIT
+    result = {"diagnostic_only": True, "task_limit": limit, "child_limit": limit,
+              "task_limit_exceeded": len(tasks) > limit, "tasks": []}
+    for task in tasks[:limit]:
+        row = {"tid": _diagnostic_pid_text(task.name), "state": None, "state_fields": None,
+               "rss_fields": None, "rss_columns": None, "rss_kib": None,
+               "status_bytes": None, "status_error": None, "children_bytes": None, "children_error": None,
+               "child_count": None, "child_pids": None, "child_limit_exceeded": None}
+        result["tasks"].append(row)
+        if row["tid"] is None:
+            row.update(status_error="task_id_unavailable", children_error="task_id_unavailable")
+            continue
+        for entry in ("status", "children"):
+            try:
+                with (task / entry).open("rb") as source:
+                    raw = source.read(PROCESS_STATUS_DIAGNOSTIC_BYTES + 1)
+                row[entry + "_bytes"] = len(raw)
+                if len(raw) > PROCESS_STATUS_DIAGNOSTIC_BYTES:
+                    row[entry + "_error"] = "byte_limit_exceeded"
+                    continue
+                text = raw.decode("utf-8")
+                if entry == "status":
+                    lines = text.splitlines()
+                    state = [line.partition(":")[2].strip() for line in lines if line.startswith("State:")]
+                    rss = [line.split() for line in lines if line.startswith("VmRSS:")]
+                    row.update(_status_diagnostic(state, rss))
+                else:
+                    children = text.split()
+                    row.update(child_count=min(len(children), limit + 1), child_limit_exceeded=len(children) > limit,
+                               child_pids=[_diagnostic_pid_text(value) for value in children[:limit]])
+            except (Exception, KeyboardInterrupt) as error:
+                row[entry + "_error"] = _diagnostic_error_type(error)
     return result
 
 
@@ -742,7 +788,8 @@ def _process_tree_rss(pid: int, *, diagnostic: dict | None = None) -> int:
     space, so that status has no VmRSS. Retirement also requires a singleton
     task with no children. The worker itself must remain live; missing,
     unreadable or ambiguous observations still fail closed. Optional diagnostics
-    project already observed fields; they add no reads or acceptance conditions.
+    project observed fields and read bounded task witnesses only before an
+    already determined task-list rejection; they add no acceptance conditions.
     """
     detail = diagnostic if diagnostic is not None else {}
     detail.clear()
@@ -778,6 +825,11 @@ def _process_tree_rss(pid: int, *, diagnostic: dict | None = None) -> int:
             detail.update(task_count=min(len(tasks), 129), reader_stage="retired_tasks_validation",
                           reason="retired_tasks_ambiguous")
             if tasks != [proc / "task" / str(current)]:
+                if diagnostic is not None:
+                    try:
+                        detail["retired_tasks"] = _retired_tasks_diagnostic(tasks)
+                    except (Exception, KeyboardInterrupt) as error:
+                        detail["retired_tasks"] = {"diagnostic_only": True, "error_type": _diagnostic_error_type(error)}
                 raise ValueError("retired descendant task or child observation is ambiguous")
             detail.update(reader_stage="children_read", reason="read_failed")
             children = (tasks[0] / "children").read_text().split()

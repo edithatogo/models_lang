@@ -188,7 +188,7 @@ class SampledAdmissionTests(unittest.TestCase):
         self.assertEqual(value["source_contract"]["planned_arm_slots"], 256)
         self.assertEqual(value["source_contract"]["planned_pairs"], 128)
 
-    def test_current_gate_is_retired_and_original_activation_is_retained(self):
+    def test_current_gate_is_held_after_rebinding_and_original_activation_is_retained(self):
         condition = sampled.read_condition()
         with patch.object(sampled, "execute", side_effect=AssertionError("no native execution")), \
                 patch.object(sampled, "worker", side_effect=AssertionError("no native worker")), \
@@ -205,7 +205,14 @@ class SampledAdmissionTests(unittest.TestCase):
         historical = json.loads(raw)
         self.assertEqual(historical["reviewed_disabled_source"]["revision"], "26c4a6df3feaadc7ccd5bdd2e6b7445e8feb875e")
         self.assertEqual(historical["reviewed_disabled_source"]["tree"], "08aba82599c72287ed1af7f3616b103f70fc3b5d")
-        self.assertEqual(sampled.preserved_condition_sha256(condition), historical["preserved_condition_sha256"])
+        # The new shared scorer deliberately changes the current source plan.
+        # The earlier received activation is retained byte-for-byte; it cannot
+        # authorize this newly bound condition.
+        self.assertEqual(historical["preserved_condition_sha256"],
+                         "3e63bbe420b8e74b3e8d8962b74d3019e62645ecab25a58d1a5accb235b873fc")
+        self.assertEqual(condition["sampled_source_plan_sha256"],
+                         "ad367705469e8712cd3cc05110310e39f465a2351249b7370acec4b2e42b2342")
+        self.assertNotEqual(sampled.preserved_condition_sha256(condition), historical["preserved_condition_sha256"])
         self.assertEqual(value["source_contract"]["planned_arm_slots"], 256)
         self.assertFalse(value["native_qualification"] or value["direct_verifier_branch_observed"])
         self.assertEqual(value["admission"], "none")

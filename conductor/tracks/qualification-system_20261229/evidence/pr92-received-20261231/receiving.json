@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "actual_pr92_source_receiving_and_unreceived_continuation_boundary",
+  "observed_at_utc": "2026-12-30T17:19:00Z",
+  "repository": "edithatogo/models_lang",
+  "pull_request": "https://github.com/edithatogo/models_lang/pull/92",
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-12-30T17:07:29Z",
+  "received_revision": "c6d402b580f96a949b4a62878dbe2927dfba2fbf",
+  "received_tree": "cd8aecf4072b4ca0edcc3a5f65bcee571d6357f9",
+  "received_parent": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+  "published_head": "0b9417e98f1bd4e8d91b15a7e720c40b254c1e8e",
+  "published_head_parent": "bfa080443d75666719fc586b7cc2e08e61aedd5d",
+  "published_and_received_trees_equal": true,
+  "previous_published_head": "bfa080443d75666719fc586b7cc2e08e61aedd5d",
+  "published_head_delta": {
+    "paths": [
+      ".github/workflows/privacy-secrets.yml"
+    ],
+    "previous_pin": "b1b84b5fe892f0646165605695c799158357ba30",
+    "received_pin": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+    "reverse_single_pin_substitution_exact": true,
+    "before_sha256": "e9343f00ad843947808a94bd605cd7a9781679536211a0ac49f3297017fce3d7",
+    "after_sha256": "1d56a43160de7d5b2bf4b416505415b4e39672f3a57061d443847a49be1e4f87"
+  },
+  "received_content": {
+    "package_version": "0.7.1",
+    "root_code_licence": "Apache-2.0; third-party terms unchanged",
+    "registry": {
+      "path": "catalog/qualifications.json",
+      "sha256": "598895dce2b4fc2048dc967d6d3169abd85780e8de96b863d457e4c3aad696eb",
+      "functional": 22,
+      "passed": 9,
+      "failed": 8,
+      "blocked": 5,
+      "all_approval_none": true,
+      "prior20_complete_records_unchanged": true,
+      "task_qualified": 0,
+      "deployment_authorized": 0
+    },
+    "third_d03_report": {
+      "run_id": 52572931483,
+      "native_run_id": 52557266059,
+      "evaluator_revision": "a9eed3f1590bfe5a2cfa764921a13e310c1ba869",
+      "receipt_path": "conductor/tracks/qualification-system_20261229/evidence/hosted-wave-intake-20261230/run-52572931483/receiving-manifest.json",
+      "receipt_sha256": "d3f3190e11bfb528b3ed37a7f84e70e6b3aae79e6c3a97a9b3b37561131b14ea",
+      "verified_original_files": 8,
+      "original_artifact_bytes": 870925,
+      "original_artifact_sha256": "dfdbf7ca804c4cd6b2a25ee4e517da0e8c2a97ebbb7dd7cf674ddbd916b1323e",
+      "intake_status": "review_only",
+      "metrics_recomputed": false,
+      "native_collection_repeated": false
+    },
+    "paws_preparation_received": true,
+    "failed_greedy_receipts_received": true
+  },
+  "unreceived_continuation": {
+    "reconstruction_revision": "b8d1dcb81edf174e72b8254e334657dc6da3a1f4",
+    "reconstruction_tree": "00c4d211ddfce9d0d413b0b851723434de34c21c",
+    "same_tree_as_reviewed_a4c": "a4c54abe98464ee37f4fb5228401831079ace234",
+    "parents": [
+      "c6d402b580f96a949b4a62878dbe2927dfba2fbf",
+      "0b9417e98f1bd4e8d91b15a7e720c40b254c1e8e"
+    ],
+    "published_bfa_ancestry_retained": true,
+    "paths_beyond_received_main_at_reconstruction": 67,
+    "diff_name_status_sha256": "88d113649da4ee8398319b8cea05f79057fe7cbaeb0d12d6c9e39253a28f30bc",
+    "pull_request": null,
+    "scope": [
+      "held vision collector and bounded diagnostics",
+      "activation test and guide preparation",
+      "SQuAD2 preparation",
+      "held ColBERT durability source and CPU descriptor",
+      "D03 review protocol, blank form and source quality fixes",
+      "local validation and continuation evidence"
+    ],
+    "received": false,
+    "activation_received": false,
+    "note": "This additive receiving record is a further documentation path beyond the 67-path reconstruction."
+  },
+  "post_merge_privacy": {
+    "run_id": 52798861066,
+    "status": "completed",
+    "passing_result_claimed": false,
+    "scope": "The received c6 commit has one parent. Existing bfa complete-file merge-copy bindings require an actual two-parent merge and do not admit c6 through that route. Original hosted failure and fixed-source replay agree. The supplied-checksum mapping is separate evidence, not a new admission; exact-source receiving review remains pending. No review exemption, source repin or scanner change is made here.",
+    "full_history_clean_claim": false,
+    "observed_at_utc": "2026-12-30T17:21:11.168605+00:00",
+    "job_id": 163430841207,
+    "job_url": "https://github.com/edithatogo/models_lang/actions/runs/52798861066/job/163430841207",
+    "event": "push",
+    "attempt": 1,
+    "conclusion": "failure",
+    "job_started_at_utc": "2026-12-30T17:12:39Z",
+    "job_completed_at_utc": "2026-12-30T17:13:08Z",
+    "detected_findings": 14,
+    "reviewed_findings": 0,
+    "blocking_findings": 14,
+    "original_decoded_log": {
+      "bytes": 51312,
+      "sha256": "cfb80685e5dda5f9ee7fb9e4bf0bdc8c19c041f08a518eb20f72ac0791fc9d3f",
+      "representation": "UTF-8 encoding of exact connector content string; no added newline; not the original compressed provider log archive"
+    },
+    "known_supplied_checksum_identities": 8,
+    "known_source_paths": [
+      "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261230/run-52737469376/dflash2-receipt.json",
+      "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261230/run-52737469376/dspark-receipt.json",
+      "conductor/tracks/qualification-system_20261229/evidence/native-greedy-20261230/run-52737469376/native-summary.json"
+    ],
+    "independent_fixed_source_replay": {
+      "producer": "ef77d78a2c0b9fd2b9c009972914d49e698fbea3",
+      "base": "8284121a5d3799e1cb4a7e7744a7d2eb3fa71fe2",
+      "head": "c6d402b580f96a949b4a62878dbe2927dfba2fbf",
+      "exit_code": 1,
+      "detected": 14,
+      "reviewed": 0,
+      "blocking": 14,
+      "original_receipt_sha256": "bdc63e65173da03e2ade59811d4f043c6ef2841fe5f8d145687fff0396a49a0f",
+      "repeated_for_this_documentation_update": false
+    }
+  },
+  "parallel_pr93": {
+    "pull_request": "https://github.com/edithatogo/models_lang/pull/93",
+    "last_observed_revision": "bc91abf53ae8f10d2e7349a527c5ca5d02ad7766",
+    "owner_work_preserved": true,
+    "continuation_imports_its_records": false,
+    "requires_fresh_reconciliation": true
+  },
+  "limits": [
+    "Source receiving does not establish post-merge privacy success or clean full history.",
+    "The 67-path continuation is unreceived and has no pull-request number in this record.",
+    "Immutable producer and 765 validation checkpoints remain historical and unchanged.",
+    "No new native execution, private cases, real reviewer returns, labels, agreement, holdout, task qualification or deployment authority."
+  ],
+  "post_merge_check_summary": {
+    "observed_at_utc": "2026-12-30 17:26:25 UTC",
+    "total": 27,
+    "successful": 21,
+    "failed": 1,
+    "skipped": 5,
+    "all_terminal": true,
+    "required_checks": [
+      {
+        "name": "Analyze (actions)",
+        "id": 163430847860,
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/models_lang/actions/runs/52798860118/job/163430847860"
+      },
+      {
+        "name": "Analyze (python)",
+        "id": 163430847292,
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/models_lang/actions/runs/52798860118/job/163430847292"
+      },
+      {
+        "name": "Offline validation",
+        "id": 163430841364,
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/models_lang/actions/runs/52798861023/job/163430841364"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "id": 163430841207,
+        "conclusion": "failure",
+        "url": "https://github.com/edithatogo/models_lang/actions/runs/52798861066/job/163430841207"
+      }
+    ],
+    "package_configurations_passed": 8,
+    "native_job_names_skipped": [
+      "bounded-native-sampled",
+      "reviewed-native-cpu-canary",
+      "bounded-native-d03",
+      "bounded-native-canary",
+      "bounded-vision-load-only"
+    ],
+    "native_qualification_claimed": false,
+    "original_observation_sha256": "58a4a0982f38dec94bd988476845469dc0492cd352f25f82e3234a5a255f9da4",
+    "offline_validation": {
+      "source_revision": "c6d402b580f96a949b4a62878dbe2927dfba2fbf",
+      "tests_passed": 906,
+      "subtests_passed": 1406,
+      "skips": 7,
+      "warnings": 2,
+      "strict_modules": 8,
+      "original_decoded_log_bytes": 71706,
+      "original_decoded_log_sha256": "b827c0bcb98e365e7a71a88b8b9e15b2f86da867c2676b2ebb4666b0ae1b4571",
+      "continuation_1090_gate_is_separate": true
+    }
+  },
+  "protection_observation": {
+    "observed_at_utc": "2026-12-30 17:26:25 UTC",
+    "ruleset": 30886117,
+    "enforcement": "active",
+    "sole_bypass_actor": {
+      "type": "User",
+      "id": 15080672,
+      "mode": "always"
+    },
+    "protection_changed_by_this_update": false,
+    "bypass_use_inferred": false
+  }
+}

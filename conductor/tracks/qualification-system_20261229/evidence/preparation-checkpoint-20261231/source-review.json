@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "kind": "reviewed_source_preparation_checkpoint",
+  "local_source_revision": "0fcd978ed4d21947c5ccfc5e78982f691824007b",
+  "local_source_tree": "f9ac71d71f59ebec641a7dd6230d2686e2550094",
+  "previous_candidate_revision": "34ee0895336695998487ef252eb37cca6b026737",
+  "previous_tree_entries_unchanged": 856,
+  "whole_tree_entries": 863,
+  "public_preparation_source": {
+    "public_source_revision": "f0a1289f95034c16ad018549c87372e64fbf9403",
+    "integrated_revision": "0fcd978ed4d21947c5ccfc5e78982f691824007b",
+    "source_files": 7,
+    "protocol": "../../../docs/d03-review/README.md",
+    "schema": "../../../contracts/d03-review.schema.json",
+    "independent_source_review_sha256": "2690cca86d87fb0b7c522576fff28f1bdf1e1e79e44cdc42aae18d8841e1349e",
+    "independent_composition_review_sha256": "6de2c1bc3a5c9a737ff7fbc298c5d7343618bbdfb9e89a3edfddf532959b2b74",
+    "historical_source_snapshot_records": 20,
+    "current_candidate_records": 22,
+    "real_initial_reviews_received": 0,
+    "real_adjudications_received": 0,
+    "independent_labels_authenticated": false,
+    "agreement_measured": false,
+    "prospective_holdout_received": false,
+    "private_existing_batch_regenerated": false,
+    "generation": "Random opaque identifiers and separate reviewer orderings; preserve each existing digest-bound original batch rather than regenerating it.",
+    "before_live_issuance": [
+      "Owner-approved protocol, rights, reviewer independence, numerical design and access register.",
+      "Address D03-OPT-01 transactional draft restoration and D03-OPT-02 stable timestamp errors; source preparation review did not certify live UI operation."
+    ],
+    "task_qualified": false,
+    "deployment_authorized": false
+  },
+  "offline_validation": {
+    "tests_passed": 1088,
+    "subtests_passed": 1516,
+    "existing_skips": 7,
+    "warnings": 2,
+    "strict_typed_modules": 8,
+    "exit_code": 0,
+    "source_revision": "0fcd978ed4d21947c5ccfc5e78982f691824007b",
+    "source_tree": "f9ac71d71f59ebec641a7dd6230d2686e2550094",
+    "duration_seconds": 96.42912948500089,
+    "log_sha256": "ffad4cf6f4136a11940d8d514e1271cef7dbab71f61ca5234b9ee523e49d7feb",
+    "receipt": "evidence/preparation-checkpoint-20261231/source-review.json",
+    "scope": "Complete combined offline gate after exact seven D03 preparation additions. Current-source hosted receiving remains separate; no models or real reviewer returns were executed."
+  },
+  "source_manifest": [
+    {
+      "path": "contracts/d03-review.schema.json",
+      "bytes": 7053,
+      "git_blob": "71519fa5148aff9c0ad0d231ef612b6ce4f78afe",
+      "sha256": "11a5ef1546e4566aab0bb8ea60bab0e919a7ac976bd24e09e382ae8c5778cf5b",
+      "source_url": "https://github.com/edithatogo/models_lang/blob/f0a1289f95034c16ad018549c87372e64fbf9403/contracts/d03-review.schema.json",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/d03-review/README.md",
+      "bytes": 19778,
+      "git_blob": "66fd44ce2e0b413e5d237044d8d894e7c97b13f9",
+      "sha256": "160355660e0fd095a6c9b775b7ed610a7bda67f36e0e2ae77dd26785d88d1032",
+      "source_url": "https://github.com/edithatogo/models_lang/blob/f0a1289f95034c16ad018549c87372e64fbf9403/docs/d03-review/README.md",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/d03-review/baseline.json",
+      "bytes": 4661,
+      "git_blob": "1fb8505f9db2943d79f103ab432c180bff6af1a2",
+      "sha256": "8d6db32c901e1ac4c4f67764611306c84d3e546382bfc367f48266a4a0ecbf9b",
+      "source_url": "https://github.com/edithatogo/models_lang/blob/f0a1289f95034c16ad018549c87372e64fbf9403/docs/d03-review/baseline.json",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/d03-review/form.html",
+      "bytes": 8146,
+      "git_blob": "1ca39139575f12fce5ff88c12f0f56c9978aea59",
+      "sha256": "a7704ccb089df1128234a8907f55a85117e6750b451fa97c5269a90f8343749e",
+      "source_url": "https://github.com/edithatogo/models_lang/blob/f0a1289f95034c16ad018549c87372e64fbf9403/docs/d03-review/form.html",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "docs/d03-review/reviewer.md",
+      "bytes": 4822,
+      "git_blob": "8039f66183202bd2d46abc20df69241ad7c1f29b",
+      "sha256": "99ffb9731f3aed5327bf7620c899e0daf6750da17b1e62b062c2a61a541b0ed8",
+      "source_url": "https://github.com/edithatogo/models_lang/blob/f0a1289f95034c16ad018549c87372e64fbf9403/docs/d03-review/reviewer.md",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tests/test_d03_review.py",
+      "bytes": 8342,
+      "git_blob": "f6ed3cf856126b733bdd35e82a501933fbd1ecf9",
+      "sha256": "7ea0626cdfd283997ef95393afaacdb7f315f02bd33f58aea44eaa5fbe20f9aa",
+      "source_url": "https://github.com/edithatogo/models_lang/blob/f0a1289f95034c16ad018549c87372e64fbf9403/tests/test_d03_review.py",
+      "mode": "100644",
+      "type": "blob"
+    },
+    {
+      "path": "tools/d03_review.py",
+      "bytes": 12748,
+      "git_blob": "e117e6654f5caafb46a7b5fbdb5320ace1ab1404",
+      "sha256": "515690ddba5f7e07f1ff12fa75da4d35b8cdb730201db691e1bd01f1b74abbdc",
+      "source_url": "https://github.com/edithatogo/models_lang/blob/f0a1289f95034c16ad018549c87372e64fbf9403/tools/d03_review.py",
+      "mode": "100644",
+      "type": "blob"
+    }
+  ],
+  "exact_source_review_sha256": "2690cca86d87fb0b7c522576fff28f1bdf1e1e79e44cdc42aae18d8841e1349e",
+  "exact_composition_review_sha256": "6de2c1bc3a5c9a737ff7fbc298c5d7343618bbdfb9e89a3edfddf532959b2b74",
+  "scope": "Derived public summary. Original source reviews, logs, commit bundle and private blank-review batch remain separately preserved. No new labels, model calls, native scoring, activation or qualification.",
+  "central_privacy_candidate": {
+    "pull_request": 831,
+    "revision": "6be5f9e624eb3215bcb6acd5c5954685f87332e6",
+    "tree": "62b090bc70ef4ad3ac645b753295f3ce81122d16",
+    "received": false,
+    "observed_main": "97f1709129954c437e6cef88f910c3bdaafc3465",
+    "independent_composition_review_sha256": "32abc3e1ae5a0485b1973919ac749de9b33dc52adb41760cff1585d6ddb30721",
+    "preflight_sha256": "107f4c6de51710f2821f579a42e4661e97880100bfb7a7a20b4500b3a5559f52"
+  },
+  "task_qualified": false,
+  "deployment_authorized": false
+}

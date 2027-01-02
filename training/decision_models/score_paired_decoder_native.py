@@ -79,7 +79,21 @@ def _prompt_witness(record: dict) -> tuple[str, str] | None:
 
 
 def _completed(record: dict, expected: dict) -> dict:
-    raw = record["raw_response"]
+    return score_completed_response(record["raw_response"], record["arm"],
+                                    len(record["prompt_ids"]), record["whole_task_ms"], expected)
+
+
+def score_completed_response(raw: bytes, arm: str, prompt_tokens: int,
+                             whole_task_ms: float, expected: dict) -> dict:
+    """Validate saved completion bytes against an explicit full prompt count.
+
+    Text callers supply the length of their witnessed token sequence. Image
+    callers must supply a separately witnessed multimodal count; this helper
+    neither infers image tokens from text nor authenticates that observation.
+    """
+    _integer(prompt_tokens, "evaluated prompt tokens", minimum=1)
+    if prompt_tokens > CONTEXT - MAX_OUTPUT or arm not in ARMS:
+        raise ValueError("full prompt context or arm differs from held condition")
     if not isinstance(raw, bytes):
         raise ValueError("completed response requires saved raw bytes")
     try:
@@ -92,7 +106,7 @@ def _completed(record: dict, expected: dict) -> dict:
     for key in ("id_slot", "tokens_predicted", "tokens_evaluated"):
         _integer(obj.get(key), key)
     if (obj["id_slot"] != 0 or obj["tokens_predicted"] != len(ids)
-            or obj["tokens_evaluated"] != len(record["prompt_ids"])
+            or obj["tokens_evaluated"] != prompt_tokens
             or obj.get("stop") is not True or obj.get("truncated") is not False
             or obj.get("stop_type") not in ("eos", "limit")
             or obj.get("stopping_word") != ""
@@ -107,13 +121,13 @@ def _completed(record: dict, expected: dict) -> dict:
         raise ValueError("unexpected reused prompt cache")
     for key in ("prompt_ms", "predicted_ms"):
         _number(timings.get(key), key)
-    _number(record["whole_task_ms"], "whole task duration")
-    if record["whole_task_ms"] <= 0:
+    _number(whole_task_ms, "whole task duration")
+    if whole_task_ms <= 0:
         raise ValueError("completed duration must be positive")
     has_draft = "draft_n" in timings or "draft_n_accepted" in timings
     proposed = accepted = None
     if has_draft:
-        if record["arm"] == "baseline":
+        if arm == "baseline":
             raise ValueError("baseline must not report draft counts")
         proposed, accepted = timings.get("draft_n"), timings.get("draft_n_accepted")
         _integer(proposed, "proposed draft tokens")
