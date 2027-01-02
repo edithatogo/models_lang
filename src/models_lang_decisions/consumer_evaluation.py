@@ -525,7 +525,7 @@ def _wave_scientific_limits(value: object) -> None:
             "independently_adjudicated", "independence_verified", "retrieval_recall_measured",
             "duplicate_suggestions_authorized", "ranking_quality_applicable", "operational_cascade_evaluated",
         ))
-        _false_fields(node, forbidden & node.keys())
+        _false_fields(node, frozenset(forbidden & node.keys()))
         for key, child in node.items():
             if (key == "brier" or (key == "category_brier" and not isinstance(child, dict))) and child is not None:
                 require(0 <= _number(child) <= 2, "intake_brier")

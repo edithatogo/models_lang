@@ -1,5 +1,5 @@
 # Offline validation environment resolved on CPython 3.12 / Linux x86_64.
-# Direct requirements: pytest, mypy, fastapi, httpx, jsonschema.
+# Direct requirements: pytest, ty, fastapi, httpx, jsonschema.
 # Exact transitive versions keep local and CI checks aligned; no model runtime.
 annotated-doc==0.0.7
 annotated-types==0.9.0
@@ -14,9 +14,7 @@ idna==3.22
 iniconfig==2.3.1
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
-librt==0.17.0
-mypy==1.19.1
-mypy_extensions==1.2.0
+ty==1.5.0
 packaging==26.4
 pathspec==1.1.1
 pluggy==1.7.0
